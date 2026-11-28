@@ -163,7 +163,8 @@ export function selectBetterValueAlternatives(
 async function loadBetterValueAlternatives(
   currentProductId: string,
   category: string | null,
-  productFormat: string | null
+  productFormat: string | null,
+  currentVariantId?: string
 ): Promise<BetterValueAlternativesResult> {
   if (!category?.trim() || !productFormat?.trim()) return EMPTY_RESULT;
 
@@ -223,7 +224,13 @@ async function loadBetterValueAlternatives(
     return EMPTY_RESULT;
   }
 
-  const normalized = normalizeCategoryComparison(products, {
+  const scopedProducts = currentVariantId ? products.map((product) =>
+    String(product.id) === currentProductId ? { ...product, offers: (product.offers || []).filter((offer) => {
+      const variant = Array.isArray(offer.product_variant) ? offer.product_variant[0] : offer.product_variant;
+      return offer.variant_resolution === "resolved" && String(variant?.id) === currentVariantId;
+    }) } : product
+  ) : products;
+  const normalized = normalizeCategoryComparison(scopedProducts, {
     isProductInScope: (product) =>
       product.is_active === true &&
       product.merged_into_product_id === null &&

@@ -47,6 +47,10 @@ function loadModule() {
 }
 
 const {
+  buildProductOfferComparisons,
+  getResolvedOfferVariantId,
+  getSelectedOfferComparison,
+  selectProductPageVariant,
   getBestProductOffer,
   getGroupOfferDisplayLabels,
   getOfferDeliveredTotal,
@@ -56,7 +60,7 @@ const {
   selectGroupOffer,
 } = loadModule();
 
-function loadRetailerOfferCard() {
+function loadRetailerOfferCard(selectedId, events = []) {
   const filename = path.join(process.cwd(), "app", "components", "RetailerOfferCard.tsx");
   const source = fs.readFileSync(filename, "utf8");
   const { outputText } = ts.transpileModule(source, {
@@ -72,6 +76,7 @@ function loadRetailerOfferCard() {
   const originalLoad = Module._load;
 
   Module._load = function patchedLoad(request, parent, isMain) {
+    if (parent === mod && request === "react" && selectedId) return { ...React, useState: () => [selectedId, () => {}] };
     if (parent === mod && request === "../lib/productOfferGroups") return loadModule();
     if (parent === mod && request === "../lib/pricing") {
       return {
@@ -93,7 +98,7 @@ function loadRetailerOfferCard() {
     }
 
     if (parent === mod && request === "../lib/analytics") {
-      return { sendAnalyticsEvent: () => {} };
+      return { sendAnalyticsEvent: (...args) => events.push(args) };
     }
 
     if (parent === mod && request === "./StatusBadge") {
@@ -159,6 +164,8 @@ function offer(overrides = {}) {
       ? overrides.product_variant
       : {
         id: overrides.product_variant_id || "712",
+        product_id: "12",
+        is_active: true,
         variant_key: flavour.toLowerCase().replaceAll(" ", "-") + "-2000g",
         display_name: overrides.display_name || `${flavour} / 2kg`,
         flavour_label: flavour,
@@ -290,7 +297,8 @@ test("default variant never renders the text Default", () => {
     external_options: { Flavour: "Legacy flavour", Size: "2.27kg" },
   });
 
-  assert.equal(getOfferVariantLabel(defaultOffer), null);
+  assert.equal(getOfferVariantLabel(defaultOffer), "Legacy flavour / 2.27kg");
+  assert.doesNotMatch(getOfferVariantLabel(defaultOffer), /Default/);
 });
 
 test("variant label falls back through flavour/size and external options", () => {
@@ -567,9 +575,7 @@ test("best retailer card shows its delivered-price badge and comparable saving",
       group: groups[0],
       product: productAnalytics,
       position: 1,
-      isBestDeliveredPrice: true,
-      nextComparableDeliveredTotal: groups[1].lowestDeliveredTotal,
-      deliveryComparisonComplete: true,
+      comparisons: buildProductOfferComparisons(groups.flatMap((group) => group.offers)),
     })
   );
 
@@ -632,9 +638,9 @@ test("product page loads availability evidence but keeps current offer ranking i
   assert.match(page, /offer\.in_stock === true && isOfferFresh\(offer\.last_checked_at\)/);
   assert.match(page, /const \{ data: offers \} = await supabase/);
   assert.match(page, /await supabaseAdmin[\s\S]*\.from\("retailer_products"\)/);
-  assert.match(page, /getBestProductOffer\(sortedOffers\)/);
+  assert.match(page, /getBestProductOffer\(selectedOffers\)/);
   assert.match(page, /BestOfferPricePresentation|buildBestOfferPricePresentation/);
-  assert.match(page, /Variant: \{cheapestVariantLabel\}/);
+  assert.match(page, /Variant: \{selectedVariantLabel\}/);
   assert.match(page, /`Price checked \$\{cheapestOfferCheckedAt\}`/);
   assert.match(page, /Go to/);
   assert.match(page, /productOfferHref\(cheapestOffer\.id, "product_best_offer"\)/);
@@ -660,4 +666,121 @@ test("price history is server-rendered, factual and free of deal ratings", () =>
   assert.match(chart, /History period/);
   assert.match(chart, /<svg/);
   assert.doesNotMatch(page, /Good price|Price rating|High price|Average price/);
+});
+
+function integrityOffer(id, variantId, retailerId, price, overrides = {}) {
+  const row = offer({ id, product_variant_id: variantId, retailer_id: retailerId,
+    price, shipping_cost: 0, total_price: price, ...overrides });
+  if (String(variantId) === "4566" && row.product_variant) Object.assign(row.product_variant, {
+    size_value: 450, display_name: "Chocolate / 450g", variant_key: "chocolate-450g",
+  });
+  return row;
+}
+
+function integrityCard(offers, selectedId) {
+  const groups = groupProductOffers(offers);
+  const group = groups.find((entry) => entry.offers.some((offer) => String(offer.id) === String(selectedId))) || groups[0];
+  return renderToStaticMarkup(React.createElement(loadRetailerOfferCard(selectedId), {
+    group, product: productAnalytics, position: 1, comparisons: buildProductOfferComparisons(offers),
+  }));
+}
+
+test("450g at £32 and a different variant at £94.94 never produce Save £62.94", () => {
+  const small = integrityOffer("1", "4566", "4", 32);
+  const large = integrityOffer("2", "712", "5", 94.94);
+  assert.doesNotMatch(integrityCard([small, large], "1"), /Save £/);
+});
+
+test("same confirmed variant across identified retailers retains a £3 saving", () => {
+  const offers = [integrityOffer("1", "4566", "4", 32), integrityOffer("2", 4566, 5, 35)];
+  assert.match(integrityCard(offers, "1"), /Save £3\.00/);
+  assert.match(integrityCard(offers, "1"), /Lowest delivered price/);
+});
+
+test("same weight and different flavours do not make variants comparable", () => {
+  assert.doesNotMatch(integrityCard([
+    integrityOffer("1", "712", "4", 32, { flavour: "Chocolate" }),
+    integrityOffer("2", "713", "5", 35, { flavour: "Vanilla" }),
+  ], "1"), /Save £/);
+});
+
+test("contradictory canonical attributes fail closed for flavour, formulation and pack count", () => {
+  for (const patch of [{ flavour_label: "Vanilla" }, { pack_count: 2 }, { product_format: "liquid" },
+    { variant_key: "other-formula" }, { size_value: 450 }]) {
+    const first = integrityOffer("1", "712", "4", 32);
+    const second = integrityOffer("2", "712", "5", 35);
+    second.product_variant = { ...second.product_variant, ...patch };
+    assert.doesNotMatch(integrityCard([first, second], "1"), /Save £/);
+  }
+});
+
+test("incomplete delivery, stale/OOS and unresolved competitor identities cannot establish savings", () => {
+  const best = integrityOffer("1", "712", "4", 32);
+  for (const override of [
+    { shipping_cost: null }, { in_stock: false }, { last_checked_at: "2000-01-01T00:00:00Z" },
+    { product_variant: null }, { retailer: null }, { retailer_id: null },
+    { retailer: { id: "999" } },
+  ]) assert.doesNotMatch(integrityCard([best, integrityOffer("2", "712", "5", 35, override)], "1"), /Save £/);
+  const unconfirmed = integrityOffer("3", "712", "4", 32, { product_variant: null });
+  assert.equal(getResolvedOfferVariantId(unconfirmed), null);
+  assert.equal(getSelectedOfferComparison(unconfirmed, buildProductOfferComparisons([unconfirmed])), null);
+});
+
+test("equal prices and another offer of the same retailer do not create a saving", () => {
+  for (const competitor of [integrityOffer("2", "712", "5", 32), integrityOffer("2", "712", "4", 35)]) {
+    assert.doesNotMatch(integrityCard([integrityOffer("1", "712", "4", 32), competitor], "1"), /Save £/);
+  }
+});
+
+test("malformed and mismatched canonical identities are rejected; numeric/string IDs agree", () => {
+  const valid = integrityOffer("1", 712, "4", 32);
+  assert.equal(getResolvedOfferVariantId(valid), "712");
+  for (const id of [null, undefined, "", "0712", " 712", -1, 1.5, {}, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.equal(getResolvedOfferVariantId({ ...valid, product_variant_id: id }), null);
+  }
+  for (const patch of [{ id: "713" }, { is_active: false }, { product_id: null }]) {
+    assert.equal(getResolvedOfferVariantId({ ...valid, product_variant: { ...valid.product_variant, ...patch } }), null);
+  }
+});
+
+test("changing the selected chip refreshes badge/savings/price/CTA even when amounts tie", () => {
+  const a = integrityOffer("11", "712", "4", 32);
+  const b = integrityOffer("12", "713", "4", 32, { flavour: "Vanilla" });
+  const offers = [a, b, integrityOffer("13", "712", "5", 35), integrityOffer("14", "713", "5", 30)];
+  assert.match(integrityCard(offers, "11"), /Save £3\.00/);
+  const changed = integrityCard(offers, "12");
+  assert.doesNotMatch(changed, /Save £|Lowest delivered price/);
+  assert.match(changed, /\/go\/12\?source=product_offer_list/);
+  assert.match(changed, /Selected:.*Vanilla/);
+  const contexts = buildProductOfferComparisons(offers);
+  assert.equal(getSelectedOfferComparison({ ...a, product_variant_id: "713" }, contexts), null);
+  assert.equal(getSelectedOfferComparison(a, contexts, new Date(Date.now() + 2 * 86400_000)), null);
+  const events = [];
+  const tree = loadRetailerOfferCard("12", events)({
+    group: groupProductOffers(offers).find((group) => group.offers.some((offer) => offer.id === "12")),
+    product: productAnalytics, position: 1, comparisons: contexts,
+  });
+  function selectedLink(node) {
+    if (!node || typeof node !== "object") return null;
+    if (node.type === "a" && node.props.href === "/go/12?source=product_offer_list") return node;
+    for (const child of React.Children.toArray(node.props?.children)) {
+      const match = selectedLink(child); if (match) return match;
+    }
+    return null;
+  }
+  const link = selectedLink(tree); assert.ok(link);
+  link.props.onClick(); // Local mock only: no network, navigation or real analytics.
+  assert.equal(events[0][0], "retailer_offer_click");
+  assert.equal(events[0][1].variant_id, "713");
+});
+
+test("default selection uses canonical default/sole IDs, never the cheapest other variant", () => {
+  const small = integrityOffer("1", "4566", "4", 32);
+  const large = integrityOffer("2", "712", "5", 94.94);
+  assert.equal(selectProductPageVariant("12", [small, large], [], null), null);
+  assert.equal(selectProductPageVariant("12", [small], [], null).id, "4566");
+  const canonical = { ...large.product_variant, is_default: true };
+  assert.equal(selectProductPageVariant("12", [small, large], [canonical], null).id, "712");
+  assert.equal(selectProductPageVariant("12", [small, large], [], "999"), null);
+  assert.equal(selectProductPageVariant("12", [small, large], [], "4566").id, "4566");
 });

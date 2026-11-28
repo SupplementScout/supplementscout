@@ -52,6 +52,9 @@ import { loadAppliedPreWorkoutFacts } from "../../lib/reviewedPreWorkoutFacts.se
 import { comparisonLinkForProduct } from "../../lib/categoryRoutes";
 import {
   getBestProductOffer,
+  buildProductOfferComparisons,
+  getResolvedOfferVariantId,
+  selectProductPageVariant,
   getOfferVariantLabel,
   groupProductOffers,
   productOfferHref,
@@ -59,6 +62,7 @@ import {
   type ProductOfferRetailer,
   type ProductOfferVariant,
 } from "../../lib/productOfferGroups";
+import { buildOfferPriceHistory, type HomepageHistoryRecord } from "../../lib/homepageComparisonDetails";
 import { supabase } from "../../lib/supabase";
 import { supabaseAdmin } from "../../lib/supabaseAdmin";
 import {
@@ -230,11 +234,6 @@ export default async function ProductPage({
   if (product.is_active === false) {
     notFound();
   }
-  const betterValueAlternativesPromise = getBetterValueAlternatives(
-    String(product.id),
-    product.category,
-    product.product_format
-  );
   const { data: offers } = await supabase
     .from("offers")
     .select(`
@@ -278,16 +277,7 @@ export default async function ProductPage({
     }))
   );
 
-  const requestedVariant = requestedVariantId
-    ? productVariants.find((variant) => String(variant.id) === requestedVariantId) || null
-    : null;
-
-  const offerRows = ((offers || []) as unknown as ProductOfferQueryRow[])
-    .filter((offer) =>
-      requestedVariant
-        ? String(offer.product_variant_id) === String(requestedVariant.id)
-        : true
-    );
+  const offerRows = (offers || []) as unknown as ProductOfferQueryRow[];
   const retailerProductIds = offerRows.map((offer) => offer.retailer_product_id);
   const { data: retailerProducts } = retailerProductIds.length > 0
     ? await supabaseAdmin
@@ -297,6 +287,8 @@ export default async function ProductPage({
         external_options,
         product_variant:product_variants!retailer_products_variant_product_fkey (
           id,
+          product_id,
+          is_active,
           variant_key,
           display_name,
           flavour_label,
@@ -338,74 +330,41 @@ export default async function ProductPage({
       };
     }
   );
-  const productOffers = allProductOffers.filter(
-    (offer) => offer.in_stock === true && isOfferFresh(offer.last_checked_at)
+  const myproteinClearWhey = isMyproteinClearWheyProduct(product);
+  const candidateVariant = selectProductPageVariant(product.id, allProductOffers, productVariants,
+    requestedVariantValue === undefined ? null : requestedVariantId || "invalid");
+  const reviewedFamilyVariant = requestedVariantValue === undefined && myproteinClearWhey
+    ? getBestProductOffer(allProductOffers.filter((offer) => getResolvedOfferVariantId(offer) !== null))?.product_variant || null
+    : null;
+  const resolvedVariant = candidateVariant || reviewedFamilyVariant;
+  const candidateMetrics = getEffectiveNutritionMetrics(product, resolvedVariant);
+  const packMismatch = resolvedVariant !== null && !myproteinClearWhey &&
+    Number(product.net_weight_g) > 0 && Number(candidateMetrics.net_weight_g) > 0 &&
+    Number(product.net_weight_g) !== Number(candidateMetrics.net_weight_g);
+  // Canonical IDs, not name/weight matching, select variants. A verified
+  // canonical pack must never silently become a different pack.
+  const selectedVariant = requestedVariantValue === undefined && packMismatch ? null : resolvedVariant;
+  const productOffers = allProductOffers.filter((offer) =>
+    offer.in_stock === true && isOfferFresh(offer.last_checked_at) &&
+    getResolvedOfferVariantId(offer) !== null && String(offer.product_variant?.product_id) === String(product.id)
   );
-  const offerPresentation = classifyOfferCollection(allProductOffers);
-  const latestVerificationDate = formatOfferCheckedDate(
-    offerPresentation.checkedAt
-  );
-  const observedRetailerCount = new Set(
-    allProductOffers
-      .map((offer) => offer.retailer?.id)
-      .filter((retailerId) => retailerId !== null && retailerId !== undefined)
-      .map(String)
-  ).size;
-
-  const offerIds = productOffers.map((offer) => offer.id);
-
+  const selectedOffers = selectedVariant ? productOffers.filter((offer) =>
+    getResolvedOfferVariantId(offer) === String(selectedVariant.id)
+  ) : [];
+  const selectedEvidence = selectedVariant ? allProductOffers.filter((offer) =>
+    getResolvedOfferVariantId(offer) === String(selectedVariant.id)
+  ) : [];
+  const selectedRetailerCount = new Set(selectedOffers.map((offer) => offer.retailer?.id).filter(Boolean).map(String)).size;
+  const offerPresentation = classifyOfferCollection(selectedEvidence);
+  const latestVerificationDate = formatOfferCheckedDate(offerPresentation.checkedAt);
+  const observedRetailerCount = new Set(selectedEvidence.map((offer) => offer.retailer?.id).filter(Boolean).map(String)).size;
+  const variantChoices = [...new Map([...productVariants, ...allProductOffers.flatMap((offer) =>
+    getResolvedOfferVariantId(offer) && offer.product_variant ? [offer.product_variant] : []
+  )].filter((variant) => variant.is_active === true && String(variant.product_id) === String(product.id))
+    .map((variant) => [String(variant.id), variant])).values()];
+  const selectionUnavailable = selectedVariant === null;
+  const comparisons = buildProductOfferComparisons(productOffers);
   let chartData: { date: string; price: number }[] = [];
-
-  if (offerIds.length > 0) {
-    const { data: history } = await supabase
-      .from("price_history")
-      .select("total_price, checked_at, offer_id")
-      .in("offer_id", offerIds)
-      .order("checked_at", { ascending: true });
-
-    const validHistory =
-      history?.filter(
-        (item) =>
-          item.total_price !== null &&
-          Number.isFinite(Number(item.total_price)) &&
-          Number(item.total_price) > 0
-      ) || [];
-
-    const dailyBestMap = new Map<
-      string,
-      { checkedAt: string; price: number }
-    >();
-
-    for (const item of validHistory) {
-      const price = Number(item.total_price);
-      const dateKey = new Date(item.checked_at)
-        .toISOString()
-        .split("T")[0];
-
-      const existing = dailyBestMap.get(dateKey);
-
-      if (!existing || price < existing.price) {
-        dailyBestMap.set(dateKey, {
-          checkedAt: item.checked_at,
-          price,
-        });
-      }
-    }
-
-    const dailyHistory = Array.from(dailyBestMap.values()).sort(
-      (a, b) =>
-        new Date(a.checkedAt).getTime() -
-        new Date(b.checkedAt).getTime()
-    );
-
-    chartData = dailyHistory.map((item) => ({
-      date: new Date(item.checkedAt).toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-      }),
-      price: item.price,
-    }));
-  }
 
   const sortedOffers = [...productOffers].sort((a, b) => {
     const deliveredA = knownDeliveredPrice(a);
@@ -419,8 +378,11 @@ export default async function ProductPage({
     return totalA - totalB || priceA - priceB || String(a.id).localeCompare(String(b.id));
   });
   const retailerOfferGroups = groupProductOffers(sortedOffers);
-  const cheapestOffer = getBestProductOffer(sortedOffers);
+  const cheapestOffer = getBestProductOffer(selectedOffers);
   const deliveryComparisonComplete = hasCompleteDeliveredPriceComparison(
+    selectedOffers
+  );
+  const displayedDeliveryComparisonComplete = hasCompleteDeliveredPriceComparison(
     sortedOffers
   );
   const cheapestDeliveredPrice = cheapestOffer
@@ -435,57 +397,47 @@ export default async function ProductPage({
   const cheapestOfferCheckedAt = cheapestOffer
     ? formatOfferCheckedDate(cheapestOffer.last_checked_at)
     : null;
-  const comparableDeliveredTotals = retailerOfferGroups
-    .map((group) => group.lowestDeliveredTotal)
-    .filter((total): total is number => total !== null);
-  const nextComparableDeliveredTotal =
-    comparableDeliveredTotals.length > 1
-      ? comparableDeliveredTotals[1]
-      : null;
+  if (cheapestOffer && cheapestDeliveredPrice && selectedVariant) {
+    const { data: history } = await supabaseAdmin.from("price_history")
+      .select("offer_id,identity_series_id,price,shipping_cost,total_price,checked_at,evidence_status,currency,in_stock,anomaly_flags")
+      .eq("offer_id", cheapestOffer.id).eq("evidence_status", "proven")
+      .lte("checked_at", cheapestOffer.last_checked_at!).order("checked_at", { ascending: false }).limit(120);
+    chartData = buildOfferPriceHistory({ id: String(cheapestOffer.id),
+      lastCheckedAt: cheapestOffer.last_checked_at!, productPrice: cheapestDeliveredPrice.productPrice,
+      shippingCost: cheapestDeliveredPrice.shippingCost }, (history || []) as HomepageHistoryRecord[]);
+  }
 
-  const cheapestMetricOffer =
-    sortedOffers.find((offer) => knownDeliveredPrice(offer) !== null) || null;
-  const cheapestValidDeliveredPrice = cheapestMetricOffer
-    ? knownDeliveredPrice(cheapestMetricOffer)
-    : null;
   const cheapestVariantLabel = cheapestOffer
     ? getOfferVariantLabel(cheapestOffer)
     : null;
-  const selectedVariant = requestedVariant || (
-    cheapestOffer
-      ? productVariants.find((variant) =>
-          String(variant.id) === String(cheapestOffer.product_variant_id)
-        ) || cheapestOffer.product_variant
-      : null
-  );
   const effectiveMetrics = getEffectiveNutritionMetrics(
     product,
     selectedVariant
   );
   const verifiedPricePerServing = getVerifiedPricePerServing(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     effectiveMetrics.serving_count_verified
   );
   const verifiedPricePerUnit = getVerifiedPricePerUnit(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     product.unit_count,
     product.unit_type,
     effectiveMetrics.unit_pricing_verified
   );
   const verifiedPricePerKg = getVerifiedPricePerKg(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     effectiveMetrics.net_weight_g,
     effectiveMetrics.product_format,
     effectiveMetrics.unit_pricing_verified
   );
   const verifiedPricePerLitre = getVerifiedPricePerLitre(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     product.net_volume_ml,
     effectiveMetrics.product_format,
     effectiveMetrics.unit_pricing_verified
   );
   const verifiedCostPer25gProtein = getVerifiedCostPer25gProtein(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     effectiveMetrics.serving_count_verified,
     effectiveMetrics.protein_per_serving_g,
     effectiveMetrics.unit_pricing_verified,
@@ -495,7 +447,7 @@ export default async function ProductPage({
     effectiveMetrics.product_format
   );
   const verifiedCostPer5gCreatine = getVerifiedCostPer5gCreatine(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     effectiveMetrics.serving_count_verified,
     effectiveMetrics.creatine_per_serving_g,
     effectiveMetrics.unit_pricing_verified,
@@ -507,19 +459,20 @@ export default async function ProductPage({
   const selectedPresentation = selectedVariant
     ? selectedVariantPresentation(product, effectiveMetrics)
     : product;
-  const myproteinClearWhey = isMyproteinClearWheyProduct(product);
   const productSummary = myproteinClearWhey
     ? "Myprotein Clear Whey Protein Isolate is a whey isolate protein powder. Flavours can have different pack weights: compare the exact flavour and pack, rather than treating different sizes as the same variant."
-    : buildProductSummary(selectedPresentation, {
+    : packMismatch && selectedVariant
+      ? `Selected flavour and pack: ${selectedVariant.display_name || cheapestVariantLabel || "see the selected offer"}. The main price and verified facts apply only to this selection.`
+      : buildProductSummary(selectedPresentation, {
         allowCuratedSummary: selectedVariant === null,
       });
   const clearWheyVariantLabels = new Map<string, string>();
   const clearWheyRetailerIds = new Set<string>();
   if (myproteinClearWhey) {
-    for (const offer of sortedOffers) {
+    for (const offer of requestedVariantValue === undefined ? sortedOffers : selectedOffers) {
       const variant = offer.product_variant;
       const label = getOfferVariantLabel(offer);
-      if (!variant || String(variant.id) !== String(offer.product_variant_id) ||
+      if (!variant || variant.is_default === true || String(variant.id) !== String(offer.product_variant_id) ||
           variant.product_format !== "powder" || Number(variant.pack_count) !== 1 ||
           !(Number(variant.size_value) > 0) || !/^(g|kg)$/.test(variant.size_unit || "") ||
           !label || getKnownProductPrice(offer.price) === null || !offer.retailer?.id) continue;
@@ -535,7 +488,7 @@ export default async function ProductPage({
       ? { name: comparisonLink.label, url: comparisonLink.href }
       : null,
     description: productSummary,
-    offers: sortedOffers,
+    offers: packMismatch || !selectedVariant ? [] : requestedVariantValue === undefined ? productOffers : selectedOffers,
     product,
   });
   const keyFacts = buildProductKeyFacts(selectedPresentation, selectedVariant);
@@ -545,7 +498,7 @@ export default async function ProductPage({
     ...(product.category ? { category: product.category } : {}),
   };
   const selectedVariantId = selectedVariant ? String(selectedVariant.id) : null;
-  const selectedVariantLabel = selectedVariant?.display_name || cheapestVariantLabel;
+  const selectedVariantLabel = cheapestVariantLabel || (selectedVariant?.display_name?.toLowerCase() !== "default" ? selectedVariant?.display_name : "Standard variant");
   const selectedAppliedFacts = selectedVariantId
     ? appliedFactsByVariant.get(selectedVariantId) || null
     : null;
@@ -574,7 +527,7 @@ export default async function ProductPage({
     )
     .slice(0, 3);
   const showPreWorkoutFacts = isPreWorkoutProduct && selectedVariant !== null;
-  const betterValueAlternatives = await betterValueAlternativesPromise;
+  const betterValueAlternatives = await getBetterValueAlternatives(String(product.id), product.category, product.product_format, selectedVariant ? String(selectedVariant.id) : "unresolved");
   const betterValueBasis = betterValueAlternatives.basis;
   const betterValueBasisLabel = betterValueBasis
     ? BETTER_VALUE_BASIS_LABELS[betterValueBasis]
@@ -688,15 +641,19 @@ export default async function ProductPage({
                 </p>
               )}
 
-              {requestedVariant && selectedVariantLabel && (
+              {selectedVariant && selectedVariantLabel && (
                 <p className="mt-2 min-w-0 max-w-full break-words text-sm font-medium text-[#4B5563] [overflow-wrap:anywhere] sm:mt-3 sm:text-base">
                   Variant: {selectedVariantLabel}
                 </p>
               )}
-              {!requestedVariant && cheapestVariantLabel && (
-                <p className="mt-2 min-w-0 max-w-full break-words text-sm font-medium text-[#4B5563] [overflow-wrap:anywhere] sm:mt-3 sm:text-base">
-                  Variant: {cheapestVariantLabel}
+              {selectionUnavailable && (
+                <p className="mt-3 text-sm leading-6 text-zinc-600">
+                  {requestedVariantValue !== undefined ? "The requested variant could not be confirmed. No other variant has been substituted. " : "Choose an exact flavour and pack to see its current price. "}
+                  Available variants are listed below.
                 </p>
+              )}
+              {selectedVariant && packMismatch && (
+                <p className="mt-3 text-sm leading-6 text-zinc-600">The main price and facts apply to the selected flavour and pack. Other options below are priced separately.</p>
               )}
 
               {heroFacts.length > 0 && (
@@ -717,7 +674,7 @@ export default async function ProductPage({
                 <div className="grid min-w-0 max-w-full grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                   <div className="min-w-0 max-w-full">
                     <StatusBadge tone={bestOfferPrice ? "comparison" : "evidence"} icon={bestOfferPrice ? "receipt" : "clock"}>
-                      {bestOfferPrice?.label || OFFER_PRESENTATION_LABELS[offerPresentation.state]}
+                      {bestOfferPrice?.label || (selectionUnavailable ? "Choose a variant" : OFFER_PRESENTATION_LABELS[offerPresentation.state])}
                     </StatusBadge>
                     <div className="mt-3 break-words text-[48px] font-extrabold leading-none tracking-[-0.04em] text-[var(--ss-ink)] [overflow-wrap:anywhere] sm:text-6xl lg:text-5xl">
                       {bestOfferPrice?.primaryPrice || "Price unavailable"}
@@ -741,8 +698,8 @@ export default async function ProductPage({
                         </p>
                         <p className="flex items-start gap-2">
                           <SupplementScoutIcon name="store" size={16} className="mt-0.5 shrink-0 text-[var(--ss-accent)]" />
-                          {sortedOffers.length} in-stock offer{sortedOffers.length === 1 ? "" : "s"} from{" "}
-                          {retailerOfferGroups.length} retailer{retailerOfferGroups.length === 1 ? "" : "s"}
+                          {selectedOffers.length} in-stock offer{selectedOffers.length === 1 ? "" : "s"} from{" "}
+                          {selectedRetailerCount} retailer{selectedRetailerCount === 1 ? "" : "s"}
                         </p>
                         <p>You’ll continue to the retailer’s external store.</p>
                       </div>
@@ -829,6 +786,38 @@ export default async function ProductPage({
               data-product-details
               className="order-3 w-full min-w-0 max-w-full lg:order-none"
             >
+                {(variantChoices.length > 1 || (selectionUnavailable && variantChoices.length > 0)) && (
+                  <section className="mt-5 w-full min-w-0 max-w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:mt-7 sm:p-6 lg:mt-8 lg:rounded-3xl lg:p-8">
+                    <h2 className="text-xl font-bold text-gray-900">
+                      Choose a variant
+                    </h2>
+                    <div className="mt-4 flex flex-wrap gap-2" aria-label="Product variants">
+                      {variantChoices.map((variant) => {
+                        const variantId = String(variant.id);
+                        const isSelected = variantId === selectedVariantId;
+                        return (
+                          <Link
+                            key={variantId}
+                            prefetch={false}
+                            href={`/product/${product.slug || product.id}?variant=${encodeURIComponent(variantId)}`}
+                            aria-current={isSelected ? "true" : undefined}
+                            className={`inline-flex min-h-11 max-w-full items-center rounded-xl border px-4 py-2 text-sm font-semibold ${
+                              isSelected
+                                ? "border-zinc-950 bg-zinc-950 text-white"
+                                : "border-zinc-300 bg-white text-zinc-800 hover:border-zinc-500"
+                            }`}
+                          >
+                            <span className="break-words [overflow-wrap:anywhere]">
+                              {variant.display_name || variant.flavour_label || `Variant ${variantId}`}
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
+
+
               <section
                 id="retailer-offers"
                 aria-labelledby="retailer-offers-heading"
@@ -850,7 +839,7 @@ export default async function ProductPage({
                   <p className="mt-2 text-sm leading-6 text-gray-600">
                     {sortedOffers.length} fresh in-stock offer{sortedOffers.length === 1 ? "" : "s"} from{" "}
                     {retailerOfferGroups.length} retailer{retailerOfferGroups.length === 1 ? "" : "s"}.{" "}
-                    {deliveryComparisonComplete
+                    {displayedDeliveryComparisonComplete
                       ? "Every displayed offer has a known delivered total."
                       : "Offers with unknown delivery are marked and are not treated as confirmed cheapest delivered."}
                   </p>
@@ -872,13 +861,9 @@ export default async function ProductPage({
                         group={group}
                         product={productAnalytics}
                         position={index + 1}
-                        isBestDeliveredPrice={
-                          index === 0 && group.lowestDeliveredTotal !== null
-                        }
-                        nextComparableDeliveredTotal={
-                          index === 0 ? nextComparableDeliveredTotal : null
-                        }
-                        deliveryComparisonComplete={deliveryComparisonComplete}
+                        comparisons={Object.fromEntries(group.offers.flatMap((offer) =>
+                          comparisons[String(offer.id)] ? [[String(offer.id), comparisons[String(offer.id)]]] : []
+                        ))}
                       />
                     ))
                   ) : (
@@ -995,36 +980,6 @@ export default async function ProductPage({
 
             {showPreWorkoutFacts && (
               <>
-                {productVariants.length > 1 && (
-                  <section className="mt-5 w-full min-w-0 max-w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:mt-7 sm:p-6 lg:mt-8 lg:rounded-3xl lg:p-8">
-                    <h2 className="text-xl font-bold text-gray-900">
-                      Choose a variant
-                    </h2>
-                    <div className="mt-4 flex flex-wrap gap-2" aria-label="Product variants">
-                      {productVariants.map((variant) => {
-                        const variantId = String(variant.id);
-                        const isSelected = variantId === selectedVariantId;
-                        return (
-                          <Link
-                            key={variantId}
-                            href={`/product/${product.slug || product.id}?variant=${encodeURIComponent(variantId)}`}
-                            aria-current={isSelected ? "true" : undefined}
-                            className={`inline-flex min-h-11 max-w-full items-center rounded-xl border px-4 py-2 text-sm font-semibold ${
-                              isSelected
-                                ? "border-zinc-950 bg-zinc-950 text-white"
-                                : "border-zinc-300 bg-white text-zinc-800 hover:border-zinc-500"
-                            }`}
-                          >
-                            <span className="break-words [overflow-wrap:anywhere]">
-                              {variant.display_name || variant.flavour_label || `Variant ${variantId}`}
-                            </span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </section>
-                )}
-
                 {selectedAppliedFacts && selectedAppliedFacts.facts.length > 0 ? (
                   <ReviewedPreWorkoutFacts
                     facts={selectedAppliedFacts}
@@ -1229,6 +1184,9 @@ export default async function ProductPage({
               </div>
 
               <div className="mt-6">
+                {selectedVariant && selectedVariantLabel && (
+                  <p className="mb-4 text-sm text-zinc-600">History for the selected variant: {selectedVariantLabel}.</p>
+                )}
                 <PriceHistoryChart data={chartData} currentPrice={cheapestTotal} />
               </div>
             </section>

@@ -11,6 +11,7 @@ import {
 import { resolveCategoryComparisonVariants } from "./categoryComparisonVariants";
 import { getEffectiveNutritionMetrics } from "./nutritionMetrics";
 import { getKnownProductPrice } from "./pricing";
+import { buildOfferPriceHistory, type HomepageHistoryRecord } from "./homepageComparisonDetails";
 import { loadAppliedPreWorkoutFacts } from "./reviewedPreWorkoutFacts.server";
 import type { AppliedPreWorkoutFacts } from "./reviewedPreWorkoutFacts";
 import { supabase } from "./supabase";
@@ -273,7 +274,11 @@ function compactTwoProductComparison(
 ) {
   const compactOffer = (offer: TwoProductComparisonRow["offers"][number]) => ({
     ...offer,
-    nutritionVariant: null,
+    // History still verifies the offer's resolved identity after compaction.
+    // Nutrition and pack payloads have already been resolved into row metrics.
+    nutritionVariant: offer.variantResolution === "resolved" && offer.nutritionVariant?.id !== undefined
+      ? { id: offer.nutritionVariant.id }
+      : null,
   });
 
   return {
@@ -326,17 +331,12 @@ export async function getTwoProductPriceHistory(
   const result: TwoProductPriceHistory = Object.fromEntries(
     rows.map((row) => [row.id, null])
   );
-  const productIdByOfferId = new Map(
-    rows.flatMap((row) =>
-      row.offers.map((offer) => [offer.id, row.id] as const)
-    )
-  );
-  const offerIds = [...productIdByOfferId.keys()];
+  const offerIds = [...new Set(rows.flatMap((row) => row.bestOffer ? [row.bestOffer.id] : []))];
   if (offerIds.length === 0) return result;
 
   const { data, error } = await supabase
     .from("price_history")
-    .select("offer_id,total_price,checked_at")
+    .select("offer_id,identity_series_id,price,shipping_cost,total_price,checked_at,evidence_status,currency,in_stock,anomaly_flags")
     .in("offer_id", offerIds)
     .order("checked_at", { ascending: true });
 
@@ -345,22 +345,24 @@ export async function getTwoProductPriceHistory(
     return result;
   }
 
-  const historyByProductId = new Map<string, RawPriceHistoryRow[]>();
-  for (const item of (data || []) as RawPriceHistoryRow[]) {
-    const productId = item.offer_id === null
-      ? null
-      : productIdByOfferId.get(String(item.offer_id));
-    if (!productId) continue;
-    historyByProductId.set(productId, [
-      ...(historyByProductId.get(productId) || []),
-      item,
-    ]);
+  const historyByOfferId = new Map<string, HomepageHistoryRecord[]>();
+  for (const item of (data || []) as HomepageHistoryRecord[]) {
+    const id = String(item.offer_id);
+    const records = historyByOfferId.get(id) || [];
+    records.push(item);
+    historyByOfferId.set(id, records);
   }
 
   for (const row of rows) {
-    result[row.id] = summarizeComparisonPriceHistory(
-      historyByProductId.get(row.id) || []
-    );
+    const offer = row.bestOffer;
+    if (!offer?.deliveredPrice || offer.variantResolution !== "resolved" || !row.exactVariantId ||
+        String(offer.nutritionVariant?.id) !== row.exactVariantId) continue;
+    const series = buildOfferPriceHistory({ id: offer.id, lastCheckedAt: offer.lastCheckedAt,
+      productPrice: offer.productPrice, shippingCost: offer.deliveredPrice.shippingCost },
+    historyByOfferId.get(offer.id) || []);
+    result[row.id] = summarizeComparisonPriceHistory(series.map((point) => ({
+      offer_id: offer.id, total_price: point.price, checked_at: point.date,
+    })));
   }
 
   return result;

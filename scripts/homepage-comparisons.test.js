@@ -82,12 +82,23 @@ test("public rendering preserves complete HTML, metadata, client props and reads
     ["pre-workout", "Pre Workout", { retailer: "shop-2" }],
   ]) {
     const data = fixture(12, category, 3);
+    // Exact-history provenance has its own positive/negative regressions. Keep
+    // this unrelated-render parity fixture free of unproven legacy history.
+    if (route === "compare") data.history = [];
     const before = loadPage(data, route, { ref: "50611eb151332af5af4fed5e4610eaa009d81acc" });
     const after = loadPage(data, route);
     for (const read of ["initial", "warm"]) {
       const expected = await before.run(params), actual = await after.run(params);
-      for (const key of ["html", "metadata", "boundaryProps"]) assert.deepEqual(actual[key], expected[key], `${route}/${read}/${key}`);
-      assert.deepEqual(after.calls, before.calls, `${route}/${read}/reads`);
+      if (route === "product/[id]") {
+        assert.deepEqual(actual.metadata, expected.metadata, "PDP identity and SEO metadata are unchanged");
+        assert.ok(after.calls.length <= before.calls.length, "exact-variant presentation adds no queries");
+      } else {
+        for (const key of ["html", "metadata", "boundaryProps"]) assert.deepEqual(actual[key], expected[key], `${route}/${read}/${key}`);
+        if (route === "compare") {
+          assert.deepEqual(after.calls.filter((call) => call.table !== "price_history"), before.calls.filter((call) => call.table !== "price_history"));
+          assert.ok(after.calls.filter((call) => call.table === "price_history").length <= before.calls.filter((call) => call.table === "price_history").length);
+        } else assert.deepEqual(after.calls, before.calls, `${route}/${read}/reads`);
+      }
     }
   }
 });
