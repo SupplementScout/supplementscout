@@ -1,5 +1,16 @@
 # SupplementScout SEO Execution Plan
 
+**28 November 2026 SEO-17 CODE COMPLETE / owner-approved v2:** exact shorter
+`seo17-whey-switching-20261128-v2`, approved at `2026-11-28T15:11:00Z`, is a
+literal SSR section below all whey offers and methodology, before FAQs. One
+existing comparison link, corporate attribution and approval date; no new
+component/query/dependency. Focused89, quick1453/full4331 PASS, 0 FAIL and three
+historical SKIP; paired local builds preserve reads/client JS/SEO and pass
+1440/390/320px QA and the existing warm-response guard. One Draft only; exact
+final SHA needs separate release approval. No merge, Preview, Production or
+business write. SEO-20 remains frozen/binding, SEO-21–33 LIVE VERIFIED, Stage3
+off and SEO-34 unstarted. [Approval and evidence](rollouts/seo17-whey-editorial-decision-notes-2026-11-28.md).
+
 **19 November 2026 SEO-33 LIVE VERIFIED:** owner-approved PR#555 squash
 `044d6a5da9abd42f720bd60223d7507f10eaf14c` equals approvede30b283c tree.
 PR/main CI,Guardian and exact Production/Vercel SUCCESS pass. Public build
@@ -684,7 +695,7 @@ Console evidence and user value.
 | SEO-14 | P1 | Launch eligible brand and retailer landing pages. | `LIVE VERIFIED` | Applied Nutrition, Per4m, BioTech USA and eBay UK are individually gated and live verified. The GYM HIGH owner defer ended on 14 October, but any new page still requires a fresh gate, route registration and the complete indexability lifecycle; no dynamic page generator exists. |
 | SEO-15 | P1 | Launch a data-backed deals and price-drops page. | `LIVE VERIFIED` | Stage 1/P0, approved Stage 2A producers, the bounded default-off canary and the automatic read-only monitor are production verified. Final ordinary scheduled run `41488694982` proves `813/813` 60-day maturity and zero writes. Owner closeout decision: `COMPLETE_WITH_STAGE3_DEFERRED`. Public Stage 3 remains disabled and not ready at `1 product / 1 candidate / 1 represented retailer` against the unchanged `12 / 30 / 4` gate; monitoring continues operationally with no backfill or automatic producer approval. |
 | SEO-16 | P1 | Launch guarded two-product comparison. | `LIVE VERIFIED` | Commit `7eec604` deployed the owner-approved lifecycle launch on 26 August 2026. Public base and pair checks passed HTTP, robots, canonical, exact-pack and delivered-price contracts; the homepage link and exactly one sitemap entry were verified. |
-| SEO-17 | P2 | Add owner-reviewed expert decision notes. | `PLANNED` | Before implementation, the owner must supply an exact, non-duplicative `/whey-protein` decision-note payload that adds value distinct from Help Me Choose, CategoryDecisionPanel, Quick Comparison, Better Value Alternatives and existing whey copy. Expert judgement must be clearly labelled and dated, verified facts retain provenance, and unsupported medical or formulation claims cannot publish. |
+| SEO-17 | P2 | Add owner-reviewed expert decision notes. | `CODE COMPLETE` | Exact v2 `/whey-protein` switching note approved at `2026-11-28T15:11:00Z`; literal SSR below offers/methodology, before FAQs, with dated editorial judgement and provenance. Local exact-copy/SEO/data-read/JS/layout/performance checks and quick/full pass. One Draft only; separate exact-final-SHA release approval, merge, deployment and public postflight remain required before LIVE VERIFIED. No unsupported medical/formulation claims or new component/query. See `docs/rollouts/seo17-whey-editorial-decision-notes-2026-11-28.md`. |
 | SEO-18 | P1 | Add the homepage self-canonical and one clean Help Me Choose sitemap entry. | `LIVE VERIFIED` | PR `#437` merged as production `75097fc49deeb1e9dfce582d7602c6b6c5b107c3`; tree equivalence, main Quality Gate `41614046140`, Vercel deployment and public homepage, Help Me Choose base/parameter and sitemap contracts all passed with no title, description, robots, behavior, schema or lifecycle-registry regression. |
 | SEO-19 | P1 | Add reciprocal Vitamins and Multivitamins contextual links. | `LIVE VERIFIED` | PR `#439` merged as production `4bb719091cc762e806e96c097a49251ff756212d`; tree equivalence, main Project Guardian `41623541134`, Quality Gate `41623540890`, Vercel deployment and public HTTP, link-placement, anchor, canonical, robots, metadata and schema checks passed. No loader, pagination, indexability, data or generic link-system regression occurred. |
 | SEO-20 | P1 | Run the PER4M title-only CTR experiment. | `IN PROGRESS` | PR `#441` deployed production `4930dd541629ef06a919abe78992e52db5c8e97e`; public smoke at `2026-11-03T11:54:34Z` proved the exact browser title `Compare PER4M Prices Across UK Retailers | SupplementScout` and frozen-field parity. Freeze the deployed title, meta, H1, body, schema, direct anchors and data presentation during measurement except for a production regression; observe at least 28 settled days, 500 page impressions and 300 brand-navigational query impressions; primary success is CTR improvement without material ranking deterioration. |
@@ -847,8 +858,10 @@ in production and its measurement clock started at `2026-11-03T11:54:34Z`.
 SEO-20 is not `LIVE VERIFIED` and cannot be evaluated until at least 28 settled
 post-deployment days, 500 page impressions and 300 brand-navigational query
 impressions have accrued.
-`SEO-17` remains `PLANNED`
-pending its exact owner-content gate. SEO-13 and SEO-14 are complete, and the 250-product
+`SEO-17` is `CODE COMPLETE` after the owner's exact v2 approval on 28 November
+at 15:11 UTC and bounded local validation. Its single Draft requires separate
+exact-final-SHA release approval; it does not replace frozen SEO-20 as the
+binding next measurement task. SEO-13 and SEO-14 are complete, and the 250-product
 multi-retailer checkpoint is independently verified complete.
 SEO-07 measurement and SEO-12 legitimate authority work are continuous evidence
 tracks, not permission to run a second implementation or send outreach email
@@ -987,6 +1000,28 @@ SEO-07 manual evidence queue is now complete:
 - Preserve the existing catalogue, merge, import and automation safety rules.
 
 ## 11. Execution evidence
+
+### 28 November 2026 - SEO-17 owner-approved decision notes CODE COMPLETE
+
+- Owner approval `2026-11-28T15:11:00Z` binds exact payload v2, corporate
+  attribution, approval date, three bold-labelled tips and one `/compare` link.
+  The unapproved v1 is not implemented. Source facts and editorial judgements
+  were checked separately against the six specified live pages on 28 November.
+- One SSR section reuses the existing whey page layout below all offers and
+  the complete methodology section, before FAQs; no new component, data read,
+  API call, dependency, content registry or cache. Existing data/SEO/affiliate
+  contracts remain unchanged.
+- Focused89, quick1453/full4331 PASS; 0 FAIL, three unchanged historical SKIP;
+  TypeScript, ESLint, production build, baseline, inventory373 and Guardian pass.
+  Paired reads2/2 cold,0/0 warm; client JS673528/673528 bytes; HTML+4112 bytes;
+  warm median67.56/71.33ms passes the unchanged guard. Local1440/390/320px QA
+  confirms no overflow and preserves controls/offers. This is not live evidence.
+- One Draft PR only, with the exact branch's Vercel deployment disabled before
+  first push. No merge/Production/public-postflight claim. The final SHA needs
+  a separate owner release decision; SEO-17 is not LIVE VERIFIED.
+- SEO-20 frozen and binding, SEO-21–33 LIVE VERIFIED, SEO-15 public Stage3 off,
+  SEO-34 unstarted; no production business or Google write, automation change
+  or Predators Gear access. [Approval, provenance and validation](rollouts/seo17-whey-editorial-decision-notes-2026-11-28.md).
 
 ### 19 November 2026 - SEO-32 production release LIVE VERIFIED
 

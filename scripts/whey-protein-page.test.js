@@ -536,6 +536,41 @@ test("buying guidance survives empty coverage without invented prices and source
   await assert.rejects(failed.page.default(), /temporarily unavailable/);
 });
 
+test("owner-approved SEO-17 v2 is exact SSR content below offers and methodology, before FAQs", () => {
+  const expected = [
+    "Is it worth switching your whey protein?",
+    "Editorial judgement · SupplementScout editorial",
+    "Editorial approval: 28 November 2026",
+    "If you already enjoy your whey protein, decide what would make switching worthwhile. Are you looking for better value, a different flavour, less sweetness or a texture that suits your usual shake?",
+    "Before buying an alternative, consider three things:",
+    "Value: Compare the delivered price and, where verified, the cost per 25 g of protein.",
+    "Personal preference: If taste or texture is your main reason for switching, consider trying a sample or a smaller pack before committing to a larger purchase.",
+    "Product details: Check the exact flavour and formulation. A familiar flavour name or similar packaging does not guarantee the same experience.",
+    "Compare your usual whey with one alternative. Ask yourself what you expect to gain from switching and whether the available information supports that expectation.",
+    "If the benefit is unclear, keeping a product you already enjoy is a perfectly reasonable choice.",
+  ].join(" ");
+
+  for (const result of [fixtureResult(), { ...categoryComparison.emptyCategoryComparisonResult(), error: false }]) {
+    const { page } = loadPage(result);
+    const html = renderToStaticMarkup(React.createElement(page.WheyProteinPageContent, { result }));
+    const blocks = [...html.matchAll(/<section\b[^>]*aria-labelledby="whey-switching-heading"[^>]*>[\s\S]*?<\/section>/g)];
+    assert.equal(blocks.length, 1);
+    const block = blocks[0][0];
+    const text = block.replace(/<\/(?:h2|p|li)>/g, " ").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    assert.equal(text, expected);
+    assert.match(block, /<h2\b[^>]*id="whey-switching-heading"[^>]*>Is it worth switching your whey protein\?<\/h2>/);
+    assert.equal((block.match(/<li>/g) || []).length, 3);
+    assert.deepEqual([...block.matchAll(/<strong>(.*?)<\/strong>/g)].map((m) => m[1]), ["Value:", "Personal preference:", "Product details:"]);
+    assert.equal((block.match(/<a\b/g) || []).length, 1);
+    assert.match(block, /<a href="\/compare"[^>]*>Compare your usual whey with one alternative<\/a>/);
+    assert.ok(html.indexOf("When value metrics are shown") < blocks[0].index);
+    assert.ok(html.indexOf("whether bigger protein packs save money after delivery") < blocks[0].index);
+    assert.ok(blocks[0].index < html.indexOf("Whey Protein comparison questions"));
+    if (result.rows.length) assert.ok(html.lastIndexOf('href="/product/', blocks[0].index) >= 0);
+    assert.doesNotMatch(block, /<script|<button|<img|<details/);
+  }
+});
+
 test("Whey has one sitemap URL and prominent internal links", () => {
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
   const home = fs.readFileSync(homePath, "utf8");

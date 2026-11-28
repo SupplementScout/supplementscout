@@ -27,12 +27,13 @@ test("current authoritative project documents pass structural guardian checks", 
 
 test("guardian blocks multiple active SEO implementations", () => {
   const docs = currentDocs();
-  const planned = guardian.parseSeoLedger(docs.seo, []).filter((row) => row.status === "PLANNED");
-  assert.ok(planned.length >= 2);
-  docs.seo = setLedgerStatus(docs.seo, planned[0].id, "IN PROGRESS");
-  docs.seo = setLedgerStatus(docs.seo, planned[1].id, "IN PROGRESS");
+  // Mutate only the fixture copy; completed work can leave fewer than two
+  // PLANNED rows without changing the multiple-implementation prohibition.
+  docs.seo = setLedgerStatus(docs.seo, "SEO-12", "IN PROGRESS");
+  docs.seo = setLedgerStatus(docs.seo, "SEO-17", "IN PROGRESS");
   const result = guardian.validateDocuments(docs, new Date("2026-08-01T12:00:00Z"));
   assert.equal(result.ok, false);
+  assert.deepEqual(result.inProgress, ["SEO-12", "SEO-17", "SEO-20"]);
   assert.match(result.errors.join("\n"), /More than one SEO task is IN PROGRESS/);
 });
 

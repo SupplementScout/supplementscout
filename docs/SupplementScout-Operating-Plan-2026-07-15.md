@@ -1,5 +1,15 @@
 # SupplementScout Operating Plan
 
+**28 November 2026 SEO-17 CODE COMPLETE / Draft only:** the owner approved exact
+whey switching payload v2 at `2026-11-28T15:11:00Z`. Its one SSR block below
+offers/methodology and before FAQs passes local exact-copy, SEO/data-read/client
+JS parity,1440/390/320px and existing performance guards; quick1453/full4331
+PASS,0 FAIL,three historical SKIP. This satisfies the former owner-content gate
+for the bounded Draft, not a release gate. Final-SHA approval, merge, deployment
+and public verification remain outstanding. SEO-20 stays frozen and the binding
+next measurement task; SEO-21–33 remain LIVE VERIFIED,Stage3 off,SEO-34 unstarted.
+No Guardian exception or global sequence change. [Approval and evidence](rollouts/seo17-whey-editorial-decision-notes-2026-11-28.md).
+
 **20 November 2026 PR560 controlled release ? SQL APPLIED / CODE RELEASE PENDING:**
 renewed exact-owner approval; fresh production269 and staging120 preflights,
 protected rehearsal and independent rollback readback PASS. Exactly one approved
@@ -3066,8 +3076,9 @@ SEO-19 is complete and `LIVE VERIFIED`.
 1. `SEO-20` is the next executable measurement task: the PER4M
    title-only experiment is live from `2026-11-03T11:54:34Z` and remains under
    its isolated measurement contract;
-2. keep `SEO-17` `PLANNED` until an exact, non-duplicative `/whey-protein`
-   owner-reviewed decision-note payload passes a separate owner review;
+2. `SEO-17` exact v2 passed owner review on 28 November at 15:11 UTC and is
+   `CODE COMPLETE` in one bounded Draft; separate exact-final-SHA release
+   approval and public verification remain required;
 3. record Search Console and GA4 evidence weekly throughout the sequence;
 4. continue authority research, but keep outbound outreach paused until the
    owner changes the current no-email decision.
@@ -5201,8 +5212,8 @@ operational evidence control.
 2. `SEO-19`: complete and `LIVE VERIFIED`.
 3. `SEO-20`: next executable and `IN PROGRESS`; the PER4M title-only experiment
    is live and frozen while the 28-settled-day and volume gates accrue.
-4. `SEO-17`: remain `PLANNED` behind its exact, non-duplicative
-   owner-reviewed `/whey-protein` note-payload gate.
+4. `SEO-17`: exact owner-approved v2 is `CODE COMPLETE` in one Draft; no release
+   or LIVE VERIFIED claim before separate final-SHA approval and public checks.
 5. Continue weekly GSC/GA4 measurement; outbound outreach remains paused.
 
 The complete definitions and interruption rules are in section 0.0.7.
@@ -5847,8 +5858,8 @@ conservative external-session signal and make no conversion claim.
 
 1. Keep SEO-18 and SEO-19 `LIVE VERIFIED`, with SEO-20 as the next executable
    task `IN PROGRESS` under its settled-day and volume gates, with only the
-   bounded SEO-21 Draft PR exception above. `SEO-17` remains
-   `PLANNED` behind its separate owner-content gate. SEO-15 and SEO-16 are
+   bounded SEO-21 Draft PR exception above. `SEO-17` exact owner-approved v2 is
+   `CODE COMPLETE` in one Draft pending separate release approval. SEO-15 and SEO-16 are
    already live verified.
 2. Continue the SEO-15 scheduled read-only evidence monitor without treating it
    as active implementation; keep public Stage 3 disabled.
