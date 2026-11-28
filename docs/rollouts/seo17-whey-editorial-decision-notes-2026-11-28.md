@@ -1,6 +1,57 @@
 # SEO-17 owner-approved whey switching notes — 28 November 2026
 
-## Authority and scope
+## Production release — LIVE VERIFIED
+
+The owner's separate 28 November instruction authorized PR#575 at exact head
+`55ee4d6aeee9caefffd578def437ff9dfad39c78`. Normal squash merge at
+**2026-11-28T17:03:57Z** produced main
+`d3549d6c61f49bdf6206b2cf443d992e0b946ac0`. Both trees are
+`adc38de65c62a6c957c68f1062200bc301f7bed9`. No admin bypass, force push,
+auto-merge or application edit was used.
+
+[Main Quality Gate](https://github.com/SupplementScout/supplementscout/actions/runs/46168470201)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/46168470149)
+are SUCCESS. The one resulting Git-source Production deployment is
+[`dpl_99KyCcN4WzWhQ6MFh4gdta1te7PU`](https://vercel.com/supplement-scout/supplementscout/99KyCcN4WzWhQ6MFh4gdta1te7PU),
+READY in the correct SupplementScout project, bound to that main SHA and the
+`www.supplementscout.co.uk` alias. No additional deployment was requested.
+
+Actual public home, whey, compare and sitemap GETs return HTTP200. The exact
+approved v2, H2, attribution, approval date, three strong labels, one comparison
+link, SSR and placement pass. Removing only the approved section restores the
+original main HTML byte for byte, including offers, controls, explanatory copy,
+links and structured data. Title, H1, description, canonical, robots and sitemap
+contracts remain intact; whey occurs once in the sitemap. Existing loaders and
+eligibility code are the approved unchanged versions.
+
+Real public Chrome responsive QA at1440/390/320px passes without document/body
+overflow or runtime exceptions. This release was accessible without Code29 or
+any WAF bypass. The existing external Critical Whey2.27kg thumbnail404/fallback
+remains unchanged. These are scoped responsive checks, not a full application
+interaction or conversion audit. Analytics and affiliate navigation were blocked.
+
+The existing public method uses one warm-up and six sequential warm curl samples
+per route, upper-middle median; DNS/connect/TLS remain separate diagnostics.
+
+| Route | Before median TTFB | Released | Existing guard limit | Result |
+| --- | ---: | ---: | ---: | --- |
+| `/` | 809.58 ms | 992.58 ms | 1,314.38 ms | PASS |
+| `/whey-protein` | 366.58 ms | 377.46 ms | 649.87 ms | PASS |
+| `/compare` | 390.56 ms | 373.87 ms | 685.84 ms | PASS |
+
+All use unchanged `after <= before * 1.5 + 100ms`. Ten declared immutable public
+JS assets retain the same paths/hashes and674,080 uncompressed bytes; only the
+deployment query tags differ. Identical immutable paths were downloaded once.
+The separate preserved local673,528-byte measurement below used its own build
+environment and is not presented as the public byte total. No speed or field-CWV
+improvement is claimed.
+
+This document/ledger closeout is a separate Draft and must not be merged under
+the already-consumed PR#575 release authorization. Earlier Draft-only limits and
+CODE COMPLETE wording below are historical. Public verification does not prove
+Google indexing; current URL-inspection evidence for the new note is UNKNOWN.
+
+## Historical implementation authority and scope
 
 The owner approved `seo17-whey-switching-20261128-v2` at
 **2026-11-28T15:11:00Z**. Approval covers the exact shorter English text,
@@ -51,7 +102,7 @@ Recheck methodology and comparison behavior before publication and when wording,
 scope, attribution or supporting contracts change. No automatic publication or
 new review scheduler is introduced.
 
-## Validation and release boundary
+## Historical local validation and release boundary
 
 **CODE COMPLETE, not LIVE VERIFIED.** Exact v2 SSR/empty-state regression and
 the existing lifecycle, controls, comparison, transparency and Guardian tests:
@@ -112,13 +163,108 @@ components, dependencies, credentials, automation, manual business workflows,
 eBay calls, membership changes, Google submissions or outreach messages.
 Predators Gear is completely excluded.
 
-## One next acquisition priority — recommendation only
+## Organic Growth Sprint01 — measurement gap, no public implementation
 
-SEO-12 already has four tailored, unsent messages in
-`docs/SEO-Retailer-Outreach-Drafts-2026-08-17.md`; creating another draft system
-would repeat completed preparation. The next acquisition task is owner review
-of one existing retailer message for a useful, factual resource/partner mention,
-then the existing pre-send accuracy check and one separately authorized manual
-send. Old contact/coverage snapshots must be rechecked before any send; no
-affiliate application, external commitment, email or new implementation occurs
-in this SEO-17 task. No link, traffic or AI-citation outcome is promised.
+The owner's 28 November instruction supersedes the former outreach
+recommendation: no email, contact form, DM, backlink request, affiliate
+application, paid service or new outreach draft is permitted in this sprint.
+SEO-07 and SEO-12 remain evidence tracks; no SEO-34, binding-sequence change or
+Guardian exception is introduced.
+
+### Available business evidence
+
+The newest successful scheduled run45296054570 (24 November) is deduplicated
+and has no artifact. The newest actual report remains
+[run45260145822](https://github.com/SupplementScout/supplementscout/actions/runs/45260145822),
+artifact14860351046, generated **2026-11-23T20:31:17.093Z**. Its retained archive
+matches SHA256 `1cf11d7e01bff855e31c475ccabf5f0451c21d2dae5b7c5a4437c51283cd7927`;
+the reused JSON matches
+`a846f4b37cb064416f17af6806535e30cdfc34c0e91b228be93be872d47ab2f8`.
+Previous [run43933467205](https://github.com/SupplementScout/supplementscout/actions/runs/43933467205),
+artifact14259172592, generated16November18:53:05UTC, has archive digest
+`cf9930fc1dbb8df406adb3bce0b8ff076579e129f6814279c21afe1b83ec9d32`, verified.
+No Google API or new workflow was called; local existing Google credentials,
+property and site configuration are unavailable.
+
+| Evidence | Latest retained window | Comparable previous window |
+| --- | --- | --- |
+| Final-activity GSC | 16–21Nov,6 days:10 clicks/2,091 impressions,CTR0.478%,avg position40.32 | 9–14Nov,6 days:21/2,205,CTR0.952%,avg position32.77 |
+| GA4 Organic Search | 16–22Nov,7 days:7 users/49 sessions/208 views/5 retailer-offer-click events | 9–15Nov,7 days:13/79/424/3 |
+| GA4 AI Assistant channel | 16–22Nov:5 users/5 sessions/11 views | 9–15Nov:6/6/6 |
+
+The requested GSC windows were16–22 and9–15November. Each report labels
+FINAL_AND_ALL_DIFFER_WITHOUT_METADATA;22/15November respectively have all-state
+activity but no final rows. They are excluded, never zero-filled or called
+complete seven-day GSC evidence. The late refreshed historical9–15November
+record below includes the later-final15November, so it must not be silently
+substituted into this six-day comparison.
+
+An existing validated historical complete28-day GSC record,19October–15November,
+has **74 clicks/9,661 impressions**, avg position32.88; its complete7-day9–15Nov
+record has21/2,496. This is reused from the completed
+[SEO-26 demand pack](content-growth-sprint-6-2026-11-17/search-demand.json), with
+its four original run/file hashes, not relabelled as today's last28 days.
+The separate fixed UX window15October–11November contains19 search events,
+5 result-selection events,76 product-view events,20 retailer-offer clicks and
+1 completed-comparison event. Event counts are not unique people, funnel rates,
+transactions or evidence for the28November releases.
+
+Current complete7/28-day acquisition windows, current GA4 landing-page/funnel/
+returning-user breakdowns and affiliate transactions/revenue are UNAVAILABLE.
+Weekly channel rows sum to58 all-site sessions/231 views in16–22Nov; those are
+separate from49 organic sessions/208 views. Channel users must not be added to
+obtain unique site users. Consented GA4 and testing-filter evidence do not prove
+that every reported visit is external. No sale or commission is inferred.
+
+Business Hub Mentions/Discovery/Clicks7D/28D are **AI_INSIGHTS_UNAVAILABLE** in
+this session. The owner's published profile is not rebuilt or changed. The
+GA4 AI Assistant label supplies limited channel evidence, not verified provider,
+Business Hub, citation, endorsement or external-customer counts. No public AI
+queries, artificial mentions or clicks were generated.
+
+### Five bounded opportunities and deduplication
+
+Metrics below are returned page rows for final16–21November activity. Query and
+page tables reach their100-row caps and page-query pairs reach250; anonymized or
+unreturned rows are UNKNOWN, not zero. `/whey-protein` is absent from the latest
+capped page rows, although the earlier9–15November snapshot returned124/3; that
+absence cannot establish a current zero or a cause. No PER4M experiment result
+is evaluated or changed.
+
+| Existing page / intent | Observed impressions/clicks; avg position | Current evidence and customer value | Action / prior work |
+| --- | --- | --- | --- |
+| `/magnesium`: tablets/supplements and buying prices | 333/0;66.86 | Live title/H1 already target tablets/supplements;42 products and known-delivery cards. No demonstrated snippet or query-page mismatch. | First measurement candidate; no health advice or prophylactic metadata edit. |
+| `/mass-gainer`: mass gainer and cheap buying intent | 141/0;56.29 | Live16-product/63-fresh-offer comparison, delivery/verification limits and direct links to existing under£40 and mass-vs-whey guides. | Paired measurement candidate; SEO-25/26 already provide these guides, so no duplicate guide/link implementation. |
+| `/creatine`: buying and comparison | 82/0;35.32 | Delivered comparisons,verified cost/5g,under£20 and existing delivery/pack guides. | Preserve recently completed SEO-32 and gather a settled post-change window. |
+| `/pre-workout`: UK buying/caffeine-free comparison | 46/0;55.26 | Current comparison and confirmed caffeine-free path, existing under£30/caffeine-free guides. | Reuse existing answers; no second filter,guide or unsupported stimulant claim. |
+| `/`: platform/comparison discovery | 143/5;5.14 | Existing home already links protein-under£30 and cost/25g guides, addressing the checked route to those resources. | SEO-28 is complete; no duplicate CTA or homepage rewrite. |
+
+Returned examples are kept distinct: manufacturer brand `applied nutrition`
+21/0 at37.62 and frozen `per4m` page-query22/0 at14.41; non-brand category
+`magnesium tablets`48/0 at64.96; commercial `cheap mass gainer`10/0 at46;
+product-specific `bulk pure whey protein`9/0 at17.67; informational/comparison
+question about sites including shipping in protein cost18/0 at1.17 on home.
+These examples are descriptive, may overlap intent labels and are not added to
+site totals or used to infer CTR causality. Page-query absence is not proof
+that Google never serves another page.
+
+No sufficiently supported, high-value public implementation is selected.
+Low positions and a small, capped sample do not prove that another title,
+paragraph or link will solve acquisition. Existing completed mechanisms already
+serve the checked needs, and the newest report predates Search Sprints01/02 and
+SEO-17. Any future static copy/link candidate would still need a concrete gap,
+zero added reads, no owner-content/policy conflict and its normal gates; risk
+and implementation effort are not scored with invented precision.
+
+### One selected measurement action and one next priority
+
+Reuse the **next already-generated ordinary Growth Analytics report** for
+`/magnesium` and `/mass-gainer` non-brand category/commercial buying queries.
+Verify artifact digest, final-day completeness, caps, page-query alignment and
+existing guide paths before deciding on one bounded change. Primary metric:
+relevant organic clicks in observed non-brand query-page rows, explicitly
+qualified by coverage. Secondary: impressions,CTR,aggregate position and,
+where available,consented product-view/retailer-click events. Baselines above
+remain dated and separate; no growth,conversion or AI-citation uplift is claimed.
+No new report, scheduler, credentials, analytics event or manual dispatch is
+created. Until those measurements exist, public Growth implementation is0.
