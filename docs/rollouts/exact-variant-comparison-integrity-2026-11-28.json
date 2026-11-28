@@ -344,5 +344,288 @@
       "No business dispatch/import/eBay API/Google submission/automation/credentials/EPN changes"
     ]
   },
-  "localEvidenceRoot": "tmp/exact-variant-comparison-integrity-2026-11-28/"
+  "localEvidenceRoot": "tmp/exact-variant-comparison-integrity-2026-11-28/",
+  "releaseBlockerResolution": {
+    "date": "2026-11-28",
+    "verifiedAt": "2026-11-28T21:37:56.227Z",
+    "status": "LOCAL_VALIDATED_DRAFT_ONLY",
+    "PR": "https://github.com/SupplementScout/supplementscout/pull/577",
+    "reviewedPreviousHead": "a339f96c55be8f85d391e2142a058e133858e7ad",
+    "scope": "Only the three independently reported release blockers; no merge or deployment authorized.",
+    "regressions": {
+      "unitMetrics": {
+        "before": "Product-price ordered A:30+10 and B:32+0 gave a32 hero/CTA but40-based unit metrics.",
+        "after": "All six existing verified unit calculators reuse cheapestDeliveredPrice from the existing best-offer resolver.",
+        "renderedSyntheticProof": {
+          "heroGBP": 32,
+          "bestOfferId": "12",
+          "perServingGBP": 1.6,
+          "perKgGBP": 64,
+          "per25gProteinGBP": 1.6,
+          "per5gCreatineGBP": 1.6
+        }
+      },
+      "compactedHistory": {
+        "before": "Production compaction erased nutritionVariant.id, so confirmed history failed its identity guard.",
+        "after": "Resolved offers retain only {id}; referenceVariant and the remaining nutrition/pack payload stay compacted. Identity and immutable-series/current-anchor guards unchanged.",
+        "runtimePath": "Real getTwoProductComparison loader -> normalization -> fact attachment -> compaction -> selectTwoProducts -> getTwoProductPriceHistory -> actual async compare page render.",
+        "renderedSyntheticProof": {
+          "lowGBP": 22.99,
+          "observations": 2,
+          "otherRetailerLowRejectedGBP": 4.99
+        },
+        "reads": "One existing products page and one existing batch history read in the synthetic production-loader fixture. No query source changes.",
+        "wording": "Current best retailer confirmed series; explicitly not a historical minimum across all retailers."
+      },
+      "deliveryScope": {
+        "before": "Selected-variant completeness incorrectly claimed every displayed offer had known delivery.",
+        "after": "Hero retains selectedOffers completeness; retailer-section statement uses sortedOffers completeness; card context remains exact selected offer.",
+        "renderedSyntheticProof": "Selected known32/35 retains lowest-delivered hero and Save3; separately displayed unknown-delivery pack prevents the all-displayed-complete claim."
+      }
+    },
+    "negativeCases": [
+      "unknown delivery never zero",
+      "unverified nutrition",
+      "sole confirmed default variant",
+      "missing/conflicting compact variant ID",
+      "unresolved identity",
+      "missing current history anchor",
+      "unproven or missing immutable identity series",
+      "current observation price mismatch"
+    ],
+    "redProof": {
+      "artifact": "blockers-red-confirmed.json",
+      "tests": 5,
+      "pass": 2,
+      "fail": 3,
+      "scope": "Tests added before app fixes; each reported regression reproduced on the previous head."
+    },
+    "validation": {
+      "blockers-focused-final": {
+        "status": 0,
+        "tests": 165,
+        "pass": 165,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "completedAt": "2026-11-28T21:17:08.870Z"
+      },
+      "blockers-quick": {
+        "status": 0,
+        "tests": 1456,
+        "pass": 1453,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 3,
+        "completedAt": "2026-11-28T21:21:38.743Z"
+      },
+      "blockers-full": {
+        "status": 0,
+        "tests": 4355,
+        "pass": 4352,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 3,
+        "completedAt": "2026-11-28T21:34:35.531Z"
+      }
+    },
+    "inventory": {
+      "count": 373,
+      "sealChanged": false,
+      "existingTestFilesExtended": 2,
+      "newTestCases": 5
+    },
+    "parity": {
+      "at": "2026-11-28T21:35:27.863Z",
+      "scope": "Paired local production builds; unchanged retained inputs, no live catalogue fetches; not field CWV",
+      "rows": [
+        {
+          "slug": "bulk-zma-810mg",
+          "reads": [
+            6,
+            6
+          ],
+          "identicalQueryKeys": true,
+          "clientJSBytes": [
+            681392,
+            681392
+          ],
+          "clientJSDelta": 0,
+          "HTMLBytes": [
+            42032,
+            42032
+          ],
+          "HTMLDelta": 0,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "darkstims-pump-v2-stim-free-pre-workout-520g",
+          "reads": [
+            8,
+            8
+          ],
+          "identicalQueryKeys": true,
+          "clientJSBytes": [
+            681392,
+            681392
+          ],
+          "clientJSDelta": 0,
+          "HTMLBytes": [
+            45505,
+            45505
+          ],
+          "HTMLDelta": 0,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "optimum-nutrition-gold-standard-whey-2-27kg",
+          "reads": [
+            6,
+            6
+          ],
+          "identicalQueryKeys": true,
+          "clientJSBytes": [
+            681392,
+            681392
+          ],
+          "clientJSDelta": 0,
+          "HTMLBytes": [
+            99954,
+            99870
+          ],
+          "HTMLDelta": -84,
+          "medianWarmMs": [
+            73.55090000000007,
+            172.29740000000038
+          ],
+          "thresholdMs": 210.3263500000001,
+          "performanceGuard": "PASS"
+        },
+        {
+          "slug": "animal-isolate-loaded-whey-protein-2-3kg",
+          "reads": [
+            6,
+            6
+          ],
+          "identicalQueryKeys": true,
+          "clientJSBytes": [
+            681392,
+            681392
+          ],
+          "clientJSDelta": 0,
+          "HTMLBytes": [
+            49995,
+            49995
+          ],
+          "HTMLDelta": 0,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "bulk-pure-whey-protein-powder-450g",
+          "reads": [
+            6,
+            6
+          ],
+          "identicalQueryKeys": true,
+          "clientJSBytes": [
+            681392,
+            681392
+          ],
+          "clientJSDelta": 0,
+          "HTMLBytes": [
+            44103,
+            44103
+          ],
+          "HTMLDelta": 0,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "applied-nutrition-abe-ultimate-pre-workout-315g",
+          "reads": [
+            6,
+            6
+          ],
+          "identicalQueryKeys": true,
+          "clientJSBytes": [
+            681392,
+            681392
+          ],
+          "clientJSDelta": 0,
+          "HTMLBytes": [
+            127847,
+            127763
+          ],
+          "HTMLDelta": -84,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "myprotein-clear-whey-protein-isolate",
+          "reads": [
+            7,
+            7
+          ],
+          "identicalQueryKeys": true,
+          "clientJSBytes": [
+            681392,
+            681392
+          ],
+          "clientJSDelta": 0,
+          "HTMLBytes": [
+            61875,
+            61875
+          ],
+          "HTMLDelta": 0,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        }
+      ]
+    },
+    "browser": {
+      "artifact": "browser-blockers.json",
+      "layouts": 3,
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "chipChanges": 3,
+      "additionalReads": 0,
+      "runtimeExceptions": 0,
+      "HTTPerrors": 0,
+      "analytics": "blocked",
+      "affiliateNavigation": false
+    },
+    "integration": "NOT_REQUIRED: no SQL, schema, transaction or migration changes.",
+    "CI": "Exact final pushed head must pass existing PR Quality Gate and Project Guardian; consult PR checks for final remote results.",
+    "preserved": "Original evidence above is retained as historical pre-review validation; this section supersedes it for the three release blockers. PR576, SEO20 freeze, SEO17/21-33, Stage3off, Predators Gear, automations, credentials, membership, EPN, mappings and production data remain untouched."
+  }
 }

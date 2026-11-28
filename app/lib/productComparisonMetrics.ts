@@ -321,7 +321,7 @@ export const PRODUCT_COMPARISON_METRIC_REGISTRY: readonly MetricDefinition[] = [
     direction: "INFORMATION_ONLY",
     resolve: (row, context) => historyValue(context.history[row.id] || null),
     explanation:
-      "Lowest recorded delivered total for current offers of the selected exact variant; history periods may differ.",
+      "Lowest recorded delivered total in the current best retailer's confirmed history series for the selected exact variant; not a historical minimum across all retailers. History periods may differ.",
   },
   {
     key: "protein_per_serving",

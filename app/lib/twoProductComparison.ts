@@ -274,7 +274,11 @@ function compactTwoProductComparison(
 ) {
   const compactOffer = (offer: TwoProductComparisonRow["offers"][number]) => ({
     ...offer,
-    nutritionVariant: null,
+    // History still verifies the offer's resolved identity after compaction.
+    // Nutrition and pack payloads have already been resolved into row metrics.
+    nutritionVariant: offer.variantResolution === "resolved" && offer.nutritionVariant?.id !== undefined
+      ? { id: offer.nutritionVariant.id }
+      : null,
   });
 
   return {

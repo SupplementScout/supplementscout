@@ -382,6 +382,9 @@ export default async function ProductPage({
   const deliveryComparisonComplete = hasCompleteDeliveredPriceComparison(
     selectedOffers
   );
+  const displayedDeliveryComparisonComplete = hasCompleteDeliveredPriceComparison(
+    sortedOffers
+  );
   const cheapestDeliveredPrice = cheapestOffer
     ? knownDeliveredPrice(cheapestOffer)
     : null;
@@ -404,11 +407,6 @@ export default async function ProductPage({
       shippingCost: cheapestDeliveredPrice.shippingCost }, (history || []) as HomepageHistoryRecord[]);
   }
 
-  const cheapestMetricOffer =
-    selectedOffers.find((offer) => knownDeliveredPrice(offer) !== null) || null;
-  const cheapestValidDeliveredPrice = cheapestMetricOffer
-    ? knownDeliveredPrice(cheapestMetricOffer)
-    : null;
   const cheapestVariantLabel = cheapestOffer
     ? getOfferVariantLabel(cheapestOffer)
     : null;
@@ -417,29 +415,29 @@ export default async function ProductPage({
     selectedVariant
   );
   const verifiedPricePerServing = getVerifiedPricePerServing(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     effectiveMetrics.serving_count_verified
   );
   const verifiedPricePerUnit = getVerifiedPricePerUnit(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     product.unit_count,
     product.unit_type,
     effectiveMetrics.unit_pricing_verified
   );
   const verifiedPricePerKg = getVerifiedPricePerKg(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     effectiveMetrics.net_weight_g,
     effectiveMetrics.product_format,
     effectiveMetrics.unit_pricing_verified
   );
   const verifiedPricePerLitre = getVerifiedPricePerLitre(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     product.net_volume_ml,
     effectiveMetrics.product_format,
     effectiveMetrics.unit_pricing_verified
   );
   const verifiedCostPer25gProtein = getVerifiedCostPer25gProtein(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     effectiveMetrics.serving_count_verified,
     effectiveMetrics.protein_per_serving_g,
     effectiveMetrics.unit_pricing_verified,
@@ -449,7 +447,7 @@ export default async function ProductPage({
     effectiveMetrics.product_format
   );
   const verifiedCostPer5gCreatine = getVerifiedCostPer5gCreatine(
-    cheapestValidDeliveredPrice,
+    cheapestDeliveredPrice,
     effectiveMetrics.serving_count_verified,
     effectiveMetrics.creatine_per_serving_g,
     effectiveMetrics.unit_pricing_verified,
@@ -841,7 +839,7 @@ export default async function ProductPage({
                   <p className="mt-2 text-sm leading-6 text-gray-600">
                     {sortedOffers.length} fresh in-stock offer{sortedOffers.length === 1 ? "" : "s"} from{" "}
                     {retailerOfferGroups.length} retailer{retailerOfferGroups.length === 1 ? "" : "s"}.{" "}
-                    {deliveryComparisonComplete
+                    {displayedDeliveryComparisonComplete
                       ? "Every displayed offer has a known delivered total."
                       : "Offers with unknown delivery are marked and are not treated as confirmed cheapest delivered."}
                   </p>

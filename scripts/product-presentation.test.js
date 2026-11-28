@@ -926,6 +926,72 @@ function purchasePanel(html) {
   return html.split('data-product-purchase="true"')[1]?.split('data-product-details="true"')[0] || "";
 }
 
+function deliveredRankingFixture() {
+  return {
+    facts: false,
+    productOverrides: { name: "Fixture powder 500g", brand: "Fixture", category: "Protein",
+      net_weight_g: 500, serving_count_verified: 20, serving_size_g: 25,
+      protein_per_serving_g: 25, creatine_per_serving_g: 5,
+      nutrition_verified: true, unit_pricing_verified: true },
+    variantOverrides: { display_name: "Vanilla / 500g", flavour_label: "Vanilla", size_value: 500, is_default: true },
+    // The actual offers query orders by product price, not delivered total.
+    offerOverrides: { price: 30, shipping_cost: 10 },
+    extraOffers: [{ id: "12", retailer_product_id: "102", product_variant_id: "1672", retailer_id: "20",
+      price: 32, shipping_cost: 0, in_stock: true, last_checked_at: new Date().toISOString(),
+      retailer: { id: "20", name: "Retailer B", slug: "retailer-b" }, url: "https://retailer.example/b" }],
+  };
+}
+
+test("rendered PDP unit metrics and hero reuse the same cheapest delivered exact offer", async () => {
+  const result = await renderProductPage(deliveredRankingFixture());
+  const panel = purchasePanel(result.html);
+  assert.match(panel, /£32\.00/);
+  assert.match(panel, /\/go\/12\?source=product_best_offer/);
+  assert.doesNotMatch(panel, /\/go\/11\?source=product_best_offer/);
+  const text = result.html.replace(/<[^>]+>/g, "");
+  for (const value of ["£1.60 per serving", "£64.00 per kg", "£1.60 per 25 g protein", "£1.60 per 5 g creatine"]) {
+    assert.ok(text.includes(value), value);
+  }
+  assert.doesNotMatch(text, /£2\.00 per serving|£80\.00 per kg|£2\.00 per 25 g protein|£2\.00 per 5 g creatine/);
+  assert.deepEqual(result.reads, ["products", "products", "offers", "product_variants", "retailer_products", "price_history"]);
+});
+
+test("rendered PDP metrics preserve unknown delivery, verified nutrition and a sole variant", async () => {
+  const input = deliveredRankingFixture();
+  input.variantId = null; // The sole confirmed default remains usable.
+  input.offerOverrides.shipping_cost = null;
+  const known = await renderProductPage(input);
+  assert.match(purchasePanel(known.html), /£32\.00/);
+  assert.match(known.html.replace(/<[^>]+>/g, ""), /£64\.00 per kg/);
+  input.extraOffers[0].shipping_cost = null;
+  const unknown = await renderProductPage(input);
+  assert.doesNotMatch(unknown.html.replace(/<[^>]+>/g, ""), /£[0-9.]+ per (?:serving|kg|25 g protein|5 g creatine)/);
+  input.extraOffers[0].shipping_cost = 0;
+  input.productOverrides.nutrition_verified = false;
+  const unverified = await renderProductPage(input);
+  assert.match(purchasePanel(unverified.html), /£32\.00/);
+  assert.doesNotMatch(unverified.html, /Verified cost per 25 g protein|Verified cost per 5 g creatine/);
+});
+
+test("rendered delivery completeness describes all displayed variants without hiding exact savings", async () => {
+  const input = deliveredRankingFixture();
+  input.offerOverrides = { price: 35, shipping_cost: 0 };
+  input.extraVariants = [{ id: "999", product_id: "215", display_name: "Chocolate / 1kg", flavour_label: "Chocolate",
+    size_value: 1000, size_unit: "g", pack_count: 1, product_format: "powder", is_active: true }];
+  input.extraOffers.push({ id: "13", retailer_product_id: "103", product_variant_id: "999", retailer_id: "30",
+    price: 50, shipping_cost: null, in_stock: true, last_checked_at: new Date().toISOString(),
+    retailer: { id: "30", name: "Retailer C", slug: "retailer-c" }, url: "https://retailer.example/c" });
+  const result = await renderProductPage(input);
+  assert.match(purchasePanel(result.html), /£32\.00/);
+  assert.match(purchasePanel(result.html), /Lowest delivered price/);
+  assert.match(result.html, /Save £3\.00/);
+  assert.match(result.html, /Chocolate \/ 1kg/);
+  assert.doesNotMatch(result.html, /Every displayed offer has a known delivered total/);
+  assert.match(result.html, /Offers with unknown delivery are marked/);
+  input.extraOffers[1].shipping_cost = 0;
+  assert.match((await renderProductPage(input)).html, /Every displayed offer has a known delivered total/);
+});
+
 test("ON canonical 2.27kg never silently substitutes 450g or advertises the £62.94 difference", async () => {
   const result = await renderProductPage(onIntegrityFixture());
   assert.match(result.html, /<h1[^>]*>Optimum Nutrition Gold Standard 100% Whey 2\.27kg<\/h1>/);
