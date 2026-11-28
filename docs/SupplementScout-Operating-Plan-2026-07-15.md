@@ -1,6 +1,19 @@
 # SupplementScout Operating Plan
 
-**28 November 2026 SEO-17 CODE COMPLETE / Draft only:** the owner approved exact
+**28 November 2026 SEO-17 LIVE VERIFIED / Organic Growth measurement gap:**
+owner-approved PR#575 released exact head55ee4d6a as squashd3549d6c at17:03:57UTC,
+with identical tree. Main CI and sole Production deployment99KyCcN4WzWhQ6MFh4gdta1te7PU
+READY pass; actual public exact-copy/SSR/SEO/sitemap,1440/390/320px,original
+offer/control/link and existing performance guards pass. This evidence closeout
+is a separate unmerged Draft, not another production release. Latest complete
+current7/28-day growth windows and post-28Nov change evidence are unavailable;
+existing five-page review finds no justified new public implementation.
+Reuse the next ordinary existing report for magnesium/mass-gainer non-brand
+buying queries. No new report dispatch,outreach,SEO task or infrastructure.
+SEO-20 stays frozen/binding,SEO-21–33 LIVE VERIFIED,Stage3 off,SEO-34 unstarted.
+[Release and growth decision](rollouts/seo17-whey-editorial-decision-notes-2026-11-28.md).
+
+**Historical 28 November 2026 SEO-17 CODE COMPLETE / Draft only:** the owner approved exact
 whey switching payload v2 at `2026-11-28T15:11:00Z`. Its one SSR block below
 offers/methodology and before FAQs passes local exact-copy, SEO/data-read/client
 JS parity,1440/390/320px and existing performance guards; quick1453/full4331
@@ -3076,9 +3089,9 @@ SEO-19 is complete and `LIVE VERIFIED`.
 1. `SEO-20` is the next executable measurement task: the PER4M
    title-only experiment is live from `2026-11-03T11:54:34Z` and remains under
    its isolated measurement contract;
-2. `SEO-17` exact v2 passed owner review on 28 November at 15:11 UTC and is
-   `CODE COMPLETE` in one bounded Draft; separate exact-final-SHA release
-   approval and public verification remain required;
+2. `SEO-17` exact v2 is `LIVE VERIFIED` after separately approved PR#575
+   release and actual production verification on28November; its evidence
+   closeout remains an unmerged Draft;
 3. record Search Console and GA4 evidence weekly throughout the sequence;
 4. continue authority research, but keep outbound outreach paused until the
    owner changes the current no-email decision.
@@ -5212,8 +5225,8 @@ operational evidence control.
 2. `SEO-19`: complete and `LIVE VERIFIED`.
 3. `SEO-20`: next executable and `IN PROGRESS`; the PER4M title-only experiment
    is live and frozen while the 28-settled-day and volume gates accrue.
-4. `SEO-17`: exact owner-approved v2 is `CODE COMPLETE` in one Draft; no release
-   or LIVE VERIFIED claim before separate final-SHA approval and public checks.
+4. `SEO-17`: exact owner-approved v2 is `LIVE VERIFIED` after separately
+   approved release and public checks; evidence closeout remains Draft.
 5. Continue weekly GSC/GA4 measurement; outbound outreach remains paused.
 
 The complete definitions and interruption rules are in section 0.0.7.
@@ -5859,7 +5872,7 @@ conservative external-session signal and make no conversion claim.
 1. Keep SEO-18 and SEO-19 `LIVE VERIFIED`, with SEO-20 as the next executable
    task `IN PROGRESS` under its settled-day and volume gates, with only the
    bounded SEO-21 Draft PR exception above. `SEO-17` exact owner-approved v2 is
-   `CODE COMPLETE` in one Draft pending separate release approval. SEO-15 and SEO-16 are
+   `LIVE VERIFIED` after separately approved release; evidence closeout is Draft. SEO-15 and SEO-16 are
    already live verified.
 2. Continue the SEO-15 scheduled read-only evidence monitor without treating it
    as active implementation; keep public Stage 3 disabled.
