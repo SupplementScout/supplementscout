@@ -467,6 +467,58 @@ export function WheyProteinPageContent({
         </div>
       </section>
 
+      <section
+        aria-labelledby="whey-switching-heading"
+        className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14"
+      >
+        <div className="max-w-3xl">
+          <h2 id="whey-switching-heading" className="text-2xl font-bold">
+            Is it worth switching your whey protein?
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-zinc-600">
+            Editorial judgement · SupplementScout editorial
+          </p>
+          <p className="mt-1 text-sm leading-6 text-zinc-600">
+            Editorial approval: 28 November 2026
+          </p>
+          <p className="mt-4 leading-7 text-zinc-700">
+            If you already enjoy your whey protein, decide what would make
+            switching worthwhile. Are you looking for better value, a different
+            flavour, less sweetness or a texture that suits your usual shake?
+          </p>
+          <p className="mt-3 leading-7 text-zinc-700">
+            Before buying an alternative, consider three things:
+          </p>
+          <ul className="mt-3 list-disc space-y-3 pl-5 leading-7 text-zinc-700">
+            <li>
+              <strong>Value:</strong> Compare the delivered price and, where
+              verified, the cost per 25 g of protein.
+            </li>
+            <li>
+              <strong>Personal preference:</strong> If taste or texture is your
+              main reason for switching, consider trying a sample or a smaller
+              pack before committing to a larger purchase.
+            </li>
+            <li>
+              <strong>Product details:</strong> Check the exact flavour and
+              formulation. A familiar flavour name or similar packaging does not
+              guarantee the same experience.
+            </li>
+          </ul>
+          <p className="mt-3 leading-7 text-zinc-700">
+            <Link href="/compare" className="font-semibold underline">
+              Compare your usual whey with one alternative
+            </Link>
+            . Ask yourself what you expect to gain from switching and whether
+            the available information supports that expectation.
+          </p>
+          <p className="mt-3 leading-7 text-zinc-700">
+            If the benefit is unclear, keeping a product you already enjoy is a
+            perfectly reasonable choice.
+          </p>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <h2 className="text-2xl font-bold">Whey Protein comparison questions</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
