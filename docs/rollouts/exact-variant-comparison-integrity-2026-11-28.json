@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "status": "LOCAL_VALIDATED_DRAFT_ONLY",
+  "authority": "Owner Exact Variant Comparison Integrity instruction; commit/push and one Draft PR authorized; exact final SHA approval required before merge/deployment",
+  "baseMain": "d3549d6c61f49bdf6206b2cf443d992e0b946ac0",
+  "branch": "fix/exact-variant-comparison-integrity-20261128",
+  "confirmedLiveIncident": {
+    "productId": 7,
+    "smallPackDeliveredGBP": 32,
+    "otherPackDeliveredGBP": 94.94,
+    "falseSavingGBP": 62.94,
+    "source": "tmp/organic-product-growth-2026-11-28/live-five-pages.json"
+  },
+  "scope": {
+    "confirmedAffectedProductIds": [
+      7
+    ],
+    "reviewedProducts": [
+      1350,
+      1275,
+      7,
+      1223,
+      1225
+    ],
+    "representativeControls": [
+      215,
+      1470
+    ],
+    "catalogueWideAffectedCount": null,
+    "changes": [
+      "Same confirmed canonical variant and identified distinct retailers required before presenting direct savings; complete delivery, stock and freshness guards retained.",
+      "Interactive cards receive bounded per-offer comparison context and recompute badges/savings/selected prices/CTA without API reads.",
+      "Trusted canonical default/sole variant scopes the main purchase presentation. Explicit malformed/unknown variants fail closed; known conflicting packs cannot silently become the main price.",
+      "Existing getEffectiveNutritionMetrics safeguards remain unchanged. Better Value Alternatives scopes its current reference to the selected exact variant without changing ranking.",
+      "The existing anchored immutable-series history guard is reused by PDP and two-product comparison. Current offer mappings alone never authenticate legacy records.",
+      "Canonical titles/H1/slugs/robots/sitemap/indexability and Product/AggregateOffer guards retained. Existing reviewed Clear Whey family presentation retained."
+    ]
+  },
+  "architecture": {
+    "comparisonHelper": "app/lib/productOfferGroups.ts: request-local exact-variant/retailer grouping is necessary because retailer-only groups mix variants; no second comparison system or catalogue scan",
+    "historyHelper": "app/lib/homepageComparisonDetails.ts: buildOfferPriceHistory extracts the existing guard; buildHomepageHistory remains a compatibility wrapper",
+    "newDependencies": 0,
+    "newCatalogueQueries": 0,
+    "newRequestPathAPIs": 0,
+    "migrations": 0
+  },
+  "onAfter": {
+    "default": "Canonical default has no fresh offer; primary price unavailable instead of substituting 450g. Existing other-variant choices remain accessible.",
+    "explicitSelections": [
+      {
+        "variantId": "4566",
+        "status": 200,
+        "expectedDeliveredGBP": 32,
+        "hasSelectedCTA": true,
+        "noFalseSaving": true
+      },
+      {
+        "variantId": "4565",
+        "status": 200,
+        "expectedDeliveredGBP": 98,
+        "hasSelectedCTA": true,
+        "noFalseSaving": true
+      },
+      {
+        "variantId": "712",
+        "status": 200,
+        "expectedDeliveredGBP": 94.94,
+        "hasSelectedCTA": true,
+        "noFalseSaving": true
+      },
+      {
+        "variantId": "999",
+        "status": 200,
+        "expectedDeliveredGBP": null,
+        "hasSelectedCTA": false,
+        "noFalseSaving": true
+      }
+    ],
+    "history": "No supported current-anchor identity series in retained legacy inputs: lowest/trend unavailable. Positive provenance behavior verified with synthetic regression inputs."
+  },
+  "verification": {
+    "baseline": {
+      "fullPass": 4331,
+      "quickPass": 1453,
+      "fail": 0,
+      "historicalSkip": 3,
+      "inventory": 373,
+      "source": "Retained same-tree SEO17 gates, plus actual baseline production build and GET/HEAD readback in this task"
+    },
+    "focused": {
+      "tests": 160,
+      "pass": 160,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "quick": {
+      "tests": 1456,
+      "pass": 1453,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 3
+    },
+    "full": {
+      "tests": 4350,
+      "pass": 4347,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 3
+    },
+    "fullIncludes": [
+      "ESLint",
+      "TypeScript",
+      "production build",
+      "migration baseline",
+      "sealed inventory",
+      "deterministic tests"
+    ],
+    "browser": {
+      "layouts": 21,
+      "widths": [
+        1440,
+        390,
+        320
+      ],
+      "interactions": 3,
+      "additionalChipReads": [
+        0,
+        0,
+        0
+      ],
+      "runtimeExceptions": 0,
+      "HTTPErrorCount": 0,
+      "screenshotsVisuallyReviewed": [
+        1440,
+        390
+      ],
+      "analytics": "blocked and nonessential consent rejected",
+      "affiliateClicks": 0
+    },
+    "performance": {
+      "scope": "Local production builds with retained GET/HEAD inputs, not field CWV",
+      "result": [
+        {
+          "slug": "bulk-zma-810mg",
+          "reads": [
+            6,
+            6
+          ],
+          "noAdditionalQueries": true,
+          "clientJSBytes": [
+            680767,
+            681392
+          ],
+          "clientJSDelta": 625,
+          "HTMLBytes": [
+            40674,
+            42032
+          ],
+          "HTMLDelta": 1358,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "darkstims-pump-v2-stim-free-pre-workout-520g",
+          "reads": [
+            8,
+            8
+          ],
+          "noAdditionalQueries": true,
+          "clientJSBytes": [
+            680767,
+            681392
+          ],
+          "clientJSDelta": 625,
+          "HTMLBytes": [
+            41798,
+            45505
+          ],
+          "HTMLDelta": 3707,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "optimum-nutrition-gold-standard-whey-2-27kg",
+          "reads": [
+            7,
+            6
+          ],
+          "noAdditionalQueries": true,
+          "clientJSBytes": [
+            680767,
+            681392
+          ],
+          "clientJSDelta": 625,
+          "HTMLBytes": [
+            95999,
+            99954
+          ],
+          "HTMLDelta": 3955,
+          "medianWarmMs": [
+            94.8699000000006,
+            76.75780000000009
+          ],
+          "thresholdMs": 242.3048500000009,
+          "performanceGuard": "PASS"
+        },
+        {
+          "slug": "animal-isolate-loaded-whey-protein-2-3kg",
+          "reads": [
+            6,
+            6
+          ],
+          "noAdditionalQueries": true,
+          "clientJSBytes": [
+            680767,
+            681392
+          ],
+          "clientJSDelta": 625,
+          "HTMLBytes": [
+            41663,
+            49995
+          ],
+          "HTMLDelta": 8332,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "bulk-pure-whey-protein-powder-450g",
+          "reads": [
+            6,
+            6
+          ],
+          "noAdditionalQueries": true,
+          "clientJSBytes": [
+            680767,
+            681392
+          ],
+          "clientJSDelta": 625,
+          "HTMLBytes": [
+            41359,
+            44103
+          ],
+          "HTMLDelta": 2744,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "applied-nutrition-abe-ultimate-pre-workout-315g",
+          "reads": [
+            7,
+            6
+          ],
+          "noAdditionalQueries": true,
+          "clientJSBytes": [
+            680767,
+            681392
+          ],
+          "clientJSDelta": 625,
+          "HTMLBytes": [
+            134707,
+            127847
+          ],
+          "HTMLDelta": -6860,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        },
+        {
+          "slug": "myprotein-clear-whey-protein-isolate",
+          "reads": [
+            7,
+            7
+          ],
+          "noAdditionalQueries": true,
+          "clientJSBytes": [
+            680767,
+            681392
+          ],
+          "clientJSDelta": 625,
+          "HTMLBytes": [
+            59108,
+            61875
+          ],
+          "HTMLDelta": 2767,
+          "medianWarmMs": [
+            null,
+            null
+          ],
+          "thresholdMs": null,
+          "performanceGuard": "NOT_MEASURED"
+        }
+      ]
+    },
+    "sourceContinuity": {
+      "checkedAt": "2026-11-28T20:22:53.417Z",
+      "comparedMappingRows": 76,
+      "differences": [],
+      "scope": "Additional canonical fields read via existing GET/HEAD harness; all overlapping retained fields must agree"
+    },
+    "integration": "NOT_REQUIRED: presentation/read-only reader changes, no SQL/schema/transaction changes",
+    "CI": "Required on the exact Draft PR head; refer to GitHub checks for final results"
+  },
+  "limitations": [
+    "Only ON has a confirmed live incident in the five-card evidence; no catalogue-wide affected count claimed.",
+    "Missing fresh offers, missing exact nutrition and unproven legacy history are not repaired by presentation changes.",
+    "History is anchored to the current eligible offer and its immutable identity series, not an all-retailer all-time low.",
+    "Performance measurements are local production-build replay, not field CWV.",
+    "ON indexing discrepancy has no established causal relationship with this change."
+  ],
+  "releaseSafety": {
+    "mergeAuthorized": false,
+    "previewDeploymentAuthorized": false,
+    "productionDeploymentAuthorized": false,
+    "vercelExactBranchDisabled": true,
+    "rootDirectoryEvidence": "Existing owner confirmation of ./ from27Nov; current Vercel project/team identity verified by read-only API.",
+    "protected": [
+      "SEO20 absolute freeze",
+      "SEO17 and SEO21-33 preserved",
+      "SEO15Stage3off",
+      "PredatorsGear untouched",
+      "PR576 untouched",
+      "No product/variant/nutrition/offer/mapping/history writes",
+      "No business dispatch/import/eBay API/Google submission/automation/credentials/EPN changes"
+    ]
+  },
+  "localEvidenceRoot": "tmp/exact-variant-comparison-integrity-2026-11-28/"
+}

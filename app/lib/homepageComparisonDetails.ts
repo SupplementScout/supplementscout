@@ -72,12 +72,14 @@ export type HomepageHistoryRecord = {
   checked_at: string; evidence_status: string | null; currency: string | null; in_stock: boolean | null; anomaly_flags: string[] | null;
 };
 
-export function buildHomepageHistory(row: DealsRow, records: HomepageHistoryRecord[]) {
-  const offer = row.bestOffer;
+export function buildOfferPriceHistory(
+  offer: Pick<DealsRow["bestOffer"], "id" | "lastCheckedAt" | "productPrice" | "shippingCost">,
+  records: HomepageHistoryRecord[]
+) {
   const valid = records.filter((record) => {
     const delivered = getDeliveredPrice(record);
     return String(record.offer_id) === offer.id &&
-      record.identity_series_id !== null && record.evidence_status === "proven" && record.currency === "GBP" && record.in_stock === true &&
+      /^[1-9][0-9]*$/.test(String(record.identity_series_id)) && record.evidence_status === "proven" && record.currency === "GBP" && record.in_stock === true &&
       Array.isArray(record.anomaly_flags) && record.anomaly_flags.length === 0 &&
       Number.isFinite(Date.parse(record.checked_at)) && Date.parse(record.checked_at) <= Date.parse(offer.lastCheckedAt) &&
       delivered !== null && Math.abs(delivered.totalPrice - Number(record.total_price)) < 0.005;
@@ -95,4 +97,8 @@ export function buildHomepageHistory(row: DealsRow, records: HomepageHistoryReco
   }
   // Actual observation dates, not an invented 90-day series or an interpolated drop.
   return [...daily.values()].sort((a, b) => a.time - b.time).map(({ date, price }) => ({ date, price }));
+}
+
+export function buildHomepageHistory(row: DealsRow, records: HomepageHistoryRecord[]) {
+  return buildOfferPriceHistory(row.bestOffer, records);
 }

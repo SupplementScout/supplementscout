@@ -108,7 +108,7 @@ test("standard ABE buying context requires the exact owner-reviewed product iden
 
 // Exercise the actual async page and its existing offer/fact renderers. These
 // fixtures are synthetic regression inputs, never production price evidence.
-async function renderProductPage({ productOverrides = {}, variantId = "1672", variantOverrides = {}, extraVariants = [], extraOffers = [], enrichmentOverrides = {}, offerOverrides = {}, empty = false, failure = false, facts = true, reviewedFacts } = {}) {
+async function renderProductPage({ productOverrides = {}, variantId = "1672", variantOverrides = {}, extraVariants = [], extraOffers = [], enrichmentOverrides = {}, offerOverrides = {}, empty = false, failure = false, facts = true, reviewedFacts, history = [] } = {}) {
   const base = product({ id: "215", slug: "applied-nutrition-abe-ultimate-pre-workout-315g", name: "Applied Nutrition ABE Ultimate Pre-Workout 315g", brand: "Applied Nutrition", category: "Pre Workout", product_format: "powder", net_weight_g: 315, is_active: true, merged_into_product_id: null, image: null, unit_pricing_verified: false, ...productOverrides });
   const variant = { id: "1672", product_id: "215", display_name: "Baddy Berry / 315g", flavour_label: "Baddy Berry", size_value: 315, size_unit: "g", pack_count: 1, product_format: "powder", is_default: false, is_active: true, nutrition_override: {}, ...variantOverrides };
   const offer = { id: "11", retailer_product_id: "101", product_variant_id: "1672", retailer_id: "10", price: 17, shipping_cost: 4, in_stock: true, last_checked_at: new Date().toISOString(), url: "https://retailer.example/abe", retailer: { id: "10", name: "Fixture retailer", slug: "fixture", logo: null, website: "https://retailer.example" }, ...offerOverrides };
@@ -118,8 +118,8 @@ async function renderProductPage({ productOverrides = {}, variantId = "1672", va
   const client = { from(table) {
     reads.push(table);
     const filters = {};
-    const query = { select() { return this; }, eq(key, value) { filters[key] = value; return this; }, in() { return this; }, order() { return this; }, maybeSingle() { return Promise.resolve({ data: base, error: null }); }, then(resolve, reject) {
-      const data = table === "offers" ? (empty || failure ? [] : pageOffers) : table === "product_variants" ? variants.filter(v => filters.id === undefined || String(v.id) === String(filters.id)) : table === "retailer_products" ? pageOffers.map(o => ({ id: o.retailer_product_id, product_variant: { ...variants.find(v => String(v.id) === String(o.product_variant_id)), ...enrichmentOverrides } })) : [];
+    const query = { select() { return this; }, eq(key, value) { filters[key] = value; return this; }, in() { return this; }, lte() { return this; }, limit() { return this; }, order() { return this; }, maybeSingle() { return Promise.resolve({ data: base, error: null }); }, then(resolve, reject) {
+      const data = table === "offers" ? (empty || failure ? [] : pageOffers) : table === "product_variants" ? variants.filter(v => filters.id === undefined || String(v.id) === String(filters.id)) : table === "price_history" ? history : table === "retailer_products" ? pageOffers.map(o => ({ id: o.retailer_product_id, product_variant: { ...variants.find(v => String(v.id) === String(o.product_variant_id)), ...enrichmentOverrides } })) : [];
       return Promise.resolve({ data: failure && table !== "products" ? null : data, error: failure ? { message: "Fixture source failure" } : null }).then(resolve, reject);
     } }; return query;
   } };
@@ -134,10 +134,10 @@ async function renderProductPage({ productOverrides = {}, variantId = "1672", va
       if (name.endsWith("/supabaseAdmin")) return { supabaseAdmin: client };
       if (name.endsWith("/betterValueAlternatives")) return { getBetterValueAlternatives: async () => ({ basis: null, rows: [] }) };
       if (name.endsWith("/reviewedPreWorkoutFacts.server")) return { loadAppliedPreWorkoutFacts: async () => reviewedFacts ?? (facts ? new Map([["1672", { productId: "215", productVariantId: "1672", caffeineFreeConfirmed: false, facts: [{ key: "caffeine", informationState: "present_with_amount", amountPerServingMg: 200, servingSizeValue: 10.5, servingSizeUnit: "g", servingBasisText: "Fixture exact-variant serving of 10.5 g", ingredientForm: null, ingredientRatio: null, sourceKinds: ["manufacturer_source"] }] }]]) : new Map()) };
-      if (name.endsWith("/PriceHistoryChart") || name.endsWith("/SaveToMySupplementsButton")) return { __esModule: true, default: () => null };
+      if (name.endsWith("/SaveToMySupplementsButton")) return { __esModule: true, default: () => null };
       if (name === "next/navigation") return { notFound() { throw new Error("404"); }, permanentRedirect() { throw new Error("redirect"); } };
       if (name === "next/image") return { __esModule: true, default: () => null };
-      if (name === "next/link") return { __esModule: true, default: ({ href, children, ...props }) => React.createElement("a", { ...props, href: typeof href === "string" ? href : href.pathname + "?" + new URLSearchParams(href.query) }, children) };
+      if (name === "next/link") return { __esModule: true, default: ({ href, children, prefetch, ...props }) => React.createElement("a", { ...props, href: typeof href === "string" ? href : href.pathname + "?" + new URLSearchParams(href.query) }, children) };
       if (name.startsWith(".")) {
         const candidate = path.resolve(path.dirname(filename), name);
         for (const ext of [".ts", ".tsx"]) if (fs.existsSync(candidate + ext)) return compile(candidate + ext);
@@ -148,7 +148,7 @@ async function renderProductPage({ productOverrides = {}, variantId = "1672", va
     return mod.exports;
   }
   const page = compile(path.join(process.cwd(), "app/product/[id]/page.tsx"));
-  const props = { params: Promise.resolve({ id: base.slug }), searchParams: Promise.resolve({ variant: variantId }) };
+  const props = { params: Promise.resolve({ id: base.slug }), searchParams: Promise.resolve(variantId == null ? {} : { variant: variantId }) };
   const metadata = await page.generateMetadata(props);
   return { html: renderToStaticMarkup(await page.default(props)), metadata, reads };
 }
@@ -706,8 +706,8 @@ test("PDP derives facts and scoped offers from the requested selected variant", 
     "utf8"
   );
 
-  assert.match(source, /requestedVariant[\s\S]+offer\.product_variant_id[\s\S]+requestedVariant\.id/);
-  assert.match(source, /const selectedVariant = requestedVariant \|\|/);
+  assert.match(source, /selectedOffers[\s\S]+getResolvedOfferVariantId\(offer\) === String\(selectedVariant\.id\)/);
+  assert.match(source, /const selectedVariant = requestedVariantValue === undefined && packMismatch/);
   assert.match(source, /getEffectiveNutritionMetrics\(\s*product,\s*selectedVariant\s*\)/);
   assert.match(source, /selectedVariantPresentation\(product, effectiveMetrics\)/);
   assert.match(source, /buildProductKeyFacts\(selectedPresentation, selectedVariant\)/);
@@ -897,8 +897,101 @@ test("product page validates and scopes the exact requested pre-workout variant"
     "utf8"
   );
   assert.match(pageSource, /\^\[1-9\]\[0-9\]\*\$/);
-  assert.match(pageSource, /productVariants\.find\(\(variant\) => String\(variant\.id\) === requestedVariantId\)/);
-  assert.match(pageSource, /String\(offer\.product_variant_id\) === String\(requestedVariant\.id\)/);
+  assert.match(pageSource, /selectProductPageVariant\(product\.id, allProductOffers, productVariants/);
+  assert.match(pageSource, /getResolvedOfferVariantId\(offer\) === String\(selectedVariant\.id\)/);
   assert.match(pageSource, /href=\{`\/product\/\$\{product\.slug \|\| product\.id\}\?variant=/);
   assert.match(pageSource, /No reviewed ingredient facts are available for this exact/);
+});
+
+function onIntegrityFixture(overrides = {}) {
+  return {
+    productOverrides: { id: "7", slug: "optimum-nutrition-gold-standard-whey-2-27kg",
+      name: "Optimum Nutrition Gold Standard 100% Whey 2.27kg", brand: "Optimum Nutrition",
+      category: "Whey Protein", net_weight_g: 2270, serving_count_verified: 71,
+      serving_size_g: 32, protein_per_serving_g: 24, nutrition_verified: true, unit_pricing_verified: true },
+    variantId: null, facts: false,
+    variantOverrides: { id: "4566", product_id: "7", display_name: "Delicious Strawberry / 450g",
+      flavour_label: "Delicious Strawberry", size_value: 450, is_default: false },
+    offerOverrides: { product_variant_id: "4566", price: 32, shipping_cost: 0 },
+    extraVariants: [{ id: "712", product_id: "7", display_name: "Chocolate / 2kg", flavour_label: "Chocolate",
+      size_value: 2000, size_unit: "g", pack_count: 1, product_format: "powder", is_active: true, is_default: false, nutrition_override: {} }],
+    extraOffers: [{ id: "12", retailer_product_id: "102", product_variant_id: "712", retailer_id: "20",
+      price: 89.95, shipping_cost: 4.99, in_stock: true, last_checked_at: new Date().toISOString(),
+      retailer: { id: "20", name: "Second fixture retailer", slug: "second" }, url: "https://retailer.example/2kg" }],
+    ...overrides,
+  };
+}
+
+function purchasePanel(html) {
+  return html.split('data-product-purchase="true"')[1]?.split('data-product-details="true"')[0] || "";
+}
+
+test("ON canonical 2.27kg never silently substitutes 450g or advertises the £62.94 difference", async () => {
+  const result = await renderProductPage(onIntegrityFixture());
+  assert.match(result.html, /<h1[^>]*>Optimum Nutrition Gold Standard 100% Whey 2\.27kg<\/h1>/);
+  assert.match(purchasePanel(result.html), /Choose a variant|Price unavailable/);
+  assert.doesNotMatch(purchasePanel(result.html), /£32\.00|product_best_offer/);
+  assert.doesNotMatch(result.html, /Save £62\.94/);
+  assert.match(result.html, /\?variant=4566/);
+  assert.match(result.html, /\?variant=712/);
+});
+
+test("explicit 450g selection binds price, CTA, metrics and summary without inheriting the 2.27kg facts", async () => {
+  const result = await renderProductPage(onIntegrityFixture({ variantId: "4566" }));
+  assert.match(purchasePanel(result.html), /Delicious Strawberry \/ 450g/);
+  assert.match(purchasePanel(result.html), /£32\.00/);
+  assert.match(purchasePanel(result.html), /\/go\/11\?source=product_best_offer/);
+  assert.match(purchasePanel(result.html).replace(/<[^>]+>/g, ""), /1 in-stock offer from 1 retailer/);
+  assert.doesNotMatch(result.html.match(/<h2[^>]*>Product summary<\/h2>([\s\S]*?)<\/section>/)[1], /2\.27kg/);
+  assert.doesNotMatch(purchasePanel(result.html), /71 servings|24 g protein/);
+  assert.doesNotMatch(result.html, /"@type":"Product"/);
+  assert.match(result.html, /History for the selected variant: Delicious Strawberry \/ 450g/);
+});
+
+test("missing, foreign, inactive or malformed requested variant never falls back to a cheaper pack", async () => {
+  for (const variantId of ["999", "0", "-1", "4566x", "", " 4566"]) {
+    const result = await renderProductPage(onIntegrityFixture({ variantId }));
+    assert.match(purchasePanel(result.html), /requested variant could not be confirmed/);
+    assert.doesNotMatch(purchasePanel(result.html), /product_best_offer|£32\.00|£94\.94/);
+  }
+  for (const patch of [{ is_active: false }, { product_id: "999" }]) {
+    const input = onIntegrityFixture({ variantId: "4566" });
+    input.variantOverrides = { ...input.variantOverrides, ...patch };
+    const result = await renderProductPage(input);
+    assert.doesNotMatch(purchasePanel(result.html), /product_best_offer|£32\.00/);
+  }
+});
+
+test("a stale exact selected offer is not replaced by another fresh variant", async () => {
+  const result = await renderProductPage(onIntegrityFixture({ variantId: "4566",
+    offerOverrides: { product_variant_id: "4566", price: 32, shipping_cost: 0, last_checked_at: "2000-01-01T00:00:00Z" } }));
+  assert.match(purchasePanel(result.html), /Price unavailable/);
+  assert.doesNotMatch(purchasePanel(result.html), /£32\.00|£94\.94|product_best_offer/);
+});
+
+test("single-variant default retains its current price and cannot silently change a verified canonical pack", async () => {
+  const one = onIntegrityFixture({ extraVariants: [], extraOffers: [] });
+  one.productOverrides.net_weight_g = 450;
+  assert.match(purchasePanel((await renderProductPage(one)).html), /£32\.00/);
+  one.productOverrides.net_weight_g = 2270;
+  assert.doesNotMatch(purchasePanel((await renderProductPage(one)).html), /£32\.00|product_best_offer/);
+  one.productOverrides.unit_pricing_verified = false;
+  assert.doesNotMatch(purchasePanel((await renderProductPage(one)).html), /£32\.00|product_best_offer/);
+});
+
+test("PDP history reuses the proven current-anchor contract and excludes other variant series and legacy records", async () => {
+  const checked = new Date().toISOString();
+  const record = { offer_id: "11", identity_series_id: "450", price: 32, shipping_cost: 0,
+    total_price: 32, checked_at: checked, evidence_status: "proven", currency: "GBP", in_stock: true, anomaly_flags: [] };
+  const previous = { ...record, price: 35, total_price: 35, checked_at: new Date(Date.parse(checked) - 86400000).toISOString() };
+  const input = onIntegrityFixture({ variantId: "4566", offerOverrides: { product_variant_id: "4566", price: 32, shipping_cost: 0, last_checked_at: checked },
+    history: [record, previous, { ...previous, identity_series_id: "2000", price: 94.94, total_price: 94.94 },
+      { ...previous, identity_series_id: "2270", price: 98, total_price: 98 }] });
+  const proven = await renderProductPage(input);
+  assert.match(proven.html, /£3\.00 lower/);
+  assert.doesNotMatch(proven.html, /£62\.94 lower|£66\.00 lower/);
+  input.history = [previous];
+  assert.match((await renderProductPage(input)).html, /More records needed/);
+  input.history = [{ ...record, identity_series_id: null, evidence_status: null }];
+  assert.match((await renderProductPage(input)).html, /More records needed/);
 });

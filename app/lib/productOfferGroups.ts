@@ -4,6 +4,8 @@ export type OfferScalar = number | string | null;
 
 export type ProductOfferVariant = {
   id: number | string;
+  product_id?: number | string;
+  is_active?: boolean;
   variant_key: string | null;
   display_name: string | null;
   flavour_label: string | null;
@@ -92,8 +94,6 @@ function offerSizeLabel(offer: ProductOffer) {
 export function getOfferVariantLabel(offer: ProductOffer) {
   const variant = offer.product_variant;
 
-  if (variant?.is_default === true) return null;
-
   const displayName = trimmed(variant?.display_name);
   if (displayName && displayName.toLowerCase() !== "default") {
     return displayName;
@@ -108,6 +108,116 @@ export function getOfferVariantLabel(offer: ProductOffer) {
   const optionLabel = [optionFlavour, optionSize].filter(Boolean).join(" / ");
 
   return optionLabel || null;
+}
+
+function canonicalId(value: unknown) {
+  if (typeof value === "number" && (!Number.isSafeInteger(value) || value <= 0)) return null;
+  if (typeof value !== "number" && typeof value !== "string") return null;
+  const id = String(value);
+  return /^[1-9][0-9]*$/.test(id) ? id : null;
+}
+
+// The existing retailer-product FK enrichment resolves the canonical variant.
+// A name, weight or bare offer-side ID is not an identity confirmation.
+export function getResolvedOfferVariantId(offer: ProductOffer) {
+  const id = canonicalId(offer.product_variant_id);
+  const variant = offer.product_variant;
+  return id && canonicalId(variant?.id) === id && variant?.is_active === true &&
+    canonicalId(variant.product_id) ? id : null;
+}
+
+export function selectProductPageVariant(
+  productId: string | number,
+  offers: ProductOffer[],
+  variants: ProductOfferVariant[],
+  requestedVariant: string | null
+) {
+  if (!canonicalId(productId)) return null;
+  const candidates = new Map<string, ProductOfferVariant>();
+  for (const variant of [...offers.flatMap((offer) =>
+    getResolvedOfferVariantId(offer) && offer.product_variant ? [offer.product_variant] : []
+  ), ...variants]) {
+    const id = canonicalId(variant.id);
+    if (id && variant.is_active === true && canonicalId(variant.product_id) === canonicalId(productId)) {
+      candidates.set(id, variant);
+    }
+  }
+  if (requestedVariant !== null) return candidates.get(requestedVariant) || null;
+  const defaults = [...candidates.values()].filter((variant) => variant.is_default === true);
+  return defaults.length === 1 ? defaults[0] :
+    defaults.length === 0 && candidates.size === 1 ? [...candidates.values()][0] : null;
+}
+
+export type ProductOfferComparison = {
+  variantId: string;
+  retailerId: string;
+  checkedAt: string;
+  oldestCheckedAt: string;
+  lowestDeliveredTotal: number | null;
+  nextDeliveredTotal: number | null;
+  deliveryComparisonComplete: boolean;
+};
+
+// One request-local pass groups already-loaded eligible offers by exact variant
+// and retailer. Cards receive only the small contexts for their own offer IDs.
+export function buildProductOfferComparisons(offers: ProductOffer[], now = new Date()) {
+  const variants = new Map<string, ProductOffer[]>();
+  for (const offer of offers) {
+    const id = getResolvedOfferVariantId(offer);
+    const retailerId = canonicalId(offer.retailer_id);
+    if (!id || !retailerId || canonicalId(offer.retailer?.id) !== retailerId ||
+        offer.in_stock !== true || !isOfferFresh(offer.last_checked_at, now)) continue;
+    const group = variants.get(id) || [];
+    group.push(offer);
+    variants.set(id, group);
+  }
+  const comparisons: Record<string, ProductOfferComparison> = {};
+  for (const [variantId, group] of variants) {
+    const identities = new Set(group.map(({ product_variant: variant }) => JSON.stringify([
+      String(variant!.product_id), variant!.variant_key,
+      variant!.flavour_label?.trim().toLowerCase() || null,
+      variant!.size_value == null ? null : Number(variant!.size_value),
+      variant!.size_unit?.trim().toLowerCase() || null,
+      variant!.pack_count == null ? null : Number(variant!.pack_count),
+      variant!.product_format?.trim().toLowerCase() || null,
+    ])));
+    if (identities.size !== 1) continue;
+    const totals = new Map<string, number>();
+    const complete = group.every((offer) => getOfferDeliveredTotal(offer) !== null);
+    const oldestCheckedAt = group.reduce((oldest, offer) =>
+      Date.parse(offer.last_checked_at!) < Date.parse(oldest) ? offer.last_checked_at! : oldest,
+    group[0].last_checked_at!);
+    for (const offer of group) {
+      const total = getOfferDeliveredTotal(offer);
+      const retailerId = String(offer.retailer_id);
+      if (total !== null) totals.set(retailerId, Math.min(totals.get(retailerId) ?? Infinity, total));
+    }
+    const ranked = [...totals].sort((a, b) => a[1] - b[1]);
+    for (const offer of group) {
+      const retailerId = String(offer.retailer_id);
+      comparisons[String(offer.id)] = {
+        variantId, retailerId, checkedAt: offer.last_checked_at!, oldestCheckedAt,
+        lowestDeliveredTotal: ranked[0]?.[1] ?? null,
+        nextDeliveredTotal: ranked.find(([id]) => id !== retailerId)?.[1] ?? null,
+        deliveryComparisonComplete: complete,
+      };
+    }
+  }
+  return comparisons;
+}
+
+export function getSelectedOfferComparison(
+  offer: ProductOffer,
+  comparisons: Record<string, ProductOfferComparison>,
+  now = new Date()
+) {
+  const comparison = comparisons[String(offer.id)];
+  return comparison && comparison.variantId === getResolvedOfferVariantId(offer) &&
+    comparison.retailerId === canonicalId(offer.retailer_id) &&
+    comparison.retailerId === canonicalId(offer.retailer?.id) &&
+    comparison.checkedAt === offer.last_checked_at && offer.in_stock === true &&
+    isOfferFresh(comparison.oldestCheckedAt, now) && isOfferFresh(offer.last_checked_at, now)
+    ? comparison : null;
 }
 
 export function getOfferDeliveredTotal(offer: ProductOffer) {

@@ -5,10 +5,12 @@ import {
   getGroupOfferDisplayLabels,
   getOfferDeliveredTotal,
   getOfferVariantLabel,
+  getSelectedOfferComparison,
   productOfferHref,
   selectGroupOffer,
   type ProductOffer,
   type ProductOfferGroup,
+  type ProductOfferComparison,
 } from "../lib/productOfferGroups";
 import { formatCurrency, getKnownProductPrice } from "../lib/pricing";
 import { sendAnalyticsEvent } from "../lib/analytics";
@@ -48,16 +50,12 @@ export default function RetailerOfferCard({
   group,
   product,
   position,
-  isBestDeliveredPrice = false,
-  nextComparableDeliveredTotal = null,
-  deliveryComparisonComplete = false,
+  comparisons = {},
 }: {
   group: ProductOfferGroup;
   product: ProductAnalyticsContext;
   position: number;
-  isBestDeliveredPrice?: boolean;
-  nextComparableDeliveredTotal?: number | null;
-  deliveryComparisonComplete?: boolean;
+  comparisons?: Record<string, ProductOfferComparison>;
 }) {
   const [selectedOfferId, setSelectedOfferId] = useState(
     String(group.offers[0]?.id || "")
@@ -72,16 +70,18 @@ export default function RetailerOfferCard({
     ? displayLabels.get(String(selectedOffer.id)) || null
     : getOfferVariantLabel(selectedOffer);
   const selectedDeliveredTotal = getOfferDeliveredTotal(selectedOffer);
+  const comparison = getSelectedOfferComparison(selectedOffer, comparisons);
+  const deliveryComparisonComplete = comparison?.deliveryComparisonComplete === true;
   const selectedIsBestDeliveredPrice =
-    isBestDeliveredPrice &&
+    comparison !== null &&
     selectedDeliveredTotal !== null &&
-    group.lowestDeliveredTotal !== null &&
-    Math.abs(selectedDeliveredTotal - group.lowestDeliveredTotal) < 0.005;
+    comparison.lowestDeliveredTotal !== null &&
+    Math.abs(selectedDeliveredTotal - comparison.lowestDeliveredTotal) < 0.005;
   const deliveredSavings = selectedIsBestDeliveredPrice
     ? deliveryComparisonComplete
       ? calculateDeliveredSavings(
           selectedDeliveredTotal,
-          nextComparableDeliveredTotal
+          comparison?.nextDeliveredTotal ?? null
         )
       : null
     : null;
@@ -193,15 +193,12 @@ export default function RetailerOfferCard({
               Selected: {selectedVariantLabel}
             </p>
           )}
-          {group.lowestProductPrice !== null && (
-            <p>Lowest product price: {formatCurrency(group.lowestProductPrice)}</p>
+          {getKnownProductPrice(selectedOffer.price) !== null && (
+            <p>Selected product price: {formatProductPrice(selectedOffer.price)}</p>
           )}
-          {group.lowestDeliveredTotal !== null && (
+          {selectedDeliveredTotal !== null && (
             <p>
-              {deliveryComparisonComplete
-                ? "Lowest delivered price"
-                : "Lowest known delivered price"}
-              : {formatCurrency(group.lowestDeliveredTotal)}
+              Selected delivered total: {formatCurrency(selectedDeliveredTotal)}
             </p>
           )}
           {selectedOffer.last_checked_at && (

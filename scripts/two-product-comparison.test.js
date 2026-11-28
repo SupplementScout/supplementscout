@@ -104,6 +104,9 @@ function loadComparison(overrides = {}) {
       resolveCategoryComparisonVariants: async (products) => products,
     },
     "./nutritionMetrics": nutritionMetrics,
+    "./homepageComparisonDetails": compileModule(path.join(root, "app/lib/homepageComparisonDetails.ts"), {
+      "./nutritionMetrics": nutritionMetrics, "./pricing": pricing,
+    }),
     "./pricing": pricing,
     "./reviewedPreWorkoutFacts.server": {
       loadAppliedPreWorkoutFacts: async () => new Map(),
@@ -606,6 +609,32 @@ test("price history summary ignores invalid values and reports the comparable pe
     lastRecordedAt: "2026-08-03T10:00:00.000Z",
     recordCount: 2,
   });
+});
+
+test("comparison history requires the same current proven identity anchor and one existing read", async () => {
+  const base = loadComparison();
+  const [row] = base.normalizeTwoProductComparison([product(1, [offer(10)])], { now: NOW }).rows;
+  const current = row.bestOffer;
+  assert.ok(current && row.exactVariantId);
+  const anchor = { offer_id: current.id, identity_series_id: "7", price: current.productPrice,
+    shipping_cost: current.shippingCost, total_price: current.deliveredPrice.totalPrice,
+    checked_at: current.lastCheckedAt, evidence_status: "proven", currency: "GBP", in_stock: true, anomaly_flags: [] };
+  const previous = { ...anchor, checked_at: "2026-08-25T11:00:00.000Z", price: 22, total_price: 25.99 };
+  let records = [anchor, previous, { ...previous, identity_series_id: "8", price: 1, total_price: 4.99 }];
+  let reads = 0;
+  const query = { select() { return this; }, in() { return this; }, order() { return this; },
+    then(resolve, reject) { return Promise.resolve({ data: records, error: null }).then(resolve, reject); } };
+  const comparison = loadComparison({ "./supabase": { supabase: { from(table) {
+    assert.equal(table, "price_history"); reads++; return query;
+  } } } });
+  const proven = await comparison.getTwoProductPriceHistory([row]);
+  assert.equal(reads, 1);
+  assert.equal(proven[row.id].lowestDeliveredPrice, 23.99);
+  assert.equal(proven[row.id].recordCount, 2);
+  records = [previous];
+  assert.equal((await comparison.getTwoProductPriceHistory([row]))[row.id], null);
+  records = [{ ...anchor, evidence_status: null, identity_series_id: null }];
+  assert.equal((await comparison.getTwoProductPriceHistory([row]))[row.id], null);
 });
 
 test("search and product pages expose secondary compare entry points without bypassing tracked offers", () => {
