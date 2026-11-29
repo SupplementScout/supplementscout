@@ -30,13 +30,13 @@ function projectRow(row, selection, table) {
     for (const raw of parts) {
         const part = raw.trim();
         if (part === '*') {
-            const virtual = { products: ['offers'], offers: ['retailer'], retailer_products: ['product_variant'] }[table] || [];
+            const virtual = { products: ['offers', 'retailer_products'], offers: ['retailer'], retailer_products: ['product_variant'] }[table] || [];
             for (const [key, value] of Object.entries(row))
                 if (!virtual.includes(key))
                     result[key] = value;
         }
         else if (part.includes('(')) {
-            const name = part.slice(0, part.indexOf('(')).split(':')[0].trim();
+            const name = part.slice(0, part.indexOf('(')).split(':')[0].split('!')[0].trim();
             const nested = part.slice(part.indexOf('(') + 1, part.lastIndexOf(')'));
             const value = row[name];
             result[name] = Array.isArray(value) ? value.map(v => projectRow(v, nested)) : value ? projectRow(value, nested) : null;
@@ -64,6 +64,8 @@ function fixture(count = 120, category = 'Pre Workout', variantsPerProduct = 3) 
                 history.push({ offer_id: o.id, total_price: o.total_price, checked_at: new Date(Date.now() - d * 86400000).toISOString() });
         }
     }
+    for (const product of data.products)
+        product.retailer_products = retailerProducts.filter(row => String(row.product_variant?.product_id) === String(product.id));
     data.candidates.forEach((c, i) => c.id = i + 1);
     return { ...data, retailerProducts, offers, history };
 }
@@ -76,12 +78,26 @@ function loadPage(data, route, { ref = null, profile = false, warmHub = true } =
                 assert.ok(['products', 'offers', 'product_variants', 'retailer_products', 'nutrition_candidates', 'price_history'].includes(table));
                 const shape = { table }, conditions = [];
                 let page = null, order = null, single = false;
-                const b = { select: (columns, options) => { shape.select = [columns, options]; return b; }, eq: (k, v) => { conditions.push(['eq', k, v]); return b; }, is: (k, v) => { conditions.push(['eq', k, v]); return b; }, in: (k, v) => { conditions.push(['in', k, v]); return b; }, lte: (k, v) => { conditions.push(['lte', k, v]); return b; }, limit: n => { page = [0, n - 1]; return b; }, ilike: (k, v) => { conditions.push(['ilike', k, v]); return b; }, order: (k, v) => { order = [k, v]; return b; }, range: (a, z) => { page = [a, z]; return b; }, maybeSingle: () => { single = true; return b; }, then(resolve, reject) {
+                const b = { select: (columns, options) => { shape.select = [columns, options]; return b; }, eq: (k, v) => { conditions.push(['eq', k, v]); return b; }, is: (k, v) => { conditions.push(['eq', k, v]); return b; }, or: expression => { conditions.push(['or', null, expression]); return b; }, in: (k, v) => { conditions.push(['in', k, v]); return b; }, lte: (k, v) => { conditions.push(['lte', k, v]); return b; }, limit: n => { page = [0, n - 1]; return b; }, ilike: (k, v) => { conditions.push(['ilike', k, v]); return b; }, order: (k, v) => { order = [k, v]; return b; }, range: (a, z) => { page = [a, z]; return b; }, maybeSingle: () => { single = true; return b; }, then(resolve, reject) {
                         const key = JSON.stringify({ shape, conditions, page, order, single });
                         if (!wires.has(key)) {
                             let rows = ({ products: data.products, offers: data.offers, product_variants: data.variants, retailer_products: data.retailerProducts, nutrition_candidates: data.candidates, price_history: data.history })[table];
                             for (const [op, k, v] of conditions) {
+                                if (op === 'or') {
+                                    // The vegan loader's existing contains predicates; no network reads.
+                                    const terms = v.split(',').map(term => {
+                                        const match = /^([a-z_]+)\.ilike\.%([^%]+)%$/.exec(term);
+                                        assert.ok(match, 'unsupported fixture OR predicate');
+                                        return [match[1], match[2].toLowerCase()];
+                                    });
+                                    rows = rows.filter(row => terms.some(([field, text]) => String(row[field] || '').toLowerCase().includes(text)));
+                                    continue;
+                                }
                                 const ids = op === 'in' ? new Set(v.map(String)) : null;
+                                if (op === 'in' && k === 'retailer_products.id') {
+                                    rows = rows.map(row => ({ ...row, retailer_products: (row.retailer_products || []).filter(mapping => ids.has(String(mapping.id))) }));
+                                    continue;
+                                }
                                 rows = rows.filter(r => op === 'in' ? ids.has(String(r[k])) : op === 'lte' ? String(r[k]) <= String(v) : op === 'ilike' ? String(r[k]).toLowerCase() === String(v).toLowerCase() : v === null ? r[k] === null : String(r[k]) === String(v));
                             }
                             const count = rows.length;

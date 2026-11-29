@@ -527,7 +527,10 @@ test("a variant read error preserves the comparison but never produces inferred 
     mocks: {
       "server-only": {},
       "./supabaseAdmin": { supabaseAdmin: {
-        from: () => ({ select: () => ({ in: async () => ({ data: null, error: { message: "read failed" } }) }) }),
+        from: () => ({ select: () => ({
+          in() { return this; },
+          then(resolve) { return Promise.resolve({ data: null, error: { message: "read failed" } }).then(resolve); },
+        }) }),
       } },
     },
   });

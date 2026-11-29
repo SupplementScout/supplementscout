@@ -8,6 +8,8 @@ import {
 } from "./categoryComparison";
 import { resolveCategoryComparisonVariants } from "./categoryComparisonVariants";
 import { getEffectiveNutritionMetrics } from "./nutritionMetrics";
+import { comparisonProductHref, confirmedComparisonVariantId } from "./comparisonProductLinks";
+import { evaluateProteinTaxonomy } from "./proteinTaxonomy";
 import { supabase } from "./supabase";
 
 const BETTER_VALUE_PAGE_SIZE = 200;
@@ -98,12 +100,28 @@ export function selectBetterValueAlternatives(
   );
   if (!current || !hasResolvedCurrentOffer(current)) return EMPTY_RESULT;
 
+  const veganContext = evaluateProteinTaxonomy({
+    name: current.name,
+    category: current.category,
+    product_format: current.productFormat,
+  }).vegan.state === "INCLUDE_STRONG";
+  const isConfirmedVegan = (row: CategoryComparisonRow) =>
+    confirmedComparisonVariantId(row) !== null &&
+    evaluateProteinTaxonomy({
+      name: row.name,
+      category: row.category,
+      product_format: row.productFormat,
+      sourceLabels: [row.bestOffer?.nutritionVariant?.display_name || "", row.bestOffer?.nutritionVariant?.flavour_label || ""],
+    }).vegan.state === "INCLUDE_STRONG";
+  if (veganContext && !isConfirmedVegan(current)) return EMPTY_RESULT;
+
   const candidates = rows.filter(
     (row) =>
       row.id !== current.id &&
       normalizedIdentity(row.category) === category &&
       normalizedIdentity(row.productFormat) === productFormat &&
-      hasResolvedCurrentOffer(row)
+      hasResolvedCurrentOffer(row) &&
+      (!veganContext || isConfirmedVegan(row))
   );
 
   const basisPriority: BetterValueBasis[] = [
@@ -149,7 +167,9 @@ export function selectBetterValueAlternatives(
           name: candidate.name,
           brand: candidate.brand,
           image: candidate.image,
-          productUrl: candidate.productUrl,
+          productUrl: veganContext
+            ? comparisonProductHref(candidate.productUrl, confirmedComparisonVariantId(candidate))
+            : candidate.productUrl,
           value,
           savingPercent: ((currentValue - value) / currentValue) * 100,
         })),
