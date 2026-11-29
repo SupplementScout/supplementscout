@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "feat/seo34-mass-gainer-serving-value-20261129": false,
       "fix/exact-variant-comparison-integrity-20261128": false,
       "feat/seo17-whey-editorial-decision-notes-20261128": false,
       "feat/customer-natural-search-intent-20261128": false,

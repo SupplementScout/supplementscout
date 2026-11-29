@@ -1,5 +1,14 @@
 # SupplementScout SEO Execution Plan
 
+**29 November 2026 SEO-34 CODE COMPLETE / owner-approved Draft only:**
+Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
+Only the existing /mass-gainer approved SSR serving-cost answer, verified
+serving fields and confirmed exact-variant card links are authorized.
+Necessary tests and evidence are in scope; SEO-20 remains frozen/binding,
+SEO-17/21-33 and Stage3 off are preserved. No merge, Preview/Production
+deployment, data/automation/credentials write, Google submission or SEO-35.
+[Exact scope and evidence](rollouts/seo34-mass-gainer-serving-value-2026-11-29.md).
+
 **28 November 2026 SEO-17 CODE COMPLETE / owner-approved v2:** exact shorter
 `seo17-whey-switching-20261128-v2`, approved at `2026-11-28T15:11:00Z`, is a
 literal SSR section below all whey offers and methodology, before FAQs. One
@@ -723,7 +732,15 @@ Console evidence and user value.
 
 | SEO-33 | P1 | Improve exact existing Applied Nutrition ABE Pump481 product buying intent. | `LIVE VERIFIED` | Owner-approved PR#555 squash044d6a5d preserves approvede30b283c tree. PR/main CI,Guardian and exact Production/Vercel SUCCESS pass; public buildk7pJ6kBckaZlc_Hfxs5Zs confirms approved description/social/SSR links. Independent six-variant/nine-offer source, own approved-applied caffeine facts,17-route SEO/schema/sitemap/tracking parity,four-width QA and existing warm guard pass. Runtime cold7/warm7 and initial client assets unchanged. No data/Google write;SEO-20 frozen;SEO-21–32 live;Stage3 off;no SEO-34. Evidence: docs/rollouts/seo33-abe-pump-intent-2026-11-19.md. |
 
+| SEO-34 | P1 | Complete verified-serving buying answer on /mass-gainer using existing card metrics and confirmed variant links. | `CODE COMPLETE` | Owner-approved exact copy, existing fields and confirmed variant links pass focused67/full4361,0FAIL,3 historical SKIP,inventory373. Paired local builds prove SEO/read/client-JS parity, both control cards, four-width QA and existing performance guard. Draft only; final-head CI and separate release approval remain required. No merge/deployment/data write. Evidence: docs/rollouts/seo34-mass-gainer-serving-value-2026-11-29.md. |
+
 ## 6. Current active task
+
+Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
+The owner's 29 November decision authorizes only the existing /mass-gainer
+serving-value answer and exact-variant card continuation. SEO-20 remains
+frozen and the binding next measurement task. Previous active-pair exceptions
+below are historical; no other implementation or release is authorized.
 
 **18 November SEO-27 closeout:** the subsequent owner production approval has
 been executed and publicly verified. SEO-27 is LIVE VERIFIED; no implementation
@@ -1000,6 +1017,23 @@ SEO-07 manual evidence queue is now complete:
 - Preserve the existing catalogue, merge, import and automation safety rules.
 
 ## 11. Execution evidence
+
+### SEO-34 — 29 November 2026 CODE COMPLETE / Draft only
+
+The owner's exact serving-value copy is SSR on existing /mass-gainer, with
+existing verified count/declared grams beside the unchanged serving price.
+The winning resolved active product-bound variant supplies every main-card
+product link and the existing Quick decision product continuation.
+Canonical/schema URLs and all shared loaders/pricing/nutrition/cache stay
+unchanged. Focused67/full4361 PASS,0 FAIL,3 historical SKIP,inventory373;
+paired local production builds show cold2-to2/warm0-to0 reads, identical
+673525B initial client JS and metadata/schema, four-width QA and the existing
+warm-response guard29.09-to42.21ms (limit143.64ms). This is local evidence,
+not deployment, field CWV, Google indexing or organic uplift.
+Final exact-head CI and the separate owner release decision remain gates.
+Only frozen SEO20 remains IN PROGRESS; SEO34 is CODE COMPLETE. No merge,
+deployment/data/Google/automation write or next task.
+See [scope and evidence](rollouts/seo34-mass-gainer-serving-value-2026-11-29.md).
 
 ### 28 November 2026 - SEO-17 owner-approved decision notes CODE COMPLETE
 

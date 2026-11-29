@@ -21,7 +21,7 @@ test("current authoritative project documents pass structural guardian checks", 
   assert.equal(result.ok, true, result.errors.join("\n"));
   assert.match(result.nextTask, /^SEO-\d+[A-Z]?$/);
   assert.ok(result.inProgress.length <= 2);
-  if (result.inProgress.length === 2) assert.deepEqual(result.inProgress, ["SEO-20", "SEO-26"]);
+  if (result.inProgress.length === 2) assert.deepEqual(result.inProgress, ["SEO-20", "SEO-34"]);
   assert.ok(result.checkedTasks >= 18);
 });
 
@@ -31,6 +31,7 @@ test("guardian blocks multiple active SEO implementations", () => {
   // PLANNED rows without changing the multiple-implementation prohibition.
   docs.seo = setLedgerStatus(docs.seo, "SEO-12", "IN PROGRESS");
   docs.seo = setLedgerStatus(docs.seo, "SEO-17", "IN PROGRESS");
+  docs.seo = setLedgerStatus(docs.seo, "SEO-34", "PLANNED");
   const result = guardian.validateDocuments(docs, new Date("2026-08-01T12:00:00Z"));
   assert.equal(result.ok, false);
   assert.deepEqual(result.inProgress, ["SEO-12", "SEO-17", "SEO-20"]);
@@ -40,7 +41,7 @@ test("guardian blocks multiple active SEO implementations", () => {
 function approvedPair() {
   const docs = currentDocs();
   docs.seo = setLedgerStatus(docs.seo, "SEO-20", "IN PROGRESS");
-  docs.seo = setLedgerStatus(docs.seo, "SEO-26", "IN PROGRESS");
+  docs.seo = setLedgerStatus(docs.seo, "SEO-34", "IN PROGRESS");
   return docs;
 }
 
@@ -48,14 +49,14 @@ test("guardian permits only the dated owner-approved Content Growth pair", () =>
   const result = guardian.validateDocuments(approvedPair());
   assert.equal(result.ok, true, result.errors.join("\n"));
   assert.equal(result.nextTask, "SEO-20");
-  assert.deepEqual(result.inProgress, ["SEO-20", "SEO-26"]);
+  assert.deepEqual(result.inProgress, ["SEO-20", "SEO-34"]);
 });
 
 test("guardian rejects the active pair when any authority omits the owner decision", () => {
   for (const key of ["agents", "operating", "seo", "agentModel"]) {
     const docs = approvedPair();
     docs[key] = docs[key].replaceAll(
-      "Content Growth exception: SEO-26 beside frozen SEO-20; Draft PR only.", ""
+      "Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.", ""
     );
     const result = guardian.validateDocuments(docs);
     assert.equal(result.ok, false, key);
@@ -69,11 +70,11 @@ test("guardian rejects an unrelated third task, changed scope or changed binding
   assert.match(guardian.validateDocuments(third).errors.join("\n"), /More than one SEO task/);
   const scope = approvedPair();
   scope.seo = scope.seo.replace(
-    /^(\| SEO-26 \|[^\n]*)$/m, (row) => row.replace("/guides/mass-gainer-under-40", "/another-page")
+    /^(\| SEO-34 \|[^\n]*)$/m, (row) => row.replace("/mass-gainer", "/another-page")
   );
   assert.match(guardian.validateDocuments(scope).errors.join("\n"), /More than one SEO task/);
   const next = approvedPair();
-  next.seo = next.seo.replace("**Next executable task:** SEO-20", "**Next executable task:** SEO-26");
+  next.seo = next.seo.replace("**Next executable task:** SEO-20", "**Next executable task:** SEO-34");
   assert.match(guardian.validateDocuments(next).errors.join("\n"), /must preserve SEO-20/);
 });
 
@@ -82,13 +83,13 @@ test("Content Growth authorization does not replace or close the frozen experime
   docs.seo = setLedgerStatus(docs.seo, "SEO-20", "PLANNED");
   const result = guardian.validateDocuments(docs);
   assert.equal(result.ok, false);
-  assert.match(result.errors.join("\n"), /IN PROGRESS task SEO-26 does not match/);
+  assert.match(result.errors.join("\n"), /IN PROGRESS task SEO-34 does not match/);
 });
 
-test("Sprint 6 cannot reopen SEO-21/SEO-22/SEO-23/SEO-24/SEO-25 or reuse their retired concurrency exceptions", () => {
-  for (const closedId of ["SEO-21", "SEO-22", "SEO-23", "SEO-24", "SEO-25"]) {
+test("SEO-34 cannot reopen any SEO-21 through SEO-33 task or reuse retired concurrency exceptions", () => {
+  for (const closedId of Array.from({ length: 13 }, (_, index) => `SEO-${index + 21}`)) {
     const docs = approvedPair();
-    docs.seo = setLedgerStatus(docs.seo, "SEO-26", "PLANNED");
+    docs.seo = setLedgerStatus(docs.seo, "SEO-34", "PLANNED");
     docs.seo = setLedgerStatus(docs.seo, closedId, "IN PROGRESS");
     assert.match(guardian.validateDocuments(docs).errors.join("\n"), /More than one SEO task/);
     const reopened = approvedPair();
@@ -97,15 +98,12 @@ test("Sprint 6 cannot reopen SEO-21/SEO-22/SEO-23/SEO-24/SEO-25 or reuse their r
   }
 });
 
-test("Sprint 6 rejects either changed route and any additional guide scope", () => {
-  for (const route of ["/guides/pre-workout-under-30", "/guides/mass-gainer-under-40"]) {
+test("SEO-34 rejects a changed route, another feature or additional scope", () => {
+  for (const scope of ["/guides/unapproved-topic", "/mass-gainer and /vegan-protein", "/mass-gainer and a new ranking"]) {
     const docs = approvedPair();
-    docs.seo = docs.seo.replace(/^(\| SEO-26 \|[^\n]*)$/m, row => row.replace(route, "/guides/unapproved-topic"));
+    docs.seo = docs.seo.replace(/^(\| SEO-34 \|[^\n]*)$/m, row => row.replace("/mass-gainer", scope));
     assert.match(guardian.validateDocuments(docs).errors.join("\n"), /More than one SEO task/);
   }
-  const extra = approvedPair();
-  extra.seo = extra.seo.replace(/^(\| SEO-26 \|[^\n]*)$/m, row => row.replace("/guides/mass-gainer-under-40", "/guides/mass-gainer-under-40 and /guides/unapproved-topic"));
-  assert.match(guardian.validateDocuments(extra).errors.join("\n"), /More than one SEO task/);
 });
 
 test("guardian blocks disagreement between the two authoritative plans", () => {
@@ -156,7 +154,7 @@ test("guardian blocks unsupported completion without live evidence", () => {
 
 test("guardian permits the binding next roadmap task to remain explicitly blocked", () => {
   const docs = currentDocs();
-  docs.seo = setLedgerStatus(docs.seo, "SEO-26", "PLANNED");
+  docs.seo = setLedgerStatus(docs.seo, "SEO-34", "PLANNED");
   const baseline = guardian.validateDocuments(docs, new Date("2026-08-01T12:00:00Z"));
   docs.seo = setLedgerStatus(docs.seo, baseline.nextTask, "BLOCKED");
   docs.seo = docs.seo.replace(

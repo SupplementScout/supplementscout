@@ -1,5 +1,13 @@
 # SupplementScout Agent Operating Model
 
+**29 November 2026 bounded owner approval:**
+Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
+Only existing /mass-gainer serving-value presentation and confirmed exact
+variant links, supporting tests and evidence are authorized. Earlier concurrent
+implementation exceptions are retired. SEO-20 remains frozen/binding; SEO-17/
+21-33 and Stage3 off are preserved. No merge, Preview/Production deployment,
+data/automation/credentials write, Google submission or next implementation.
+
 **Status date:** 18 November 2026<br>
 **Authority:** Supporting operating model. The SupplementScout Operating Plan
 remains the project authority and the SEO Execution Plan remains the SEO task
