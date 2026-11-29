@@ -76,11 +76,21 @@ function loadPage(data, route, { ref = null, profile = false, warmHub = true } =
                 assert.ok(['products', 'offers', 'product_variants', 'retailer_products', 'nutrition_candidates', 'price_history'].includes(table));
                 const shape = { table }, conditions = [];
                 let page = null, order = null, single = false;
-                const b = { select: (columns, options) => { shape.select = [columns, options]; return b; }, eq: (k, v) => { conditions.push(['eq', k, v]); return b; }, is: (k, v) => { conditions.push(['eq', k, v]); return b; }, in: (k, v) => { conditions.push(['in', k, v]); return b; }, lte: (k, v) => { conditions.push(['lte', k, v]); return b; }, limit: n => { page = [0, n - 1]; return b; }, ilike: (k, v) => { conditions.push(['ilike', k, v]); return b; }, order: (k, v) => { order = [k, v]; return b; }, range: (a, z) => { page = [a, z]; return b; }, maybeSingle: () => { single = true; return b; }, then(resolve, reject) {
+                const b = { select: (columns, options) => { shape.select = [columns, options]; return b; }, eq: (k, v) => { conditions.push(['eq', k, v]); return b; }, is: (k, v) => { conditions.push(['eq', k, v]); return b; }, or: expression => { conditions.push(['or', null, expression]); return b; }, in: (k, v) => { conditions.push(['in', k, v]); return b; }, lte: (k, v) => { conditions.push(['lte', k, v]); return b; }, limit: n => { page = [0, n - 1]; return b; }, ilike: (k, v) => { conditions.push(['ilike', k, v]); return b; }, order: (k, v) => { order = [k, v]; return b; }, range: (a, z) => { page = [a, z]; return b; }, maybeSingle: () => { single = true; return b; }, then(resolve, reject) {
                         const key = JSON.stringify({ shape, conditions, page, order, single });
                         if (!wires.has(key)) {
                             let rows = ({ products: data.products, offers: data.offers, product_variants: data.variants, retailer_products: data.retailerProducts, nutrition_candidates: data.candidates, price_history: data.history })[table];
                             for (const [op, k, v] of conditions) {
+                                if (op === 'or') {
+                                    // The vegan loader's existing contains predicates; no network reads.
+                                    const terms = v.split(',').map(term => {
+                                        const match = /^([a-z_]+)\.ilike\.%([^%]+)%$/.exec(term);
+                                        assert.ok(match, 'unsupported fixture OR predicate');
+                                        return [match[1], match[2].toLowerCase()];
+                                    });
+                                    rows = rows.filter(row => terms.some(([field, text]) => String(row[field] || '').toLowerCase().includes(text)));
+                                    continue;
+                                }
                                 const ids = op === 'in' ? new Set(v.map(String)) : null;
                                 rows = rows.filter(r => op === 'in' ? ids.has(String(r[k])) : op === 'lte' ? String(r[k]) <= String(v) : op === 'ilike' ? String(r[k]).toLowerCase() === String(v).toLowerCase() : v === null ? r[k] === null : String(r[k]) === String(v));
                             }

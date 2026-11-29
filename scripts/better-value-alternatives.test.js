@@ -59,6 +59,8 @@ const { selectBetterValueAlternatives } = compileModule(featurePath, {
     resolveCategoryComparisonVariants: async (products) => products,
   },
   "./nutritionMetrics": { getEffectiveNutritionMetrics: (product) => product },
+  "./comparisonProductLinks": compileModule(path.join(process.cwd(), "app/lib/comparisonProductLinks.ts")),
+  "./proteinTaxonomy": compileModule(path.join(process.cwd(), "app/lib/proteinTaxonomy.ts")),
   "./supabase": { supabase: {} },
 });
 
@@ -216,4 +218,56 @@ test("product page renders only the bounded section and tracks impressions and c
   assert.match(analyticsSource, /view_better_value_alternatives/);
   assert.match(analyticsSource, /select_better_value_alternative/);
   assert.doesNotMatch(analyticsSource, /preventDefault/);
+});
+
+function veganRow(id, value, overrides = {}) {
+  return row(id, {
+    name: `Example Vegan Protein ${id}`, costPer25gProtein: value,
+    bestOffer: { variantResolution: "resolved", deliveredPrice: { totalPrice: 20 }, nutritionVariant: { id: `${id}01`, product_id: String(id), is_active: true, display_name: "Vanilla 500g" } },
+    ...overrides,
+  });
+}
+const veganOptions = { ...options, currentProductId: "1" };
+
+test("vegan taxonomy filters animal and unknown candidates before ranking and the three-result limit", () => {
+  const current = veganRow("1", 2);
+  const candidates = [
+    veganRow("2", 0.1, { name: "Applied Nutrition BEEF-XP Protein" }),
+    veganRow("3", 0.2, { name: "Example Whey Protein" }),
+    veganRow("4", 0.3, { name: "Example Casein Protein" }),
+    veganRow("5", 0.4, { name: "Example Egg Protein" }),
+    veganRow("6", 0.5, { name: "Example Protein Powder" }),
+    veganRow("7", 1.3), veganRow("8", 1.1), veganRow("9", 1.2), veganRow("10", 1.4),
+  ];
+  const result = selectBetterValueAlternatives([current, ...candidates], veganOptions);
+  assert.deepEqual(result.rows.map((candidate) => candidate.id), ["8", "9", "7"]);
+  assert.deepEqual(result.rows.map((candidate) => candidate.productUrl), ["/product/8?variant=801", "/product/9?variant=901", "/product/7?variant=701"]);
+  assert.equal(result.basis, "cost_per_25g_protein");
+  assert.ok(Math.abs(result.rows[0].savingPercent - 45) < 1e-12);
+});
+
+test("vegan alternatives require the represented active variant and reject variant-level animal conflicts", () => {
+  const current = veganRow("1", 2);
+  const invalid = [
+    veganRow("2", 0.1, { bestOffer: { variantResolution: "resolved", deliveredPrice: { totalPrice: 10 }, nutritionVariant: { id: "201", product_id: "2", is_active: true, display_name: "Whey Protein Vanilla" } } }),
+    veganRow("3", 0.2, { bestOffer: { variantResolution: "resolved", deliveredPrice: { totalPrice: 10 }, nutritionVariant: { id: "301", product_id: "999", is_active: true } } }),
+    veganRow("4", 0.3, { bestOffer: { variantResolution: "resolved", deliveredPrice: { totalPrice: 10 }, nutritionVariant: { id: "401", product_id: "4", is_active: false } } }),
+    veganRow("5", 0.4, { bestOffer: { variantResolution: "resolved", deliveredPrice: { totalPrice: 10 } } }),
+    veganRow("6", 0.5, { bestOffer: { variantResolution: "resolved", deliveredPrice: null } }),
+  ];
+  assert.deepEqual(selectBetterValueAlternatives([current, ...invalid], veganOptions), { basis: null, currentValue: null, rows: [] });
+  const result = selectBetterValueAlternatives([current, ...invalid, veganRow("7", 1.5), veganRow("8", 1.3)], veganOptions);
+  assert.deepEqual(result.rows.map((candidate) => candidate.id), ["8", "7"]);
+  const conflictingCurrent = { ...current, bestOffer: { ...current.bestOffer, nutritionVariant: { ...current.bestOffer.nutritionVariant, flavour_label: "Milk Protein" } } };
+  assert.deepEqual(selectBetterValueAlternatives([conflictingCurrent, veganRow("7", 1.5)], veganOptions).rows, []);
+});
+
+test("vegan identity overrides raw Whey Protein category while non-vegan ranking and canonical destinations stay unchanged", () => {
+  const nonVegan = veganRow("1", 2, { name: "Example Whey Protein" });
+  const beef = veganRow("2", 0.8, { name: "Applied Nutrition BEEF-XP Protein" });
+  const unknown = veganRow("3", 1, { name: "Example Protein Powder" });
+  const result = selectBetterValueAlternatives([nonVegan, beef, unknown, veganRow("4", 1.5)], veganOptions);
+  assert.deepEqual(result.rows.map((candidate) => candidate.id), ["2", "3", "4"]);
+  assert.deepEqual(result.rows.map((candidate) => candidate.productUrl), ["/product/2", "/product/3", "/product/4"]);
+  assert.deepEqual(selectBetterValueAlternatives([veganRow("1", 2), beef, unknown], veganOptions).rows, []);
 });

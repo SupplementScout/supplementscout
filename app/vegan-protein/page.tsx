@@ -25,6 +25,7 @@ import {
   type CategoryControlView,
 } from "../lib/categoryControls";
 import { formatCurrency, formatUnitPrice } from "../lib/pricing";
+import { comparisonProductHref, confirmedComparisonVariantId } from "../lib/comparisonProductLinks";
 import {
   getVeganProteinComparison,
   type VeganProteinComparisonResult,
@@ -131,9 +132,11 @@ function VeganProteinProductCard({
   row: VeganProteinComparisonRow;
   position: number;
 }) {
-  if (!row.bestOffer) {
-    return <UnavailableComparisonProductCard row={row} position={position} />;
+  const variantId = confirmedComparisonVariantId(row);
+  if (!row.bestOffer || !variantId) {
+    return <UnavailableComparisonProductCard row={row.bestOffer ? { ...row, presentationState: "REVIEW" } : row} position={position} />;
   }
+  const productHref = comparisonProductHref(row.productUrl, variantId);
   const retailerNames = [...new Set(row.offers.map((offer) => offer.retailer.name))];
   const displayedPrice =
     row.bestOffer.deliveredPrice?.totalPrice ?? row.bestOffer.productPrice;
@@ -141,12 +144,12 @@ function VeganProteinProductCard({
   return (
     <article className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6">
       <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 lg:grid-cols-[128px_minmax(0,1fr)_20rem] lg:items-center lg:gap-5">
-        <ComparisonProductThumbnail image={row.image} name={row.name} productUrl={row.productUrl} />
+        <ComparisonProductThumbnail image={row.image} name={row.name} productUrl={productHref} />
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
             {position}. {row.brand || "Brand not stated"}
           </p>
-          <Link href={row.productUrl} className="block">
+          <Link href={productHref} className="block">
             <h3 className="mt-2 break-words text-xl font-bold hover:underline">{row.name}</h3>
           </Link>
           <p className="mt-3 text-sm leading-6 text-zinc-700">
@@ -163,14 +166,16 @@ function VeganProteinProductCard({
             {row.bestOffer.deliveredPrice ? "Includes known delivery" : "Product price; delivery not known"}
           </p>
           <p className="mt-1 text-sm font-medium text-zinc-700">Available at {row.bestOffer.retailer.name}</p>
-          {(row.pricePerKg !== null || row.pricePerServing !== null || row.costPer25gProtein !== null) && (
+          {(row.pricePerKg !== null || row.pricePerServing !== null || row.costPer25gProtein !== null || row.verifiedServingCount !== null || (row.nutritionVerified && row.proteinPerServingG !== null)) && (
             <dl className="mt-4 grid gap-2 border-t border-zinc-200 pt-3 text-sm">
+              {row.verifiedServingCount !== null && <div className="flex justify-between gap-4"><dt>Verified servings</dt><dd className="font-semibold">{row.verifiedServingCount}</dd></div>}
+              {row.nutritionVerified && row.proteinPerServingG !== null && <div className="flex justify-between gap-4"><dt>Protein per serving</dt><dd className="font-semibold">{row.proteinPerServingG} g</dd></div>}
               {row.pricePerKg !== null && <div className="flex justify-between gap-4"><dt>Delivered price / kg</dt><dd className="font-semibold">{formatCurrency(row.pricePerKg)}</dd></div>}
               {row.pricePerServing !== null && <div className="flex justify-between gap-4"><dt>Delivered price / serving</dt><dd className="font-semibold">{formatUnitPrice(row.pricePerServing)}</dd></div>}
               {row.costPer25gProtein !== null && <div className="flex justify-between gap-4"><dt>Cost / 25 g protein</dt><dd className="font-semibold">{formatCurrency(row.costPer25gProtein)}</dd></div>}
             </dl>
           )}
-          <Link href={row.productUrl} className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800">
+          <Link href={productHref} className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800">
             Compare this product
           </Link>
         </div>
@@ -189,7 +194,10 @@ export function VeganProteinPageContent({
   const latestCheck = formatCheckedAt(result.summary.latestOfferCheckedAt);
   const jsonLd = buildVeganProteinStructuredData(result.rows);
   const decisionAnswers = selectCategoryDecisionAnswers(
-    categoryDecisionCandidates(result.rows, {
+    categoryDecisionCandidates(result.rows.filter((row) => confirmedComparisonVariantId(row) !== null).map((row) => ({
+      ...row,
+      productUrl: comparisonProductHref(row.productUrl, confirmedComparisonVariantId(row)),
+    })), {
       valueBasis: "cost_per_25g_protein",
     })
   );
@@ -228,6 +236,10 @@ export function VeganProteinPageContent({
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between"><h2 className="text-2xl font-bold">Current Vegan Protein comparison</h2><p className="text-sm text-zinc-600">{latestCheck ? `Latest retailer check: ${latestCheck}` : "No current check time available"}</p></div>
         <p className="mt-4 max-w-4xl text-sm leading-6 text-zinc-600">Products with broader retailer coverage appear first. This is a coverage-first price comparison, not a ranking of taste, formulation, effectiveness or suitability.</p>
         {controlView && <CategoryComparisonControls basePath={pagePath} category="Vegan Protein" controls={controlView.controls} facets={controlView.facets} sorts={controlView.sorts} resultCount={result.rows.length} totalCount={controlView.totalCount} />}
+        {!result.error && result.rows.some((row) => confirmedComparisonVariantId(row) !== null) && <div className="mt-5 max-w-4xl text-sm leading-6 text-zinc-700">
+          <h3 className="font-semibold text-zinc-950">Verified vegan protein value</h3>
+          <p className="mt-1">Compare the delivered cost of 25 g of verified protein, not just the bag price. Serving sizes and protein amounts differ, so check the exact flavour and pack. Missing nutrition or delivery data is never estimated.</p>
+        </div>}
         {result.error && <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-6"><h2 className="text-xl font-bold">Current Vegan Protein data is temporarily unavailable</h2><p className="mt-2">No old prices have been substituted.</p></div>}
         {!result.error && result.rows.length === 0 && (!controlView || controlView.totalCount === 0) && <div className="mt-6 rounded-xl border border-zinc-200 bg-white p-6"><h2 className="text-xl font-bold">No recently checked Vegan Protein offers</h2><p className="mt-2 text-zinc-600">Older prices remain hidden until retailer data is checked again.</p></div>}
         {result.rows.length > 0 && <div className="mt-6 space-y-4">{result.rows.map((row, index) => <VeganProteinProductCard key={row.id} row={row} position={index + 1} />)}</div>}
