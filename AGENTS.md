@@ -4,6 +4,15 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+**29 November 2026 SEO-34 owner approval:**
+Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
+Only the existing /mass-gainer SSR serving-cost answer, existing verified
+serving fields and confirmed exact-variant card links are authorized, with
+necessary tests and evidence. SEO-17/21-33 remain preserved, SEO-20 remains
+frozen/binding and SEO-15 Stage 3 stays off. Earlier active-pair exceptions
+are retired. No merge, Preview/Production deployment, data/automation/
+credentials change, migration, Google submission or SEO-35 is authorized.
+
 ## SupplementScout project control
 
 **18 November 2026 SEO-26 LIVE VERIFIED closeout:** owner-approved PR #546

@@ -159,7 +159,12 @@ test("only approved route families enable a verified value basis", () => {
       path.join(process.cwd(), "app", route, "page.tsx"),
       "utf8"
     );
-    assert.match(source, /categoryDecisionCandidates\(result\.rows\)/);
+    if (route === "mass-gainer") {
+      assert.match(source, /categoryDecisionCandidates\(result\.rows\.map\(/);
+      assert.match(source, /comparisonProductHref\(row\.productUrl, confirmedMassGainerVariantId\(row\)\)/);
+    } else {
+      assert.match(source, /categoryDecisionCandidates\(result\.rows\)/);
+    }
     assert.doesNotMatch(source, /valueBasis:\s*"cost_per_25g_protein"/);
   }
 });

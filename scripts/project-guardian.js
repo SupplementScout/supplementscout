@@ -20,7 +20,7 @@ const ALLOWED_STATUSES = new Set([
 // One dated owner decision, recorded in the existing authoritative documents.
 // This is not a general second implementation slot or publication approval.
 const CONTENT_GROWTH_APPROVAL =
-  "Content Growth exception: SEO-26 beside frozen SEO-20; Draft PR only.";
+  "Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.";
 
 function normalize(value) {
   return String(value).replace(/\r\n?/g, "\n");
@@ -145,21 +145,16 @@ function validateDocuments(docs, now = new Date()) {
     );
   }
   const inProgress = rows.filter((row) => row.status === "IN PROGRESS");
-  const contentGrowthRoutes = byId.get("SEO-26")?.task.match(/\/guides\/[a-z0-9-]+/g) || [];
   const approvedContentGrowth =
     [docs.agents, docs.operating, currentSeoTask, docs.agentModel]
       .every((text) => text.includes(CONTENT_GROWTH_APPROVAL)) &&
     byId.get("SEO-20")?.status === "IN PROGRESS" &&
-    byId.get("SEO-21")?.status === "LIVE VERIFIED" &&
-    byId.get("SEO-22")?.status === "LIVE VERIFIED" &&
-    byId.get("SEO-23")?.status === "LIVE VERIFIED" &&
-    byId.get("SEO-24")?.status === "LIVE VERIFIED" &&
-    byId.get("SEO-25")?.status === "LIVE VERIFIED" &&
-    contentGrowthRoutes.length === 2 &&
-    contentGrowthRoutes.includes("/guides/pre-workout-under-30") &&
-    contentGrowthRoutes.includes("/guides/mass-gainer-under-40");
+    Array.from({ length: 13 }, (_, index) => `SEO-${index + 21}`)
+      .every((id) => byId.get(id)?.status === "LIVE VERIFIED") &&
+    byId.get("SEO-34")?.task ===
+      "Complete verified-serving buying answer on /mass-gainer using existing card metrics and confirmed variant links.";
   const permittedPair = approvedContentGrowth && inProgress.length === 2 &&
-    inProgress.every((row) => ["SEO-20", "SEO-26"].includes(row.id));
+    inProgress.every((row) => ["SEO-20", "SEO-34"].includes(row.id));
   if (inProgress.length > 1 && !permittedPair) {
     errors.push(`More than one SEO task is IN PROGRESS: ${inProgress.map((row) => row.id).join(", ")}.`);
   }

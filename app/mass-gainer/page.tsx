@@ -26,6 +26,7 @@ import {
   type MassGainerComparisonRow,
 } from "../lib/massGainerComparison";
 import { formatCurrency, formatUnitPrice } from "../lib/pricing";
+import { comparisonProductHref } from "../lib/comparisonProductLinks";
 
 const siteUrl = "https://www.supplementscout.co.uk";
 const pagePath = "/mass-gainer";
@@ -113,19 +114,31 @@ export function buildMassGainerStructuredData(rows: MassGainerComparisonRow[]) {
   };
 }
 
+function confirmedMassGainerVariantId(row: MassGainerComparisonRow) {
+  const variant = row.bestOffer?.nutritionVariant;
+  return row.bestOffer?.variantResolution === "resolved" &&
+    variant?.is_active === true && String(variant.product_id) === row.id &&
+    /^[1-9][0-9]*$/.test(String(variant.id)) ? String(variant.id) : null;
+}
+
 function MassGainerProductCard({ row, position }: { row: MassGainerComparisonRow; position: number }) {
   if (!row.bestOffer) {
     return <UnavailableComparisonProductCard row={row} position={position} />;
   }
   const retailerNames = [...new Set(row.offers.map((offer) => offer.retailer.name))];
   const displayedPrice = row.bestOffer.deliveredPrice?.totalPrice ?? row.bestOffer.productPrice;
+  const exactVariantId = confirmedMassGainerVariantId(row);
+  const productHref = comparisonProductHref(row.productUrl, exactVariantId);
+  const hasVerifiedServingPrice = exactVariantId !== null &&
+    row.bestOffer.deliveredPrice !== null && row.pricePerServing !== null &&
+    row.verifiedServingCount !== null;
   return (
     <article className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6">
       <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 lg:grid-cols-[128px_minmax(0,1fr)_20rem] lg:items-center lg:gap-5">
-        <ComparisonProductThumbnail image={row.image} name={row.name} productUrl={row.productUrl} />
+        <ComparisonProductThumbnail image={row.image} name={row.name} productUrl={productHref} />
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{position}. {row.brand || "Brand not stated"}</p>
-          <Link href={row.productUrl} className="block"><h3 className="mt-2 break-words text-xl font-bold hover:underline">{row.name}</h3></Link>
+          <Link href={productHref} className="block"><h3 className="mt-2 break-words text-xl font-bold hover:underline">{row.name}</h3></Link>
           <p className="mt-3 text-sm leading-6 text-zinc-700">{row.offerCount} recently checked in-stock offer{row.offerCount === 1 ? "" : "s"} from {retailerNames.join(", ")}.</p>
           <OfferCheckedBadge checkedAt={row.lastCheckedAt} />
         </div>
@@ -134,14 +147,18 @@ function MassGainerProductCard({ row, position }: { row: MassGainerComparisonRow
           <p className="mt-1 text-2xl font-extrabold">{formatCurrency(displayedPrice)}</p>
           <p className="mt-1 text-sm text-zinc-600">{row.bestOffer.deliveredPrice ? "Includes known delivery" : "Product price; delivery not known"}</p>
           <p className="mt-1 text-sm font-medium text-zinc-700">Available at {row.bestOffer.retailer.name}</p>
-          {(row.pricePerKg !== null || row.pricePerServing !== null || row.costPer25gProtein !== null) && (
+          {exactVariantId !== null && (row.pricePerKg !== null || hasVerifiedServingPrice || row.costPer25gProtein !== null) && (
             <dl className="mt-4 grid gap-2 border-t border-zinc-200 pt-3 text-sm">
               {row.pricePerKg !== null && <div className="flex justify-between gap-4"><dt>Delivered price / kg</dt><dd className="font-semibold">{formatCurrency(row.pricePerKg)}</dd></div>}
-              {row.pricePerServing !== null && <div className="flex justify-between gap-4"><dt>Delivered price / serving</dt><dd className="font-semibold">{formatUnitPrice(row.pricePerServing)}</dd></div>}
+              {hasVerifiedServingPrice && <>
+                <div className="flex justify-between gap-4"><dt>Verified servings</dt><dd className="font-semibold">{row.verifiedServingCount}</dd></div>
+                {row.servingSizeG !== null && <div className="flex justify-between gap-4"><dt>Declared serving size</dt><dd className="font-semibold">{row.servingSizeG} g</dd></div>}
+                <div className="flex justify-between gap-4"><dt>Delivered price / serving</dt><dd className="font-semibold">{formatUnitPrice(row.pricePerServing!)}</dd></div>
+              </>}
               {row.costPer25gProtein !== null && <div className="flex justify-between gap-4"><dt>Cost / 25 g protein</dt><dd className="font-semibold">{formatCurrency(row.costPer25gProtein)}</dd></div>}
             </dl>
           )}
-          <Link href={row.productUrl} className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800">Compare this product</Link>
+          <Link href={productHref} className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800">Compare this product</Link>
         </div>
       </div>
     </article>
@@ -152,7 +169,10 @@ export function MassGainerPageContent({ result, controlView }: { result: MassGai
   const latestCheck = formatCheckedAt(result.summary.latestOfferCheckedAt);
   const jsonLd = buildMassGainerStructuredData(result.rows);
   const decisionAnswers = selectCategoryDecisionAnswers(
-    categoryDecisionCandidates(result.rows)
+    categoryDecisionCandidates(result.rows.map((row) => ({
+      ...row,
+      productUrl: comparisonProductHref(row.productUrl, confirmedMassGainerVariantId(row)),
+    })))
   );
   return (
     <main className="min-h-screen bg-zinc-50 text-zinc-950">
@@ -176,6 +196,10 @@ export function MassGainerPageContent({ result, controlView }: { result: MassGai
         <p className="mt-4 max-w-4xl text-sm leading-6 text-zinc-600">Products with broader retailer coverage appear first. This is a coverage-first price comparison, not a ranking of taste, formulation, effectiveness or suitability.</p>
         {result.error && <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-6"><h2 className="text-xl font-bold">Current Mass Gainer data is temporarily unavailable</h2><p className="mt-2">No old prices have been substituted.</p></div>}
         {controlView && <CategoryComparisonControls basePath={pagePath} category="Mass Gainer" controls={controlView.controls} facets={controlView.facets} sorts={controlView.sorts} resultCount={result.rows.length} totalCount={controlView.totalCount} />}
+        {!result.error && result.rows.some((row) => row.bestOffer !== null) && <div className="mt-5 max-w-4xl text-sm leading-6 text-zinc-700">
+          <h3 className="font-semibold text-zinc-950">How much does a mass gainer serving cost?</h3>
+          <p className="mt-1">Delivered cost per serving is the full delivered pack price divided by the verified number of servings. Read it alongside the stated grams per serving: different portions do not mean equal calories, protein or training outcomes. Compare the exact flavour and pack; where serving information is missing, we do not estimate it.</p>
+        </div>}
         {!result.error && result.rows.length === 0 && (!controlView || controlView.totalCount === 0) && <div className="mt-6 rounded-xl border border-zinc-200 bg-white p-6"><h2 className="text-xl font-bold">No recently checked Mass Gainer offers</h2><p className="mt-2 text-zinc-600">Older prices remain hidden until retailer data is checked again.</p></div>}
         {result.rows.length > 0 && <div className="mt-6 space-y-4">{result.rows.map((row, index) => <MassGainerProductCard key={row.id} row={row} position={index + 1} />)}</div>}
       </section>

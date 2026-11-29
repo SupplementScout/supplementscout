@@ -20,6 +20,7 @@ function compileModule(filename, mocks = {}) {
     if (request.endsWith("/indexabilityLifecycle")) return compileModule(path.join(process.cwd(), "app/lib/indexabilityLifecycle.ts"));
     if (request.endsWith("/lifecycleDataCache")) return { createLifecycleDataLoader: (_path, _version, load) => load };
     if (request.endsWith("/categoryControls")) return compileModule(path.join(process.cwd(), "app/lib/categoryControls.ts"));
+    if (request.endsWith("/comparisonProductLinks")) return compileModule(path.join(process.cwd(), "app/lib/comparisonProductLinks.ts"));
     if (request.endsWith("/CategoryComparisonControls")) return () => null;
     return originalLoad.call(this, request, parent, isMain);
   };
@@ -60,6 +61,150 @@ function rawOffer(id, retailerId, overrides = {}) {
 function rawProduct(id, name, offers = [rawOffer(id * 10, 1)], overrides = {}) {
   return { id, slug: `product-${id}`, name, brand: "Example Nutrition", category: "Mass Gainer", image: null, product_format: "powder", net_weight_g: 2400, net_volume_ml: null, unit_count: null, unit_type: null, serving_count_verified: null, serving_size_g: null, protein_per_serving_g: null, unit_pricing_verified: true, nutrition_verified: false, is_active: true, merged_into_product_id: null, merged_at: null, offers, ...overrides };
 }
+
+function loadPage(result) {
+  const comparison = loadComparison();
+  const Link = ({ href, children, ...props }) => React.createElement("a", { href, ...props }, children);
+  return compileModule(path.join(process.cwd(), "app/mass-gainer/page.tsx"), {
+    next: {}, "next/link": { __esModule: true, default: Link },
+    "../components/ComparisonProductVisuals": require("./test-helpers/comparison-product-visuals"),
+    "../components/CategoryViewAnalytics": { __esModule: true, default: () => null },
+    "../components/CategoryDecisionPanel": { __esModule: true, default: ({ answers }) =>
+      React.createElement("section", { "data-quick-decision": true },
+        answers.map(answer => React.createElement("a", { key: answer.id, href: answer.productUrl }, answer.name))) },
+    "../components/ComparisonTransparencyLinks": { __esModule: true, default: () => null },
+    "../lib/pricing": pricing, "../lib/categoryDecision": categoryDecision,
+    "../lib/massGainerComparison": { ...comparison, getMassGainerComparison: async () => result },
+  });
+}
+
+function servingProduct({ id = 132, variantId = 1037, weight = 2400, servings = 16,
+  size = 150, price = 33.57, shipping = 3.99, variant = {}, offer = {}, product = {} } = {}) {
+  return rawProduct(id, `Mass Gainer ${weight}g`, [rawOffer(id * 10, 1, {
+    price, shipping_cost: shipping, variant_resolution: "resolved",
+    product_variant: { id: variantId, product_id: id, is_active: true,
+      size_value: weight, size_unit: "g", pack_count: 1, product_format: "powder", ...variant },
+    ...offer,
+  })], { net_weight_g: weight, serving_count_verified: servings, serving_size_g: size, ...product });
+}
+
+function renderProducts(products) {
+  const result = { ...loadComparison().normalizeMassGainerComparison(products, { now: FIXTURE_NOW }), error: false };
+  const page = loadPage(result);
+  return { result, page, html: renderToStaticMarkup(React.createElement(page.MassGainerPageContent, { result })) };
+}
+
+test("approved serving answer is SSR before cards and preserves the existing purchase features", () => {
+  const { html } = renderProducts([servingProduct()]);
+  const body = "Delivered cost per serving is the full delivered pack price divided by the verified number of servings. Read it alongside the stated grams per serving: different portions do not mean equal calories, protein or training outcomes. Compare the exact flavour and pack; where serving information is missing, we do not estimate it.";
+  assert.ok(html.includes(body));
+  assert.ok(html.indexOf("How much does a mass gainer serving cost?") < html.indexOf("<article"));
+  assert.match(html, /Current Mass Gainer comparison/);
+  assert.match(html, /mass-gainer-under-40/);
+  assert.match(html, /mass-gainer-vs-whey-protein/);
+});
+
+test("two distinct confirmed packs keep existing delivered serving arithmetic and exact destinations", () => {
+  const { html, result } = renderProducts([
+    servingProduct(),
+    servingProduct({ id: 124, variantId: 1754, weight: 6000, servings: 25, size: 240, price: 46.97, shipping: 0 }),
+  ]);
+  const quick = html.match(/<section data-quick-decision="true">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(quick);
+  assert.ok([...quick.matchAll(/href="([^"]+)"/g)].every(m => /\?variant=(1037|1754)$/.test(m[1])));
+  const cards = [...html.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map(m => m[1]);
+  for (const [id, variant, count, size, delivered, perServing] of [
+    [132, 1037, 16, 150, "37.56", "2.35"], [124, 1754, 25, 240, "46.97", "1.88"],
+  ]) {
+    const card = cards.find(card => card.includes(`/product/product-${id}?variant=${variant}`));
+    assert.ok(card, `exact card ${id}`);
+    assert.match(card, new RegExp(`Verified servings</dt><dd[^>]*>${count}</dd>`));
+    assert.match(card, new RegExp(`Declared serving size</dt><dd[^>]*>${size} g</dd>`));
+    assert.ok(card.includes(`£${delivered}`));
+    assert.ok(card.includes(`£${perServing}`));
+    const hrefs = [...card.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    assert.ok(hrefs.every(href => href === `/product/product-${id}?variant=${variant}`));
+    const row = result.rows.find(row => row.id === String(id));
+    assert.equal(row.pricePerServing, row.bestOffer.deliveredPrice.totalPrice / count);
+    assert.equal(row.productUrl, `/product/product-${id}`, "shared canonical row stays unchanged");
+  }
+});
+
+test("card destination and serving facts follow the winning offer rather than the first variant", () => {
+  const product = servingProduct();
+  product.offers.unshift(rawOffer(999, 2, { price: 80, variant_resolution: "resolved",
+    product_variant: { id: 888, product_id: 132, is_active: true, size_value: 6000, size_unit: "g" } }));
+  const { html, result } = renderProducts([product]);
+  assert.equal(result.rows[0].bestOffer.nutritionVariant.id, 1037);
+  assert.match(html, /href="\/product\/product-132\?variant=1037"/);
+  assert.doesNotMatch(html, /variant=888/);
+  assert.match(html, /Verified servings<\/dt><dd[^>]*>16<\/dd>/);
+});
+
+test("unknown delivery stays unknown and suppresses delivered serving facts and metrics", () => {
+  const { html, result } = renderProducts([servingProduct({ shipping: null })]);
+  assert.equal(result.rows[0].pricePerServing, null);
+  assert.match(html, /Product price; delivery not known/);
+  assert.doesNotMatch(html, /<dt>(?:Verified servings|Declared serving size|Delivered price \/ serving|Cost \/ 25 g protein)<\/dt>/);
+  assert.doesNotMatch(html, /Includes known delivery/);
+});
+
+test("missing count or portion grams never creates an estimated value", () => {
+  const missingCount = renderProducts([servingProduct({ servings: null })]);
+  assert.doesNotMatch(missingCount.html, /<dt>(?:Verified servings|Declared serving size|Delivered price \/ serving)<\/dt>/);
+  const missingSize = renderProducts([servingProduct({ size: null })]);
+  assert.match(missingSize.html, /Verified servings<\/dt><dd[^>]*>16<\/dd>/);
+  assert.doesNotMatch(missingSize.html, /<dt>Declared serving size<\/dt>/);
+  assert.match(missingSize.html, /£2.35/);
+});
+
+test("unresolved, inactive, foreign and invalid variant identities cannot expose verified metrics or guessed links", () => {
+  for (const options of [
+    { offer: { variant_resolution: "unresolved" } },
+    { offer: { variant_resolution: undefined } },
+    { offer: { product_variant: null } },
+    { variant: { is_active: false } },
+    { variant: { product_id: 999 } },
+    { variant: { id: "invalid" } },
+  ]) {
+    const { html } = renderProducts([servingProduct(options)]);
+    assert.doesNotMatch(html, /href="[^"]*\?variant=/);
+    assert.doesNotMatch(html, /<dt>(?:Verified servings|Declared serving size|Delivered price \/ serving|Delivered price \/ kg|Cost \/ 25 g protein)<\/dt>/);
+  }
+});
+
+test("a different exact pack cannot inherit the canonical serving denominator", () => {
+  const { html, result } = renderProducts([servingProduct({ variant: { size_value: 6000 } })]);
+  assert.equal(result.rows[0].verifiedServingCount, null);
+  assert.equal(result.rows[0].servingSizeG, null);
+  assert.doesNotMatch(html, /<dt>(?:Verified servings|Declared serving size|Delivered price \/ serving)<\/dt>/);
+  assert.match(html, /\?variant=1037/);
+});
+
+test("empty, stale and load-error states keep old prices and serving claims hidden", async () => {
+  for (const products of [[], [servingProduct({ offer: { last_checked_at: "2026-08-10T11:59:59Z" } })]]) {
+    const { html } = renderProducts(products);
+    assert.doesNotMatch(html, /<dt>(?:Verified servings|Declared serving size|Delivered price \/ serving)<\/dt>/);
+    assert.doesNotMatch(html, /How much does a mass gainer serving cost\?/);
+    assert.doesNotMatch(html, /£37.56/);
+  }
+  const empty = loadComparison().normalizeMassGainerComparison([], { now: FIXTURE_NOW });
+  const result = { ...empty, error: true }, page = loadPage(result);
+  const html = renderToStaticMarkup(React.createElement(page.MassGainerPageContent, { result }));
+  assert.match(html, /temporarily unavailable/);
+  assert.doesNotMatch(html, /How much does a mass gainer serving cost\?/);
+  await assert.rejects(() => page.default(), /mass-gainer/i);
+});
+
+test("variant continuation does not change canonical metadata or structured data URLs", async () => {
+  const { page, result } = renderProducts([servingProduct()]);
+  const metadata = await page.generateMetadata();
+  assert.equal(metadata.title, "Compare Mass Gainer Prices UK");
+  assert.equal(metadata.alternates.canonical, "/mass-gainer");
+  const schema = page.buildMassGainerStructuredData(result.rows);
+  assert.equal(schema["@graph"][1].itemListElement[0].url, "https://www.supplementscout.co.uk/product/product-132");
+  assert.doesNotMatch(JSON.stringify(schema), /\?variant=/);
+});
 
 test("Mass Gainer scope requires exact reviewed category and powder format", () => {
   const { isMassGainerProduct } = loadComparison();

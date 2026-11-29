@@ -1,5 +1,20 @@
 # SupplementScout Operating Plan
 
+**29 November 2026 SEO-34 CODE COMPLETE / owner-approved Draft only:**
+Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
+Only /mass-gainer's approved SSR serving-cost answer, existing serving fields
+and confirmed exact-variant card links, with necessary tests/evidence, are
+authorized. SEO-20 remains frozen/binding; SEO-17/21-33, Stage3 off and PR576
+are preserved. No merge, Preview/Production deployment, data/automation/
+credentials write, migration, Google submission or next task.
+[Scope and evidence](rollouts/seo34-mass-gainer-serving-value-2026-11-29.md).
+
+Focused67/full4361 PASS,0 FAIL,3 historical SKIP,inventory373. Paired local
+production builds pass SEO/read/client-JS parity, both real control cards,
+1440/768/390/320px QA and the existing warm-response guard. SEO34 is now
+CODE COMPLETE; only SEO20 remains IN PROGRESS. Exact-head CI and separate
+owner release approval remain required; no public release or traffic claim.
+
 **28 November 2026 SEO-17 CODE COMPLETE / Draft only:** the owner approved exact
 whey switching payload v2 at `2026-11-28T15:11:00Z`. Its one SSR block below
 offers/methodology and before FAQs passes local exact-copy, SEO/data-read/client
@@ -5640,6 +5655,12 @@ Target experience:
 ## 13. Immediate active plan
 
 ### Current active task
+
+SEO-20 stays the frozen/binding measurement task. For this owner-approved
+implementation only:
+Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
+Only /mass-gainer serving-value presentation and exact-variant continuation
+are authorized; older implementation exceptions below are historical.
 
 SEO-20 remains frozen/binding. For the current Sprint5 bundle only:
 Content Growth exception: SEO-25 beside frozen SEO-20; Draft PR only.
