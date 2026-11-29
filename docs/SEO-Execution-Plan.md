@@ -1,5 +1,61 @@
 # SupplementScout SEO Execution Plan
 
+**29 November 2026 Organic Growth Execution Sprint 01 — implementation candidate:**
+Owner-approved bounded implementation and one PR only; no merge or production
+release. No new SEO number, roadmap reorder or reopening of completed work.
+Current owner confirmation supersedes older pending-release checkpoints for
+SEO17/34 and PR579; frozen surfaces and the binding SEO20 sequence are unchanged.
+
+Target: `https://www.supplementscout.co.uk/product/applied-nutrition-iso-xp-1kg`.
+Only three existing landing candidates were assessed: homepage, magnesium and
+ISO-XP. The homepage already supplies exact-variant/delivered comparisons and
+purchase links. Magnesium's query alignment is already live and its documented
+freeze is preserved. No guide, ranking or URL is added or edited.
+
+Existing report run `46173768623`, artifact `15275026562`, generated 28 November,
+provides the complete final 20–26 November window: GSC 14 clicks/2,353 impressions;
+GA4 Organic Search 6 users/35 sessions/263 views/2 retailer-offer clicks. ISO-XP
+has 1 click/5 impressions and a submitted-and-indexed inspection. Query rows
+for that URL are absent from the capped 250 page-query results, not proved zero.
+These small counts do not establish a CTR problem. Newer run `46173187514`
+covers 21–27 November but final GSC rows end on the 26th; later generated runs
+are historical backfills. No report workflow was dispatched for this sprint.
+
+Public GETs on 29 November at 21:33–21:34 UTC returned HTTP200 for all three
+candidates. ISO-XP had 13 fresh offers from two retailers and nine variant
+choices, while its unresolved-selection hero said Price unavailable, availability
+being rechecked and No offer available. Explicit Choco Caramel2075 and Choco
+Bueno2073 selections both show GBP44.98 delivered in the captured local baseline.
+The confirmed gap is the misleading dead end before selection, not missing
+pricing logic or missing nutrition. The shared product page now uses its existing
+resolved/fresh offer collection and price validator for this one continuation:
+Prices by variant, a short instruction and a native anchor to the existing
+flavour/pack chooser. Invalid selections retain their warning; stale, out-of-stock,
+unresolved or unpriced offers do not create a priced-variant continuation.
+No variant is selected automatically. Selected product pages retain their output.
+
+Before implementation, main `517b2755fc3ac3e8f2be23034420396a67b05ec3` was built
+with the existing isolated quality-gate environment. Reuse the existing SEO34
+GET/HEAD-only local Next harness and capture script with only checkout, port and
+target-path configuration: capture once, replay identical inputs after, compare
+catalogue read shapes/counts, JS bytes/hashes, SEO/schema and selected controls.
+Keep its six warm HTTP samples and unchanged `after <= before * 1.5 + 100ms`
+guard. No extra baseline Preview, fixture system, harness or threshold change.
+Focused regressions, quick/full verification, Guardian, standard CI, responsive
+and keyboard QA plus targeted diff review remain review gates for the candidate;
+their exact-head results belong in the single PR. No live or field-CWV claim.
+Test files are not added, removed or renamed; review the existing inventory seal.
+
+Primary business metric: absolute GSC organic clicks to this exact URL over
+complete, settled comparable windows after a separately approved release;
+baseline 1 click/5 impressions on 20–26 November. Use existing impressions,
+returned queries and position as context. Use existing GA4 organic users and
+retailer_offer_click only at attribution detail actually present in the existing
+reports: the two-click baseline is site-wide, not ISO-XP-specific. No new event,
+parameter, report file or dashboard. Refresh the pre-release baseline from an
+already generated standard report when release is approved. A retailer click
+is not a sale; implementation is not evidence of traffic or conversion growth.
+
 **29 November 2026 SEO-34 CODE COMPLETE / owner-approved Draft only:**
 Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
 Only the existing /mass-gainer approved SSR serving-cost answer, verified

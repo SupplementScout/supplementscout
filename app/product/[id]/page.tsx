@@ -363,6 +363,8 @@ export default async function ProductPage({
   )].filter((variant) => variant.is_active === true && String(variant.product_id) === String(product.id))
     .map((variant) => [String(variant.id), variant])).values()];
   const selectionUnavailable = selectedVariant === null;
+  const variantSelectionRequired = selectionUnavailable && variantChoices.length > 0 &&
+    productOffers.some((offer) => getKnownProductPrice(offer.price) !== null);
   const comparisons = buildProductOfferComparisons(productOffers);
   let chartData: { date: string; price: number }[] = [];
 
@@ -677,7 +679,7 @@ export default async function ProductPage({
                       {bestOfferPrice?.label || (selectionUnavailable ? "Choose a variant" : OFFER_PRESENTATION_LABELS[offerPresentation.state])}
                     </StatusBadge>
                     <div className="mt-3 break-words text-[48px] font-extrabold leading-none tracking-[-0.04em] text-[var(--ss-ink)] [overflow-wrap:anywhere] sm:text-6xl lg:text-5xl">
-                      {bestOfferPrice?.primaryPrice || "Price unavailable"}
+                      {bestOfferPrice?.primaryPrice || (variantSelectionRequired ? "Prices by variant" : "Price unavailable")}
                     </div>
                     {bestOfferPrice && (
                       <p className="mt-3 break-words text-sm font-semibold text-[#111827] [overflow-wrap:anywhere]">
@@ -707,11 +709,13 @@ export default async function ProductPage({
                     {!cheapestOffer && (
                       <div className="mt-4 space-y-1 border-t border-zinc-200 pt-4 text-sm text-[#4B5563]">
                         <p className="font-semibold text-[#111827]">
-                          {offerPresentation.state === "RECENT"
-                            ? "Previously in stock; availability is being rechecked."
-                            : offerPresentation.state === "OUT_OF_STOCK"
-                              ? "A current retailer check confirmed this product is out of stock."
-                              : "Retailer availability is being rechecked."}
+                          {variantSelectionRequired
+                            ? "Select an exact flavour and pack below to see its price and retailer link."
+                            : offerPresentation.state === "RECENT"
+                              ? "Previously in stock; availability is being rechecked."
+                              : offerPresentation.state === "OUT_OF_STOCK"
+                                ? "A current retailer check confirmed this product is out of stock."
+                                : "Retailer availability is being rechecked."}
                         </p>
                         {latestVerificationDate && (
                           <p>Latest verification: {latestVerificationDate}</p>
@@ -745,6 +749,13 @@ export default async function ProductPage({
                         {cheapestOffer.retailer?.name || "retailer"}
                         <SupplementScoutIcon name="external-link" size={18} />
                       </RetailerOfferLink>
+                    ) : variantSelectionRequired ? (
+                      <a
+                        href="#product-variants"
+                        className="flex min-h-12 w-full min-w-0 max-w-full items-center justify-center rounded-2xl bg-[var(--ss-ink)] px-6 py-3 text-center font-semibold text-white hover:bg-[var(--ss-accent-strong)] focus:outline-none focus:ring-2 focus:ring-[var(--ss-accent)] focus:ring-offset-2 lg:px-8"
+                      >
+                        Choose flavour and pack
+                      </a>
                     ) : (
                       <button
                         disabled
@@ -787,7 +798,11 @@ export default async function ProductPage({
               className="order-3 w-full min-w-0 max-w-full lg:order-none"
             >
                 {(variantChoices.length > 1 || (selectionUnavailable && variantChoices.length > 0)) && (
-                  <section className="mt-5 w-full min-w-0 max-w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:mt-7 sm:p-6 lg:mt-8 lg:rounded-3xl lg:p-8">
+                  <section
+                    id={variantSelectionRequired ? "product-variants" : undefined}
+                    tabIndex={variantSelectionRequired ? -1 : undefined}
+                    className="mt-5 w-full min-w-0 max-w-full rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:mt-7 sm:p-6 lg:mt-8 lg:rounded-3xl lg:p-8"
+                  >
                     <h2 className="text-xl font-bold text-gray-900">
                       Choose a variant
                     </h2>
