@@ -1,5 +1,18 @@
 # SupplementScout Operating Plan
 
+**29 November 2026 Organic Growth Execution Sprint 01 — implementation candidate:**
+The owner authorizes one bounded purchase-path improvement, tests, standard CI
+and one PR; merge and production deployment remain unapproved. No new SEO task
+number or sequence change. Main `517b2755fc3ac3e8f2be23034420396a67b05ec3`,
+PR579, Vegan Protein Value and SEO17/21–34 are treated as completed per the
+current owner instruction; older release-pending checkpoints below are historical.
+Frozen surfaces, PR576, Predators Gear, Stage3 off and Myprotein/ON deferral stay
+preserved. The selected existing ISO-XP purchase path replaces a misleading
+unavailable panel with an explicit variant-selection continuation only when
+fresh, identity-confirmed priced offers exist. Selection, pricing and data
+authority stay unchanged. Scope, source evidence, measurement and validation
+method are recorded in the existing SEO ledger; this is not a live closeout.
+
 **29 November 2026 SEO-34 CODE COMPLETE / owner-approved Draft only:**
 Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
 Only /mass-gainer's approved SSR serving-cost answer, existing serving fields

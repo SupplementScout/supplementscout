@@ -1002,6 +1002,47 @@ test("ON canonical 2.27kg never silently substitutes 450g or advertises the £62
   assert.match(result.html, /\?variant=712/);
 });
 
+test("an unselected product with fresh priced variants offers a crawlable next step instead of an outage", async () => {
+  const result = await renderProductPage(onIntegrityFixture());
+  const panel = purchasePanel(result.html);
+  assert.match(panel, /Prices by variant/);
+  assert.match(panel, /href="#product-variants"[^>]*>Choose flavour and pack<\/a>/);
+  assert.match(result.html, /<section id="product-variants" tabindex="-1"/);
+  assert.doesNotMatch(panel, /Price unavailable|No offer available|availability is being rechecked|product_best_offer/);
+  assert.doesNotMatch(panel, /£32\.00|£94\.94/);
+  assert.match(result.html, /href="\/product\/optimum-nutrition-gold-standard-whey-2-27kg\?variant=4566"/);
+  assert.equal(result.metadata.alternates.canonical, "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg");
+  assert.deepEqual(result.reads, ["products", "products", "offers", "retailer_products"]);
+  const unknownDelivery = onIntegrityFixture();
+  unknownDelivery.offerOverrides.shipping_cost = null;
+  unknownDelivery.extraOffers[0].shipping_cost = null;
+  const unknown = await renderProductPage(unknownDelivery);
+  assert.match(purchasePanel(unknown.html), /href="#product-variants"/);
+  assert.doesNotMatch(purchasePanel(unknown.html), /£32\.00|£94\.94|free delivery|product_best_offer/);
+});
+
+test("variant recovery preserves invalid-selection warnings and leaves unavailable offers honest", async () => {
+  const invalid = await renderProductPage(onIntegrityFixture({ variantId: "999" }));
+  assert.match(purchasePanel(invalid.html), /requested variant could not be confirmed/);
+  assert.match(purchasePanel(invalid.html), /href="#product-variants"/);
+  assert.doesNotMatch(purchasePanel(invalid.html), /product_best_offer|£32\.00/);
+  for (const state of [
+    { empty: true },
+    { offerOverrides: { product_variant_id: "4566", last_checked_at: "2000-01-01T00:00:00Z" }, extraOffers: [] },
+    { offerOverrides: { product_variant_id: "4566", in_stock: false }, extraOffers: [] },
+    { offerOverrides: { product_variant_id: "4566", price: 0 }, extraOffers: [] },
+    { variantOverrides: { product_id: "999" }, extraVariants: [], extraOffers: [] },
+    { variantOverrides: { is_active: false }, extraVariants: [], extraOffers: [] },
+  ]) {
+    const result = await renderProductPage(onIntegrityFixture(state));
+    assert.doesNotMatch(purchasePanel(result.html), /href="#product-variants"|Prices by variant|product_best_offer/);
+    assert.match(purchasePanel(result.html), /Price unavailable/);
+  }
+  const selected = await renderProductPage(onIntegrityFixture({ variantId: "4566" }));
+  assert.match(purchasePanel(selected.html), /\/go\/11\?source=product_best_offer/);
+  assert.doesNotMatch(selected.html, /href="#product-variants"|id="product-variants"|Prices by variant/);
+});
+
 test("explicit 450g selection binds price, CTA, metrics and summary without inheriting the 2.27kg facts", async () => {
   const result = await renderProductPage(onIntegrityFixture({ variantId: "4566" }));
   assert.match(purchasePanel(result.html), /Delicious Strawberry \/ 450g/);
