@@ -271,3 +271,157 @@ test("vegan identity overrides raw Whey Protein category while non-vegan ranking
   assert.deepEqual(result.rows.map((candidate) => candidate.productUrl), ["/product/2", "/product/3", "/product/4"]);
   assert.deepEqual(selectBetterValueAlternatives([veganRow("1", 2), beef, unknown], veganOptions).rows, []);
 });
+
+function runtimeFixture({ large = false, vegan = true } = {}) {
+  const mappings = [];
+  const checkedAt = new Date().toISOString();
+  let nextMapping = 1000;
+  function product(id, name, offerSpecs, metrics = {}) {
+    return {
+      id, name, slug: `test-${id}`, brand: "TEST ONLY", category: "Whey Protein", image: null,
+      product_format: "powder", net_weight_g: 500, serving_count_verified: 20,
+      serving_size_g: 25, protein_per_serving_g: 19, unit_pricing_verified: true,
+      nutrition_verified: true, is_active: true, merged_into_product_id: null, merged_at: null,
+      ...metrics,
+      offers: offerSpecs.map(({ variantId = `${id}01`, price, delivery, mappingId, override = {} }, index) => {
+        const retailerProductId = mappingId || String(nextMapping++);
+        mappings.push({ id: retailerProductId, product_id: id, product_variant: {
+          id: variantId, product_id: id, is_active: true, display_name: "Vanilla powder",
+          size_value: metrics.net_weight_g || 500, size_unit: "g", nutrition_override: override,
+        } });
+        return { id: `${id}${index}`, retailer_product_id: retailerProductId,
+          price, shipping_cost: delivery, in_stock: true, last_checked_at: checkedAt,
+          url: `https://test-only.example/${retailerProductId}`,
+          retailer: { id: String(index + 1), name: `TEST ONLY ${index}`, slug: `test-${index}` } };
+      }),
+    };
+  }
+  const source = product("71", vegan ? "TEST ONLY Vegan Protein 500g" : "TEST ONLY Whey Protein 500g", [
+    { variantId: "1624", price: 17.67, delivery: 3.99 },
+    { variantId: "1624", price: 17.99, delivery: 4.99 },
+    { variantId: "1624", price: 19.99, delivery: 0, mappingId: "999999" },
+  ]);
+  const alternative = product("897", vegan ? "TEST ONLY Plant Protein 2kg" : "TEST ONLY Whey Protein 2kg", [
+    { variantId: "1484", price: 35.99, delivery: 3.99 },
+  ], { net_weight_g: 2000, serving_count_verified: 66, serving_size_g: 30, protein_per_serving_g: 21 });
+  const products = [source, alternative];
+  if (large) for (let i = 0; i < 125; i++) products.push(product(String(90000 + i), "TEST ONLY Whey Protein 500g",
+    Array.from({ length: i === 0 ? 35 : 8 }, () => ({ price: 100, delivery: 5 }))));
+  // SQL can return older mappings before the newly added cheapest exact offer.
+  mappings.sort((a, b) => a.id === "999999" ? 1 : b.id === "999999" ? -1 : a.id.localeCompare(b.id));
+  return { products, mappings, source, alternative };
+}
+
+function runtimeLoader(fixture, { omitMapping = null } = {}) {
+  const reads = [];
+  const freshness = compileModule(path.join(process.cwd(), "app/lib/offerFreshness.ts"));
+  const category = compileModule(path.join(process.cwd(), "app/lib/categoryComparison.ts"), {
+    "./creatineLaunch": { isCreatineOfferFresh: freshness.isOfferFresh },
+    "./offerFreshness": freshness,
+    "./pricing": compileModule(path.join(process.cwd(), "app/lib/pricing.ts")),
+  });
+  function client(identity) {
+    return { from(table) {
+      const read = { identity, table, filters: [] }; reads.push(read);
+      const query = {
+        select(value) { read.select = value; return query; },
+        eq() { return query; }, is() { return query; }, order() { return query; },
+        in(key, ids) { read.filters.push([key, ids]); return query; },
+        range(from, to) { read.range = [from, to]; return query; },
+        then(resolve, reject) {
+          if (!identity) return Promise.resolve({ data: fixture.products, count: fixture.products.length, error: null }).then(resolve, reject);
+          const rows = fixture.mappings.filter(row => row.id !== omitMapping);
+          // Reproduce the service's existing 1000-row cap without raising it.
+          const data = table === "retailer_products" ? rows.slice(0, 1000) : fixture.products.slice(0, 1000).map(product => ({
+            retailer_products: rows.filter(row => row.product_id === product.id).slice(0, 1000),
+          }));
+          return Promise.resolve({ data, error: null }).then(resolve, reject);
+        },
+      };
+      return query;
+    } };
+  }
+  const variants = compileModule(path.join(process.cwd(), "app/lib/categoryComparisonVariants.ts"), {
+    "server-only": {}, "./supabaseAdmin": { supabaseAdmin: client(true) },
+  });
+  const feature = compileModule(featurePath, {
+    "server-only": {}, react: { cache: fn => fn }, "./categoryComparison": category,
+    "./categoryComparisonVariants": variants,
+    "./nutritionMetrics": compileModule(path.join(process.cwd(), "app/lib/nutritionMetrics.ts")),
+    "./comparisonProductLinks": compileModule(path.join(process.cwd(), "app/lib/comparisonProductLinks.ts")),
+    "./proteinTaxonomy": compileModule(path.join(process.cwd(), "app/lib/proteinTaxonomy.ts")),
+    "./supabase": { supabase: client(false) },
+  });
+  return { ...feature, ...variants, reads };
+}
+
+test("1031 mappings retain the cheapest exact offer and correct savings with the same two reads", async () => {
+  const fixture = runtimeFixture({ large: true });
+  assert.equal(fixture.products.length, 127);
+  assert.equal(fixture.mappings.length, 1031);
+  const loader = runtimeLoader(fixture);
+  const result = await loader.getBetterValueAlternatives("71", "Whey Protein", "powder", "1624");
+  assert.equal(result.currentValue, 19.99 / 20 / 19 * 25);
+  const alternative = result.rows.find(row => row.id === "897");
+  assert.ok(alternative);
+  assert.equal(alternative.value, 39.98 / 66 / 21 * 25);
+  assert.equal(alternative.savingPercent, (result.currentValue - alternative.value) / result.currentValue * 100);
+  assert.equal(alternative.savingPercent.toFixed(1), "45.2");
+  assert.equal(loader.reads.length, 2);
+  assert.deepEqual(loader.reads[0].range, [0, 199]);
+  assert.equal(loader.reads[1].filters.find(([key]) => key === "retailer_products.id")[1].length, 1031);
+  assert.doesNotMatch(loader.reads[1].select, /\blimit\b/i);
+});
+
+test("selected variants use their own price and reviewed nutrition, never the cheaper family variant", async () => {
+  const fixture = runtimeFixture();
+  const other = { ...fixture.source.offers[2], id: "other", retailer_product_id: "888888", price: 15 };
+  fixture.source.offers.push(other);
+  fixture.mappings.push({ id: "888888", product_id: "71", product_variant: {
+    id: "1008", product_id: "71", is_active: true, size_value: 500, size_unit: "g",
+    nutrition_override: { serving_count_verified: 18, protein_per_serving_g: 17, unit_pricing_verified: true, nutrition_verified: true },
+  } });
+  const loader = runtimeLoader(fixture);
+  const forest = await loader.getBetterValueAlternatives("71", "Whey Protein", "powder", "1624");
+  const chocolate = await loader.getBetterValueAlternatives("71", "Whey Protein", "powder", "1008");
+  assert.equal(forest.currentValue, 19.99 / 20 / 19 * 25);
+  assert.equal(chocolate.currentValue, 15 / 18 / 17 * 25);
+  assert.notEqual(forest.rows[0].savingPercent, chocolate.rows[0].savingPercent);
+});
+
+test("savings use delivered unrounded values and unknown delivery never becomes zero", async () => {
+  const fixture = runtimeFixture();
+  const result = await runtimeLoader(fixture).getBetterValueAlternatives("71", "Whey Protein", "powder", "1624");
+  const alternative = result.rows[0];
+  assert.equal(alternative.value, 39.98 / 66 / 21 * 25);
+  assert.notEqual(alternative.value, 35.99 / 66 / 21 * 25);
+  assert.notEqual(alternative.savingPercent, (1.32 - 0.72) / 1.32 * 100);
+  fixture.source.offers.forEach(offer => { offer.shipping_cost = null; });
+  assert.deepEqual(await runtimeLoader(fixture).getBetterValueAlternatives("71", "Whey Protein", "powder", "1624"), { basis: null, currentValue: null, rows: [] });
+});
+
+test("incomplete mapping responses fail closed rather than manufacture savings from a higher source price", async () => {
+  const fixture = runtimeFixture();
+  const loader = runtimeLoader(fixture, { omitMapping: "999999" });
+  await assert.rejects(loader.resolveCategoryComparisonVariants(fixture.products, { failOnError: true }), /Incomplete exact product variants/);
+  const defaultResult = await loader.resolveCategoryComparisonVariants(fixture.products);
+  assert.ok(defaultResult.flatMap(product => product.offers).every(offer => offer.variant_resolution === "unresolved"));
+});
+
+test("missing nutrition or unresolved selected identity cannot invent a protein saving", async () => {
+  const fixture = runtimeFixture();
+  fixture.source.nutrition_verified = false;
+  const result = await runtimeLoader(fixture).getBetterValueAlternatives("71", "Whey Protein", "powder", "1624");
+  assert.notEqual(result.basis, "cost_per_25g_protein");
+  const absent = runtimeFixture();
+  absent.mappings.filter(row => row.product_id === "71").forEach(row => { row.product_variant = null; });
+  assert.deepEqual(await runtimeLoader(absent).getBetterValueAlternatives("71", "Whey Protein", "powder", "1624"), { basis: null, currentValue: null, rows: [] });
+});
+
+test("non-vegan products receive the same exact delivered-price correction without changing ranking", async () => {
+  const fixture = runtimeFixture({ large: true, vegan: false });
+  const result = await runtimeLoader(fixture).getBetterValueAlternatives("71", "Whey Protein", "powder", "1624");
+  assert.equal(result.currentValue, 19.99 / 20 / 19 * 25);
+  assert.equal(result.rows[0].id, "897");
+  assert.equal(result.rows[0].savingPercent.toFixed(1), "45.2");
+});

@@ -30,13 +30,13 @@ function projectRow(row, selection, table) {
     for (const raw of parts) {
         const part = raw.trim();
         if (part === '*') {
-            const virtual = { products: ['offers'], offers: ['retailer'], retailer_products: ['product_variant'] }[table] || [];
+            const virtual = { products: ['offers', 'retailer_products'], offers: ['retailer'], retailer_products: ['product_variant'] }[table] || [];
             for (const [key, value] of Object.entries(row))
                 if (!virtual.includes(key))
                     result[key] = value;
         }
         else if (part.includes('(')) {
-            const name = part.slice(0, part.indexOf('(')).split(':')[0].trim();
+            const name = part.slice(0, part.indexOf('(')).split(':')[0].split('!')[0].trim();
             const nested = part.slice(part.indexOf('(') + 1, part.lastIndexOf(')'));
             const value = row[name];
             result[name] = Array.isArray(value) ? value.map(v => projectRow(v, nested)) : value ? projectRow(value, nested) : null;
@@ -64,6 +64,8 @@ function fixture(count = 120, category = 'Pre Workout', variantsPerProduct = 3) 
                 history.push({ offer_id: o.id, total_price: o.total_price, checked_at: new Date(Date.now() - d * 86400000).toISOString() });
         }
     }
+    for (const product of data.products)
+        product.retailer_products = retailerProducts.filter(row => String(row.product_variant?.product_id) === String(product.id));
     data.candidates.forEach((c, i) => c.id = i + 1);
     return { ...data, retailerProducts, offers, history };
 }
@@ -92,6 +94,10 @@ function loadPage(data, route, { ref = null, profile = false, warmHub = true } =
                                     continue;
                                 }
                                 const ids = op === 'in' ? new Set(v.map(String)) : null;
+                                if (op === 'in' && k === 'retailer_products.id') {
+                                    rows = rows.map(row => ({ ...row, retailer_products: (row.retailer_products || []).filter(mapping => ids.has(String(mapping.id))) }));
+                                    continue;
+                                }
                                 rows = rows.filter(r => op === 'in' ? ids.has(String(r[k])) : op === 'lte' ? String(r[k]) <= String(v) : op === 'ilike' ? String(r[k]).toLowerCase() === String(v).toLowerCase() : v === null ? r[k] === null : String(r[k]) === String(v));
                             }
                             const count = rows.length;

@@ -342,7 +342,12 @@ test("vegan journey preserves actual loader reads, limits, metadata, schema and 
     const after = loadActualPage(data, route);
     for (const state of ["cold", "warm"]) {
       const expected = await before.run(params), actual = await after.run(params);
-      assert.deepEqual(after.calls, before.calls, `${route}/${state}: same queries, projections, limits and payload`);
+      const oldMappings = before.calls.filter(call => call.table === "retailer_products" && !call.select[0].includes("external_options"));
+      const newMappings = after.calls.filter(call => call.select[0].includes("retailer_products!retailer_products_product_id_fkey"));
+      assert.equal(after.calls.length, before.calls.length, `${route}/${state}: no extra reads`);
+      assert.equal(newMappings.length, oldMappings.length, `${route}/${state}: one grouped lookup replaces each flat lookup`);
+      assert.deepEqual(after.calls.filter(call => !newMappings.includes(call)), before.calls.filter(call => !oldMappings.includes(call)), `${route}/${state}: catalogue queries, projections and limits unchanged`);
+      assert.deepEqual(newMappings.map(call => call.conditions.find(([, key]) => key === "retailer_products.id")[2]), oldMappings.map(call => call.conditions.find(([, key]) => key === "id")[2]), "same requested mapping IDs");
       assert.deepEqual(actual.metadata, expected.metadata, `${route}/${state}: unchanged SEO`);
       assert.deepEqual(actual.boundaryProps.map(({ component }) => component), expected.boundaryProps.map(({ component }) => component), `${route}/${state}: no additional client components`);
       if (route === "vegan-protein") {

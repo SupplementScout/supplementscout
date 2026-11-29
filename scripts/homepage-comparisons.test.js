@@ -89,15 +89,21 @@ test("public rendering preserves complete HTML, metadata, client props and reads
     const after = loadPage(data, route);
     for (const read of ["initial", "warm"]) {
       const expected = await before.run(params), actual = await after.run(params);
+      const oldMappings = before.calls.filter(call => call.table === "retailer_products" && !call.select[0].includes("external_options"));
+      const newMappings = after.calls.filter(call => call.select[0].includes("retailer_products!retailer_products_product_id_fkey"));
+      const expectedReads = before.calls.filter(call => !oldMappings.includes(call));
+      const actualReads = after.calls.filter(call => !newMappings.includes(call));
+      assert.equal(newMappings.length, oldMappings.length, "one grouped lookup replaces each flat lookup");
+      assert.deepEqual(newMappings.map(call => call.conditions.find(([, key]) => key === "retailer_products.id")[2]), oldMappings.map(call => call.conditions.find(([, key]) => key === "id")[2]), "same requested mapping IDs");
       if (route === "product/[id]") {
         assert.deepEqual(actual.metadata, expected.metadata, "PDP identity and SEO metadata are unchanged");
         assert.ok(after.calls.length <= before.calls.length, "exact-variant presentation adds no queries");
       } else {
         for (const key of ["html", "metadata", "boundaryProps"]) assert.deepEqual(actual[key], expected[key], `${route}/${read}/${key}`);
         if (route === "compare") {
-          assert.deepEqual(after.calls.filter((call) => call.table !== "price_history"), before.calls.filter((call) => call.table !== "price_history"));
+          assert.deepEqual(actualReads.filter((call) => call.table !== "price_history"), expectedReads.filter((call) => call.table !== "price_history"));
           assert.ok(after.calls.filter((call) => call.table === "price_history").length <= before.calls.filter((call) => call.table === "price_history").length);
-        } else assert.deepEqual(after.calls, before.calls, `${route}/${read}/reads`);
+        } else assert.deepEqual(actualReads, expectedReads, `${route}/${read}/reads`);
       }
     }
   }
