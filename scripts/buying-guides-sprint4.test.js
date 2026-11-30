@@ -168,10 +168,16 @@ const brandPairRoute = "/guides/per4m-whey-vs-applied-nutrition-critical-whey";
 const brandPairFile = "app" + brandPairRoute + "/page.tsx";
 const brandPairPage = load(brandPairFile);
 const brandPairTargets = [
-  { id:"12",slug:"per4m-whey-protein-2kg",variantId:"1126",flavour:"Salted Caramel",grams:2000,brand:"Per4m",expectedName:"Per4m Whey Protein 2kg" },
+  { id:"995",slug:"per4m-whey-advanced-protein-2010g",variantId:"3582",flavour:"Salted Caramel",grams:2010,brand:"Per4m",expectedName:"Per4m Whey Advanced Protein 2010g" },
   { id:"743",slug:"applied-nutrition-critical-whey-2kg",variantId:"808",flavour:"Salted Caramel",grams:2000,brand:"Applied Nutrition",expectedName:"Applied Nutrition Critical Whey 2kg" },
 ];
-function brandPairRows(options = {}) { return brandPairTargets.map(t => product(t,options)); }
+function brandPairRows(options = {}) {
+  const rows=brandPairTargets.map(t => product(t,options));
+  const nutrition={serving_count_verified:67,serving_size_g:30,protein_per_serving_g:22};
+  Object.assign(rows[0],nutrition);
+  if(options.nutrition!==false)Object.assign(rows[0].offers[0].product_variant.nutrition_override,nutrition);
+  return rows;
+}
 function brandPairHtml(rows, at = now) {
   return renderToStaticMarkup(React.createElement(brandPairPage.Per4mCriticalWheyGuideContent,{result:{rows,error:false},now:at}));
 }
@@ -180,9 +186,12 @@ test("brand-pair guide renders exact same-flavour packs and delivered weight cos
   const rows=brandPairRows({nutrition:false,price:20,shipping:4});
   rows[1].offers[0].price=21;rows[1].offers[0].shipping_cost=0;
   const body=brandPairHtml(rows);
-  for(const value of ["\u00a324.00","\u00a312.00 per kg","\u00a321.00","\u00a310.50 per kg","\u00a30.00"])assert.ok(body.includes(value),value);
+  for(const value of ["\u00a324.00","\u00a311.94 per kg","\u00a321.00","\u00a310.50 per kg","\u00a30.00"])assert.ok(body.includes(value),value);
   assert.equal((body.match(/<h1\b/g)||[]).length,1);
-  assert.equal((body.match(/Salted Caramel · one 2 kg pack/g)||[]).length,2);
+  assert.equal((body.match(/Salted Caramel · one 2\.01 kg pack/g)||[]).length,1);
+  assert.equal((body.match(/Salted Caramel · one 2 kg pack/g)||[]).length,1);
+  assert.match(body,/The pack weights differ/);
+  assert.doesNotMatch(body,/Each selected pack contains 2,000 g|Salted Caramel 2 kg packs|recorded 2 kg/);
   assert.equal((body.match(/dateTime="2026-11-17T17:00:00Z"/g)||[]).length,2);
 });
 test("brand-pair guide cannot borrow base-product nutrition or incomplete exact overrides",()=>{
@@ -200,6 +209,9 @@ test("approved exact nutrition exposes only existing shared serving and protein 
     assert.equal(body.split('<dt>'+metric+'</dt>').length-1,2,metric);
   }
   assert.match(body,/<dt>Verified servings<\/dt><dd>80<\/dd>/);
+  assert.match(body,/<dt>Verified servings<\/dt><dd>67<\/dd>/);
+  assert.match(body,/<dt>Delivered cost per serving<\/dt><dd>\u00a30.36<\/dd>/);
+  assert.match(body,/<dt>Delivered cost per 25 g protein<\/dt><dd>\u00a30.41<\/dd>/);
   assert.match(body,/<dt>Delivered cost per serving<\/dt><dd>\u00a30.30<\/dd>/);
   assert.match(body,/<dt>Delivered cost per 25 g protein<\/dt><dd>\u00a30.38<\/dd>/);
 });
@@ -210,7 +222,7 @@ test("wrong brand, name, canonical identity, category, inactive or merged produc
   }
 });
 test("another flavour, weight, pack count, parent, variant or format cannot replace an exact pair target",()=>{
-  for(const patch of [{id:999},{product_id:999},{flavour_label:"Vanilla"},{size_value:2010},{size_value:1800},{size_unit:"kg"},{pack_count:2},{is_active:false},{product_format:"liquid"}]){
+  for(const patch of [{id:1126},{id:999},{product_id:12},{product_id:999},{flavour_label:"Vanilla"},{size_value:2000},{size_value:1800},{size_unit:"kg"},{pack_count:2},{is_active:false},{product_format:"liquid"}]){
     const rows=brandPairRows();Object.assign(rows[0].offers[0].product_variant,patch);
     assert.equal((brandPairHtml(rows).match(/<dt>Delivered total/g)||[]).length,1,JSON.stringify(patch));
   }
@@ -222,13 +234,21 @@ test("stale, out-of-stock and unknown-delivery pair offers disappear without hid
     const rows=brandPairRows();Object.assign(rows[0].offers[0],patch);const body=brandPairHtml(rows);
     assert.equal((body.match(/<dt>Delivered total/g)||[]).length,1,JSON.stringify(patch));
     assert.match(body,/No current in-stock offer with known delivery passes/);
-    assert.match(body,/variant=1126/);
+    assert.match(body,/variant=3582/);
+    assert.match(body,/PER4M Whey Advanced Protein: Salted Caramel, one 2\.01 kg pack/);
+    assert.doesNotMatch(body,/Each selected pack contains 2,000 g/);
   }
 });
 test("cached pair data ages out at render time and never reuses another variant's price",()=>{
-  const rows=brandPairRows();const other=product({...brandPairTargets[0],variantId:"999",flavour:"Vanilla"},{price:1,shipping:0});
+  const rows=brandPairRows();const other=product({id:"12",slug:"per4m-whey-protein-2kg",variantId:"1126",flavour:"Salted Caramel",grams:2000,brand:"Per4m",expectedName:"Per4m Whey Protein 2kg"},{price:1,shipping:0});
+  other.offers[0].id=1053;
   rows[0].offers.push(...other.offers);
+  rows.push(other);
   assert.doesNotMatch(brandPairHtml(rows),/\u00a31.00/);
+  const onlyOld=brandPairHtml([other,rows[1]]);
+  assert.equal((onlyOld.match(/<dt>Delivered total/g)||[]).length,1);
+  assert.match(onlyOld,/No current in-stock offer with known delivery passes/);
+  assert.doesNotMatch(onlyOld,/variant=1126|\u00a31.00/);
   const stale=brandPairHtml(rows,new Date("2026-11-19T00:00:00Z"));
   assert.doesNotMatch(stale,/<dt>Delivered total/);assert.equal((stale.match(/No current in-stock offer with known delivery passes/g)||[]).length,2);
   assert.match(brandPairHtml([]),/Current examples are unavailable/);
@@ -237,10 +257,10 @@ test("pair weight cost stays unavailable without shared unit-pricing approval",(
   const rows=brandPairRows({nutrition:false});rows[0].unit_pricing_verified=false;
   const body=brandPairHtml(rows);assert.equal((body.match(/per kg of powder, including delivery/g)||[]).length,1);
   assert.match(body,/Price per kg is unavailable/);assert.equal((body.match(/<dt>Delivered total/g)||[]).length,2);
-  // Mirrors the observed PER4M data shape, with TEST ONLY amounts: an exact
-  // weight override cannot borrow the base product's unit-pricing approval.
+  // TEST ONLY partial override: an exact weight override cannot borrow the
+  // base product's unit-pricing approval, even when the pack identity matches.
   const ownWeight=brandPairRows({nutrition:false});
-  ownWeight[0].offers[0].product_variant.nutrition_override={net_weight_g:2000,nutrition_verified:true};
+  ownWeight[0].offers[0].product_variant.nutrition_override={net_weight_g:2010,nutrition_verified:true};
   const partial=brandPairHtml(ownWeight);
   assert.equal((partial.match(/per kg of powder, including delivery/g)||[]).length,1);
   assert.equal((partial.match(/<dt>Delivered total/g)||[]).length,2);
@@ -249,7 +269,7 @@ test("pair weight cost stays unavailable without shared unit-pricing approval",(
 test("pair commercial handoff uses existing product IDs and exact product variant URLs, with an honest selector caveat",()=>{
   const body=brandPairHtml(brandPairRows());
   for(const target of brandPairTargets)assert.ok(body.includes('href="/product/'+target.slug+'?variant='+target.variantId+'"'));
-  assert.ok(body.includes('href="/compare?left=12&amp;right=743"'));
+  assert.ok(body.includes('href="/compare?left=995&amp;right=743"'));
   assert.match(body,/may differ from these Salted Caramel examples/);
   for(const href of ["/how-we-compare","/data-freshness","/affiliate-disclosure","/whey-protein","/guides/cost-per-25g-protein"])assert.ok(body.includes('href="'+href+'"'));
   assert.match(body,/not a laboratory or taste test/);assert.match(body,/Missing shipping is not free/);
@@ -260,6 +280,8 @@ test("pair metadata, sitemap and factual schema follow the approved release life
   for(const params of [{},{sort:"price"},{utm_source:"test"}]){
     const meta=await brandPairPage.generateMetadata({searchParams:Promise.resolve(params)});
     assert.deepEqual(meta.robots,{index:Object.keys(params).length===0,follow:true});assert.equal(meta.alternates.canonical,brandPairRoute);
+    assert.match(meta.description,/PER4M Whey 2\.01 kg and Critical Whey 2 kg/);
+    assert.equal(meta.openGraph.description,meta.description);assert.equal(meta.twitter.description,meta.description);
   }
   const schema=JSON.parse(brandPairHtml([]).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.deepEqual(schema["@graph"].map(n=>n["@type"]),["WebPage","BreadcrumbList"]);
@@ -274,12 +296,13 @@ test("pair loader batches exactly two slugs through the shared cache and fails c
     reads++;assert.deepEqual(slugs,brandPairTargets.map(t=>t.slug));return{rows:[],error:true};}},
     "../../lib/lifecycleDataCache":{createLifecycleDataLoader:(route,key,read)=>{keys.push({route,key});return read;}}});
   await assert.rejects(page.default(),/temporarily unavailable/);assert.equal(reads,1);
-  assert.deepEqual(keys,[{route:brandPairRoute,key:"per4m-critical-whey-guide-examples-v1"}]);
+  assert.deepEqual(keys,[{route:brandPairRoute,key:"per4m-critical-whey-guide-examples-v2"}]);
 });
 test("pair guide remains server rendered with one contextual incoming link and the shared retry boundary",()=>{
   const source=fs.readFileSync(path.join(root,brandPairFile),"utf8");
   assert.doesNotMatch(source,/use client|useEffect|useState|supabase\.from|fetch\(/);
   assert.match(fs.readFileSync(path.join(root,"app"+brandPairRoute+"/error.tsx"),"utf8"),/LifecycleHubError/);
   assert.equal(fs.readFileSync(path.join(root,"app/whey-protein/page.tsx"),"utf8").split('href="'+brandPairRoute+'"').length-1,1);
+  assert.doesNotMatch(fs.readFileSync(path.join(root,"app/whey-protein/page.tsx"),"utf8"),/using exact Salted Caramel 2 kg packs/);
 });
 module.exports={load,product,pairRows,model,now,typeFile,packFile};
