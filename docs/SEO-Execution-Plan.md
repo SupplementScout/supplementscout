@@ -1,5 +1,29 @@
 # SupplementScout SEO Execution Plan
 
+**30 November 2026 PR581 controlled publication - owner authorized:**
+Reviewed HEAD `31aa7d695b6b2335df8d9349ea0c6ed3f142780b` and expected main
+`4dac46ca8cf6f05fbd7fead27109cb47fcc2fc5f` match the independent preflight.
+The only implementation amendment is this guide's central lifecycle transition
+to `launch_approved`; necessary existing test expectations and these authority
+records accompany it. Earlier Draft-only/no-release wording is historical.
+Fresh final-HEAD gates, guarded squash merge, main/tree equivalence, main CI,
+automatic production deployment and targeted public postflight are required.
+Only then may the existing closeout record `live_verified`. No other route,
+guide implementation, pricing, nutrition, tracking or configuration changes.
+
+GET-only actual-loader readiness at 12:55 UTC confirms exact Salted Caramel
+2000g variants1126/product12 and808/product743 still qualify. PER4M1053 is
+GBP59.99 +3.99 =63.98 (Jon's; checked29Nov13:51:47Z). Critical Whey1556 is
+GBP49.87 +3.99 =53.86 (Whey Okay; checked30Nov11:40:09Z), with approved
+GBP26.93/kg. PER4M unit cost and both exact nutrition metrics remain withheld.
+These are dated observations, not fixed live prices; no refresh job was run.
+Production remains READY at main4dac46ca/deployment
+`dpl_Sk6jmkT34gGdgzAW4ho5rgqfKzUx`. Existing recovery is to stop closeout
+on a real regression and revert the release through GitHub safeguards and
+automatic deployment, then verify the prior public build and route behavior.
+The previous deployment is an available rollback candidate; no recovery,
+alias/protection/credential or production-data change is performed preflight.
+
 **30 November 2026 Organic Acquisition — one comparison guide candidate:**
 Owner-approved implementation, tests, standard CI and one Draft PR only;
 no merge, production deployment or new SEO task number. Base main

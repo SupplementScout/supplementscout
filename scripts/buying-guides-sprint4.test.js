@@ -254,19 +254,19 @@ test("pair commercial handoff uses existing product IDs and exact product varian
   for(const href of ["/how-we-compare","/data-freshness","/affiliate-disclosure","/whey-protein","/guides/cost-per-25g-protein"])assert.ok(body.includes('href="'+href+'"'));
   assert.match(body,/not a laboratory or taste test/);assert.match(body,/Missing shipping is not free/);
 });
-test("pair metadata, sitemap and factual schema follow the planned lifecycle without changing the ten live guides",async()=>{
+test("pair metadata, sitemap and factual schema follow the approved release lifecycle without changing the ten prior live guides",async()=>{
   const lifecycle=load("app/lib/indexabilityLifecycle.ts"),readiness=await load("app/lib/sitemapReadiness.ts").getSitemapIndexability();
-  assert.equal(lifecycle.getLifecycleStatus(brandPairRoute),"planned");assert.equal(readiness.get(brandPairRoute),false);
+  assert.equal(lifecycle.getLifecycleStatus(brandPairRoute),"launch_approved");assert.equal(readiness.get(brandPairRoute),true);
   for(const params of [{},{sort:"price"},{utm_source:"test"}]){
     const meta=await brandPairPage.generateMetadata({searchParams:Promise.resolve(params)});
-    assert.deepEqual(meta.robots,{index:false,follow:true});assert.equal(meta.alternates.canonical,brandPairRoute);
+    assert.deepEqual(meta.robots,{index:Object.keys(params).length===0,follow:true});assert.equal(meta.alternates.canonical,brandPairRoute);
   }
   const schema=JSON.parse(brandPairHtml([]).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.deepEqual(schema["@graph"].map(n=>n["@type"]),["WebPage","BreadcrumbList"]);
   assert.equal(schema["@graph"][0].url,"https://www.supplementscout.co.uk"+brandPairRoute);
   assert.doesNotMatch(JSON.stringify(schema),/Article|FAQPage|ratingValue|datePublished|author/);
   assert.equal(fs.readFileSync(path.join(root,"app/sitemap.ts"),"utf8").split(brandPairRoute).length-1,1);
-  assert.equal(Object.entries(lifecycle.PUBLIC_INDEXABILITY_LIFECYCLE).filter(([p,s])=>p.startsWith("/guides/")&&s==="live_verified").length,10);
+  assert.equal(Object.entries(lifecycle.PUBLIC_INDEXABILITY_LIFECYCLE).filter(([p,s])=>p.startsWith("/guides/")&&p!==brandPairRoute&&s==="live_verified").length,10);
 });
 test("pair loader batches exactly two slugs through the shared cache and fails closed on data errors",async()=>{
   let reads=0;const keys=[];

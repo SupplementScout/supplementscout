@@ -1,5 +1,15 @@
 # SupplementScout Operating Plan
 
+**30 November 2026 PR581 controlled publication - owner authorized:**
+Reviewed HEAD `31aa7d695b6b2335df8d9349ea0c6ed3f142780b` is approved for
+one route's `planned` -> `launch_approved`, necessary existing tests/ledgers,
+fresh gates, guarded squash merge and automatic production deployment.
+Earlier Draft-only wording below is historical for this release. Preserve
+the reviewed implementation, ten prior guides, all frozen/deferred surfaces
+and the existing SEO sequence. Record `live_verified` only after successful
+production readback; the owner also authorizes the minimal standard closeout.
+No enrichment, data write, retailer job, Google action or configuration change.
+
 **30 November 2026 Organic Acquisition — one comparison guide candidate:**
 The owner authorizes implementation, tests, standard CI and one Draft PR for
 PER4M Whey vs Applied Nutrition Critical Whey; no merge or production deployment.
