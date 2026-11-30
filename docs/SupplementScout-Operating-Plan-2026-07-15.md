@@ -1,5 +1,28 @@
 # SupplementScout Operating Plan
 
+**30 November 2026 PR581 controlled publication - owner authorized:**
+Reviewed HEAD `31aa7d695b6b2335df8d9349ea0c6ed3f142780b` is approved for
+one route's `planned` -> `launch_approved`, necessary existing tests/ledgers,
+fresh gates, guarded squash merge and automatic production deployment.
+Earlier Draft-only wording below is historical for this release. Preserve
+the reviewed implementation, ten prior guides, all frozen/deferred surfaces
+and the existing SEO sequence. Record `live_verified` only after successful
+production readback; the owner also authorizes the minimal standard closeout.
+No enrichment, data write, retailer job, Google action or configuration change.
+
+**30 November 2026 Organic Acquisition — one comparison guide candidate:**
+The owner authorizes implementation, tests, standard CI and one Draft PR for
+PER4M Whey vs Applied Nutrition Critical Whey; no merge or production deployment.
+Current main is `4dac46ca8cf6f05fbd7fead27109cb47fcc2fc5f`; PR579/580 and
+SEO17/21–34 are completed. Earlier pending-release checkpoints are historical.
+The existing ten guides are owner-confirmed indexed and remain untouched.
+Protein Bars Value is deferred for missing approved unit data; Myprotein/ON
+remains deferred. SEO20/frozen PER4M surfaces, PR576, Predators Gear and Stage3
+off remain protected. This is the sole active SEO implementation exception;
+there is no new SEO ID or change to the binding sequence. The new guide remains
+`planned` and noindex until a separately approved controlled release. The
+existing SEO ledger records the bounded evidence and validation method.
+
 **29 November 2026 Organic Growth Execution Sprint 01 — implementation candidate:**
 The owner authorizes one bounded purchase-path improvement, tests, standard CI
 and one PR; merge and production deployment remain unapproved. No new SEO task

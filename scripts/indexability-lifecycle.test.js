@@ -91,8 +91,8 @@ test("the public lifecycle registry is complete, routable and separate from owne
     "/nootropics",
     "/carbohydrates",
   ]);
-  assert.deepEqual(launchApprovedPaths, []);
-  assert.equal(publicPaths.length, 31);
+  assert.deepEqual(launchApprovedPaths, ["/guides/per4m-whey-vs-applied-nutrition-critical-whey"]);
+  assert.equal(publicPaths.length, 32);
   for (const route of publicPaths) {
     assert.equal(fs.existsSync(pageFiles.get(route)), true, route);
     assert.equal(
