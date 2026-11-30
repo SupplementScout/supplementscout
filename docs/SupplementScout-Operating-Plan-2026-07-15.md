@@ -1,5 +1,16 @@
 # SupplementScout Operating Plan
 
+**30 November 2026 PR581 production postflight - LIVE VERIFIED:**
+Approved release HEAD `88dc4cfc6172335ddc8e6425cc958bc56da441e5` was squash
+merged as `f2614c01e9193abfa66f4408f3cca1b07c0a4172` with identical tree.
+Main CI/Guardian and exact Production READY pass. Public readback confirms
+HTTP200, index/follow, self-canonical, one sitemap entry, parameter noindex,
+correct current exact-pack prices, missing-data guards and desktop/mobile.
+Only the new guide now records `live_verified`; the ten prior guides and all
+protected/deferred scope remain unchanged. Google indexation and field CWV
+are unverified. The existing SEO ledger holds release evidence; final minimal
+closeout commit/deployment results are recorded on PR581. No next implementation.
+
 **30 November 2026 PR581 controlled publication - owner authorized:**
 Reviewed HEAD `31aa7d695b6b2335df8d9349ea0c6ed3f142780b` is approved for
 one route's `planned` -> `launch_approved`, necessary existing tests/ledgers,

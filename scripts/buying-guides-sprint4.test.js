@@ -256,7 +256,7 @@ test("pair commercial handoff uses existing product IDs and exact product varian
 });
 test("pair metadata, sitemap and factual schema follow the approved release lifecycle without changing the ten prior live guides",async()=>{
   const lifecycle=load("app/lib/indexabilityLifecycle.ts"),readiness=await load("app/lib/sitemapReadiness.ts").getSitemapIndexability();
-  assert.equal(lifecycle.getLifecycleStatus(brandPairRoute),"launch_approved");assert.equal(readiness.get(brandPairRoute),true);
+  assert.equal(lifecycle.getLifecycleStatus(brandPairRoute),"live_verified");assert.equal(readiness.get(brandPairRoute),true);
   for(const params of [{},{sort:"price"},{utm_source:"test"}]){
     const meta=await brandPairPage.generateMetadata({searchParams:Promise.resolve(params)});
     assert.deepEqual(meta.robots,{index:Object.keys(params).length===0,follow:true});assert.equal(meta.alternates.canonical,brandPairRoute);

@@ -83,7 +83,7 @@ test("approved public routes have one explicit live-verified lifecycle", () => {
 });
 
 test("the public lifecycle registry is complete, routable and separate from owner-deferred decisions", () => {
-  assert.equal(liveVerifiedPaths.length, 26);
+  assert.equal(liveVerifiedPaths.length, 27);
   assert.deepEqual(plannedPaths, [
     "/testosterone-boosters",
     "/fat-burners",
@@ -91,7 +91,7 @@ test("the public lifecycle registry is complete, routable and separate from owne
     "/nootropics",
     "/carbohydrates",
   ]);
-  assert.deepEqual(launchApprovedPaths, ["/guides/per4m-whey-vs-applied-nutrition-critical-whey"]);
+  assert.deepEqual(launchApprovedPaths, []);
   assert.equal(publicPaths.length, 32);
   for (const route of publicPaths) {
     assert.equal(fs.existsSync(pageFiles.get(route)), true, route);

@@ -1,5 +1,47 @@
 # SupplementScout SEO Execution Plan
 
+**30 November 2026 PR581 production postflight - LIVE VERIFIED:**
+Reviewed HEAD `31aa7d695b6b2335df8d9349ea0c6ed3f142780b`; final release HEAD
+`88dc4cfc6172335ddc8e6425cc958bc56da441e5`; guarded squash/main release
+`f2614c01e9193abfa66f4408f3cca1b07c0a4172`, exact approved tree
+`bd16f28cc3d21efd0969cf3045cb9399f494e00c`. Release quick1474/full4391 and
+47 focused pass, 0 FAIL, 3 historical SKIP in broad gates; inventory373 unchanged.
+Release CI46424807414/Guardian46424807644 and main
+CI46425963197/Guardian46425963086 SUCCESS. Automatic Production
+`dpl_2Lf4yr3YffojWVE1VfKTiq2iFhiV` is READY at the exact main SHA and public
+domains; public HTML carries that deployment ID. No manual redeploy or alias change.
+
+Public postflight at 13:13-13:17 UTC confirms the clean guide HTTP200,
+index/follow, self-canonical, exactly one emitted sitemap entry, one H1 and
+existing WebPage/BreadcrumbList schema. Parameter HTTP200 is noindex/follow
+with the clean canonical. Salted Caramel 2000g variants1126/808 retain exact
+product links and the existing comparison handoff/caveat. Current prices are
+PER4M GBP59.99 +3.99 =63.98 (offer1053, checked29Nov13:51:47Z) and Critical
+Whey GBP49.87 +3.99 =53.86 (offer1556, checked30Nov11:40:09Z).
+Only Critical Whey has approved GBP26.93/kg. PER4M unit cost and both nutrition
+metrics remain withheld. Methodology/affiliate links and no unsupported winner
+claims are preserved. These are dated evidence, not static application prices.
+
+Whey has one incoming link and unchanged title/H1/description/canonical/robots
+and schema contracts. The same104 ItemList members follow the current visible
+catalogue ordering; live offer updates changed rank, not the schema definition.
+Desktop1440/mobile390, no overflow/runtime errors and keyboard incoming link
+pass. One pre-existing search RSC prefetch429 occurred during the first browser
+control, as at reviewed implementation; the completed guide/journey pass had
+no HTTP errors. No retailer click was generated. Scoped production error/fatal
+log scan returns no records for this deployment.
+
+Existing public six-warm-sample guard passes: whey462.111 ->538.554ms within
+793.1665ms; new guide387.975ms against existing guide reference445.590ms,
+limit768.385ms. The reference is not a historical baseline for the new URL.
+Reviewed two-cold/zero-warm read and3600s cache/client evidence remains valid:
+release/closeout change no guide runtime, query, pricing, nutrition or client logic.
+The owner-approved minimal closeout records `live_verified` without changing
+public indexability. Final closeout exact commit/CI/deployment/public readback
+is recorded on PR581 under the existing procedure. Google indexation and field
+CWV remain unverified; future organic-click measurement uses standard periods.
+No Google action, new report/system, next audit or next implementation.
+
 **30 November 2026 PR581 controlled publication - owner authorized:**
 Reviewed HEAD `31aa7d695b6b2335df8d9349ea0c6ed3f142780b` and expected main
 `4dac46ca8cf6f05fbd7fead27109cb47fcc2fc5f` match the independent preflight.

@@ -1,5 +1,13 @@
 # SupplementScout Agent Operating Model
 
+**30 November 2026 PR581 production verified / minimal live closeout:**
+The owner-approved release passed exact-tree/main CI, automatic Production and
+public data/SEO/sitemap/responsive/performance postflight. Only the new guide
+records `live_verified`; existing tests and authority ledgers follow that state.
+Final closeout gates and automatic production readback remain required and are
+recorded on PR581. All frozen/deferred scope and the binding SEO sequence stay
+unchanged. No further feature, data write, report, audit or implementation.
+
 **30 November 2026 PR581 controlled publication approval:**
 The owner authorizes the reviewed guide's one lifecycle release amendment,
 necessary existing tests/ledgers, fresh gates, guarded squash merge, automatic
