@@ -11,7 +11,7 @@ import { formatCurrency } from "../../lib/pricing";
 const guidePath = "/guides/per4m-whey-vs-applied-nutrition-critical-whey";
 const title = "PER4M Whey vs Applied Nutrition Critical Whey: UK Price Comparison";
 const heading = "PER4M Whey vs Applied Nutrition Critical Whey: which should I buy?";
-const description = "Compare exact Salted Caramel 2kg packs of PER4M Whey and Applied Nutrition Critical Whey by delivered price and price per kg, with clear limits on missing nutrition.";
+const description = "Compare delivered prices for exact Salted Caramel 2kg packs of PER4M Whey and Applied Nutrition Critical Whey, with approved unit costs where available and clear data limits.";
 // Reviewed catalogue identities, 30 November 2026. Prices remain live inputs;
 // these targets never approve nutrition or stand in for another flavour/size.
 const targets = [
@@ -39,7 +39,7 @@ export function Per4mCriticalWheyGuideContent({ result, now }: { result: GuidePr
     return example?.variant.product_format === "powder" ? example : null;
   });
   return <BuyingGuide title={heading} breadcrumb="PER4M Whey vs Critical Whey" structuredData={guideStructuredData(guidePath, heading, description)}>
-    <p className="text-lg leading-8 text-zinc-800"><strong>Choose by the delivered cost of the exact pack and your ingredient preferences; neither product is a universal winner.</strong> These Salted Caramel 2 kg examples let you compare the cash price and cost per kilogram of powder. They cannot establish which buys more protein without approved nutrition for both exact variants.</p>
+    <p className="text-lg leading-8 text-zinc-800"><strong>Choose by the delivered cost of the exact pack and your ingredient preferences; neither product is a universal winner.</strong> Compare the cash prices of these Salted Caramel 2 kg examples below. Cost per kilogram appears only where approved pack-weight data supports it. Neither price nor powder weight establishes which buys more protein without approved nutrition for both exact variants.</p>
     <section aria-labelledby="pair-packs">
       <h2 id="pair-packs" className="text-2xl font-bold text-zinc-950">Compare the exact Salted Caramel 2 kg packs</h2>
       <p className="mt-4">Each selected pack contains 2,000 g of powder in one pack. The flavour names match, but these are different products: that does not establish the same recipe, taste, protein content or allergens. This comparison does not substitute a 1.8 kg or 2.01 kg PER4M pack, another flavour or a newer formulation for the recorded 2 kg variant.</p>
@@ -67,7 +67,7 @@ export function Per4mCriticalWheyGuideContent({ result, now }: { result: GuidePr
     </section>
     <section aria-labelledby="pair-value">
       <h2 id="pair-value" className="text-2xl font-bold text-zinc-950">Which is cheaper for what I need?</h2>
-      <p className="mt-4">For a fixed budget, compare the delivered totals above. Both examples contain the same recorded powder weight, so the lower delivered total also buys that powder weight more cheaply. Price per kg makes the weight comparison clear; it does not measure protein, ingredient quality or effectiveness.</p>
+      <p className="mt-4">For a fixed budget, compare the delivered totals above for the exact recorded 2 kg packs. That tells you the cash needed to buy each selected pack. A powder-weight value comparison also needs approved price-per-kg figures for both variants; if either is missing, this guide cannot rank the pair by that metric. Price per kg does not measure protein, ingredient quality or effectiveness.</p>
       <p className="mt-4">For protein value, use <Link href="/guides/cost-per-25g-protein" className="underline">cost per 25 g of protein</Link> only where the exact flavour and pack have approved serving and protein data. We do not copy nutrition from the base product, another flavour, a retailer summary or an older label to fill a gap. A missing figure cannot establish a protein-value winner.</p>
       <p className="mt-4">If ingredients, sweetness or texture matter more to you, check the exact current label and your own preferences before buying a large pack. We have not established formulation differences for these two exact variants or tested their taste. No claim about digestion, allergy suitability or health outcomes follows from this price comparison.</p>
     </section>

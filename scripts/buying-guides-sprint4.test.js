@@ -237,6 +237,14 @@ test("pair weight cost stays unavailable without shared unit-pricing approval",(
   const rows=brandPairRows({nutrition:false});rows[0].unit_pricing_verified=false;
   const body=brandPairHtml(rows);assert.equal((body.match(/per kg of powder, including delivery/g)||[]).length,1);
   assert.match(body,/Price per kg is unavailable/);assert.equal((body.match(/<dt>Delivered total/g)||[]).length,2);
+  // Mirrors the observed PER4M data shape, with TEST ONLY amounts: an exact
+  // weight override cannot borrow the base product's unit-pricing approval.
+  const ownWeight=brandPairRows({nutrition:false});
+  ownWeight[0].offers[0].product_variant.nutrition_override={net_weight_g:2000,nutrition_verified:true};
+  const partial=brandPairHtml(ownWeight);
+  assert.equal((partial.match(/per kg of powder, including delivery/g)||[]).length,1);
+  assert.equal((partial.match(/<dt>Delivered total/g)||[]).length,2);
+  assert.match(partial,/if either is missing, this guide cannot rank the pair by that metric/);
 });
 test("pair commercial handoff uses existing product IDs and exact product variant URLs, with an honest selector caveat",()=>{
   const body=brandPairHtml(brandPairRows());

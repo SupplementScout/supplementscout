@@ -26,8 +26,10 @@ confirmed product12/variant1126 and product743/variant808: both Salted Caramel,
 one recorded 2000g powder pack, with fresh mapped offers and known delivery.
 The first capture showed GBP63.98 delivered for PER4M and GBP55.95 for Critical
 Whey; these are dated readiness observations, not prices embedded in the guide.
-The shared verified weight-cost mechanism is usable. Neither exact variant
-passes the existing guide's complete nutrition-provenance gate, so servings,
+The shared weight-cost mechanism approves Critical Whey only: PER4M's exact
+weight override lacks its own unit-pricing approval, which cannot be borrowed
+from the base record. Its price/kg stays hidden. Neither exact variant passes
+the existing guide's complete nutrition-provenance gate, so servings,
 protein amounts and protein/serving costs remain withheld. No enrichment,
 identity decision, database write or weakening of nutrition checks is authorized.
 
