@@ -1,5 +1,20 @@
 # SupplementScout Operating Plan
 
+**30 November 2026 ABE vs ABE Pump — bounded owner approval:**
+The sole active implementation exception is one exact-pair buying guide at
+`/guides/abe-vs-abe-pump`, required tests, standard CI and one Draft PR from
+main `dcceaeb76d73dc854cd304a35aa74cd741ec06cd`. Readiness passed using current
+own approved-and-applied facts and fresh exact-pack commercial evidence.
+The route stays `planned`, noindex/follow and excluded from the emitted sitemap.
+No merge or production deployment is authorized. PR579–582 and SEO17/21–34
+remain completed; the eleven existing guides remain untouched. SEO20 stays
+frozen and binding, PR576/Predators Gear protected and Stage3 off. PER4M pack
+transition waits for source evidence, 10 Reps remains externally blocked;
+Protein Bars Value/Myprotein–ON remain deferred. No enrichment, database writes,
+retailer jobs, credentials, Vercel configuration or Google actions. Scope,
+readiness and validation are recorded in the existing SEO execution ledger;
+this creates no new SEO ID or sequence change.
+
 **30 November 2026 PR581 production postflight - LIVE VERIFIED:**
 Approved release HEAD `88dc4cfc6172335ddc8e6425cc958bc56da441e5` was squash
 merged as `f2614c01e9193abfa66f4408f3cca1b07c0a4172` with identical tree.

@@ -1,5 +1,13 @@
 # SupplementScout Agent Operating Model
 
+**30 November 2026 ABE vs ABE Pump — one Draft implementation:**
+The current owner approval supersedes earlier active implementation exceptions:
+one exact-pair guide, required tests, standard CI and one Draft PR only.
+Keep the route planned/noindex, eleven published guides unchanged and all
+frozen/deferred scope protected. No merge, production deployment, data or
+nutrition write, retailer job, Vercel configuration or next implementation.
+The Operating Plan and SEO ledger hold the scope and readiness evidence.
+
 **30 November 2026 PR581 production verified / minimal live closeout:**
 The owner-approved release passed exact-tree/main CI, automatic Production and
 public data/SEO/sitemap/responsive/performance postflight. Only the new guide

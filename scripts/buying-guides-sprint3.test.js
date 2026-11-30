@@ -216,4 +216,144 @@ test("approved guides enter sitemap once; existing guides stay live and caches a
   assert.match(fs.readFileSync(path.join(root, caffeineFile), "utf8"), /"caffeine-free-examples-v1"/);
 });
 
+const abeGuide = load("app/lib/abeComparisonGuide.ts");
+const abeFile = "app/guides/abe-vs-abe-pump/page.tsx";
+function abeResult() {
+  const targets = abeGuide.ABE_COMPARISON_TARGETS;
+  return { error: false, rows: targets.map(target => ({ ...product(target),
+    name: target.expectedName, brand: "Applied Nutrition", category: "Pre Workout" })),
+  appliedFacts: Object.fromEntries(targets.map((target, index) => {
+    const serving = index === 0 ? 10.5 : 25;
+    const applied = facts(target);
+    applied.caffeineFreeConfirmed = index === 1;
+    Object.assign(applied.facts[0], { informationState: index === 0 ? "present_with_amount" : "confirmed_absent",
+      amountPerServingMg: index === 0 ? 200 : null, servingSizeValue: index === 0 ? serving : null,
+      servingSizeUnit: index === 0 ? "g" : null });
+    applied.facts.unshift({ ...applied.facts[0], key: "serving_size_g", informationState: null,
+      amountPerServingMg: null, servingSizeValue: serving, servingSizeUnit: "g", servingBasisText: "TEST ONLY 99 SERVINGS" });
+    for (const [key, amount, form, ratio] of [["beta_alanine", index ? 3000 : 2000, null, null],
+      ["citrulline", index ? 10000 : 4000, "citrulline_malate", "2:1"],
+      ["creatine", index ? 3000 : 3250, "creatine_monohydrate", null]]) {
+      applied.facts.push({ ...applied.facts[0], key, informationState: "present_with_amount",
+        amountPerServingMg: amount, ingredientForm: form, ingredientRatio: ratio });
+    }
+    return [target.variantId, applied];
+  })) };
+}
+function abeHtml(result = abeResult(), time = now) {
+  return renderToStaticMarkup(React.createElement(load(abeFile).AbeComparisonGuideContent, { result, now: time }));
+}
+
+test("ABE pair pins exact commercial identities and never substitutes another pack or flavour", () => {
+  assert.equal(abeGuide.abeComparisonExamples(abeResult(), now).filter(Boolean).length, 2);
+  for (const mutate of [p => p.id = "other", p => p.slug = "other", p => p.name += " changed",
+    p => p.brand = "Other", p => p.category = "Other", p => p.is_active = false,
+    p => p.merged_into_product_id = 999, p => p.offers[0].variant_resolution = "ambiguous",
+    p => p.offers[0].product_variant.size_value = 375,
+    p => p.offers[0].product_variant.flavour_label = "Other",
+    p => p.offers[0].product_variant.id = "other", p => p.offers[0].product_variant.product_id = "other",
+    p => p.offers[0].product_variant.pack_count = 2, p => p.offers[0].product_variant.product_format = "capsule"]) {
+    const result = abeResult(); mutate(result.rows[0]);
+    assert.equal(abeGuide.abeComparisonExamples(result, now)[0], null, mutate.toString());
+  }
+});
+
+test("ABE price examples reject stale, OOS and unknown delivery while accepting recorded free delivery", () => {
+  for (const patch of [{ last_checked_at: "2026-11-15T00:00:00Z" }, { in_stock: false }, { shipping_cost: null }]) {
+    const result = abeResult(); Object.assign(result.rows[0].offers[0], patch);
+    assert.equal(abeGuide.abeComparisonExamples(result, now)[0], null);
+    assert.match(abeHtml(result), /No current example passes both/);
+  }
+  const result = abeResult(); result.rows[0].offers[0].shipping_cost = 0;
+  assert.equal(abeGuide.abeComparisonExamples(result, now)[0].offer.deliveredPrice.totalPrice, 20);
+  assert.ok(abeGuide.abeComparisonExamples(result, new Date("2026-11-19T00:00:00Z")).every(e => e === null));
+});
+
+test("ABE caffeine requires its own approved-applied DTO, disclosed serving basis or explicit absence", () => {
+  for (const mutate of [a => a.productId = "other", a => a.productVariantId = "other",
+    a => a.facts = [], a => a.facts[1].sourceKinds = [],
+    a => a.facts[1].informationState = "no_information", a => a.facts[1].informationState = "conflicting_information",
+    a => a.facts[1].informationState = "present_amount_not_disclosed", a => a.facts[1].amountPerServingMg = 0,
+    a => a.facts[1].servingSizeValue = null]) {
+    const result = abeResult(); mutate(result.appliedFacts["1672"]);
+    assert.equal(abeGuide.abeComparisonExamples(result, now)[0], null, mutate.toString());
+  }
+  const result = abeResult(); result.appliedFacts = {};
+  result.rows[0].offers[0].product_variant.nutrition_override = { caffeine: { information_state: "confirmed_absent" } };
+  assert.ok(abeGuide.abeComparisonExamples(result, now).every(e => e === null));
+  assert.doesNotMatch(abeHtml(result), /The main buying difference/);
+});
+
+test("ABE SSR reuses reviewed compound presentation and keeps the two serving bases distinct", () => {
+  const rendered = abeHtml();
+  assert.equal((rendered.match(/<h1\b/g) || []).length, 1);
+  for (const text of ["200 mg", "Confirmed absent", "10.5 g per serving", "25 g per serving",
+    "4,000 mg of Citrulline malate 2:1 (declared malate mass)",
+    "10,000 mg of Citrulline malate 2:1 (declared malate mass)",
+    "3,250 mg of Creatine monohydrate (declared form mass)", "3,000 mg", "2,000 mg",
+    "does not establish the absence of every stimulant", "not equivalent doses", "375 g"]) {
+    assert.ok(rendered.includes(text), text);
+  }
+  assert.doesNotMatch(rendered, /99 SERVINGS|Verified servings:|Delivered cost per serving:/);
+  assert.match(rendered, /A verified serving count and delivered cost per serving are unavailable/);
+  assert.match(rendered, /dateTime="2026-11-17T15:00:00Z"/);
+  assert.ok(rendered.includes('href="/compare?left=215&amp;right=481"'));
+  assert.match(rendered, /may select a different flavour or pack/);
+  for (const target of abeGuide.ABE_COMPARISON_TARGETS) assert.ok(rendered.includes(`/product/${target.slug}?variant=${target.variantId}`));
+});
+
+test("ABE counts and unit costs use the existing exact-variant nutrition gate, never parent quantities", () => {
+  const result = abeResult();
+  result.rows[0].serving_count_verified = 99;
+  assert.doesNotMatch(abeHtml(result), /Verified servings:/);
+  Object.assign(result.rows[0].offers[0].product_variant.nutrition_override,
+    product(abeGuide.ABE_COMPARISON_TARGETS[0], { nutrition: true }).offers[0].product_variant.nutrition_override);
+  assert.match(abeHtml(result), /Verified servings: 10/);
+  assert.match(abeHtml(result), /Delivered cost per serving: £2\.40/);
+});
+
+test("ABE loader batches both own overrides through the existing strict facts reader", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: now.getTime() });
+  const result = abeResult(); let productReads = 0, factReads = 0;
+  const loader = load("app/lib/abeComparisonGuideData.ts", {
+    "./buyingGuideData": { getBuyingGuideProducts: async slugs => {
+      productReads++; assert.deepEqual(slugs, abeGuide.ABE_COMPARISON_TARGETS.map(t => t.slug)); return result;
+    } },
+    "./reviewedPreWorkoutFacts.server": { loadAppliedPreWorkoutFacts: async (variants, options) => {
+      factReads++; assert.deepEqual(variants.map(v => [v.product_id, v.id]), [["215", "1672"], ["481", "763"]]);
+      assert.equal(options.failOnError, true); return new Map(Object.entries(result.appliedFacts));
+    } },
+  });
+  assert.equal((await loader.getAbeComparisonData()).error, false);
+  assert.equal(productReads, 1); assert.equal(factReads, 1);
+});
+
+test("ABE product and fact failures abort; a successful empty result remains an honest page", async () => {
+  for (const productError of [true, false]) {
+    const loader = load("app/lib/abeComparisonGuideData.ts", {
+      "./buyingGuideData": { getBuyingGuideProducts: async () => ({ ...abeResult(), error: productError }) },
+      "./reviewedPreWorkoutFacts.server": { loadAppliedPreWorkoutFacts: async () => { throw Error("TEST ONLY read failure"); } },
+    });
+    assert.equal((await loader.getAbeComparisonData()).error, true);
+  }
+  const page = load(abeFile, { "../../lib/abeComparisonGuideData": {
+    getAbeComparisonData: async () => ({ rows: [], appliedFacts: {}, error: true }) } });
+  await assert.rejects(page.default(), /temporarily unavailable/);
+  assert.match(abeHtml({ rows: [], appliedFacts: {}, error: false }), /Current examples are unavailable/);
+});
+
+test("ABE remains planned, self-canonical, noindex follow and excluded by the existing sitemap adapter", async () => {
+  const page = load(abeFile), lifecycle = load("app/lib/indexabilityLifecycle.ts");
+  const metadata = await page.generateMetadata();
+  assert.equal(metadata.alternates.canonical, abeGuide.ABE_COMPARISON_PATH);
+  assert.deepEqual(metadata.robots, { index: false, follow: true });
+  assert.deepEqual((await page.generateMetadata({ searchParams: Promise.resolve({ sort: "price" }) })).robots, metadata.robots);
+  assert.equal(lifecycle.getLifecycleStatus(abeGuide.ABE_COMPARISON_PATH), "planned");
+  assert.equal(lifecycle.isLifecycleSitemapEligible(abeGuide.ABE_COMPARISON_PATH), false);
+  const schema = JSON.parse(abeHtml().match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.deepEqual(schema["@graph"].map(n => n["@type"]), ["WebPage", "BreadcrumbList"]);
+  const incoming = fs.readFileSync(path.join(root, "app/pre-workout/page.tsx"), "utf8");
+  assert.equal(incoming.split('href="' + abeGuide.ABE_COMPARISON_PATH + '"').length - 1, 1);
+});
+
 module.exports = { load, product, facts, caffeineResult, now, budgetFile, caffeineFile };
