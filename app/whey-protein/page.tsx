@@ -463,6 +463,7 @@ export function WheyProteinPageContent({
             </p>
             <p className="mt-3 leading-7 text-zinc-700">For a fixed cash limit, check <Link href="/guides/protein-powder-under-30" className="font-semibold underline">protein powders under £30 including delivery</Link>, with exact packs and clear limits on missing nutrition.</p>
             <p className="mt-3 leading-7 text-zinc-700">Before paying for a larger bag, see <Link href="/guides/protein-powder-pack-size-value" className="font-semibold underline">whether bigger protein packs save money after delivery</Link>, using a matched flavour and formula.</p>
+            <p className="mt-3 leading-7 text-zinc-700">Choosing between brands? Compare <Link href="/guides/per4m-whey-vs-applied-nutrition-critical-whey" className="font-semibold underline">PER4M Whey and Applied Nutrition Critical Whey</Link> using exact Salted Caramel 2 kg packs and prices including delivery.</p>
           </div>
         </div>
       </section>

@@ -164,4 +164,114 @@ test("required outgoing links and one contextual incoming link per guide are cra
   for(const href of ["/whey-protein","/guides/protein-powder-under-30","/guides/cost-per-25g-protein","/guides/supplement-prices-including-delivery"])assert.ok(b.includes('href="'+href+'"'));
   for(const [file,route] of [["app/whey-isolate/page.tsx",model.WHEY_TYPE_GUIDE_PATH],["app/whey-protein/page.tsx",model.PACK_VALUE_GUIDE_PATH]])assert.equal(fs.readFileSync(path.join(root,file),"utf8").split('href="'+route+'"').length-1,1);
 });
+const brandPairRoute = "/guides/per4m-whey-vs-applied-nutrition-critical-whey";
+const brandPairFile = "app" + brandPairRoute + "/page.tsx";
+const brandPairPage = load(brandPairFile);
+const brandPairTargets = [
+  { id:"12",slug:"per4m-whey-protein-2kg",variantId:"1126",flavour:"Salted Caramel",grams:2000,brand:"Per4m",expectedName:"Per4m Whey Protein 2kg" },
+  { id:"743",slug:"applied-nutrition-critical-whey-2kg",variantId:"808",flavour:"Salted Caramel",grams:2000,brand:"Applied Nutrition",expectedName:"Applied Nutrition Critical Whey 2kg" },
+];
+function brandPairRows(options = {}) { return brandPairTargets.map(t => product(t,options)); }
+function brandPairHtml(rows, at = now) {
+  return renderToStaticMarkup(React.createElement(brandPairPage.Per4mCriticalWheyGuideContent,{result:{rows,error:false},now:at}));
+}
+
+test("brand-pair guide renders exact same-flavour packs and delivered weight costs from shared pricing",()=>{
+  const rows=brandPairRows({nutrition:false,price:20,shipping:4});
+  rows[1].offers[0].price=21;rows[1].offers[0].shipping_cost=0;
+  const body=brandPairHtml(rows);
+  for(const value of ["\u00a324.00","\u00a312.00 per kg","\u00a321.00","\u00a310.50 per kg","\u00a30.00"])assert.ok(body.includes(value),value);
+  assert.equal((body.match(/<h1\b/g)||[]).length,1);
+  assert.equal((body.match(/Salted Caramel · one 2 kg pack/g)||[]).length,2);
+  assert.equal((body.match(/dateTime="2026-11-17T17:00:00Z"/g)||[]).length,2);
+});
+test("brand-pair guide cannot borrow base-product nutrition or incomplete exact overrides",()=>{
+  const rows=brandPairRows({nutrition:false});
+  const body=brandPairHtml(rows);
+  assert.equal((body.match(/Approved nutrition is unavailable/g)||[]).length,2);
+  assert.doesNotMatch(body,/<dt>(Verified servings|Protein per serving|Delivered cost per serving|Delivered cost per 25 g protein)/);
+  const partial=brandPairRows();delete partial[0].offers[0].product_variant.nutrition_override.evidence;
+  assert.equal((brandPairHtml(partial).match(/<dt>Protein per serving/g)||[]).length,1);
+  assert.match(body,/cannot establish a protein-value winner/);
+});
+test("approved exact nutrition exposes only existing shared serving and protein cost metrics",()=>{
+  const body=brandPairHtml(brandPairRows({price:20,shipping:4}));
+  for(const metric of ["Verified servings","Protein per serving","Delivered cost per serving","Delivered cost per 25 g protein"]){
+    assert.equal(body.split('<dt>'+metric+'</dt>').length-1,2,metric);
+  }
+  assert.match(body,/<dt>Verified servings<\/dt><dd>80<\/dd>/);
+  assert.match(body,/<dt>Delivered cost per serving<\/dt><dd>\u00a30.30<\/dd>/);
+  assert.match(body,/<dt>Delivered cost per 25 g protein<\/dt><dd>\u00a30.38<\/dd>/);
+});
+test("wrong brand, name, canonical identity, category, inactive or merged products never supply pair prices",()=>{
+  for(const patch of [{id:999},{slug:"other"},{name:"Another formula"},{brand:"Another brand"},{category:"Vegan Protein"},{is_active:false},{merged_at:"2026-11-16"},{merged_into_product_id:9}]){
+    const rows=brandPairRows();Object.assign(rows[0],patch);
+    assert.equal((brandPairHtml(rows).match(/<dt>Delivered total/g)||[]).length,1,JSON.stringify(patch));
+  }
+});
+test("another flavour, weight, pack count, parent, variant or format cannot replace an exact pair target",()=>{
+  for(const patch of [{id:999},{product_id:999},{flavour_label:"Vanilla"},{size_value:2010},{size_value:1800},{size_unit:"kg"},{pack_count:2},{is_active:false},{product_format:"liquid"}]){
+    const rows=brandPairRows();Object.assign(rows[0].offers[0].product_variant,patch);
+    assert.equal((brandPairHtml(rows).match(/<dt>Delivered total/g)||[]).length,1,JSON.stringify(patch));
+  }
+  const rows=brandPairRows();rows[0].offers[0].variant_resolution="unresolved";
+  assert.equal((brandPairHtml(rows).match(/<dt>Delivered total/g)||[]).length,1);
+});
+test("stale, out-of-stock and unknown-delivery pair offers disappear without hiding the other side",()=>{
+  for(const patch of [{in_stock:false},{last_checked_at:"2026-11-15T00:00:00Z"},{last_checked_at:"invalid"},{shipping_cost:null},{price:null}]){
+    const rows=brandPairRows();Object.assign(rows[0].offers[0],patch);const body=brandPairHtml(rows);
+    assert.equal((body.match(/<dt>Delivered total/g)||[]).length,1,JSON.stringify(patch));
+    assert.match(body,/No current in-stock offer with known delivery passes/);
+    assert.match(body,/variant=1126/);
+  }
+});
+test("cached pair data ages out at render time and never reuses another variant's price",()=>{
+  const rows=brandPairRows();const other=product({...brandPairTargets[0],variantId:"999",flavour:"Vanilla"},{price:1,shipping:0});
+  rows[0].offers.push(...other.offers);
+  assert.doesNotMatch(brandPairHtml(rows),/\u00a31.00/);
+  const stale=brandPairHtml(rows,new Date("2026-11-19T00:00:00Z"));
+  assert.doesNotMatch(stale,/<dt>Delivered total/);assert.equal((stale.match(/No current in-stock offer with known delivery passes/g)||[]).length,2);
+  assert.match(brandPairHtml([]),/Current examples are unavailable/);
+});
+test("pair weight cost stays unavailable without shared unit-pricing approval",()=>{
+  const rows=brandPairRows({nutrition:false});rows[0].unit_pricing_verified=false;
+  const body=brandPairHtml(rows);assert.equal((body.match(/per kg of powder, including delivery/g)||[]).length,1);
+  assert.match(body,/Price per kg is unavailable/);assert.equal((body.match(/<dt>Delivered total/g)||[]).length,2);
+});
+test("pair commercial handoff uses existing product IDs and exact product variant URLs, with an honest selector caveat",()=>{
+  const body=brandPairHtml(brandPairRows());
+  for(const target of brandPairTargets)assert.ok(body.includes('href="/product/'+target.slug+'?variant='+target.variantId+'"'));
+  assert.ok(body.includes('href="/compare?left=12&amp;right=743"'));
+  assert.match(body,/may differ from these Salted Caramel examples/);
+  for(const href of ["/how-we-compare","/data-freshness","/affiliate-disclosure","/whey-protein","/guides/cost-per-25g-protein"])assert.ok(body.includes('href="'+href+'"'));
+  assert.match(body,/not a laboratory or taste test/);assert.match(body,/Missing shipping is not free/);
+});
+test("pair metadata, sitemap and factual schema follow the planned lifecycle without changing the ten live guides",async()=>{
+  const lifecycle=load("app/lib/indexabilityLifecycle.ts"),readiness=await load("app/lib/sitemapReadiness.ts").getSitemapIndexability();
+  assert.equal(lifecycle.getLifecycleStatus(brandPairRoute),"planned");assert.equal(readiness.get(brandPairRoute),false);
+  for(const params of [{},{sort:"price"},{utm_source:"test"}]){
+    const meta=await brandPairPage.generateMetadata({searchParams:Promise.resolve(params)});
+    assert.deepEqual(meta.robots,{index:false,follow:true});assert.equal(meta.alternates.canonical,brandPairRoute);
+  }
+  const schema=JSON.parse(brandPairHtml([]).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.deepEqual(schema["@graph"].map(n=>n["@type"]),["WebPage","BreadcrumbList"]);
+  assert.equal(schema["@graph"][0].url,"https://www.supplementscout.co.uk"+brandPairRoute);
+  assert.doesNotMatch(JSON.stringify(schema),/Article|FAQPage|ratingValue|datePublished|author/);
+  assert.equal(fs.readFileSync(path.join(root,"app/sitemap.ts"),"utf8").split(brandPairRoute).length-1,1);
+  assert.equal(Object.entries(lifecycle.PUBLIC_INDEXABILITY_LIFECYCLE).filter(([p,s])=>p.startsWith("/guides/")&&s==="live_verified").length,10);
+});
+test("pair loader batches exactly two slugs through the shared cache and fails closed on data errors",async()=>{
+  let reads=0;const keys=[];
+  const page=load(brandPairFile,{"../../lib/buyingGuideData":{getBuyingGuideProducts:async slugs=>{
+    reads++;assert.deepEqual(slugs,brandPairTargets.map(t=>t.slug));return{rows:[],error:true};}},
+    "../../lib/lifecycleDataCache":{createLifecycleDataLoader:(route,key,read)=>{keys.push({route,key});return read;}}});
+  await assert.rejects(page.default(),/temporarily unavailable/);assert.equal(reads,1);
+  assert.deepEqual(keys,[{route:brandPairRoute,key:"per4m-critical-whey-guide-examples-v1"}]);
+});
+test("pair guide remains server rendered with one contextual incoming link and the shared retry boundary",()=>{
+  const source=fs.readFileSync(path.join(root,brandPairFile),"utf8");
+  assert.doesNotMatch(source,/use client|useEffect|useState|supabase\.from|fetch\(/);
+  assert.match(fs.readFileSync(path.join(root,"app"+brandPairRoute+"/error.tsx"),"utf8"),/LifecycleHubError/);
+  assert.equal(fs.readFileSync(path.join(root,"app/whey-protein/page.tsx"),"utf8").split('href="'+brandPairRoute+'"').length-1,1);
+});
 module.exports={load,product,pairRows,model,now,typeFile,packFile};

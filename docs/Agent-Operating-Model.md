@@ -1,5 +1,13 @@
 # SupplementScout Agent Operating Model
 
+**30 November 2026 bounded owner approval:**
+One PER4M Whey vs Critical Whey editorial guide, tests, standard CI and one
+Draft PR replace earlier active implementation exceptions. Reuse existing
+mechanisms; no new SEO ID or sequence change. Ten live guides and frozen
+surfaces remain untouched, Protein Bars/Myprotein–ON deferred and Stage3 off.
+No merge, production deployment, database/retailer/credential write, nutrition
+enrichment or Google submission. The Operating Plan and SEO ledger hold scope.
+
 **29 November 2026 bounded owner approval:**
 Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
 Only existing /mass-gainer serving-value presentation and confirmed exact

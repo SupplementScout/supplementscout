@@ -1,5 +1,63 @@
 # SupplementScout SEO Execution Plan
 
+**30 November 2026 Organic Acquisition — one comparison guide candidate:**
+Owner-approved implementation, tests, standard CI and one Draft PR only;
+no merge, production deployment or new SEO task number. Base main
+`4dac46ca8cf6f05fbd7fead27109cb47fcc2fc5f` includes completed PR579/580.
+The ten existing guides remain untouched; Protein Bars and Myprotein/ON are
+deferred. SEO20/frozen PER4M surfaces and the binding sequence are unchanged.
+
+No dedicated editorial comparison exists in those ten guides. The earlier
+customer-search rollout already implements this pair's search-to-compare
+handoff; reuse it. Existing report run `46173768623`, artifact `15275026562`,
+and the preceding three complete weekly artifacts show Critical Whey 2kg at
+1 click/26 impressions across 30 October–26 November. PER4M 2kg appears with
+1 click/10 impressions in the earliest week; absent rows in later capped
+exports are unknown, not zero. Pair-specific query volume is unproved.
+No report workflow was dispatched and no keyword volume or difficulty is claimed.
+Four bounded UK comparative searches found commercial answers. WheyWise's
+[Critical Whey review](https://www.wheywise.co.uk/protein-reviews/applied-nutrition-critical-whey)
+already compares cost per 25g with PER4M, but its compared price table does not
+identify an exact flavour or separate delivery. This is a limited observed gap,
+not a claim that competitors lack unit pricing or that future traffic is assured.
+
+Read-only use of the existing bounded guide loader on 30 November at 11:21 UTC
+confirmed product12/variant1126 and product743/variant808: both Salted Caramel,
+one recorded 2000g powder pack, with fresh mapped offers and known delivery.
+The first capture showed GBP63.98 delivered for PER4M and GBP55.95 for Critical
+Whey; these are dated readiness observations, not prices embedded in the guide.
+The shared verified weight-cost mechanism is usable. Neither exact variant
+passes the existing guide's complete nutrition-provenance gate, so servings,
+protein amounts and protein/serving costs remain withheld. No enrichment,
+identity decision, database write or weakening of nutrition checks is authorized.
+
+Implement only `/guides/per4m-whey-vs-applied-nutrition-critical-whey`, using
+the shared guide shell, loader, pricing, freshness, cache, schema, robots,
+sitemap adapter and error boundary. Register it as `planned`; it stays noindex
+and absent from the emitted sitemap pending separate release approval.
+One contextual incoming link comes from `/whey-protein`. Exact product links
+retain variants1126/808. Existing `/compare?left=12&right=743` selects its own
+current variants; disclose that distinction instead of inventing variant params.
+
+Before implementation, build unchanged main with the isolated quality-gate
+environment. Reuse the existing SEO34 GET/HEAD-only capture/replay harness:
+six warm samples and unchanged `after <= before * 1.5 + 100ms` guard for the
+changed `/whey-protein`. For the new URL, use the existing whey-type guide as a
+template reference, not a nonexistent historical baseline: two bounded cold
+read batches, zero warm catalogue reads, shared 3600-second cache and no added
+guide client logic. Compare its response budget to that reference using the
+same guard. No baseline Preview, alias change, new harness or threshold change.
+Focused tests, quick/full, Guardian, standard Quality Gate CI, responsive and
+keyboard QA plus targeted diff review are candidate gates; exact-head results
+belong in the single PR, not a separate report. Existing test files are extended;
+review the unchanged inventory seal. No live or field-CWV verification is claimed.
+
+Primary outcome after a future approved release: organic clicks to this new
+guide, which has no historical traffic baseline. Use existing GSC impressions
+and returned queries, GA4 organic users, comparison completions and retailer
+clicks only where current attribution supports them. No new events, reporting
+workflow, dashboard, Google submission or promised growth.
+
 **29 November 2026 Organic Growth Execution Sprint 01 — implementation candidate:**
 Owner-approved bounded implementation and one PR only; no merge or production
 release. No new SEO number, roadmap reorder or reopening of completed work.
