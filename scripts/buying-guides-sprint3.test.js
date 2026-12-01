@@ -220,8 +220,14 @@ const abeGuide = load("app/lib/abeComparisonGuide.ts");
 const abeFile = "app/guides/abe-vs-abe-pump/page.tsx";
 function abeResult() {
   const targets = abeGuide.ABE_COMPARISON_TARGETS;
-  return { error: false, rows: targets.map(target => ({ ...product(target),
-    name: target.expectedName, brand: "Applied Nutrition", category: "Pre Workout" })),
+  return { error: false, rows: targets.map(target => {
+    const row = { ...product(target), name: target.expectedName, brand: "Applied Nutrition", category: "Pre Workout",
+      product_format: null, net_weight_g: null, serving_count_verified: null, serving_size_g: null,
+      protein_per_serving_g: null, creatine_per_serving_g: null, nutrition_verified: false, unit_pricing_verified: false };
+    row.offers[0].id = Number(target.variantId);
+    row.offers[0].retailer_product_id = Number(target.variantId) + 100000;
+    return row;
+  }),
   appliedFacts: Object.fromEntries(targets.map((target, index) => {
     const serving = index === 0 ? 10.5 : 25;
     const applied = facts(target);
@@ -248,6 +254,7 @@ test("ABE pair pins exact commercial identities and never substitutes another pa
   assert.equal(abeGuide.abeComparisonExamples(abeResult(), now).filter(Boolean).length, 2);
   for (const mutate of [p => p.id = "other", p => p.slug = "other", p => p.name += " changed",
     p => p.brand = "Other", p => p.category = "Other", p => p.is_active = false,
+    p => p.offers[0].product_variant.is_active = false,
     p => p.merged_into_product_id = 999, p => p.offers[0].variant_resolution = "ambiguous",
     p => p.offers[0].product_variant.size_value = 375,
     p => p.offers[0].product_variant.flavour_label = "Other",
@@ -255,18 +262,33 @@ test("ABE pair pins exact commercial identities and never substitutes another pa
     p => p.offers[0].product_variant.pack_count = 2, p => p.offers[0].product_variant.product_format = "capsule"]) {
     const result = abeResult(); mutate(result.rows[0]);
     assert.equal(abeGuide.abeComparisonExamples(result, now)[0], null, mutate.toString());
+    const rendered = abeHtml(result);
+    assert.ok(!rendered.includes('data-product-variant-id="1672"'));
+    assert.match(rendered, /Caffeine is not verified/);
   }
 });
 
-test("ABE price examples reject stale, OOS and unknown delivery while accepting recorded free delivery", () => {
+test("ABE stale, OOS and unknown delivery withhold prices while preserving independently verified facts", () => {
   for (const patch of [{ last_checked_at: "2026-11-15T00:00:00Z" }, { in_stock: false }, { shipping_cost: null }]) {
     const result = abeResult(); Object.assign(result.rows[0].offers[0], patch);
-    assert.equal(abeGuide.abeComparisonExamples(result, now)[0], null);
-    assert.match(abeHtml(result), /No current example passes both/);
+    const example = abeGuide.abeComparisonExamples(result, now)[0];
+    assert.ok(example.facts); assert.ok(example.caffeine);
+    assert.ok(!example.offer?.deliveredPrice);
+    const rendered = abeHtml(result);
+    assert.match(rendered, /No current in-stock offer with known delivery/);
+    assert.match(rendered, /200 mg per 10.5 g serving/);
+    assert.match(rendered, /The main buying difference/);
+    assert.equal((rendered.match(/Delivered total/g) || []).length, 1);
   }
   const result = abeResult(); result.rows[0].offers[0].shipping_cost = 0;
   assert.equal(abeGuide.abeComparisonExamples(result, now)[0].offer.deliveredPrice.totalPrice, 20);
-  assert.ok(abeGuide.abeComparisonExamples(result, new Date("2026-11-19T00:00:00Z")).every(e => e === null));
+  const stale = abeHtml(result, new Date("2026-11-19T00:00:00Z"));
+  assert.match(stale, /200 mg per 10.5 g serving/);
+  assert.match(stale, /Confirmed absent/);
+  assert.match(stale, /The main buying difference/);
+  assert.equal((stale.match(/data-reviewed-preworkout-facts/g) || []).length, 2);
+  assert.doesNotMatch(stale, /Delivered total|£|<time/);
+  for (const target of abeGuide.ABE_COMPARISON_TARGETS) assert.ok(stale.includes(`/product/${target.slug}?variant=${target.variantId}`));
 });
 
 test("ABE caffeine requires its own approved-applied DTO, disclosed serving basis or explicit absence", () => {
@@ -276,12 +298,21 @@ test("ABE caffeine requires its own approved-applied DTO, disclosed serving basi
     a => a.facts[1].informationState = "present_amount_not_disclosed", a => a.facts[1].amountPerServingMg = 0,
     a => a.facts[1].servingSizeValue = null]) {
     const result = abeResult(); mutate(result.appliedFacts["1672"]);
-    assert.equal(abeGuide.abeComparisonExamples(result, now)[0], null, mutate.toString());
+    assert.equal(abeGuide.abeComparisonExamples(result, now)[0].caffeine, null, mutate.toString());
+    assert.doesNotMatch(abeHtml(result), /\b(?:200|0) mg|The main buying difference/);
+  }
+  for (const state of ["no_information", "conflicting_information"]) {
+    const value = abeResult(); value.appliedFacts["763"].facts[1].informationState = state;
+    assert.equal(abeGuide.abeComparisonExamples(value, now)[1].caffeine, null);
+    const rendered = abeHtml(value);
+    assert.doesNotMatch(rendered, /Confirmed absent|The main buying difference/);
+    assert.match(rendered, /10,000 mg of Citrulline malate/);
   }
   const result = abeResult(); result.appliedFacts = {};
   result.rows[0].offers[0].product_variant.nutrition_override = { caffeine: { information_state: "confirmed_absent" } };
-  assert.ok(abeGuide.abeComparisonExamples(result, now).every(e => e === null));
+  assert.ok(abeGuide.abeComparisonExamples(result, now).every(e => e.caffeine === null && e.facts === null));
   assert.doesNotMatch(abeHtml(result), /The main buying difference/);
+  assert.equal((abeHtml(result).match(/Delivered total/g) || []).length, 2, "valid prices do not require nutrition evidence");
 });
 
 test("ABE SSR reuses reviewed compound presentation and keeps the two serving bases distinct", () => {
@@ -302,14 +333,15 @@ test("ABE SSR reuses reviewed compound presentation and keeps the two serving ba
   for (const target of abeGuide.ABE_COMPARISON_TARGETS) assert.ok(rendered.includes(`/product/${target.slug}?variant=${target.variantId}`));
 });
 
-test("ABE counts and unit costs use the existing exact-variant nutrition gate, never parent quantities", () => {
+test("ABE serving counts remain unavailable without an independent pre-workout proof gate", () => {
   const result = abeResult();
   result.rows[0].serving_count_verified = 99;
   assert.doesNotMatch(abeHtml(result), /Verified servings:/);
-  Object.assign(result.rows[0].offers[0].product_variant.nutrition_override,
-    product(abeGuide.ABE_COMPARISON_TARGETS[0], { nutrition: true }).offers[0].product_variant.nutrition_override);
-  assert.match(abeHtml(result), /Verified servings: 10/);
-  assert.match(abeHtml(result), /Delivered cost per serving: £2\.40/);
+  Object.assign(result.rows[0].offers[0].product_variant.nutrition_override, {
+    serving_count_verified: 30, serving_size_g: 10.5, nutrition_verified: true, unit_pricing_verified: true,
+  });
+  assert.doesNotMatch(abeHtml(result), /Verified servings:|Delivered cost per serving:/);
+  assert.match(abeHtml(result), /A verified serving count and delivered cost per serving are unavailable/);
 });
 
 test("ABE loader batches both own overrides through the existing strict facts reader", async t => {
@@ -324,8 +356,26 @@ test("ABE loader batches both own overrides through the existing strict facts re
       assert.equal(options.failOnError, true); return new Map(Object.entries(result.appliedFacts));
     } },
   });
-  assert.equal((await loader.getAbeComparisonData()).error, false);
-  assert.equal(productReads, 1); assert.equal(factReads, 1);
+  for (const patch of [{}, { last_checked_at: "2026-11-15T00:00:00Z" }, { in_stock: false }, { shipping_cost: null }]) {
+    for (const row of result.rows) Object.assign(row.offers[0], patch);
+    const loaded = await loader.getAbeComparisonData();
+    assert.equal(loaded.error, false);
+    assert.equal(Object.keys(loaded.appliedFacts).length, 2);
+  }
+  assert.equal(productReads, 4); assert.equal(factReads, 4);
+});
+
+test("ABE ingredient amounts retain their own numeric bases and omit ambiguous amounts", () => {
+  const result = abeResult();
+  const beta = result.appliedFacts["1672"].facts.find(f => f.key === "beta_alanine");
+  beta.servingSizeValue = 5; beta.servingSizeUnit = "g";
+  const creatine = result.appliedFacts["1672"].facts.find(f => f.key === "creatine");
+  creatine.servingSizeValue = null;
+  const rendered = abeHtml(result);
+  assert.ok(rendered.includes("2,000 mg per 5 g serving"));
+  assert.ok(rendered.includes("4,000 mg of Citrulline malate 2:1 (declared malate mass) per 10.5 g serving"));
+  assert.ok(rendered.includes("3,000 mg of Creatine monohydrate (declared form mass) per 25 g serving"));
+  assert.doesNotMatch(rendered, /3,250 mg|99 SERVINGS/);
 });
 
 test("ABE product and fact failures abort; a successful empty result remains an honest page", async () => {

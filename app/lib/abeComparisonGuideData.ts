@@ -9,7 +9,7 @@ export async function getAbeComparisonData(): Promise<AbeComparisonResult> {
   if (result.error) return { ...result, appliedFacts: {} };
   const variants = ABE_COMPARISON_TARGETS.flatMap(target => {
     const example = selectGuideExample(result.rows, target);
-    return example?.row.bestOffer?.deliveredPrice ? [{
+    return example ? [{
       id: target.variantId, product_id: target.id, nutrition_override: example.variant.nutrition_override,
     }] : [];
   });

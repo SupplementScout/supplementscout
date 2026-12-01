@@ -1,5 +1,52 @@
 # SupplementScout SEO Execution Plan
 
+**1 December 2026 PR583 final pre-publication correction — Draft only:**
+The owner authorizes a bounded correction of reviewed HEAD
+`3ef21e4eaaeb494c03a2c4467431b3c5d4f54295` on the existing branch/PR583,
+regressions and standard gates; no new task, research, PR or release.
+`selectGuideExample` already preserves an active, resolved exact variant when
+offers are stale, OOS or lack known delivery. Reuse that contract to batch
+approved-and-applied fact reads independently of price eligibility. Invalid
+identity still withholds facts and prices; missing/conflicting caffeine
+withholds that claim without removing independently valid ingredient facts
+or a valid commercial price. Reader errors still abort rather than cache an
+empty success. No historical fact/price fallback or variant substitution.
+
+Each displayed ingredient retains its own verified numeric serving value/unit;
+free-text pack-count claims are omitted, and an amount with an ambiguous basis
+is withheld. The shared ReviewedPreWorkoutFacts component and all resolvers
+remain unchanged. Declared citrulline malate/creatine monohydrate masses are
+preserved. The existing protein gate is inappropriate here: no suitable
+independent serving-count proof gate is available in this guide's shared read
+path. Serving count and cost per serving remain unavailable, without deriving
+counts or requiring synthetic protein evidence. No new gate is introduced.
+
+Validation:98 focused PASS; quick1483 PASS; full test phase4400 PASS,0 FAIL,
+3 historical SKIP, preserving the prior4399 and adding one serving-basis test.
+TypeScript/ESLint/Guardian PASS;373-file inventory unchanged. The first local
+full command stopped only at its build's Google Fonts network fetch, after
+all tests passed. Retrying that isolated production build with network access
+PASS, without code changes or repeating the tests. Final exact-HEAD standard
+Quality Gate/Guardian/GitGuardian results are recorded on existing PR583.
+
+The existing reviewed build was reused for a current bounded baseline; no
+baseline rebuild/Preview or new harness. Same-input production replay gives
+35.9614 ->24.2626ms, within the unchanged153.9421ms guard. Three cold reads
+and zero warm reads; initial JS byte/hash-identical666762bytes, unchanged SEO
+metadata/schema. Replay with a TEST ONLY future clock also confirms both own
+five-fact profiles and no prices using three reads when offers are stale.
+Regressions cover OOS/unknown delivery, invalid identity, missing/conflicting
+caffeine, own serving bases, no counts/old prices/cross-variant borrowing and
+strict failures. Desktop1440/mobile390, no overflow/runtime/HTTP errors,
+keyboard exact links and parameter canonical/noindex PASS.
+
+Lifecycle remains planned/noindex/follow, self-canonical and absent from the
+emitted sitemap. Eleven published guides, shared resolvers, pricing contracts,
+frozen/deferred scope, all production data/history, Vercel configuration and
+automation remain untouched. Cache query version advances to v2 for the changed
+fact-selection semantics, retaining the existing3600-second contract. This is
+pre-publication preparation only; no merge or production deployment.
+
 **30 November 2026 ABE vs ABE Pump — owner-approved Draft implementation:**
 
 One guide at `/guides/abe-vs-abe-pump`, from main

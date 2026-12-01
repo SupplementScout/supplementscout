@@ -17,13 +17,14 @@ export function abeComparisonExamples(result: AbeComparisonResult, now = new Dat
     const product = result.rows.find(p => String(p.id) === target.id && p.slug === target.slug);
     if (product?.name !== target.expectedName || product.brand !== "Applied Nutrition" || product.category !== "Pre Workout") return null;
     const example = selectGuideExample(result.rows, target, now);
+    if (!example || example.variant.product_format !== "powder") return null;
     const applied = result.appliedFacts[target.variantId];
-    const caffeine = applied?.facts.find(fact => fact.key === "caffeine");
-    if (!example?.row.bestOffer?.deliveredPrice || example.variant.product_format !== "powder" ||
-      applied?.productId !== target.id || applied.productVariantId !== target.variantId || !caffeine?.sourceKinds.length ||
-      !(caffeine.informationState === "confirmed_absent" ||
+    const facts = applied?.productId === target.id && applied.productVariantId === target.variantId ? applied : null;
+    const caffeine = facts?.facts.find(fact => fact.key === "caffeine");
+    const verifiedCaffeine = caffeine?.sourceKinds.length &&
+      (caffeine.informationState === "confirmed_absent" ||
         (caffeine.informationState === "present_with_amount" && caffeine.amountPerServingMg !== null &&
-          caffeine.amountPerServingMg > 0 && caffeine.servingSizeValue !== null && caffeine.servingSizeUnit !== null))) return null;
-    return { ...example, offer: example.row.bestOffer, facts: applied, caffeine };
+          caffeine.amountPerServingMg > 0 && caffeine.servingSizeValue !== null && caffeine.servingSizeValue > 0 && caffeine.servingSizeUnit !== null));
+    return { ...example, offer: example.row.bestOffer, facts, caffeine: verifiedCaffeine ? caffeine : null };
   });
 }
