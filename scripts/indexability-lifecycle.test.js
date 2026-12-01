@@ -90,9 +90,8 @@ test("the public lifecycle registry is complete, routable and separate from owne
     "/collagen",
     "/nootropics",
     "/carbohydrates",
-    "/guides/abe-vs-abe-pump",
   ]);
-  assert.deepEqual(launchApprovedPaths, []);
+  assert.deepEqual(launchApprovedPaths, ["/guides/abe-vs-abe-pump"]);
   assert.equal(publicPaths.length, 33);
   for (const route of publicPaths) {
     assert.equal(fs.existsSync(pageFiles.get(route)), true, route);

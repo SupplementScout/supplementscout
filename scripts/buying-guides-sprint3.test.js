@@ -392,14 +392,14 @@ test("ABE product and fact failures abort; a successful empty result remains an 
   assert.match(abeHtml({ rows: [], appliedFacts: {}, error: false }), /Current examples are unavailable/);
 });
 
-test("ABE remains planned, self-canonical, noindex follow and excluded by the existing sitemap adapter", async () => {
+test("ABE launch approval is indexable, self-canonical and sitemap eligible while parameters remain noindex", async () => {
   const page = load(abeFile), lifecycle = load("app/lib/indexabilityLifecycle.ts");
   const metadata = await page.generateMetadata();
   assert.equal(metadata.alternates.canonical, abeGuide.ABE_COMPARISON_PATH);
-  assert.deepEqual(metadata.robots, { index: false, follow: true });
-  assert.deepEqual((await page.generateMetadata({ searchParams: Promise.resolve({ sort: "price" }) })).robots, metadata.robots);
-  assert.equal(lifecycle.getLifecycleStatus(abeGuide.ABE_COMPARISON_PATH), "planned");
-  assert.equal(lifecycle.isLifecycleSitemapEligible(abeGuide.ABE_COMPARISON_PATH), false);
+  assert.deepEqual(metadata.robots, { index: true, follow: true });
+  assert.deepEqual((await page.generateMetadata({ searchParams: Promise.resolve({ sort: "price" }) })).robots, { index: false, follow: true });
+  assert.equal(lifecycle.getLifecycleStatus(abeGuide.ABE_COMPARISON_PATH), "launch_approved");
+  assert.equal(lifecycle.isLifecycleSitemapEligible(abeGuide.ABE_COMPARISON_PATH), true);
   const schema = JSON.parse(abeHtml().match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   assert.deepEqual(schema["@graph"].map(n => n["@type"]), ["WebPage", "BreadcrumbList"]);
   const incoming = fs.readFileSync(path.join(root, "app/pre-workout/page.tsx"), "utf8");

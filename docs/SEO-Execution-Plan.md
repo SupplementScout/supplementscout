@@ -1,5 +1,47 @@
 # SupplementScout SEO Execution Plan
 
+**1 December 2026 PR583 controlled publication — owner authorized:**
+Reviewed HEAD `6dd71bff7cc2d103e4ab6c3f6c2c61b35aa3ee40`, expected main
+`dcceaeb76d73dc854cd304a35aa74cd741ec06cd`, complete13-file diff+511/-1
+and reviewed Quality Gate46625155362/Guardian46625155411/GitGuardian/Vercel
+SUCCESS match preflight. PR583 is unmerged; current Production is READY at
+`dpl_2TMZwojM6ydifrw9nNJnJZPyKZie`, exact expected main and a rollback candidate.
+Existing recovery is to stop closeout on a real regression and use a guarded
+revert plus automatic production deployment; no manual alias/configuration
+change. Current main has no branch protection or active repository rulesets;
+recheck before the ordinary exact-parent fast-forward closeout, as for PR581.
+
+The actual GET-only guide loader confirms active exact identities215/1672
+Baddy Berry315g and481/763 Tigers Blood500g. Its strict applied-facts reader
+still returns both own five-fact profiles: ABE200mg caffeine,2000mg beta-alanine,
+4000mg citrulline malate2:1 and3250mg creatine monohydrate per10.5g;
+Pump caffeine explicitly absent,25g serving,3000/10000/3000mg respectively
+per25g. Current qualifying eBay offers2673/2631 are GBP21.95/29.95 with known
+zero delivery, checked30November17:29Z. Prices may expire without suppressing
+valid facts; no refresh, enrichment or data write is authorized or performed.
+
+The release amendment changes only this route planned -> launch_approved,
+necessary existing test expectations and these three authority ledgers.
+Preserve independent facts/prices, own serving bases, declared form masses,
+unavailable-price/caffeine states, strict errors, exact links, comparison caveat,
+3600s cache and missing serving-count/cost gates. All other lifecycle entries
+and eleven published guides stay unchanged. Clean URL becomes index/follow,
+self-canonical and emitted once through the existing sitemap adapter;
+parameters stay noindex/follow with the clean canonical.
+
+Fresh final release gates and exact-HEAD CI precede ready-for-review and guarded
+squash merge. Verify approved-tree equivalence, main CI/Guardian and automatic
+Production SHA/domains, then targeted HTTP/SEO/data/responsive/keyboard and
+existing public performance checks. A bounded current pre-workout baseline and
+caffeine-free reference use the existing curl method, not a historical baseline
+for this new URL. Only successful live postflight authorizes live_verified.
+The existing minimal closeout needs its own exact commit gates, ordinary
+fast-forward safeguards and automatic deployment; final evidence is on PR583.
+No Google/GSC/submission, new analytics/reporting, protected-scope change or
+next audit/implementation. Primary future measure remains absolute organic
+clicks; secondary impressions/queries/users and attributable existing offer
+clicks. Field CWV and Google indexation are not established by release checks.
+
 **1 December 2026 PR583 final pre-publication correction — Draft only:**
 The owner authorizes a bounded correction of reviewed HEAD
 `3ef21e4eaaeb494c03a2c4467431b3c5d4f54295` on the existing branch/PR583,

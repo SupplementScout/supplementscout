@@ -1,5 +1,17 @@
 # SupplementScout Operating Plan
 
+**1 December 2026 PR583 controlled publication — owner authorized:**
+Reviewed HEAD `6dd71bff7cc2d103e4ab6c3f6c2c61b35aa3ee40` and expected main
+`dcceaeb76d73dc854cd304a35aa74cd741ec06cd` bind this release. Only the new
+ABE vs ABE Pump guide may move planned -> launch_approved, with required
+existing test expectations and authority records. Fresh final-HEAD gates,
+guarded squash merge, main/tree/CI checks, automatic Production and targeted
+public postflight are required. Only then may the existing minimal closeout
+record live_verified, with its own checks and automatic deployment. Earlier
+Draft-only limits are superseded for this release. Preserve the reviewed runtime,
+eleven prior guides and all frozen/deferred scope. No data/retailer/Google or
+Vercel configuration actions, new research, next audit or implementation.
+
 **30 November 2026 ABE vs ABE Pump — bounded owner approval:**
 The sole active implementation exception is one exact-pair buying guide at
 `/guides/abe-vs-abe-pump`, required tests, standard CI and one Draft PR from
