@@ -1,5 +1,200 @@
 # SupplementScout SEO Execution Plan
 
+**1 December 2026 PR583 controlled publication — owner authorized:**
+Reviewed HEAD `6dd71bff7cc2d103e4ab6c3f6c2c61b35aa3ee40`, expected main
+`dcceaeb76d73dc854cd304a35aa74cd741ec06cd`, complete13-file diff+511/-1
+and reviewed Quality Gate46625155362/Guardian46625155411/GitGuardian/Vercel
+SUCCESS match preflight. PR583 is unmerged; current Production is READY at
+`dpl_2TMZwojM6ydifrw9nNJnJZPyKZie`, exact expected main and a rollback candidate.
+Existing recovery is to stop closeout on a real regression and use a guarded
+revert plus automatic production deployment; no manual alias/configuration
+change. Current main has no branch protection or active repository rulesets;
+recheck before the ordinary exact-parent fast-forward closeout, as for PR581.
+
+The actual GET-only guide loader confirms active exact identities215/1672
+Baddy Berry315g and481/763 Tigers Blood500g. Its strict applied-facts reader
+still returns both own five-fact profiles: ABE200mg caffeine,2000mg beta-alanine,
+4000mg citrulline malate2:1 and3250mg creatine monohydrate per10.5g;
+Pump caffeine explicitly absent,25g serving,3000/10000/3000mg respectively
+per25g. Current qualifying eBay offers2673/2631 are GBP21.95/29.95 with known
+zero delivery, checked30November17:29Z. Prices may expire without suppressing
+valid facts; no refresh, enrichment or data write is authorized or performed.
+
+The release amendment changes only this route planned -> launch_approved,
+necessary existing test expectations and these three authority ledgers.
+Preserve independent facts/prices, own serving bases, declared form masses,
+unavailable-price/caffeine states, strict errors, exact links, comparison caveat,
+3600s cache and missing serving-count/cost gates. All other lifecycle entries
+and eleven published guides stay unchanged. Clean URL becomes index/follow,
+self-canonical and emitted once through the existing sitemap adapter;
+parameters stay noindex/follow with the clean canonical.
+
+Fresh final release gates and exact-HEAD CI precede ready-for-review and guarded
+squash merge. Verify approved-tree equivalence, main CI/Guardian and automatic
+Production SHA/domains, then targeted HTTP/SEO/data/responsive/keyboard and
+existing public performance checks. A bounded current pre-workout baseline and
+caffeine-free reference use the existing curl method, not a historical baseline
+for this new URL. Only successful live postflight authorizes live_verified.
+The existing minimal closeout needs its own exact commit gates, ordinary
+fast-forward safeguards and automatic deployment; final evidence is on PR583.
+No Google/GSC/submission, new analytics/reporting, protected-scope change or
+next audit/implementation. Primary future measure remains absolute organic
+clicks; secondary impressions/queries/users and attributable existing offer
+clicks. Field CWV and Google indexation are not established by release checks.
+
+**1 December 2026 PR583 final pre-publication correction — Draft only:**
+The owner authorizes a bounded correction of reviewed HEAD
+`3ef21e4eaaeb494c03a2c4467431b3c5d4f54295` on the existing branch/PR583,
+regressions and standard gates; no new task, research, PR or release.
+`selectGuideExample` already preserves an active, resolved exact variant when
+offers are stale, OOS or lack known delivery. Reuse that contract to batch
+approved-and-applied fact reads independently of price eligibility. Invalid
+identity still withholds facts and prices; missing/conflicting caffeine
+withholds that claim without removing independently valid ingredient facts
+or a valid commercial price. Reader errors still abort rather than cache an
+empty success. No historical fact/price fallback or variant substitution.
+
+Each displayed ingredient retains its own verified numeric serving value/unit;
+free-text pack-count claims are omitted, and an amount with an ambiguous basis
+is withheld. The shared ReviewedPreWorkoutFacts component and all resolvers
+remain unchanged. Declared citrulline malate/creatine monohydrate masses are
+preserved. The existing protein gate is inappropriate here: no suitable
+independent serving-count proof gate is available in this guide's shared read
+path. Serving count and cost per serving remain unavailable, without deriving
+counts or requiring synthetic protein evidence. No new gate is introduced.
+
+Validation:98 focused PASS; quick1483 PASS; full test phase4400 PASS,0 FAIL,
+3 historical SKIP, preserving the prior4399 and adding one serving-basis test.
+TypeScript/ESLint/Guardian PASS;373-file inventory unchanged. The first local
+full command stopped only at its build's Google Fonts network fetch, after
+all tests passed. Retrying that isolated production build with network access
+PASS, without code changes or repeating the tests. Final exact-HEAD standard
+Quality Gate/Guardian/GitGuardian results are recorded on existing PR583.
+
+The existing reviewed build was reused for a current bounded baseline; no
+baseline rebuild/Preview or new harness. Same-input production replay gives
+35.9614 ->24.2626ms, within the unchanged153.9421ms guard. Three cold reads
+and zero warm reads; initial JS byte/hash-identical666762bytes, unchanged SEO
+metadata/schema. Replay with a TEST ONLY future clock also confirms both own
+five-fact profiles and no prices using three reads when offers are stale.
+Regressions cover OOS/unknown delivery, invalid identity, missing/conflicting
+caffeine, own serving bases, no counts/old prices/cross-variant borrowing and
+strict failures. Desktop1440/mobile390, no overflow/runtime/HTTP errors,
+keyboard exact links and parameter canonical/noindex PASS.
+
+Lifecycle remains planned/noindex/follow, self-canonical and absent from the
+emitted sitemap. Eleven published guides, shared resolvers, pricing contracts,
+frozen/deferred scope, all production data/history, Vercel configuration and
+automation remain untouched. Cache query version advances to v2 for the changed
+fact-selection semantics, retaining the existing3600-second contract. This is
+pre-publication preparation only; no merge or production deployment.
+
+**30 November 2026 ABE vs ABE Pump — owner-approved Draft implementation:**
+
+One guide at `/guides/abe-vs-abe-pump`, from main
+`dcceaeb76d73dc854cd304a35aa74cd741ec06cd`; no new SEO ID or sequence change.
+Readiness A–D passes. There is no dedicated comparison of this pair in the
+current app. The existing caffeine-free guide compares Pump with Nutrend,
+while this guide answers the choice between caffeinated ABE and Pump using
+their own reviewed serving bases, declared ingredients and purchase totals.
+It is not a ranking of effectiveness or a general pre-workout landing page.
+
+Current read-only evidence at 20:45–20:57 UTC:
+
+- ABE product215/variant1672, Baddy Berry315g, powder, one pack; Pump
+  product481/variant763, Tigers Blood500g, powder, one pack. The ordinary
+  30November Whey Okay feed names both exact flavours and weights, stock=true:
+  source1358:3958, GBP26.73 +3.99 =30.72; source3727:3730,
+  GBP37.81 +3.99 =41.80. Offer1678/mapping1864 and1550/mapping1736 were checked
+  at11:40:09Z. GTIN/SKU are absent in that feed; none are inferred.
+- The current existing selector chooses eBay2673/mapping2859 for ABE,
+  GBP21.95 +0 =21.95, checked17:29:29Z, native
+  `v1|142287167642|444141486013`, GTIN5056555202968. Ordinary run46473135568
+  retains a live exact-GTIN source at17:41Z. Pump eBay2631/mapping2817 is
+  GBP29.95 +0 =29.95, checked17:29:13Z, native
+  `v1|134686134724|434197535546`, GTIN5056555204313; the same run uses its
+  existing sealed owner-reviewed exact-GTIN metadata-continuity path. The
+  generic semantic UNIT_COUNT_MISMATCH is not a new approval: the existing
+  authorized refresh plan retains the reviewed500g Tigers Blood identity.
+  The independently captured exact Whey Okay feed corroborates that pack.
+  These are dated readbacks, never static application prices.
+- The actual `loadAppliedPreWorkoutFacts` reader currently returns five own
+  facts for each exact variant, matched to approved candidates and applied
+  overrides. Candidate2706 is approved: ABE200mg caffeine/10.5g serving;
+  source `https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/`,
+  archived source SHA256
+  `e242cc7c050308824ba469ce392ce2feda4621d7a60e7f3eaec48c8349a20c19`.
+  ABE also has beta-alanine2000mg, citrulline malate2:1 4000mg and creatine
+  monohydrate3250mg per10.5g. Candidate752 is approved: Pump caffeine explicitly
+  absent; source `https://appliednutrition.uk/products/abe-pump-pre-workout-500g-caffeine-free`,
+  archived label SHA256
+  `77e37094d9f5eb4cb2f4b75a4e55d50cf22d6de8ed065d3a4fc8e565ba542513`.
+  Pump's own approved label facts are25g serving, beta-alanine3000mg,
+  citrulline malate2:1 10000mg and creatine monohydrate3000mg per25g.
+  Compound/form masses are preserved; no pure-ingredient conversion.
+- Neither exact variant currently passes the existing serving-count/unit-cost
+  gate. Counts and cost per serving are withheld; free-text serving claims
+  do not replace that gate. No facts transfer to another flavour or375g ABE.
+
+Research reuses SEO27/33 and the four existing complete weekly GSC artifacts
+44166511050/44166516255/44166520996/44166526954 (19Oct–15Nov). Their capped
+rows do not establish exact-pair demand: guide impressions/clicks/queries,
+organic users and attributable retailer clicks are UNKNOWN, not zero.
+Generic ABE keyword volume is not assigned to this pair. The three permitted
+UK searches (`"ABE vs ABE Pump" UK`, `"ABE or ABE Pump" UK`,
+`"Does ABE Pump contain caffeine" UK`) were used once. Returned manufacturer
+range and individual retailer product answers support a bounded editorial
+opportunity for exact-pack, reviewed-basis and delivered-cost comparison;
+they do not prove absence of competitors or a search-volume forecast.
+No report workflow or further research cycle was started.
+
+Implementation reuses BuyingGuide, GuidePriceBreakdown, exact guide selection,
+the strict applied-facts reader and existing ReviewedPreWorkoutFacts display.
+Three bounded reads: products, grouped exact identities and approved facts;
+no new facts
+resolver, pricing formula or client business logic. Each fact keeps its numeric
+serving basis while unverified free-text pack counts are omitted. Lifecycle
+cache/error/schema/robots/sitemap contracts are shared; route planned,
+noindex/follow, self-canonical and excluded from emitted sitemap. One incoming
+link from `/pre-workout`; eleven published guides and product metadata untouched.
+
+The existing local production capture/replay was confirmed and run before
+implementation against the unchanged main tree. `/pre-workout` baseline:
+92.4055ms, one cold read; caffeine-free guide reference:21.4483ms, three cold
+reads. Six warm samples each made zero reads. The reference is not a historical
+baseline for the new URL. Existing guard stays before*1.5+100ms; no threshold
+changes.
+
+Local implementation validation at21:10 UTC:71 focused PASS; quick1482 PASS;
+full4399 PASS,0 FAIL,3 historical SKIP. TypeScript, ESLint, isolated production
+build, baseline migration validation and Project Guardian PASS. Five existing
+lint warnings remain; test inventory373 unchanged. The HTML-parity regression
+requires exactly the one approved incoming paragraph and still compares all
+remaining HTML, metadata, client props and read shapes with its released base.
+
+Paired replay uses the unchanged captured inputs. `/pre-workout` is
+92.4055 ->94.044ms, within238.60825ms; new guide23.9213ms against the
+caffeine-free reference21.4483ms, within132.17245ms. Category cold reads1/1;
+reference/new-guide cold reads3/3; six warm samples each make zero reads.
+Pre-workout initial JS is byte/hash-identical673521bytes. Reference/new guide
+both use666762bytes; the only asset difference is the route module ID in the
+identical947-byte shared retry boundary. No client business logic is added.
+Desktop1440/mobile390, no horizontal overflow/runtime exceptions/HTTP errors,
+keyboard incoming-link activation, exact links, clean/parameter noindex and
+self-canonical all PASS. Existing local Chrome/replay blocks analytics and
+unrelated product/comparison RSC prefetch. Public `/pre-workout` readback is
+HTTP200 with its existing title/H1/canonical/indexability and no new link yet.
+This is CODE COMPLETE, Draft-only evidence, not publication or LIVE VERIFIED.
+Standard exact-HEAD CI is recorded on the single Draft PR. No merge or
+production deployment; field CWV and Google indexation remain unverified.
+
+After a separately approved future release, the primary outcome is absolute
+organic clicks to the guide, with impressions/relevant queries/organic users
+and existing attributable offer clicks as secondary measures. Use existing
+reporting periods and attribution; no events, dashboards, submissions or
+forecast. SEO20 frozen, Stage3 off, PR576/Predators Gear, completed releases,
+all data/history and deferred tasks remain protected. Stop after this Draft.
+
 **30 November 2026 PR581 production postflight - LIVE VERIFIED:**
 Reviewed HEAD `31aa7d695b6b2335df8d9349ea0c6ed3f142780b`; final release HEAD
 `88dc4cfc6172335ddc8e6425cc958bc56da441e5`; guarded squash/main release

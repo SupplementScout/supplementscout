@@ -89,6 +89,12 @@ test("public rendering preserves complete HTML, metadata, client props and reads
     const after = loadPage(data, route);
     for (const read of ["initial", "warm"]) {
       const expected = await before.run(params), actual = await after.run(params);
+      if (route === "pre-workout") {
+        const approvedIncomingLink = '<p class="mt-3 leading-7 text-zinc-700">Choosing within the ABE range? Compare <a class="font-semibold underline" href="/guides/abe-vs-abe-pump">ABE vs ABE Pump</a> for the exact packs, reviewed caffeine facts and delivered purchase costs.</p>';
+        assert.equal(actual.html.split(approvedIncomingLink).length - 1, 1, "exactly one approved editorial addition");
+        assert.equal(expected.html.includes(approvedIncomingLink), false);
+        actual.html = actual.html.replace(approvedIncomingLink, "");
+      }
       const oldMappings = before.calls.filter(call => call.table === "retailer_products" && !call.select[0].includes("external_options"));
       const newMappings = after.calls.filter(call => call.select[0].includes("retailer_products!retailer_products_product_id_fkey"));
       const expectedReads = before.calls.filter(call => !oldMappings.includes(call));

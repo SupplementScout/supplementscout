@@ -1,5 +1,21 @@
 # SupplementScout Agent Operating Model
 
+**1 December 2026 PR583 controlled publication approval:**
+The owner authorizes one guide's lifecycle release amendment, required existing
+tests/ledgers, final-HEAD gates, guarded squash merge and automatic Production.
+After positive live postflight only, use the existing minimal live_verified
+closeout and verify its exact commit/CI/deployment. Earlier Draft-only limits
+are superseded for this release. Reviewed runtime, eleven prior guides and all
+protected/deferred scope remain unchanged; no next task or data/Google action.
+
+**30 November 2026 ABE vs ABE Pump — one Draft implementation:**
+The current owner approval supersedes earlier active implementation exceptions:
+one exact-pair guide, required tests, standard CI and one Draft PR only.
+Keep the route planned/noindex, eleven published guides unchanged and all
+frozen/deferred scope protected. No merge, production deployment, data or
+nutrition write, retailer job, Vercel configuration or next implementation.
+The Operating Plan and SEO ledger hold the scope and readiness evidence.
+
 **30 November 2026 PR581 production verified / minimal live closeout:**
 The owner-approved release passed exact-tree/main CI, automatic Production and
 public data/SEO/sitemap/responsive/performance postflight. Only the new guide

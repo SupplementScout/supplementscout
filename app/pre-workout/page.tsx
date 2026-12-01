@@ -458,6 +458,7 @@ export function PreWorkoutPageContent({
               This page does not infer stimulant status or ingredient suitability.
             </p>
             <p className="mt-3 leading-7 text-zinc-700">Read <Link href="/guides/caffeine-free-pre-workout" className="font-semibold underline">how to check and compare caffeine-free pre-workouts</Link>, with confirmed exact-variant examples and delivered prices.</p>
+            <p className="mt-3 leading-7 text-zinc-700">Choosing within the ABE range? Compare <Link href="/guides/abe-vs-abe-pump" className="font-semibold underline">ABE vs ABE Pump</Link> for the exact packs, reviewed caffeine facts and delivered purchase costs.</p>
           </div>
           <div>
             <h3 className="font-bold">
