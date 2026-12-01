@@ -1,5 +1,19 @@
 # SupplementScout Operating Plan
 
+**1 December 2026 PR583 production postflight — LIVE VERIFIED:**
+Reviewed HEAD `6dd71bff7cc2d103e4ab6c3f6c2c61b35aa3ee40`; final release HEAD
+`1f9b358e681ddc095062d2361695570b6eb7354d` was guarded-squash merged as
+`236c02decd425543486fe6f2c4d01d2039955793` with identical approved tree.
+Main CI/Guardian and automatic Production READY pass. Public postflight confirms
+HTTP200, clean index/follow, self-canonical, one sitemap entry, parameter noindex,
+own exact-variant facts/current prices and responsive/keyboard purchase links.
+Only the new guide records live_verified:12 published guides, eleven prior
+guides untouched. The owner-approved minimal closeout follows the existing
+exact-parent fast-forward procedure with final gates/CI/automatic deployment
+and public readback recorded on PR583. Field CWV/Google indexation remain
+unverified; frozen/deferred scope and all data/history remain unchanged.
+No next audit or implementation.
+
 **1 December 2026 PR583 controlled publication — owner authorized:**
 Reviewed HEAD `6dd71bff7cc2d103e4ab6c3f6c2c61b35aa3ee40` and expected main
 `dcceaeb76d73dc854cd304a35aa74cd741ec06cd` bind this release. Only the new

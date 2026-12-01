@@ -1,5 +1,13 @@
 # SupplementScout Agent Operating Model
 
+**1 December 2026 PR583 production verified / minimal live closeout:**
+Exact-head guarded release, approved-tree/main CI and automatic Production
+passed targeted public postflight. Record only the new guide live_verified,
+with required existing tests/ledgers; twelve guides are published. Complete
+the existing guarded fast-forward closeout's final commit gates, main CI and
+automatic production readback on PR583. All frozen/deferred scope, eleven
+prior guides and data remain unchanged. No next audit or implementation.
+
 **1 December 2026 PR583 controlled publication approval:**
 The owner authorizes one guide's lifecycle release amendment, required existing
 tests/ledgers, final-HEAD gates, guarded squash merge and automatic Production.

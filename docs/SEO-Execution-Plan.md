@@ -1,5 +1,54 @@
 # SupplementScout SEO Execution Plan
 
+**1 December 2026 PR583 production postflight — LIVE VERIFIED:**
+Reviewed HEAD `6dd71bff7cc2d103e4ab6c3f6c2c61b35aa3ee40`; final release HEAD
+`1f9b358e681ddc095062d2361695570b6eb7354d`; guarded squash/main release
+`236c02decd425543486fe6f2c4d01d2039955793`, exact approved tree
+`ceb77d851d7aada0daa3b28890e67b541071278e`. Release focused98/quick1483 and
+full test phase4400 PASS,0 FAIL,3 historical SKIP; inventory373 unchanged.
+Release Quality Gate46631360337/Guardian46631360558, GitGuardian and Vercel
+SUCCESS. Main Quality Gate46632642013/Guardian46632642012 SUCCESS.
+The local full command stopped only on its final build's Google Fonts fetch;
+the isolated build retry passed without source changes or repeated tests.
+Automatic Production `dpl_EibxStmsEiVUdgrViS39hygkE8b9` is READY, git/main
+at the exact merge SHA; www/apex/default domains are bound correctly.
+
+Public postflight at11:04–11:08 UTC confirms clean guide HTTP200, index/follow,
+correct title/H1/self-canonical, one emitted sitemap entry and factual
+WebPage/BreadcrumbList schema. Parameter URLs HTTP200/noindex/follow retain
+clean canonical. Pre-workout metadata is unchanged and its one incoming link
+works with the keyboard. Exact links215/1672 Baddy Berry315g and481/763 Tigers
+Blood500g and compare left=215&right=481 with its variant-selection caveat pass.
+Both product pages and comparison return200; no retailer outbound click occurs.
+
+The guide shows its own approved-and-applied facts: ABE200mg caffeine,
+2000mg beta-alanine,4000mg citrulline malate2:1 and3250mg creatine monohydrate
+per10.5g; Pump caffeine explicitly absent,25g serving,3000/10000/3000mg
+respectively per25g. Own numeric bases and declared compound/form masses are
+preserved; no serving count/cost, pure-ingredient conversion or efficacy/health
+winner. Qualifying eBay offers2673/2631 remain GBP21.95/29.95 including known
+zero delivery, checked30November17:29Z. These are dated readbacks, never fixed
+application prices. Expired prices remain excluded independently of valid facts.
+
+Production1440/390px and keyboard exact-link QA pass, with no overflow/runtime
+exceptions. The previously documented unrelated /search RSC prefetch429 is
+observed; the guide itself and required purchase links return200. Existing
+public six-warm-sample guard passes: pre-workout399.603 ->587.312ms within
+699.4045ms; new guide330.692ms against caffeine-free reference321.488ms within
+582.232ms. The reference is not a historical baseline for the new URL.
+Reviewed three-cold/zero-warm reads,3600s cache and unchanged client logic/JS
+remain valid; release/closeout change no guide runtime, query or pricing logic.
+
+Only after this positive postflight, the owner-approved minimal closeout
+records live_verified in the existing registry/tests/three authority ledgers,
+without changing public indexability. It follows PR581's ordinary exact-parent
+fast-forward procedure, with a fresh protection/rules check, final local gates,
+main CI/Guardian and automatic exact-SHA deployment/public readback. Final
+commit/CI/deployment results are recorded on PR583; no bypass or extra PR.
+Twelve guides are published. Google indexation and field CWV remain unverified;
+future absolute organic clicks use existing reporting/attribution. No Google
+action, data/history write, refresh, protected-scope change or next task.
+
 **1 December 2026 PR583 controlled publication — owner authorized:**
 Reviewed HEAD `6dd71bff7cc2d103e4ab6c3f6c2c61b35aa3ee40`, expected main
 `dcceaeb76d73dc854cd304a35aa74cd741ec06cd`, complete13-file diff+511/-1
