@@ -16,7 +16,7 @@ const {buildVerifiedNoChangePlan}=require("./verified-no-change-offer-refresh");
 const {buildExistingOfferUpdatePlan,canonicalIdentityConflict}=require("./lib/retailer-offer-sync/existing-offer-plan");
 const {migrationBinding}=require("./lib/environment-migrations");
 const {readRowManifestState}=require("./lib/reviewed-catalogue-state");
-const {canonicalJson}=require("./lib/canonical-json");
+const {canonicalJson,addDecimalStrings}=require("./lib/canonical-json");
 const {assertCataloguePolicyAllowsRecords,catalogueScopeBindings,reconcileApprovedCatalogueScope}=require("./lib/feed-variant-guards");
 const {canonicalTimestamp}=require("./lib/canonical-timestamp");
 const {bindReviewedMixedChangeContract,buildMappedScopeEvidence,buildReviewedMixedChangeContract,buildScopedSourceEvidence}=require("./lib/retailer-offer-sync/reviewed-mixed-change");
@@ -294,6 +294,11 @@ function reviewReportRow(row){
     old_stock:target.in_stock==null?null:Boolean(target.in_stock),
     new_stock:source.in_stock==null?null:Boolean(source.in_stock),
     source_captured_at:row.source_captured_at,
+    ...(["UPDATE_STOCK","UPDATE_PRICE_AND_STOCK"].includes(row.action)?{proposed_offer:{
+      price:money(source.price),shipping_cost:money(source.shipping_cost),
+      total_price:source.price==null||source.shipping_cost==null?null:addDecimalStrings(source.price,source.shipping_cost),
+      in_stock:source.in_stock,url:row.changed_fields?.url?source.url:target.url,
+    }}:{}),
     ...(row.identity_evidence?{identity_evidence:row.identity_evidence}:{}),
     ...(row.source_record_evidence?{source_record_evidence:row.source_record_evidence,proposed_offer:null,new_price:null,new_stock:null}:{}),
     ...(["SOURCE_VARIANT_MISSING",...stockIdentity.IDENTITY_REASONS].includes(row.reason)?{commercial_identity:"UNVERIFIED",proposed_offer:null,new_price:null,new_stock:null}:{}),

@@ -446,15 +446,18 @@ jobs:
     environment: production-readonly
     steps:
       - uses: actions/checkout@v6
+        id: publication-checkout
         with:
           persist-credentials: false
       - uses: actions/setup-node@v6
+        id: publication-node
         with:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+        id: publication-install
       - name: Reconcile and publish fresh Fit House Review Queue source
-        if: ${{ needs.fit-house-offer-refresh.outputs.source_contract_sha256 != '' }}
+        if: ${{ !cancelled() && steps.publication-checkout.outcome == 'success' && steps.publication-node.outcome == 'success' && steps.publication-install.outcome == 'success' && (needs.fit-house-offer-refresh.outputs.source_contract_sha256 != '') && needs.fit-house-offer-refresh.outputs.artifact_id != '' && needs.fit-house-offer-refresh.outputs.artifact_digest != '' && needs.fit-house-offer-refresh.outputs.review_scope_fingerprint != '' }}
         uses: ./.github/actions/publish-automation-review-queue
         with:
           display-name: Fit House
@@ -471,7 +474,7 @@ jobs:
           service-role-key: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           durable-sealed-artifacts-enforcement: ${{ vars.DURABLE_SEALED_ARTIFACTS_ENFORCEMENT }}
       - name: Reconcile and publish fresh 10 Reps Review Queue source
-        if: ${{ needs.ten-reps-offer-refresh.outputs.source_contract_sha256 != '' }}
+        if: ${{ !cancelled() && steps.publication-checkout.outcome == 'success' && steps.publication-node.outcome == 'success' && steps.publication-install.outcome == 'success' && (needs.ten-reps-offer-refresh.outputs.source_contract_sha256 != '') && needs.ten-reps-offer-refresh.outputs.artifact_id != '' && needs.ten-reps-offer-refresh.outputs.artifact_digest != '' && needs.ten-reps-offer-refresh.outputs.review_scope_fingerprint != '' }}
         uses: ./.github/actions/publish-automation-review-queue
         with:
           display-name: 10 Reps
@@ -488,7 +491,7 @@ jobs:
           service-role-key: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           durable-sealed-artifacts-enforcement: ${{ vars.DURABLE_SEALED_ARTIFACTS_ENFORCEMENT }}
       - name: Reconcile and publish fresh Gladiator Nutrition Review Queue source
-        if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && inputs.operation == 'review-only') || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.gladiator-nutrition-offer-refresh.outputs.source_contract_sha256 != '' }}
+        if: ${{ !cancelled() && steps.publication-checkout.outcome == 'success' && steps.publication-node.outcome == 'success' && steps.publication-install.outcome == 'success' && (((github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && inputs.operation == 'review-only') || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.gladiator-nutrition-offer-refresh.outputs.source_contract_sha256 != '') && needs.gladiator-nutrition-offer-refresh.outputs.artifact_id != '' && needs.gladiator-nutrition-offer-refresh.outputs.artifact_digest != '' && needs.gladiator-nutrition-offer-refresh.outputs.review_scope_fingerprint != '' }}
         uses: ./.github/actions/publish-automation-review-queue
         with:
           display-name: Gladiator Nutrition
@@ -505,7 +508,7 @@ jobs:
           service-role-key: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           durable-sealed-artifacts-enforcement: ${{ vars.DURABLE_SEALED_ARTIFACTS_ENFORCEMENT }}
       - name: Reconcile and publish fresh Holland & Barrett Review Queue source
-        if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.retailer == 'holland-barrett' && inputs.operation == 'review-only') || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.holland-barrett-offer-refresh.outputs.source_contract_sha256 != '' }}
+        if: ${{ !cancelled() && steps.publication-checkout.outcome == 'success' && steps.publication-node.outcome == 'success' && steps.publication-install.outcome == 'success' && (((github.event_name == 'workflow_dispatch' && inputs.retailer == 'holland-barrett' && inputs.operation == 'review-only') || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.holland-barrett-offer-refresh.outputs.source_contract_sha256 != '') && needs.holland-barrett-offer-refresh.outputs.artifact_id != '' && needs.holland-barrett-offer-refresh.outputs.artifact_digest != '' && needs.holland-barrett-offer-refresh.outputs.review_scope_fingerprint != '' }}
         uses: ./.github/actions/publish-automation-review-queue
         with:
           display-name: Holland & Barrett

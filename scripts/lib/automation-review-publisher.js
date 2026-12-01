@@ -85,6 +85,7 @@ function validateManifest(manifest, options = {}) {
   const rows = manifest.rows.map((row, index) => validateRow(row, index));
   const observed = manifest.observed_offer_ids.map((id) => String(id));
   if (new Set(rows.map(rowProblemKey)).size !== rows.length) fail("Manifest contains duplicate active problem fingerprints");
+  if (new Set(rows.map(activeProblemKey)).size !== rows.length) fail("Manifest contains conflicting active reviews for one retailer offer");
   if (rows.some((row) => !observed.includes(String(row.offer_id)))) fail("Every review row offer must be present in observed_offer_ids");
   if (!manifest.retailer || !manifest.retailer_id) fail("Manifest retailer binding is required");
   if (rows.some((row) => String(row.retailer_id) !== String(manifest.retailer_id) || row.retailer !== manifest.retailer)) fail("Manifest row retailer binding mismatch");
@@ -133,12 +134,9 @@ function validateRetailerBinding(manifest, retailers) {
 function planPublication(manifestInput, activeRowsInput, options = {}) {
   const manifest = validateManifest(manifestInput, options);
   const activeRows = (activeRowsInput || []).filter((row) => ACTIVE_STATUSES.has(row.review_status));
+  if (new Set(activeRows.map(rowProblemKey)).size !== activeRows.length) fail("Existing duplicate active problem fingerprints require controlled reconciliation");
   const incomingByProblem = new Map(manifest.rows.map((row) => [rowProblemKey(row), row]));
-  const incomingByOffer = new Map();
-  for (const row of manifest.rows) {
-    if (!incomingByOffer.has(activeProblemKey(row))) incomingByOffer.set(activeProblemKey(row), []);
-    incomingByOffer.get(activeProblemKey(row)).push(row);
-  }
+  const incomingByOffer = new Map(manifest.rows.map(row => [activeProblemKey(row), row]));
   const created = [];
   const refreshed = [];
   const preserved = [];
@@ -153,16 +151,19 @@ function planPublication(manifestInput, activeRowsInput, options = {}) {
     }
     else created.push(row);
   }
-  const newRowsByOffer = new Map(created.map((row) => [activeProblemKey(row), row]));
   const observed = new Set(manifest.observed_offer_ids.map((id) => `${manifest.retailer_id}:${id}`));
   for (const active of activeRows) {
     const key = activeProblemKey(active);
     if (incomingByProblem.has(rowProblemKey(active))) continue;
     if (!observed.has(key)) continue;
-    const replacement = newRowsByOffer.get(key) || null;
+    if (active.review_status === "APPROVED") fail("Approved decision requires controlled reconciliation before evidence replacement");
+    // The replacement may already exist (a compatible historical card was
+    // previously missed). Link to it instead of falsely resolving the problem.
+    const replacement = incomingByOffer.get(key) || null;
     expired.push({
       existing: active,
       replacement,
+      replacement_id: replacement ? activeByProblem.get(rowProblemKey(replacement))?.id || null : null,
       code: replacement ? "EVIDENCE_SUPERSEDED" : "RESOLVED_BY_SOURCE",
       message: replacement ? "Fresh evidence produced a new semantic problem fingerprint for this offer." : "Fresh evidence no longer reports this active review problem.",
     });
@@ -328,7 +329,7 @@ function buildPublicationChangeset(manifestInput, activeRowsInput, options = {})
       row: null,
       replacement_row: item.replacement
         ? {
-          id: insertedIdsByKey[rowProblemKey(item.replacement)] || null,
+          id: insertedIdsByKey[rowProblemKey(item.replacement)] || item.replacement_id,
           offer_id: String(item.replacement.offer_id),
           source_row_fingerprint: item.replacement.source_row_fingerprint,
         }
@@ -422,7 +423,7 @@ async function publishReviewManifest(manifestInput, store, options = {}) {
     for (const item of plan.expired) {
       const replacement = item.replacement ? insertedByKey.get(rowProblemKey(item.replacement)) : null;
       await tx.expireReviewRow(item.existing.id, item.existing.source_row_fingerprint, {
-        superseded_by_review_id: replacement ? replacement.id : null,
+        superseded_by_review_id: replacement ? replacement.id : item.replacement_id,
         execution_error_code: item.code,
         execution_error_message: item.message,
         decision_actor: "automation-review-publisher",

@@ -5,6 +5,7 @@ const dotenv = require("dotenv");
 const { createClient } = require("@supabase/supabase-js");
 const {
   buildPublicationRpcRequest,
+  ACTIVE_STATUSES,
   sha256,
 } = require("./lib/automation-review-publisher");
 const { bindDurableArtifactContract } = require("./lib/sealed-artifacts");
@@ -20,7 +21,6 @@ const RETAILER = PROFILES["fit-house"].retailer;
 // rows that are deliberately excluded from execution, so its availability must
 // not depend on unrelated execution batches finishing successfully.
 const CONTRACT_FILE = "automation-review-source-contract.json";
-const ACTIVE_STATUSES = Object.freeze(["PENDING", "APPROVED"]);
 const CATALOGUE_TABLES = Object.freeze(["products", "product_variants", "retailer_products", "offers", "price_history"]);
 const HEX64 = /^[0-9a-f]{64}$/;
 
@@ -248,7 +248,7 @@ async function fetchPublicationBaseline(db, source) {
   const { data: retailers, error: retailerError } = await db.from("retailers").select("id,name,slug").eq("id", retailer.id);
   if (retailerError) throw retailerError;
   invariant(retailers?.length === 1 && String(retailers[0].id) === retailer.id && retailers[0].name === retailer.name && retailers[0].slug === retailer.slug, `${label} retailer binding mismatch`);
-  const { data: activeRows, error: activeError } = await db.from("product_match_review_queue").select("*").eq("retailer_id", retailer.id).in("review_status", ACTIVE_STATUSES).order("id", { ascending: true });
+  const { data: activeRows, error: activeError } = await db.from("product_match_review_queue").select("*").eq("retailer_id", retailer.id).in("review_status", [...ACTIVE_STATUSES]).order("id", { ascending: true });
   if (activeError) throw activeError;
   const baselineRows = source.changedRows.map((changed) => source.baselineByOffer.get(changed.offer_id));
   const offerIds = baselineRows.map((row) => String(row.offer_id));
@@ -282,7 +282,10 @@ function buildManifestRows(source, baseline, options) {
     invariant(String(offer.retailer_id) === retailer.id && String(mapping.retailer_id) === retailer.id && String(offer.retailer_product_id) === String(mapping.id), `Current ${label} retailer binding drift for offer ${changed.offer_id}`);
     invariant(String(offer.product_id) === String(before.offer_product_id) && String(offer.product_variant_id) === String(before.offer_variant_id) && String(mapping.product_id) === String(before.mapping_product_id) && String(mapping.product_variant_id) === String(before.mapping_variant_id), `Current ${label} canonical identity drift for offer ${changed.offer_id}`);
     invariant(String(mapping.external_product_id) === changed.external_product_id && String(mapping.external_variant_id) === changed.external_variant_id, `Current ${label} source identity drift for offer ${changed.offer_id}`);
-    invariant(sameMoney(offer.price, changed.old_price) && offer.in_stock === changed.old_stock && nullable(offer.url) === nullable(before.url) && nullable(mapping.external_url) === nullable(before.external_url), `Current ${label} commercial state drift for offer ${changed.offer_id}`);
+    invariant(sameMoney(offer.price, changed.old_price) && offer.in_stock === changed.old_stock
+      && ["shipping_cost", "total_price"].every(field => offer[field] == null || before[field] == null
+        ? offer[field] == null && before[field] == null : sameMoney(offer[field], before[field]))
+      && nullable(offer.url) === nullable(before.url) && nullable(mapping.external_url) === nullable(before.external_url), `Current ${label} commercial state drift for offer ${changed.offer_id}`);
     const beforeState = { offer_id: changed.offer_id, retailer_product_id: changed.retailer_product_id, product_id: String(offer.product_id), product_variant_id: String(offer.product_variant_id), price: String(offer.price), shipping_cost: nullable(offer.shipping_cost), total_price: nullable(offer.total_price), in_stock: offer.in_stock === true, url: offer.url || null, external_url: mapping.external_url || null, external_product_id: nullable(mapping.external_product_id), external_variant_id: nullable(mapping.external_variant_id) };
     const card = profile.reviewCard(beforeState, changed, { offer, mapping, variant: variants.get(String(offer.product_variant_id)), sourceFingerprint: source.contract.source_fingerprint, sourceCapturedAt: source.contract.created_at });
     const proposedState = card.proposedState;
@@ -304,7 +307,9 @@ function buildManifestRows(source, baseline, options) {
       source_gtin: mapping.external_gtin || null,
       source_weight: null,
       source_price: card.sourcePrice,
-      source_url: mapping.external_url || offer.url || null,
+      // Execution binds the protected offer URL. Raw source URL remains in the
+      // immutable baseline/contract, separately from the affiliate offer URL.
+      source_url: card.reviewKind === "COMMERCIAL_CHANGE" ? proposedState.url : mapping.external_url || offer.url || null,
       suggested_action: "MANUAL_REVIEW",
       retailer_id: retailer.id,
       retailer_product_id: changed.retailer_product_id,
@@ -342,6 +347,9 @@ function buildOutput(source, baseline, rows, options, env = process.env) {
   const scopedActiveRows = profile.reviewType === "source-missing"
     ? baseline.activeRows.filter(row => String(row.retailer_id) === retailer.id && profile.matchesActiveReview(row))
     : baseline.activeRows;
+  invariant(!baseline.activeRows.some(row => String(row.retailer_id) === retailer.id
+    && rows.some(incoming => incoming.offer_id === String(row.offer_id))
+    && !scopedActiveRows.includes(row)), `${profileLabel(profile)} conflicting active review is outside this lifecycle`);
   const request = buildPublicationRpcRequest(manifest, scopedActiveRows, { catalogueCounts: baseline.catalogueCounts });
   // The RPC locks/counts all active retailer cards; lifecycle operations only own
   // the profile's review kinds, including when another kind shares an offer.

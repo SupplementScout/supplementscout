@@ -1,4 +1,19 @@
-# SupplementScout Operating Plan
+#**1 December 2026 Permanent Automation Repair 01 ? owner-authorized Draft only:**
+The sole implementation is shared Review Queue publication integrity, based on
+main `f5e03d3071b3a3bb3a8632ce5d11e6c51a3640bd`. Correct Discount MASS_OOS
+coverage, compatible historical Simply lifecycle reconciliation, Gladiator
+commercial bindings and independent publication steps in the existing shared
+workflow. Reuse the publisher, decimal helper, execution protection and composite;
+no retailer collection, production publication/write, migration, merge or release.
+PR564/565 are already merged and their completed fixes remain protected.
+The retailer execution ledger below records incident replay and the exact Simply
+resolution limitation. Recovery Phase1 is completed; Phase2 is completed with
+cache limitations, not proof of permanent recovery. Scheduler delays, watchdog
+improvements, deals-cache correctness and 10 Reps HTTP403 remain separate.
+SEO20/PR576/Predators and all existing frozen/deferred scope remain protected;
+twelve guides and Product Usefulness Experiment01 are untouched. No next task.
+
+ SupplementScout Operating Plan
 
 **1 December 2026 IndexNow Phase 1 — owner-approved Draft only:**
 From main `70107b7fc516751f0bad7221b245223458900b34`, the sole implementation

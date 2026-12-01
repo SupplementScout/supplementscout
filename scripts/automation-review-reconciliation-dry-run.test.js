@@ -1320,18 +1320,22 @@ function hollandBarrettPublication(fixture) {
   return { contract, source, rows, output: buildFitHouseOutput(source, baseline, rows, options, env) };
 }
 
-function discountMixedPartitionFixture() {
+function discountMixedPartitionFixture(withMassOos = false) {
   // Retained run 46038176892/artifact 15217783355: 72 executable, 34 mass-price
   // reviews and three canonical conflicts. Reuse synthetic states, not raw source.
   const scope = require("../config/retailers/discount-supplements-approved-offer-manifest.json");
   const canonicalIds = ["762", "2537", "2538"];
-  const massIds = ["763", "792", "793", "794", "795", "803", "804", "805", "806", "827", "828", "829", "830", "831", "832", "833", "866", "867", "874", "888", "889", "894", "895", "896", "904", "905", "906", "1498", "1499", "1500", "1501", "1503", "1504", "1505"];
-  const fixture = writeTenRepsFixture({ profileKey: "discount-supplements", scopeRows: scope.rows, reviewIds: [...canonicalIds, ...massIds] });
+  const oosIds = withMassOos ? ["808", "810", "866", "1498"] : [];
+  const massIds = ["763", "792", "793", "794", "795", "803", "804", "805", "806", "827", "828", "829", "830", "831", "832", "833", "866", "867", "874", "888", "889", "894", "895", "896", "904", "905", "906", "1498", "1499", "1500", "1501", "1503", "1504", "1505"].filter(id => !oosIds.includes(id));
+  const fixture = writeTenRepsFixture({ profileKey: "discount-supplements", scopeRows: scope.rows, reviewIds: [...canonicalIds, ...massIds, ...oosIds] });
   const reportPath = path.join(fixture.directory, "production-dry-run.json");
   const diagnosticPath = path.join(fixture.directory, "production-preflight-diagnostic.json");
   const report = JSON.parse(fs.readFileSync(reportPath));
   report.review_rows = report.review_rows.map((row, index) => {
     const before = fixture.baselineRows.find(x => x.offer_id === row.offer_id);
+    if (oosIds.includes(row.offer_id)) return { ...row, retailer_product_id: before.mapping_id,
+      reason: "MASS_OOS", action: "UPDATE_STOCK", old_price: before.price, new_price: before.price,
+      old_stock: true, new_stock: false, changed_fields: { price: false, stock: true, url: false, blocked: false } };
     if (canonicalIds.includes(row.offer_id)) return { ...row, reason: "CANONICAL_IDENTITY_CONFLICT", action: "BLOCK_IDENTITY_DRIFT",
       proposed_offer: null, new_price: null, new_stock: null,
       changed_fields: { price: false, stock: false, url: false, blocked: true },
@@ -1344,12 +1348,24 @@ function discountMixedPartitionFixture() {
   const diagnostic = JSON.parse(fs.readFileSync(diagnosticPath));
   Object.assign(diagnostic.classifier_summary.scope, {
     scope_row_ids: fixture.baselineRows.filter(x => !canonicalIds.includes(x.offer_id)).map(x => x.offer_id),
-    total: 106, no_change: 72, changed: 34, reconciled_total: 106,
-    action_counts: { VERIFY_NO_CHANGE: 72, UPDATE_PRICE: 33, UPDATE_PRICE_AND_STOCK: 1 },
+    total: 106, no_change: report.executable_plan_count, changed: massIds.length + oosIds.length, reconciled_total: 106,
+    action_counts: { VERIFY_NO_CHANGE: report.executable_plan_count, UPDATE_PRICE: massIds.length - 1, UPDATE_PRICE_AND_STOCK: 1, ...(oosIds.length ? { UPDATE_STOCK: oosIds.length } : {}) },
   });
   writeJson(reportPath, report); writeJson(diagnosticPath, diagnostic);
-  return { ...fixture, reportPath, diagnosticPath, canonicalIds, massIds };
+  return { ...fixture, reportPath, diagnosticPath, canonicalIds, massIds, oosIds };
 }
+
+test("Discount run 46498742746 partition keeps 70 executable, 32 MASS_PRICE, four MASS_OOS and three identity reviews", t => {
+  const fixture = discountMixedPartitionFixture(true);
+  t.after(() => fs.rmSync(fixture.directory, { recursive: true, force: true }));
+  const source = loadFitHouseSource(fixture.directory, "discount-supplements");
+  assert.equal(source.report.execution_offer_ids.length, 70);
+  assert.equal(source.diagnostic.classifier_summary.scope.reconciled_total, 106);
+  assert.equal(source.changedRows.length, 39);
+  assert.equal(source.changedRows.filter(row => row.evidence_reason === "MASS_PRICE").length, 32);
+  assert.deepEqual(source.changedRows.filter(row => row.evidence_reason === "MASS_OOS").map(row => row.offer_id), fixture.oosIds);
+  assert.ok(source.changedRows.every(row => !source.report.execution_offer_ids.includes(row.offer_id)));
+});
 
 test("Discount retained 72 executable plus 34 MASS_PRICE and three canonical conflicts reuse mixed publication", t => {
   const fixture = discountMixedPartitionFixture();
@@ -1391,7 +1407,7 @@ test("Discount mixed publication rejects count, missing, extra, duplicate, ident
     (r) => { r.review_rows[3].external_variant_id = "changed-native-id"; },
   ];
   for (const mutate of mutations) {
-    const fixture = discountMixedPartitionFixture();
+    const fixture = discountMixedPartitionFixture(true);
     t.after(() => fs.rmSync(fixture.directory, { recursive: true, force: true }));
     const r = JSON.parse(fs.readFileSync(fixture.reportPath)), d = JSON.parse(fs.readFileSync(fixture.diagnosticPath));
     mutate(r, d); writeJson(fixture.reportPath, r); writeJson(fixture.diagnosticPath, d);
@@ -1943,9 +1959,10 @@ test("Simply uses shared CREATE, REFRESH, SUPERSEDE and RESOLVE_BY_SOURCE for ch
       const changed = matching.map(row => ({ ...row, source_row_fingerprint: "f".repeat(64) }));
       assert.equal(buildFitHouseOutput(source, { ...baseline, activeRows: changed }, rows, options, env).operations.SUPERSEDE, 3);
       const otherKind = { ...matching[0], id: "unrelated", review_kind: "POLICY_REVIEW", operation_type: "MANUAL_REVIEW", reason_codes: "POLICY_REVIEW", source_row_fingerprint: "e".repeat(64) };
+      assert.throws(() => buildFitHouseOutput(source, { ...baseline, activeRows: [...matching, otherKind] }, rows, options, env), /conflicting active review/);
+      otherKind.offer_id = fixture.baselineRows.find(row => !reviewIds.includes(row.offer_id)).offer_id;
       const isolated = buildFitHouseOutput(source, { ...baseline, activeRows: [...matching, otherKind] }, rows, options, env);
       assert.equal(isolated.request.expected_baseline.active_review_count, 4);
-      assert.equal(isolated.expected.final_active_review_count, 4);
       assert.equal(isolated.operations.REFRESH, 3);
       assert.ok(isolated.request.operations.every(op => op.expected.review_id !== "unrelated"));
     }
@@ -2196,4 +2213,101 @@ test("Whey Okay reuses the shared queue publisher without a retailer branch in s
   assert.match(standardJob, /production-preflight-immutable\.json/);
   const sharedSource = fs.readFileSync(path.join(process.cwd(), "scripts/shared-retailer-automation-review-source.js"), "utf8");
   assert.doesNotMatch(sharedSource, /profile\.key\s*===|profile\.key\s*!==/);
+});
+
+
+test("shared commercial cards bind a consistent delivered proposal to the protected affiliate URL", t => {
+  const fixture = writeTenRepsFixture({ profileKey: "gladiator-nutrition", reviewIds: ["1001"] });
+  t.after(() => fs.rmSync(fixture.directory, { recursive: true, force: true }));
+  const reportPath = path.join(fixture.directory, "production-dry-run.json");
+  const report = JSON.parse(fs.readFileSync(reportPath));
+  const before = fixture.baselineRows.find(row => row.offer_id === "1001");
+  before.url += "?sca_ref=protected&other=meaningful";
+  before.external_url = before.url.split("?")[0];
+  const baselineFile = path.join(fixture.directory, "production-db-baseline.json");
+  const captured = JSON.parse(fs.readFileSync(baselineFile));
+  Object.assign(captured.snapshot.rows.find(row => row.offer_id === "1001"), before);
+  writeJson(baselineFile, captured);
+  report.review_rows = [{ offer_id: before.offer_id, retailer_product_id: before.mapping_id,
+    external_product_id: before.external_product_id, external_variant_id: before.external_variant_id,
+    reason: "MASS_OOS", action: "UPDATE_PRICE_AND_STOCK", old_price: "10.00", new_price: "11.00",
+    old_stock: true, new_stock: false, changed_fields: { price: true, stock: true, url: false } }];
+  report.review_rows[0].proposed_offer = require("./fit-house-offer-refresh").reviewReportRow({
+    ...report.review_rows[0], target: before,
+    source: { price: "11.00", shipping_cost: "3.99", in_stock: false, url: before.external_url },
+  }).proposed_offer;
+  writeJson(reportPath, report);
+  const diagnosticPath = path.join(fixture.directory, "production-preflight-diagnostic.json");
+  const diagnostic = JSON.parse(fs.readFileSync(diagnosticPath));
+  diagnostic.classifier_summary.scope.scope_row_ids.push(before.offer_id);
+  diagnostic.classifier_summary.scope.reconciled_total++;
+  writeJson(diagnosticPath, diagnostic);
+  const source = loadFitHouseSource(fixture.directory, "gladiator-nutrition");
+  const env = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule", GITHUB_REF: "refs/heads/main", GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_RUN_ID: "123456", GITHUB_RUN_ATTEMPT: "1", GITHUB_SHA: SOURCE.commit };
+  source.contract = buildFitHouseSourceContract(fixture.directory, env, "gladiator-nutrition");
+  const options = { sourceRunId: "123456", sourceArtifactId: "999999", sourceCommitSha: SOURCE.commit,
+    sourceArtifactDigest: "c".repeat(64), sourceContractSha256: "d".repeat(64), output: path.join(fixture.directory, "output.json") };
+  const baseline = publicationBaseline(fixture, "15");
+  const rows = buildFitHouseManifestRows(source, baseline, options);
+  const proposed = rows[0].proposed_state;
+  assert.equal(proposed.price, "11.00"); assert.equal(Number(proposed.total_price), 14.99);
+  assert.equal(proposed.shipping_cost, "3.99"); assert.equal(proposed.in_stock, false);
+  assert.equal(rows[0].source_url, before.url); assert.equal(proposed.url, before.url);
+  assert.equal(rows[0].before_state.external_url, before.external_url);
+  assert.equal(rows[0].before_state.total_price, "13.99");
+  const repeated = buildFitHouseOutput(source, { ...baseline, activeRows: [{ ...rows[0], id: "123" }] }, rows, options);
+  assert.deepEqual(repeated.request.operations[0].row.execution_binding.proposed_state, proposed);
+  assert.equal(repeated.request.operations[0].row.execution_binding.source_url, before.url);
+  const numeric = structuredClone(baseline);
+  numeric.offers[0].shipping_cost = Number(numeric.offers[0].shipping_cost);
+  numeric.offers[0].total_price = Number(numeric.offers[0].total_price);
+  assert.doesNotThrow(() => buildFitHouseManifestRows(source, numeric, options));
+  for (const field of ["shipping_cost", "total_price", "url", "product_variant_id"]) {
+    const drifted = structuredClone(baseline);
+    drifted.offers[0][field] = field === "url" ? before.url + "&changed=1" : "999";
+    assert.throws(() => buildFitHouseManifestRows(source, drifted, options), /drift/);
+  }
+  for (const field of ["price", "total_price", "url", "in_stock", "product_id", "offer"]) {
+    const invalid = structuredClone(report);
+    invalid.review_rows[0].proposed_offer[field] = field === "in_stock" ? true : "999";
+    writeJson(reportPath, invalid);
+    assert.throws(() => loadFitHouseSource(fixture.directory, "gladiator-nutrition"), /proposal drifted/);
+  }
+  // A real delivery change must retain the source proposal, never synthesize
+  // an unchanged-shipping commercial approval from it.
+  report.review_rows[0].proposed_offer.shipping_cost = "0.00";
+  report.review_rows[0].proposed_offer.total_price = "11.00";
+  writeJson(reportPath, report);
+  const deliverySource = loadFitHouseSource(fixture.directory, "gladiator-nutrition");
+  deliverySource.contract = buildFitHouseSourceContract(fixture.directory, env, "gladiator-nutrition");
+  const deliveryCard = buildFitHouseManifestRows(deliverySource, baseline, options)[0];
+  assert.equal(deliveryCard.review_kind, "POLICY_REVIEW");
+  assert.equal(deliveryCard.operation_type, "MANUAL_REVIEW");
+  assert.equal(deliveryCard.source_evidence.reason, "SHIPPING_POLICY_DRIFT");
+  assert.equal(deliveryCard.proposed_state.automatic_action, false);
+  assert.equal(deliveryCard.source_evidence.source_record_check.observed_offer.shipping_cost, "0.00");
+  assert.equal(deliverySource.profile.matchesActiveReview(deliveryCard), true);
+});
+
+test("source-missing lifecycle owns compatible legacy cards but never unrelated source failures", t => {
+  const fixture = writeSimplyReviewFixture(["1001"]);
+  t.after(() => fs.rmSync(fixture.directory, { recursive: true, force: true }));
+  const source = loadFitHouseSource(fixture.directory, "simply-supplements");
+  source.contract = buildFitHouseSourceContract(fixture.directory, { GITHUB_ACTIONS:"true", GITHUB_REPOSITORY:"SupplementScout/supplementscout", GITHUB_EVENT_NAME:"schedule", GITHUB_REF:"refs/heads/main", GITHUB_RUN_ID:"123456", GITHUB_RUN_ATTEMPT:"1", GITHUB_SHA:SOURCE.commit }, "simply-supplements");
+  const options = { sourceRunId:"123456", sourceArtifactId:"999999", sourceCommitSha:SOURCE.commit, sourceArtifactDigest:"c".repeat(64), sourceContractSha256:"d".repeat(64), output:path.join(fixture.directory,"output.json") };
+  const baseline = publicationBaseline(fixture, "7");
+  const rows = buildFitHouseManifestRows(source, baseline, options);
+  const legacy = { ...rows[0], id:"1030", review_kind:"SOURCE_FAILURE", operation_type:"SOURCE_MISSING", source_row_fingerprint:"e".repeat(64), expires_at:"2020-01-01T00:00:00Z" };
+  assert.equal(source.profile.matchesActiveReview(legacy), true);
+  assert.equal(source.profile.matchesActiveReview({ ...legacy, reason_codes:"SOURCE_FAILURE" }), false);
+  assert.equal(source.profile.matchesActiveReview({ ...legacy, operation_type:"MANUAL_REVIEW" }), false);
+  baseline.activeRows = [legacy];
+  assert.deepEqual(buildFitHouseOutput(source, baseline, rows, options).request.operations.map(op=>op.op), ["CREATE","SUPERSEDE"]);
+  baseline.activeRows.push({ ...rows[0], id:"12614" });
+  const output = buildFitHouseOutput(source, baseline, rows, options);
+  assert.deepEqual(output.request.operations.map(op=>op.op), ["REFRESH","SUPERSEDE"]);
+  assert.equal(output.request.operations[1].replacement_row.id, "12614");
+  assert.equal(output.expected.final_active_review_count, 1);
+  legacy.review_status = "APPROVED";
+  assert.throws(() => buildFitHouseOutput(source, baseline, rows, options), /Approved decision/);
 });
