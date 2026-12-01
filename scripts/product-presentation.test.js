@@ -1102,3 +1102,133 @@ test("PDP history reuses the proven current-anchor contract and excludes other v
   input.history = [{ ...record, identity_series_id: null, evidence_status: null }];
   assert.match((await renderProductPage(input)).html, /More records needed/);
 });
+
+// Synthetic offers exercise the existing gates, never current commercial evidence.
+const usefulnessProducts = [
+  { id: "745", slug: "cnp-loaded-eaa-300g", name: "CNP Loaded EAA 300g", brand: "CNP", category: "Amino Acids", net_weight_g: 300 },
+  { id: "407", slug: "cnp-creatine-monohydrate-250g", name: "CNP Creatine Monohydrate 250g", brand: "CNP", category: "Creatine", net_weight_g: 250 },
+  { id: "132", slug: "applied-nutrition-critical-mass-lean-mass-gainz-24kg", name: "Applied Nutrition Critical Mass Lean Mass Gainz 2.4kg", brand: "Applied Nutrition", category: "Mass Gainer", net_weight_g: 2400 },
+];
+
+for (const identity of usefulnessProducts) {
+  test(`usefulness copy for ${identity.id} requires exact identity and leaves metadata callers unchanged`, () => {
+    const p = product(identity);
+    const buyingContext = { slug: identity.slug, verifiedPricePerServing: null, verifiedCostPer5gCreatine: null };
+    const original = buildProductSummary(p);
+    const body = buildProductSummary(p, { buyingContext });
+    assert.notEqual(body, original);
+    assert.equal(buildProductMetadataDescription(p), original);
+    assert.equal(buildProductSummary({ ...p, id: Number(p.id) }, { buyingContext }), body);
+    for (const change of [
+      { id: "999" }, { name: `${p.name} renamed` }, { brand: "Another brand" },
+      { category: "Another category" }, { product_format: "liquid" }, { product_format: null },
+      { net_weight_g: null }, { net_weight_g: p.net_weight_g * 2 },
+    ]) {
+      const changed = { ...p, ...change };
+      assert.equal(buildProductSummary(changed, { buyingContext }), buildProductSummary(changed), JSON.stringify(change));
+    }
+    for (const slug of [null, "copied-slug", ...usefulnessProducts.filter(p => p.id !== identity.id).map(p => p.slug)]) {
+      assert.equal(buildProductSummary(p, { buyingContext: { ...buyingContext, slug } }), original);
+    }
+  });
+
+  test(`usefulness copy for ${identity.id} is SSR with unchanged metadata, links, prices and schema eligibility`, async () => {
+    const input = {
+      productOverrides: identity,
+      variantOverrides: { product_id: identity.id, size_value: identity.net_weight_g, display_name: `Fixture flavour / ${identity.net_weight_g}g` },
+      facts: false,
+    };
+    const result = await renderProductPage(input);
+    const summary = result.html.match(/<h2[^>]*>Product summary<\/h2>([\s\S]*?)<\/section>/)[1].replace(/<[^>]+>/g, "");
+    assert.match(summary, /delivered/);
+    assert.doesNotMatch(summary, /verified servings|mg|£|health|muscle growth|cheapest|save/i);
+    assert.equal(result.metadata.description, buildProductMetadataDescription(product(identity)));
+    assert.equal(result.metadata.alternates.canonical, `https://www.supplementscout.co.uk/product/${identity.slug}`);
+    assert.match(purchasePanel(result.html), /£21\.00/);
+    assert.match(purchasePanel(result.html), /\/go\/11\?source=product_best_offer/);
+    assert.match(result.html, /"@type":"Product"/);
+    const schema = JSON.parse(result.html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    assert.equal(schema["@graph"].find(n => n["@type"] === "Product").description, summary.trim());
+    const changedPrice = await renderProductPage({ ...input, offerOverrides: { price: 23, shipping_cost: 7 } });
+    assert.match(purchasePanel(changedPrice.html), /£30\.00/);
+    assert.deepEqual(changedPrice.metadata, result.metadata);
+    assert.deepEqual(changedPrice.reads, result.reads);
+    const otherPack = await renderProductPage({ ...input, variantOverrides: { ...input.variantOverrides, size_value: identity.net_weight_g * 2 } });
+    assert.doesNotMatch(otherPack.html, /Prices for other flavours represent|That comparison value is unavailable|Verified serving value is unavailable/);
+    assert.match(otherPack.html, /Selected flavour and pack:/);
+    for (const patch of [{ pack_count: 2 }, { pack_count: null }, { size_unit: "kg" }, { product_format: "liquid" }]) {
+      const unconfirmedPack = await renderProductPage({ ...input, variantOverrides: { ...input.variantOverrides, ...patch } });
+      assert.doesNotMatch(unconfirmedPack.html, /Prices for other flavours represent|That comparison value is unavailable|Verified serving value is unavailable/);
+    }
+  });
+}
+
+test("creatine usefulness explains the existing 5 g gate without inventing facts or a dose recommendation", async () => {
+  const identity = usefulnessProducts[1];
+  const input = {
+    productOverrides: { ...identity, serving_count_verified: 50, serving_size_g: 5, creatine_per_serving_g: 5, nutrition_verified: true, unit_pricing_verified: true },
+    variantOverrides: { product_id: identity.id, size_value: 250, display_name: "Unflavoured / 250g" },
+    facts: false,
+  };
+  const current = await renderProductPage(input);
+  assert.match(current.html, /compares equal creatine amounts/);
+  assert.match(current.html, /not a serving recommendation/);
+  for (const patch of [
+    { offerOverrides: { last_checked_at: "2000-01-01T00:00:00Z" } },
+    { offerOverrides: { shipping_cost: null } },
+    { offerOverrides: { in_stock: false } },
+    { productOverrides: { ...input.productOverrides, nutrition_verified: false } },
+    { productOverrides: { ...input.productOverrides, serving_count_verified: null, unit_pricing_verified: false } },
+    { variantOverrides: { ...input.variantOverrides, nutrition_override: { creatine_per_serving_g: null, nutrition_verified: false } } },
+  ]) {
+    const result = await renderProductPage({ ...input, ...patch });
+    assert.match(result.html, /That comparison value is unavailable/);
+    assert.doesNotMatch(result.html, /compares equal creatine amounts/);
+  }
+  const verifiedCount = await renderProductPage({ ...input, productOverrides: { ...input.productOverrides, unit_pricing_verified: false } });
+  assert.match(verifiedCount.html, /compares equal creatine amounts/, "the existing verified-serving-count path does not require weight-based unit pricing");
+  const stale = await renderProductPage({ ...input, offerOverrides: { last_checked_at: "2000-01-01T00:00:00Z" } });
+  assert.match(stale.html, /Creatine per serving/);
+  assert.match(stale.html, /5 g creatine per serving/);
+  assert.doesNotMatch(purchasePanel(stale.html), /£21\.00|product_best_offer/);
+});
+
+test("mass-gainer usefulness separates the current serving value from independently retained serving facts", async () => {
+  const identity = usefulnessProducts[2];
+  const input = {
+    productOverrides: { ...identity, serving_count_verified: 16, serving_size_g: 150, unit_pricing_verified: true },
+    variantOverrides: { product_id: identity.id, size_value: 2400, display_name: "Chocolate / 2400g" },
+    facts: false,
+  };
+  const current = await renderProductPage(input);
+  assert.match(current.html, /Compare serving sizes alongside serving costs/);
+  for (const patch of [
+    { offerOverrides: { last_checked_at: "2000-01-01T00:00:00Z" } },
+    { offerOverrides: { shipping_cost: null } },
+    { variantOverrides: { ...input.variantOverrides, nutrition_override: { serving_count_verified: null } } },
+  ]) {
+    const result = await renderProductPage({ ...input, ...patch });
+    assert.match(result.html, /Verified serving value is unavailable/);
+    assert.doesNotMatch(result.html, /Compare serving sizes alongside serving costs/);
+  }
+  const stale = await renderProductPage({ ...input, offerOverrides: { last_checked_at: "2000-01-01T00:00:00Z" } });
+  assert.match(stale.html, /16 servings/);
+  assert.match(stale.html, /Serving size/);
+  assert.doesNotMatch(purchasePanel(stale.html), /£21\.00|product_best_offer/);
+});
+
+test("all three experiment controls retain their existing summaries and metadata", async () => {
+  const controls = [
+    { id: "37", slug: "applied-nutrition-bcaa-amino-hydrate-450g", name: "Applied Nutrition BCAA Amino Hydrate 450g", brand: "Applied Nutrition", category: "Amino Acids", net_weight_g: 450 },
+    { id: "790", slug: "per4m-creatine-sherbet-310g", name: "Per4m Creatine Sherbet 310g", brand: "Per4m", category: "Creatine", net_weight_g: 310 },
+    { id: "403", slug: "gym-high-mass-gainer-2100g", name: "GYM HIGH Mass Gainer 2100g", brand: "GYM HIGH", category: "Mass Gainer", net_weight_g: 2100 },
+  ];
+  for (const identity of controls) {
+    const p = product(identity);
+    assert.equal(buildProductSummary(p, { buyingContext: { slug: identity.slug, verifiedPricePerServing: 1, verifiedCostPer5gCreatine: 1 } }), buildProductSummary(p));
+    const result = await renderProductPage({ productOverrides: identity, variantOverrides: { product_id: identity.id, size_value: identity.net_weight_g }, facts: false });
+    assert.match(result.html, new RegExp(buildProductSummary(p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.equal(result.metadata.description, buildProductMetadataDescription(p));
+    assert.doesNotMatch(result.html, /Prices for other flavours represent|That comparison value is unavailable|Verified serving value is unavailable/);
+  }
+});

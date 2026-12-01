@@ -1,5 +1,17 @@
 # SupplementScout Operating Plan
 
+**1 December 2026 Product Usefulness Experiment 01 — owner-approved Draft only:**
+One bounded implementation replaces the earlier no-next-implementation checkpoint:
+body buying context for existing products745/407/132, required tests, standard CI
+and one Draft PR from main `f2bdf1cf528b02d0eacc33456067b95f30c595e1`.
+Controls37/790/403 remain unchanged. Reuse the existing product presentation and
+pricing gates; no nutrition enrichment or catalogue authority is granted.
+Preserve metadata, navigation, sitemap/lastmod, eligibility, twelve live guides,
+SEO20 frozen/binding, PR576 and all deferred/protected scope. No new SEO ID,
+merge, production deployment, database/retailer/Google action or next task.
+The existing SEO ledger records baseline limitations and the28-day measurement
+contract; this is a Draft experiment, not an indexation or production result.
+
 **1 December 2026 PR583 production postflight — LIVE VERIFIED:**
 Reviewed HEAD `6dd71bff7cc2d103e4ab6c3f6c2c61b35aa3ee40`; final release HEAD
 `1f9b358e681ddc095062d2361695570b6eb7354d` was guarded-squash merged as
