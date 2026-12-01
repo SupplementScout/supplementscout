@@ -1,5 +1,25 @@
 # SupplementScout SEO Execution Plan
 
+**1 December 2026 IndexNow Phase 1 — owner-approved Draft only:**
+Base main `70107b7fc516751f0bad7221b245223458900b34`; one root UTF-8 plain-text
+ownership asset through the existing Next public directory, required validation/
+standard CI and one Draft PR. No prior integration was found in bounded code,
+configuration or Vercel route checks; the expected production file returns404.
+The owner-provided verification value lives only in its intended public file.
+No API client, submission script, workflow, dependency, environment variable,
+middleware/Vercel change, sitemap/navigation entry or application query is added.
+Production readback remains pending a separately approved release; no ownership
+verification or IndexNow submission success is claimed by this Draft.
+PR584 is COMPLETED and Experiment01 is ACTIVE; preserve its six URLs/cohort and
+ordinary automation until29December2026. The corrected baseline (indexed1/3
+treatment versus0/3 controls; recovery-eligible2 versus3), actual publication
+time and release evidence remain on PR584 and its existing experiment evidence.
+SEO20 remains frozen/binding, with no new SEO task ID. PR576, Predators Gear,
+twelve guides, Stage3 off and all deferred scope remain unchanged. No merge,
+production deployment, data/Google/retailer action or Phase2 is authorized.
+Local production GET/HEAD200, UTF-8 text/plain, exact32-byte body, no auth/redirect;
+quick1483/full4409 PASS,0 FAIL,3 historical SKIP; final-head CI is recorded on the Draft PR.
+
 **1 December 2026 Product Usefulness Experiment 01 — owner-approved Draft only:**
 Base main `f2bdf1cf528b02d0eacc33456067b95f30c595e1`; one bounded body-content
 experiment, required tests, standard CI and one Draft PR. This is the sole active

@@ -1,5 +1,17 @@
 # SupplementScout Operating Plan
 
+**1 December 2026 IndexNow Phase 1 — owner-approved Draft only:**
+From main `70107b7fc516751f0bad7221b245223458900b34`, the sole implementation
+is one static root verification text asset plus these existing control records,
+required local validation/standard CI and one Draft PR. No API client, submission,
+automation, environment/configuration change, merge or production release.
+PR584 is COMPLETED; Product Usefulness Experiment01 is ACTIVE, with its six
+URLs protected until review29December2026. The completed release and corrected
+baseline are recorded on PR584; earlier Draft-only notes below are historical.
+SEO20 stays frozen/binding, Stage3 off and all other protected/deferred scope
+unchanged. Production ownership verification and any Phase2 require separate
+owner approval; no further audit or implementation follows this Draft.
+
 **1 December 2026 Product Usefulness Experiment 01 — owner-approved Draft only:**
 One bounded implementation replaces the earlier no-next-implementation checkpoint:
 body buying context for existing products745/407/132, required tests, standard CI
