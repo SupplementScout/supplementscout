@@ -425,7 +425,7 @@ test("Gladiator scheduled refresh reuses the shared guarded flow while manual ap
   // Other profiles keep the shared pre-source owner-policy gate and generic path.
   // The source-kind adapter and preparation guard add no retailer condition to core.
   // Generic environment aliases retain precedence of every existing profile value.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "ad17267f5bfba9ed3470c1ccd9ec3d10cc7b0aae94d7a1759c1046601ff2c3b9");
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "b162632a52231e95c169264141105459e24f3e9dbac9785d0d4c5ee198a24a15");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
@@ -498,10 +498,11 @@ const pauseStarts = [...pauseWorkflow.matchAll(/^  ([a-z0-9-]+):\n/gm)];
 const pauseJobs = Object.fromEntries(pauseStarts.map((match, index) => [match[1], pauseWorkflow.slice(match.index, pauseStarts[index+1]?.index || pauseWorkflow.length)]));
 const pauseEmptyOutputs = () => ({artifact_id:"",artifact_digest:"",source_contract_sha256:"",review_scope_fingerprint:""});
 function pauseContext(event, cron="47 2 * * *", retailer="fit-house", operation="dry-run", ref="refs/heads/main") {
-  return { github:{ref,event_name:event,event:{schedule:cron}}, inputs:{retailer,operation}, vars:{}, always:()=>true, success:()=>true,
+  return { github:{ref,event_name:event,event:{schedule:cron}}, inputs:{retailer,operation}, vars:{}, always:()=>true, success:()=>true, cancelled:()=>false,
+    steps:Object.fromEntries(["publication-checkout","publication-node","publication-install"].map(id=>[id,{outcome:"success"}])),
     needs:Object.fromEntries(["fit-house-offer-refresh","ten-reps-offer-refresh","gladiator-nutrition-offer-refresh","holland-barrett-offer-refresh"].map(name=>[name,{outputs:pauseEmptyOutputs()}])) };
 }
-function pauseEvaluate(expression, ctx) { return Boolean(vm.runInNewContext(expression.replace(/needs\.([a-z0-9-]+)/g, (_, key) => "needs[" + JSON.stringify(key) + "]"),ctx,{timeout:1000})); }
+function pauseEvaluate(expression, ctx) { return Boolean(vm.runInNewContext(expression.replace(/(needs|steps)\.([a-z0-9-]+)/g, (_, object, key) => object + "[" + JSON.stringify(key) + "]"),ctx,{timeout:1000})); }
 function pauseEligible(job, ctx) {
   const line=pauseJobs[job]?.match(/^    if: \$\{\{ (.*) \}\}$/m);
   assert.ok(line,"Missing existing job guard: "+job);return pauseEvaluate(line[1],ctx);
@@ -563,11 +564,45 @@ test("shared scheduled queue publication cannot publish missing Fit outputs whil
   assert.ok(fitStep);assert.equal(pauseEvaluate(fitStep[1],ctx),false);
 });
 test("the reviewed H&B shared workflow retains the separately pinned Fit House and 10 Reps runtimes",()=>{
-  assert.equal(crypto.createHash("sha256").update(pauseWorkflow).digest("hex"),"cfa2846c5cc725a63d5b651b1fd1ea461a850e64199baf4eb72c0a35dcab83ad");
+  assert.equal(crypto.createHash("sha256").update(pauseWorkflow).digest("hex"),"6f0e3dd4a29d3ea6193270b1c11d8eb352a0093472f796133ef7757b8a3fa2d5");
 });
 
 test("existing independent queue worker performs zero writes with an empty QUEUED inventory, a separate rollout precondition",async()=>{
   const {run}=require("./automation-review-queue-worker");const reads=[];const query={select(){return this},eq(key,value){reads.push([key,value]);return this},order(){return this},async limit(){return{data:[],error:null}}};
   const result=await run({env:{GITHUB_ACTIONS:"true",GITHUB_EVENT_NAME:"schedule",GITHUB_REF:"refs/heads/main",GITHUB_REPOSITORY:"SupplementScout/supplementscout",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:54321",SUPABASE_SERVICE_ROLE_KEY:"test-only"},client:{from(table){assert.equal(table,"automation_review_execution_requests");return query}},persistReport(){}});
   assert.deepEqual(reads,[["status","QUEUED"]]);assert.equal(result.database_writes,0);assert.equal(result.processed,0);
+});
+
+
+test("shared publications isolate retailer failures while retaining setup, artifact and cancellation prerequisites", () => {
+  const steps = require("js-yaml").load(pauseWorkflow).jobs["refresh-review-queue"].steps;
+  const publications = steps.filter(step => step.uses === "./.github/actions/publish-automation-review-queue");
+  assert.equal(publications.length, 4);
+  const ready = pauseContext("schedule", "17 8 * * *");
+  for (const item of Object.values(ready.needs)) Object.assign(item.outputs, { artifact_id:"123", artifact_digest:"digest", source_contract_sha256:"contract", review_scope_fingerprint:"scope" });
+  const eligible = (step, ctx) => {
+    const expression = step.if.replace(/^\$\{\{\s*|\s*\}\}$/g, "");
+    // GitHub adds success() unless the expression contains a status function.
+    return (/\b(?:success|failure|always|cancelled)\(/.test(expression) || ctx.success()) && pauseEvaluate(expression, ctx);
+  };
+  for (const failed of [null, "gladiator-nutrition", "holland-barrett"]) {
+    ready.success = () => failed === null;
+    for (const step of publications) assert.equal(eligible(step, ready), true, (failed || "both valid") + ": " + step.with.profile);
+  }
+  for (const step of publications) {
+    const job = step.with["source-contract-sha256"].match(/needs\.([a-z-]+)\./)[1];
+    for (const key of Object.keys(ready.needs[job].outputs)) {
+      const old = ready.needs[job].outputs[key]; ready.needs[job].outputs[key] = "";
+      assert.equal(eligible(step, ready), false, key); ready.needs[job].outputs[key] = old;
+    }
+    for (const prerequisite of Object.values(ready.steps)) {
+      prerequisite.outcome = "failure"; assert.equal(eligible(step, ready), false); prerequisite.outcome = "success";
+    }
+    ready.cancelled = () => true; assert.equal(eligible(step, ready), false); ready.cancelled = () => false;
+    assert.equal(step["continue-on-error"], undefined);
+  }
+  const composite = fs.readFileSync(path.join(ROOT, ".github/actions/publish-automation-review-queue/action.yml"), "utf8");
+  assert.match(composite, /--source-artifact-digest=/);
+  assert.match(composite, /--source-contract-sha256=/);
+  assert.doesNotMatch(composite, /continue-on-error|if:.*always\(/);
 });

@@ -1,4 +1,5 @@
 const { reasonList } = require("./automation-review-publisher");
+const { addDecimalStrings } = require("./canonical-json");
 const stockIdentity = require("./fit-house-stock-identity");
 const sourceProfile = require("../../config/retailers/holland-barrett-offer-sync.json");
 const simplySourceProfile = require("../../config/retailers/simply-supplements-offer-sync.json");
@@ -190,6 +191,14 @@ function normalizeCommercialReviewRows(report, baselineByOffer, label, invariant
     invariant(review.action === "UPDATE_PRICE_AND_STOCK" ? oldPrice !== newPrice : oldPrice === newPrice,
       `${label} review price transition drifted for offer ${offerId}`);
     invariant(review.reason !== "MASS_OOS" || (review.old_stock === true && review.new_stock === false), `${label} mass OOS transition drifted for offer ${offerId}`);
+    if (review.proposed_offer) {
+      const proposed = review.proposed_offer;
+      invariant(Object.keys(proposed).length === 5 && Object.keys(proposed).every(key => ["price", "shipping_cost", "total_price", "in_stock", "url"].includes(key))
+        && Number(proposed.price).toFixed(2) === newPrice && proposed.in_stock === review.new_stock
+        && proposed.url === before.url && proposed.shipping_cost != null && Number(proposed.shipping_cost) >= 0
+        && proposed.total_price != null && addDecimalStrings(proposed.price, proposed.shipping_cost) === addDecimalStrings(proposed.total_price, "0"),
+      `${label} commercial source proposal drifted for offer ${offerId}`);
+    }
     return {
       offer_id: offerId,
       retailer_product_id: String(review.retailer_product_id),
@@ -201,6 +210,7 @@ function normalizeCommercialReviewRows(report, baselineByOffer, label, invariant
       new_stock: review.new_stock,
       action: review.action,
       evidence_reason: review.reason,
+      ...(review.proposed_offer ? { proposed_offer: review.proposed_offer } : {}),
       ...(review.identity_evidence ? { identity_evidence: review.identity_evidence } : {}),
     };
   }).sort((a, b) => Number(a.offer_id) - Number(b.offer_id));
@@ -455,20 +465,26 @@ function sixPackMatchesActiveReview(row) {
 }
 
 function reviewCard(profile, beforeState, changed) {
-  const policy = profile.readOnlyReviewPolicies?.[changed.evidence_reason];
+  const shippingDrift = changed.proposed_offer
+    && (beforeState.shipping_cost == null || Number(changed.proposed_offer.shipping_cost) !== Number(beforeState.shipping_cost));
+  const evidenceReason = shippingDrift ? "SHIPPING_POLICY_DRIFT" : changed.evidence_reason;
+  const policy = profile.readOnlyReviewPolicies?.[evidenceReason];
+  if (shippingDrift && !policy) throw new Error("Shipping change requires an existing review-only policy");
   if (policy) return {
     proposedState: { catalogue_action: "KEEP_UNCHANGED", review_only: true, automatic_action: false },
     reasonCodes: policy.reasonCode, reviewKind: policy.reviewKind, operationType: policy.operation,
-    confidence: "LOW", sourcePrice: null, evidenceReason: changed.evidence_reason,
-    sourceRecordEvidence: changed.source_record_evidence || null,
+    confidence: "LOW", sourcePrice: null, evidenceReason,
+    sourceRecordEvidence: shippingDrift ? { expected_offer: beforeState, observed_offer: changed.proposed_offer } : changed.source_record_evidence || null,
   };
   if (profile.reviewType === "stock" || (profile.reviewType === "mixed" && changed.action === "UPDATE_STOCK")) return {
-    proposedState: { ...beforeState, in_stock: changed.new_stock },
+    proposedState: { ...beforeState, ...(changed.proposed_offer || { in_stock: changed.new_stock }) },
     reasonCodes: "STOCK_CHANGE", confidence: "HIGH", sourcePrice: changed.new_price,
     reviewKind: "COMMERCIAL_CHANGE", operationType: "UPDATE_STOCK", evidenceReason: changed.evidence_reason,
   };
   if (profile.reviewType === "mixed" && changed.action === "UPDATE_PRICE_AND_STOCK") return {
-    proposedState: { ...beforeState, price: changed.new_price, in_stock: changed.new_stock },
+    proposedState: { ...beforeState, ...(changed.proposed_offer || { price: changed.new_price,
+      total_price: beforeState.shipping_cost == null ? null : addDecimalStrings(changed.new_price, beforeState.shipping_cost),
+      in_stock: changed.new_stock }) },
     reasonCodes: "PRICE_AND_STOCK_CHANGE", confidence: "HIGH", sourcePrice: changed.new_price,
     reviewKind: "COMMERCIAL_CHANGE", operationType: "UPDATE_PRICE_AND_STOCK", evidenceReason: changed.evidence_reason,
   };
@@ -488,7 +504,9 @@ function matchesActiveReview(profile, row) {
     || (profile.identityReviewReasons?.includes(row.source_evidence?.reason) && row.review_kind === "POLICY_REVIEW" && row.operation_type === "MANUAL_REVIEW" && reasonList(row.reason_codes).includes("POLICY_REVIEW"));
   return profile.reviewType === "stock"
     ? row.review_kind === "COMMERCIAL_CHANGE" && row.operation_type === "UPDATE_STOCK" && reasonList(row.reason_codes).includes("STOCK_CHANGE")
-    : row.review_kind === "IDENTITY_CONFLICT" && row.operation_type === "MANUAL_REVIEW_IDENTITY" && reasonList(row.reason_codes).includes("SOURCE_MISSING");
+    : reasonList(row.reason_codes).includes("SOURCE_MISSING")
+      && ((row.review_kind === "IDENTITY_CONFLICT" && row.operation_type === "MANUAL_REVIEW_IDENTITY")
+        || (row.review_kind === "SOURCE_FAILURE" && row.operation_type === "SOURCE_MISSING"));
 }
 
 function profile(values) {
@@ -534,7 +552,7 @@ const PROFILES = Object.freeze({
     approvedMappingCount:109, sourceDirectory:"discount-supplements-offer-refresh",artifactPrefix:"discount-supplements-offer-refresh-review-source",
     reconciliationFile:"discount-supplements-reconciliation-dry-run.json",contractName:"discount-supplements-automation-review-source-v1",
     workflow:".github/workflows/creatine-offer-refresh.yml",workflowName:"Discount Supplements Offer Refresh",reviewType:"mixed",
-    classifierCoverage:"mixed-partition",classifierReviewReasons:Object.freeze(["MASS_PRICE", "MASS_CHANGE"]),readOnlyReviewPolicies:SOURCE_REVIEW_POLICIES }),
+    classifierCoverage:"mixed-partition",classifierReviewReasons:Object.freeze(["MASS_OOS", "MASS_PRICE", "MASS_CHANGE"]),readOnlyReviewPolicies:SOURCE_REVIEW_POLICIES }),
   "gym-high": profile({ key:"gym-high",retailer:Object.freeze({id:"1",name:"GYM HIGH",slug:"gym-high"}),approvedMappingCount:66,
     sourceDirectory:"gym-high-reviewed-catalogue",artifactPrefix:"gym-high-full-catalogue-review-source",reconciliationFile:"gym-high-reconciliation-dry-run.json",
     contractName:"gym-high-automation-review-source-v1",workflow:".github/workflows/gym-high-full-catalogue-apply.yml",workflowName:"GYM HIGH reviewed full catalogue apply",
@@ -551,6 +569,7 @@ const PROFILES = Object.freeze({
   "gladiator-nutrition": profile({ key: "gladiator-nutrition", retailer: Object.freeze({ id: "15", name: "Gladiator Nutrition", slug: "gladiator-nutrition" }), approvedMappingCount: 603, sourceDirectory: "gladiator-nutrition-offer-refresh", artifactPrefix: "gladiator-nutrition-offer-refresh", reconciliationFile: "gladiator-nutrition-reconciliation-dry-run.json", contractName: "gladiator-nutrition-automation-review-source-v1", workflow: ".github/workflows/fit-house-offer-refresh.yml", workflowName: "Shared Retailer Offer Refresh", reviewType: "mixed", classifierCoverage: "mixed-partition",
     classifierReviewReasons: Object.freeze(["MASS_OOS", "MASS_PRICE", "MASS_CHANGE"]),
     readOnlyReviewPolicies: Object.freeze({ MASS_PRICE: SOURCE_REVIEW_POLICIES.MASS_PRICE, MASS_CHANGE: SOURCE_REVIEW_POLICIES.MASS_CHANGE,
+      SHIPPING_POLICY_DRIFT: SOURCE_REVIEW_POLICIES.SHIPPING_POLICY_DRIFT,
       HARD_PRICE_ANOMALY: SOURCE_REVIEW_POLICIES.HARD_PRICE_ANOMALY, CANONICAL_IDENTITY_CONFLICT: SOURCE_REVIEW_POLICIES.CANONICAL_IDENTITY_CONFLICT }) }),
   "10-reps": profile({ key: "10-reps", retailer: Object.freeze({ id: "14", name: "10 Reps", slug: "10-reps" }), publicationMode: "OWNER_AUTHORIZED_ARTIFACT_ONLY", approvedMappingCount: 950, sourceDirectory: "10reps-offer-refresh", artifactPrefix: "10reps-offer-refresh", reconciliationFile: "10reps-reconciliation-dry-run.json", contractName: "10-reps-automation-review-source-v1", workflow: ".github/workflows/fit-house-offer-refresh.yml", workflowName: "Shared Retailer Offer Refresh", reviewType: "mixed", classifierCoverage: "mixed-partition", classifierReviewReasons: Object.freeze(["MASS_OOS"]), readOnlyReviewPolicies: Object.freeze({ CANONICAL_IDENTITY_CONFLICT: SOURCE_REVIEW_POLICIES.CANONICAL_IDENTITY_CONFLICT }) }),
   "whey-okay": profile({ key: "whey-okay", retailer: Object.freeze({ id: "3", name: "Whey Okay", slug: "whey-okay" }), approvedMappingCount: 589, sourceDirectory: "whey-okay-offer-refresh", artifactPrefix: "whey-okay-offer-refresh", reconciliationFile: "whey-okay-reconciliation-dry-run.json", contractName: "whey-okay-automation-review-source-v1", workflow: ".github/workflows/whey-okay-offer-refresh.yml", workflowName: "Whey Okay Offer Refresh", reviewType: "source-missing", captureFiles: WHEY_CAPTURE_FILES, sealedFiles: WHEY_SEALED_FILES, sourceFingerprint: (report) => report.source?.semantic_fingerprint, validate: validateWhey }),

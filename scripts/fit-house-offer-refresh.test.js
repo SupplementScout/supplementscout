@@ -106,12 +106,14 @@ test("review report rows preserve the canonical isolated stock transition", () =
   const row = reviewReportRow({
     offer_id: "727", retailer_product_id: "900", external_product_id: "product-727", external_variant_id: "variant-727",
     reason: "MASS_OOS", action: "UPDATE_STOCK", changed_fields: { price: false, stock: true, url: false, blocked: false },
-    target: { price: "19.99", in_stock: true }, source: { price: "19.99", in_stock: false }, source_captured_at: "2026-10-10T09:01:59.696Z",
+    target: { price: "19.99", in_stock: true, url: "https://example.test/offer?affiliate=1" },
+    source: { price: "19.99", shipping_cost: "3.99", in_stock: false }, source_captured_at: "2026-10-10T09:01:59.696Z",
   });
   assert.deepEqual(row, {
     offer_id: "727", retailer_product_id: "900", external_product_id: "product-727", external_variant_id: "variant-727",
     reason: "MASS_OOS", action: "UPDATE_STOCK", changed_fields: { price: false, stock: true, url: false, blocked: false },
     old_price: "19.99", new_price: "19.99", old_stock: true, new_stock: false, source_captured_at: "2026-10-10T09:01:59.696Z",
+    proposed_offer: { price: "19.99", shipping_cost: "3.99", total_price: "23.98", in_stock: false, url: "https://example.test/offer?affiliate=1" },
   });
 });
 

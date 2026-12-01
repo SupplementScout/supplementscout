@@ -1,5 +1,89 @@
 # Retailer Automation Consolidation Execution Plan
 
+**1 December 2026 Permanent Automation Repair 01 — implementation / Draft review:**
+Owner authority is one coherent implementation and one Draft PR only, from main
+`f5e03d3071b3a3bb3a8632ce5d11e6c51a3640bd`. This supersedes historical
+Draft-only work descriptions below for these four defects; it does not start a
+retailer migration or grant production-write authority. PR564 is merged as
+`ed37821ef6bd69d078e29c95cb255f55b0d165ef`; PR565 is merged as
+`e2a0cf03601a9563e6656fe241d7f9b460b92045`. Both are main ancestors.
+
+- Discount run46498742746: baseline rejects classifier106 because the profile
+  expects102. Add MASS_OOS to the existing declarative admission list; shared
+  accounting, authorization and classifier remain unchanged. The captured
+  70 executable /32 MASS_PRICE /4 MASS_OOS /3 canonical-conflict partition now
+  validates as109 approved,106 classified,39 excluded review rows. The classifier
+  module does not export a shared publication admission list. Keep declarative
+  admission in the existing profiles, without duplicating classifier accounting
+  or changing its unrelated regression-pinned implementation.
+- Simply: source-missing lifecycle includes SOURCE_FAILURE/SOURCE_MISSING and
+  IDENTITY_CONFLICT/MANUAL_REVIEW_IDENTITY only when SOURCE_MISSING is present.
+  Shared reconciliation supersedes into a replacement already present, with
+  its existing ID/fingerprint; it cannot create multiple incoming active problems
+  for one offer. Foreign lifecycle conflicts fail closed, approved evidence is
+  preserved or blocks changed evidence, and existing decision/execution-request
+  protection remains mandatory before apply. Expiry never authorizes closure.
+- Gladiator run46516865425: all24 captured UPDATE_PRICE_AND_STOCK bindings had
+  stale totals and canonical source URLs differing from protected affiliate URLs.
+  Reuse canonical-json.addDecimalStrings for the existing unchanged-shipping
+  proposal; new captures retain the complete source-proposed offer in the
+  existing review report. Validate and carry that proposal through publication,
+  and bind source_url to that exact proposed offer URL, as the eBay
+  producer contract requires. Raw mapping/source URL evidence remains separately
+  hash-bound. Compare captured shipping/total with the current before state;
+  preserve nulls, stock, identity, affiliate parameters and delivery restrictions.
+  Any observed shipping delta becomes the existing SHIPPING_POLICY_DRIFT/manual
+  review with the full observed offer retained. Profiles without that policy
+  fail closed; unchanged SQL rejects shipping changes in commercial apply.
+  Historical summary-only contracts remain compatible with their original
+  unchanged-shipping proposal; no old artifact gains new execution authority.
+- Shared workflow: retain one job/four existing composite calls. Each publication
+  explicitly requires successful checkout/setup/install, its own four artifact
+  outputs and original retailer/event routing, and !cancelled(). A sibling
+  publication failure no longer implies a success() skip. No continue-on-error;
+  the failed job stays red. No cron, concurrency, credentials or business execution change.
+  The existing vercel.json branch list disables Preview only for this Draft
+  branch, preventing an unapproved deployment when its commits are pushed.
+
+**Evidence and limits:** baseline replay fails for the confirmed reasons; fixed
+captured Discount partition passes. Local replay of all24 Gladiator rows passes
+all24 total/unchanged-shipping/exact-URL predicates. At20:52:47 UTC, PostgreSQL
+SELECT over those payloads in BEGIN READ ONLY also passes24/24. The production
+publisher definition was read (SHA256
+`09dd34b96dec68c88a5c16bf63820f0d39ca02f6eb3329c5f1586b9feacc38ab`)
+and its unchanged binding predicates checked. This is payload/SQL compatibility,
+not a mutating RPC test, current-offer acceptance or production recovery.
+No mutating RPC, business write or control-plane write occurred.
+
+**Current Simply pair — controlled resolution remains blocked:** targeted
+production read at20:52:47 UTC confirms review1030 and12614, retailer7/offer670,
+both PENDING, no decisions, execution IDs or execution requests; two history
+events remain intact. Existing shared RPC supports SUPERSEDE into an existing
+replacement by offer/fingerprint. Read-only proposal:
+`tmp/simply-1030-12614-readonly-reconciliation.json` in the implementation
+worktree; exactly REFRESH12614, SUPERSEDE1030→12614, no CREATE/approval/deletion.
+Canonical request SHA256
+`fb4182d075984559b20c72b7d4f32b662d38a6f49d9d54f3949fda637dfed436`.
+This is an unsealed diagnostic proposal, not executable approval. Latest ordinary
+run remains46465865268; its source contract expired1December16:48:09.163 UTC.
+Existing source verification/authorized retry reject stale evidence. A fresh
+ordinary sealed source, current guarded baseline and separate exact owner
+execution approval are required before resolution; no dispatch or migration is
+needed/authorized here. Historical expired1030 is still active until controlled
+reconciliation, correcting the older interpretation that expiry removed it.
+
+**Validation:** focused397 PASS/0 FAIL, including negative partitions, historical
+lifecycle, duplicate/approved protections, all affected shared consumer regressions,
+commercial before-state/affiliate binding, sibling failure and setup/artifact
+isolation. Inventory reviewed: existing373 files and inventory seal unchanged;
+new cases stay in existing suites. Local quick1484 and full4415 PASS, zero FAIL,
+three historical SKIP; full includes the required isolated production build.
+Guardian passes before/after these ledger edits. Final Draft HEAD CI must pass
+before handoff; final gate IDs belong in the single Draft PR and task closeout.
+Tests/mocks/static SQL and SELECT predicates remain
+separate from real publication. INCIDENT OPEN; no production recovery claimed.
+No merge/deployment, collection, database write or next architecture task.
+
 **28 November 2026 PR559 legacy compatibility closeout — Draft only:** the
 owner authorizes the minimal correction after release preflight stopped at
 8eacdec1. Schema1 reconciliation evidence without authority metadata is accepted

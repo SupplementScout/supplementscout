@@ -266,15 +266,16 @@ test("failed-batch-shaped hard-price row crosses producer, publisher, adapter an
 test("plans create, refresh, supersede and resolved-by-source without catalogue writes", () => {
   const current = row();
   const replacement = row({
+    offer_id: "2751",
     source_row_fingerprint: sha256({ retailer_id: "12", offer_id: "2748", operation_type: "IDENTITY_PROMOTION", reason_codes: "MAPPING_DRIFT" }),
     reason_codes: "MAPPING_DRIFT",
     review_kind: "MAPPING_DRIFT",
     operation_type: "REBIND_EXISTING_VARIANT",
   });
   const incoming = row({ offer_id: "2750", source_row_fingerprint: "d".repeat(64) });
-  const plan = planPublication(manifest({ rows: [current, replacement, incoming], observed_offer_ids: ["2748", "2749", "2750"] }), [
+  const plan = planPublication(manifest({ rows: [current, replacement, incoming], observed_offer_ids: ["2748", "2749", "2750", "2751"] }), [
     active(),
-    active({ id: "502", offer_id: "2748", source_row_fingerprint: "e".repeat(64) }),
+    active({ id: "502", offer_id: "2751", source_row_fingerprint: "e".repeat(64) }),
     active({ id: "503", offer_id: "2749", source_row_fingerprint: "f".repeat(64) }),
   ]);
   assert.deepEqual(plan.counts, {
@@ -540,4 +541,26 @@ test("RPC baseline catalogue hash is deterministic, table-scoped and fails on ca
   assert.deepEqual(Object.keys(base.expected_baseline.catalogue_counts), ["products", "product_variants", "retailer_products", "offers", "price_history"]);
   assert.throws(() => buildPublicationRpcRequest(manifest(), [active()], { catalogueCounts: { ...catalogueCounts(), product_match_review_queue: "516" } }), /Invalid catalogue count|Unexpected/);
   assert.throws(() => buildPublicationRpcRequest(manifest(), [active()], { catalogueCounts: { ...catalogueCounts(), offers: null } }), /Invalid catalogue count/);
+});
+
+
+test("compatible historical and current cards supersede into the existing replacement without another CREATE", async () => {
+  const incoming = row({ review_kind: "IDENTITY_CONFLICT", operation_type: "MANUAL_REVIEW_IDENTITY", reason_codes: "SOURCE_MISSING" });
+  const current = active({ ...incoming, id: "12614" });
+  const legacy = active({ id: "1030", review_kind: "SOURCE_FAILURE", operation_type: "SOURCE_MISSING", reason_codes: "SOURCE_MISSING", source_row_fingerprint: "f".repeat(64), expires_at: "2020-01-01T00:00:00Z" });
+  const request = buildPublicationRpcRequest(manifest({ rows: [incoming] }), [legacy, current], { catalogueCounts: catalogueCounts() });
+  assert.deepEqual(request.operations.map(op => [op.op, op.expected.review_id]), [["REFRESH", "12614"], ["SUPERSEDE", "1030"]]);
+  assert.equal(request.operations[1].replacement_row.id, "12614");
+  assert.equal(request.operations[1].replacement_row.source_row_fingerprint, incoming.source_row_fingerprint);
+  const fake = store({ activeRows: [legacy, current] });
+  await publishReviewManifest(manifest({ rows: [incoming] }), fake);
+  assert.equal(fake.calls.find(call => call[0] === "expireReviewRow")[4], "12614");
+  // Expired timestamps do not authorize closing unobserved problems.
+  assert.equal(planPublication(manifest({ rows: [], observed_offer_ids: [] }), [legacy]).expired.length, 0);
+});
+
+test("conflicting incoming problems, duplicate fingerprints and changed approved evidence fail before writes", () => {
+  assert.throws(() => planPublication(manifest({ rows: [row(), row({ source_row_fingerprint: "e".repeat(64) })] }), []), /conflicting active reviews/);
+  assert.throws(() => planPublication(manifest(), [active(), active({ id: "502" })]), /duplicate active problem/);
+  assert.throws(() => planPublication(manifest({ rows: [row({ source_row_fingerprint: "e".repeat(64) })] }), [active({ review_status: "APPROVED" })]), /Approved decision/);
 });

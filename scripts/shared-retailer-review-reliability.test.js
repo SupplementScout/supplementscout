@@ -144,9 +144,9 @@ test("guarded catalogue publication rejects a legacy report lacking shared execu
   assert.throws(()=>profile.validateCapture(profile,{report,files:{},invariant}),/shared publication contract is incomplete/);
 });
 
-test("shared source binding verifies the exact review artifact and retry attempt for both incident workflows", async () => {
+test("shared source binding rejects invalid review artifacts for independent publication consumers", async () => {
   const {verifyGithubBinding}=require("./shared-retailer-automation-review-source");
-  for(const key of ["gym-high","discount-supplements"]){
+  for(const key of ["gym-high","discount-supplements","gladiator-nutrition","holland-barrett"]){
     const profile=PROFILES[key],sha="a".repeat(40),digest="b".repeat(64);
     const run={id:123,repository:{full_name:"SupplementScout/supplementscout"},path:profile.workflow,name:profile.workflowName,
       status:"in_progress",event:"schedule",head_branch:"main",head_sha:sha,run_attempt:2};
