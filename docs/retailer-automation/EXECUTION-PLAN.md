@@ -1,4 +1,6 @@
-#**1 December 2026 Permanent Automation Repair 01 ? implementation / Draft review:**
+# Retailer Automation Consolidation Execution Plan
+
+**1 December 2026 Permanent Automation Repair 01 — implementation / Draft review:**
 Owner authority is one coherent implementation and one Draft PR only, from main
 `f5e03d3071b3a3bb3a8632ce5d11e6c51a3640bd`. This supersedes historical
 Draft-only work descriptions below for these four defects; it does not start a
@@ -53,13 +55,13 @@ and its unchanged binding predicates checked. This is payload/SQL compatibility,
 not a mutating RPC test, current-offer acceptance or production recovery.
 No mutating RPC, business write or control-plane write occurred.
 
-**Current Simply pair ? controlled resolution remains blocked:** targeted
+**Current Simply pair — controlled resolution remains blocked:** targeted
 production read at20:52:47 UTC confirms review1030 and12614, retailer7/offer670,
 both PENDING, no decisions, execution IDs or execution requests; two history
 events remain intact. Existing shared RPC supports SUPERSEDE into an existing
 replacement by offer/fingerprint. Read-only proposal:
 `tmp/simply-1030-12614-readonly-reconciliation.json` in the implementation
-worktree; exactly REFRESH12614, SUPERSEDE1030?12614, no CREATE/approval/deletion.
+worktree; exactly REFRESH12614, SUPERSEDE1030→12614, no CREATE/approval/deletion.
 Canonical request SHA256
 `fb4182d075984559b20c72b7d4f32b662d38a6f49d9d54f3949fda637dfed436`.
 This is an unsealed diagnostic proposal, not executable approval. Latest ordinary
@@ -74,13 +76,13 @@ reconciliation, correcting the older interpretation that expiry removed it.
 lifecycle, duplicate/approved protections, all affected shared consumer regressions,
 commercial before-state/affiliate binding, sibling failure and setup/artifact
 isolation. Inventory reviewed: existing373 files and inventory seal unchanged;
-new cases stay in existing suites. Required final quick/full/Guardian and exact
-Draft HEAD CI must pass before handoff; final gate results/IDs belong in the
-single Draft PR and task closeout. Tests/mocks/static SQL and SELECT predicates remain
+new cases stay in existing suites. Local quick1484 and full4415 PASS, zero FAIL,
+three historical SKIP; full includes the required isolated production build.
+Guardian passes before/after these ledger edits. Final Draft HEAD CI must pass
+before handoff; final gate IDs belong in the single Draft PR and task closeout.
+Tests/mocks/static SQL and SELECT predicates remain
 separate from real publication. INCIDENT OPEN; no production recovery claimed.
 No merge/deployment, collection, database write or next architecture task.
-
- Retailer Automation Consolidation Execution Plan
 
 **28 November 2026 PR559 legacy compatibility closeout — Draft only:** the
 owner authorizes the minimal correction after release preflight stopped at
