@@ -467,6 +467,15 @@ export default async function ProductPage({
       ? `Selected flavour and pack: ${selectedVariant.display_name || cheapestVariantLabel || "see the selected offer"}. The main price and verified facts apply only to this selection.`
       : buildProductSummary(selectedPresentation, {
         allowCuratedSummary: selectedVariant === null,
+        buyingContext: selectedVariant === null ||
+          (selectedVariant.is_default === true && selectedVariant.size_value == null &&
+            selectedVariant.size_unit == null && selectedVariant.pack_count == null) ||
+          (selectedVariant.product_format === "powder" && Number(selectedVariant.pack_count) === 1 &&
+            selectedVariant.size_unit === "g" && Number(selectedVariant.size_value) === Number(product.net_weight_g)) ? {
+          slug: product.slug,
+          verifiedPricePerServing,
+          verifiedCostPer5gCreatine,
+        } : undefined,
       });
   const clearWheyVariantLabels = new Map<string, string>();
   const clearWheyRetailerIds = new Set<string>();

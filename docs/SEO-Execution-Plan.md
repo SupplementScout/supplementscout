@@ -1,5 +1,77 @@
 # SupplementScout SEO Execution Plan
 
+**1 December 2026 Product Usefulness Experiment 01 — owner-approved Draft only:**
+Base main `f2bdf1cf528b02d0eacc33456067b95f30c595e1`; one bounded body-content
+experiment, required tests, standard CI and one Draft PR. This is the sole active
+implementation exception; SEO20 remains frozen/binding, with no new task ID.
+Treatment exact identities: CNP Loaded EAA300g745 (`cnp-loaded-eaa-300g`, CNP,
+Amino Acids, powder); CNP Creatine Monohydrate250g407
+(`cnp-creatine-monohydrate-250g`, CNP, Creatine, powder); Applied Nutrition
+Critical Mass Lean Mass Gainz2.4kg132
+(`applied-nutrition-critical-mass-lean-mass-gainz-24kg`, Applied Nutrition,
+Mass Gainer, powder). Existing reviewed catalogue/guide identities provide pack
+evidence, not permission to infer ingredient amounts or copy variant nutrition.
+
+Unchanged controls from the remaining Priority A products, paired by category:
+Applied Nutrition BCAA Amino Hydrate450g37
+(`applied-nutrition-bcaa-amino-hydrate-450g`); PER4M Creatine Sherbet310g790
+(`per4m-creatine-sherbet-310g`); GYM HIGH Mass Gainer2100g403
+(`gym-high-mass-gainer-2100g`). The available controls are imperfect: creatine
+crawl dates differ and ordinary retailer coverage, including10Reps, can change.
+These controls do not reopen frozen brand surfaces or owner-deferred work.
+
+Before implementation, all six public HTML responses, metadata and existing
+offer/nutrition readiness were retained in the ignored task evidence. Discovery
+readback at12:28UTC: treatment offers/retailers11/3,2/2,10/2; controls10/2,6/2,8/2.
+All six belong to the owner's1December Crawled-currently-not-indexed export;
+last known crawl dates in the same order:17July,16September,21July;
+17July,18July,29June. Existing28November URL Inspection separately confirms
+the GYM HIGH control remained unindexed then. Latest available24–30November
+GSC topPages has no exact row for these URLs: impressions/clicks UNKNOWN,
+never zero. Attributable per-product GA4 retailer clicks are also UNKNOWN.
+The existing protected workflow cannot inspect an arbitrary six-URL cohort
+without a broader report; no workflow or credentials are changed. All six
+canonical URLs require a one-off owner URL Inspection readback as close as
+practicable before publication, without Request Indexing. Missing current
+inspection does not block this Draft, but remains a publication baseline gate.
+
+Treatment adds only short British-English SSR buying explanations through the
+existing summary function with explicit body-only context. Exact ID/slug/name/
+brand/category/format/weight guards scope it to these three identities. Existing
+selected-pack metrics and calculated value gates choose available/missing-value
+wording; no prices, servings or ingredient amounts are invented. Metadata calls
+retain the old summary; eligible Product schema description follows visible
+copy, with eligibility/types unchanged. No links, public queries, client logic,
+cache, pricing/nutrition rules, controls or other products change.
+
+Measurement starts only on a separately approved production publication:
+28days, primary indexed treatment count versus unchanged control count;
+secondary recrawl and absolute organic impressions/clicks, plus existing
+attributable retailer clicks where available. Record crawl dates alongside
+indexation: no post-change crawl is not treatment failure, and indexation before
+recrawl is not evidence of treatment success. Incomplete evidence is INCONCLUSIVE;
+three pairs cannot support strong statistical claims or automatic rollout505.
+No new monitoring, Google submissions, sitemap/lastmod change, enrichment,
+data write, retailer job, merge, production deployment or next audit is authorized.
+Local Draft validation: focused73/quick1483/full4409 PASS,0 FAIL,3 historical
+SKIP in quick/full; TypeScript, lint (five existing warnings), build, migration
+baseline and Guardian PASS. Inventory remains373 files; the existing test file
+is covered without a manifest membership change. Paired local production builds
+reuse retained GET/HEAD inputs for all six pages and exact variants822/2015/1803.
+All nine preserve metadata/H1/canonical/robots, links, offer cards, schema types/
+eligibility, read counts and681382 bytes of identical client JavaScript. Only
+eligible Product descriptions follow the changed visible summary: creatine base
+and2015, EAA822, Critical Mass1803. All other schema fields remain identical.
+The three canonical warm medians are34.64->36.40ms,24.86->21.49ms and
+35.31->28.96ms; all nine pass the unchanged baseline*1.5+100ms guard.
+Responsive18 views (treatment1440/768/390/320, controls1440/390) have no overflow
+or runtime exceptions; retailer links are keyboard-focusable, with no outbound
+clicks or analytics. Existing505-product source replay proves only IDs745/407/
+132 receive new body copy; metadata/default summaries/key facts505/505 remain
+identical, and controls remain unchanged. Raw local evidence stays ignored under
+`tmp/product-usefulness-experiment-20261201/`; exact-head CI is recorded on the
+single Draft PR. These are local results, not a production or indexation claim.
+
 **1 December 2026 PR583 production postflight — LIVE VERIFIED:**
 Reviewed HEAD `6dd71bff7cc2d103e4ab6c3f6c2c61b35aa3ee40`; final release HEAD
 `1f9b358e681ddc095062d2361695570b6eb7354d`; guarded squash/main release

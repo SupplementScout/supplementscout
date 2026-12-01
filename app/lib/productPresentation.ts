@@ -303,7 +303,14 @@ function buildVerifiedFactSentence(product: ProductPresentationInput) {
 
 export function buildProductSummary(
   product: ProductPresentationInput,
-  options: { allowCuratedSummary?: boolean } = {}
+  options: {
+    allowCuratedSummary?: boolean;
+    buyingContext?: {
+      slug: string | null;
+      verifiedPricePerServing: number | null;
+      verifiedCostPer5gCreatine: number | null;
+    };
+  } = {}
 ) {
   if (
     options.allowCuratedSummary !== false &&
@@ -311,6 +318,33 @@ export function buildProductSummary(
     product.name === GYM_HIGH_WHEY_NAME
   ) {
     return GYM_HIGH_WHEY_SUMMARY;
+  }
+
+  // Body-only experiment: metadata callers retain the existing summary.
+  // Use the page's selected-pack metrics and existing pricing gates; these
+  // identity pins neither verify nutrition nor depend on an offer being fresh.
+  const buying = options.buyingContext;
+  if (buying && product.product_format === "powder") {
+    if (String(product.id) === "745" && buying.slug === "cnp-loaded-eaa-300g" &&
+        product.name === "CNP Loaded EAA 300g" && product.brand === "CNP" &&
+        product.category === "Amino Acids" && Number(product.net_weight_g) === 300) {
+      return "Compare delivered totals for the same flavour of the 300 g pack across retailers. Prices for other flavours represent different purchase choices. Serving counts and amino acid amounts need separate verification for the chosen flavour.";
+    }
+    if (String(product.id) === "407" && buying.slug === "cnp-creatine-monohydrate-250g" &&
+        product.name === "CNP Creatine Monohydrate 250g" && product.brand === "CNP" &&
+        product.category === "Creatine" && Number(product.net_weight_g) === 250) {
+      return buying.verifiedCostPer5gCreatine !== null
+        ? "For this 250 g tub, the verified cost per 5 g of creatine compares equal creatine amounts across offers. The 5 g comparison unit is not a serving recommendation. Check the full delivered tub price as well when setting your purchase budget."
+        : "For this 250 g tub, cost per 5 g needs verified creatine and serving data for the selected variant plus a current delivered total. That comparison value is unavailable for this selection; tub weight alone does not establish a creatine amount per serving.";
+    }
+    if (String(product.id) === "132" && buying.slug === "applied-nutrition-critical-mass-lean-mass-gainz-24kg" &&
+        product.name === "Applied Nutrition Critical Mass Lean Mass Gainz 2.4kg" &&
+        product.brand === "Applied Nutrition" && product.category === "Mass Gainer" &&
+        Number(product.net_weight_g) === 2400) {
+      return buying.verifiedPricePerServing !== null
+        ? "For this 2.4 kg tub, the delivered purchase total answers how much to pay now; verified cost per serving answers how much each stated serving costs. Compare serving sizes alongside serving costs, because different serving sizes represent different quantities of powder."
+        : "For this 2.4 kg tub, compare the full delivered purchase total when a current offer is available. Verified serving value is unavailable for this selection. The pack weight alone does not establish a serving count or protein content for the chosen flavour.";
+    }
   }
 
   const name = cleanText(product.name) || "This product";
