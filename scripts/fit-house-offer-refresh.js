@@ -309,6 +309,63 @@ function selectApprovedScopeSegment(rows,classification,manifest,scopeSegment,re
 function sumDeltas(rows){const out={row_count_deltas:{...ZERO_ROWS},logical_field_deltas:{...ZERO_LOGICAL}};for(const row of rows){for(const key of Object.keys(out.row_count_deltas))out.row_count_deltas[key]+=Number(row.expected_deltas.row_count_deltas[key]);for(const key of Object.keys(out.logical_field_deltas))out.logical_field_deltas[key]+=Number(row.expected_deltas.logical_field_deltas[key])}return out}
 function balancedExecutionBatches(rows,maximumBatchSize=MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,maximumNewOosPerBatch=3,confirmedPriceOfferIds=[]){invariant(Number.isInteger(maximumBatchSize)&&maximumBatchSize>0,"invalid maximum batch size");invariant(Number.isInteger(maximumNewOosPerBatch)&&maximumNewOosPerBatch>0,"invalid new OOS batch limit");invariant(Array.isArray(confirmedPriceOfferIds),"invalid confirmed price offer ids");if(rows.length===0)return[];const confirmedPriceIds=new Set(confirmedPriceOfferIds.map(String));for(const offerId of confirmedPriceIds)invariant(rows.some(row=>String(row.offer_id)===offerId&&Boolean(row.changed_fields?.price)),"confirmed price scope drift");const newOos=rows.filter(row=>Boolean(row.atomic_plan.expected_state.offer.in_stock)&&!Boolean(row.atomic_plan.offer.values.in_stock)),count=Math.max(Math.ceil(rows.length/maximumBatchSize),Math.ceil(newOos.length/maximumNewOosPerBatch)),batches=Array.from({length:count},()=>[]),priceChanged=[],otherChanged=[],existingOos=[],unchanged=[];for(const row of rows){const before=Boolean(row.atomic_plan.expected_state.offer.in_stock),after=Boolean(row.atomic_plan.offer.values.in_stock);if(!after&&before)continue;if(Boolean(row.changed_fields?.price))priceChanged.push(row);else if(row.action!=="VERIFY_NO_CHANGE")otherChanged.push(row);else if(!after)existingOos.push(row);else unchanged.push(row)}let cursor=0;for(const group of[newOos,priceChanged,otherChanged,existingOos,unchanged])for(const row of group){while(batches[cursor%count].length>=maximumBatchSize)cursor+=1;batches[cursor%count].push(row);cursor+=1}for(const batch of batches){batch.sort((a,b)=>Number(a.offer_id)-Number(b.offer_id));const unconfirmedPriceCount=batch.filter(row=>Boolean(row.changed_fields?.price)&&!confirmedPriceIds.has(String(row.offer_id))).length;invariant(batch.length>0&&batch.length<=maximumBatchSize,"balanced batch size drift");invariant(batch.filter(row=>Boolean(row.atomic_plan.expected_state.offer.in_stock)&&!Boolean(row.atomic_plan.offer.values.in_stock)).length<=maximumNewOosPerBatch,"new OOS batch limit exceeded");invariant(unconfirmedPriceCount/batch.length<Number(config.guardrails.mass_price_change_block_ratio),"balanced batch price-change ratio drift")}invariant(batches.reduce((sum,batch)=>sum+batch.length,0)===rows.length,"balanced batch coverage drift");return batches}
 
+function priceObservationFingerprint(row){
+  return canonicalHash({offer_id:String(row.offer_id),retailer_product_id:String(row.retailer_product_id),
+    external_product_id:String(row.external_product_id),external_variant_id:String(row.external_variant_id),source:row.source,target:row.target});
+}
+
+// Observation confirmation is not execution authority. Account for each earlier
+// observation against the final scope without changing the original proof.
+function confirmedPriceExecutionScope(confirmation,observations,classification,executionRows,sourceFingerprint,diagnostic=null){
+  if(!confirmation){invariant(observations.length===0,"missing price confirmation evidence");return[]}
+  const ids=confirmation.confirmed_offer_ids,review=classification.quarantined_rows||[];
+  const detail={confirmed_observation_offer_ids:Array.isArray(ids)?ids:[],
+    executable_price_offer_ids:executionRows.filter(row=>row.changed_fields?.price).map(row=>String(row.offer_id)),
+    quarantined_offer_ids:review.map(row=>String(row.offer_id)),exclusions:[],
+    first_mapped_fingerprint:/^[0-9a-f]{64}$/.test(confirmation.first_mapped_fingerprint)?confirmation.first_mapped_fingerprint:null,
+    second_mapped_fingerprint:/^[0-9a-f]{64}$/.test(confirmation.second_mapped_fingerprint)?confirmation.second_mapped_fingerprint:null};
+  if(diagnostic)diagnostic.price_confirmation_scope=detail;
+  const check=(ok,reason)=>{if(!ok)throw new RefreshError("PRICE_CONFIRMATION_SCOPE_DRIFT",reason,"EXECUTION_SCOPE",detail)};
+  check(["retailer-two-capture-price-confirmation-v1","retailer-two-capture-price-confirmation-v2"].includes(confirmation.kind)
+    &&confirmation.retailer_id===String(config.retailer_id)&&confirmation.retailer_slug===config.retailer_slug
+    &&/^[0-9a-f]{64}$/.test(sourceFingerprint)&&confirmation.first_source_fingerprint===sourceFingerprint
+    &&/^[0-9a-f]{64}$/.test(confirmation.first_mapped_fingerprint)
+    &&confirmation.first_mapped_fingerprint===confirmation.second_mapped_fingerprint
+    &&/^[0-9a-f]{64}$/.test(confirmation.second_source_fingerprint),"price confirmation source binding drift");
+  check(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length,"price confirmation observation scope invalid");
+  const observed=new Map(observations.map(row=>[String(row.offer_id),row.fingerprint]));
+  check(observed.size===observations.length&&observed.size===ids.length&&ids.every(id=>observed.has(id)),"price confirmation observation evidence drift");
+  const executable=new Map(executionRows.map(row=>[String(row.offer_id),row])),quarantined=new Map(review.map(row=>[String(row.offer_id),row]));
+  check(executable.size===executionRows.length&&quarantined.size===review.length,"price confirmation partition duplicate");
+  if(confirmation.kind==="retailer-two-capture-price-confirmation-v2")check(detail.executable_price_offer_ids.every(id=>observed.has(id)),"unconfirmed executable price change");
+  const selected=[];
+  for(const id of ids){
+    const row=executable.get(id),held=quarantined.get(id);
+    check(!(row&&held),"quarantined confirmed price cannot execute");
+    check(Boolean(row||held),"confirmed price disappeared without quarantine");
+    check(priceObservationFingerprint(row||held)===observed.get(id),"confirmed price observation changed after capture");
+    if(row){check(row.changed_fields?.price===true&&!row.changed_fields.blocked,"confirmed price became an unrelated executable action");selected.push(id);continue}
+    const aggregate=["MASS_OOS","MASS_CHANGE","MASS_PRICE"].includes(held.reason)
+      &&held.changed_fields?.price===true
+      &&classification.guard_evidence?.scope_row_ids?.includes(id)
+      &&classification.guard_evidence.guards.some(guard=>guard.guard===held.reason&&guard.result==="BLOCK");
+    if(aggregate){
+      // Reuse the guard's own row predicate, including OOS/price precedence.
+      let verified;
+      try{verified=isolateAggregateRiskRows({...classification,reason:held.reason,rows:[held],quarantined_rows:[]})}
+      catch{check(false,"confirmed price aggregate guard predicate failed")}
+      check(verified.quarantined_rows[0]?.reason===held.reason,"confirmed price aggregate quarantine changed");
+    }
+    const identity=stockIdentity.IDENTITY_REASONS.includes(held.reason)
+      &&held.identity_evidence?.source_fingerprint===sourceFingerprint
+      &&(held.reason==="OWNER_HOLD"?held.identity_evidence.status==="OWNER_HOLD"&&String(held.identity_evidence.owner_hold?.offer_id)===id
+        :held.identity_evidence.status==="UNVERIFIED"&&held.identity_evidence.technical_reason===held.reason);
+    check(aggregate||identity,"confirmed price quarantine lacks guard evidence");
+    detail.exclusions.push({offer_id:id,reason:held.reason,evidence_fingerprint:observed.get(id)});
+  }
+  return selected;
+}
+
 function reconcileMissingMappedVariants(targets,sourceVariants,discoveryPolicy=config.discovery_policy,{isolateUnsafe=false}={}){
   invariant(["MARK_UNAVAILABLE","BLOCK"].includes(discoveryPolicy?.missing_mapped_variant_mode),"missing mapped variant policy must fail closed");
   const sourceIds=new Set(sourceVariants.map(row=>String(row.external_variant_id)));
@@ -793,7 +850,7 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
     massOosAuthorization={classification:classified,review:null};
   }else massOosAuthorization=authorizeReviewedMassOos(classified,snapshot.semantic_source_fingerprint,{isolateUnsafe});
   let classification=massOosAuthorization.classification;
-  let automaticPriceConfirmation=null;
+  let automaticPriceConfirmation=null,confirmedPriceObservations=[];
   if(!reviewed&&isolateUnsafe){
     const aggregateReasons=new Set(["MASS_OOS","MASS_CHANGE","MASS_PRICE"]);
     const accepted=classification.state==="DRY_RUN_READY"||classification.state==="DRY_RUN_READY_WITH_REVIEW"||aggregateReasons.has(classification.reason);
@@ -818,6 +875,9 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
       }
       const confirmedPriceOfferIds=(config.retailer_id===7?(classification.rows||[]).filter(row=>Boolean(row.changed_fields?.price)).map(row=>String(row.offer_id)):confirmPriceAnomalies?hardPriceOfferIds:[]).sort((a,b)=>Number(a)-Number(b));
       if(confirmedPriceOfferIds.length)automaticPriceConfirmation={kind:config.retailer_id===7?"retailer-two-capture-price-confirmation-v2":"retailer-two-capture-price-confirmation-v1",retailer_id:String(config.retailer_id),retailer_slug:config.retailer_slug,first_source_fingerprint:snapshot.semantic_source_fingerprint,second_source_fingerprint:secondSnapshot.semantic_source_fingerprint,first_mapped_fingerprint:firstMappedFingerprint,second_mapped_fingerprint:secondMappedFingerprint,second_captured_at:secondCapturedAt,confirmed_offer_ids:confirmedPriceOfferIds};
+      const confirmedPriceIds=new Set(confirmedPriceOfferIds);
+      confirmedPriceObservations=(classification.rows||[]).filter(row=>confirmedPriceIds.has(String(row.offer_id)))
+        .map(row=>({offer_id:String(row.offer_id),fingerprint:priceObservationFingerprint(row)}));
       if(aggregateReasons.has(classification.reason))classification=isolateAggregateRiskRows(classification);
     }
   }
@@ -850,7 +910,8 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
     rows.push({...classified,atomic_plan:plan,policy_fingerprint:policyFingerprint});
   }
   const executionRows=selectApprovedScopeSegment(rows,classification,loadApprovedManifest().manifest,scopeSegment,Boolean(reviewed));
-  const artifacts=[],executionBatches=reviewed?[executionRows]:balancedExecutionBatches(executionRows,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,3,automaticPriceConfirmation?.confirmed_offer_ids||[]);invariant(executionBatches.length<=MAXIMUM_SEQUENTIAL_CHILDREN,"execution exceeds shared sequential child capacity");for(const batch of executionBatches){const part=batch.map(executionRow),expected=sumDeltas(part),actionManifestFingerprint=canonicalHash({state:"DRY_RUN_READY",rows:part,expected_deltas:expected});artifacts.push(sealArtifact({kind:"retailer-existing-offer-mixed-batch-execution",retailer_slug:config.retailer_slug,retailer_id:String(config.retailer_id),target_environment:spec.environment,target_project_ref:spec.ref,target_database_identity:spec.identity,expected_migration_versions:binding.versions,expected_migration_fingerprint:binding.fingerprint,migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",source_snapshot_fingerprint:snapshot.semantic_source_fingerprint,adapter_fingerprint:adapterFingerprint,policy_fingerprint:policyFingerprint,code_commit:head,expected_state_fingerprint:expectedStateFingerprint,source_captured_at:capturedAt,state:"DRY_RUN_READY",block:null,rows:part,expected_deltas:expected,action_manifest_fingerprint:actionManifestFingerprint}))}
+  const confirmedExecutionPriceIds=confirmedPriceExecutionScope(automaticPriceConfirmation,confirmedPriceObservations,classification,executionRows,snapshot.semantic_source_fingerprint,diagnostic);
+  const artifacts=[],executionBatches=reviewed?[executionRows]:balancedExecutionBatches(executionRows,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,3,confirmedExecutionPriceIds);invariant(executionBatches.length<=MAXIMUM_SEQUENTIAL_CHILDREN,"execution exceeds shared sequential child capacity");for(const batch of executionBatches){const part=batch.map(executionRow),expected=sumDeltas(part),actionManifestFingerprint=canonicalHash({state:"DRY_RUN_READY",rows:part,expected_deltas:expected});artifacts.push(sealArtifact({kind:"retailer-existing-offer-mixed-batch-execution",retailer_slug:config.retailer_slug,retailer_id:String(config.retailer_id),target_environment:spec.environment,target_project_ref:spec.ref,target_database_identity:spec.identity,expected_migration_versions:binding.versions,expected_migration_fingerprint:binding.fingerprint,migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",source_snapshot_fingerprint:snapshot.semantic_source_fingerprint,adapter_fingerprint:adapterFingerprint,policy_fingerprint:policyFingerprint,code_commit:head,expected_state_fingerprint:expectedStateFingerprint,source_captured_at:capturedAt,state:"DRY_RUN_READY",block:null,rows:part,expected_deltas:expected,action_manifest_fingerprint:actionManifestFingerprint}))}
   const manifest=[...state.records].sort((a,b)=>Number(a.mapping.id)-Number(b.mapping.id)).map(row=>({mapping_id:String(row.mapping.id),offer_id:String(row.offer.id),external_product_id:String(row.mapping.external_product_id),external_variant_id:String(row.mapping.external_variant_id),canonical_product_id:String(row.product.id),canonical_variant_id:String(row.variant.id)}));
   const sourceIds=new Set(sourceVariants.map(row=>String(row.external_variant_id))),mappedIds=new Set(manifest.map(row=>row.external_variant_id));
   const discovery={new_variants:[...sourceIds].filter(id=>!mappedIds.has(id)),missing_variants:[...mappedIds].filter(id=>!sourceIds.has(id))};

@@ -1,5 +1,18 @@
 # SupplementScout Operating Plan
 
+**2 December 2026 Simply confirmation contract — one offline correction Draft:**
+PR586 and PR587 are CODE RELEASE VERIFIED; current main is
+`a90176a56ff5a0c88f2b687a06e191e76a04fb73`. The owner authorizes one bounded
+Draft correcting the distinction between confirmed observations and guarded
+executable scope. Reuse the existing source evidence and synthetic offline
+regression; do not reopen the completed releases or claim operational recovery.
+Original confirmation evidence and every legitimate quarantine remain intact;
+unexplained scope/evidence drift stays fail-closed. The retailer execution ledger
+records the contract, tests and operating cost. No live capture, database write,
+retailer dispatch, manual review reconciliation, merge or deployment is performed.
+Deals/homepage freshness, all frozen SEO/catalogue/nutrition/guide/experiment
+scope, schedules and other retailer incidents are protected; Stage3 remains OFF.
+
 **2 December 2026 Permanent Automation Repair 02 — one owner-authorized Draft:**
 The sole new implementation corrects the existing Deals cache boundary and
 request-time price consistency, from main `79be15a2bb259b0f86f7312730315d625a5eabdc`.

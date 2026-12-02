@@ -425,7 +425,8 @@ test("Gladiator scheduled refresh reuses the shared guarded flow while manual ap
   // Other profiles keep the shared pre-source owner-policy gate and generic path.
   // The source-kind adapter and preparation guard add no retailer condition to core.
   // Generic environment aliases retain precedence of every existing profile value.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "b162632a52231e95c169264141105459e24f3e9dbac9785d0d4c5ee198a24a15");
+  // Reviewed reseal: confirmed observations are accounted against guarded execution scope.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "ff3734b37cd63e623f3b02b2be8a516d1fd39c7bf40cba8a123dad178a7a8294");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

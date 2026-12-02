@@ -1,5 +1,72 @@
 # Retailer Automation Consolidation Execution Plan
 
+**2 December 2026 Simply confirmation/execution contract — offline Draft:**
+Owner authorization is one correction Draft from main
+`a90176a56ff5a0c88f2b687a06e191e76a04fb73`; no merge or deployment. PR586/587
+remain CODE RELEASE VERIFIED. This supersedes earlier Draft-only checkpoints
+solely for the new confirmation-accounting defect; it does not reopen either PR.
+
+**Reused production evidence:** ordinary Simply run46772363220/job143088901905,
+artifact15551918514, diagnostic SHA256
+`2dff6a99dafcf69ec8554b8d8320c2bde7d79bf596266e2fe7a486df9fe3e149`.
+Source health and matching independent mapped fingerprints passed. Its guard
+scope has109 UPDATE_PRICE +8 VERIFY_NO_CHANGE; MASS_CHANGE/MASS_PRICE block.
+Aggregate isolation retains8 unchanged rows and holds109 prices, but the earlier
+confirmation IDs reach a batcher requiring them in its executable input. The
+artifact omitted those original IDs; no synthetic ID is presented as historical
+production identity. The prior extra capture failed after3 transport attempts.
+Reviews1030/12614 remained PENDING/no execution requests at09:42:51 UTC; offer670
+is outside the historical117 candidate rows. That lifecycle issue is separate.
+
+**Established contract:** matching captures confirm an observation, not permission
+to execute every observed change. Existing validationRequest already projects
+the original proof onto each sealed child, and SQL requires the exact child price
+IDs (v2 all prices; v1 hard anomalies), fingerprints, target and freshness. Control
+registration, approval/execution, review decisions and idempotency retain their
+existing artifact/plan/request bindings. No proof format, SQL, threshold, batch
+limit, owner approval or publication contract changes.
+
+Keep automaticPriceConfirmation at its original boundary and retain its complete
+ID list/fingerprints. Bind those observations to immutable row evidence hashes.
+Before batching, account for each observation in the final executable rows or
+an explicit quarantine. Reuse the aggregate guard's own predicate and BLOCK/scope
+evidence, or the existing bound stock-identity hold evidence. Keep original
+identity/source/target binding; prohibit a quarantined price from execution and
+unconfirmed prices from acquiring v2 confirmation. Missing IDs, altered evidence,
+unrelated actions and scope omissions without quarantine remain blocked. Existing
+owner selectors cannot silently discard a confirmed price or broaden authority.
+Feed only accounted executable confirmation IDs into the unchanged batcher; the
+original complete proof and review rows remain available to existing consumers.
+
+The existing diagnostic gains approved-scope-bounded observation/executable/
+quarantine IDs, explicit exclusion reasons and evidence fingerprints, also on a
+contract mismatch. It logs no raw source/target payload, price or authenticated
+URL. There is no new logger, confirmation system, reader, workflow or dependency.
+
+**Offline evidence:** the same synthetic fixture (IDs900001 onward) against the
+released engine fails with the actual confirmed price scope drift. The corrected
+actual buildRun produces8 sealed VERIFY_NO_CHANGE rows,109 MASS_PRICE reviews
+and3 initial identity reviews; no price authorization is attached to unchanged
+children. Other cases cover partial MASS_OOS quarantine, normal confirmed
+execution, child proof/seal hashes, idempotency, new/missing IDs, changed capture
+fingerprints, forged guard/identity evidence and owner scope restrictions. Eight
+new cases stay in the existing Simply suite. The shared-runtime hash assertion
+in Gladiator's existing test is reviewed/resealed, preserving the assertion.
+Final focused/quick/full and exact-head CI/security results are recorded on the
+single Draft PR. Test-file inventory373 remains unchanged.
+
+**Cost and boundaries:** live source reads0, production DB reads/writes0 in this
+offline task. Routine reader/DB calls, capture count, retry policy and cadence
+are unchanged. Confirmation paths add two row-binding hashes per confirmed row
+and bounded reuse of the existing quarantine predicate; no recurring network or
+database request is added. This is a small bounded CPU/diagnostic-byte cost, not
+a zero-cost claim. The existing vercel.json branch list disables only this Draft
+branch's deployments. All protected public/cache/catalogue/nutrition/history,
+retailer/schedule/watchdog/SEO/guide/experiment scope remains untouched.
+Commercial validity of the109 prices is not established or approved here. Fresh
+ordinary refresh, valid source/authorization, publication, DB postflight and
+idempotency remain required to prove operational recovery. INCIDENT OPEN.
+
 **2 December 2026 Permanent Automation Repair 02 — implementation / Draft review:**
 Owner approval is one bounded Deals correctness Draft PR from main
 `79be15a2bb259b0f86f7312730315d625a5eabdc`; no merge, deployment, production
