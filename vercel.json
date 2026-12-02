@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "fix/deals-cache-consistency-20261202": false,
       "fix/automation-review-publication-integrity-20261201": false,
       "fix/per4m-exact-pack-correction-20261130": false,
       "feat/seo34-mass-gainer-serving-value-20261129": false,

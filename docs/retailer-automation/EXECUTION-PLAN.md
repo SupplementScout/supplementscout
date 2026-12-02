@@ -1,5 +1,92 @@
 # Retailer Automation Consolidation Execution Plan
 
+**2 December 2026 Permanent Automation Repair 02 — implementation / Draft review:**
+Owner approval is one bounded Deals correctness Draft PR from main
+`79be15a2bb259b0f86f7312730315d625a5eabdc`; no merge, deployment, production
+write/configuration change, cache invalidation or manual retailer dispatch.
+PR586 is CODE RELEASE VERIFIED, with approved/main tree
+`676769fed524386b7807f445b1cc260b41f8c037`. Ordinary GYM HIGH run46760693019
+at that main succeeded; do not repeat Repair01 or commercial recovery.
+
+**Confirmed causes and reused boundary:** the hourly cache held final selected
+Deals rows, so later offer expiry could neither remove stale comparison evidence
+nor recover a different offer/variant. The best-price badge used the selected
+group's latest check instead of the displayed best offer's own check. Newly
+committed evidence missing before the next cache bucket is normal bounded
+latency, not the same defect as expired prices. No complete existing invalidation
+or revision signal covers all commercial writers; declared lifecycle cache tags
+do not supply that signal. No MAX(timestamp) revision heuristic is introduced.
+
+The existing Deals query/pagination, normalizeOffer identity/price checks,
+retailer/variant ranking, getDeliveredPrice, isOfferFresh, hourly lifecycle
+loader, timestamp formatters and both shared consumers remain authoritative.
+Cache compact normalized evidence for every eligible exact variant, including
+offers excluded by retailer deduplication and variants not selected for display.
+Store retailer metadata once and only one copy of normalized delivered amounts.
+Small selection references come from the same normalizer, not another pricing
+pipeline. Reuse them only while isOfferFresh confirms the oldest retained check
+at the actual request time; after an expiry, select again from complete retained
+evidence. Before capture, groups with fewer than two distinct retailers can be
+omitted: expiry alone cannot make them eligible. A new source read can add them.
+
+**Explicit contract:** 24 hours remains the maximum offer age, including the
+existing exact boundary. Each surviving variant needs two distinct eligible
+retailers. Prices, best offer, retailer counts, variant choice and raw-scope
+summaries come from that same selection. Raw-scope summary still counts all
+qualifying raw offers across every eligible variant, before display deduplication.
+The shared cache interval remains3600 seconds; other hubs are unchanged. The
+hour key requires synchronous complete refill, so new committed evidence is
+visible on the next successful request in the next bucket: at most60 minutes
+plus source-read time, not instantaneous accuracy. Complete/partial errors,
+ten-page truncation and oversized snapshots fail closed and are not cached.
+Successful reads remain below10000 rows; encoded source is capped at1900000
+UTF-8 bytes with headroom under Next16.2.9's2MiB entry limit. This prevents a
+silent cache-storage rejection from becoming a catalogue read per visitor.
+The UI separates snapshot time from individual offer checks and uses the best
+offer's timestamp. Homepage code/ranking and its extra one-hour margin are unchanged.
+
+**Measured cost, existing harness:** read-only source captured
+2026-12-02T08:01:24.416Z contains3637 in-stock positive-price rows,3277457 JSON
+bytes. Existing bounded application read is four pages per fill, unchanged:
+nominal24 hourly fills/96 source queries per active cache partition/day, with
+the same existing cold-concurrency/error retry caveats. Warm shared Deals reads
+remain zero; homepage's three bounded optional-detail/history reads are unchanged.
+Serialized cache143330→180126 bytes (+36796); estimated deserialized heap
+about165.5→224.8kB for Deals, measured over32 retained JSON copies. No unbounded
+raw catalogue is cached. Source read, JSON cache transport and actual production
+React SSR are modeled offline; SQL/network/cache-service latency, CSS/Flight and
+field CWV are not measured. Same read-only input, isolated revision processes,
+15 alternating batches per revision, existing harness and source/metadata/client
+props/read parity; homepage HTML parity is exact. Deals HTML changes intentionally
+for corrected timestamps/snapshot wording and is verified separately by SSR tests.
+Warm wall medians(ms): Deals1.812→2.066; homepage1.084→1.291. Warm CPU(ms):
+Deals1.773→2.195; homepage1.061→1.507. Cold wall: Deals20.925→20.348;
+homepage21.319→20.074. Cold CPU: Deals20.833→23.444; homepage21.900→20.350.
+This is an explicit small warm-render/entry-size tradeoff, not a zero-cost or
+field-performance claim. Full measurements: ignored worktree
+`tmp/repair02/final-benchmark.json`; retained-source input and baseline HTML are
+there too. The existing vercel.json list disables deployment only for this Draft
+branch; no production settings or extra Preview are changed/created.
+
+**Regression evidence:**69 focused PASS/0 FAIL cover expiry during a cache hit,
+cheapest expiry with two alternatives, single-retailer removal, variant reranking
+while another variant remains eligible, duplicate-retailer alternatives, raw
+summary scope, invalid/future dates, stock/delivery changes, bounded rollover,
+partial/complete errors, byte/truncation limits, schema/HTML and homepage margin.
+Controlled SSR replay at the released baseline keeps expired offer41; the fixed
+page removes it with zero additional reads and an honest empty state. The739
+fixture retains GBP28.76 until rollover, then shows offer4734 at GBP19.95 with
+three retailers and matching HTML/link/counts. No production fixture writes.
+Inventory373 is unchanged; cases stay in existing suites. Required quick/full,
+Guardian and exact-head CI/security results belong in the single Draft PR.
+
+**Other incidents remain separate:** ordinary Simply run46772363220 on new main
+failed its dry-run with `confirmed price scope drift`; binding/apply/publication
+were skipped. No new reconciliation receipt or manual1030/12614 recovery is
+claimed.10Reps HTTP403, external schedule delays and watchdog alignment remain
+outside this repair. All protected catalogue/history/nutrition/SEO/guide/experiment
+scope is untouched. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **1 December 2026 Permanent Automation Repair 01 — implementation / Draft review:**
 Owner authority is one coherent implementation and one Draft PR only, from main
 `f5e03d3071b3a3bb3a8632ce5d11e6c51a3640bd`. This supersedes historical

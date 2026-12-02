@@ -1,5 +1,21 @@
 # SupplementScout Operating Plan
 
+**2 December 2026 Permanent Automation Repair 02 — one owner-authorized Draft:**
+The sole new implementation corrects the existing Deals cache boundary and
+request-time price consistency, from main `79be15a2bb259b0f86f7312730315d625a5eabdc`.
+PR586 is CODE RELEASE VERIFIED; GYM HIGH ordinary run46760693019 confirms
+catalogue/review publication on that SHA. Operational incident closure is not
+claimed. Reuse the shared hourly lifecycle cache, one Deals normalizer and
+existing pricing/freshness/timestamp helpers; preserve homepage ranking, its
+one-hour safety margin, optional details and final freshness check. Source
+evidence is bounded, alternatives remain available, and summary scope stays
+all qualifying raw offers across eligible exact-variant groups. The retailer
+execution ledger records measurements and limits. No merge/deployment, cache
+invalidation, database write, manual retailer dispatch or next implementation.
+SEO20/PR576/Predators, twelve guides, Experiment01 and all other frozen/deferred
+scope remain unchanged; Stage3 stays OFF. This supersedes older Draft-only
+checkpoints solely for this bounded correctness repair.
+
 **1 December 2026 Permanent Automation Repair 01 — owner-authorized Draft only:**
 The sole implementation is shared Review Queue publication integrity, based on
 main `f5e03d3071b3a3bb3a8632ce5d11e6c51a3640bd`. Correct Discount MASS_OOS

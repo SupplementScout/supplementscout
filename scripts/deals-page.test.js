@@ -384,7 +384,7 @@ test("page metadata, SSR, schema, sitemap and links use one guarded /deals URL",
   assert.deepEqual((await page.generateMetadata({ searchParams: Promise.resolve({ sort: "price" }) })).robots, { index: false, follow: true });
   const html = renderToStaticMarkup(React.createElement(page.DealsPageContent, { result }));
   assert.match(html, /Best Supplement Prices Today/);
-  assert.match(html, /Lowest current delivered price/);
+  assert.match(html, /Lowest compared delivered price/);
   assert.match(html, /same exact variant and pack/);
   assert.match(html, /\/go\/\d+\?source=product_best_offer/);
   assert.doesNotMatch(html, /was price|price drop|save £|lowest ever/i);
@@ -460,4 +460,123 @@ test("admin candidate monitor is read-only, gated separately and linked from the
   assert.match(workflow, /cron: "23 7 \* \* \*"/);
   assert.match(workflow, /vars\.SEO15_CANDIDATE_MONITOR_ENABLED == 'true'/);
   assert.match(workflow, /environment: production-readonly/);
+});
+
+
+function cachedDealsFixture(t, initialRows) {
+  const NativeDate = Date;
+  let clock = NOW.getTime(), records = initialRows, failure = false, failureFrom = Infinity, reads = 0;
+  global.Date = class extends NativeDate {
+    constructor(...args) { super(...(args.length ? args : [clock])); }
+    static now() { return clock; }
+  };
+  t.after(() => { global.Date = NativeDate; });
+  const entries = new Map();
+  const lifecycle = compileModule(path.join(process.cwd(), "app/lib/lifecycleDataCache.ts"), {
+    "next/cache": { unstable_cache: (read, keys) => async (...args) => {
+      const key = JSON.stringify([keys, args]);
+      if (!entries.has(key)) entries.set(key, JSON.parse(JSON.stringify(await read(...args))));
+      return structuredClone(entries.get(key));
+    } },
+  });
+  const builder = { select: () => builder, eq: () => builder, gt: () => builder, order: () => builder,
+    range: (start, end) => { reads++; return failure || start >= failureFrom ? { data: null, error: Error("TEST ONLY read failed") } : { data: records.slice(start, end + 1), error: null }; } };
+  const deals = compileModule(dealsPath, { "server-only": {}, react: { cache: fn => fn },
+    "./lifecycleDataCache": lifecycle, "./offerFreshness": freshness, "./pricing": pricing,
+    "./supabaseAdmin": { supabaseAdmin: { from: () => builder, rpc: async () => ({ data: [], error: null }) } } });
+  return { deals, entries, read: () => deals.getCachedDeals(), reads: () => reads,
+    at: value => { clock = NativeDate.parse(value); }, rows: value => { records = value; }, fail: value => { failure = value; }, failFrom: value => { failureFrom = value; } };
+}
+
+function renderCachedDeals(result) {
+  const page = compileModule(path.join(process.cwd(), "app/deals/page.tsx"), {
+    "next/link": { __esModule: true, default: ({ href, children, ...props }) => React.createElement("a", { href, ...props }, children) },
+    "../components/ComparisonProductVisuals": require("./test-helpers/comparison-product-visuals"),
+    "../components/CategoryViewAnalytics": { __esModule: true, default: () => null },
+    "../components/ComparisonTransparencyLinks": { __esModule: true, default: () => null },
+    "../lib/pricing": pricing, "../lib/dealsPriceIntelligence": { getCachedDeals: async () => result },
+  });
+  return { html: renderToStaticMarkup(React.createElement(page.DealsPageContent, { result })), schema: page.buildDealsStructuredData(result.rows) };
+}
+
+test("cached comparisons expire at request time with exact variant, price, count and raw summary reselection", async t => {
+  const expires = "2026-08-23T12:30:00Z";
+  const rows = [rawOffer(1, 1, 101, 1, { price: 10, last_checked_at: expires }), rawOffer(2, 1, 101, 2, { price: 20 }), rawOffer(3, 1, 101, 3, { price: 30 }),
+    rawOffer(4, 2, 201, 1, { last_checked_at: expires }), rawOffer(5, 2, 201, 2),
+    rawOffer(6, 3, 301, 1, { price: 12, last_checked_at: expires }), rawOffer(7, 3, 301, 2),
+    rawOffer(8, 3, 302, 1, { price: 40 }), rawOffer(9, 3, 302, 2, { price: 41 }),
+    rawOffer(10, 3, 301, 3), rawOffer(11, 3, 302, 3, { price: 42 })];
+  const f = cachedDealsFixture(t, rows);
+  const initial = await f.read();
+  assert.equal(initial.rows.length, 3); assert.equal(initial.rows.find(r => r.id === "3").variantId, "301");
+  assert.equal(initial.summary.qualifyingOffers, 11);
+  f.at("2026-08-24T12:30:00Z"); assert.equal((await f.read()).rows[0].bestOffer.id, "1");
+  f.at("2026-08-24T12:30:00.001Z");
+  const current = await f.read();
+  assert.equal(f.reads(), 1); assert.equal(current.rows.length, 2);
+  assert.equal(current.rows.find(r => r.id === "1").bestOffer.id, "2");
+  assert.equal(current.rows.find(r => r.id === "1").retailerCount, 2);
+  assert.equal(current.rows.find(r => r.id === "3").variantId, "302");
+  assert.equal(current.summary.qualifyingOffers, 7); assert.equal(current.summary.freshRetailers, 3);
+  const rendered = renderCachedDeals(current);
+  assert.equal(rendered.schema["@graph"].find(x => x["@type"] === "ItemList").numberOfItems, 2);
+  assert.doesNotMatch(rendered.html, /Product 2/);
+  assert.equal(rendered.html.includes("/go/1?"), false);
+  assert.match(rendered.html, /2 products, 7 qualifying offers and 3 retailers/);
+});
+
+test("cached source retains alternative offers from the same retailer and truthful best-offer check times", async t => {
+  const f = cachedDealsFixture(t, [rawOffer(1, 1, 101, 1, { price: 10, last_checked_at: "2026-08-23T12:10:00Z" }),
+    rawOffer(2, 1, 101, 1, { price: 15, last_checked_at: "2026-08-24T09:00:00Z" }), rawOffer(3, 1, 101, 2)]);
+  assert.equal((await f.read()).summary.qualifyingOffers, 3);
+  f.at("2026-08-24T12:11:00Z"); const result = await f.read();
+  assert.equal(result.rows[0].bestOffer.id, "2"); assert.equal(result.rows[0].retailerCount, 2);
+  assert.equal(result.rows[0].lastCheckedAt, "2026-08-24T11:00:00.000Z");
+  assert.match(renderCachedDeals(result).html, /Offer checked 2026-08-24T09:00:00Z/);
+});
+
+test("GBP28.76 versus GBP19.95 incident obeys bounded snapshot rollover in actual SSR HTML", async t => {
+  const first = rawOffer(41, 67, 739, 1, { price: 24.77, shipping_cost: 3.99 });
+  const second = rawOffer(1990, 67, 739, 2, { price: 24.99, shipping_cost: 4.99 });
+  const f = cachedDealsFixture(t, [first, second]);
+  assert.equal((await f.read()).rows[0].bestOffer.deliveredPrice.totalPrice, 28.76);
+  f.rows([first, second, rawOffer(4734, 67, 739, 3, { price: 19.95, shipping_cost: 0, last_checked_at: "2026-08-24T12:15:00Z" })]);
+  f.at("2026-08-24T12:59:59.999Z");
+  const previous = await f.read(); assert.equal(previous.rows[0].retailerCount, 2);
+  assert.equal(previous.rows[0].bestOffer.id, "41"); assert.equal(f.reads(), 1);
+  assert.match(renderCachedDeals(previous).html, /Comparisons refresh within an hour/);
+  f.at("2026-08-24T13:00:00Z"); const current = await f.read(); const rendered = renderCachedDeals(current);
+  assert.equal(f.reads(), 2); assert.equal(current.rows[0].bestOffer.id, "4734");
+  assert.equal(current.rows[0].bestOffer.deliveredPrice.totalPrice, 19.95);
+  assert.equal(current.rows[0].retailerCount, 3); assert.equal(current.summary.qualifyingOffers, 3);
+  assert.match(rendered.html, /19\.95/); assert.ok(rendered.html.includes("/go/4734?source=product_best_offer"));
+  assert.match(rendered.html, /3 recently checked retailers/);
+});
+
+test("rollover rejects stock, unknown delivery and invalid timestamps without caching partial failures", async t => {
+  const a = rawOffer(1, 1, 101, 1), b = rawOffer(2, 1, 101, 2);
+  const f = cachedDealsFixture(t, [a, b]); await f.read();
+  f.rows([{ ...a, in_stock: false }, b, rawOffer(3, 1, 101, 3, { shipping_cost: null }),
+    rawOffer(4, 1, 101, 4, { last_checked_at: "unknown" }), rawOffer(5, 1, 101, 5, { last_checked_at: null }),
+    rawOffer(6, 1, 101, 6, { last_checked_at: "2026-08-25T00:00:00Z" })]);
+  f.at("2026-08-24T13:00:00Z"); const empty = await f.read(); assert.equal(empty.rows.length, 0); assert.equal(empty.error, false);
+  assert.equal(empty.summary.qualifyingOffers, 0); assert.match(renderCachedDeals(empty).html, /No comparisons meet/);
+  f.at("2026-08-24T14:00:00Z"); f.fail(true);
+  await assert.rejects(f.read(), /temporarily unavailable/); const count = f.entries.size;
+  f.fail(false); f.rows([a, b]); assert.equal((await f.read()).rows.length, 1); assert.equal(f.entries.size, count + 1);
+  // A partial second page must be rejected too; no first-page snapshot survives.
+  f.at("2026-08-24T15:00:00Z"); f.rows(Array.from({ length: 1000 }, (_, i) => rawOffer(i + 100, 1, 101, i % 2 + 1)));
+  f.failFrom(1000); const beforePartial = f.entries.size;
+  await assert.rejects(f.read(), /temporarily unavailable/); assert.equal(f.entries.size, beforePartial);
+  f.failFrom(Infinity); f.rows([a, b]); assert.equal((await f.read()).rows.length, 1);
+  f.at("2026-08-24T16:00:00Z");
+  f.rows([{ ...a, price: 10, shipping_cost: 20 }, { ...b, price: 19, shipping_cost: 0 }]);
+  const delivery = await f.read();
+  assert.equal(delivery.rows[0].bestOffer.id, "2");
+  assert.equal(delivery.rows[0].bestOffer.deliveredPrice.totalPrice, 19);
+  f.at("2026-08-24T17:00:00Z");
+  // Oversized successful source reads fail closed before Next can silently
+  // reject cache storage and turn every healthy visitor into a catalogue read.
+  f.rows([rawOffer(1, 1, 101, 1, { product: { ...a.product, name: "x".repeat(2000000) } }), b]);
+  await assert.rejects(f.read(), /temporarily unavailable/);
 });

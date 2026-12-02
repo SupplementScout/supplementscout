@@ -69,19 +69,29 @@ function fixture(count = 120, category = 'Pre Workout', variantsPerProduct = 3) 
     data.candidates.forEach((c, i) => c.id = i + 1);
     return { ...data, retailerProducts, offers, history };
 }
+// Profile only: estimate one deserialized cache entry from 32 live copies.
+// This excludes the source wire and does not run in timed rendering batches.
+function cacheHeapBytes(text) {
+    if (!global.gc) return null;
+    global.gc();
+    const before = process.memoryUsage().heapUsed;
+    const copies = Array.from({ length: 32 }, () => JSON.parse(text));
+    global.gc();
+    return Math.max(0, process.memoryUsage().heapUsed - before) / copies.length;
+}
 function loadPage(data, route, { ref = null, profile = false, warmHub = true } = {}) {
     const modules = new Map(), hubs = new Map(), wires = new Map(), requestMemo = new Map(), calls = [];
     const clientTypes = new Map(), boundaryProps = [];
     const counters = { numberFormat: 0, dateTimeFormat: 0, currencyCalls: 0 };
     function database() {
         return { from(table) {
-                assert.ok(['products', 'offers', 'product_variants', 'retailer_products', 'nutrition_candidates', 'price_history'].includes(table));
+                assert.ok(['products', 'offers', 'product_variants', 'retailer_products', 'nutrition_candidates', 'price_history', 'retailers'].includes(table));
                 const shape = { table }, conditions = [];
                 let page = null, order = null, single = false;
-                const b = { select: (columns, options) => { shape.select = [columns, options]; return b; }, eq: (k, v) => { conditions.push(['eq', k, v]); return b; }, is: (k, v) => { conditions.push(['eq', k, v]); return b; }, or: expression => { conditions.push(['or', null, expression]); return b; }, in: (k, v) => { conditions.push(['in', k, v]); return b; }, lte: (k, v) => { conditions.push(['lte', k, v]); return b; }, limit: n => { page = [0, n - 1]; return b; }, ilike: (k, v) => { conditions.push(['ilike', k, v]); return b; }, order: (k, v) => { order = [k, v]; return b; }, range: (a, z) => { page = [a, z]; return b; }, maybeSingle: () => { single = true; return b; }, then(resolve, reject) {
+                const b = { select: (columns, options) => { shape.select = [columns, options]; return b; }, eq: (k, v) => { conditions.push(['eq', k, v]); return b; }, is: (k, v) => { conditions.push(['eq', k, v]); return b; }, or: expression => { conditions.push(['or', null, expression]); return b; }, in: (k, v) => { conditions.push(['in', k, v]); return b; }, lte: (k, v) => { conditions.push(['lte', k, v]); return b; }, gt: (k, v) => { conditions.push(['gt', k, v]); return b; }, gte: (k, v) => { conditions.push(['gte', k, v]); return b; }, not: (k, op, v) => { assert.equal(op, 'is'); assert.equal(v, null); conditions.push(['not-null', k, v]); return b; }, limit: n => { page = [0, n - 1]; return b; }, ilike: (k, v) => { conditions.push(['ilike', k, v]); return b; }, order: (k, v) => { order = [k, v]; return b; }, range: (a, z) => { page = [a, z]; return b; }, maybeSingle: () => { single = true; return b; }, then(resolve, reject) {
                         const key = JSON.stringify({ shape, conditions, page, order, single });
                         if (!wires.has(key)) {
-                            let rows = ({ products: data.products, offers: data.offers, product_variants: data.variants, retailer_products: data.retailerProducts, nutrition_candidates: data.candidates, price_history: data.history })[table];
+                            let rows = ({ products: data.products, offers: data.offers, product_variants: data.variants, retailer_products: data.retailerProducts, nutrition_candidates: data.candidates, price_history: data.history, retailers: data.retailers || [...new Map(data.offers.map(row => [String(row.retailer.id), row.retailer])).values()] })[table];
                             for (const [op, k, v] of conditions) {
                                 if (op === 'or') {
                                     // The vegan loader's existing contains predicates; no network reads.
@@ -98,11 +108,12 @@ function loadPage(data, route, { ref = null, profile = false, warmHub = true } =
                                     rows = rows.map(row => ({ ...row, retailer_products: (row.retailer_products || []).filter(mapping => ids.has(String(mapping.id))) }));
                                     continue;
                                 }
-                                rows = rows.filter(r => op === 'in' ? ids.has(String(r[k])) : op === 'lte' ? String(r[k]) <= String(v) : op === 'ilike' ? String(r[k]).toLowerCase() === String(v).toLowerCase() : v === null ? r[k] === null : String(r[k]) === String(v));
+                                rows = rows.filter(r => op === 'in' ? ids.has(String(r[k])) : op === 'lte' ? String(r[k]) <= String(v) : op === 'gt' ? Number(r[k]) > Number(v) : op === 'gte' ? String(r[k]) >= String(v) : op === 'not-null' ? r[k] != null : op === 'ilike' ? String(r[k]).toLowerCase() === String(v).toLowerCase() : v === null ? r[k] === null : String(r[k]) === String(v));
                             }
                             const count = rows.length;
                             if (order)
                                 rows = [...rows].sort((a, b) => typeof a[order[0]] === 'number' ? a[order[0]] - b[order[0]] : String(a[order[0]]).localeCompare(String(b[order[0]])));
+                            if (order && order[1]?.ascending === false) rows.reverse();
                             rows = page ? rows.slice(page[0], page[1] + 1) : rows.slice(0, 1000);
                             rows = rows.map(row => projectRow(row, shape.select[0], table));
                             const text = JSON.stringify(single ? rows[0] || null : rows);
@@ -135,7 +146,7 @@ function loadPage(data, route, { ref = null, profile = false, warmHub = true } =
         modules.set(file, mod);
         const native = mod.require.bind(mod);
         mod.require = request => {
-            if (request === 'server-only')
+            if (request === 'server-only' || request.endsWith('.css'))
                 return {};
             if (request === 'react')
                 return { ...React, cache };
@@ -155,8 +166,13 @@ function loadPage(data, route, { ref = null, profile = false, warmHub = true } =
             if (request === 'next/navigation')
                 return { notFound: () => { throw Error('NOT_FOUND'); }, redirect: u => { throw Error('REDIRECT ' + u); }, permanentRedirect: u => { throw Error('REDIRECT ' + u); }, usePathname: () => route, useSearchParams: () => new URLSearchParams(), useRouter: () => ({}) };
             if (request === 'next/cache')
-                return { unstable_cache: (fn, parts) => (...a) => { const k = JSON.stringify([parts, a]); if (!hubs.has(k))
-                        hubs.set(k, fn(...a)); return hubs.get(k); } };
+                return { unstable_cache: (fn, parts) => (...a) => {
+                    const k = JSON.stringify([parts, a]);
+                    if (!hubs.has(k)) hubs.set(k, Promise.resolve().then(() => fn(...a)).then(value => JSON.stringify(value))
+                        .catch(error => { hubs.delete(k); throw error; }));
+                    // Model Next's serialized cache body, including hit decoding.
+                    return hubs.get(k).then(text => JSON.parse(text));
+                } };
             if (request.startsWith('.'))
                 for (const ext of ['.ts', '.tsx']) {
                     const p = path.resolve(path.dirname(file), request + ext);
@@ -182,7 +198,7 @@ function loadPage(data, route, { ref = null, profile = false, warmHub = true } =
         return mod.exports;
     }
     const page = compile(path.join(ROOT, 'app', route, 'page.tsx'));
-    return { calls, counters, async run(params = {}) {
+    return { calls, counters, async cacheSizes() { return Promise.all([...hubs.entries()].map(async ([key, value]) => ({ key, bytes: Buffer.byteLength(await value), retainedHeapBytes: cacheHeapBytes(await value) }))); }, async run(params = {}) {
             calls.length = 0;
             boundaryProps.length = 0;
             Object.keys(counters).forEach(k => counters[k] = 0);
@@ -191,7 +207,7 @@ function loadPage(data, route, { ref = null, profile = false, warmHub = true } =
             if (!warmHub)
                 hubs.clear();
             const args = route === 'product/[id]' ? { params: Promise.resolve({ id: data.products[4].slug }), searchParams: Promise.resolve(params) } : { searchParams: Promise.resolve(params) };
-            const metadata = await page.generateMetadata(args);
+            const metadata = page.generateMetadata ? await page.generateMetadata(args) : page.metadata || {};
             const start = performance.now();
             const tree = await page.default(args);
             const resolvedMs = performance.now() - start;
@@ -204,7 +220,7 @@ const median = xs => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
 // Keep revisions in separate V8 heaps: one revision's transient Intl objects
 // must not make the next revision pay for their garbage collection.
 function worker() {
-    const child = fork(__filename, ['--worker'], { cwd: ROOT, env: require('./quality-gate').sanitizedEnvironment('production'), stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
+    const child = fork(__filename, ['--worker'], { cwd: ROOT, env: require('./quality-gate').sanitizedEnvironment('production'), execArgv: ['--expose-gc'], stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
     let pending = null, diagnostic = '';
     child.stderr.on('data', chunk => { diagnostic += chunk.toString(); });
     child.on('message', message => { const p = pending; pending = null; if (message.error)
@@ -222,12 +238,12 @@ function worker() {
     return { request: message => new Promise((resolve, reject) => { assert.equal(pending, null); pending = { resolve, reject }; child.send(message); }), close: () => child.kill() };
 }
 async function compare(data, route, opts = {}, samples = 15, ref = BASELINE) {
-    const { params = {}, ...loadOptions } = opts;
+    const { params = {}, expectedHtmlChange = false, ...loadOptions } = opts;
     const workers = { before: worker(), after: worker() };
     try {
         const first = await workers.before.request({ command: 'init', data, route, params, options: { ...loadOptions, ref } });
         const second = await workers.after.request({ command: 'init', data, route, params, options: loadOptions });
-        for (const key of ['metadata', 'html', 'boundaryProps', 'calls'])
+        for (const key of ['metadata', ...expectedHtmlChange ? [] : ['html'], 'boundaryProps', 'calls'])
             assert.deepEqual(first[key], second[key], key + ' parity');
         for (const w of Object.values(workers))
             await w.request({ command: 'warm', minimumMs: 1000 });
@@ -240,7 +256,7 @@ async function compare(data, route, opts = {}, samples = 15, ref = BASELINE) {
         const profiles = {};
         for (const [name, w] of Object.entries(workers))
             profiles[name] = await w.request({ command: 'profile' });
-        return { route, products: data.products.length, offers: data.offers.length, warmHub: opts.warmHub !== false, params, parity: 'PASS', htmlBytes: Buffer.byteLength(first.html), clientPropJsonBytes: Buffer.byteLength(JSON.stringify(first.boundaryProps)), initialQueries: first.calls, loops, median: Object.fromEntries(Object.entries(timings).map(([k, v]) => [k, { cpuMs: median(v.map(x => x.cpuMs)), wallMs: median(v.map(x => x.wallMs)) }])), profiles, timings };
+        return { route, products: data.products.length, offers: data.offers.length, warmHub: opts.warmHub !== false, params, parity: expectedHtmlChange ? 'NON_HTML_PASS_EXPECTED_HTML_CHANGE' : 'PASS', afterHtmlBytes: Buffer.byteLength(second.html), htmlBytes: Buffer.byteLength(first.html), clientPropJsonBytes: Buffer.byteLength(JSON.stringify(first.boundaryProps)), initialQueries: first.calls, loops, median: Object.fromEntries(Object.entries(timings).map(([k, v]) => [k, { cpuMs: median(v.map(x => x.cpuMs)), wallMs: median(v.map(x => x.wallMs)) }])), profiles, timings };
     }
     finally {
         for (const w of Object.values(workers))
@@ -263,7 +279,7 @@ if (require.main === module && process.argv[2] === '--worker') {
                 const measured = loadPage(fixtureData, route, { ...options, profile: true });
                 await measured.run(params);
                 const measuredResult = await measured.run(params);
-                result = { ...measured.counters, resolvedMs: measuredResult.resolvedMs, renderMs: measuredResult.renderMs, queries: measured.calls.map(({ table, rows, bytes }) => ({ table, rows, bytes })) };
+                result = { ...measured.counters, cacheEntries: await measured.cacheSizes(), heapUsedBytes: process.memoryUsage().heapUsed, resolvedMs: measuredResult.resolvedMs, renderMs: measuredResult.renderMs, queries: measured.calls.map(({ table, rows, bytes }) => ({ table, rows, bytes })) };
             }
             else {
                 const start = performance.now(), cpu = process.cpuUsage();
