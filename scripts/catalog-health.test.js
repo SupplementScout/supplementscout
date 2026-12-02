@@ -179,6 +179,11 @@ const {
   normalizeCatalogHealthFilters,
 } = require(path.join(process.cwd(), "app", "admin", "lib", "catalogHealth.ts"));
 const {
+  commercialFreshnessResult,
+  retailerScheduleLiveness,
+  applyOperationalSignals,
+  databaseEvidence: watchdogDatabaseEvidence,
+  OFFER_FRESHNESS_SQL,
   activeRetailerProfiles,
   applyMonitoredBacklog,
   artifactBelongsToProfile,
@@ -251,6 +256,244 @@ function watchdogJob(profile, conclusions, name = "retailer-job", id = 1, jobCon
     ].filter(([stepName]) => stepName).map(([stepName, conclusion]) => ({ name: stepName, conclusion, completed_at: "2026-09-01T00:10:00Z" })),
   };
 }
+
+// Synthetic commercial rows, never reconstructed historical measurements.
+function commercialWatchdogFixture(ageHours = 26) {
+  const config = loadWatchdogConfig(), profile = config.retailers.find(row => row.id === 8);
+  const now = new Date("2026-12-02T12:00:00Z"), completed_at = new Date(now.getTime() - ageHours * 3600000).toISOString();
+  const evidence = { completed_at, run_id: "900001", head_sha: "a".repeat(40) };
+  const stages = { capture: evidence, apply: evidence, db_postflight: evidence, idempotency: evidence };
+  const attempt = { run_id: evidence.run_id, event: "schedule", created_at: completed_at, result: "COMPLETE_SUCCESS", stages };
+  const database = { retailer_id: "8", offer_count: 1, offers_older_than_48h: 0, older_offer_ids: [],
+    commercial_candidate_count: 1, commercial_delivery_unknown_count: 0, commercial_fresh_count: 0,
+    commercial_expiring_count: 0, commercial_expired_count: 1, commercial_unverified_count: 0,
+    commercial_unavailable_offer_ids: ["900001"], commercial_observed_at: now.toISOString() };
+  const contract = { result: "PASS", approved_mapping_count: 1, executable_plan_count: 1, executed_plan_count: 1,
+    review_row_count: 0, blocked_row_count: 0, review_offer_ids: [] };
+  config.retailers = [profile]; config.platform_checks = [];
+  return { config, profile, now, stages, attempt, database, contract };
+}
+
+test("commercial expiry between public24 and legacy48 must fail the actual watchdog run", async () => {
+  const f = commercialWatchdogFixture(), output = path.join(process.cwd(), "tmp", `watchdog-commercial-${process.pid}.json`);
+  const report = await runWatchdog({ output }, { config: f.config, now: f.now,
+    env: { GITHUB_REPOSITORY: "owner/repo", GITHUB_TOKEN: "synthetic" },
+    databaseEvidence: async () => new Map([["8", f.database]]),
+    runStages: async () => ({ stages: f.stages, applyRunId: "900001", latestAttempt: f.attempt,
+      lastCompleteSuccess: f.attempt, latestOrdinaryAttempt: f.attempt, lastCompleteOrdinarySuccess: f.attempt,
+      latestListedOrdinaryRun: f.attempt, historyTruncated: false }),
+    contractFromArtifacts: async () => f.contract,
+  });
+  fs.rmSync(output, { force: true });
+  assert.equal(report.retailers[0].result, "FAIL");
+  assert.ok(report.retailers[0].failures.includes("COMMERCIAL_OFFERS_UNAVAILABLE"));
+  assert.equal(report.database_writes, 0);
+});
+
+function commercialEvaluation(f) {
+  const stages = { ...f.stages, latest_ordinary_attempt: f.attempt, last_complete_ordinary_success: f.attempt,
+    latest_listed_ordinary_run: f.attempt, history_truncated: false };
+  return applyMonitoredBacklog(evaluateRetailer({ profile: f.profile, stages, contract: f.contract, database: f.database }, f.now, 48), f.config.monitored_backlog.retailers["8"]);
+}
+
+test("commercial freshness separates current, warning, expired, unknown delivery and unavailable evidence", async t => {
+  const cases = [
+    ["healthy fresh", { fresh: 1 }, "PASS", []],
+    ["approaching expiry", { fresh: 1, expiring: 1 }, "PASS", ["COMMERCIAL_EXPIRY_APPROACHING"]],
+    ["expired before legacy48", { expired: 1 }, "FAIL", []],
+    ["unknown checked time", { unverified: 1 }, "FAIL", []],
+    ["unknown delivery", { delivery_unknown: 1 }, "FAIL", []],
+  ];
+  for (const [name, counts, expected, warnings] of cases) await t.test(name, () => {
+    const f = commercialWatchdogFixture(2);
+    for (const key of ["fresh", "expiring", "expired", "unverified", "delivery_unknown"]) f.database[`commercial_${key}_count`] = counts[key] || 0;
+    f.database.commercial_unavailable_offer_ids = counts.expired || counts.unverified ? ["900001"] : [];
+    const legacy = commercialEvaluation(f), result = commercialFreshnessResult(legacy, f.config.commercial_freshness, f.now);
+    assert.equal(result.result, expected); assert.deepEqual(result.warnings, warnings);
+    assert.equal(result.counts.fresh, counts.fresh || 0);
+    assert.equal(result.hours_since_confirmed_execution, 2);
+    assert.equal(result.scope, "ACTIVE_COMMERCIAL_CANDIDATES_NOT_COMPARISON_COVERAGE");
+    const combined = applyOperationalSignals(legacy, f.profile, f.config, f.now);
+    assert.equal(combined.legacy_integrity_result, "PASS");
+    assert.equal(combined.result, expected);
+  });
+  for (const mutate of [
+    d => { delete d.commercial_fresh_count; }, d => { d.commercial_expiring_count = null; },
+    d => { d.commercial_candidate_count = 2; }, d => { d.commercial_expiring_count = 2; },
+    d => { d.commercial_unavailable_offer_ids = []; }, d => { d.commercial_unavailable_offer_ids.push("900001"); },
+    d => { d.commercial_observed_at = "unknown"; }, d => { d.older_offer_ids = ["900001"]; },
+  ]) await t.test(`incomplete aggregate ${mutate}`, () => {
+    const f = commercialWatchdogFixture(); mutate(f.database);
+    assert.deepEqual(commercialFreshnessResult(commercialEvaluation(f), f.config.commercial_freshness, f.now).failures, ["COMMERCIAL_FRESHNESS_EVIDENCE_MISSING"]);
+  });
+  const f = commercialWatchdogFixture(), legacy = commercialEvaluation(f); legacy.database = null;
+  assert.equal(commercialFreshnessResult(legacy, f.config.commercial_freshness, f.now).result, "FAIL");
+  legacy.database = f.database; legacy.stages = {}; legacy.contract = null; legacy.evidence_correlation = "INCOMPLETE_CORE";
+  assert.equal(commercialFreshnessResult(legacy, f.config.commercial_freshness, f.now).result, "FAIL");
+});
+
+test("legacy and published review cohorts stay visibly unavailable without concealing new expiry", () => {
+  const f = commercialWatchdogFixture();
+  Object.assign(f.config.monitored_backlog.retailers["8"], { maximum_offers_older_than_48h: 1,
+    allowed_stale_offer_ids: ["900001"], allowed_failure_codes: ["DATABASE_OFFERS_OLDER_THAN_48H"] });
+  f.database.offers_older_than_48h = 1; f.database.older_offer_ids = ["900001"];
+  const monitored = commercialFreshnessResult(commercialEvaluation(f), f.config.commercial_freshness, f.now, f.config.monitored_backlog.retailers["8"]);
+  assert.equal(monitored.result, "PASS_WITH_MONITORED_BACKLOG");
+  assert.equal(monitored.counts.fresh, 0); assert.equal(monitored.counts.expired, 1);
+  assert.equal(monitored.legacy_monitored_unavailable_count, 1); assert.deepEqual(monitored.warnings, []);
+  f.database.offer_count = f.database.commercial_candidate_count = f.database.commercial_expired_count = 2;
+  f.database.commercial_unavailable_offer_ids.push("900002");
+  const growth = commercialFreshnessResult(commercialEvaluation(f), f.config.commercial_freshness, f.now, f.config.monitored_backlog.retailers["8"]);
+  assert.equal(growth.result, "FAIL"); assert.equal(growth.unmonitored_unavailable_count, 1);
+  delete f.config.monitored_backlog.retailers["8"].allowed_stale_offer_ids;
+  f.config.monitored_backlog.retailers["8"].maximum_offers_older_than_48h = 3;
+  f.database.offers_older_than_48h = 2; f.database.older_offer_ids = ["900001", "900002"];
+  assert.equal(commercialEvaluation(f).result, "PASS_WITH_MONITORED_BACKLOG");
+  assert.equal(commercialFreshnessResult(commercialEvaluation(f), f.config.commercial_freshness, f.now, f.config.monitored_backlog.retailers["8"]).result, "FAIL");
+
+  const held = commercialWatchdogFixture();
+  Object.assign(held.contract, { executable_plan_count: 0, executed_plan_count: 0, review_row_count: 1, review_offer_ids: ["900001"] });
+  Object.assign(held.config.monitored_backlog.retailers["8"], { maximum_review_row_count: 1, allowed_review_offer_ids: ["900001"] });
+  held.attempt.review_publication = { run_id: held.attempt.run_id, conclusion: "success" };
+  const reviewed = commercialFreshnessResult(commercialEvaluation(held), held.config.commercial_freshness, held.now);
+  assert.equal(reviewed.result, "PASS_WITH_MONITORED_BACKLOG"); assert.equal(reviewed.review_backed_unavailable_count, 1);
+  assert.equal(reviewed.counts.fresh, 0);
+  held.attempt.review_publication.conclusion = "failure";
+  assert.equal(commercialFreshnessResult(commercialEvaluation(held), held.config.commercial_freshness, held.now).result, "FAIL");
+});
+
+test("retailer liveness reports observed creation gaps and never assigns an intended cron occurrence", async t => {
+  for (const [hours, expected] of [[1, "HEALTHY"], [24, "HEALTHY"], [24.01, "DELAYED"], [33, "DELAYED"], [33.01, "BROKEN"]]) await t.test(`${hours} hours`, () => {
+    const f = commercialWatchdogFixture(hours), e = commercialEvaluation(f);
+    const r = retailerScheduleLiveness(f.profile, e.stages, f.config.retailer_schedule_liveness, f.now);
+    assert.equal(r.status, expected); assert.ok(Math.abs(r.age_minutes - hours * 60) < 1e-8);
+    assert.match(r.observation, /NOT_INTENDED_CRON_OCCURRENCE/);
+    assert.equal(r.intended_cron_occurrence, undefined);
+  });
+  const f = commercialWatchdogFixture(), e = commercialEvaluation(f);
+  e.stages.latest_ordinary_attempt = e.stages.latest_listed_ordinary_run = null;
+  assert.equal(retailerScheduleLiveness(f.profile, e.stages, f.config.retailer_schedule_liveness, f.now).status, "BROKEN");
+  for (const mutate of [
+    s => { s.history_truncated = true; }, s => { delete s.latest_listed_ordinary_run; },
+    s => { s.latest_listed_ordinary_run = { ...s.latest_listed_ordinary_run, created_at: "2027-01-01T00:00:00Z" }; },
+  ]) { const f = commercialWatchdogFixture(), e = commercialEvaluation(f); mutate(e.stages);
+    assert.equal(retailerScheduleLiveness(f.profile, e.stages, f.config.retailer_schedule_liveness, f.now).status, "UNKNOWN"); }
+  const queued = commercialEvaluation(f).stages;
+  queued.latest_listed_ordinary_run = { run_id: "900002", event: "schedule", created_at: "2026-12-02T11:59:00Z", run_status: "queued" };
+  const delivered = retailerScheduleLiveness(f.profile, queued, f.config.retailer_schedule_liveness, f.now);
+  assert.equal(delivered.status, "HEALTHY"); assert.equal(delivered.last_observed_execution_result, "queued");
+  assert.equal(retailerScheduleLiveness({ ...f.profile, job_name: "shared-job" }, queued, f.config.retailer_schedule_liveness, f.now).status, "UNKNOWN");
+  assert.equal(retailerScheduleLiveness({ ...f.profile, workflow: null }, queued, f.config.retailer_schedule_liveness, f.now), null);
+});
+
+test("manual recovery restores commercial freshness without manufacturing scheduled recovery", () => {
+  const f = commercialWatchdogFixture(1), e = commercialEvaluation(f);
+  Object.assign(f.database, { commercial_fresh_count: 1, commercial_expired_count: 0, commercial_unavailable_offer_ids: [] });
+  e.database = f.database;
+  e.stages.latest_ordinary_attempt = e.stages.latest_listed_ordinary_run = null;
+  const r = applyOperationalSignals(e, f.profile, f.config, f.now);
+  assert.equal(r.legacy_integrity_result, "PASS"); assert.equal(r.commercial_freshness.result, "PASS");
+  assert.equal(r.schedule_liveness.status, "BROKEN"); assert.equal(r.result, "FAIL");
+  const healthyDelivery = commercialEvaluation(f);
+  healthyDelivery.stages.latest_ordinary_attempt = { ...f.attempt, result: "FAILED_OR_INCOMPLETE" };
+  const failedExecution = applyOperationalSignals({ ...healthyDelivery, result: "FAIL", failures: ["LATEST_ORDINARY_ATTEMPT_INCOMPLETE"] }, f.profile, f.config, f.now);
+  assert.equal(failedExecution.schedule_liveness.status, "HEALTHY");
+  assert.equal(failedExecution.legacy_integrity_result, "FAIL");
+});
+
+test("the single aggregate reuses public boundaries in a strictly read-only role session", async () => {
+  const f = commercialWatchdogFixture(), calls = [];
+  class FakeClient {
+    async connect() {} async end() {}
+    async query(sql, params) { calls.push({ sql, params });
+      if (sql.startsWith("select session_user")) return { rows: [{ session_user: "supplementscout_production_validator_login", current_user: "retailer_catalogue_production_validator", transaction_read_only: "on" }] };
+      return { rows: sql === OFFER_FRESHNESS_SQL ? [f.database] : [] };
+    }
+  }
+  // Synthetic host and FakeClient: TLS configuration is real, no connection is made.
+  await watchdogDatabaseEvidence(f.config, { AUTOMATION_WATCHDOG_VALIDATOR_DATABASE_URL: "postgresql://fixture@db.aaaaaaaaaaaaaaaaaaaa.supabase.co:5432/synthetic" }, { Client: FakeClient });
+  const aggregate = calls.filter(call => call.sql === OFFER_FRESHNESS_SQL);
+  const policy = require("../app/lib/offerFreshness.ts");
+  assert.equal(aggregate.length, 1); assert.deepEqual(aggregate[0].params, [["8"], policy.MAXIMUM_CURRENT_OFFER_AGE_HOURS, 9]);
+  assert.equal(calls.length, 5); // Existing read-only transaction/role proof plus one data aggregate.
+  assert.equal(calls[0].sql, "begin read only"); assert.ok(calls.some(call => call.sql === "set local role retailer_catalogue_production_validator"));
+  assert.ok(calls.every(call => !/\b(insert|update|delete|alter|create|drop|truncate)\b/i.test(call.sql)));
+  assert.match(OFFER_FRESHNESS_SQL, /interval '48 hours'/); assert.doesNotMatch(OFFER_FRESHNESS_SQL, /interval '24 hours'/);
+  assert.match(OFFER_FRESHNESS_SQL, /last_checked_at>=now\(\)-\$2/); assert.match(OFFER_FRESHNESS_SQL, /last_checked_at<now\(\)-\$2/);
+  assert.match(OFFER_FRESHNESS_SQL, /last_checked_at<=now\(\)-\(\$2::integer-\$3::integer\)/);
+  for (const age of [23, 23 + 1 / 3600000, 24, 24 + 1 / 3600000]) {
+    assert.equal(policy.isOfferFresh(new Date(f.now.getTime() - age * 3600000).toISOString(), f.now), age <= policy.MAXIMUM_CURRENT_OFFER_AGE_HOURS);
+  }
+});
+
+test("shared profile selection and cached history keep successful siblings separate from capture failure", async () => {
+  const config = loadWatchdogConfig(), profiles = [16, 15].map(id => config.retailers.find(p => p.id === id));
+  const now = new Date("2026-12-02T06:00:00Z"), run = { ...watchdogRun(900001, { conclusion: "failure", createdAt: "2026-12-02T05:49:26Z" }), head_sha: "a".repeat(40) };
+  const jobs = profiles.map((p, index) => watchdogJob(p, index ? { capture: "success", apply: "success", db_postflight: "success", idempotency: "success" } : { capture: "failure", apply: "skipped", db_postflight: "skipped", idempotency: "skipped" }, p.job_name));
+  const cache = new Map(), calls = [];
+  const fetchJson = async url => { calls.push(url); return url.includes("/jobs?") ? { jobs } : { workflow_runs: [run] }; };
+  const results = [];
+  for (const p of profiles) {
+    const r = await runStages(p, "owner/repo", "synthetic", { workflowHistoryCache: cache, historySnapshotKey: "shared-test", historyFreshnessCutoff: "2026-11-30T06:00:00Z", fetchJson });
+    results.push(r);
+    const live = retailerScheduleLiveness(p, { latest_ordinary_attempt: r.latestOrdinaryAttempt, latest_listed_ordinary_run: r.latestListedOrdinaryRun, history_truncated: r.historyTruncated }, config.retailer_schedule_liveness, now);
+    assert.equal(live.status, "HEALTHY");
+  }
+  assert.equal(results[0].latestOrdinaryAttempt.result, "FAILED_OR_INCOMPLETE");
+  assert.equal(results[1].latestOrdinaryAttempt.result, "COMPLETE_SUCCESS");
+  assert.equal(calls.length, 3); // One cached listing, freshness anchor and jobs response.
+});
+
+test("retailer daily liveness configuration follows existing disjoint workflow selections", () => {
+  const config = loadWatchdogConfig(), yaml = require("js-yaml");
+  for (const p of activeRetailerProfiles(config).filter(p => p.workflow)) {
+    const source = fs.readFileSync(path.join(process.cwd(), ".github/workflows", p.workflow), "utf8"), workflow = yaml.load(source);
+    const crons = p.job_name ? [scheduledJobCron(source, p.job_name)] : workflow.on.schedule.map(row => row.cron);
+    assert.equal(crons.length, 1); assert.match(crons[0], /^\d+ \d+ \* \* \*$/);
+  }
+  assert.equal(config.retailer_schedule_liveness.cadence_minutes, 24 * 60);
+  assert.equal(config.commercial_freshness.warning_horizon_hours, 6 + 1 + 2);
+});
+
+test("expected shared skips do not reset another profile schedule clock across midnight", async () => {
+  const config = loadWatchdogConfig(), p = config.retailers.find(p => p.id === 16), sibling = config.retailers.find(p => p.id === 9);
+  const source = fs.readFileSync(path.join(process.cwd(), ".github/workflows/fit-house-offer-refresh.yml"), "utf8");
+  const recent = { ...watchdogRun(900002, { createdAt: "2026-12-02T00:01:00Z" }), head_sha: "a".repeat(40) };
+  const selected = { ...watchdogRun(900001, { createdAt: "2026-12-01T00:01:00Z" }), head_sha: recent.head_sha };
+  const success = { capture: "success", apply: "success", db_postflight: "success", idempotency: "success" };
+  const result = await runStages(p, "owner/repo", "synthetic", { workflowHistoryCache: new Map(), historySnapshotKey: "expected-skip-test", historyFreshnessCutoff: "2026-11-30T00:00:00Z", fetchJson: async url => {
+    if (url.includes("/contents/")) return { encoding: "base64", size: Buffer.byteLength(source), content: Buffer.from(source).toString("base64"), sha: "synthetic-blob" };
+    if (url.includes("/runs/900002/jobs")) return { jobs: [watchdogJob(sibling, success, sibling.job_name), { id: 3, name: p.job_name, conclusion: "skipped", steps: [] }] };
+    if (url.includes("/runs/900001/jobs")) return { jobs: [watchdogJob(p, success, p.job_name)] };
+    return { workflow_runs: url.includes("per_page=1&") ? [recent] : [recent, selected] };
+  } });
+  assert.equal(result.latestListedOrdinaryRun.run_id, "900001");
+  assert.equal(result.unmatchedRecentRuns[0].profile_selection.selection, "EXPECTED_SKIP");
+  const live = retailerScheduleLiveness(p, { latest_ordinary_attempt: result.latestOrdinaryAttempt, latest_listed_ordinary_run: result.latestListedOrdinaryRun, history_truncated: false }, config.retailer_schedule_liveness, new Date("2026-12-02T00:05:00Z"));
+  assert.equal(live.status, "DELAYED"); assert.equal(live.last_scheduled_run_id, "900001");
+  assert.equal(live.intended_cron_occurrence, undefined);
+  const pendingJob = { id: 4, name: p.job_name, status: "queued", conclusion: null, steps: [] };
+  const pending = workflowAttempt(p, recent, [pendingJob]);
+  assert.equal(pending.profile_selection_confirmed, false);
+  assert.equal(retailerScheduleLiveness(p, { latest_ordinary_attempt: pending, latest_listed_ordinary_run: workflowRunSummary(recent), history_truncated: false }, config.retailer_schedule_liveness, new Date("2026-12-02T00:05:00Z")).status, "UNKNOWN");
+});
+
+test("public policy loads in the real Node runtime without a test TypeScript loader", () => {
+  const { execFileSync } = require("node:child_process");
+  const result = execFileSync(process.execPath, ["-e", 'require("./scripts/automation-reliability-watchdog").loadConfig();process.stdout.write(String(require("./app/lib/offerFreshness.ts").MAXIMUM_CURRENT_OFFER_AGE_HOURS));'], { cwd: process.cwd(), encoding: "utf8" });
+  assert.equal(result, "24");
+});
+
+test("watchdog summary retains existing status consumers and exposes three independent signals", () => {
+  const source = fs.readFileSync(path.join(process.cwd(), ".github/workflows/automation-reliability-watchdog.yml"), "utf8");
+  const workflow = require("js-yaml").load(source);
+  assert.deepEqual(workflow.on.schedule, [{ cron: "11 */6 * * *" }]);
+  assert.deepEqual(workflow.permissions, { actions: "read", contents: "read" });
+  assert.equal(workflow.jobs.watchdog.environment, "production-readonly");
+  const summary = workflow.jobs.watchdog.steps.find(s => s.name === "Publish watchdog summary").run;
+  for (const field of ["monitor_status", "commercial_freshness", "schedule_liveness", "legacy_integrity_result"]) assert.ok(summary.includes(field));
+  assert.deepEqual([watchdogExitCode("SUCCESS"), watchdogExitCode("WAITING_FOR_DECISION"), watchdogExitCode("FAILED_SYSTEM")], [0, 0, 1]);
+});
 
 test("watchdog isolates artifacts for jobs sharing one workflow", () => {
   assert.equal(

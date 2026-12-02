@@ -1,5 +1,33 @@
 # Retailer Automation Consolidation Execution Plan
 
+**2 December 2026 Watchdog commercial freshness / observed schedule liveness — Draft:**
+Owner authorizes one offline extension from main
+`a76a397ec7b5af5e669a7c4451380a1d8e12ce77`; PR586–589 code releases are verified.
+Preflight found no duplicate open repair or newer watchdog run. Reuse retained
+run46792305409/artifact15560554537 (JSON SHA256
+`081aa9ce52fcba1e2257b42b351f8874c363be5b78a9ac6573406895a49f1c0d`).
+It records FAILED_SYSTEM,14 retailers/five failures and worker schedule age315min,
+but no24h commercial distribution. No historical distribution is reconstructed.
+
+The existing single SQL aggregate adds bounded stock/price/delivery/time candidate
+metrics; public24h comes directly from the existing public policy module. No new
+23h business rule or comparison query. Warning horizon9h budgets a six-hour
+watchdog interval, the existing hourly homepage margin and about two hours for
+monitor/refresh execution. Daily profile creation gaps use24h/33h liveness bands,
+not assumed intended cron occurrences. Actual per-job execution, manual recovery,
+unknown selection/history, disjoint skips and external failures stay distinct.
+New failures are evaluated after existing monitored-backlog policy, so its48h
+ceilings cannot excuse new24–48h expiry. Known unavailable cohorts remain visibly
+unavailable. Existing result/exit-code/report contracts and eBay attestation stay.
+
+See [existing watchdog documentation](WATCHDOG-CORRELATION-HARDENING-2026-11-19.md)
+for exact semantics, limits, A–V regression, measured synthetic cost and the
+separate independent-trigger decision. Final focused/quick/full and exact-HEAD CI
+evidence belongs on the single Draft PR. Test-file inventory373 is unchanged.
+No production DB/source access or writes, dispatch, merge or deployment; no cron,
+retailer/importer/worker/public/cache/identity/nutrition/history/SEO change.
+INCIDENT OPEN PENDING OPERATIONAL VERIFICATION. No next implementation.
+
 **2 December 2026 Simply safe review publication — offline Draft boundary:**
 PR586–588 code releases are verified. Starting main
 `74e425de950d7732fef59ae40a88788dcf6dd8bf` has approved tree

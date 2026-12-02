@@ -1,6 +1,12 @@
 {
   "schema_version": 3,
   "maximum_success_age_hours": 48,
+  "commercial_freshness": { "warning_horizon_hours": 9 },
+  "retailer_schedule_liveness": {
+    "cadence_minutes": 1440,
+    "healthy_max_age_minutes": 1440,
+    "delayed_max_age_minutes": 1980
+  },
   "platform_checks": [
     {
       "id": "review_queue_worker_schedule",

@@ -1,4 +1,5 @@
 const { MEMBERSHIP, assertArtifactMembership } = require("./lib/ebay-membership");
+const { MAXIMUM_CURRENT_OFFER_AGE_HOURS } = require("../app/lib/offerFreshness.ts");
 // Public eligibility is shared with the catalogue; historical offers remain counted.
 const OFFER_FRESHNESS_SQL = `with scoped as (
  select o.*,coalesce(p.is_active and p.merged_into_product_id is null and v.is_active,false) eligible,
@@ -6,14 +7,28 @@ const OFFER_FRESHNESS_SQL = `with scoped as (
  from public.offers o left join public.products p on p.id=o.product_id
  left join public.product_variants v on v.id=o.product_variant_id
  where o.retailer_id=any($1::bigint[])
+), commercial as (
+ select *,eligible and not owner_withdrawn and in_stock is true and price>0 and price<'Infinity'::numeric candidate,
+   shipping_cost is not null and shipping_cost>=0 and shipping_cost<'Infinity'::numeric delivery_known,
+   coalesce(isfinite(last_checked_at) and last_checked_at>=now()-$2::integer*interval '1 hour' and last_checked_at<=now(),false) current_age
+ from scoped
 )
 select retailer_id::text,count(*) filter(where eligible)::integer offer_count,
  count(*)::integer physical_offer_count,count(*) filter(where not eligible)::integer historical_offer_count,
  count(*) filter(where owner_withdrawn)::integer owner_withdrawn_offer_count,
  min(last_checked_at) filter(where eligible) oldest_check,max(last_checked_at) filter(where eligible) newest_check,
  count(*) filter(where eligible and (last_checked_at is null or last_checked_at<=now()-interval '48 hours'))::integer offers_older_than_48h,
- coalesce(array_agg(id::text order by id) filter(where eligible and (last_checked_at is null or last_checked_at<=now()-interval '48 hours')),'{}'::text[]) older_offer_ids
-from scoped group by retailer_id`;
+ coalesce(array_agg(id::text order by id) filter(where eligible and (last_checked_at is null or last_checked_at<=now()-interval '48 hours')),'{}'::text[]) older_offer_ids,
+ now() commercial_observed_at,
+ count(*) filter(where candidate)::integer commercial_candidate_count,
+ count(*) filter(where candidate and not delivery_known)::integer commercial_delivery_unknown_count,
+ count(*) filter(where candidate and delivery_known and current_age)::integer commercial_fresh_count,
+ count(*) filter(where candidate and delivery_known and current_age and last_checked_at<=now()-($2::integer-$3::integer)*interval '1 hour')::integer commercial_expiring_count,
+ count(*) filter(where candidate and delivery_known and isfinite(last_checked_at) and last_checked_at<now()-$2::integer*interval '1 hour')::integer commercial_expired_count,
+ count(*) filter(where candidate and delivery_known and (last_checked_at is null or not isfinite(last_checked_at) or last_checked_at>now()))::integer commercial_unverified_count,
+ min(last_checked_at+$2::integer*interval '1 hour') filter(where candidate and delivery_known and current_age) earliest_commercial_expiry,
+ coalesce(array_agg(id::text order by id) filter(where candidate and delivery_known and not current_age),'{}'::text[]) commercial_unavailable_offer_ids
+from commercial group by retailer_id`;
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -59,6 +74,15 @@ function loadConfig(file = CONFIG_PATH) {
     config.maximum_success_age_hours === 48,
     "Watchdog success age must remain 48 hours",
   );
+  invariant(Number.isInteger(config.commercial_freshness?.warning_horizon_hours)
+    && config.commercial_freshness.warning_horizon_hours > 0
+    && config.commercial_freshness.warning_horizon_hours < MAXIMUM_CURRENT_OFFER_AGE_HOURS,
+  "Watchdog commercial warning horizon is invalid");
+  const liveness = config.retailer_schedule_liveness;
+  invariant(liveness && Number.isInteger(liveness.cadence_minutes) && liveness.cadence_minutes > 0
+    && Number.isInteger(liveness.healthy_max_age_minutes) && liveness.healthy_max_age_minutes >= liveness.cadence_minutes
+    && Number.isInteger(liveness.delayed_max_age_minutes) && liveness.delayed_max_age_minutes > liveness.healthy_max_age_minutes,
+  "Watchdog retailer liveness thresholds are invalid");
   invariant(
     Array.isArray(config.platform_checks) && config.platform_checks.length > 0,
     "Watchdog platform checks are missing",
@@ -686,6 +710,95 @@ function summarizeWatchdogResult(retailers, options = {}) {
   return { result: "PASS", monitorStatus: "SUCCESS", globalFailures: uniqueGlobalFailures };
 }
 
+function commercialFreshnessResult(evaluation, settings, now = new Date(), baseline = {}) {
+  const database = evaluation.database;
+  const fields = ["candidate", "delivery_unknown", "fresh", "expiring", "expired", "unverified"];
+  const counts = Object.fromEntries(fields.map(key => [key, Number(database?.[`commercial_${key}_count`])]));
+  const unavailable = database?.commercial_unavailable_offer_ids;
+  const olderIds = uniqueNumericStrings(database?.older_offer_ids);
+  const complete = database && fields.every(key => database[`commercial_${key}_count`] != null && Number.isInteger(counts[key]) && counts[key] >= 0)
+    && counts.candidate <= Number(database.offer_count)
+    && Number.isFinite(Date.parse(database.commercial_observed_at))
+    && counts.candidate === counts.delivery_unknown + counts.fresh + counts.expired + counts.unverified
+    && counts.expiring <= counts.fresh && Array.isArray(unavailable)
+    && unavailable.length === counts.expired + counts.unverified
+    && unavailable.every(id => /^\d+$/.test(String(id))) && new Set(unavailable.map(String)).size === unavailable.length
+    && olderIds?.length === Number(database.offers_older_than_48h);
+  if (!complete) return { result: "FAIL", failures: ["COMMERCIAL_FRESHNESS_EVIDENCE_MISSING"], warnings: [] };
+  const ids = unavailable.map(String);
+  // A count ceiling cannot prove an unchanged cohort, at any age. Preserve the
+  // legacy result separately; exempt only explicitly approved stale identities.
+  const allowedStale = new Set((baseline.allowed_stale_offer_ids || []).map(String));
+  const legacy = evaluation.monitored_backlog?.result === "WITHIN_BASELINE"
+    ? new Set(olderIds.filter(id => allowedStale.has(id))) : new Set();
+  const contract = evaluation.contract;
+  const reviewIds = uniqueNumericStrings(contract?.review_offer_ids);
+  const publication = [evaluation.stages?.latest_ordinary_attempt, evaluation.stages?.last_complete_ordinary_success]
+    .find(attempt => attempt && attempt.run_id === evaluation.stages?.apply?.run_id
+      && attempt.review_publication?.run_id === attempt.run_id && attempt.review_publication.conclusion === "success");
+  const reviewed = evaluation.evidence_correlation === "CORRELATED" && evaluation.scope_partition?.result === "PASS"
+    && publication && reviewIds?.length === contract.review_row_count ? new Set(reviewIds) : new Set();
+  const reviewBacked = ids.filter(id => reviewed.has(id));
+  const legacyBacked = ids.filter(id => !reviewed.has(id) && legacy.has(id));
+  const unmonitored = ids.length - reviewBacked.length - legacyBacked.length;
+  const warnings = counts.expiring ? ["COMMERCIAL_EXPIRY_APPROACHING"] : [];
+  const failures = unmonitored ? ["COMMERCIAL_OFFERS_UNAVAILABLE"] : [];
+  if (counts.delivery_unknown && !counts.fresh) failures.push("COMMERCIAL_DELIVERY_EVIDENCE_MISSING");
+  const confirmedExecution = evaluation.evidence_correlation === "CORRELATED" && evaluation.scope_partition?.result === "PASS"
+    && ["PASS", "PASS_WITH_REVIEW"].includes(contract?.result)
+    && contract.executed_plan_count === contract.executable_plan_count ? evaluation.stages?.apply?.completed_at || null : null;
+  return {
+    result: failures.length ? "FAIL" : ids.length ? "PASS_WITH_MONITORED_BACKLOG" : "PASS",
+    failures, warnings,
+    // These are active offer candidates with stock/price/delivery/time evidence,
+    // not a claim of exact-variant, multi-retailer comparison coverage.
+    scope: "ACTIVE_COMMERCIAL_CANDIDATES_NOT_COMPARISON_COVERAGE",
+    public_maximum_age_hours: MAXIMUM_CURRENT_OFFER_AGE_HOURS,
+    warning_horizon_hours: settings.warning_horizon_hours,
+    observed_at: database.commercial_observed_at,
+    counts, earliest_public_expiry: database.earliest_commercial_expiry || null,
+    review_backed_unavailable_count: reviewBacked.length,
+    legacy_monitored_unavailable_count: legacyBacked.length,
+    unmonitored_unavailable_count: unmonitored,
+    last_confirmed_execution_at: confirmedExecution,
+    hours_since_confirmed_execution: hoursSince(confirmedExecution, now),
+  };
+}
+
+function retailerScheduleLiveness(profile, stages, settings, now) {
+  if (!profile.workflow) return null;
+  const listed = stages.latest_listed_ordinary_run;
+  const attempt = stages.latest_ordinary_attempt;
+  const run = profile.job_name ? attempt : listed || attempt;
+  const unknown = stages.history_truncated || listed === undefined || (profile.job_name && listed?.run_id !== attempt?.run_id)
+    || (profile.job_name && attempt && attempt.profile_selection_confirmed !== true
+      && !attempt.stages?.capture?.conclusion)
+    || (run && (run.event !== "schedule" || !Number.isFinite(Date.parse(run.created_at)) || Date.parse(run.created_at) > now.getTime()));
+  const check = { ...settings, id: `retailer_${profile.id}_schedule`, type: "workflow_liveness", workflow: profile.workflow,
+    expected_event: "schedule", warning_code: "RETAILER_SCHEDULE_LIVENESS_DELAYED", failure_code: "RETAILER_SCHEDULE_LIVENESS_BROKEN" };
+  const result = workflowLivenessResult(check, !unknown && run ? [{ id: run.run_id, event: run.event,
+    created_at: run.created_at, html_url: run.run_url }] : [], now);
+  return { ...result,
+    ...(unknown ? { status: "UNKNOWN", failure_code: "RETAILER_SCHEDULE_EVIDENCE_UNKNOWN" } : {}),
+    observation: "PROFILE_SELECTED_SCHEDULE_CREATION_GAP_NOT_INTENDED_CRON_OCCURRENCE",
+    last_observed_execution_result: listed?.run_id === attempt?.run_id ? attempt?.result || null : listed?.run_status || null,
+    last_listed_run_status: listed?.run_status || null,
+    history_truncated: stages.history_truncated === true,
+  };
+}
+
+function applyOperationalSignals(evaluation, profile, config, now) {
+  const commercial = commercialFreshnessResult(evaluation, config.commercial_freshness, now,
+    config.monitored_backlog.retailers[evaluation.retailer_id]);
+  const schedule = retailerScheduleLiveness(profile, evaluation.stages, config.retailer_schedule_liveness, now);
+  const failures = [...new Set([...evaluation.failures, ...commercial.failures, ...(schedule?.failure_code ? [schedule.failure_code] : [])])];
+  return { ...evaluation, legacy_integrity_result: evaluation.result,
+    result: failures.length ? "FAIL" : evaluation.result,
+    failures, warnings: [...new Set([...(evaluation.warnings || []), ...commercial.warnings, ...(schedule?.warning_code ? [schedule.warning_code] : [])])],
+    commercial_freshness: commercial, schedule_liveness: schedule,
+  };
+}
+
 function watchdogExitCode(result) {
   invariant(
     ["SUCCESS", "WAITING_FOR_DECISION", "FAILED_SYSTEM"].includes(result),
@@ -1108,6 +1221,8 @@ function workflowAttempt(profile, run, jobs) {
     updated_at: run.updated_at || null,
     job_id: job.id === undefined || job.id === null ? null : String(job.id),
     job_name: job.name || null,
+    ...(profile.job_name ? { profile_selection_confirmed: (job.steps || []).some(step =>
+      (step.conclusion && step.conclusion !== "skipped") || step.status === "in_progress") } : {}),
     operation,
     result,
     stages,
@@ -1122,6 +1237,7 @@ function workflowRunSummary(run) {
     event: run.event || null,
     head_sha: run.head_sha || null,
     run_conclusion: run.conclusion || null,
+    ...(run.status ? { run_status: run.status } : {}),
     created_at: run.created_at || null,
     updated_at: run.updated_at || null,
   };
@@ -1465,7 +1581,7 @@ async function databaseEvidence(config, env, dependencies = {}) {
       const ids = activeRetailerProfiles(config).map((row) => String(row.id));
       const result = await client.query(
         OFFER_FRESHNESS_SQL,
-        [ids],
+        [ids, MAXIMUM_CURRENT_OFFER_AGE_HOURS, config.commercial_freshness.warning_horizon_hours],
       );
       return result.rows;
     },
@@ -1576,10 +1692,10 @@ async function run(options, dependencies = {}) {
       evaluated.result = "FAIL";
     }
     retailers.push(
-      applyMonitoredBacklog(
+      applyOperationalSignals(applyMonitoredBacklog(
         evaluated,
         config.monitored_backlog.retailers[String(profile.id)],
-      ),
+      ), profile, config, now),
     );
   }
   const databaseWrites = 0;
@@ -1610,7 +1726,9 @@ async function run(options, dependencies = {}) {
     ).length,
     database_error: databaseError,
     global_failures: summary.globalFailures,
-    global_warnings: [...new Set(platformWarnings)],
+    global_warnings: [...new Set([...platformWarnings, ...retailers.flatMap(row => [
+      ...(row.commercial_freshness?.warnings || []), ...(row.schedule_liveness?.warning_code ? [row.schedule_liveness.warning_code] : []),
+    ])])],
     platform_checks: platformChecks,
     retailers,
     database_writes: databaseWrites,
@@ -1641,6 +1759,9 @@ if (require.main === module) {
 }
 
 module.exports = {
+  commercialFreshnessResult,
+  retailerScheduleLiveness,
+  applyOperationalSignals,
   activeRetailerProfiles,
   OFFER_FRESHNESS_SQL,
   CONFIG_PATH,
