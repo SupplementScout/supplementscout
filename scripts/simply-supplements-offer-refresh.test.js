@@ -3,6 +3,8 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
+const vm = require("node:vm");
+const { createRequire } = require("node:module");
 
 const config = require("../config/retailers/simply-supplements-offer-sync.json");
 const { canonicalHash, isolateAggregatePriceChanges, loadApprovedManifest, projectSourceVariants, reconcileMissingMappedVariants, registrationRequest } = require("./simply-supplements-offer-refresh");
@@ -12,6 +14,190 @@ const { baselineHash, verifyPostflight } = require("./retailer-offer-refresh-pos
 const ROOT = path.resolve(__dirname, "..");
 const workflow = fs.readFileSync(path.join(ROOT, ".github/workflows/simply-supplements-offer-refresh.yml"), "utf8");
 const automation = fs.readFileSync(path.join(__dirname, "fit-house-offer-refresh.js"), "utf8");
+
+// Synthetic IDs 900001 onward are test data, never historical production IDs.
+// Substitute the read-only connector; classification, guards, planning and
+// sealing below are the real shared implementation. No DB or HTTP is used.
+function priceContractFixture({ changed = 109, identityHeld = 3, secondDrift = false, hardPrice = false, priceIndices = null, newOos = 0 } = {}) {
+  const records = Array.from({ length: 120 }, (_, i) => {
+    const id = String(900001 + i), productId = String(1000001 + i), variantId = String(2000001 + i);
+    const direct = `${config.store_url}/products/synthetic-${id}`;
+    return {
+      product: { id: productId, name: `Synthetic Price Contract ${id}`, is_active: true, merged_into_product_id: null, product_format: "powder" },
+      variant: { id: variantId, product_id: productId, variant_key: "unflavoured-250g", display_name: "Unflavoured / 250g", flavour_code: "unflavoured", flavour_label: "Unflavoured", size_value: "250", size_unit: "g", pack_count: 1, product_format: "powder", is_active: true, is_default: true },
+      retailer: { id: 7, name: config.retailer_name, slug: config.retailer_slug, website: config.store_url },
+      mapping: { id, retailer_id: 7, product_id: productId, product_variant_id: variantId, external_product_id: productId, external_variant_id: variantId, external_sku: `synthetic-${id}`, external_options: null, external_name: `Synthetic Price Contract ${id}`, external_slug: null, external_gtin: null, external_url: direct, match_method: "reviewed", match_confidence: "100", updated_at: "2026-11-30T00:00:00.000Z" },
+      offer: { id, product_id: productId, retailer_id: 7, product_variant_id: variantId, retailer_product_id: id, price: "30.00", shipping_cost: "0.00", total_price: "30.00", in_stock: true, url: `https://www.awin1.com/cread.php?synthetic=${id}`, last_checked_at: "2026-11-30T00:00:00.000Z" },
+      ...(i >= 120 - identityHeld ? { canonical_identity_conflict: { reason: "synthetic duplicate canonical variant" } } : {}),
+    };
+  });
+  const priceIds = new Set(priceIndices || Array.from({ length: changed }, (_, i) => i));
+  const variants = records.map((r, i) => ({ external_product_id: r.mapping.external_product_id, external_variant_id: r.mapping.external_variant_id, external_sku: r.mapping.external_sku, product_handle: `synthetic-${r.offer.id}`, price: priceIds.has(i) ? hardPrice ? "80.00" : "31.00" : "30.00", shipping_cost: "0.00", in_stock: i >= newOos }));
+  for (let i = 0; variants.length < 485; i++) variants.push({ external_product_id: String(3000000 + i % 156), external_variant_id: String(4000000 + i), external_sku: `synthetic-new-${i}`, product_handle: `synthetic-new-${i}`, price: "30.00", shipping_cost: "0.00", in_stock: true });
+  const products = [...Map.groupBy(variants, v => v.external_product_id)].map(([external_product_id, rows]) => ({ external_product_id, variants: rows.map(r => ({ external_variant_id: r.external_variant_id })) }));
+  const filename = path.join(ROOT, "scripts/fit-house-offer-refresh.js"), localRequire = createRequire(filename), fixtureModule = { exports: {} };
+  let reads = 0;
+  const reader = localRequire("./lib/shopify-snapshot-reader");
+  const context = {
+    module: fixtureModule, exports: fixtureModule.exports, __dirname: path.dirname(filename), __filename: filename,
+    require(name) { return name === "./lib/shopify-snapshot-reader" ? { ...reader,
+      async readShopifySnapshot(options) {
+        reads++;
+        const source = structuredClone(variants);
+        if (secondDrift && reads === 2) source[0].price = "32.00";
+        return { captured_at: options.capturedAt, products, fixtureVariants: source, semantic_source_fingerprint: canonicalHash(source), source_diagnostic: { pagination_completed: true, final_http_status: 200 } };
+      }, projectShopifyVariants(snapshot) { return structuredClone(snapshot.fixtureVariants); },
+    } : localRequire(name); },
+    process: { ...process, env: { ...process.env, RETAILER_REFRESH_PROFILE: "simply-supplements" } },
+    URL, Date, Buffer, console, setTimeout, clearTimeout, AbortController,
+  };
+  vm.runInNewContext(`${automation}\nmodule.exports.fixtureValidationRequest=validationRequest;\nif(typeof confirmedPriceExecutionScope==='function')Object.assign(module.exports,{fixtureObservationFingerprint:priceObservationFingerprint,fixtureConfirmedPriceScope:confirmedPriceExecutionScope});`, context, { filename });
+  return { engine: fixtureModule.exports, state: { records, counts: { offers: 120, mappings: 120 } }, reads: () => reads };
+}
+
+test("synthetic 109 price / 8 unchanged / 3 identity-held scope survives confirmed aggregate quarantine", async () => {
+  const fixture = priceContractFixture(), diagnostic = { source: {}, guard_results: [] };
+  const run = await fixture.engine.buildRun("production", fixture.state, diagnostic, null, true);
+  assert.equal(fixture.reads(), 2);
+  assert.equal(run.automaticPriceConfirmation.first_mapped_fingerprint, run.automaticPriceConfirmation.second_mapped_fingerprint);
+  assert.equal(run.automaticPriceConfirmation.confirmed_offer_ids.length, 109);
+  assert.equal(run.classification.rows.length, 8);
+  assert.ok(run.classification.rows.every(r => r.action === "VERIFY_NO_CHANGE"));
+  assert.equal(run.classification.quarantined_rows.filter(r => r.reason === "MASS_PRICE").length, 109);
+  assert.equal(run.classification.quarantined_rows.filter(r => r.reason === "CANONICAL_IDENTITY_CONFLICT").length, 3);
+  assert.equal(run.artifacts.flatMap(a => a.rows).length, 8);
+  assert.ok(run.artifacts.flatMap(a => a.rows).every(r => !r.changed_fields.price));
+  for (const artifact of run.artifacts) {
+    const request = fixture.engine.fixtureValidationRequest(run, artifact);
+    assert.equal(request.retailer_price_confirmation, undefined);
+    assert.equal(request.package_fingerprint, canonicalHash({ ...request, package_fingerprint: null }));
+    assert.equal(artifact.artifact_fingerprint, require("./lib/retailer-offer-sync/artifacts").fingerprint(Object.fromEntries(Object.entries(artifact).filter(([k]) => k !== "artifact_fingerprint"))));
+  }
+  assert.equal(diagnostic.price_confirmation_scope.confirmed_observation_offer_ids.length, 109);
+  assert.equal(diagnostic.price_confirmation_scope.executable_price_offer_ids.length, 0);
+  assert.equal(diagnostic.price_confirmation_scope.exclusions.length, 109);
+  assert.equal(diagnostic.price_confirmation_scope.quarantined_offer_ids.length, 112);
+  assert.equal(JSON.stringify(diagnostic.price_confirmation_scope).includes("https://"), false);
+  assert.equal(Object.hasOwn(diagnostic.price_confirmation_scope, "source"), false);
+  const review = run.classification.quarantined_rows.map(fixture.engine.reviewReportRow);
+  assert.equal(review.length, 112);
+  assert.equal(review.filter(r => r.reason === "MASS_PRICE").length, 109);
+  assert.ok(run.classification.guard_evidence.guards.filter(g => ["MASS_PRICE", "MASS_CHANGE"].includes(g.guard)).every(g => g.result === "BLOCK"));
+  // Reprocessing a held wave keeps every review and never releases its price.
+  const next = await fixture.engine.buildIdempotencyRun("production", fixture.state);
+  assert.equal(next.classification.quarantined_rows.length, 112);
+  assert.ok(next.artifacts.flatMap(a => a.rows).every(r => r.action === "VERIFY_NO_CHANGE"));
+});
+
+function priceScopeInputs(engine, run) {
+  const all = [...run.classification.rows, ...run.classification.quarantined_rows];
+  const executableIds = new Set(run.artifacts.flatMap(a => a.rows).map(r => r.offer_id));
+  return {
+    proof: structuredClone(run.automaticPriceConfirmation),
+    observations: run.automaticPriceConfirmation.confirmed_offer_ids.map(id => ({ offer_id: id, fingerprint: engine.fixtureObservationFingerprint(all.find(r => r.offer_id === id)) })),
+    classification: structuredClone(run.classification), rows: structuredClone(run.classification.rows.filter(r => executableIds.has(r.offer_id))), fingerprint: run.snapshot.semantic_source_fingerprint,
+  };
+}
+
+function checkPriceScope(engine, input, diagnostic = null) {
+  return engine.fixtureConfirmedPriceScope(input.proof, input.observations, input.classification, input.rows, input.fingerprint, diagnostic);
+}
+
+test("partial MASS_OOS isolation preserves the confirmed observation and exact executable child proof", async () => {
+  const f = priceContractFixture({ identityHeld: 0, priceIndices: [0, 4], hardPrice: true, newOos: 4 });
+  const d = { source: {}, guard_results: [] }, run = await f.engine.buildRun("production", f.state, d, null, true);
+  assert.equal(f.reads(), 2);
+  assert.deepEqual(Array.from(run.automaticPriceConfirmation.confirmed_offer_ids), ["900001", "900005"]);
+  assert.equal(run.classification.quarantined_rows.length, 4);
+  assert.ok(run.classification.quarantined_rows.every(r => r.reason === "MASS_OOS"));
+  assert.deepEqual(Array.from(d.price_confirmation_scope.executable_price_offer_ids), ["900005"]);
+  assert.equal(d.price_confirmation_scope.exclusions[0].offer_id, "900001");
+  for (const artifact of run.artifacts) {
+    const request = f.engine.fixtureValidationRequest(run, artifact), prices = artifact.rows.filter(r => r.changed_fields.price).map(r => r.offer_id);
+    assert.deepEqual(Array.from(request.retailer_price_confirmation?.confirmed_offer_ids || []), prices);
+    if (prices.length) assert.equal(request.retailer_price_confirmation.proof_fingerprint, canonicalHash({ ...request.retailer_price_confirmation, proof_fingerprint: null }));
+    assert.ok(artifact.rows.every(r => !["900001", "900002", "900003", "900004"].includes(r.offer_id)));
+  }
+});
+
+test("ordinary confirmed execution keeps unchanged rows unprivileged and becomes idempotent after its exact planned values", async () => {
+  const f = priceContractFixture({ changed: 1, identityHeld: 0, hardPrice: true }), run = await f.engine.buildRun("production", f.state, null, null, true);
+  assert.equal(run.classification.quarantined_rows.length, 0);
+  assert.equal(run.artifacts.flatMap(a => a.rows).length, 120);
+  assert.deepEqual(Array.from(run.automaticPriceConfirmation.confirmed_offer_ids), ["900001"]);
+  for (const a of run.artifacts) {
+    const request = f.engine.fixtureValidationRequest(run, a);
+    assert.ok((request.retailer_price_confirmation?.confirmed_offer_ids || []).every(id => a.rows.some(r => r.offer_id === id && r.changed_fields.price)));
+    for (const r of a.rows) Object.assign(f.state.records.find(record => record.offer.id === r.offer_id).offer, r.atomic_plan.offer.values);
+  }
+  const next = await f.engine.buildIdempotencyRun("production", f.state);
+  assert.equal(next.automaticPriceConfirmation, null);
+  assert.ok(next.artifacts.flatMap(a => a.rows).every(r => r.action === "VERIFY_NO_CHANGE"));
+});
+
+test("confirmed IDs cannot disappear through selection or become VERIFY_NO_CHANGE", async () => {
+  const f = priceContractFixture({ changed: 1, identityHeld: 0, hardPrice: true }), run = await f.engine.buildRun("production", f.state, null, null, true);
+  const missing = priceScopeInputs(f.engine, run); missing.rows = missing.rows.filter(r => r.offer_id !== "900001");
+  assert.throws(() => checkPriceScope(f.engine, missing), /disappeared without quarantine/);
+  const unchanged = priceScopeInputs(f.engine, run); unchanged.rows.find(r => r.offer_id === "900001").changed_fields.price = false;
+  assert.throws(() => checkPriceScope(f.engine, unchanged), /unrelated executable action/);
+  // An owner scope restriction cannot implicitly authorize or discard a price.
+  const restricted = f.engine.selectApprovedScopeSegment(run.artifacts.flatMap(a => a.rows), run.classification, { scope_segments: { synthetic: ["900002"] } }, "synthetic");
+  assert.equal(restricted.length, 1); const scoped = priceScopeInputs(f.engine, run); scoped.rows = structuredClone(restricted);
+  assert.throws(() => checkPriceScope(f.engine, scoped), /disappeared without quarantine/);
+});
+
+test("additional price changes, missing observations and changed evidence stay fail closed", async () => {
+  const f = priceContractFixture({ changed: 1, identityHeld: 0, hardPrice: true }), run = await f.engine.buildRun("production", f.state, null, null, true);
+  const extra = priceScopeInputs(f.engine, run); extra.rows.find(r => r.offer_id === "900002").changed_fields.price = true;
+  assert.throws(() => checkPriceScope(f.engine, extra), /unconfirmed executable price/);
+  const absent = priceScopeInputs(f.engine, run); absent.proof = null;
+  assert.throws(() => checkPriceScope(f.engine, absent), /missing price confirmation/);
+  const erased = priceScopeInputs(f.engine, run); erased.observations = [];
+  assert.throws(() => checkPriceScope(f.engine, erased), /observation evidence drift/);
+  for (const field of ["first_source_fingerprint", "second_mapped_fingerprint", "second_source_fingerprint"]) {
+    const corrupt = priceScopeInputs(f.engine, run); corrupt.proof[field] = "invalid";
+    assert.throws(() => checkPriceScope(f.engine, corrupt), /source binding drift/);
+  }
+  const moved = priceScopeInputs(f.engine, run); moved.rows.find(r => r.offer_id === "900001").source.price = "81.00";
+  assert.throws(() => checkPriceScope(f.engine, moved), /observation changed after capture/);
+});
+
+test("quarantine exclusions need the actual blocked aggregate predicate and unchanged observation binding", async () => {
+  const f = priceContractFixture(), run = await f.engine.buildRun("production", f.state, null, null, true);
+  const unsupported = priceScopeInputs(f.engine, run); unsupported.classification.quarantined_rows[3].reason = "UNKNOWN_HOLD";
+  assert.throws(() => checkPriceScope(f.engine, unsupported), /lacks guard evidence/);
+  const noGuard = priceScopeInputs(f.engine, run); noGuard.classification.guard_evidence.guards.find(g => g.guard === "MASS_PRICE").result = "PASS";
+  assert.throws(() => checkPriceScope(f.engine, noGuard), /lacks guard evidence/);
+  const rebound = priceScopeInputs(f.engine, run); rebound.classification.quarantined_rows[3].source.price = "999.00";
+  assert.throws(() => checkPriceScope(f.engine, rebound), /observation changed after capture/);
+  const release = priceScopeInputs(f.engine, run); release.rows.push(structuredClone(run.classification.quarantined_rows[3]));
+  assert.throws(() => checkPriceScope(f.engine, release), /quarantined confirmed price cannot execute/);
+  const fakeOos = priceScopeInputs(f.engine, run); fakeOos.classification.quarantined_rows[3].reason = "MASS_OOS";
+  fakeOos.classification.guard_evidence.guards.find(g => g.guard === "MASS_OOS").result = "BLOCK";
+  const diagnostic = {};
+  assert.throws(() => checkPriceScope(f.engine, fakeOos, diagnostic), e => e.code === "PRICE_CONFIRMATION_SCOPE_DRIFT" && e.stage === "EXECUTION_SCOPE");
+  assert.equal(diagnostic.price_confirmation_scope.confirmed_observation_offer_ids.length, 109);
+  assert.equal(diagnostic.price_confirmation_scope.executable_price_offer_ids.length, 0);
+});
+
+test("a bound stock identity hold remains excluded and cannot be converted into price authorization", async () => {
+  const f = priceContractFixture({ changed: 1, identityHeld: 0, hardPrice: true }), run = await f.engine.buildRun("production", f.state, null, null, true);
+  const input = priceScopeInputs(f.engine, run), held = input.rows.find(r => r.offer_id === "900001");
+  input.rows = input.rows.filter(r => r !== held); held.reason = "OWNER_HOLD"; held.action = "BLOCK_IDENTITY_DRIFT";
+  held.changed_fields = { price: false, stock: false, url: false, blocked: true };
+  held.identity_evidence = { status: "OWNER_HOLD", source_fingerprint: input.fingerprint, owner_hold: { offer_id: held.offer_id } };
+  input.classification.quarantined_rows.push(held);
+  assert.equal(checkPriceScope(f.engine, input).length, 0);
+  held.identity_evidence.owner_hold.offer_id = "900002";
+  assert.throws(() => checkPriceScope(f.engine, input), /lacks guard evidence/);
+});
+
+test("changed independent capture blocks the actual pipeline before price scope reconciliation", async () => {
+  const f = priceContractFixture({ secondDrift: true });
+  await assert.rejects(f.engine.buildRun("production", f.state, null, null, true), /mapped offers changed between confirmation captures/);
+  assert.equal(f.reads(), 2);
+});
 
 test("Simply automation is bound to the approved 120-row identity authority", () => {
   const authority = loadApprovedManifest();
