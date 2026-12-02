@@ -95,9 +95,16 @@ async function observe({ env, fetchImpl, jwtProvider, now = new Date(), clock = 
             if (p.platform) {
               result = workflowLivenessResult(p, [run], now);
               const failed = jobs.some(j => j.conclusion && !["success","skipped"].includes(j.conclusion));
+              const terminal = jobs.length > 0 && jobs.every(j => j.status === "completed"
+                && ["success","failure","cancelled","skipped","timed_out","neutral","action_required","startup_failure","stale"].includes(j.conclusion));
+              const executed = jobs.some(j => j.conclusion === "success" && j.status === "completed"
+                && Array.isArray(j.steps) && j.steps.some(step => step.conclusion && step.conclusion !== "skipped"));
               attempt = { result: failed ? "FAILED_OR_INCOMPLETE"
-                : run.status === "completed" && jobs.length ? "METADATA_SUCCESS_NOT_COMMERCIAL_PROOF" : "QUEUED_OR_IN_PROGRESS" };
-              if (!jobs.length && run.status === "completed") result = { status: "UNKNOWN" };
+                : run.status === "completed" && executed ? "METADATA_SUCCESS_NOT_COMMERCIAL_PROOF" : "QUEUED_OR_IN_PROGRESS" };
+              if ((!terminal || (!failed && !executed)) && run.status === "completed") {
+                result = { status: "UNKNOWN" };
+                attempt = { result: "FAILED_OR_INCOMPLETE" };
+              }
             } else {
               const summary = workflowRunSummary(run);
               result = retailerScheduleLiveness(p, {

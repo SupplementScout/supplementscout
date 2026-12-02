@@ -318,3 +318,20 @@ test("authentication failure cannot expose injected exceptions or invalid key ma
   const f=fixture(),r=await f.read({jwtProvider(){throw Error(marker);}});
   assert.equal(r.metrics.http_requests,0);assert.equal(r.status,"UNKNOWN");assert.ok(!JSON.stringify(r).includes(marker));
 });
+
+test("completed worker/watchdog with only skipped or incomplete jobs is UNKNOWN",async()=>{
+  for(const workflow of ["automation-review-queue-worker.yml","automation-reliability-watchdog.yml"]){
+    for(const change of [{conclusion:"skipped",steps:[]},{conclusion:null,steps:[]},{conclusion:"success",steps:[]},{status:"queued"}]){
+      const f=fixture({setup({histories,jobs}){Object.assign(jobs.get(String(histories.get(workflow)[0].id))[0],change);}});
+      const r=(await f.read()).observations.find(x=>x.workflow===workflow);
+      assert.equal(r.status,"UNKNOWN");assert.equal(r.owner_attention_required,true);
+      assert.notEqual(r.execution,"METADATA_SUCCESS_NOT_COMMERCIAL_PROOF");
+    }
+  }
+});
+test("failed platform audit proves delivery only and never authorizes retry",async()=>{
+  const f=fixture({setup({histories,jobs}){const j=jobs.get(String(histories.get("automation-review-queue-worker.yml")[0].id))[0];j.conclusion="failure";j.steps[0].conclusion="failure";}});
+  const r=await f.read(),worker=r.observations.find(x=>x.workflow==="automation-review-queue-worker.yml");
+  assert.equal(worker.status,"HEALTHY");assert.equal(worker.execution,"FAILED_OR_INCOMPLETE");assert.equal(worker.owner_attention_required,true);
+  assert.equal(r.metrics.http_requests,39);assert.equal(f.calls.filter(c=>c.method==="POST").length,1);
+});
