@@ -120,14 +120,14 @@ function PriceCard({ row, position }: { row: DealsRow; position: number }) {
           <p className="mt-3 text-sm leading-6 text-zinc-700">
             {row.retailerCount} recently checked retailers for this same variant and pack.
           </p>
-          <OfferCheckedBadge checkedAt={row.lastCheckedAt} />
+          <OfferCheckedBadge checkedAt={offer.lastCheckedAt} />
           <Link href={row.productUrl} className="mt-3 inline-block text-sm font-semibold underline">
             Compare every current offer
           </Link>
         </div>
         <div className="rounded-xl bg-zinc-50 p-4">
           <p className="text-xs font-semibold uppercase tracking-wide text-zinc-600">
-            Lowest current delivered price
+            Lowest compared delivered price
           </p>
           <p className="mt-1 text-3xl font-extrabold">{formatCurrency(offer.deliveredPrice.totalPrice)}</p>
           <p className="mt-2 text-sm text-zinc-600">
@@ -192,6 +192,7 @@ export function DealsPageContent({ result }: { result: DealsResult }) {
   assertDealsDataAvailable(result);
   const jsonLd = buildDealsStructuredData(result.rows);
   const latestCheck = formatCheckedAt(result.summary.latestOfferCheckedAt);
+  const snapshotTime = formatCheckedAt(result.snapshotAt);
   const verifiedDrops = result.verifiedDrops || [];
   const showVerifiedDrops = result.verifiedDropsEnabled === true && verifiedDrops.length > 0;
   return (
@@ -228,6 +229,10 @@ export function DealsPageContent({ result }: { result: DealsResult }) {
           <p className="mt-3 text-sm leading-6 text-zinc-600">
             Coverage is limited to the retailers SupplementScout currently tracks and does not represent every retailer in the UK market.
           </p>
+          <p className="mt-3 text-sm leading-6 text-zinc-600">
+            {snapshotTime ? `Comparison snapshot: ${snapshotTime}. ` : ""}
+            Comparisons refresh within an hour. Retailer prices and availability may change.
+          </p>
         </div>
       </section>
       {showVerifiedDrops && (
@@ -249,7 +254,7 @@ export function DealsPageContent({ result }: { result: DealsResult }) {
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="text-2xl font-bold">Current exact-variant prices</h2>
-          <p className="text-sm text-zinc-600">{latestCheck ? `Latest check: ${latestCheck}` : "No current check time available"}</p>
+          <p className="text-sm text-zinc-600">{latestCheck ? `Latest offer check: ${latestCheck}` : "No current check time available"}</p>
         </div>
         <p className="mt-4 text-sm leading-6 text-zinc-600">
           {result.summary.visibleProducts} products, {result.summary.qualifyingOffers} qualifying offers and {result.summary.freshRetailers} retailers meet the current evidence rules.

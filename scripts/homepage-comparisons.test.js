@@ -492,3 +492,27 @@ test("protein decision copy and canonical links survive empty and unavailable co
     assert.equal(page.dynamic, "force-dynamic");
   }
 });
+
+
+test("homepage retains its safety margin and recovers current comparisons from the same cached source", async t => {
+  const NativeDate = Date; let clock = NativeDate.parse("2026-08-24T12:00:00Z");
+  global.Date = class extends NativeDate { constructor(...args) { super(...(args.length ? args : [clock])); } static now() { return clock; } };
+  t.after(() => { global.Date = NativeDate; });
+  const { fixture, loadPage } = require("./benchmark-public-render");
+  const data = fixture(3);
+  data.offers = [offer(1, 20, { last_checked_at: "2026-08-23T12:30:00Z" }),
+    offer(2, 25, { last_checked_at: "2026-08-24T11:00:00Z" }), offer(3, 30, { last_checked_at: "2026-08-24T11:00:00Z" })];
+  data.products = [{ ...data.offers[0].product, category: "Pre Workout", merged_at: null }];
+  data.variants = [data.offers[0].retailer_product.product_variant];
+  data.retailerProducts = data.offers.map(row => row.retailer_product);
+  data.history = []; data.candidates = [];
+  const runner = loadPage(data, "");
+  const guarded = await runner.run();
+  assert.equal(guarded.html.includes("data-home-comparison"), false);
+  clock = NativeDate.parse("2026-08-24T12:31:00Z");
+  const current = await runner.run();
+  assert.ok(current.html.includes("data-home-comparison"));
+  assert.ok(current.html.includes("/go/102?"));
+  assert.ok(current.html.includes("5.00"));
+  assert.equal(runner.calls.filter(call => call.table === "offers").length, 0);
+});

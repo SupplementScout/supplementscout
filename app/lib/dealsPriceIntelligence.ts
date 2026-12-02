@@ -8,6 +8,8 @@ import { supabaseAdmin } from "./supabaseAdmin";
 
 const PAGE_SIZE = 1000;
 const MAX_PAGES = 10;
+// Bound the escaped cache body, leaving room for Next's 2 MiB entry envelope.
+export const MAX_DEALS_SNAPSHOT_BYTES = 1_900_000;
 const ALLOWED_SIZE_UNITS = new Set(["g", "ml", "servings"]);
 
 export const VERIFIED_PRICE_DROP_RULES = {
@@ -103,12 +105,25 @@ export type DealsSummary = {
 };
 
 export type DealsResult = {
+  snapshotAt: string | null;
   rows: DealsRow[];
   summary: DealsSummary;
   verifiedDrops: VerifiedPriceDropRow[];
   verifiedDropsEnabled: boolean;
   verifiedDropsError: boolean;
   error: boolean;
+};
+
+type DealsEvidenceOffer = Pick<DealsOffer, "id" | "url" | "lastCheckedAt" | "deliveredPrice"> & { retailerId: string };
+type DealsEvidence = Pick<DealsRow,
+  "id" | "name" | "brand" | "image" | "productUrl" | "variantId" | "packLabel"
+> & { offers: DealsEvidenceOffer[] };
+type DealsEvidenceSource = { groups: DealsEvidence[]; retailers: Record<string, DealsOffer["retailer"]> };
+type DealsSnapshot = Pick<DealsResult,
+  "snapshotAt" | "verifiedDrops" | "verifiedDropsEnabled" | "verifiedDropsError" | "error"
+> & DealsEvidenceSource & {
+  current?: { rows: { group: number; offers: number[] }[]; summary: DealsSummary };
+  oldestCheckAt?: string | null;
 };
 
 export type RawVerifiedPriceDropEvidence = {
@@ -484,56 +499,56 @@ export function formatDealsPackLabel(variant: Pick<RawVariant, "pack_count" | "s
   return pack === 1 ? `${sizeText}${unit}` : `${pack} × ${sizeText}${unit}`;
 }
 
-export function normalizeDeals(rawOffers: RawDealsOffer[], now = new Date()): DealsRow[] {
+function prepareDealsEvidence(rawOffers: RawDealsOffer[], now: Date): DealsEvidenceSource {
   const groups = new Map<string, NormalizedOffer[]>();
+  const retailers: DealsEvidenceSource["retailers"] = {};
   for (const raw of rawOffers) {
     const offer = normalizeOffer(raw, now);
     if (!offer) continue;
+    retailers[offer.retailer.id] = offer.retailer;
     const key = `${offer.product.id}:${offer.variant.id}`;
-    groups.set(key, [...(groups.get(key) || []), offer]);
+    const group = groups.get(key) || [];
+    group.push(offer);
+    groups.set(key, group);
   }
+  return { retailers, groups: [...groups.values()].map((offers) => {
+    const first = offers[0];
+    return {
+      id: first.product.id, name: first.product.name, brand: first.product.brand,
+      image: first.product.image, productUrl: `/product/${first.product.slug}`,
+      variantId: first.variant.id, packLabel: formatDealsPackLabel(first.variant),
+      // Preserve alternatives from the same retailer before capture eligibility
+      // is applied: the selected offer may expire during the hour.
+      offers: offers.map(({ id, url, lastCheckedAt, deliveredPrice, retailer }) =>
+        ({ id, url, lastCheckedAt, deliveredPrice, retailerId: retailer.id })),
+    };
+  }) };
+}
 
-  const candidateRows = [...groups.values()].flatMap((offers) => {
-    const bestByRetailer = new Map<string, NormalizedOffer>();
-    for (const offer of offers) {
-      const current = bestByRetailer.get(offer.retailer.id);
+function materializeDealsRow(group: DealsEvidence, source: DealsEvidenceOffer[], retailers: DealsEvidenceSource["retailers"]): DealsRow {
+  const offers = source.map(({ id, url, lastCheckedAt, deliveredPrice, retailerId }) => ({
+    id, url, lastCheckedAt, deliveredPrice, productPrice: deliveredPrice.productPrice,
+    shippingCost: deliveredPrice.shippingCost, retailer: retailers[retailerId],
+  }));
+  const latest = offers.reduce((value, offer) =>
+    Date.parse(offer.lastCheckedAt) > Date.parse(value) ? offer.lastCheckedAt : value, offers[0].lastCheckedAt);
+  return { ...group, offers, retailerCount: offers.length, offerCount: offers.length,
+    bestOffer: offers[0], lastCheckedAt: latest };
+}
+
+function selectDealsRows(groups: DealsEvidence[], retailers: DealsEvidenceSource["retailers"]): DealsRow[] {
+  const candidateRows = groups.map((group) => {
+    const bestByRetailer = new Map<string, DealsEvidenceOffer>();
+    for (const offer of group.offers) {
+      const current = bestByRetailer.get(offer.retailerId);
       if (!current || offer.deliveredPrice.totalPrice < current.deliveredPrice.totalPrice ||
           (offer.deliveredPrice.totalPrice === current.deliveredPrice.totalPrice && compareIds(offer.id, current.id) < 0)) {
-        bestByRetailer.set(offer.retailer.id, offer);
+        bestByRetailer.set(offer.retailerId, offer);
       }
     }
-    const selected = [...bestByRetailer.values()].sort((a, b) =>
-      a.deliveredPrice.totalPrice - b.deliveredPrice.totalPrice || compareIds(a.id, b.id)
-    );
-    if (selected.length < DEALS_INDEX_GATE.minimumRetailersPerProduct) return [];
-    const first = selected[0];
-    const latest = selected.reduce((value, offer) =>
-      Date.parse(offer.lastCheckedAt) > Date.parse(value) ? offer.lastCheckedAt : value,
-      first.lastCheckedAt
-    );
-    const publicOffers: DealsOffer[] = selected.map((offer) => ({
-      id: offer.id,
-      url: offer.url,
-      lastCheckedAt: offer.lastCheckedAt,
-      productPrice: offer.productPrice,
-      shippingCost: offer.shippingCost,
-      deliveredPrice: offer.deliveredPrice,
-      retailer: offer.retailer,
-    }));
-    return [{
-      id: first.product.id,
-      name: first.product.name,
-      brand: first.product.brand,
-      image: first.product.image,
-      productUrl: `/product/${first.product.slug}`,
-      variantId: first.variant.id,
-      packLabel: formatDealsPackLabel(first.variant),
-      retailerCount: publicOffers.length,
-      offerCount: publicOffers.length,
-      lastCheckedAt: latest,
-      bestOffer: publicOffers[0],
-      offers: publicOffers,
-    } satisfies DealsRow];
+    const offers = [...bestByRetailer.values()].sort((a, b) =>
+      a.deliveredPrice.totalPrice - b.deliveredPrice.totalPrice || compareIds(a.id, b.id));
+    return materializeDealsRow(group, offers, retailers);
   });
 
   const bestVariantByProduct = new Map<string, DealsRow>();
@@ -551,64 +566,57 @@ export function normalizeDeals(rawOffers: RawDealsOffer[], now = new Date()): De
   );
 }
 
-function summarize(rows: DealsRow[]): DealsSummary {
-  const offers = rows.flatMap((row) => row.offers);
+
+export function normalizeDeals(rawOffers: RawDealsOffer[], now = new Date()): DealsRow[] {
+  return buildDealsResult(rawOffers, now).rows;
+}
+
+function summarize(offers: DealsEvidenceOffer[], rows: DealsRow[]): DealsSummary {
   const checked = offers.map((offer) => offer.lastCheckedAt).filter((value) => Number.isFinite(Date.parse(value)));
   return {
     visibleProducts: rows.length,
     qualifyingOffers: offers.length,
-    freshRetailers: new Set(offers.map((offer) => offer.retailer.id)).size,
+    freshRetailers: new Set(offers.map((offer) => offer.retailerId)).size,
     productsWithMultipleFreshRetailers: rows.filter((row) => row.retailerCount >= 2).length,
     latestOfferCheckedAt: checked.length ? checked.sort((a, b) => Date.parse(b) - Date.parse(a))[0] : null,
   };
 }
 
-function summarizeQualifyingRawOffers(
-  rawOffers: RawDealsOffer[],
-  rows: DealsRow[],
-  now = new Date()
-): DealsSummary {
-  const normalized = rawOffers
-    .map((offer) => normalizeOffer(offer, now))
-    .filter((offer): offer is NormalizedOffer => Boolean(offer));
-  const retailersByVariant = new Map<string, Set<string>>();
-  for (const offer of normalized) {
-    const key = `${offer.product.id}:${offer.variant.id}`;
-    const retailers = retailersByVariant.get(key) || new Set<string>();
-    retailers.add(offer.retailer.id);
-    retailersByVariant.set(key, retailers);
-  }
-  const offers = normalized.filter((offer) =>
-    (retailersByVariant.get(`${offer.product.id}:${offer.variant.id}`)?.size || 0) >=
-    DEALS_INDEX_GATE.minimumRetailersPerProduct
-  );
-  const checked = offers
-    .map((offer) => offer.lastCheckedAt)
-    .filter((value) => Number.isFinite(Date.parse(value)));
+function freshDealsEvidence(groups: DealsEvidence[], now: Date): DealsEvidence[] {
+  return groups.map((group) => ({
+    ...group, offers: group.offers.filter((offer) => isOfferFresh(offer.lastCheckedAt, now)),
+  })).filter((group) => new Set(group.offers.map((offer) => offer.retailerId)).size >= DEALS_INDEX_GATE.minimumRetailersPerProduct);
+}
+
+function selectDealsSnapshot(snapshot: DealsSnapshot, now = new Date()): DealsResult {
+  if (snapshot.error) return emptyDealsResult(true);
+  // The captured selection is still exact while every source offer is fresh.
+  // Once the oldest check expires, select again from all retained evidence.
+  // A clock rollback also takes the full validation path.
+  const current = snapshot.current && now.getTime() >= Date.parse(snapshot.snapshotAt || "")
+    && isOfferFresh(snapshot.oldestCheckAt, now) ? snapshot.current : null;
+  const groups = current ? [] : freshDealsEvidence(snapshot.groups, now);
+  const rows = current ? current.rows.map((selection) => {
+    const group = snapshot.groups[selection.group];
+    return materializeDealsRow(group, selection.offers.map((index) => group.offers[index]), snapshot.retailers);
+  }) : selectDealsRows(groups, snapshot.retailers);
+  // Preserve the existing summary scope: all qualifying raw offers across all
+  // eligible exact-variant groups, before retailer/product display selection.
+  const offers = groups.flatMap((group) => group.offers);
   return {
-    visibleProducts: rows.length,
-    qualifyingOffers: offers.length,
-    freshRetailers: new Set(offers.map((offer) => offer.retailer.id)).size,
-    productsWithMultipleFreshRetailers: rows.filter((row) => row.retailerCount >= 2).length,
-    latestOfferCheckedAt: checked.length
-      ? checked.sort((a, b) => Date.parse(b) - Date.parse(a))[0]
-      : null,
+    snapshotAt: snapshot.snapshotAt,
+    error: false,
+    verifiedDropsEnabled: snapshot.verifiedDropsEnabled,
+    verifiedDropsError: snapshot.verifiedDropsError,
+    rows,
+    summary: current?.summary || summarize(offers, rows),
+    verifiedDrops: snapshot.verifiedDrops.filter((row) => isOfferFresh(row.lastCheckedAt, now)),
   };
 }
 
-export function buildDealsResult(
-  rawOffers: RawDealsOffer[],
-  now = new Date()
-): DealsResult {
-  const rows = normalizeDeals(rawOffers, now);
-  return {
-    rows,
-    summary: summarizeQualifyingRawOffers(rawOffers, rows, now),
-    verifiedDrops: [],
-    verifiedDropsEnabled: false,
-    verifiedDropsError: false,
-    error: false,
-  };
+export function buildDealsResult(rawOffers: RawDealsOffer[], now = new Date()): DealsResult {
+  return selectDealsSnapshot({ ...prepareDealsEvidence(rawOffers, now), snapshotAt: now.toISOString(),
+    verifiedDrops: [], verifiedDropsEnabled: false, verifiedDropsError: false, error: false }, now);
 }
 
 export function evaluateDealsIndexability(summary: DealsSummary, valid: boolean) {
@@ -625,7 +633,8 @@ export function emptyDealsResult(error = false): DealsResult {
   const rows: DealsRow[] = [];
   return {
     rows,
-    summary: summarize(rows),
+    snapshotAt: null,
+    summary: summarize([], rows),
     verifiedDrops: [],
     verifiedDropsEnabled: false,
     verifiedDropsError: false,
@@ -641,7 +650,8 @@ export async function loadPriceDropCandidateInventory(now = new Date()) {
   return normalizePriceDropCandidateInventory(data as RawPriceDropCandidateInventory, now);
 }
 
-async function loadDeals(): Promise<DealsResult> {
+async function loadDealsSnapshot(): Promise<DealsSnapshot> {
+  const failed: DealsSnapshot = { groups: [], retailers: {}, snapshotAt: null, verifiedDrops: [], verifiedDropsEnabled: false, verifiedDropsError: false, error: true };
   const verifiedDropsEnabled = isVerifiedPriceDropsEnabled();
   const verifiedDropsPromise = verifiedDropsEnabled
     ? loadPriceDropCandidateInventory()
@@ -667,29 +677,52 @@ async function loadDeals(): Promise<DealsResult> {
       .gt("price", 0)
       .order("id", { ascending: true })
       .range(from, from + PAGE_SIZE - 1);
-    if (error) return emptyDealsResult(true);
+    if (error) return failed;
     const records = (data || []) as unknown as RawDealsOffer[];
     rawOffers.push(...records);
     if (records.length < PAGE_SIZE) break;
-    if (page === MAX_PAGES - 1) return emptyDealsResult(true);
+    if (page === MAX_PAGES - 1) return failed;
   }
-  const current = buildDealsResult(rawOffers);
+  const now = new Date();
+  // Within a fixed snapshot offers can only expire: a group with fewer than
+  // two retailers cannot become eligible until a new source read. Preserve all
+  // offers and alternative variants in every qualifying group, not final rows.
+  const source = prepareDealsEvidence(rawOffers, now);
+  const groups = freshDealsEvidence(source.groups, now);
   const historical = await verifiedDropsPromise;
-  return {
-    ...current,
+  const snapshot: DealsSnapshot = {
+    groups,
+    retailers: source.retailers,
+    snapshotAt: now.toISOString(),
+    error: false,
     verifiedDrops: historical.candidates
       .filter((row) => row.releaseEnabled)
       .map(toVerifiedPriceDropRow),
     verifiedDropsEnabled,
     verifiedDropsError: historical.error,
   };
+  // Store only references to the normalizer's selection, not another copy of
+  // every product/price. The full source remains available after an expiry.
+  const current = selectDealsSnapshot(snapshot, now);
+  snapshot.current = { summary: current.summary, rows: current.rows.map((row) => {
+    const group = groups.findIndex((entry) => entry.id === row.id && entry.variantId === row.variantId);
+    return { group, offers: row.offers.map((offer) => groups[group].offers.findIndex((entry) => entry.id === offer.id)) };
+  }) };
+  snapshot.oldestCheckAt = [...groups.flatMap((group) => group.offers.map((offer) => offer.lastCheckedAt)),
+    ...snapshot.verifiedDrops.map((row) => row.lastCheckedAt)].reduce<string | null>((oldest, checked) =>
+      !oldest || Date.parse(checked) < Date.parse(oldest) ? checked : oldest, null);
+  // unstable_cache stores the result as a JSON string inside another JSON
+  // envelope. Count that escaping too, before Next can reject cache storage.
+  return Buffer.byteLength(JSON.stringify(JSON.stringify(snapshot)), "utf8") <= MAX_DEALS_SNAPSHOT_BYTES ? snapshot : failed;
 }
 
-export const getDeals = cache(loadDeals);
+export const getDeals = cache(async () => selectDealsSnapshot(await loadDealsSnapshot()));
 
-// Shared by the deals hub and homepage: one query, cache key and freshness policy.
-export const getCachedDeals = createLifecycleDataLoader(
+// Cache only compact source evidence; both consumers select current comparisons
+// at request time. A new hourly key requires a synchronous, complete source read.
+const getCachedDealsSnapshot = createLifecycleDataLoader(
   "/deals",
-  "deals-price-intelligence-v2",
-  getDeals
+  "deals-source-evidence-v3",
+  loadDealsSnapshot
 );
+export const getCachedDeals = cache(async () => selectDealsSnapshot(await getCachedDealsSnapshot()));
