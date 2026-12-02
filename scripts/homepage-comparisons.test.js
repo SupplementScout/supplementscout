@@ -340,6 +340,18 @@ test("cached offers must stay fresh through the next homepage revalidation", () 
   assert.equal(homeData.selectHomepageComparisons(current, now).state, "empty");
 });
 
+test("exact homepage margin and public expiry boundaries remain distinct", () => {
+  for (const [ageMs, publicCurrent, homepageCurrent] of [
+    [23 * 3600000, true, true], [23 * 3600000 + 1, true, false],
+    [24 * 3600000, true, false], [24 * 3600000 + 1, false, false],
+  ]) {
+    const at = new Date(now.getTime() - ageMs).toISOString();
+    const data = result([offer(1, 20, { last_checked_at: at }), offer(2, 25, { last_checked_at: at })]);
+    assert.equal(data.rows.length > 0, publicCurrent);
+    assert.equal(homeData.selectHomepageComparisons(data, now).state === "ready", homepageCurrent);
+  }
+});
+
 test("an unchanged cached snapshot stops producing price claims after offers expire", () => {
   const cached = result();
   assert.equal(homeData.selectHomepageComparisons(cached, now).state, "ready");

@@ -1,5 +1,19 @@
 # SupplementScout Operating Plan
 
+**2 December 2026 Watchdog commercial freshness / schedule liveness — one offline Draft:**
+Starting main is `a76a397ec7b5af5e669a7c4451380a1d8e12ce77`, tree
+`e24165a46e478d845b2910bce7a6cde065ef9262`; PR586–589 are CODE RELEASE VERIFIED.
+The sole implementation extends the existing read-only watchdog, its aggregate,
+cached profile-selected history and report. Public freshness stays authoritative;
+historical48h/backlog policy stays separate. No retailer/public behaviour,
+schedule, cadence, authorization, recovery, migration or infrastructure change.
+Existing retained evidence and synthetic tests support this Draft; no production
+DB access or live source capture. H&B needs external completeness confirmation;
+Simply v3 needs ordinary operational proof;10Reps403 and frozen Predators remain
+separate. The retailer ledger and existing watchdog document record the contract,
+costs and independent-clock limitation. Stage3 OFF, all frozen scope protected.
+Stop at one Draft PR. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **2 December 2026 Simply safe review publication — one offline Draft:**
 PR586–588 are CODE RELEASE VERIFIED. Starting main is
 `74e425de950d7732fef59ae40a88788dcf6dd8bf`, tree
