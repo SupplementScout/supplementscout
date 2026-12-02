@@ -31,6 +31,16 @@ function fixture(options = {}) {
           steps: selected ? (p.platform ? [{ name: "Offline platform fixture", conclusion: "success" }]
             : Object.entries(p.stages).flatMap(([, names]) => names.length ? [{ name: names[0], conclusion: "success", completed_at: NOW.toISOString() }] : [])) : [] };
       });
+      for (const name of new Set(group.map(p => p.review_publication?.job_name).filter(Boolean))) {
+        const steps = group.filter(p => p.review_publication?.job_name === name).map(p => {
+          const business = jj.find(j => p.job_name ? j.name === p.job_name
+            : j.steps.some(s => p.stages.capture.includes(s.name)));
+          return { name: p.review_publication.step_name, status: "completed",
+            conclusion: business?.conclusion === "success" ? "success" : "skipped" };
+        });
+        jj.push({ id: run.id * 10 + jj.length, name, status: "completed", conclusion: "success",
+          steps: [{ name: "Run actions/checkout@v6", status: "completed", conclusion: "success" }, ...steps] });
+      }
       jobs.set(String(run.id), jj);
     }
   }
@@ -287,8 +297,9 @@ test("shared scan cap leaves unproven older selection UNKNOWN rather than inferr
 test("publication failure is separately actionable even with complete business metadata",async()=>{
   const f=fixture({setup({histories,jobs}){
     const run=histories.get("whey-okay-offer-refresh.yml")[0],p=config.retailers.find(p=>p.id===3);
-    jobs.get(String(run.id)).push({id:9999,name:p.review_publication.job_name,conclusion:"failure",
-      steps:[{name:p.review_publication.step_name,conclusion:"failure"}]});
+    const publication=jobs.get(String(run.id)).find(j=>j.name===p.review_publication.job_name);
+    publication.conclusion="failure";
+    publication.steps.find(s=>s.name===p.review_publication.step_name).conclusion="failure";
   }});
   const r=row(await f.read(),3);assert.equal(r.execution,"COMPLETE_SUCCESS");assert.equal(r.publication,"failure");
   assert.ok(r.reasons.includes("REVIEW_PUBLICATION_FAILED"));assert.equal(r.owner_attention_required,true);
@@ -335,3 +346,104 @@ test("failed platform audit proves delivery only and never authorizes retry",asy
   assert.equal(worker.status,"HEALTHY");assert.equal(worker.execution,"FAILED_OR_INCOMPLETE");assert.equal(worker.owner_attention_required,true);
   assert.equal(r.metrics.http_requests,39);assert.equal(f.calls.filter(c=>c.method==="POST").length,1);
 });
+
+function publicationFixture(retailerId, mutate) {
+  return fixture({ setup(state) {
+    const profile = config.retailers.find(p => p.id === retailerId);
+    const run = state.histories.get(profile.workflow).find(r => state.jobs.get(String(r.id))
+      .some(j => j.name === profile.review_publication.job_name
+        && j.steps.some(s => s.name === profile.review_publication.step_name && s.conclusion === "success")));
+    const jobs = state.jobs.get(String(run.id));
+    const publication = jobs.find(j => j.name === profile.review_publication.job_name);
+    const step = publication.steps.find(s => s.name === profile.review_publication.step_name);
+    mutate({ ...state, profile, run, jobs, publication, step });
+  } });
+}
+test("review A: complete business and exact required publication metadata are healthy", async () => {
+  const r = await fixture().read();
+  for (const p of config.retailers.filter(p => p.review_publication)) {
+    assert.equal(row(r,p.id).publication,"success");
+    assert.equal(row(r,p.id).owner_attention_required,false);
+  }
+  assert.equal(r.notification.candidate,false);
+});
+for (const [name, mutate, status, code] of [
+  ["B missing job", x => x.jobs.splice(x.jobs.indexOf(x.publication),1), "UNKNOWN", "REVIEW_PUBLICATION_EVIDENCE_MISSING"],
+  ["C missing exact step", x => x.publication.steps.splice(x.publication.steps.indexOf(x.step),1), "UNKNOWN", "REVIEW_PUBLICATION_EVIDENCE_MISSING"],
+  ["D unexpected skipped step", x => {x.step.conclusion="skipped";}, "skipped", "REVIEW_PUBLICATION_SKIPPED"],
+  ["E cancelled publication", x => {x.step.conclusion="cancelled";x.publication.conclusion="cancelled";}, "cancelled", "REVIEW_PUBLICATION_CANCELLED"],
+  ["F failed exact step", x => {x.step.conclusion="failure";x.publication.conclusion="failure";}, "failure", "REVIEW_PUBLICATION_FAILED"],
+  ["C incomplete exact step", x => {x.step.conclusion=null;x.step.status="in_progress";}, "UNKNOWN", "REVIEW_PUBLICATION_EVIDENCE_MISSING"]
+]) {
+  test("review " + name + " cannot conceal required publication evidence", async () => {
+    const f=publicationFixture(3,mutate),r=await f.read(),p=row(r,3);
+    assert.equal(p.status,"HEALTHY");assert.equal(p.execution,"COMPLETE_SUCCESS");
+    assert.equal(p.publication,status);assert.equal(p.owner_attention_required,true);
+    assert.ok(p.reasons.includes(code));assert.equal(r.notification.candidate,true);
+    assert.equal(r.notification.delivered,false);assert.equal(r.metrics.http_requests,39);
+  });
+}
+for (const [successful,failed] of [[15,16],[16,15]]) {
+  test("review G/H: exact sibling "+successful+" succeeds while "+failed+" fails",async()=>{
+    const f=publicationFixture(failed,x=>{x.step.conclusion="failure";x.publication.conclusion="failure";});
+    const r=await f.read(),good=row(r,successful),bad=row(r,failed);
+    assert.equal(good.publication,"success");assert.equal(good.owner_attention_required,false);
+    assert.ok(!good.reasons.includes("REVIEW_PUBLICATION_FAILED"));
+    assert.equal(bad.publication,"failure");assert.equal(bad.owner_attention_required,true);
+    assert.ok(bad.reasons.includes("REVIEW_PUBLICATION_FAILED"));assert.equal(r.metrics.http_requests,39);
+  });
+}
+test("review I: failed common prerequisite is actionable without false profile failure attribution",async()=>{
+  const f=publicationFixture(15,x=>{
+    x.publication.conclusion="failure";
+    x.publication.steps[0].conclusion="failure";
+    for(const step of x.publication.steps.slice(1))step.conclusion="skipped";
+  });
+  const r=await f.read();
+  for(const id of [15,16]){
+    const p=row(r,id);assert.equal(p.status,"HEALTHY");assert.equal(p.owner_attention_required,true);
+    assert.ok(p.reasons.includes("REVIEW_PUBLICATION_INFRASTRUCTURE_FAILED"));
+    assert.ok(!p.reasons.includes("REVIEW_PUBLICATION_FAILED"));
+  }
+});
+test("review I: infrastructure failure after exact success remains separate from publication",async()=>{
+  const f=publicationFixture(15,x=>{
+    x.publication.conclusion="failure";
+    x.publication.steps.push({name:"Upload shared queue refresh evidence",conclusion:"failure",status:"completed"});
+  });
+  for(const p of (await f.read()).observations.filter(p=>["15","16"].includes(p.retailer_id))){
+    assert.equal(p.publication,"success");assert.equal(p.owner_attention_required,true);
+    assert.ok(p.reasons.includes("REVIEW_PUBLICATION_INFRASTRUCTURE_FAILED"));
+    assert.ok(!p.reasons.includes("REVIEW_PUBLICATION_FAILED"));
+  }
+});
+test("review I: unattributed job failure is explicit uncertainty, not invented profile failure",async()=>{
+  const f=publicationFixture(15,x=>{x.publication.conclusion="failure";});
+  const p=row(await f.read(),15);assert.equal(p.publication,"success");
+  assert.ok(p.reasons.includes("REVIEW_PUBLICATION_JOB_OUTCOME_UNKNOWN"));
+  assert.ok(!p.reasons.includes("REVIEW_PUBLICATION_FAILED"));assert.equal(p.owner_attention_required,true);
+});
+test("review J: expected unselected sibling publication skips do not replace the actual selected run",async()=>{
+  const f=fixture(),r=await f.read(),p=config.retailers.find(p=>p.id===9);
+  const latest=f.histories.get(sharedName)[0];
+  const skipped=f.jobs.get(String(latest.id)).find(j=>j.name===p.review_publication.job_name).steps
+    .find(s=>s.name===p.review_publication.step_name);
+  assert.equal(skipped.conclusion,"skipped");
+  assert.equal(row(r,9).last_scheduled_run_id,String(f.histories.get(sharedName)[1].id));
+  assert.equal(row(r,9).publication,"success");assert.equal(row(r,9).owner_attention_required,false);
+  assert.equal(row(r,5).publication,"NOT_CONFIGURED");assert.equal(row(r,5).owner_attention_required,false);
+});
+for(const id of [3,12]){
+  test("review K: scheduled read-only "+id+" cannot imply completed commercial refresh or publication expectation",async()=>{
+    const f=publicationFixture(id,x=>{
+      const primary=x.jobs.find(j=>j.steps?.some(s=>x.profile.stages.capture.includes(s.name)));
+      for(const step of primary.steps)if(!x.profile.stages.capture.includes(step.name))step.conclusion="skipped";
+      x.step.conclusion="skipped";x.publication.conclusion="skipped";
+    });
+    const r=await f.read(),p=row(r,id);
+    assert.equal(p.status,"HEALTHY");assert.equal(p.execution,"READ_ONLY_COMPLETE");
+    assert.equal(p.owner_attention_required,true);assert.ok(p.reasons.includes("SCHEDULED_APPLY_METADATA_MISSING"));
+    assert.ok(p.reasons.includes("REVIEW_PUBLICATION_EXPECTATION_UNKNOWN"));
+    assert.ok(!p.reasons.includes("REVIEW_PUBLICATION_FAILED"));assert.equal(r.metrics.http_requests,39);
+  });
+}

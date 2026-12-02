@@ -21,15 +21,31 @@ async function observe({ env, fetchImpl, jwtProvider, now = new Date(), clock = 
   const profiles = targets(settings), workflows = [...new Set(profiles.map(p => p.workflow).filter(Boolean))];
   const client = createGithubMetadataClient({ workflows, fetchImpl, clock, limits });
   const cache = new Map(), rows = [];
-  function output(profile, result, attempt, codes = []) {
+  function output(profile, result, attempt, codes = [], jobs = []) {
     const execution = attempt?.result || result.last_observed_execution_result || null;
-    const publication = ["success", "failure", "cancelled", "skipped"].includes(attempt?.review_publication?.conclusion)
-      ? attempt.review_publication.conclusion : null;
-    const publicationFailed = publication === "failure" || attempt?.review_publication?.job_conclusion === "failure";
+    const publication = !profile.review_publication ? "NOT_CONFIGURED"
+      : ["success", "failure", "cancelled", "skipped"].includes(attempt?.review_publication?.conclusion)
+        ? attempt.review_publication.conclusion : "UNKNOWN";
+    const publicationCodes = [];
+    if (profile.review_publication && attempt?.event === "schedule") {
+      if (publication === "failure") publicationCodes.push("REVIEW_PUBLICATION_FAILED");
+      else if (publication === "cancelled") publicationCodes.push("REVIEW_PUBLICATION_CANCELLED");
+      else if (publication !== "success") publicationCodes.push(execution === "COMPLETE_SUCCESS"
+        ? publication === "skipped" ? "REVIEW_PUBLICATION_SKIPPED" : "REVIEW_PUBLICATION_EVIDENCE_MISSING"
+        : "REVIEW_PUBLICATION_EXPECTATION_UNKNOWN");
+      const job = jobs.find(j => j.name === profile.review_publication.job_name);
+      const profileSteps = new Set(profiles.filter(p => p.workflow === profile.workflow
+        && p.review_publication?.job_name === profile.review_publication.job_name).map(p => p.review_publication.step_name));
+      const failedSteps = (job?.steps || []).filter(s => ["failure","cancelled","timed_out","action_required","startup_failure"].includes(s.conclusion));
+      if (failedSteps.some(s => !profileSteps.has(s.name))) publicationCodes.push("REVIEW_PUBLICATION_INFRASTRUCTURE_FAILED");
+      else if (["failure","cancelled","timed_out","action_required","startup_failure"].includes(job?.conclusion)
+        && !failedSteps.length) publicationCodes.push("REVIEW_PUBLICATION_JOB_OUTCOME_UNKNOWN");
+    }
     const notices = [...new Set([...codes, ...(result.warning_code ? [result.warning_code] : []),
       ...(result.failure_code ? [result.failure_code] : []),
       ...(execution === "FAILED_OR_INCOMPLETE" ? ["SELECTED_EXECUTION_FAILED_OR_INCOMPLETE"] : []),
-      ...(publicationFailed ? ["REVIEW_PUBLICATION_FAILED"] : [])])];
+      ...(attempt?.event === "schedule" && execution === "READ_ONLY_COMPLETE" && profile.stages?.apply?.length
+        ? ["SCHEDULED_APPLY_METADATA_MISSING"] : []), ...publicationCodes])];
     return { retailer_id: profile.platform ? null : String(profile.id), name: profile.name, workflow: profile.workflow,
       status: result.status, last_scheduled_run_id: result.last_scheduled_run_id || null,
       last_scheduled_run_created_at: result.last_scheduled_run_created_at || null,
@@ -115,7 +131,7 @@ async function observe({ env, fetchImpl, jwtProvider, now = new Date(), clock = 
             }
             const queued = run.status !== "completed";
             if (queued) attempt = { result: "QUEUED_OR_IN_PROGRESS" };
-            resolved.set(id, output(p, result, attempt, queued ? ["NATURAL_EXECUTION_NOT_COMPLETED"] : []));
+            resolved.set(id, output(p, result, attempt, queued ? ["NATURAL_EXECUTION_NOT_COMPLETED"] : [], jobs));
             pending.delete(id);
           }
           if (!pending.size) break;
@@ -148,7 +164,7 @@ async function observe({ env, fetchImpl, jwtProvider, now = new Date(), clock = 
     status: rows.some(r => r.status === "UNKNOWN") ? "UNKNOWN" : attention.length ? "ATTENTION_REQUIRED" : "HEALTHY",
     owner_attention_required: !!attention.length, observations: rows, metrics: client.metrics(),
     limitations: ["CREATION_GAP_NOT_INTENDED_CRON", "METADATA_NOT_COMMERCIAL_FRESHNESS_OR_COVERAGE",
-      "MANUAL_RECOVERY_DOES_NOT_RESET_NATURAL_CLOCK"],
+      "MANUAL_RECOVERY_DOES_NOT_RESET_NATURAL_CLOCK", "PUBLICATION_METADATA_NOT_DURABLE_PROOF"],
     early_warning: "Selected execution failure/incompletion is actionable before creation thresholds; no speculative offer-expiry estimate.",
     notification: { delivered: false, channel: "NOT_CONFIGURED", candidate: !!attention.length,
       deduplication_key: attention.length ? createHash("sha256").update(JSON.stringify(signature)).digest("hex") : null } };
