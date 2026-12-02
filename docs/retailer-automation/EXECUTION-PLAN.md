@@ -1,5 +1,60 @@
 # Retailer Automation Consolidation Execution Plan
 
+**2 December 2026 Simply safe review publication — offline Draft boundary:**
+PR586–588 code releases are verified. Starting main
+`74e425de950d7732fef59ae40a88788dcf6dd8bf` has approved tree
+`63d00a75b3d3d921969f1c530c94bf9813162155`. No duplicate repair PR or later
+ordinary Simply success was present at task preflight; latest ordinary run
+46772363220 remains historical failed evidence, not current price evidence.
+
+The reproduced PR588 fixture passes classification/plan sealing with109 held
+prices,8 executable verifications and3 synthetic canonical conflicts, then
+fails the released publication gate: source-missing review partition drifted.
+The v2/28 November authority admits SOURCE_MISSING only. Proposed v3 keeps
+AUTOMATIC/schedule-only, complete healthy HTTP200/pagination, approved manifest,
+SQL validator, source/baseline/run/freshness hashes and full120-offer coverage.
+It references existing SOURCE_REVIEW_POLICIES for exactly MASS_PRICE,
+MASS_CHANGE and CANONICAL_IDENTITY_CONFLICT alongside SOURCE_MISSING. Explicit
+manual-only normalization excludes generic mixed commercial review cards.
+The absence count equals only actual missing-source rows. Aggregate evidence
+is recalculated with the existing guard policy/predicate; the existing PR588
+observation/execution/quarantine accounting is validated where price proof
+applies. Observed prices remain evidence, never executable proposed offers.
+No source-missing-only v2 contract is silently reused as v3 authority.
+
+The existing source binder, sealed request and PR586 lifecycle retain PENDING,
+KEEP_UNCHANGED, idempotency, compatible legacy cards, duplicate protection,
+approved-decision preservation and owned-kind-only reconciliation. Existing
+worker adapters and coordinator exclude both manual operations even if a card
+were separately approved; no new execution request or worker authority is added.
+Current focused regression has213 PASS covering A–O, including actual shared
+buildRun/dry-run, mocked SQL, valid ordinary price/stock execution alongside
+manual reviews, non-price MASS_CHANGE, invalid bindings/guards/identity,
+expiry, seal failure, idempotency, lifecycle and other retailers. Final local
+quick/full and exact-HEAD CI evidence belongs on the single Draft PR; test-file
+inventory373 is unchanged. Mock results are not production execution evidence.
+
+All-review/zero-executable remains blocked: the existing driver does not run
+SQL validation without plans, so complete-source publication still refuses it.
+Latest worker failure46855769070 (previous main a90176a) is independently proved
+by artifact15592425088, owner-decision-audit.json SHA256
+`54c08b43f5bd42c08c9e767cb8936089dc084f3a2a47aa2f2287efbce5f3aa15`:
+the sole system failure is ACTIVE_REVIEW_DUPLICATE for7:670, IDs1030/12614.
+No cause is inferred for the other three runs. This PR does not mutate those
+reviews or repair the worker; fresh valid lifecycle/operational proof remains
+required. The109 historical IDs/prices and commercial validity remain unknown.
+
+This task adds no source capture, DB query, workflow, infrastructure or cadence.
+Runtime overhead is bounded in-memory validation/hashing of at most120 approved
+rows and small per-review evidence; recurring network/DB/paid-service cost is
+unchanged. Task live source reads0, production DB reads0, business writes0,
+control-plane writes0. Branch-only Preview suppression uses existing vercel.json.
+A separate exact owner release is required for the expanded scheduled manual
+publication authority. No merge/deployment/publication/dispatch/apply is performed.
+PR587/588 runtime, thresholds, identities/nutrition/history, public freshness,
+schedules/watchdog, other incidents and frozen SEO/guides/experiments are protected.
+INCIDENT OPEN PENDING OPERATIONAL VERIFICATION. Stop at this Draft; no next repair.
+
 **2 December 2026 Simply confirmation/execution contract — offline Draft:**
 Owner authorization is one correction Draft from main
 `a90176a56ff5a0c88f2b687a06e191e76a04fb73`; no merge or deployment. PR586/587

@@ -344,7 +344,7 @@ function buildOutput(source, baseline, rows, options, env = process.env) {
   const observedOfferIds = sortedIds([...source.contract.review_offer_ids, ...priorReviewIds]);
   invariant(observedOfferIds.every((offerId) => source.contract.catalogue_offer_ids.includes(offerId)), `${profileLabel(profile)} active review is outside the fresh catalogue scope`);
   const manifest = { schema_version: 1, kind: "automation-review-publisher-manifest", generated_at: source.contract.created_at, retailer_id: retailer.id, retailer: retailer.name, retailer_slug: retailer.slug, observed_offer_ids: observedOfferIds, workflow_run_id: options.sourceRunId, artifact_id: options.sourceArtifactId, commit_sha: options.sourceCommitSha, report_sha256: source.contract.file_hashes.report, artifact_sha256: options.sourceArtifactDigest, rows };
-  const scopedActiveRows = profile.reviewType === "source-missing"
+  const scopedActiveRows = profile.reviewType === "source-missing" || profile.manualReviewOnly
     ? baseline.activeRows.filter(row => String(row.retailer_id) === retailer.id && profile.matchesActiveReview(row))
     : baseline.activeRows;
   invariant(!baseline.activeRows.some(row => String(row.retailer_id) === retailer.id

@@ -532,3 +532,29 @@ migrations, credential/permission/schedule/rollout changes, STAGING writes or
 eBay API/membership changes. Release requires a separate owner decision bound
 to the final reviewed SHA. Existing manual apply/retry authorization stays in
 force; diagnostic validation_context=schedule never grants write authority.
+
+## 2 December 2026 — Simply narrow manual publication v3: Draft development only
+
+Owner instruction: “the owner authorizes development and offline verification
+of one bounded Draft PR extending Simply's existing review-publication contract.”
+The intended scope is existing SOURCE_MISSING plus legitimately quarantined
+MASS_PRICE/MASS_CHANGE and evidenced CANONICAL_IDENTITY_CONFLICT, solely for
+manual review registration and reconciliation in the existing approved120.
+
+The proposed profile references the existing canonical policies. All cards stay
+PENDING, KEEP_UNCHANGED and non-executable. No price approval, execution request,
+commercial apply, extra review category, threshold/manifest/worker change or
+weakened source/SQL validation is authorized. PR586 lifecycle protections remain.
+
+This decision authorizes offline code/tests/ledgers, required safe CI and one
+Draft PR only. It does not authorize live source/DB access, production review
+publication, manual reconciliation, dispatch, business/control-plane mutation,
+merge or deployment. Historical109 price changes remain unapproved and unknown.
+
+The proposed `simply-supplements-automation-review-source-v3` fingerprint domain
+separates this policy from v2. The 28 November SOURCE_MISSING-only authorization
+above remains historical and is not silently broadened. Before v3 can become
+effective, a separate owner decision must approve the exact reviewed HEAD/tree
+and explicitly permit these four scheduled manual review kinds and their shared
+lifecycle. The existing versioned profile, dated decision ledger and guarded
+exact release provide that boundary; no second authority framework is introduced.

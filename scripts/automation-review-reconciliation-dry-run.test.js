@@ -1762,6 +1762,12 @@ function writeSimplyReviewFixture(reviewIds = ["1001", "1002", "1003"]) {
   report.source.diagnostic = { pagination_completed: true, final_http_status: 200 };
   Object.assign(diagnostic.source, { http_status: 200, pagination_completed: true });
   report.discovery = { catalogue_creates: 0, missing_variants: reviewIds.length, missing_variants_review_only: reviewIds.length, missing_variants_marked_unavailable: 0 };
+  for (const row of report.review_rows) Object.assign(row, {
+    retailer_product_id: baseline.snapshot.rows.find(before => before.offer_id === row.offer_id).mapping_id,
+    old_price: "10.00", old_stock: true,
+    action: "BLOCK_SOURCE_ANOMALY", changed_fields: { price: false, stock: false, url: false, blocked: true },
+    new_price: null, new_stock: null, proposed_offer: null,
+  });
   diagnostic.guard_results = [
     { guard: "SOURCE_HEALTH", result: "PASS" },
     { guard: "APPROVED_MAPPING_COVERAGE", result: reviewIds.length ? "REVIEW_ISOLATED" : "PASS", expected: scopeRows.length, matched: scopeRows.length - reviewIds.length, source_absent_review_rows: reviewIds.length, source_absent_marked_unavailable: 0 },
@@ -1772,7 +1778,7 @@ function writeSimplyReviewFixture(reviewIds = ["1001", "1002", "1003"]) {
   return { ...fixture, report, diagnostic, reportFile, diagnosticFile, baselineFile };
 }
 
-test("Simply publication policy v2 seals 117 executable and three missing-source manual reviews without changing BLOCK/0", async () => {
+test("Simply publication policy v3 retains 117 executable and three missing-source manual reviews without changing BLOCK/0", async () => {
   const fixture = writeSimplyReviewFixture();
   const env = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule", GITHUB_REF: "refs/heads/main", GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_RUN_ID: "123456", GITHUB_RUN_ATTEMPT: "1", GITHUB_SHA: SOURCE.commit, DURABLE_SEALED_ARTIFACTS_ENFORCEMENT: "ON" };
   const contract = buildFitHouseSourceContract(fixture.directory, env, "simply-supplements");
