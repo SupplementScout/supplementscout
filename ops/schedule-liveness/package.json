@@ -1,0 +1,13 @@
+{
+  "name": "supplementscout-schedule-liveness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {}
+}

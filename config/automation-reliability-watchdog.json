@@ -1,5 +1,8 @@
 {
   "schema_version": 3,
+  "independent_schedule_liveness": {
+    "watchdog": { "workflow": "automation-reliability-watchdog.yml", "cadence_minutes": 360 }
+  },
   "maximum_success_age_hours": 48,
   "commercial_freshness": { "warning_horizon_hours": 9 },
   "retailer_schedule_liveness": {

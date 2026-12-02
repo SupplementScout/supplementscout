@@ -1,0 +1,320 @@
+"use strict";
+const test = require("node:test"), assert = require("node:assert/strict");
+const fs = require("node:fs"), path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const { performance } = require("node:perf_hooks");
+const config = require("../config/automation-reliability-watchdog.json");
+const { observe, targets } = require("../ops/schedule-liveness/lib/observe");
+const { REPOSITORY, LIMITS, createGithubMetadataClient } = require("../ops/schedule-liveness/lib/github-metadata");
+const { createHandler } = require("../ops/schedule-liveness/api/liveness");
+const { build, FILES } = require("../ops/schedule-liveness/build");
+const NOW = new Date("2026-12-02T20:00:00Z"), SHA = "a".repeat(40);
+const ENV = { SCHEDULE_GITHUB_APP_ID: "OFFLINE_TEST", SCHEDULE_GITHUB_INSTALLATION_ID: "1" };
+const jwtProvider = () => "OFFLINE_SYNTHETIC_JWT";
+const scheduled = (id, age = 10) => ({ id, event: "schedule", head_branch: "main", head_sha: SHA, status: "completed",
+  conclusion: "success", created_at: new Date(+NOW - age * 60000).toISOString(), updated_at: NOW.toISOString() });
+const ps = targets(config);
+const workflows = [...new Set(ps.map(p => p.workflow).filter(Boolean))];
+const sharedName = "fit-house-offer-refresh.yml";
+function fixture(options = {}) {
+  const calls = [], histories = new Map(), jobs = new Map();
+  let nextId = 100;
+  for (const workflow of workflows) {
+    const group = ps.filter(p => p.workflow === workflow);
+    const rr = workflow === sharedName ? [scheduled(nextId++), scheduled(nextId++, 20)] : [scheduled(nextId++)];
+    histories.set(workflow, rr);
+    for (const [index, run] of rr.entries()) {
+      const jj = group.map((p, i) => {
+        const selected = workflow !== sharedName || (index === 0 ? [15,16].includes(p.id) : [9,14].includes(p.id));
+        return { id: run.id * 10 + i, name: p.job_name || "main", status: "completed",
+          conclusion: selected ? "success" : "skipped",
+          steps: selected ? (p.platform ? [{ name: "Offline platform fixture", conclusion: "success" }]
+            : Object.entries(p.stages).flatMap(([, names]) => names.length ? [{ name: names[0], conclusion: "success", completed_at: NOW.toISOString() }] : [])) : [] };
+      });
+      jobs.set(String(run.id), jj);
+    }
+  }
+  options.setup?.({ histories, jobs });
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, method: init.method });
+    const override = await options.respond?.(new URL(url), init, calls);
+    if (override) return override;
+    if (init.method === "POST") {
+      assert.equal(url, "https://api.github.com/app/installations/1/access_tokens");
+      assert.deepEqual(JSON.parse(init.body), { repositories: ["supplementscout"], permissions: { actions: "read", contents: "read" } });
+      return Response.json(options.token || { token: "OFFLINE_SYNTHETIC_ACCESS", expires_at: new Date(+NOW + 3600000).toISOString(),
+        repositories: [{ full_name: REPOSITORY }], permissions: { actions: "read", contents: "read", metadata: "read" } });
+    }
+    const u = new URL(url);
+    if (u.pathname.includes("/contents/")) {
+      const source = fs.readFileSync(path.join(__dirname, "../.github/workflows", path.basename(u.pathname)), "utf8");
+      assert.equal(u.searchParams.get("ref"), SHA);
+      return Response.json({ encoding: "base64", size: Buffer.byteLength(source), content: Buffer.from(source).toString("base64"), sha: "b".repeat(40) });
+    }
+    const jm = /\/runs\/(\d+)\/jobs$/.exec(u.pathname);
+    if (jm) { const jj = jobs.get(jm[1]) || []; return Response.json({ total_count: jj.length, jobs: jj }); }
+    const workflow = decodeURIComponent(u.pathname.split("/").at(-2));
+    let runs = histories.get(workflow) || [];
+    if (u.searchParams.has("created")) runs = runs.filter(r => Date.parse(r.created_at) >= Date.parse(u.searchParams.get("created").slice(2)));
+    const count = runs.length, per = Number(u.searchParams.get("per_page")), page = Number(u.searchParams.get("page"));
+    return Response.json({ total_count: count, workflow_runs: runs.slice((page - 1) * per, page * per) });
+  };
+  return { calls, histories, jobs, fetchImpl, read: extra => observe({ env: ENV, jwtProvider, now: NOW, clock: () => +NOW, fetchImpl, ...extra }) };
+}
+const row = (report, id) => report.observations.find(x => x.retailer_id === String(id));
+test("A I J M Z: full profile fixture is selected per sibling, frozen explicit, compact and notification-ready", async () => {
+  const f = fixture(), r = await f.read();
+  assert.equal(r.status, "HEALTHY");
+  assert.equal(r.observations.length, 16);
+  assert.equal(row(r, 13).status, "INTENTIONALLY_NOT_SCHEDULED");
+  assert.equal(row(r, 9).last_scheduled_run_id, String(f.histories.get(sharedName)[1].id));
+  assert.equal(row(r, 16).last_scheduled_run_id, String(f.histories.get(sharedName)[0].id));
+  assert.equal(r.metrics.http_requests, 39);
+  assert.equal(f.calls.filter(c => c.url.includes("/contents/")).length, 1);
+  assert.equal(f.calls.filter(c => c.url.includes("/jobs?")).length, 13);
+  assert.equal(r.notification.candidate, false); assert.equal(r.notification.delivered, false);
+  assert.ok(Buffer.byteLength(JSON.stringify(r)) < 16384);
+  assert.ok(!JSON.stringify(r).includes("OFFLINE_SYNTHETIC"));
+});
+for (const [minutes, status] of [[1440,"HEALTHY"],[1440.001,"DELAYED"],[1980,"DELAYED"],[1980.001,"BROKEN"]]) {
+  test("B: unchanged retailer threshold at " + minutes, async () => {
+    const f = fixture({ setup({ histories }) { histories.get("whey-okay-offer-refresh.yml")[0].created_at = scheduled(1, minutes).created_at; } });
+    assert.equal(row(await f.read(), 3).status, status);
+  });
+}
+for (const [workflow, id] of [["whey-okay-offer-refresh.yml","3"],["automation-review-queue-worker.yml","review_queue_worker_schedule"],["automation-reliability-watchdog.yml","watchdog_schedule"]]) {
+  test("C K L: confirmed absence for " + workflow, async () => {
+    const f = fixture({ setup({ histories }) { histories.set(workflow, []); } });
+    const r = await f.read();
+    const entry = id === "3" ? row(r, 3) : r.observations.find(x => x.name === id || x.workflow === workflow);
+    assert.equal(entry.status, "BROKEN"); assert.equal(entry.last_scheduled_run_id, null);
+  });
+}
+for (const [minutes, status] of [[60,"HEALTHY"],[60.001,"DELAYED"],[120,"DELAYED"],[120.001,"BROKEN"]]) {
+  test("K: worker threshold " + minutes, async () => {
+    const f = fixture({ setup({ histories }) { histories.get("automation-review-queue-worker.yml")[0].created_at = scheduled(1, minutes).created_at; } });
+    assert.equal((await f.read()).observations.find(x => x.workflow === "automation-review-queue-worker.yml").status, status);
+  });
+}
+for (const [minutes,status] of [[360,"HEALTHY"],[360.001,"DELAYED"],[720,"DELAYED"],[720.001,"BROKEN"]]) {
+  test("L: self watchdog derives one/two cadence bands " + minutes, async () => {
+    const f = fixture({ setup({ histories }) { histories.get("automation-reliability-watchdog.yml")[0].created_at = scheduled(1, minutes).created_at; } });
+    assert.equal((await f.read()).observations.find(x => x.workflow === "automation-reliability-watchdog.yml").status,status);
+  });
+}
+test("self cadence config binds unchanged native six-hour cron", () => {
+  const wf = fs.readFileSync(path.join(__dirname,"../.github/workflows/automation-reliability-watchdog.yml"),"utf8");
+  const hours = Number(wf.match(/cron: "11 \*\/(\d+) \* \* \*"/)[1]);
+  assert.equal(config.independent_schedule_liveness.watchdog.cadence_minutes, hours * 60);
+});
+test("D: malformed history cannot become confirmed absence", async () => {
+  const f = fixture({ respond(u) { if (u.pathname.endsWith("/runs")) return Response.json({ workflow_runs: [] }); } });
+  const r = await f.read(); assert.ok(r.observations.filter(x => x.workflow).every(x => x.status === "UNKNOWN"));
+});
+test("D: incomplete job pagination cannot become healthy", async () => {
+  const f = fixture({ respond(u) { if (u.pathname.endsWith("/jobs")) return Response.json({ total_count: 201,
+    jobs: Array.from({length:100},(_,i)=>({id: Number(u.searchParams.get("page"))*100+i, name:"offline", steps:[]})) }); } });
+  const r = await f.read(); assert.equal(row(r,3).status,"UNKNOWN");
+  assert.ok(row(r,3).reasons.includes("JOBS_HISTORY_INCOMPLETE"));
+});
+test("D: freshness anchor recovers a newer run hidden from first listing without duplicate jobs", async () => {
+  const f = fixture({ respond(u) {
+    if (u.pathname.includes("whey-okay") && u.pathname.endsWith("/runs") && !u.searchParams.has("created"))
+      return Response.json({total_count:0,workflow_runs:[]});
+  } });
+  const r=await f.read(); assert.equal(row(r,3).status,"HEALTHY"); assert.equal(r.metrics.http_requests,39);
+});
+test("E: ambiguous shared profile is UNKNOWN, not another successful sibling", async () => {
+  const f=fixture({setup({jobs,histories}) {
+    const id=String(histories.get(sharedName)[0].id);
+    jobs.set(id,jobs.get(id).filter(j=>j.name!=="holland-barrett-offer-refresh"));
+  }});
+  const r=await f.read(); assert.equal(row(r,16).status,"UNKNOWN"); assert.equal(row(r,15).status,"HEALTHY");
+});
+test("F: a manual run returned against the event filter never resets natural liveness", async () => {
+  const f=fixture({setup({histories}) { histories.get("whey-okay-offer-refresh.yml")[0].event="workflow_dispatch"; }});
+  assert.equal(row(await f.read(),3).status,"UNKNOWN");
+});
+test("F: manual recovery is deliberately not queried; old natural delivery stays broken", async () => {
+  const f=fixture({setup({histories}) { histories.get("whey-okay-offer-refresh.yml")[0].created_at=scheduled(1,2100).created_at; }});
+  assert.equal(row(await f.read(),3).status,"BROKEN");
+  assert.ok(f.calls.filter(c=>c.method==="GET"&&c.url.includes("/runs?")).every(c=>new URL(c.url).searchParams.get("event")==="schedule"));
+});
+test("G: dedicated queued natural delivery remains separate from execution",async()=>{
+  const f=fixture({setup({histories,jobs}) {const run=histories.get("whey-okay-offer-refresh.yml")[0];run.status="queued";run.conclusion=null;jobs.set(String(run.id),[]);}});
+  const r=row(await f.read(),3);assert.equal(r.status,"HEALTHY");assert.equal(r.execution,"QUEUED_OR_IN_PROGRESS");assert.equal(r.owner_attention_required,true);
+});
+test("G: queued shared run with no selection metadata remains UNKNOWN",async()=>{
+  const f=fixture({setup({histories,jobs}) {const run=histories.get(sharedName)[0];run.status="queued";run.conclusion=null;jobs.set(String(run.id),[]);}});
+  const r=await f.read();for(const id of [9,14,15,16])assert.equal(row(r,id).status,"UNKNOWN");
+});
+test("H I: failed selected H&B proves delivery and cannot hide behind Gladiator",async()=>{
+  const f=fixture({setup({histories,jobs}) {const j=jobs.get(String(histories.get(sharedName)[0].id)).find(j=>j.name==="holland-barrett-offer-refresh");j.conclusion="failure";j.steps[0].conclusion="failure";}});
+  const r=await f.read();assert.equal(row(r,16).status,"HEALTHY");assert.equal(row(r,16).execution,"FAILED_OR_INCOMPLETE");
+  assert.equal(row(r,16).owner_attention_required,true);assert.equal(row(r,15).execution,"COMPLETE_SUCCESS");
+});
+for(const [status,headers,code] of [[502,{},"GITHUB_HTTP_502"],[429,{"retry-after":"120"},"RATE_LIMITED"],[403,{"x-ratelimit-remaining":"0"},"RATE_LIMITED"]]){
+  test("N O: "+status+" stops without retry or healthy fallback",async()=>{
+    const f=fixture({respond(u,init){if(init.method==="GET")return new Response("",{status,headers});}});
+    const r=await f.read();assert.equal(r.metrics.http_requests,2);assert.equal(row(r,3).status,"UNKNOWN");assert.ok(row(r,3).reasons.includes(code));
+    if(status===429)assert.equal(r.metrics.retry_after_seconds,120);
+  });
+}
+test("R: hard71 request budget includes auth and stops request72 before network",async()=>{
+  const f=fixture(), c=createGithubMetadataClient({workflows,fetchImpl:f.fetchImpl,clock:()=>+NOW});
+  await c.authenticate(ENV,jwtProvider);
+  const url="https://api.github.com/repos/"+REPOSITORY+"/actions/workflows/kior-offer-refresh.yml/runs?event=schedule&branch=main&per_page=1&page=1";
+  for(let i=0;i<70;i++)await c.fetchJson(url);
+  await assert.rejects(c.fetchJson(url),{code:"REQUEST_BUDGET_EXHAUSTED"});assert.equal(f.calls.length,71);
+});
+test("R: observation request exhaustion is explicit UNKNOWN",async()=>{
+  const r=await fixture().read({limits:{requests:2}});assert.equal(r.metrics.http_requests,2);assert.equal(row(r,3).status,"UNKNOWN");
+});
+test("S: unresponsive injected network is bounded and produces UNKNOWN",async()=>{
+  const f=fixture({respond(){return new Promise(()=>{});}});
+  const r=await f.read({limits:{httpMs:10}});assert.equal(r.metrics.http_requests,1);assert.equal(row(r,3).status,"UNKNOWN");assert.ok(row(r,3).reasons.includes("HTTP_TIMEOUT"));
+});
+test("bounded response and aggregate byte limits fail closed",async()=>{
+  for(const limits of [{responseBytes:400},{bytes:400}]){
+    const f=fixture({respond(u,init){if(init.method==="GET")return Response.json({padding:"x".repeat(2000)});}});
+    const r=await f.read({limits});assert.equal(row(r,3).status,"UNKNOWN");assert.ok(row(r,3).reasons.includes("RESPONSE_SIZE_EXCEEDED"));
+  }
+});
+test("auth rejects expanded scopes or repository access without metadata reads",async()=>{
+  for(const token of [
+    {permissions:{actions:"write",contents:"read"}},
+    {permissions:{actions:"read",contents:"read"},repositories:[{full_name:REPOSITORY},{full_name:"Other/repo"}]},
+    {permissions:{actions:"read",contents:"read",issues:"write"}}
+  ]){
+    const f=fixture({token:{token:"OFFLINE",expires_at:new Date(+NOW+3600000).toISOString(),repositories:[{full_name:REPOSITORY}],...token}});
+    const r=await f.read();assert.equal(r.metrics.http_requests,1);assert.equal(r.status,"UNKNOWN");assert.ok(row(r,3).reasons.includes("AUTH_SCOPE_INVALID"));
+  }
+});
+test("Q T U: only constructed exact GitHub read endpoints are reachable",async()=>{
+  const f=fixture(),c=createGithubMetadataClient({workflows,fetchImpl:f.fetchImpl,clock:()=>+NOW});
+  await c.authenticate(ENV,jwtProvider);
+  for(const url of [
+    "https://evil.example/", "http://127.0.0.1:54321/",
+    "https://api.github.com/repos/Other/repo/actions/workflows/kior-offer-refresh.yml/runs",
+    "https://api.github.com/repos/"+REPOSITORY+"/actions/workflows/kior-offer-refresh.yml/dispatches",
+    "https://api.github.com/repos/"+REPOSITORY+"/actions/runs/999/jobs?per_page=100&page=1",
+    "https://api.github.com/repos/"+REPOSITORY+"/actions/workflows/kior-offer-refresh.yml/runs?event=schedule&branch=main&per_page=1&page=1&redirect=https://evil.example/",
+    "https://api.github.com/repos/"+REPOSITORY+"/contents/.github/workflows/other.yml?ref="+SHA
+  ])await assert.rejects(c.fetchJson(url),{code:"ENDPOINT_NOT_ALLOWED"});
+  assert.equal(f.calls.length,1);
+});
+function responseRecorder(){return {headers:{},setHeader(k,v){this.headers[k]=v;},end(s){this.body=JSON.parse(s);}};}
+const invokeEnv={CRON_SECRET:"OFFLINE_INVOCATION_SECRET_32_BYTES_ONLY",SCHEDULE_LIVENESS_ENABLED:"true",VERCEL_ENV:"production"};
+test("P Q W: unauthorized, disabled, wrong path/query/method/environment invoke no observer",async()=>{
+  let calls=0; const observer=async()=>{calls++;return {};};
+  for(const [req,env,status] of [
+    [{method:"GET",url:"/api/liveness",headers:{}},invokeEnv,401],
+    [{method:"GET",url:"/api/liveness",headers:{authorization:"Bearer bad"}},invokeEnv,401],
+    [{method:"POST",url:"/api/liveness",headers:{}},invokeEnv,404],
+    [{method:"GET",url:"/api/liveness?repo=other",headers:{}},invokeEnv,404],
+    [{method:"GET",url:"/api/liveness",headers:{authorization:"Bearer "+invokeEnv.CRON_SECRET}},{...invokeEnv,SCHEDULE_LIVENESS_ENABLED:"false"},503],
+    [{method:"GET",url:"/api/liveness",headers:{authorization:"Bearer "+invokeEnv.CRON_SECRET}},{...invokeEnv,VERCEL_ENV:"preview"},503],
+    [{method:"GET",url:"/api/liveness",headers:{authorization:"Bearer "+invokeEnv.CRON_SECRET}},{...invokeEnv,SUPABASE_SERVICE_ROLE_KEY:"OFFLINE_FORBIDDEN"},503]
+  ]){const res=responseRecorder();await createHandler({env,observeImpl:observer})(req,res);assert.equal(res.statusCode,status);}
+  assert.equal(calls,0);
+});
+test("V Z: one compact redacted report and stable notification key, no healthy alert delivery",async()=>{
+  const f=fixture({setup({histories}){histories.get("whey-okay-offer-refresh.yml")[0].created_at=scheduled(1,1500).created_at;}});
+  const a=await f.read(),b=await f.read({now:new Date(+NOW+600000)});
+  assert.equal(a.notification.deduplication_key,b.notification.deduplication_key);
+  assert.equal(a.notification.delivered,false);assert.equal(a.notification.candidate,true);
+  const logs=[],res=responseRecorder();
+  await createHandler({env:invokeEnv,observeImpl:async()=>a,log:x=>logs.push(x)})({method:"GET",url:"/api/liveness",headers:{authorization:"Bearer "+invokeEnv.CRON_SECRET}},res);
+  assert.equal(logs.length,1);assert.equal(res.statusCode,200);assert.ok(!logs[0].includes(invokeEnv.CRON_SECRET));assert.ok(!logs[0].includes("OFFLINE_SYNTHETIC"));
+});
+test("X: existing watchdog exports the identical shared functions",()=>{
+  const result=spawnSync(process.execPath,["-e",`const a=require('./scripts/automation-reliability-watchdog'),b=require('./scripts/lib/automation-schedule-liveness');for(const k of ['retailerScheduleLiveness','workflowLivenessResult','workflowProfileSelection','scheduledJobCron','workflowRunSummary','workflowAttempt','stageDefinitions'])if(a[k]!==b[k])throw Error(k);`],{cwd:path.join(__dirname,".."),encoding:"utf8"});
+  assert.equal(result.status,0,result.stderr);
+});
+test("W Y: standalone Build Output has exact dependency closure and no registered schedule",()=>{
+  const output=path.join(__dirname,"../tmp/phase-a/package-"+process.pid), result=build(output);
+  assert.equal(result.external_runtime_dependencies,0);
+  const cfg=JSON.parse(fs.readFileSync(path.join(output,"config.json"),"utf8"));assert.deepEqual(cfg,{version:3,crons:[]});
+  const func=path.join(output,"functions/api/liveness.func");
+  const vc=JSON.parse(fs.readFileSync(path.join(func,".vc-config.json"),"utf8"));
+  assert.equal(vc.environment.SCHEDULE_LIVENESS_ENABLED,"false");assert.equal(vc.maxDuration,30);
+  const allowed=new Set(FILES),seen=new Set();
+  function walk(file){
+    if(seen.has(file))return;seen.add(file);assert.ok(allowed.has(file),file);
+    if(file.endsWith(".json"))return;
+    const source=fs.readFileSync(path.join(func,file),"utf8");
+    for(const m of source.matchAll(/require\("([^"]+)"\)/g)){
+      if(m[1].startsWith("node:")){assert.equal(m[1],"node:crypto");continue;}
+      assert.ok(m[1].startsWith("."));let dest=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));
+      if(!path.posix.extname(dest))dest+=".js";walk(dest);
+    }
+  }
+  walk("ops/schedule-liveness/api/liveness.js");assert.equal(seen.size,FILES.length);
+  assert.equal(typeof require(path.join(func,vc.handler)),"function");
+  const rootConfig=require("../vercel.json"), opsConfig=require("../ops/schedule-liveness/vercel.json");
+  assert.equal(rootConfig.crons,undefined);assert.equal(rootConfig.schedules,undefined);
+  assert.equal(rootConfig.git.deploymentEnabled["feat/independent-schedule-liveness-phase-a-20261202"],false);
+  assert.deepEqual(opsConfig.crons,[]);assert.equal(opsConfig.git.deploymentEnabled,false);
+  function appFiles(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?appFiles(path.join(dir,e.name)):[path.join(dir,e.name)]);}
+  for(const file of appFiles(path.join(__dirname,"../app")).filter(f=>/\.(ts|tsx|js)$/.test(f)))
+    assert.doesNotMatch(fs.readFileSync(file,"utf8"),/schedule-liveness|automation-schedule-liveness/);
+});
+test("synthetic full fixture request/byte/CPU/wall measurements are local, not a production benchmark",async()=>{
+  const cpu=process.cpuUsage(),begin=performance.now(),f=fixture(),r=await f.read(),used=process.cpuUsage(cpu);
+  const measurement={fixture_requests:r.metrics.http_requests,fixture_response_bytes:r.metrics.response_bytes,
+    report_bytes:Buffer.byteLength(JSON.stringify(r)),wall_ms:performance.now()-begin,cpu_ms:(used.user+used.system)/1000};
+  assert.ok(measurement.fixture_requests<=LIMITS.requests);
+  fs.mkdirSync(path.join(__dirname,"../tmp/phase-a"),{recursive:true});
+  fs.writeFileSync(path.join(__dirname,"../tmp/phase-a/synthetic-measurement.json"),JSON.stringify(measurement,null,2));
+});
+
+test("minimum complete absence fixture needs25 requests including authentication",async()=>{
+  const f=fixture({setup({histories}){for(const key of histories.keys())histories.set(key,[]);}});
+  const r=await f.read();assert.equal(r.metrics.http_requests,25);
+  assert.ok(r.observations.filter(x=>x.workflow).every(x=>x.status==="BROKEN"));
+});
+test("shared scan cap leaves unproven older selection UNKNOWN rather than inferring absent cron",async()=>{
+  const f=fixture({setup({histories,jobs}){
+    const latest=histories.get(sharedName)[0],template=jobs.get(String(latest.id));
+    const rr=Array.from({length:5},(_,i)=>({...latest,id:800+i,created_at:scheduled(1,10+i).created_at}));
+    histories.set(sharedName,rr);
+    for(const r of rr)jobs.set(String(r.id),template.map((j,i)=>({...j,id:r.id*10+i})));
+  }});
+  const r=await f.read();assert.equal(row(r,9).status,"UNKNOWN");assert.equal(row(r,14).status,"UNKNOWN");
+  assert.equal(row(r,15).status,"HEALTHY");assert.equal(row(r,16).status,"HEALTHY");
+  assert.ok(r.metrics.http_requests<=71);
+});
+test("publication failure is separately actionable even with complete business metadata",async()=>{
+  const f=fixture({setup({histories,jobs}){
+    const run=histories.get("whey-okay-offer-refresh.yml")[0],p=config.retailers.find(p=>p.id===3);
+    jobs.get(String(run.id)).push({id:9999,name:p.review_publication.job_name,conclusion:"failure",
+      steps:[{name:p.review_publication.step_name,conclusion:"failure"}]});
+  }});
+  const r=row(await f.read(),3);assert.equal(r.execution,"COMPLETE_SUCCESS");assert.equal(r.publication,"failure");
+  assert.ok(r.reasons.includes("REVIEW_PUBLICATION_FAILED"));assert.equal(r.owner_attention_required,true);
+});
+test("future timestamp and wrong branch/repository cannot become healthy",async()=>{
+  for(const change of [{created_at:new Date(+NOW+1).toISOString()},{head_branch:"feature"},{head_repository:{full_name:"Other/repo"}}]){
+    const f=fixture({setup({histories}){Object.assign(histories.get("kior-offer-refresh.yml")[0],change);}});
+    assert.equal(row(await f.read(),8).status,"UNKNOWN");
+  }
+});
+test("rate exhaustion on successful auth stops further requests without sleeping",async()=>{
+  const f=fixture({respond(u,init){
+    if(init.method==="POST")return Response.json({token:"OFFLINE",expires_at:new Date(+NOW+3600000).toISOString(),
+      permissions:{actions:"read",contents:"read"},repositories:[{full_name:REPOSITORY}]},{headers:{"x-ratelimit-remaining":"0","retry-after":"120"}});
+  }});
+  const r=await f.read();assert.equal(r.metrics.http_requests,1);assert.equal(r.status,"UNKNOWN");assert.equal(r.metrics.retry_after_seconds,120);
+});
+test("overall deadline and immutable maximum cannot be raised by test configuration",async()=>{
+  const f=fixture();let time=+NOW;
+  const c=createGithubMetadataClient({workflows,fetchImpl:f.fetchImpl,clock:()=>time,limits:{requests:1000}});
+  await c.authenticate(ENV,jwtProvider);time+=28001;
+  await assert.rejects(c.fetchJson("https://api.github.com/repos/"+REPOSITORY+"/actions/workflows/kior-offer-refresh.yml/runs?event=schedule&branch=main&per_page=1&page=1"),{code:"OBSERVATION_TIMEOUT"});
+  assert.equal(c.metrics().maximum_http_requests,71);assert.equal(f.calls.length,1);
+});
+test("authentication failure cannot expose injected exceptions or invalid key material",async()=>{
+  const marker="DO_NOT_REPORT_OFFLINE_MARKER";
+  const f=fixture(),r=await f.read({jwtProvider(){throw Error(marker);}});
+  assert.equal(r.metrics.http_requests,0);assert.equal(r.status,"UNKNOWN");assert.ok(!JSON.stringify(r).includes(marker));
+});
