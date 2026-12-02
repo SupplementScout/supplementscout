@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "fix/simply-safe-review-publication-20261202": false,
       "fix/simply-confirmation-execution-scope-20261202": false,
       "fix/deals-cache-consistency-20261202": false,
       "fix/automation-review-publication-integrity-20261201": false,

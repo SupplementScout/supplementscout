@@ -1,5 +1,7 @@
-const { reasonList } = require("./automation-review-publisher");
+const { reasonList, sha256 } = require("./automation-review-publisher");
 const { addDecimalStrings } = require("./canonical-json");
+const { actionForChanges } = require("./retailer-offer-sync/action-contract");
+const { buildGuardEvidence, isolateAggregateRiskRows } = require("./retailer-offer-sync/classifier");
 const stockIdentity = require("./fit-house-stock-identity");
 const sourceProfile = require("../../config/retailers/holland-barrett-offer-sync.json");
 const simplySourceProfile = require("../../config/retailers/simply-supplements-offer-sync.json");
@@ -91,6 +93,10 @@ function validateStandardCapture(profile, { report, diagnostic, invariant }) {
     `${label} publication requires full approved source coverage`);
     invariant(profile.reviewType !== "source-missing" || report.discovery.missing_variants === report.review_row_count,
       `${label} source-missing review partition drifted`);
+    if (profile.manualReviewOnly) invariant(Array.isArray(report.review_rows)
+      && report.review_rows.length === report.review_row_count
+      && report.discovery.missing_variants === report.review_rows.filter(row => row.reason === "SOURCE_VARIANT_MISSING").length,
+    `${label} source-missing review partition drifted`);
   }
 }
 
@@ -116,7 +122,7 @@ function validateStandardChangedRows(profile, changedRows, invariant) {
           ? row.old_price === row.new_price && row.old_stock === row.new_stock
         : row.action === "IDENTITY_REVIEW" && profile.identityReviewReasons?.includes(row.evidence_reason)
           ? row.old_price === row.new_price && row.old_stock === row.new_stock
-          : validStockChange(row) || validCompoundChange(row))
+          : !profile.manualReviewOnly && (validStockChange(row) || validCompoundChange(row)))
       : changedRows.every((row) => row.action === "SOURCE_MISSING" && row.old_price === row.new_price && row.old_stock === row.new_stock);
   invariant(valid, `${profile.retailer.name} review scope contains an unsafe catalogue change`);
 }
@@ -232,6 +238,106 @@ function normalizeMixedReviewRows(report, baselineByOffer, label, invariant, sto
   return [...normalizedMissing, ...normalizedStock].sort((a, b) => Number(a.offer_id) - Number(b.offer_id));
 }
 
+// Manual publication owns a complete partition, never a commercial proposal.
+// Reuse the producer's guard calculation and isolation predicate rather than
+// reproducing thresholds or trusting a reason string on an arbitrary change.
+function validateManualReviewEvidence(profile, { report, diagnostic, baselineByOffer, invariant, sameJson, sortedIds }) {
+  const label = profile.retailer.name;
+  const reviewIds = report.review_rows.map(row => String(row.offer_id));
+  const allIds = [...report.execution_offer_ids.map(String), ...reviewIds];
+  invariant(allIds.length === profile.approvedMappingCount && new Set(allIds).size === allIds.length
+    && allIds.every(id => baselineByOffer.has(id)), `${label} approved partition IDs drifted`);
+  const aggregate = report.review_rows.filter(row => profile.classifierReviewReasons.includes(row.reason));
+  for (const row of report.review_rows) {
+    invariant(row.reason === "SOURCE_VARIANT_MISSING" || Object.hasOwn(profile.readOnlyReviewPolicies, row.reason), `${label} review reason drifted`);
+    const before = baselineByOffer.get(String(row.offer_id));
+    invariant(String(row.retailer_product_id) === String(before.mapping_id)
+      && Number(row.old_price) === Number(before.price) && row.old_stock === before.in_stock,
+    `${label} review before-state binding drifted`);
+    if (row.reason === "SOURCE_VARIANT_MISSING") invariant(row.action === "BLOCK_SOURCE_ANOMALY" && row.proposed_offer === null
+      && row.new_price === null && row.new_stock === null && row.changed_fields?.blocked === true
+      && row.changed_fields.price === false && row.changed_fields.stock === false && row.changed_fields.url === false
+      && row.source_record_evidence == null && row.identity_evidence == null,
+    `${label} source-missing review must preserve the catalogue`);
+  }
+  if (!aggregate.length) return report;
+
+  const scope = diagnostic.classifier_summary.scope;
+  const changed = new Map([...diagnostic.classifier_summary.changed_rows, ...aggregate].map(row => [String(row.offer_id), row]));
+  const classifierRows = scope.scope_row_ids.map(id => {
+    id = String(id);
+    const before = baselineByOffer.get(id), row = changed.get(id);
+    if (!row) return { offer_id: id, action: "VERIFY_NO_CHANGE", changed_fields: { price: false, stock: false, url: false, blocked: false }, target: { in_stock: before.in_stock }, source: { in_stock: before.in_stock } };
+    invariant(String(row.retailer_product_id) === String(before.mapping_id)
+      && String(row.external_product_id) === String(before.external_product_id)
+      && String(row.external_variant_id) === String(before.external_variant_id)
+      && /^\d+\.\d{2}$/.test(row.old_price) && /^\d+\.\d{2}$/.test(row.new_price) && Number(row.new_price) > 0
+      && Number(row.old_price) === Number(before.price) && row.old_stock === before.in_stock
+      && typeof row.new_stock === "boolean" && row.changed_fields?.price === (Number(row.old_price) !== Number(row.new_price))
+      && row.changed_fields.stock === (row.old_stock !== row.new_stock) && row.changed_fields.url === false
+      && row.changed_fields.blocked === false && row.action === actionForChanges(row.changed_fields),
+    `${label} aggregate observation or before-state drifted for offer ${id}`);
+    // Executable diagnostic rows have no proposal; their actual plans are SQL
+    // validated. Only raw quarantined stock/compound observations carry one.
+    if (aggregate.includes(row) && ["UPDATE_STOCK", "UPDATE_PRICE_AND_STOCK"].includes(row.action)) invariant(row.proposed_offer && Object.keys(row.proposed_offer).length === 5
+      && Object.keys(row.proposed_offer).every(key => ["price", "shipping_cost", "total_price", "in_stock", "url"].includes(key))
+      && row.proposed_offer.price === row.new_price && row.proposed_offer.in_stock === row.new_stock
+      && row.proposed_offer.url === before.url && Number(row.proposed_offer.shipping_cost) === Number(before.shipping_cost)
+      && addDecimalStrings(row.proposed_offer.price, row.proposed_offer.shipping_cost) === addDecimalStrings(row.proposed_offer.total_price, "0"),
+    `${label} aggregate source proposal drifted for offer ${id}`);
+    else invariant(row.proposed_offer == null, `${label} aggregate review contains an unexpected proposal`);
+    return { ...row, target: { in_stock: row.old_stock }, source: { in_stock: row.new_stock } };
+  });
+  const expectedGuard = buildGuardEvidence(classifierRows, profile.aggregateGuardPolicy, { name: profile.guardScopeName, retailer: profile.retailer.name });
+  const guardFingerprint = sha256(scope);
+  invariant(guardFingerprint === sha256(expectedGuard), `${label} aggregate guard evidence drifted`);
+  for (const guard of expectedGuard.guards) {
+    const recorded = diagnostic.guard_results.filter(row => row.guard === guard.guard);
+    invariant(recorded.length === 1 && sha256(recorded[0]) === sha256({ ...guard, scope_name: scope.scope_name, retailer: scope.retailer, scope_row_ids: scope.scope_row_ids }),
+      `${label} aggregate diagnostic guard drifted`);
+  }
+  const confirmation = diagnostic.aggregate_confirmation;
+  const hash = value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+  invariant(confirmation?.result === "PASS" && hash(confirmation.first_mapped_fingerprint)
+    && confirmation.first_mapped_fingerprint === confirmation.second_mapped_fingerprint && hash(confirmation.second_source_fingerprint)
+    && Date.parse(confirmation.second_captured_at) >= Date.parse(diagnostic.timestamp)
+    && Date.parse(confirmation.second_captured_at) <= Date.parse(diagnostic.completed_at)
+    && aggregate.every(row => Date.parse(row.source_captured_at) >= Date.parse(diagnostic.timestamp)
+      && Date.parse(row.source_captured_at) <= Date.parse(confirmation.second_captured_at)), `${label} aggregate confirmation binding drifted`);
+  const priceReviews = aggregate.filter(row => row.changed_fields.price);
+  const prices = diagnostic.price_confirmation_scope;
+  // A stock-return MASS_CHANGE has no price observations and needs no price proof.
+  if (priceReviews.length || prices) {
+    invariant(prices && prices.first_mapped_fingerprint === confirmation.first_mapped_fingerprint
+      && prices.second_mapped_fingerprint === confirmation.second_mapped_fingerprint, `${label} price confirmation binding drifted`);
+    const checkIds = (actual, expected) => {
+      invariant(Array.isArray(actual) && sortedIds(actual).length === actual.length, `${label} price confirmation IDs drifted`);
+      sameJson(sortedIds(actual), sortedIds(expected), `${label} price confirmation partition drifted`);
+    };
+    const executablePrices = diagnostic.classifier_summary.changed_rows.filter(row => row.changed_fields.price).map(row => String(row.offer_id));
+    checkIds(prices.executable_price_offer_ids, executablePrices);
+    checkIds(prices.confirmed_observation_offer_ids, [...priceReviews.map(row => String(row.offer_id)), ...executablePrices]);
+    checkIds(prices.quarantined_offer_ids, reviewIds);
+    invariant(Array.isArray(prices.exclusions), `${label} price confirmation exclusions missing`);
+    checkIds(prices.exclusions.map(row => row.offer_id), priceReviews.map(row => String(row.offer_id)));
+    invariant(prices.exclusions.every(row => hash(row.evidence_fingerprint)
+      && priceReviews.some(review => String(review.offer_id) === row.offer_id && review.reason === row.reason)), `${label} price confirmation exclusion evidence drifted`);
+  }
+  return { ...report, review_rows: report.review_rows.map(row => {
+    if (!aggregate.includes(row)) return row;
+    const guard = scope.guards.find(guard => guard.guard === row.reason);
+    invariant(guard?.result === "BLOCK" && isolateAggregateRiskRows({ reason: row.reason, rows: [classifierRows.find(item => item.offer_id === String(row.offer_id))], quarantined_rows: [], guard_evidence: scope }).quarantined_rows[0]?.reason === row.reason,
+      `${label} aggregate quarantine predicate drifted`);
+    invariant(row.source_record_evidence == null && row.identity_evidence == null, `${label} aggregate review evidence drifted`);
+    return { ...row, source_record_evidence: {
+      observed_offer: { price: row.new_price, in_stock: row.new_stock }, changed_fields: row.changed_fields,
+      aggregate_guard: guard, aggregate_guard_sha256: guardFingerprint,
+      mapped_source_fingerprint: confirmation.first_mapped_fingerprint,
+      ...(row.changed_fields.price ? { observation_sha256: prices.exclusions.find(item => item.offer_id === String(row.offer_id)).evidence_fingerprint } : {}),
+    } };
+  }) };
+}
+
 function validateStandard(profile, context) {
   const { report, diagnostic, baselineByOffer, invariant, sameJson, sortedIds } = context;
   const label = profile.retailer.name;
@@ -297,7 +403,10 @@ function validateStandard(profile, context) {
     `${label} ordinary classification drifted`);
   }
 
-  const changedRows = profile.reviewType === "stock"
+  const reviewReport = profile.manualReviewOnly ? validateManualReviewEvidence(profile, context) : report;
+  const changedRows = profile.manualReviewOnly
+    ? normalizeMissingRows(reviewReport, baselineByOffer, label, invariant, ["SOURCE_VARIANT_MISSING", ...Object.keys(profile.readOnlyReviewPolicies)], profile.readOnlyReviewPolicies)
+    : profile.reviewType === "stock"
     ? normalizeStockReviewRows(report, baselineByOffer, label, invariant)
     : profile.reviewType === "mixed"
       ? normalizeMixedReviewRows(report, baselineByOffer, label, invariant, profile.stockOnlyCommercialChanges, profile.identityReviewReasons, profile.readOnlyReviewPolicies)
@@ -476,6 +585,7 @@ function reviewCard(profile, beforeState, changed) {
     confidence: "LOW", sourcePrice: null, evidenceReason,
     sourceRecordEvidence: shippingDrift ? { expected_offer: beforeState, observed_offer: changed.proposed_offer } : changed.source_record_evidence || null,
   };
+  if (profile.manualReviewOnly && changed.action !== "SOURCE_MISSING") throw new Error("Manual publication does not authorize this review action");
   if (profile.reviewType === "stock" || (profile.reviewType === "mixed" && changed.action === "UPDATE_STOCK")) return {
     proposedState: { ...beforeState, ...(changed.proposed_offer || { in_stock: changed.new_stock }) },
     reasonCodes: "STOCK_CHANGE", confidence: "HIGH", sourcePrice: changed.new_price,
@@ -498,7 +608,7 @@ function reviewCard(profile, beforeState, changed) {
 function matchesActiveReview(profile, row) {
   const policy = profile.readOnlyReviewPolicies?.[row.source_evidence?.reason];
   if (policy) return row.review_kind === policy.reviewKind && row.operation_type === policy.operation && reasonList(row.reason_codes).includes(policy.reasonCode);
-  if (profile.reviewType === "mixed") return (row.review_kind === "COMMERCIAL_CHANGE" && row.operation_type === "UPDATE_STOCK" && reasonList(row.reason_codes).includes("STOCK_CHANGE"))
+  if (profile.reviewType === "mixed" && !profile.manualReviewOnly) return (row.review_kind === "COMMERCIAL_CHANGE" && row.operation_type === "UPDATE_STOCK" && reasonList(row.reason_codes).includes("STOCK_CHANGE"))
     || (row.review_kind === "COMMERCIAL_CHANGE" && row.operation_type === "UPDATE_PRICE_AND_STOCK" && reasonList(row.reason_codes).includes("PRICE_AND_STOCK_CHANGE"))
     || (row.review_kind === "IDENTITY_CONFLICT" && row.operation_type === "MANUAL_REVIEW_IDENTITY" && reasonList(row.reason_codes).some(reason => reason === "SOURCE_MISSING" || (profile.identityReviewReasons?.includes(row.source_evidence?.reason) && reason === "IDENTITY_CONFLICT")))
     || (profile.identityReviewReasons?.includes(row.source_evidence?.reason) && row.review_kind === "POLICY_REVIEW" && row.operation_type === "MANUAL_REVIEW" && reasonList(row.reason_codes).includes("POLICY_REVIEW"));
@@ -574,8 +684,10 @@ const PROFILES = Object.freeze({
   "10-reps": profile({ key: "10-reps", retailer: Object.freeze({ id: "14", name: "10 Reps", slug: "10-reps" }), publicationMode: "OWNER_AUTHORIZED_ARTIFACT_ONLY", approvedMappingCount: 950, sourceDirectory: "10reps-offer-refresh", artifactPrefix: "10reps-offer-refresh", reconciliationFile: "10reps-reconciliation-dry-run.json", contractName: "10-reps-automation-review-source-v1", workflow: ".github/workflows/fit-house-offer-refresh.yml", workflowName: "Shared Retailer Offer Refresh", reviewType: "mixed", classifierCoverage: "mixed-partition", classifierReviewReasons: Object.freeze(["MASS_OOS"]), readOnlyReviewPolicies: Object.freeze({ CANONICAL_IDENTITY_CONFLICT: SOURCE_REVIEW_POLICIES.CANONICAL_IDENTITY_CONFLICT }) }),
   "whey-okay": profile({ key: "whey-okay", retailer: Object.freeze({ id: "3", name: "Whey Okay", slug: "whey-okay" }), approvedMappingCount: 589, sourceDirectory: "whey-okay-offer-refresh", artifactPrefix: "whey-okay-offer-refresh", reconciliationFile: "whey-okay-reconciliation-dry-run.json", contractName: "whey-okay-automation-review-source-v1", workflow: ".github/workflows/whey-okay-offer-refresh.yml", workflowName: "Whey Okay Offer Refresh", reviewType: "source-missing", captureFiles: WHEY_CAPTURE_FILES, sealedFiles: WHEY_SEALED_FILES, sourceFingerprint: (report) => report.source?.semantic_fingerprint, validate: validateWhey }),
   "jons-supplements": profile({ key: "jons-supplements", retailer: Object.freeze({ id: "10", name: "Jon's Supplements", slug: "jon-s-supplements" }), postflightProfile: "jons-supplements", approvedMappingCount: 506, sourceDirectory: "jons-offer-refresh", artifactPrefix: "jons-offer-refresh", reconciliationFile: "jons-reconciliation-dry-run.json", contractName: "jons-automation-review-source-v1", workflow: ".github/workflows/jons-offer-refresh.yml", workflowName: "Jon's Offer Refresh", reviewType: "source-missing", validateCapture: validateJonsCapture, validate: validateJons }),
-  // The 28 November decision permits scheduled SOURCE_MISSING publication only.
-  "simply-supplements": profile({ key: "simply-supplements", retailer: Object.freeze({ id: String(simplySourceProfile.retailer_id), name: simplySourceProfile.retailer_name, slug: simplySourceProfile.retailer_slug }), publicationMode: "AUTOMATIC", requireCompleteSourceValidation: true, requireBoundPublicationAuthority: true, automaticPublicationEvents: Object.freeze(["schedule"]), approvedMappingCount: simplySourceProfile.approved_mapping_count, approvedManifestSha256: simplySourceProfile.manifest_sha256, sourceDirectory: simplySourceProfile.output_directory, artifactPrefix: simplySourceProfile.output_directory, reconciliationFile: "simply-supplements-reconciliation-dry-run.json", contractName: "simply-supplements-automation-review-source-v2", workflow: ".github/workflows/simply-supplements-offer-refresh.yml", workflowName: "Simply Supplements Offer Refresh", reviewType: "source-missing" }),
+  // v3 needs a separate exact owner release; the 28 November v2 authority was SOURCE_MISSING-only.
+  "simply-supplements": profile({ key: "simply-supplements", retailer: Object.freeze({ id: String(simplySourceProfile.retailer_id), name: simplySourceProfile.retailer_name, slug: simplySourceProfile.retailer_slug }), publicationMode: "AUTOMATIC", requireCompleteSourceValidation: true, requireBoundPublicationAuthority: true, automaticPublicationEvents: Object.freeze(["schedule"]), approvedMappingCount: simplySourceProfile.approved_mapping_count, approvedManifestSha256: simplySourceProfile.manifest_sha256, sourceDirectory: simplySourceProfile.output_directory, artifactPrefix: simplySourceProfile.output_directory, reconciliationFile: "simply-supplements-reconciliation-dry-run.json", contractName: "simply-supplements-automation-review-source-v3", workflow: ".github/workflows/simply-supplements-offer-refresh.yml", workflowName: "Simply Supplements Offer Refresh", reviewType: "mixed", manualReviewOnly: true,
+    classifierCoverage: "mixed-partition", classifierReviewReasons: Object.freeze(["MASS_PRICE", "MASS_CHANGE"]), aggregateGuardPolicy: Object.freeze({ ...simplySourceProfile.guardrails }), guardScopeName: simplySourceProfile.guard_scope_name,
+    readOnlyReviewPolicies: Object.freeze({ MASS_PRICE: SOURCE_REVIEW_POLICIES.MASS_PRICE, MASS_CHANGE: SOURCE_REVIEW_POLICIES.MASS_CHANGE, CANONICAL_IDENTITY_CONFLICT: SOURCE_REVIEW_POLICIES.CANONICAL_IDENTITY_CONFLICT }) }),
   "six-pack-supplements": profile({ key: "six-pack-supplements", retailer: Object.freeze({ id: "11", name: "6 Pack Supplements", slug: "6-pack-supplements" }), postflightProfile: "six-pack-supplements", approvedMappingCount: 504, sourceDirectory: "six-pack-offer-refresh", artifactPrefix: "six-pack-offer-refresh", reconciliationFile: "six-pack-reconciliation-dry-run.json", contractName: "six-pack-automation-review-source-v1", workflow: ".github/workflows/six-pack-offer-refresh.yml", workflowName: "6 Pack Supplements Offer Refresh", reviewType: "mixed-policy", captureFiles: SIX_PACK_CAPTURE_FILES, sealedFiles: SIX_PACK_SEALED_FILES, sourceFingerprint: (report) => report.source_snapshot_fingerprint, captureTimestamp: (source) => source.report.source_captured_at, validateCapture: validateSixPackCapture, validate: validateSixPack, validateChangedRows: validateSixPackChangedRows, reviewCard: sixPackReviewCard, matchesActiveReview: sixPackMatchesActiveReview }),
 });
 

@@ -1,5 +1,20 @@
 # SupplementScout Operating Plan
 
+**2 December 2026 Simply safe review publication — one offline Draft:**
+PR586–588 are CODE RELEASE VERIFIED. Starting main is
+`74e425de950d7732fef59ae40a88788dcf6dd8bf`, tree
+`63d00a75b3d3d921969f1c530c94bf9813162155`. The sole implementation prepares
+v3 review registration/reconciliation for SOURCE_MISSING, MASS_PRICE,
+MASS_CHANGE and evidenced CANONICAL_IDENTITY_CONFLICT, using existing shared
+policies, guards, binder, seals and lifecycle. Every new card stays manual,
+PENDING and KEEP_UNCHANGED; commercial execution authority is unchanged.
+The dated owner decision and retailer execution ledger record the scope,
+offline evidence and limits. A separate exact owner release must authorize
+effective production policy; the 28 November SOURCE_MISSING-only decision is
+not extended retrospectively. No live source/DB access, production mutation,
+dispatch, merge or deployment. All protected scope remains unchanged, Stage3
+OFF; incident OPEN PENDING OPERATIONAL VERIFICATION. Stop at Draft review.
+
 **2 December 2026 Simply confirmation contract — one offline correction Draft:**
 PR586 and PR587 are CODE RELEASE VERIFIED; current main is
 `a90176a56ff5a0c88f2b687a06e191e76a04fb73`. The owner authorizes one bounded
