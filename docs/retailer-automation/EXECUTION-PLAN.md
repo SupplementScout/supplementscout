@@ -39,8 +39,9 @@ hour key requires synchronous complete refill, so new committed evidence is
 visible on the next successful request in the next bucket: at most60 minutes
 plus source-read time, not instantaneous accuracy. Complete/partial errors,
 ten-page truncation and oversized snapshots fail closed and are not cached.
-Successful reads remain below10000 rows; encoded source is capped at1900000
-UTF-8 bytes with headroom under Next16.2.9's2MiB entry limit. This prevents a
+Successful reads remain below10000 rows; the encoded cache body, including its
+JSON-string escaping, is capped at1900000 UTF-8 bytes with headroom under
+Next16.2.9's2MiB entry limit. This prevents a
 silent cache-storage rejection from becoming a catalogue read per visitor.
 The UI separates snapshot time from individual offer checks and uses the best
 offer's timestamp. Homepage code/ranking and its extra one-hour margin are unchanged.
@@ -52,16 +53,16 @@ nominal24 hourly fills/96 source queries per active cache partition/day, with
 the same existing cold-concurrency/error retry caveats. Warm shared Deals reads
 remain zero; homepage's three bounded optional-detail/history reads are unchanged.
 Serialized cache143330→180126 bytes (+36796); estimated deserialized heap
-about165.5→224.8kB for Deals, measured over32 retained JSON copies. No unbounded
+about165.4→224.6kB for Deals, measured over32 retained JSON copies. No unbounded
 raw catalogue is cached. Source read, JSON cache transport and actual production
 React SSR are modeled offline; SQL/network/cache-service latency, CSS/Flight and
 field CWV are not measured. Same read-only input, isolated revision processes,
 15 alternating batches per revision, existing harness and source/metadata/client
 props/read parity; homepage HTML parity is exact. Deals HTML changes intentionally
 for corrected timestamps/snapshot wording and is verified separately by SSR tests.
-Warm wall medians(ms): Deals1.812→2.066; homepage1.084→1.291. Warm CPU(ms):
-Deals1.773→2.195; homepage1.061→1.507. Cold wall: Deals20.925→20.348;
-homepage21.319→20.074. Cold CPU: Deals20.833→23.444; homepage21.900→20.350.
+Warm wall medians(ms): Deals2.432→2.729; homepage1.475→1.859. Warm CPU(ms):
+Deals2.396→3.090; homepage1.678→1.934. Cold wall: Deals26.396→25.294;
+homepage26.624→25.871. Cold CPU: Deals26.786→25.643; homepage26.375→26.313.
 This is an explicit small warm-render/entry-size tradeoff, not a zero-cost or
 field-performance claim. Full measurements: ignored worktree
 `tmp/repair02/final-benchmark.json`; retained-source input and baseline HTML are

@@ -8,7 +8,7 @@ import { supabaseAdmin } from "./supabaseAdmin";
 
 const PAGE_SIZE = 1000;
 const MAX_PAGES = 10;
-// Leave room for Next's cache envelope below its 2 MiB per-entry limit.
+// Bound the escaped cache body, leaving room for Next's 2 MiB entry envelope.
 export const MAX_DEALS_SNAPSHOT_BYTES = 1_900_000;
 const ALLOWED_SIZE_UNITS = new Set(["g", "ml", "servings"]);
 
@@ -711,7 +711,9 @@ async function loadDealsSnapshot(): Promise<DealsSnapshot> {
   snapshot.oldestCheckAt = [...groups.flatMap((group) => group.offers.map((offer) => offer.lastCheckedAt)),
     ...snapshot.verifiedDrops.map((row) => row.lastCheckedAt)].reduce<string | null>((oldest, checked) =>
       !oldest || Date.parse(checked) < Date.parse(oldest) ? checked : oldest, null);
-  return Buffer.byteLength(JSON.stringify(snapshot), "utf8") <= MAX_DEALS_SNAPSHOT_BYTES ? snapshot : failed;
+  // unstable_cache stores the result as a JSON string inside another JSON
+  // envelope. Count that escaping too, before Next can reject cache storage.
+  return Buffer.byteLength(JSON.stringify(JSON.stringify(snapshot)), "utf8") <= MAX_DEALS_SNAPSHOT_BYTES ? snapshot : failed;
 }
 
 export const getDeals = cache(async () => selectDealsSnapshot(await loadDealsSnapshot()));

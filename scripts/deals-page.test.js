@@ -579,4 +579,8 @@ test("rollover rejects stock, unknown delivery and invalid timestamps without ca
   // reject cache storage and turn every healthy visitor into a catalogue read.
   f.rows([rawOffer(1, 1, 101, 1, { product: { ...a.product, name: "x".repeat(2000000) } }), b]);
   await assert.rejects(f.read(), /temporarily unavailable/);
+  // The source JSON alone fits, but quoting that body in Next's envelope does
+  // not. Rejection must still happen before cache storage, without caching it.
+  f.rows([rawOffer(1, 1, 101, 1, { product: { ...a.product, name: '"'.repeat(550000) } }), b]);
+  await assert.rejects(f.read(), /temporarily unavailable/);
 });
