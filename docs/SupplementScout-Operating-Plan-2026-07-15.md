@@ -1,5 +1,17 @@
 # SupplementScout Operating Plan
 
+**3 December 2026 Phase A targeted dependency security correction — Draft only:**
+Owner authorizes an isolated ops dependency correction from main `f1383e5bd337a142e6e1977dd8bfb11f7625af31`.
+Only OIDC3.8.10's CLI config is overridden to the first patched0.3.6; locked Zod
+becomes4.6.6 and bundled Zod4.6.7. Blob/OIDC, runtime behavior, shopping dependencies
+and resource limits stay unchanged.
+Clean ops install/audit has zero vulnerabilities; focused97 PASS. Final gates and
+commit evidence belong on the narrow Draft PR. Branch Preview is disabled.
+No deployment, unpause, credentials, live OIDC/SMTP/state/DB operation or Phase B.
+The previous notification configuration failure is not resolved by this patch;
+the existing watchdog document records runtime OIDC validation and temporary
+bypass cleanup requirements. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **3 December 2026 Phase A notification completion — offline Draft only:**
 PR591 is CODE RELEASE VERIFIED / NOT ACTIVATED at main `2a862b5bfe1617e1048f6750b8d8e7b2c770afca`,
 tree `951ac9117fd582606984fe8c76f55d233eebb05a`; its assessment/release is not reopened.

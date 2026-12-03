@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 const { notify, emptyState, PROFILES, LIMITS, RECIPIENT, STATE_PATH, createBlobState, createSmtpSender,
   notificationConfiguration, message } = require("../ops/schedule-liveness/lib/notifications");
 const { createHandler } = require("../ops/schedule-liveness/api/liveness");
+const { createRequire } = require("node:module");
+const path = require("node:path");
 const NOW = Date.parse("2026-12-03T10:23:00Z");
 const ENV = { VERCEL_ENV: "production", SCHEDULE_LIVENESS_ENABLED: "true", SCHEDULE_NOTIFICATIONS_ENABLED: "true",
   SCHEDULE_SMTP_USER: "offline-fixture@supplementscout.co.uk", SCHEDULE_SMTP_APP_PASSWORD: "a".repeat(20),
@@ -35,6 +37,38 @@ function memory() {
 function run(io, r = incident(), overrides = {}) {
   return notify({ report: r, env: ENV, clock: () => Date.parse(r.observed_at), store: io.store, send: io.send, ...overrides });
 }
+test("the Blob OIDC chain patches external and bundled Zod with compatible real CLI config schemas", () => {
+  const opsRequire = createRequire(path.join(__dirname, "../ops/schedule-liveness/package.json"));
+  const blobRequire = createRequire(opsRequire.resolve("@vercel/blob"));
+  const oidcRequire = createRequire(blobRequire.resolve("@vercel/oidc"));
+  const configRequire = createRequire(oidcRequire.resolve("@vercel/cli-config"));
+  const version = configRequire("zod/package.json").version;
+  assert.ok(require("semver").gte(version, "4.6.6"), "GHSA-mrhx-c7xc-m3w5 requires Zod >=4.6.6");
+  const config = oidcRequire("@vercel/cli-config");
+  for (const name of ["getGlobalPathConfig", "tryReadAuthConfig", "writeAuthConfig", "getLikelyEffectiveCredStorage"])
+    assert.equal(typeof config[name], "function", "OIDC requires CLI config export " + name);
+  const oversized = config.globalConfigSchema.array().max(1).safeParse(Array(128).fill(null));
+  assert.equal(oversized.success, false);
+  assert.equal(oversized.error.issues.length, 1, "bundled Zod must reject oversized collections before accumulating element errors");
+  const global = { currentTeam: "offline-team", credStorage: "file", telemetry: { enabled: false },
+    guidance: { enabled: true }, updates: { auto: false }, extra: "preserved" };
+  assert.deepEqual(config.parseGlobalConfig(global), global);
+  assert.throws(() => config.parseGlobalConfig({ credStorage: "invalid" }), /credStorage/);
+  assert.throws(() => config.parseGlobalConfig({ telemetry: { enabled: "false" } }));
+  const auth = { token: "OFFLINE_ONLY_NOT_A_TOKEN", expiresAt: 123, tokenSource: "env", extra: true };
+  assert.deepEqual(config.parseAuthConfig(auth), auth);
+  assert.deepEqual(config.parseAuthFileConfig(auth), { token: auth.token, expiresAt: 123, extra: true });
+  assert.throws(() => config.parseAuthConfig({ token: 123 }));
+  const z = configRequire("zod");
+  assert.deepEqual(z.encode(config.globalConfigSchema, global), global);
+  const oldToken = process.env.VERCEL_OIDC_TOKEN;
+  try {
+    process.env.VERCEL_OIDC_TOKEN = "OFFLINE_ONLY_NOT_A_TOKEN";
+    assert.equal(blobRequire("@vercel/oidc").getVercelOidcTokenSync(), "OFFLINE_ONLY_NOT_A_TOKEN");
+  } finally {
+    if (oldToken === undefined) delete process.env.VERCEL_OIDC_TOKEN; else process.env.VERCEL_OIDC_TOKEN = oldToken;
+  }
+});
 test("new incident uses durable reservation BEFORE one consolidated SMTP attempt", async () => {
   const io = memory();
   const r = await run(io, incident(), { send: async mail => {

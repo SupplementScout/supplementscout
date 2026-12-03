@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "fix/phase-a-zod-security-20261203": false,
       "feat/phase-a-notifications-20261203": false,
       "feat/independent-schedule-liveness-phase-a-20261202": false,
       "fix/watchdog-commercial-freshness-20261202": false,

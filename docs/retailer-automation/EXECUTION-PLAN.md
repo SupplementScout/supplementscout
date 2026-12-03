@@ -1,5 +1,18 @@
 # Retailer Automation Consolidation Execution Plan
 
+**3 December 2026 Phase A security dependency correction — designated narrow Draft:**
+From released main `f1383e5bd337a142e6e1977dd8bfb11f7625af31`, owner authorizes
+only the compatible isolated ops fix for GHSA-mrhx-c7xc-m3w5 and offline validation.
+Exact scoped override `@vercel/oidc@3.8.10 -> @vercel/cli-config@0.3.6` changes
+only CLI config and Zod in the lock; 32 runtime dependencies remain. It fixes
+both external and bundled Zod. Clean npm ci/audit: zero vulnerabilities;
+focused97 PASS includes real CLI config/Zod and network-disabled SDK contracts.
+Existing quick/full gates and exact commit evidence belong on the Draft PR.
+No shopping dependency/runtime changes, deployment, unpause, live token, SMTP,
+state/DB write, credentials or retailer execution. No new deployment artifact.
+The existing watchdog document is the sole detailed evidence/configuration/
+temporary-bypass cleanup record. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **3 December 2026 PR592 independent-review recovery correction — same offline Draft:**
 Review REQUEST CHANGES on HEAD `0cc632eb00e37a7f6ea1f7fd3516d538ab920b1a` identified
 numeric recovery validation against the shared observer's string run-ID contract.

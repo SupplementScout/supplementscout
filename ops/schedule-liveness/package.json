@@ -12,5 +12,10 @@
   "dependencies": {
     "@vercel/blob": "2.8.1",
     "nodemailer": "10.6.3"
+  },
+  "overrides": {
+    "@vercel/oidc@3.8.10": {
+      "@vercel/cli-config": "0.3.6"
+    }
   }
 }
