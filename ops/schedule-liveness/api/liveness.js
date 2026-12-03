@@ -19,10 +19,39 @@ function createHandler({ env = process.env, observeImpl = observe, notifyImpl = 
     const unsafe = Object.entries(env).some(([key, value]) => value &&
       /SUPABASE|DATABASE|POSTGRES|^PG(HOST|USER|PASSWORD)|APPROVER|EXECUTOR|EBAY_CLIENT|ADMIN_TOKEN|ADMIN_SESSION|AUTOMATION_REVIEW_GITHUB_TOKEN|SOURCE_URL|FEED_URL/i.test(key));
     if (unsafe) return send(503, { status: "ENVIRONMENT_ISOLATION_FAILED" });
-    if (notificationConfiguration(env) === "CONFIGURATION_REQUIRED") return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED" });
+    let notificationEnv = env;
+    if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") {
+      const name = "x-vercel-oidc-token";
+      let contextToken;
+      try { contextToken = require("@vercel/oidc").getContext().headers?.[name]; } catch {
+        return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "RUNTIME_OIDC_INVALID" });
+      }
+      const requestToken = req.headers?.[name];
+      const duplicate = Array.isArray(req.rawHeaders) && req.rawHeaders.filter((value, i) =>
+        i % 2 === 0 && typeof value === "string" && value.toLowerCase() === name).length > 1;
+      if (duplicate || Array.isArray(contextToken) || Array.isArray(requestToken)
+        || (contextToken !== undefined && requestToken !== undefined && contextToken !== requestToken))
+        return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "RUNTIME_OIDC_AMBIGUOUS" });
+      // The SDK context is request-local; standalone Node handlers also expose the platform header on req.
+      // Never use the async refresh/CLI resolver or an environment fallback for runtime authentication.
+      const token = contextToken === undefined ? requestToken : contextToken;
+      if (token === undefined) return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "RUNTIME_OIDC_MISSING" });
+      try {
+        if (typeof token !== "string" || token.length > 16 * 1024 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) throw new Error();
+        const { decodeProtectedHeader, decodeJwt } = require("jose");
+        const header = decodeProtectedHeader(token), claims = decodeJwt(token);
+        if (typeof header.alg !== "string" || header.alg === "none" || !Number.isFinite(claims.exp) || claims.exp * 1000 <= clock()) throw new Error();
+      } catch {
+        return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "RUNTIME_OIDC_INVALID" });
+      }
+      // Shape/expiry checks do not grant access: Blob validates signature, issuer and isolated-store authorization.
+      notificationEnv = { ...env, VERCEL_OIDC_TOKEN: token };
+    }
+    if (notificationConfiguration(notificationEnv) === "CONFIGURATION_REQUIRED")
+      return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "NOTIFICATION_CONFIGURATION_INVALID" });
     try {
       const report = await observeImpl({ env });
-      if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") report.notification = await notifyImpl({ report, env, clock, deadline });
+      if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") report.notification = await notifyImpl({ report, env: notificationEnv, clock, deadline });
       const body = JSON.stringify(report);
       if (Buffer.byteLength(body) > 16 * 1024) return send(503, { status: "REPORT_SIZE_EXCEEDED" });
       log(body); // One bounded report; no raw responses, token or delivered-notification claim.

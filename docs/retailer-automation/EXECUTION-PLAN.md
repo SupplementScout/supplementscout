@@ -1,5 +1,18 @@
 # Retailer Automation Consolidation Execution Plan
 
+**3 December 2026 PR593 independent-review runtime correction — same designated Draft:**
+Reviewed dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` and its exact
+manifest/lock remain unchanged. Owner authorizes only the documented runtime
+OIDC boundary correction and regressions in PR593. SDK context/platform header
+supplies one request-local Blob credential after existing guards, with no global
+env mutation, cache, CLI refresh or network-based token resolution. Missing,
+invalid and ambiguous authentication fail before observation/state/mail; invalid
+notification settings have a distinct sanitized reason. Focused102 PASS; final
+quick/full/Node22 CI and commit evidence belong on the existing Draft PR.
+The watchdog document owns the retained-artifact cost allowance and pending
+live-test/bypass cleanup gates. No merge, deployment, unpause, credentials,
+live I/O, DB/retailer execution or Phase B. INCIDENT remains OPEN.
+
 **3 December 2026 Phase A security dependency correction — designated narrow Draft:**
 From released main `f1383e5bd337a142e6e1977dd8bfb11f7625af31`, owner authorizes
 only the compatible isolated ops fix for GHSA-mrhx-c7xc-m3w5 and offline validation.

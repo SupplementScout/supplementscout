@@ -314,7 +314,8 @@ test("W Y: standalone Build Output has exact dependency closure and no registere
     for(const m of source.matchAll(/require\("([^"]+)"\)/g)){
       if(m[1].startsWith("node:")){assert.equal(m[1],"node:crypto");continue;}
       if(!m[1].startsWith(".")){
-        assert.ok(["@vercel/blob","nodemailer"].includes(m[1]));
+        assert.ok(["@vercel/blob","nodemailer","@vercel/oidc","jose"].includes(m[1]));
+        assert.ok(lock.packages["node_modules/"+m[1]], "external import must already be locked in the isolated runtime");
         const resolved=require.resolve(m[1],{paths:[path.join(func,"ops/schedule-liveness")]});
         assert.ok(resolved.startsWith(func+path.sep),resolved);continue;
       }

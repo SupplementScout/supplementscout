@@ -1,5 +1,18 @@
 # SupplementScout Operating Plan
 
+**3 December 2026 PR593 final runtime OIDC correction — same Draft, no activation:**
+Owner accepts dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` technically
+and authorizes the request-scoped runtime correction in the same Draft. Preserve
+its exact package/lock. Resolve SDK request context/platform header only after
+existing invocation/production/isolation guards; no env/CLI fallback or token cache.
+Focused102 PASS includes real network-disabled Blob wire authentication and
+missing/malformed/ambiguous/expired, negative, sequential and concurrent requests.
+Runtime limits stay unchanged. Add USD0.007/month retained-artifact allowance:
+updated conditional total USD0.978043 with20%, below the USD1 owner ceiling,
+without a provider-level guarantee. The watchdog document owns the assumptions.
+Final exact-HEAD gates belong on PR593. No merge/deploy/unpause/credentials/live
+I/O or Phase B. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **3 December 2026 Phase A targeted dependency security correction — Draft only:**
 Owner authorizes an isolated ops dependency correction from main `f1383e5bd337a142e6e1977dd8bfb11f7625af31`.
 Only OIDC3.8.10's CLI config is overridden to the first patched0.3.6; locked Zod

@@ -5,11 +5,26 @@ const { notify, emptyState, PROFILES, LIMITS, RECIPIENT, STATE_PATH, createBlobS
 const { createHandler } = require("../ops/schedule-liveness/api/liveness");
 const { createRequire } = require("node:module");
 const path = require("node:path");
+const { AsyncLocalStorage } = require("node:async_hooks");
 const NOW = Date.parse("2026-12-03T10:23:00Z");
 const ENV = { VERCEL_ENV: "production", SCHEDULE_LIVENESS_ENABLED: "true", SCHEDULE_NOTIFICATIONS_ENABLED: "true",
   SCHEDULE_SMTP_USER: "offline-fixture@supplementscout.co.uk", SCHEDULE_SMTP_APP_PASSWORD: "a".repeat(20),
   SCHEDULE_SMTP_SENDER_AUTHORIZED: "true", BLOB_STORE_ID: "store_offline", VERCEL_OIDC_TOKEN: "OFFLINE_ONLY_NOT_A_TOKEN",
   VERCEL_BLOB_RETRIES: "0" };
+// Unsigned offline fixtures: never issued by a provider or accepted outside MockAgent.
+function runtimeToken(id, claims = {}) {
+  const encode = value => Buffer.from(JSON.stringify(value)).toString("base64url");
+  return encode({ alg: "RS256", typ: "JWT" }) + "." + encode({ exp: 4102444800, jti: id, ...claims }) + ".b2ZmbGluZQ";
+}
+function runtimeEnv(overrides = {}) {
+  const env = { ...ENV, CRON_SECRET: "OFFLINE_INVOCATION_SECRET_32_BYTES_ONLY", ...overrides };
+  delete env.VERCEL_OIDC_TOKEN; return env;
+}
+async function withRuntimeContext(work) {
+  const key = Symbol.for("@vercel/request-context"), previous = globalThis[key], contexts = new AsyncLocalStorage();
+  globalThis[key] = { get: () => contexts.getStore() || {} };
+  try { return await work(contexts); } finally { if (previous === undefined) delete globalThis[key]; else globalThis[key] = previous; }
+}
 function report(time = NOW) {
   return { observed_at: new Date(time).toISOString(), scope: "GITHUB_METADATA_ONLY", observations: [...PROFILES.values()].map(p => ({
     retailer_id: p.platform ? null : String(p.id), name: p.name, workflow: p.workflow, status: "HEALTHY", reasons: [],
@@ -270,13 +285,144 @@ test("SMTP abort is passed into maintained library; pre-aborted send never opens
   assert.equal(await sender(mail, AbortSignal.abort()), "SMTP_NOT_ATTEMPTED"); assert.equal(opened, 0);
   assert.equal(await sender(mail, AbortSignal.timeout(1000)), "SMTP_TIMEOUT"); assert.equal(opened, 1);
 });
+test("runtime SDK context and standalone request header work without an OIDC environment variable", async () => {
+  await withRuntimeContext(async contexts => {
+    const env = Object.freeze(runtimeEnv()), token = runtimeToken("context"), logs = [], received = [];
+    const handler = createHandler({ env, clock: () => NOW, log: x => logs.push(x),
+      observeImpl: async () => report(), notifyImpl: async ({ env: scoped }) => {
+        received.push(scoped.VERCEL_OIDC_TOKEN); assert.notEqual(scoped, env); return { status: "UNCHANGED" };
+      } });
+    for (const source of ["context", "request", "matching"]) {
+      const req = { method: "GET", url: "/api/liveness", headers: { authorization: "Bearer " + env.CRON_SECRET,
+        ...(source !== "context" ? { "x-vercel-oidc-token": token } : {}) } };
+      const res = { setHeader() {}, end(body) { this.body = body; } };
+      await contexts.run({ headers: source === "request" ? {} : { "x-vercel-oidc-token": token } }, () => handler(req, res));
+      assert.equal(res.statusCode, 200, source); assert.ok(!res.body.includes(token));
+    }
+    assert.deepEqual(received, [token, token, token]); assert.equal(env.VERCEL_OIDC_TOKEN, undefined);
+    assert.ok(!logs.join().includes(token));
+  });
+});
+test("missing malformed ambiguous or expired runtime OIDC fails before observation storage or mail", async () => {
+  await withRuntimeContext(async contexts => {
+    const env = runtimeEnv(), a = runtimeToken("a"), b = runtimeToken("b"); let observed = 0, notified = 0;
+    const handler = createHandler({ env, clock: () => NOW, observeImpl: async () => { observed++; return report(); },
+      notifyImpl: async () => { notified++; }, log: () => {} });
+    const cases = [
+      [{}, {}, "RUNTIME_OIDC_MISSING"],
+      [{ "x-vercel-oidc-token": "not-a-jwt" }, {}, "RUNTIME_OIDC_INVALID"],
+      [{ "x-vercel-oidc-token": "a.a.a" }, {}, "RUNTIME_OIDC_INVALID"],
+      [{ "x-vercel-oidc-token": Buffer.from('{"alg":"none"}').toString("base64url") + a.slice(a.indexOf(".")) }, {}, "RUNTIME_OIDC_INVALID"],
+      [{ "x-vercel-oidc-token": " " + a }, {}, "RUNTIME_OIDC_INVALID"],
+      [{ "x-vercel-oidc-token": "x".repeat(16385) }, {}, "RUNTIME_OIDC_INVALID"],
+      [{ "x-vercel-oidc-token": runtimeToken("expired", { exp: 1 }) }, {}, "RUNTIME_OIDC_INVALID"],
+      [{ "x-vercel-oidc-token": runtimeToken("bad-exp", { exp: "4102444800" }) }, {}, "RUNTIME_OIDC_INVALID"],
+      [{ "x-vercel-oidc-token": [a, a] }, {}, "RUNTIME_OIDC_AMBIGUOUS"],
+      [{ "x-vercel-oidc-token": a + ", " + b }, {}, "RUNTIME_OIDC_INVALID"],
+      [{ "x-vercel-oidc-token": a }, { "x-vercel-oidc-token": b }, "RUNTIME_OIDC_AMBIGUOUS"],
+      [{ "x-vercel-oidc-token": a }, {}, "RUNTIME_OIDC_AMBIGUOUS", ["x-vercel-oidc-token", a, "X-Vercel-Oidc-Token", a]]
+    ];
+    for (const [headers, contextHeaders, reason, rawHeaders] of cases) {
+      const req = { method: "GET", url: "/api/liveness", headers: { authorization: "Bearer " + env.CRON_SECRET, ...headers }, rawHeaders };
+      const res = { setHeader() {}, end(body) { this.body = body; } };
+      await contexts.run({ headers: contextHeaders }, () => handler(req, res));
+      assert.equal(res.statusCode, 503); assert.deepEqual(JSON.parse(res.body), { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason });
+      assert.ok(!res.body.includes(a)); assert.ok(!res.body.includes(b));
+    }
+    assert.equal(observed, 0); assert.equal(notified, 0);
+  });
+});
+test("method path authorization production switches and isolation checks precede runtime OIDC resolution", async () => {
+  const key = Symbol.for("@vercel/request-context"), previous = globalThis[key]; let resolutions = 0, calls = 0;
+  globalThis[key] = { get: () => { resolutions++; throw Error("OFFLINE_MUST_NOT_RESOLVE"); } };
+  try {
+    for (const scenario of [ { method: "POST" }, { url: "/api/liveness?extra=1" }, { unauthorized: true },
+      { env: { VERCEL_ENV: "preview" } }, { env: { SCHEDULE_LIVENESS_ENABLED: "false" } }, { env: { DATABASE_URL: "OFFLINE_ONLY" } } ]) {
+      const env = runtimeEnv(scenario.env), req = { method: scenario.method || "GET", url: scenario.url || "/api/liveness",
+        headers: scenario.unauthorized ? {} : { authorization: "Bearer " + env.CRON_SECRET } };
+      const res = { setHeader() {}, end() {} };
+      await createHandler({ env, observeImpl: async () => { calls++; }, notifyImpl: async () => { calls++; } })(req, res);
+      assert.ok([401, 404, 503].includes(res.statusCode));
+    }
+    assert.equal(resolutions, 0); assert.equal(calls, 0);
+    const env = runtimeEnv(), res = { setHeader() {}, end(body) { this.body = body; } };
+    await createHandler({ env, observeImpl: async () => { calls++; }, notifyImpl: async () => { calls++; } })({
+      method: "GET", url: "/api/liveness", headers: { authorization: "Bearer " + env.CRON_SECRET }
+    }, res);
+    assert.equal(resolutions, 1); assert.equal(calls, 0);
+    assert.equal(JSON.parse(res.body).reason, "RUNTIME_OIDC_INVALID"); assert.ok(!res.body.includes("OFFLINE_MUST_NOT_RESOLVE"));
+  } finally { if (previous === undefined) delete globalThis[key]; else globalThis[key] = previous; }
+});
+test("request-scoped OIDC never falls back to stale environment credentials or leaks between calls", async () => {
+  await withRuntimeContext(async contexts => {
+    const stale = runtimeToken("stale-env"), env = Object.freeze({ ...runtimeEnv(), VERCEL_OIDC_TOKEN: stale }), tokens = [];
+    const handler = createHandler({ env, clock: () => NOW, observeImpl: async () => report(), log: () => {},
+      notifyImpl: async ({ env: scoped }) => { await Promise.resolve(); tokens.push(scoped.VERCEL_OIDC_TOKEN); return { status: "UNCHANGED" }; } });
+    async function invoke(token) {
+      const res = { setHeader() {}, end(body) { this.body = body; } };
+      await contexts.run({ headers: token ? { "x-vercel-oidc-token": token } : {} }, () => handler({ method: "GET", url: "/api/liveness",
+        headers: { authorization: "Bearer " + env.CRON_SECRET } }, res));
+      return res;
+    }
+    const a = runtimeToken("request-a"), b = runtimeToken("request-b");
+    assert.equal((await invoke(a)).statusCode, 200); assert.equal((await invoke(b)).statusCode, 200);
+    assert.equal((await invoke()).statusCode, 503); assert.deepEqual(tokens, [a, b]);
+    const parallel = await Promise.all([invoke(a), invoke(b)]); assert.ok(parallel.every(x => x.statusCode === 200));
+    assert.deepEqual(tokens.slice(2).sort(), [a, b].sort()); assert.equal(env.VERCEL_OIDC_TOKEN, stale);
+  });
+});
+test("the real private Blob SDK uses each runtime request token for GET and conditional PUT without refresh", async () => {
+  const { MockAgent, setGlobalDispatcher, getGlobalDispatcher } = require("../ops/schedule-liveness/node_modules/undici");
+  const original = getGlobalDispatcher(), previousRetries = process.env.VERCEL_BLOB_RETRIES;
+  const agent = new MockAgent(); agent.disableNetConnect(); setGlobalDispatcher(agent); process.env.VERCEL_BLOB_RETRIES = "0";
+  try {
+    await withRuntimeContext(async contexts => {
+      const env = runtimeEnv(), tokens = [runtimeToken("wire-a"), runtimeToken("wire-b")], logs = [];
+      for (const token of tokens) {
+        agent.get("https://offline.private.blob.vercel-storage.com").intercept({
+          path: "/" + STATE_PATH + "?cache=0", method: "GET", headers: { authorization: "Bearer " + token }
+        }).reply(200, JSON.stringify(emptyState()), { headers: { etag: '"wire-request"', "content-type": "application/json" } });
+        agent.get("https://vercel.com").intercept({ path: () => true, method: "PUT",
+          headers: { authorization: "Bearer " + token, "x-if-match": '"wire-request"' }
+        }).reply(412, JSON.stringify({ error: { code: "precondition_failed" } }));
+      }
+      const handler = createHandler({ env, clock: () => NOW, observeImpl: async () => incident(), log: value => logs.push(value) });
+      for (const token of tokens) {
+        const res = { setHeader() {}, end(body) { this.body = body; } };
+        await contexts.run({ headers: { "x-vercel-oidc-token": token } }, () => handler({ method: "GET", url: "/api/liveness",
+          headers: { authorization: "Bearer " + env.CRON_SECRET } }, res));
+        assert.equal(res.statusCode, 200);
+        const notification = JSON.parse(res.body).notification;
+        assert.equal(notification.status, "STATE_CONFLICT"); assert.equal(notification.smtp_attempts, 0);
+        assert.equal(notification.state_reads, 1); assert.equal(notification.state_writes, 1);
+      }
+      const denied = runtimeToken("provider-denied");
+      agent.get("https://offline.private.blob.vercel-storage.com").intercept({
+        path: "/" + STATE_PATH + "?cache=0", method: "GET", headers: { authorization: "Bearer " + denied }
+      }).reply(403, "denied");
+      const res = { setHeader() {}, end(body) { this.body = body; } };
+      await contexts.run({ headers: { "x-vercel-oidc-token": denied } }, () => handler({ method: "GET", url: "/api/liveness",
+        headers: { authorization: "Bearer " + env.CRON_SECRET } }, res));
+      assert.equal(res.statusCode, 503);
+      assert.equal(JSON.parse(res.body).notification.state_writes, 0);
+      assert.equal(JSON.parse(res.body).notification.smtp_attempts, 0);
+      for (const token of [...tokens, denied]) assert.ok(!logs.join().includes(token));
+      agent.assertNoPendingInterceptors();
+    });
+  } finally {
+    setGlobalDispatcher(original); await agent.close();
+    if (previousRetries === undefined) delete process.env.VERCEL_BLOB_RETRIES; else process.env.VERCEL_BLOB_RETRIES = previousRetries;
+  }
+});
 test("handler rejects missing notification credentials before GitHub and logs no thrown secret", async () => {
   const secret = "OFFLINE_PRIVATE_EXCEPTION_ONLY"; let observations = 0; const logs = [];
   const env = { ...ENV, CRON_SECRET: "OFFLINE_INVOCATION_SECRET_32_BYTES_ONLY", SCHEDULE_SMTP_APP_PASSWORD: "" };
-  const req = { method: "GET", url: "/api/liveness", headers: { authorization: "Bearer " + env.CRON_SECRET } };
+  const req = { method: "GET", url: "/api/liveness", headers: { authorization: "Bearer " + env.CRON_SECRET,
+    "x-vercel-oidc-token": runtimeToken("notification-config") } };
   const res = { setHeader() {}, end(body) { this.body = body; } };
   await createHandler({ env, observeImpl: async () => { observations++; } })(req, res);
   assert.equal(res.statusCode, 503); assert.equal(observations, 0);
+  assert.deepEqual(JSON.parse(res.body), { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "NOTIFICATION_CONFIGURATION_INVALID" });
   await createHandler({ env: { ...ENV, CRON_SECRET: env.CRON_SECRET }, clock: () => NOW,
     observeImpl: async () => report(), notifyImpl: async () => { throw new Error(secret); }, log: x => logs.push(x) })(req, res);
   assert.equal(res.statusCode, 503); assert.ok(!logs.join().includes(secret)); assert.ok(!res.body.includes(ENV.SCHEDULE_SMTP_APP_PASSWORD));
