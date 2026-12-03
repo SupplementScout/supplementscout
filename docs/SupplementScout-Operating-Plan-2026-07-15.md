@@ -1,5 +1,30 @@
 # SupplementScout Operating Plan
 
+**3 December 2026 PR593 final runtime OIDC correction — same Draft, no activation:**
+Owner accepts dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` technically
+and authorizes the request-scoped runtime correction in the same Draft. Preserve
+its exact package/lock. Resolve SDK request context/platform header only after
+existing invocation/production/isolation guards; no env/CLI fallback or token cache.
+Focused102 PASS includes real network-disabled Blob wire authentication and
+missing/malformed/ambiguous/expired, negative, sequential and concurrent requests.
+Runtime limits stay unchanged. Add USD0.007/month retained-artifact allowance:
+updated conditional total USD0.978043 with20%, below the USD1 owner ceiling,
+without a provider-level guarantee. The watchdog document owns the assumptions.
+Final exact-HEAD gates belong on PR593. No merge/deploy/unpause/credentials/live
+I/O or Phase B. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
+**3 December 2026 Phase A targeted dependency security correction — Draft only:**
+Owner authorizes an isolated ops dependency correction from main `f1383e5bd337a142e6e1977dd8bfb11f7625af31`.
+Only OIDC3.8.10's CLI config is overridden to the first patched0.3.6; locked Zod
+becomes4.6.6 and bundled Zod4.6.7. Blob/OIDC, runtime behavior, shopping dependencies
+and resource limits stay unchanged.
+Clean ops install/audit has zero vulnerabilities; focused97 PASS. Final gates and
+commit evidence belong on the narrow Draft PR. Branch Preview is disabled.
+No deployment, unpause, credentials, live OIDC/SMTP/state/DB operation or Phase B.
+The previous notification configuration failure is not resolved by this patch;
+the existing watchdog document records runtime OIDC validation and temporary
+bypass cleanup requirements. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **3 December 2026 Phase A notification completion — offline Draft only:**
 PR591 is CODE RELEASE VERIFIED / NOT ACTIVATED at main `2a862b5bfe1617e1048f6750b8d8e7b2c770afca`,
 tree `951ac9117fd582606984fe8c76f55d233eebb05a`; its assessment/release is not reopened.

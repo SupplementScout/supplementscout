@@ -1,5 +1,171 @@
 # Shared watchdog correlation hardening
 
+## 3 December 2026 — PR593 request-scoped runtime OIDC correction, same Draft
+
+Independent review accepts dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7`
+/ tree `9b04c5c6a3963d316e09e2c9db7d8b9a348842d6` technically, not for merge.
+That exact package/lock is preserved. Owner authorizes the concrete runtime
+contract correction in the same PR; no deployment or live authentication test.
+
+The installed OIDC3.8.10 `getContext()` reads Vercel's request context symbol.
+Its synchronous token helper also falls back to process.env; its asynchronous
+helper can refresh through local CLI credentials. Neither token helper is used
+by the runtime correction. After method/path, CRON_SECRET, enabled Production
+and environment-isolation guards, the handler reads `getContext().headers`.
+For the standalone Node Build Output handler, the same documented platform
+`x-vercel-oidc-token` on `req.headers` is supported. Matching sources agree;
+conflicting values, arrays and duplicate raw header fields fail closed. The
+boundary relies on Vercel's injected header, the existing authenticated caller
+gate, and Blob's cryptographic/provider-side store authorization. Client-supplied
+data or decoded claims never grant store access.
+
+One bounded compact JWT must have a parseable protected header/payload, a signed
+algorithm and a nonexpired numeric exp. Existing locked jose performs decoding;
+this is syntax/expiry screening, not local signature/issuer/audience verification.
+Blob remains responsible for token and isolated-store authorization. There is no
+JWKS/network verification, token issuance/exchange, refresh or new dependency.
+The token is copied into a fresh local notification env and passed explicitly as
+the existing SDK `oidcToken` option, together with the existing fixed store ID.
+The shared env, process.env and GitHub observer env are not modified. Tokens are
+not cached, logged, persisted or returned. No environment-token fallback exists
+for runtime requests; the unchanged controlled build still uses build-time env
+OIDC for its single exact-state preflight.
+
+The existing fail-closed notification validator is unchanged. HTTP503 retains
+NOTIFICATION_CONFIGURATION_REQUIRED with only a fixed reason:
+RUNTIME_OIDC_MISSING, RUNTIME_OIDC_INVALID, RUNTIME_OIDC_AMBIGUOUS or
+NOTIFICATION_CONFIGURATION_INVALID. Unauthorized/disabled/isolated requests do
+not resolve tokens or perform I/O. Read-only GitHub permissions, fixed recipient,
+CAS, durable pending, suppression/recovery, request/time/size limits and empty
+Cron remain unchanged. The closure test permits only the two existing direct
+packages plus already-locked OIDC/jose, and proves all imports resolve inside
+the isolated emitted function.
+
+Before the correction, three new regressions fail on the accepted reviewed
+runtime: header/context-only authentication returns503, sanitized diagnostics
+are absent, and an old env token is reused when the next request has no token.
+Afterward,102 focused tests pass. Actual SDK context uses AsyncLocalStorage
+fixtures; consecutive and concurrent calls remain isolated. The real private
+Blob SDK wire test matches each request's authorization on GET and conditional
+PUT, preserves412/CAS behavior and rejects provider403 without writes or SMTP.
+MockAgent disables network; no live token, SMTP or state operation occurs.
+Existing test-file inventory is unchanged. Final gates/commit evidence are on
+PR593; no unrelated historical audit is repeated.
+
+Storage consideration is now explicit in the canonical cost table below:
+the unchanged32-package runtime is about11.6MB uncompressed, with a conservative
+allowance for two retained ops deployments of up to16MiB each in both Deployment
+Storage and Functions Storage for a full month. The USD0.007 rounded allowance
+raises the conditional20%-inclusive estimate to USD0.978043. Pausing does not
+stop storage charges. No retention/deletion or billing setting is changed; the
+model is conditional on retained count, measured storage/usage and existing
+limits, not a provider-level cost guarantee.
+
+The previous503 could reflect SMTP format, missing runtime OIDC or both; this
+code fix does not establish the original live cause or verify the replacement
+password. The existing deployment remains paused, the original state remains
+owner-verified82 bytes, and temporary bypass cleanup below remains pending.
+The next attended test must use separately approved released corrected code
+and a newly bound artifact, preserving the short buildCommand procedure.
+No merge, deployment, unpause, active Cron, credentials change, live OIDC/SMTP,
+Blob/DB write, retailer execution or Phase B. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
+## 3 December 2026 — isolated ops dependency security correction, Draft only
+
+Owner-reported attended test evidence is retained, not rerun: deployment
+`dpl_FaFv33LHx4HKyem4xg3VeBbEK7k9` READY; build-time exact Blob state/OIDC
+preflight PASS; unauthorized GET401; authenticated GET503
+NOTIFICATION_CONFIGURATION_REQUIRED. Owner reports the project paused and the
+82-byte state unchanged. The replacement SMTP app password was independently
+checked by ChatGPT at15:14:23 UTC as Sensitive/Production-only. Its behavior in
+a fresh deployment remains untested. This task does not unpause or redeploy.
+
+### Minimal durable dependency correction
+
+[GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)
+affects Zod below4.6.6. Official npm metadata confirms patched4.6.6 and its
+published SHA512 integrity, recorded in the ops lockfile. Existing Blob2.8.1
+resolves OIDC3.8.10, CLI config0.3.1 and exact Zod4.1.11. Latest Blob2.9.0 still
+requires OIDC^3.6.1; newest matching OIDC remains3.8.10 with that exact vulnerable
+CLI config pin. Official metadata for the0.3.x line identifies0.3.6 as its first
+release requiring patched Zod;0.3.1 through0.3.5 retain the vulnerable pin.
+
+Only `ops/schedule-liveness/package.json` adds the version-specific override
+`"@vercel/oidc@3.8.10": { "@vercel/cli-config": "0.3.6" }`; its lock changes only
+CLI config0.3.1 ->0.3.6 and external Zod4.1.11 ->4.6.6. The CLI config bundle
+also changes its embedded Zod4.1.11 to patched4.6.7; merely overriding external
+Zod would leave the embedded vulnerable implementation intact. The real bundled
+schema regression reproduces129 issues before the upstream fix and one bounded
+size error afterward. OIDC's four CLI config imports and schema/encode APIs stay
+compatible. Blob2.8.1, OIDC3.8.10, Nodemailer10.6.3, xdg-app-paths5.5.1 and all
+other resolved packages remain unchanged. No downgrade, force audit fix or root
+dependency change; the separately reviewed runtime boundary correction is above.
+
+Clean `npm ci --omit=dev --ignore-scripts` succeeds. `npm ls` confirms the exact
+chain and scoped override. `npm audit --omit=dev` reports zero vulnerabilities,
+including zero high/critical. The new real-chain regression fails before the fix
+on Zod4.1.11, then passes real CLI config parsing, validation, passthrough,
+encoding, bounded bundled validation and fixture-only OIDC token lookup after
+the fix. Existing notification/metadata, private SDK get/put,
+cache bypass, OIDC, ETag/412, retry/abort and delivery safety tests pass97/97,
+without live credentials or network connections. Test file inventory is unchanged;
+final quick/full and exact-commit CI results belong on the Draft PR.
+
+The actual isolated builder emits disabled flags, retry0 and an empty Cron.
+Runtime dependencies remain32. Fresh function contents grow from1,567 to1,751
+files,9,321,590 to11,570,444 uncompressed bytes; sum of individually gzipped file
+sizes grows from2,389,931 to2,986,614 bytes (comparison metric, not a provider ZIP size).
+The root package and lock hashes are unchanged; no shopping bundle source or
+import changes. Local validation uses Node24.18.0 (npm warns about the exact22.x
+engine); existing PR CI targets Node22. Runtime resource settings remain
+2048MB/45s and the observer/cadence/request limits are unchanged, so the existing
+compute/cadence assumptions stay unchanged; the retained-artifact storage
+allowance is included in the updated canonical budget table below.
+
+### Configuration gate before any next deployment artifact
+
+No next deployment artifact is prepared here. Reuse the already validated
+`controlled-live-test.js` / short matching buildCommand procedure only after
+separate exact-commit/artifact owner approval. The previous artifact remains
+historical and still contains the old dependency lock; never deploy it as fixed.
+
+The unchanged notification validator requires both runtime switches true,
+Production, sender authorization exactly `true`, a lowercase permitted sender
+at supplementscout.co.uk, exactly20 lowercase SMTP password letters, a valid
+store ID, nonempty `env.VERCEL_OIDC_TOKEN`, retry string `0`, and no legacy Blob
+token. CRON_SECRET must be at least32 characters; the handler also rejects
+inherited shopping/admin/retailer credentials. No secret values were accessed.
+
+The reviewed contract mismatch is corrected above: [Vercel documents runtime OIDC
+in the request header](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_oidc_token),
+whereas the old handler required the environment variable before invoking the
+SDK. An offline fixture against that old boundary with
+all other valid fields but no env OIDC returns CONFIGURATION_REQUIRED; adding a
+fixture env token returns READY. Build-time OIDC PASS does not establish runtime
+env availability. This does not prove the cause of the previous live503; it is
+a separately recorded historical failure; the corrected boundary still requires
+an authorized live test before any operational-success claim.
+The password replacement alone cannot establish successful configuration or mail.
+
+### Cleanup of the specific attended-test protection bypass
+
+CLI `vercel curl` created an automation bypass for the authorized negative GET
+against the deployment above. After controlled testing, revoke only that
+temporary entry on project `prj_TR72qIXovoOXaHuvW7fhwMViiJV9`, team
+`team_1RQu0vdcBjVpCZcW3JqGdZcz`: Settings -> Deployment Protection -> Protection
+Bypass for Automation. Match its creation time/CLI label to that test; do not
+display/copy its secret. If metadata cannot identify exactly one entry, retain
+it pending owner identification rather than revoke unrelated entries. No bypass
+ID is available in the retained evidence. Keep normal Deployment Protection/SSO
+enabled and the project paused; do not run another GET merely to test cleanup.
+Revocation is a credential change, not performed by this task. Cleanup remains
+pending; no secret was exposed and no bypass was created by this task.
+
+This Draft branch alone has Git Preview disabled through the existing root
+`vercel.json` branch map. No changes to main, merges, production deployment,
+unpause, Cron, credentials, OIDC issuance, SMTP send, Blob/DB state, retailer
+execution or Phase B. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 ## 3 December 2026 — Phase A notification completion, offline Draft
 
 **PR592 independent-review correction (same Draft):** reviewed HEAD
@@ -150,17 +316,26 @@ minutes/31days for a separately approved deployment, not every shopping commit.
 | Conditional write attempts | <=2976 advanced operations at5/million | 0.014880 |
 | Purelymail incremental mail | <=744 attempts; conservative external send+receipt and bandwidth/storage | 0.196440 |
 | Standard builds allowance | Two charged minutes at0.014 | 0.028000 |
+| Retained deployment and function storage | Two deployments,16MiB in each of two categories, full month at0.10/GB-month; rounded up | 0.007000 |
 | Network/CDN allowance | Bounded reports/state/messages, request overhead and transfer reserve | 0.100000 |
 | Basic logging allowance | <=1488 compact reports; no drains/Plus | 0.020000 |
-| Subtotal | No reliance on included credits/free mail | **0.808036** |
-| Additional20% contingency | Tax/measurement allowance; actual tax remains unverified | **0.161607** |
-| Planning total | Assumptions above | **0.969643** |
+| Subtotal | No reliance on included credits/free mail | **0.815036** |
+| Additional20% contingency | Tax/measurement allowance; actual tax remains unverified | **0.163007** |
+| Planning total | Assumptions above | **0.978043** |
 
 Rates: [Functions](https://vercel.com/docs/functions/usage-and-pricing),
 [Blob](https://vercel.com/docs/vercel-blob/usage-and-pricing),
 [networking](https://vercel.com/docs/manage-cdn-usage),
 [builds](https://vercel.com/docs/builds/managing-builds),
+[deployment/function storage](https://vercel.com/docs/deployment-storage),
 [Purelymail advanced pricing](https://purelymail.com/advancedpricing).
+Deployment and Functions Storage are each0.10/GB-month at Pro list rates;
+Vercel sums daily maximum retained storage. The storage allowance models at most
+two16MiB deployments in each category (USD0.006711, rounded to0.007), including
+paused retained output, without free allowance/deduplication. More retained
+deployments, larger stored outputs or more regions require a new usage review.
+No deployment deletion/retention adjustment is authorized here. Existing owner
+Pro/headroom and Purelymail billing confirmations are reused, not re-audited.
 Existing Purelymail annual base fees/seats are not new incremental subscriptions;
 actual Simple/Advanced plan and available balance still need owner confirmation.
 Mail allowance includes external send0.23/1000 + receipt0.03/1000 and USD0.003 for

@@ -1,5 +1,31 @@
 # Retailer Automation Consolidation Execution Plan
 
+**3 December 2026 PR593 independent-review runtime correction — same designated Draft:**
+Reviewed dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` and its exact
+manifest/lock remain unchanged. Owner authorizes only the documented runtime
+OIDC boundary correction and regressions in PR593. SDK context/platform header
+supplies one request-local Blob credential after existing guards, with no global
+env mutation, cache, CLI refresh or network-based token resolution. Missing,
+invalid and ambiguous authentication fail before observation/state/mail; invalid
+notification settings have a distinct sanitized reason. Focused102 PASS; final
+quick/full/Node22 CI and commit evidence belong on the existing Draft PR.
+The watchdog document owns the retained-artifact cost allowance and pending
+live-test/bypass cleanup gates. No merge, deployment, unpause, credentials,
+live I/O, DB/retailer execution or Phase B. INCIDENT remains OPEN.
+
+**3 December 2026 Phase A security dependency correction — designated narrow Draft:**
+From released main `f1383e5bd337a142e6e1977dd8bfb11f7625af31`, owner authorizes
+only the compatible isolated ops fix for GHSA-mrhx-c7xc-m3w5 and offline validation.
+Exact scoped override `@vercel/oidc@3.8.10 -> @vercel/cli-config@0.3.6` changes
+only CLI config and Zod in the lock; 32 runtime dependencies remain. It fixes
+both external and bundled Zod. Clean npm ci/audit: zero vulnerabilities;
+focused97 PASS includes real CLI config/Zod and network-disabled SDK contracts.
+Existing quick/full gates and exact commit evidence belong on the Draft PR.
+No shopping dependency/runtime changes, deployment, unpause, live token, SMTP,
+state/DB write, credentials or retailer execution. No new deployment artifact.
+The existing watchdog document is the sole detailed evidence/configuration/
+temporary-bypass cleanup record. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **3 December 2026 PR592 independent-review recovery correction — same offline Draft:**
 Review REQUEST CHANGES on HEAD `0cc632eb00e37a7f6ea1f7fd3516d538ab920b1a` identified
 numeric recovery validation against the shared observer's string run-ID contract.
