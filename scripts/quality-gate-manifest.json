@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "inventory": {
-    "count": 374,
-    "sha256": "341cde39f1a27a1eff61629fc2786ab7fa05384a60b4aee588c847a4c4e7a519"
+    "count": 375,
+    "sha256": "6340924e0aa097789a18176e8f81a395306f2a5d4cd0333f9c8af78e7e9dba37"
   },
   "integration": [
     "scripts/atomic-product-import-integration.test.js",
@@ -88,6 +88,7 @@
     "scripts/analytics-consent.test.js",
     "scripts/automation-review-publication-retry.test.js",
     "scripts/automation-schedule-liveness.test.js",
+    "scripts/automation-schedule-notifications.test.js",
     "scripts/better-value-alternatives.test.js",
     "scripts/buying-guides-sprint3.test.js",
     "scripts/buying-guides-sprint4.test.js",

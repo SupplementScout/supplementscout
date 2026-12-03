@@ -1,5 +1,20 @@
 # SupplementScout Agent Operating Model
 
+**3 December 2026 Phase A notification completion — one offline Draft:**
+The owner authorizes only Purelymail notification completion of released PR591,
+with maximum incremental USD1/month and no subscription upgrade. Reuse the isolated
+operations package and shared metadata policy; no second observer or write authority.
+One proposed private Blob object uses origin reads and ETag compare-and-swap before
+SMTP. Notify new actionable incidents, meaningful changes and evidenced metadata
+recovery; never hourly healthy/unchanged reports or blind ambiguous-delivery retries.
+Source, commercial freshness, metadata recovery and inbox delivery remain distinct.
+Both runtime enable flags, Git deployment and Cron stay off. No live SMTP connection,
+credential/resource provisioning, DB/source access, merge/deployment, dispatch or
+Phase B. Sender authorization, plan/headroom and actual delivery are activation
+gates. Existing watchdog document owns details and costs; stop at Draft review.
+PR591 remains CODE RELEASE VERIFIED / NOT ACTIVATED.
+INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **2 December 2026 Independent schedule liveness Phase A — offline Draft only:**
 Owner-approved baseline `cbae731925d44e272684a36ab5eb78281310eaa0`, tree
 `604ff1ec50ff4096edad77af638fb7087b8de7cc`; exact local owner decision SHA256

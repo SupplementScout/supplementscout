@@ -243,11 +243,14 @@ test("X: existing watchdog exports the identical shared functions",()=>{
 });
 test("W Y: standalone Build Output has exact dependency closure and no registered schedule",()=>{
   const output=path.join(__dirname,"../tmp/phase-a/package-"+process.pid), result=build(output);
-  assert.equal(result.external_runtime_dependencies,0);
+  const lock=require("../ops/schedule-liveness/package-lock.json");
+  assert.equal(result.external_runtime_dependencies,Object.keys(lock.packages).length-1);
+  assert.deepEqual(result.direct_runtime_dependencies,["@vercel/blob","nodemailer"]);
   const cfg=JSON.parse(fs.readFileSync(path.join(output,"config.json"),"utf8"));assert.deepEqual(cfg,{version:3,crons:[]});
   const func=path.join(output,"functions/api/liveness.func");
   const vc=JSON.parse(fs.readFileSync(path.join(func,".vc-config.json"),"utf8"));
-  assert.equal(vc.environment.SCHEDULE_LIVENESS_ENABLED,"false");assert.equal(vc.maxDuration,30);
+  assert.equal(vc.environment.SCHEDULE_LIVENESS_ENABLED,"false");assert.equal(vc.maxDuration,45);
+  assert.equal(vc.environment.SCHEDULE_NOTIFICATIONS_ENABLED,"false");assert.equal(vc.environment.VERCEL_BLOB_RETRIES,"0");
   const allowed=new Set(FILES),seen=new Set();
   function walk(file){
     if(seen.has(file))return;seen.add(file);assert.ok(allowed.has(file),file);
@@ -255,7 +258,12 @@ test("W Y: standalone Build Output has exact dependency closure and no registere
     const source=fs.readFileSync(path.join(func,file),"utf8");
     for(const m of source.matchAll(/require\("([^"]+)"\)/g)){
       if(m[1].startsWith("node:")){assert.equal(m[1],"node:crypto");continue;}
-      assert.ok(m[1].startsWith("."));let dest=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));
+      if(!m[1].startsWith(".")){
+        assert.ok(["@vercel/blob","nodemailer"].includes(m[1]));
+        const resolved=require.resolve(m[1],{paths:[path.join(func,"ops/schedule-liveness")]});
+        assert.ok(resolved.startsWith(func+path.sep),resolved);continue;
+      }
+      let dest=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));
       if(!path.posix.extname(dest))dest+=".js";walk(dest);
     }
   }

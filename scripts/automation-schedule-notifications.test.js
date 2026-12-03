@@ -1,0 +1,221 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { notify, emptyState, PROFILES, LIMITS, RECIPIENT, STATE_PATH, createBlobState, createSmtpSender,
+  notificationConfiguration, message } = require("../ops/schedule-liveness/lib/notifications");
+const { createHandler } = require("../ops/schedule-liveness/api/liveness");
+const NOW = Date.parse("2026-12-03T10:23:00Z");
+const ENV = { VERCEL_ENV: "production", SCHEDULE_LIVENESS_ENABLED: "true", SCHEDULE_NOTIFICATIONS_ENABLED: "true",
+  SCHEDULE_SMTP_USER: "offline-fixture@supplementscout.co.uk", SCHEDULE_SMTP_APP_PASSWORD: "a".repeat(20),
+  SCHEDULE_SMTP_SENDER_AUTHORIZED: "true", BLOB_STORE_ID: "store_offline", VERCEL_OIDC_TOKEN: "OFFLINE_ONLY_NOT_A_TOKEN",
+  VERCEL_BLOB_RETRIES: "0" };
+function report(time = NOW) {
+  return { observed_at: new Date(time).toISOString(), scope: "GITHUB_METADATA_ONLY", observations: [...PROFILES.values()].map(p => ({
+    retailer_id: p.platform ? null : String(p.id), name: p.name, workflow: p.workflow, status: "HEALTHY", reasons: [],
+    owner_attention_required: false, execution: p.platform ? "METADATA_SUCCESS_NOT_COMMERCIAL_PROOF" : "COMPLETE_SUCCESS",
+    publication: p.review_publication ? "success" : "NOT_CONFIGURED", last_scheduled_run_id: 123,
+    last_scheduled_run_created_at: new Date(time - 60000).toISOString()
+  })) };
+}
+function incident(time = NOW, status = "DELAYED") {
+  const r = report(time); Object.assign(r.observations[0], { status, reasons: ["SCHEDULE_" + status], owner_attention_required: true }); return r;
+}
+function memory() {
+  let state = emptyState(), etag = '"revision-0"', revision = 0;
+  const sent = [], writes = [];
+  return {
+    get state() { return structuredClone(state); }, get etag() { return etag; }, sent, writes,
+    store: { read: async () => ({ state: structuredClone(state), etag }),
+      write: async (next, expected) => {
+        if (expected !== etag) throw Object.assign(new Error("OFFLINE_CONFLICT"), { code: "STATE_CONFLICT" });
+        state = structuredClone(next); etag = '"revision-' + ++revision + '"'; writes.push(state); return etag;
+      } },
+    async send(mail) { sent.push(mail); return "SMTP_ACCEPTED"; }
+  };
+}
+function run(io, r = incident(), overrides = {}) {
+  return notify({ report: r, env: ENV, clock: () => Date.parse(r.observed_at), store: io.store, send: io.send, ...overrides });
+}
+test("new incident uses durable reservation BEFORE one consolidated SMTP attempt", async () => {
+  const io = memory();
+  const r = await run(io, incident(), { send: async mail => {
+    assert.equal(io.state.pending.outcome, "RESERVED"); assert.equal(io.writes.length, 1);
+    assert.equal(mail.to, RECIPIENT); io.sent.push(mail); return "SMTP_ACCEPTED";
+  } });
+  assert.equal(r.status, "SMTP_ACCEPTED"); assert.equal(r.smtp_accepted, true); assert.equal(r.delivered, false);
+  assert.equal(r.inbox_delivery_confirmed, false); assert.equal(io.state.pending, null);
+  assert.deepEqual([r.state_reads, r.state_writes, r.smtp_attempts], [1, 2, 1]);
+});
+test("unchanged warning, advancing age and different run ID never resend", async () => {
+  const io = memory(); await run(io);
+  for (const age of [1, 2, 3]) {
+    const r = incident(NOW + age * 3600000); r.observations[0].last_scheduled_run_id += age;
+    r.observations[0].age_minutes = 1500 + age * 60;
+    assert.equal((await run(io, r)).status, "UNCHANGED");
+  }
+  assert.equal(io.sent.length, 1);
+});
+test("multiple incident changes consolidate; meaningful severity change sends once", async () => {
+  const io = memory(); await run(io);
+  const r = incident(NOW + 3600000, "BROKEN"); Object.assign(r.observations[1], { status: "UNKNOWN", reasons: ["GITHUB_HTTP_403"], owner_attention_required: true });
+  const outcome = await run(io, r); assert.equal(outcome.events_count, 2); assert.equal(io.sent.length, 2);
+  assert.match(io.sent[1].text, /CHANGED:/); assert.match(io.sent[1].text, /NEW:/);
+});
+test("verified recovery sends once and describes metadata, never commercial freshness", async () => {
+  const io = memory(); await run(io); const r = await run(io, report(NOW + 3600000));
+  assert.equal(r.status, "SMTP_ACCEPTED"); assert.equal(Object.keys(io.state.active).length, 0);
+  assert.match(io.sent[1].text, /RECOVERED:/); assert.match(io.sent[1].text, /freshness.*not verified/);
+  assert.equal((await run(io, report(NOW + 7200000))).status, "UNCHANGED"); assert.equal(io.sent.length, 2);
+});
+test("healthy hourly reports never send", async () => {
+  const io = memory(); await run(io, report()); await run(io, report(NOW + 3600000)); assert.equal(io.sent.length, 0);
+});
+test("UNKNOWN changes are actionable and never clear an existing incident", async () => {
+  const io = memory(); await run(io);
+  const r = incident(NOW + 3600000, "UNKNOWN"); r.observations[0].execution = null;
+  const out = await run(io, r); assert.equal(out.status, "SMTP_ACCEPTED"); assert.equal(Object.keys(io.state.active).length, 1);
+  assert.doesNotMatch(io.sent[1].text, /^RECOVERED:/m);
+});
+test("incomplete, queued or missing publication evidence cannot verify recovery", async () => {
+  for (const modify of [row => { row.execution = "QUEUED_OR_IN_PROGRESS"; }, row => { row.last_scheduled_run_id = null; },
+    row => { row.last_scheduled_run_created_at = null; }, row => { row.status = "UNKNOWN"; }]) {
+    const io = memory(); await run(io); const r = report(NOW + 3600000); modify(r.observations[0]); await run(io, r);
+    assert.equal(Object.keys(io.state.active).length, 1); assert.equal(io.sent.length, 1);
+  }
+});
+test("same-hour meaningful change is deferred, remains unacknowledged and sends next hour", async () => {
+  const io = memory(); await run(io); assert.equal((await run(io, incident(NOW + 1000, "BROKEN"))).status, "DEFERRED_SAME_HOUR");
+  assert.equal(io.sent.length, 1); assert.equal((await run(io, incident(NOW + 3600000, "BROKEN"))).status, "SMTP_ACCEPTED");
+});
+test("concurrent invocations cannot both reserve or send", async () => {
+  const io = memory(), outcomes = await Promise.all([run(io), run(io)]);
+  assert.equal(io.sent.length, 1); assert.ok(outcomes.some(x => x.status === "STATE_CONFLICT" || x.status === "DELIVERY_UNRESOLVED"));
+});
+test("stale read/body/ETag pair fails CAS before SMTP, without an unconditional overwrite", async () => {
+  const io = memory(), stale = await io.store.read(); await run(io);
+  const out = await run(io, incident(NOW + 3600000, "BROKEN"), { store: { ...io.store, read: async () => stale } });
+  assert.equal(out.status, "STATE_CONFLICT"); assert.equal(out.smtp_attempts, 0); assert.equal(io.sent.length, 1);
+});
+test("late observation cannot overwrite a newer snapshot or generate recovery", async () => {
+  const io = memory(); await run(io, incident(NOW + 3600000));
+  assert.equal((await run(io, report(), { clock: () => NOW + 7200000 })).status, "STALE_OBSERVATION"); assert.equal(io.sent.length, 1);
+});
+for (const outcome of ["SMTP_REJECTED", "SMTP_TIMEOUT", "SMTP_OUTCOME_UNKNOWN", "SMTP_NOT_ATTEMPTED"]) test(outcome + " is explicit, durable and never automatically retried", async () => {
+  const io = memory(); const out = await run(io, incident(), { send: async () => outcome });
+  assert.equal(out.status, outcome); assert.equal(out.owner_attention_required, true); assert.equal(io.state.pending.outcome, outcome);
+  const again = await run(io, incident(NOW + 3600000)); assert.equal(again.status, "DELIVERY_UNRESOLVED"); assert.equal(again.smtp_attempts, 0);
+});
+test("SMTP acceptance followed by failed completion persist retains reservation and never resends", async () => {
+  const io = memory(); let calls = 0;
+  const store = { ...io.store, write: async (...args) => { if (++calls === 2) throw new Error("OFFLINE_AFTER_SMTP"); return io.store.write(...args); } };
+  const out = await run(io, incident(), { store }); assert.equal(out.status, "SMTP_ACCEPTED_STATE_UNCONFIRMED");
+  assert.equal(out.smtp_accepted, true); assert.equal(io.state.pending.outcome, "RESERVED");
+  assert.equal((await run(io, incident(NOW + 3600000))).status, "DELIVERY_UNRESOLVED"); assert.equal(io.sent.length, 1);
+});
+test("uncertain reservation write never starts SMTP even if server committed", async () => {
+  const io = memory(); const store = { ...io.store, write: async (...args) => { await io.store.write(...args); throw new Error("OFFLINE_LOST_RESPONSE"); } };
+  const out = await run(io, incident(), { store }); assert.equal(out.status, "STATE_UNAVAILABLE"); assert.equal(io.sent.length, 0);
+  assert.equal((await run(io, incident(NOW + 3600000))).status, "DELIVERY_UNRESOLVED");
+});
+test("missing credentials, sender authorization or retry guard fail before any I/O", async () => {
+  for (const key of ["SCHEDULE_SMTP_USER", "SCHEDULE_SMTP_APP_PASSWORD", "SCHEDULE_SMTP_SENDER_AUTHORIZED", "BLOB_STORE_ID", "VERCEL_OIDC_TOKEN", "VERCEL_BLOB_RETRIES"]) {
+    const env = { ...ENV }; delete env[key]; const io = memory(); const out = await run(io, incident(), { env });
+    assert.equal(out.status, "CONFIGURATION_REQUIRED", key); assert.equal(out.state_reads, 0); assert.equal(io.sent.length, 0);
+  }
+  assert.equal(notificationConfiguration({ ...ENV, SCHEDULE_SMTP_USER: "injected\r\nBcc: attacker@example.org" }), "CONFIGURATION_REQUIRED");
+});
+test("disabled configuration invokes no storage or mail", async () => {
+  const io = memory(); const out = await run(io, incident(), { env: { ...ENV, SCHEDULE_NOTIFICATIONS_ENABLED: "false" } });
+  assert.equal(out.status, "DISABLED"); assert.equal(out.state_reads, 0); assert.equal(io.sent.length, 0);
+});
+test("missing state object never silently reinitializes or forgets unresolved delivery history", async () => {
+  const io = memory(); const out = await run(io, incident(), { store: { ...io.store,
+    read: async () => ({ state: emptyState(), etag: null }) } });
+  assert.equal(out.status, "INITIAL_STATE_REQUIRED"); assert.equal(out.state_writes, 0); assert.equal(io.sent.length, 0);
+});
+test("partial or oversized evidence/state fails closed, never clears incidents", async () => {
+  const io = memory(), r = report(); r.observations.pop(); assert.equal((await run(io, r)).status, "STATE_UNAVAILABLE");
+  const state = { ...emptyState(), extra: "x".repeat(LIMITS.stateBytes) };
+  assert.equal((await run(io, incident(), { store: { ...io.store, read: async () => ({ state, etag: '"old"' }) } })).status, "STATE_UNAVAILABLE");
+  assert.equal(io.sent.length, 0);
+});
+test("private Blob uses cache bypass, matched body ETag, atomic initial create and bounded reads", async () => {
+  const calls = []; const sdk = { get: async (path, opts) => { calls.push(["get", path, opts]); return null; },
+    put: async (path, body, opts) => { calls.push(["put", path, body, opts]); return { etag: '"next"' }; } };
+  const store = createBlobState(ENV, sdk), signal = AbortSignal.timeout(1000); const first = await store.read(signal);
+  await store.write(first.state, first.etag, signal); await store.write(first.state, '"current"', signal);
+  assert.equal(calls[0][1], STATE_PATH); assert.equal(calls[0][2].access, "private"); assert.equal(calls[0][2].useCache, false);
+  assert.equal(calls[1][3].allowOverwrite, false); assert.equal(calls[1][3].ifMatch, undefined);
+  assert.equal(calls[2][3].allowOverwrite, true); assert.equal(calls[2][3].ifMatch, '"current"');
+  for (const item of calls) assert.equal(item.at(-1).abortSignal, signal);
+  const oversized = createBlobState(ENV, { get: async () => ({ statusCode: 200, blob: { etag: '"x"', size: 1 },
+    stream: new ReadableStream({ start(c) { c.enqueue(Buffer.alloc(LIMITS.stateBytes + 1)); c.close(); } }) }) });
+  await assert.rejects(oversized.read(signal));
+});
+test("locked Blob SDK wire contract: private cache bypass, ifMatch header, 412 and zero retries (network disabled)", async () => {
+  const { MockAgent, setGlobalDispatcher, getGlobalDispatcher } = require("../ops/schedule-liveness/node_modules/undici");
+  const original = getGlobalDispatcher(), previousRetries = process.env.VERCEL_BLOB_RETRIES;
+  const agent = new MockAgent(); agent.disableNetConnect(); setGlobalDispatcher(agent); process.env.VERCEL_BLOB_RETRIES = "0";
+  let puts = 0; const body = JSON.stringify(emptyState());
+  agent.get("https://offline.private.blob.vercel-storage.com").intercept({
+    path: "/" + STATE_PATH + "?cache=0", method: "GET"
+  }).reply(200, body, { headers: { etag: '"wire-v1"', "content-type": "application/json", "content-length": String(Buffer.byteLength(body)) } });
+  agent.get("https://vercel.com").intercept({ path: () => true, method: "PUT" }).reply(opts => {
+    puts++; const headers = JSON.stringify(opts.headers); assert.match(headers, /x-if-match/); assert.match(headers, /wire-v1/);
+    return { statusCode: 412, data: JSON.stringify({ error: { code: "precondition_failed" } }) };
+  });
+  try {
+    const store = createBlobState(ENV), read = await store.read(AbortSignal.timeout(2000));
+    assert.equal(read.etag, '"wire-v1"'); assert.deepEqual(read.state, emptyState());
+    await assert.rejects(store.write(read.state, read.etag, AbortSignal.timeout(2000)), { code: "STATE_CONFLICT" });
+    assert.equal(puts, 1); agent.assertNoPendingInterceptors();
+  } finally {
+    setGlobalDispatcher(original); await agent.close();
+    if (previousRetries === undefined) delete process.env.VERCEL_BLOB_RETRIES; else process.env.VERCEL_BLOB_RETRIES = previousRetries;
+  }
+});
+test("Purelymail is fixed TLS465, no logging/remote content, and rejects recipient overrides", async () => {
+  let options, delivered, calls = 0; const sender = createSmtpSender(ENV, { createTransport: opts => { options = opts; return {
+    sendMail: async mail => { calls++; delivered = mail; return { accepted: [RECIPIENT], rejected: [], response: "250 accepted" }; }, close() {} }; } });
+  const mail = message([{ key: [...PROFILES.keys()][0], kind: "NEW", status: "BROKEN", execution: "COMPLETE_SUCCESS", reasons: [] }], "a".repeat(64), ENV.SCHEDULE_SMTP_USER);
+  const signal = AbortSignal.timeout(1000); assert.equal(await sender(mail, signal), "SMTP_ACCEPTED");
+  assert.deepEqual([options.host, options.port, options.secure, options.pool, options.debug, options.logger], ["smtp.purelymail.com", 465, true, false, false, false]);
+  assert.equal(options.tls.rejectUnauthorized, true); assert.equal(options.tls.minVersion, "TLSv1.2"); assert.equal(delivered.signal, signal);
+  for (const unsafe of [{ to: "attacker@example.org" }, { bcc: RECIPIENT }, { subject: "external" }, { attachments: [] }])
+    assert.equal(await sender({ ...mail, ...unsafe }, signal), "SMTP_REJECTED");
+  assert.equal(calls, 1);
+});
+test("SMTP rejection, timeout, unknown acceptance and unexpected accepted recipient stay distinct", async () => {
+  const mail = message([], "a".repeat(64), ENV.SCHEDULE_SMTP_USER);
+  for (const [value, expected] of [[{ responseCode: 550, command: "DATA" }, "SMTP_REJECTED"],
+    [{ code: "ETIMEDOUT" }, "SMTP_TIMEOUT"], [{ responseCode: 451, command: "QUIT" }, "SMTP_OUTCOME_UNKNOWN"]]) {
+    const sender = createSmtpSender(ENV, { createTransport: () => ({ sendMail: async () => { throw value; }, close() {} }) });
+    assert.equal(await sender(mail, AbortSignal.timeout(1000)), expected);
+  }
+  const sender = createSmtpSender(ENV, { createTransport: () => ({ sendMail: async () => ({ accepted: ["attacker@example.org"], response: "250 accepted" }), close() {} }) });
+  assert.equal(await sender(mail, AbortSignal.timeout(1000)), "SMTP_OUTCOME_UNKNOWN");
+});
+test("SMTP abort is passed into maintained library; pre-aborted send never opens transport", async () => {
+  let opened = 0; const mail = message([], "a".repeat(64), ENV.SCHEDULE_SMTP_USER);
+  const sender = createSmtpSender(ENV, { createTransport: () => { opened++; return {
+    sendMail: async item => { assert.equal(item.signal.aborted, false); throw { code: "ABORT_ERR" }; }, close() {} }; } });
+  assert.equal(await sender(mail, AbortSignal.abort()), "SMTP_NOT_ATTEMPTED"); assert.equal(opened, 0);
+  assert.equal(await sender(mail, AbortSignal.timeout(1000)), "SMTP_TIMEOUT"); assert.equal(opened, 1);
+});
+test("handler rejects missing notification credentials before GitHub and logs no thrown secret", async () => {
+  const secret = "OFFLINE_PRIVATE_EXCEPTION_ONLY"; let observations = 0; const logs = [];
+  const env = { ...ENV, CRON_SECRET: "OFFLINE_INVOCATION_SECRET_32_BYTES_ONLY", SCHEDULE_SMTP_APP_PASSWORD: "" };
+  const req = { method: "GET", url: "/api/liveness", headers: { authorization: "Bearer " + env.CRON_SECRET } };
+  const res = { setHeader() {}, end(body) { this.body = body; } };
+  await createHandler({ env, observeImpl: async () => { observations++; } })(req, res);
+  assert.equal(res.statusCode, 503); assert.equal(observations, 0);
+  await createHandler({ env: { ...ENV, CRON_SECRET: env.CRON_SECRET }, clock: () => NOW,
+    observeImpl: async () => report(), notifyImpl: async () => { throw new Error(secret); }, log: x => logs.push(x) })(req, res);
+  assert.equal(res.statusCode, 503); assert.ok(!logs.join().includes(secret)); assert.ok(!res.body.includes(ENV.SCHEDULE_SMTP_APP_PASSWORD));
+});
+test("notification deadline, operation counts, state and message sizes are bounded", async () => {
+  const io = memory(); assert.equal((await run(io, incident(), { deadline: NOW + 1 })).status, "STATE_UNAVAILABLE"); assert.equal(io.sent.length, 0);
+  const out = await run(io); assert.ok(out.state_reads <= LIMITS.maximumReads); assert.ok(out.state_writes <= LIMITS.maximumWrites);
+  assert.ok(out.smtp_attempts <= LIMITS.maximumSends); assert.ok(Buffer.byteLength(JSON.stringify(io.state)) <= LIMITS.stateBytes);
+  assert.ok(Buffer.byteLength(io.sent[0].text) <= LIMITS.messageBytes);
+  assert.ok(28000 + LIMITS.notificationMs < LIMITS.handlerMs && LIMITS.handlerMs < 45000);
+});
