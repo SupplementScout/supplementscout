@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "feat/independent-schedule-liveness-phase-a-20261202": false,
       "fix/watchdog-commercial-freshness-20261202": false,
       "fix/simply-safe-review-publication-20261202": false,
       "fix/simply-confirmation-execution-scope-20261202": false,

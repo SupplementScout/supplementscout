@@ -1,5 +1,24 @@
 # Retailer Automation Consolidation Execution Plan
 
+**2 December 2026 Independent schedule liveness Phase A — offline Draft only:**
+Owner-approved baseline `cbae731925d44e272684a36ab5eb78281310eaa0`, tree
+`604ff1ec50ff4096edad77af638fb7087b8de7cc`; exact local owner decision SHA256
+`9f38afdbfccc452f0e9d253f4ac312061a35b80265f685ab6693cffbe75d088f` verified.
+One isolated Draft extracts shared watchdog metadata semantics and adds a
+dependency-free operations-only package. Runtime is disabled in build output;
+no cron is registered, no public app route is added, and branch Preview is
+suppressed. Future isolated Vercel Cron hosting, credentials, project creation,
+release and activation require separate approvals. Actions read/Contents read
+only; no dispatch, DB/source access, production credentials or Phase B.
+Existing retailer/worker thresholds, schedules and commercial policies remain;
+watchdog self-observation derives 6h/12h bands from one bound cadence setting.
+Existing watchdog documentation holds tests, costs, notification decision and
+activation checklist. No suitable notification channel is verified or created.
+PR586–590 and Dec2 commercial recovery remain complete; Whey685/870 BLOCK,
+Simply109 prices/1030/12614, eBay4768, H&B714762,10Reps403, frozen Predators,
+all SEO/nutrition/identity/history/experiments and Stage3OFF remain protected.
+INCIDENT OPEN PENDING OPERATIONAL VERIFICATION. Stop at independent Draft review.
+
 **2 December 2026 Watchdog commercial freshness / observed schedule liveness — Draft:**
 Owner authorizes one offline extension from main
 `a76a397ec7b5af5e669a7c4451380a1d8e12ce77`; PR586–589 code releases are verified.

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node build.js",
+  "git": {
+    "deploymentEnabled": false
+  },
+  "crons": []
+}

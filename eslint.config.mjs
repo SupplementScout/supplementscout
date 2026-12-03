@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     "tmp/**",
     ".worktrees/**",
     ".gh-cache/**",
+    "ops/**/.vercel/**",
   ]),
   {
     files: ["scripts/**/*.js"],
