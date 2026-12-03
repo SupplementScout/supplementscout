@@ -40,7 +40,7 @@ function createHandler({ env = process.env, observeImpl = observe, notifyImpl = 
         if (typeof token !== "string" || token.length > 16 * 1024 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) throw new Error();
         const { decodeProtectedHeader, decodeJwt } = require("jose");
         const header = decodeProtectedHeader(token), claims = decodeJwt(token);
-        if (typeof header.alg !== "string" || header.alg === "none" || !Number.isFinite(claims.exp) || claims.exp * 1000 <= clock()) throw new Error();
+        if (typeof header.alg !== "string" || !header.alg || header.alg === "none" || !Number.isFinite(claims.exp) || claims.exp * 1000 <= clock()) throw new Error();
       } catch {
         return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "RUNTIME_OIDC_INVALID" });
       }

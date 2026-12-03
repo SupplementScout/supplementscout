@@ -313,6 +313,7 @@ test("missing malformed ambiguous or expired runtime OIDC fails before observati
       [{ "x-vercel-oidc-token": "not-a-jwt" }, {}, "RUNTIME_OIDC_INVALID"],
       [{ "x-vercel-oidc-token": "a.a.a" }, {}, "RUNTIME_OIDC_INVALID"],
       [{ "x-vercel-oidc-token": Buffer.from('{"alg":"none"}').toString("base64url") + a.slice(a.indexOf(".")) }, {}, "RUNTIME_OIDC_INVALID"],
+      [{ "x-vercel-oidc-token": Buffer.from('{"alg":""}').toString("base64url") + a.slice(a.indexOf(".")) }, {}, "RUNTIME_OIDC_INVALID"],
       [{ "x-vercel-oidc-token": " " + a }, {}, "RUNTIME_OIDC_INVALID"],
       [{ "x-vercel-oidc-token": "x".repeat(16385) }, {}, "RUNTIME_OIDC_INVALID"],
       [{ "x-vercel-oidc-token": runtimeToken("expired", { exp: 1 }) }, {}, "RUNTIME_OIDC_INVALID"],
