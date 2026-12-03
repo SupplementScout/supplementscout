@@ -12,7 +12,7 @@ function report(time = NOW) {
   return { observed_at: new Date(time).toISOString(), scope: "GITHUB_METADATA_ONLY", observations: [...PROFILES.values()].map(p => ({
     retailer_id: p.platform ? null : String(p.id), name: p.name, workflow: p.workflow, status: "HEALTHY", reasons: [],
     owner_attention_required: false, execution: p.platform ? "METADATA_SUCCESS_NOT_COMMERCIAL_PROOF" : "COMPLETE_SUCCESS",
-    publication: p.review_publication ? "success" : "NOT_CONFIGURED", last_scheduled_run_id: 123,
+    publication: p.review_publication ? "success" : "NOT_CONFIGURED", last_scheduled_run_id: "47038111738",
     last_scheduled_run_created_at: new Date(time - 60000).toISOString()
   })) };
 }
@@ -48,7 +48,7 @@ test("new incident uses durable reservation BEFORE one consolidated SMTP attempt
 test("unchanged warning, advancing age and different run ID never resend", async () => {
   const io = memory(); await run(io);
   for (const age of [1, 2, 3]) {
-    const r = incident(NOW + age * 3600000); r.observations[0].last_scheduled_run_id += age;
+    const r = incident(NOW + age * 3600000); r.observations[0].last_scheduled_run_id = String(47038111738 + age);
     r.observations[0].age_minutes = 1500 + age * 60;
     assert.equal((await run(io, r)).status, "UNCHANGED");
   }
@@ -66,6 +66,22 @@ test("verified recovery sends once and describes metadata, never commercial fres
   assert.match(io.sent[1].text, /RECOVERED:/); assert.match(io.sent[1].text, /freshness.*not verified/);
   assert.equal((await run(io, report(NOW + 7200000))).status, "UNCHANGED"); assert.equal(io.sent.length, 2);
 });
+test("recovery accepts only canonical positive decimal string IDs without coercion", async () => {
+  for (const id of ["1", "47038111738", "9007199254740993"]) {
+    const io = memory(); await run(io); const r = report(NOW + 3600000); r.observations[0].last_scheduled_run_id = id;
+    assert.equal((await run(io, r)).status, "SMTP_ACCEPTED", id);
+    assert.deepEqual(io.state.active, {}); assert.equal(io.sent.length, 2);
+  }
+  const invalidIds = [undefined, null, "", "0", "00", "01", "-1", "+1", "1.5", "1e3", "0x10", "NaN", "Infinity",
+    " 1", "1 ", "1\n", "1\r\n", "1\t", "1\u2028", "1\0", "４７０３８１１１７３８", 0, -1, 1.5, 47038111738, NaN, Infinity,
+    true, false, [], ["47038111738"], { toString() { throw new Error("ID coercion is forbidden"); } }];
+  for (const [index, id] of invalidIds.entries()) {
+    const io = memory(); await run(io); const r = report(NOW + 3600000);
+    if (id === undefined) delete r.observations[0].last_scheduled_run_id; else r.observations[0].last_scheduled_run_id = id;
+    assert.equal((await run(io, r)).status, "UNCHANGED", "invalid ID case " + index);
+    assert.equal(Object.keys(io.state.active).length, 1); assert.equal(io.sent.length, 1);
+  }
+});
 test("healthy hourly reports never send", async () => {
   const io = memory(); await run(io, report()); await run(io, report(NOW + 3600000)); assert.equal(io.sent.length, 0);
 });
@@ -77,10 +93,29 @@ test("UNKNOWN changes are actionable and never clear an existing incident", asyn
 });
 test("incomplete, queued or missing publication evidence cannot verify recovery", async () => {
   for (const modify of [row => { row.execution = "QUEUED_OR_IN_PROGRESS"; }, row => { row.last_scheduled_run_id = null; },
-    row => { row.last_scheduled_run_created_at = null; }, row => { row.status = "UNKNOWN"; }]) {
+    row => { row.execution = "FAILED_OR_INCOMPLETE"; }, row => { row.execution = null; },
+    row => { row.last_scheduled_run_created_at = null; }, row => { row.last_scheduled_run_created_at = "invalid"; },
+    row => { row.last_scheduled_run_created_at = new Date(NOW + 3600001).toISOString(); }, row => { row.status = "UNKNOWN"; },
+    row => { row.reasons = ["REVIEW_PUBLICATION_EVIDENCE_MISSING"]; }]) {
     const io = memory(); await run(io); const r = report(NOW + 3600000); modify(r.observations[0]); await run(io, r);
     assert.equal(Object.keys(io.state.active).length, 1); assert.equal(io.sent.length, 1);
   }
+});
+test("missing required publication cannot recover a publication-gated profile", async () => {
+  const index = [...PROFILES.values()].findIndex(p => p.review_publication); assert.ok(index >= 0);
+  for (const publication of [undefined, "UNKNOWN", "NOT_CONFIGURED", "failure", "cancelled", "skipped"]) {
+    const io = memory(), initial = report();
+    Object.assign(initial.observations[index], { status: "BROKEN", owner_attention_required: true, reasons: ["REVIEW_PUBLICATION_FAILED"], publication: "failure" });
+    await run(io, initial); const recovery = report(NOW + 3600000);
+    if (publication === undefined) delete recovery.observations[index].publication; else recovery.observations[index].publication = publication;
+    assert.equal((await run(io, recovery)).status, "UNCHANGED");
+    assert.equal(Object.keys(io.state.active).length, 1); assert.equal(io.sent.length, 1);
+  }
+});
+test("owner attention prevents recovery even with a valid string ID and otherwise complete evidence", async () => {
+  const io = memory(); await run(io); const r = report(NOW + 3600000); r.observations[0].owner_attention_required = true;
+  await run(io, r); assert.equal(Object.keys(io.state.active).length, 1);
+  assert.doesNotMatch(io.sent.map(mail => mail.text).join("\n"), /^RECOVERED:/m);
 });
 test("same-hour meaningful change is deferred, remains unacknowledged and sends next hour", async () => {
   const io = memory(); await run(io); assert.equal((await run(io, incident(NOW + 1000, "BROKEN"))).status, "DEFERRED_SAME_HOUR");

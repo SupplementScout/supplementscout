@@ -66,7 +66,8 @@ function changesFor(report, state, now) {
       const complete = ["COMPLETE_SUCCESS", "READ_ONLY_COMPLETE", "METADATA_SUCCESS_NOT_COMMERCIAL_PROOF"].includes(row.execution);
       if (row.status === "HEALTHY" && !reasons.length && complete
         && (!profile.review_publication || row.publication === "success")
-        && Number.isSafeInteger(row.last_scheduled_run_id) && row.last_scheduled_run_id > 0
+        && typeof row.last_scheduled_run_id === "string"
+        && /^[1-9]/.test(row.last_scheduled_run_id) && !/[^0-9]/.test(row.last_scheduled_run_id)
         && Number.isFinite(Date.parse(row.last_scheduled_run_created_at))
         && Date.parse(row.last_scheduled_run_created_at) <= observed) {
         delete next[key]; changes.push({ key, kind: "RECOVERED", status: "HEALTHY", execution: row.execution, reasons: [] });

@@ -2,6 +2,25 @@
 
 ## 3 December 2026 — Phase A notification completion, offline Draft
 
+**PR592 independent-review correction (same Draft):** reviewed HEAD
+`0cc632eb00e37a7f6ea1f7fd3516d538ab920b1a` / tree
+`af77635b1f8dac371760d06069ee3e74f9a97619` incorrectly required a numeric run ID
+for recovery while the shared observer returns strings. Before changing that
+runtime, the corrected fixture and an actual observer-to-notification lifecycle
+test both failed at recovery (UNCHANGED instead of SMTP_ACCEPTED, incident held).
+Recovery now requires a string starting1–9 and containing ASCII digits only;
+there is no numeric coercion, whitespace normalization or new observer behavior.
+Fixtures use the actual string contract. The deterministic observer regression
+passes unmodified report objects through in-memory delivery/state: new incident,
+same run, different run ID, one recovery/removal, healthy suppression and later
+recurrence. Negative cases retain incidents for invalid/missing IDs, UNKNOWN,
+incomplete execution, missing publication, timestamp or owner-attention failures.
+Focused96 PASS (notification31 + observer65), quick1586/full4612 PASS,0 FAIL,
+3 historical SKIP; exact-HEAD CI results belong to the same Draft PR. Test-file
+inventory/seal is unchanged.
+Transport, conditional-write/ambiguity safeguards, runtime limits, dependencies,
+USD0.808036/0.969643 model and all activation/provisioning prohibitions remain.
+
 PR591 is CODE RELEASE VERIFIED / NOT ACTIVATED at main
 `2a862b5bfe1617e1048f6750b8d8e7b2c770afca`, tree
 `951ac9117fd582606984fe8c76f55d233eebb05a`. Its assessment, release and commercial
@@ -213,7 +232,7 @@ inventory adds one deterministic file and is reviewed/resealed; no integration
 test or production-write authority is added. Final exact-HEAD gate evidence belongs
 on the single Draft PR; no activation evidence is claimed here.
 
-Local validation: notification28/28 and preserved Phase A64/64 focused PASS;
+Initial reviewed-candidate validation: notification28/28 and Phase A64/64 focused PASS;
 quick1582 PASS/0 FAIL/3 historical SKIP; full4608 PASS/0 FAIL/3 historical SKIP,
 including the safe shopping build. Project Guardian and reviewed inventory seal
 PASS. The emitted package is about9.32MB with its32 locked production packages;

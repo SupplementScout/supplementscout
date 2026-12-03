@@ -1,5 +1,19 @@
 # Retailer Automation Consolidation Execution Plan
 
+**3 December 2026 PR592 independent-review recovery correction — same offline Draft:**
+Review REQUEST CHANGES on HEAD `0cc632eb00e37a7f6ea1f7fd3516d538ab920b1a` identified
+numeric recovery validation against the shared observer's string run-ID contract.
+Both a string-fixture test and actual observer-to-notification regression reproduced
+FAIL against that unchanged runtime before correction. Only notification validation
+and regression coverage change; the shared observer remains untouched. Canonical
+positive decimal strings are required without coercion. Local focused96 PASS,
+quick1586/full4612 PASS,0 FAIL,3 historical SKIP; exact-HEAD CI is recorded on PR592.
+Transport/CAS/uncertain-delivery safeguards, disabled switches, empty Cron, all
+request/storage/email/memory/build budgets and USD1 ceiling remain unchanged.
+No production operation, provisioning, credentials, deployment, sending, dispatch
+or Phase B. Stop for independent re-review; PR591 is not reopened.
+INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **3 December 2026 Phase A notification completion — designated offline Draft:**
 Baseline main `2a862b5bfe1617e1048f6750b8d8e7b2c770afca`, tree
 `951ac9117fd582606984fe8c76f55d233eebb05a`; PR591 CODE RELEASE VERIFIED / NOT ACTIVATED.
