@@ -1,5 +1,249 @@
 # Shared watchdog correlation hardening
 
+## 3 December 2026 — Phase A notification completion, offline Draft
+
+**PR592 independent-review correction (same Draft):** reviewed HEAD
+`0cc632eb00e37a7f6ea1f7fd3516d538ab920b1a` / tree
+`af77635b1f8dac371760d06069ee3e74f9a97619` incorrectly required a numeric run ID
+for recovery while the shared observer returns strings. Before changing that
+runtime, the corrected fixture and an actual observer-to-notification lifecycle
+test both failed at recovery (UNCHANGED instead of SMTP_ACCEPTED, incident held).
+Recovery now requires a string starting1–9 and containing ASCII digits only;
+there is no numeric coercion, whitespace normalization or new observer behavior.
+Fixtures use the actual string contract. The deterministic observer regression
+passes unmodified report objects through in-memory delivery/state: new incident,
+same run, different run ID, one recovery/removal, healthy suppression and later
+recurrence. Negative cases retain incidents for invalid/missing IDs, UNKNOWN,
+incomplete execution, missing publication, timestamp or owner-attention failures.
+Focused96 PASS (notification31 + observer65), quick1586/full4612 PASS,0 FAIL,
+3 historical SKIP; exact-HEAD CI results belong to the same Draft PR. Test-file
+inventory/seal is unchanged.
+Transport, conditional-write/ambiguity safeguards, runtime limits, dependencies,
+USD0.808036/0.969643 model and all activation/provisioning prohibitions remain.
+
+PR591 is CODE RELEASE VERIFIED / NOT ACTIVATED at main
+`2a862b5bfe1617e1048f6750b8d8e7b2c770afca`, tree
+`951ac9117fd582606984fe8c76f55d233eebb05a`. Its assessment, release and commercial
+recoveries are not repeated. The dated owner approval (SHA256
+`40ca18d94676063a9cda566e9f4469cbd9173c1fa26c96b75aeddd84077aef22`) authorizes
+one offline Draft, existing Purelymail, maximum incremental USD1/month, no upgrade,
+new provider or additional paid subscription. It authorizes no activation or live
+SMTP connection. The earlier Draft-only history below remains historical.
+
+### Minimal isolated runtime and durable delivery boundary
+
+The existing observer/shared liveness policy, hourly cadence, 71-request ceiling,
+28-second metadata deadline, response limits and selected-profile completeness stay
+unchanged. One operational module adds delivery policy and its two provider edges.
+Only the standalone package adds locked `@vercel/blob@2.8.1` and
+`nodemailer@10.6.3` (32 total locked production packages, Node >=20 compatible with
+the existing Node22 runtime). Root dependencies, application imports, public
+queries, client runtime, retailer jobs and native schedules are unchanged.
+The existing CI installs the separate runtime lock with `--omit=dev --ignore-scripts`;
+it receives no operational credentials. No new workflow is introduced.
+
+Retained configuration/repository evidence establishes no reusable isolated
+notification state; the shopping database is excluded, not inspected. The only
+proposed durable resource is a private Blob store connected exclusively to the
+future operations project, containing `phase-a/notification-state-v1.json`.
+Nothing is provisioned. The fixed pathname, 32KiB body limit, version and known
+profile keys bound storage; no append-only notification history or per-run objects.
+No automatic deletion, TTL, reset, expired-lock stealing or missing-state bootstrap.
+An absent object returns INITIAL_STATE_REQUIRED, preserving the possibility that
+incident/delivery history was lost rather than silently treating it as a first run.
+
+[Private storage](https://vercel.com/docs/vercel-blob/private-storage) and the
+[current SDK contract](https://vercel.com/docs/vercel-blob/using-blob-sdk) support
+`access: private`, `get(..., useCache:false)`, returned body ETag and conditional
+`put(..., allowOverwrite:true, ifMatch:etag)`. An old/cached body can never authorize
+delivery without the matching successful CAS. Initial owner-controlled creation
+uses `allowOverwrite:false`, not an unconditional replacement. The pinned SDK
+supports these options; a network-disabled MockAgent regression exercises its
+actual cache-bypass URL, conditional header and HTTP412 exception. The exception
+is detected with the SDK's constructor (its `.name` is still Error), not by string
+matching a provider message. Runtime writes use explicit Vercel OIDC/store ID;
+no static Blob token or production DB credential is accepted. SDK retries are
+pinned to zero and configuration fails closed if the retry guard is absent.
+
+Durable state keeps the last observed UTC time, one last-notified condition per
+known profile, last reserved email UTC hour and at most one unresolved delivery.
+Incident identity is the fixed profile/workflow; meaningful condition includes
+status, execution/publication result and sorted reason codes. New run ID, age and
+observation timestamp alone cannot generate another incident email. Original
+report signatures are diagnostic only; they do not authorize sending.
+
+Before SMTP, one CAS reserves the entire consolidated change set and deterministic
+Message-ID. A conflict never sends. Accepted completion CAS acknowledges the
+notified profile signatures; a change deferred within the same UTC hour is not
+acknowledged and remains eligible next hour. At most one SMTP attempt per UTC
+hour across invocations; no healthy or unchanged hourly reports. A partial report
+cannot clear incidents. UNKNOWN remains an incident, never recovery. Recovery
+requires the existing HEALTHY selected natural-run metadata, complete execution,
+run identity/time and required publication success. Email explicitly says this is
+metadata recovery, not verified commercial freshness or durable publication proof.
+
+Known SMTP rejection, SMTP timeout, unknown acceptance and no-attempt deadline
+cases have distinct outcomes. Each retains the reservation and requires owner
+attention; none automatically retries. A process death with RESERVED state,
+ambiguous reservation write or SMTP acceptance followed by failed completion
+persist also blocks automatic sending. The report returns HTTP503, a fixed status
+and reserved Message-ID, without raw provider errors. Future observations retain
+the unresolved changes and report DELIVERY_UNRESOLVED. Recovery of delivery state
+requires a separately authorized, exact-state reconciliation after inspecting
+Purelymail logs/Message-ID; never delete/reset the object to resend. This module
+does not add a reconciliation executor or claim exactly-once SMTP delivery.
+
+### Fixed Purelymail transport and complete deadline
+
+[Purelymail server settings](https://support.purelymail.com/support/solutions/articles/159000430778-server-settings-imap-smtp-pop3-and-managesieve-protocols)
+and [scoped App Passwords](https://support.purelymail.com/support/solutions/articles/159000412945-how-to-create-and-scope-app-passwords-imap-smtp-only-dav-)
+specify `smtp.purelymail.com:465` with implicit TLS and a dedicated SMTP-only App
+Password. No mailbox password, IMAP/POP3/DAV/Sieve, external SMTP host, arbitrary
+recipient, CC/BCC, attachments, remote/file content, template input or debug logger.
+Recipient/envelope are fixed to `marcus@supplementscout.co.uk`; From equals the
+single configured, owner-authorized existing mailbox at supplementscout.co.uk.
+Address/password syntax and an authorization switch are fail-closed configuration
+checks, not proof of provider permission or SMTP-only scope. Those remain owner
+verification gates. The App Password must be stored without formatting spaces.
+
+[Vercel Node Functions allow port465](https://vercel.com/kb/guide/serverless-functions-and-smtp).
+Nodemailer is awaited and receives an absolute seven-second AbortSignal supported
+by the pinned transport; no background sends/custom SMTP protocol. TLS certificate
+verification is mandatory, minimum TLS1.2. DNS/greeting limits2s, connection/socket
+limits3s are inside that absolute send budget. Accepted recipient plus final250
+is SMTP_ACCEPTED, never confirmed inbox delivery. No response text or credentials
+are logged or persisted. A later inbox test needs separate explicit authorization.
+
+The total function ceiling increases from30s to45s specifically for notification
+work: metadata28s + notification14s fits within a44s handler deadline/45s function.
+One state GET2s + reservation PUT2s + SMTP7s + completion PUT2s =13s, with one-second
+notification margin. Insufficient remaining time prevents reservation/sending.
+Each state request/body stream has the abort signal; no SDK or SMTP retry. Limits
+are at most one state read, two conditional writes and one SMTP attempt per call.
+The report stays <=16KiB, email text <=8KiB and pending state <=32KiB. Both enable
+flags remain false in emitted output, retries zero, Git deployment false, Cron
+lists empty, and this Draft branch is explicitly excluded from shopping Preview.
+
+### Conservative 31-day incremental budget model
+
+Owner ceiling USD1 is an authorization boundary, not an enforceable provider cap.
+Active Pro entitlement, credits, tax treatment and Spend Management hard limit
+are unverified. Owner-supplied billing evidence through3Dec08UTC supports recent
+Pro usage, not available budget. No account-wide limit/action is changed.
+
+Assume744 hourly observations and a full duplicate of each (1488 invocations),
+the unchanged hard71 GitHub attempts/call, full45s memory residency at2GB and a
+conservative **modeled**, not enforced, one active CPU second/call in iad1. A local
+cold import of observer/SDK/SMTP used about375ms CPU/354ms wall and74MB RSS; this
+is offline evidence, not production load or a CPU billing upper bound.
+SMTP reservations cap attempts at744/month despite duplicate invocations.
+The operations Git deployment remains disabled; allow two charged Standard-build
+minutes/31days for a separately approved deployment, not every shopping commit.
+
+| Incremental item | Bounded count/model | USD/31days |
+| --- | --- | ---: |
+| Function invocations | 1488 at0.60/million | 0.000893 |
+| Active CPU | 1488 seconds at0.128/hour | 0.052907 |
+| Provisioned memory | 37.2GB-hours at0.0106 | 0.394320 |
+| Private state storage | One32KiB object at0.023/GB-month | <0.000001 |
+| State reads | <=1488 simple operations at0.40/million | 0.000596 |
+| Conditional write attempts | <=2976 advanced operations at5/million | 0.014880 |
+| Purelymail incremental mail | <=744 attempts; conservative external send+receipt and bandwidth/storage | 0.196440 |
+| Standard builds allowance | Two charged minutes at0.014 | 0.028000 |
+| Network/CDN allowance | Bounded reports/state/messages, request overhead and transfer reserve | 0.100000 |
+| Basic logging allowance | <=1488 compact reports; no drains/Plus | 0.020000 |
+| Subtotal | No reliance on included credits/free mail | **0.808036** |
+| Additional20% contingency | Tax/measurement allowance; actual tax remains unverified | **0.161607** |
+| Planning total | Assumptions above | **0.969643** |
+
+Rates: [Functions](https://vercel.com/docs/functions/usage-and-pricing),
+[Blob](https://vercel.com/docs/vercel-blob/usage-and-pricing),
+[networking](https://vercel.com/docs/manage-cdn-usage),
+[builds](https://vercel.com/docs/builds/managing-builds),
+[Purelymail advanced pricing](https://purelymail.com/advancedpricing).
+Existing Purelymail annual base fees/seats are not new incremental subscriptions;
+actual Simple/Advanced plan and available balance still need owner confirmation.
+Mail allowance includes external send0.23/1000 + receipt0.03/1000 and USD0.003 for
+message bandwidth/storage. Same-account mail or Simple inclusion may cost less.
+Two charged build minutes are a planning constraint, not a provider-enforced limit.
+
+Maximum GitHub attempts in the duplicate model105648; at the retained8MiB cap,
+11.625GiB of external response bodies could be received, never forwarded to the
+CDN/client. This is distinct from the bounded Function response and private Blob
+download transfer. State reads <=46.5MiB, write bodies <=93MiB, report bodies
+<=23.25MiB; no artifact/retailer downloads or DB calls. Basic logs use existing
+retention, with no paid logging/retention product. More than2x duplicate traffic,
+larger measured active CPU, higher regional rates, more builds, unmodeled charges
+or different tax can exceed USD1. This is a reasonable planning estimate, **not a
+guaranteed worst-case bill or hard cap**; activation remains conditional on actual
+entitlement, provider usage and the owner accepting the measured configuration.
+
+### Remaining activation checklist — not performed
+
+1. Independent Draft review and a separate exact-HEAD release approval. Do not
+   activate on PR merge. Current PR591 release remains closed/verified.
+2. Owner checks Vercel team SupplementScout: plan beside team name, Usage/current
+   billing cycle, Settings > Billing > Spend Management (amount, scope, actions).
+   Confirm hourly Cron on active Pro/Enterprise, iad1 pricing, tax/headroom and
+   Standard build policy; no upgrade or global pause/limit change. Confirm existing
+   Purelymail Billing > Plan Type/balance and actual incremental charges.
+3. Owner verifies the existing sender mailbox/domain/From permission and approves
+   one SMTP-only App Password (all other scopes unchecked) plus one authorized
+   delivery test to marcus@supplementscout.co.uk. No secret goes into chat/repo.
+4. With separate provisioning approval, one isolated ops project, root
+   ops/schedule-liveness with required outside-root source access, and one private
+   Blob store bound only to it. No shopping environment inheritance or customer
+   domain/alias. Initialize the one object using allowOverwrite:false with
+   `{"version":1,"observed_at":null,"active":{},"pending":null,"last_email_hour":null}`.
+   Never bootstrap/reset a previously used state without exact owner reconciliation.
+5. Separately provision only read-only repository GitHub App/CRON_SECRET and
+   operations credentials. Existing four names remain CRON_SECRET,
+   SCHEDULE_GITHUB_APP_ID, SCHEDULE_GITHUB_INSTALLATION_ID,
+   SCHEDULE_GITHUB_APP_PRIVATE_KEY. Notification names: SCHEDULE_SMTP_USER,
+   SCHEDULE_SMTP_APP_PASSWORD, SCHEDULE_SMTP_SENDER_AUTHORIZED, BLOB_STORE_ID and
+   platform-issued VERCEL_OIDC_TOKEN. No static Blob token, DB/admin/retailer key,
+   GitHub write permission or shared service role. VERCEL_BLOB_RETRIES must be0.
+6. Separately approve the activation change addressing the build's pinned false
+   flags; setting project environment alone is not claimed sufficient. Authorize
+   one exact isolated deployment and a temporary enabled, Cron-free invocation
+   window for the delivery/negative/concurrency test, then disable it again.
+   Confirm SMTP acceptance separately from inbox receipt, correct From/To, actual
+   provider scope, state CAS, one unchanged-incident suppression and verified
+   metadata recovery. Nothing has yet been delivered or live-validated.
+7. Only after successful gates, explicitly authorize unattended enablement and one Cron
+   `23 * * * *` for /api/liveness. No recurring CI, source calls, DB access, main
+   Git auto-deployment or Phase B. Keep Git deployments disabled unless separately
+   approved with a refreshed build-cost model.
+8. Use existing local sanitized evidence exports0/12/24/36/48h, not new paid
+   retention. Review project-only Functions/Blob/CDN usage and Purelymail billing
+   at24/48h, then weekly/current-cycle projection. At projected incremental spend
+   above USD0.80/month or any unexpected billing/duplicates, disable ops first and
+   obtain an owner budget decision; the provider bill can lag and this is not a cap.
+9. Disable both operational switches, then that project's Cron. Preserve the state
+   object/pending delivery and all shopping/native GitHub schedules. Never pause
+   the team/public app, invalidate caches, replay commercial work or reset history.
+
+Focused notification regressions cover all requested incident, recovery, unknown,
+concurrency, stale-state/CAS, SMTP rejection/timeout/uncertainty, accepted-then-lost
+completion, missing credentials, disabled configuration, recipient/secret and cost
+boundaries. Existing Phase A regression suite remains intact, with the emitted
+closure assertion extended for the isolated locked runtime dependencies. The test
+inventory adds one deterministic file and is reviewed/resealed; no integration
+test or production-write authority is added. Final exact-HEAD gate evidence belongs
+on the single Draft PR; no activation evidence is claimed here.
+
+Initial reviewed-candidate validation: notification28/28 and Phase A64/64 focused PASS;
+quick1582 PASS/0 FAIL/3 historical SKIP; full4608 PASS/0 FAIL/3 historical SKIP,
+including the safe shopping build. Project Guardian and reviewed inventory seal
+PASS. The emitted package is about9.32MB with its32 locked production packages;
+both provider libraries load from that emitted package, with no root dependency
+fallback. Customer application source/root dependencies and shared policy/config
+are unchanged. No live SMTP, Blob store or GitHub App execution was used.
+
+Production business/control-plane writes0, SMTP connections/sends0, resources/
+secrets/permissions/Cron/deployments created0, source/DB reads0, dispatches0.
+Stop at independent Draft review. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 ## 2 December 2026 — independent read-only Phase A Draft
 
 This section supersedes only the earlier independent-clock proposal below.

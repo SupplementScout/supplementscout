@@ -1,7 +1,7 @@
 {
   "version": 2,
   "framework": null,
-  "installCommand": "",
+  "installCommand": "npm ci --omit=dev --ignore-scripts",
   "buildCommand": "node build.js",
   "git": {
     "deploymentEnabled": false

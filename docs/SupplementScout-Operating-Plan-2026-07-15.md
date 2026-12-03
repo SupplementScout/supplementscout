@@ -1,5 +1,21 @@
 # SupplementScout Operating Plan
 
+**3 December 2026 Phase A notification completion — offline Draft only:**
+PR591 is CODE RELEASE VERIFIED / NOT ACTIVATED at main `2a862b5bfe1617e1048f6750b8d8e7b2c770afca`,
+tree `951ac9117fd582606984fe8c76f55d233eebb05a`; its assessment/release is not reopened.
+Owner approval SHA256 `40ca18d94676063a9cda566e9f4469cbd9173c1fa26c96b75aeddd84077aef22`
+permits one offline Draft using existing Purelymail and one proposed isolated private
+Blob object, with maximum incremental USD1/month, no upgrade or new subscription.
+Recipient is marcus@supplementscout.co.uk; sender authorization and delivery remain
+unverified. Durable ETag reservation, bounded state, meaningful-change suppression
+and metadata-only recovery are prepared; ambiguous delivery is never retried.
+Both enable flags and Git deployments remain disabled; no Cron is registered.
+No infrastructure, secrets, permissions, SMTP/DB/source access, merge, deployment,
+dispatch or Phase B. Existing watchdog documentation is the sole detailed contract,
+cost model and activation checklist. All protected retailer/SEO/nutrition/identity/
+history/experiment scopes stay unchanged. Stop at independent Draft review.
+INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
+
 **2 December 2026 Independent schedule liveness Phase A — offline Draft only:**
 Owner-approved baseline `cbae731925d44e272684a36ab5eb78281310eaa0`, tree
 `604ff1ec50ff4096edad77af638fb7087b8de7cc`; exact local owner decision SHA256

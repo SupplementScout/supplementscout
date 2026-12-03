@@ -7,21 +7,23 @@ const config = require("../config/automation-reliability-watchdog.json");
 const { observe, targets } = require("../ops/schedule-liveness/lib/observe");
 const { REPOSITORY, LIMITS, createGithubMetadataClient } = require("../ops/schedule-liveness/lib/github-metadata");
 const { createHandler } = require("../ops/schedule-liveness/api/liveness");
+const { notify, emptyState, RECIPIENT } = require("../ops/schedule-liveness/lib/notifications");
 const { build, FILES } = require("../ops/schedule-liveness/build");
 const NOW = new Date("2026-12-02T20:00:00Z"), SHA = "a".repeat(40);
 const ENV = { SCHEDULE_GITHUB_APP_ID: "OFFLINE_TEST", SCHEDULE_GITHUB_INSTALLATION_ID: "1" };
 const jwtProvider = () => "OFFLINE_SYNTHETIC_JWT";
-const scheduled = (id, age = 10) => ({ id, event: "schedule", head_branch: "main", head_sha: SHA, status: "completed",
-  conclusion: "success", created_at: new Date(+NOW - age * 60000).toISOString(), updated_at: NOW.toISOString() });
+const scheduled = (id, age = 10, now = NOW) => ({ id, event: "schedule", head_branch: "main", head_sha: SHA, status: "completed",
+  conclusion: "success", created_at: new Date(+now - age * 60000).toISOString(), updated_at: now.toISOString() });
 const ps = targets(config);
 const workflows = [...new Set(ps.map(p => p.workflow).filter(Boolean))];
 const sharedName = "fit-house-offer-refresh.yml";
 function fixture(options = {}) {
   const calls = [], histories = new Map(), jobs = new Map();
-  let nextId = 100;
+  const now = options.now || NOW;
+  let nextId = options.firstRunId ?? 100;
   for (const workflow of workflows) {
     const group = ps.filter(p => p.workflow === workflow);
-    const rr = workflow === sharedName ? [scheduled(nextId++), scheduled(nextId++, 20)] : [scheduled(nextId++)];
+    const rr = workflow === sharedName ? [scheduled(nextId++, 10, now), scheduled(nextId++, 20, now)] : [scheduled(nextId++, 10, now)];
     histories.set(workflow, rr);
     for (const [index, run] of rr.entries()) {
       const jj = group.map((p, i) => {
@@ -29,7 +31,7 @@ function fixture(options = {}) {
         return { id: run.id * 10 + i, name: p.job_name || "main", status: "completed",
           conclusion: selected ? "success" : "skipped",
           steps: selected ? (p.platform ? [{ name: "Offline platform fixture", conclusion: "success" }]
-            : Object.entries(p.stages).flatMap(([, names]) => names.length ? [{ name: names[0], conclusion: "success", completed_at: NOW.toISOString() }] : [])) : [] };
+            : Object.entries(p.stages).flatMap(([, names]) => names.length ? [{ name: names[0], conclusion: "success", completed_at: now.toISOString() }] : [])) : [] };
       });
       for (const name of new Set(group.map(p => p.review_publication?.job_name).filter(Boolean))) {
         const steps = group.filter(p => p.review_publication?.job_name === name).map(p => {
@@ -52,7 +54,7 @@ function fixture(options = {}) {
     if (init.method === "POST") {
       assert.equal(url, "https://api.github.com/app/installations/1/access_tokens");
       assert.deepEqual(JSON.parse(init.body), { repositories: ["supplementscout"], permissions: { actions: "read", contents: "read" } });
-      return Response.json(options.token || { token: "OFFLINE_SYNTHETIC_ACCESS", expires_at: new Date(+NOW + 3600000).toISOString(),
+      return Response.json(options.token || { token: "OFFLINE_SYNTHETIC_ACCESS", expires_at: new Date(+now + 3600000).toISOString(),
         repositories: [{ full_name: REPOSITORY }], permissions: { actions: "read", contents: "read", metadata: "read" } });
     }
     const u = new URL(url);
@@ -69,9 +71,62 @@ function fixture(options = {}) {
     const count = runs.length, per = Number(u.searchParams.get("per_page")), page = Number(u.searchParams.get("page"));
     return Response.json({ total_count: count, workflow_runs: runs.slice((page - 1) * per, page * per) });
   };
-  return { calls, histories, jobs, fetchImpl, read: extra => observe({ env: ENV, jwtProvider, now: NOW, clock: () => +NOW, fetchImpl, ...extra }) };
+  return { calls, histories, jobs, fetchImpl, read: extra => observe({ env: ENV, jwtProvider, now, clock: () => +now, fetchImpl, ...extra }) };
 }
 const row = (report, id) => report.observations.find(x => x.retailer_id === String(id));
+
+test("actual observer-to-notification contract: incident, unchanged run, new run ID, recovery and recurrence", async () => {
+  let state = emptyState(), revision = 0, etag = '"integration-0"';
+  const sent = [], profile = ps.find(p => p.id === 3);
+  const env = { VERCEL_ENV: "production", SCHEDULE_LIVENESS_ENABLED: "true", SCHEDULE_NOTIFICATIONS_ENABLED: "true",
+    SCHEDULE_SMTP_USER: "offline-fixture@supplementscout.co.uk", SCHEDULE_SMTP_APP_PASSWORD: "a".repeat(20),
+    SCHEDULE_SMTP_SENDER_AUTHORIZED: "true", BLOB_STORE_ID: "store_offline", VERCEL_OIDC_TOKEN: "OFFLINE_ONLY_NOT_A_TOKEN",
+    VERCEL_BLOB_RETRIES: "0" };
+  const store = { read: async () => ({ state: structuredClone(state), etag }), write: async (next, expected) => {
+    assert.equal(expected, etag); state = structuredClone(next); etag = '"integration-' + ++revision + '"'; return etag;
+  } };
+  const deliver = async report => {
+    const before = structuredClone(report);
+    assert.equal(typeof row(report, 3).last_scheduled_run_id, "string");
+    assert.ok(report.metrics.http_requests <= 71);
+    const outcome = await notify({ report, env, store, clock: () => Date.parse(report.observed_at), send: async mail => {
+      assert.equal(state.pending.outcome, "RESERVED"); assert.equal(mail.to, RECIPIENT); sent.push(mail); return "SMTP_ACCEPTED";
+    } });
+    assert.deepEqual(report, before); // Pass the actual observer object without normalizing or replacing any field.
+    return outcome;
+  };
+  const observed = async (hours, failed) => {
+    const now = new Date(+NOW + hours * 3600000);
+    const f = fixture({ now, firstRunId: 47038111738 + hours * 100, setup({ histories, jobs }) {
+      if (!failed) return;
+      const run = histories.get(profile.workflow)[0];
+      const publication = jobs.get(String(run.id)).find(j => j.name === profile.review_publication.job_name);
+      publication.conclusion = "failure";
+      publication.steps.find(s => s.name === profile.review_publication.step_name).conclusion = "failure";
+    } });
+    const report = await f.read();
+    assert.equal(row(report, 3).last_scheduled_run_id, String(f.histories.get(profile.workflow)[0].id));
+    return { f, report, outcome: await deliver(report) };
+  };
+  const first = await observed(0, true);
+  assert.equal(first.outcome.status, "SMTP_ACCEPTED"); assert.equal(sent.length, 1);
+  assert.equal(Object.keys(state.active).length, 1);
+  const same = await first.f.read({ now: new Date(+NOW + 1000), clock: () => +NOW + 1000 });
+  assert.equal(row(same, 3).last_scheduled_run_id, row(first.report, 3).last_scheduled_run_id);
+  assert.equal((await deliver(same)).status, "UNCHANGED"); assert.equal(sent.length, 1);
+  const differentRun = await observed(1, true);
+  assert.notEqual(row(differentRun.report, 3).last_scheduled_run_id, row(first.report, 3).last_scheduled_run_id);
+  assert.equal(differentRun.outcome.status, "UNCHANGED"); assert.equal(sent.length, 1);
+  const recovery = await observed(2, false);
+  assert.equal(recovery.outcome.status, "SMTP_ACCEPTED"); assert.equal(recovery.outcome.events_count, 1);
+  assert.equal(sent.length, 2); assert.match(sent[1].text, /^RECOVERED: Whey Okay/m);
+  assert.deepEqual(state.active, {});
+  assert.equal((await observed(3, false)).outcome.status, "UNCHANGED"); assert.equal(sent.length, 2);
+  const recurrence = await observed(4, true);
+  assert.equal(recurrence.outcome.status, "SMTP_ACCEPTED"); assert.equal(recurrence.outcome.events_count, 1);
+  assert.equal(sent.length, 3); assert.match(sent[2].text, /^NEW: Whey Okay/m);
+  assert.equal(Object.keys(state.active).length, 1);
+});
 test("A I J M Z: full profile fixture is selected per sibling, frozen explicit, compact and notification-ready", async () => {
   const f = fixture(), r = await f.read();
   assert.equal(r.status, "HEALTHY");
@@ -243,11 +298,14 @@ test("X: existing watchdog exports the identical shared functions",()=>{
 });
 test("W Y: standalone Build Output has exact dependency closure and no registered schedule",()=>{
   const output=path.join(__dirname,"../tmp/phase-a/package-"+process.pid), result=build(output);
-  assert.equal(result.external_runtime_dependencies,0);
+  const lock=require("../ops/schedule-liveness/package-lock.json");
+  assert.equal(result.external_runtime_dependencies,Object.keys(lock.packages).length-1);
+  assert.deepEqual(result.direct_runtime_dependencies,["@vercel/blob","nodemailer"]);
   const cfg=JSON.parse(fs.readFileSync(path.join(output,"config.json"),"utf8"));assert.deepEqual(cfg,{version:3,crons:[]});
   const func=path.join(output,"functions/api/liveness.func");
   const vc=JSON.parse(fs.readFileSync(path.join(func,".vc-config.json"),"utf8"));
-  assert.equal(vc.environment.SCHEDULE_LIVENESS_ENABLED,"false");assert.equal(vc.maxDuration,30);
+  assert.equal(vc.environment.SCHEDULE_LIVENESS_ENABLED,"false");assert.equal(vc.maxDuration,45);
+  assert.equal(vc.environment.SCHEDULE_NOTIFICATIONS_ENABLED,"false");assert.equal(vc.environment.VERCEL_BLOB_RETRIES,"0");
   const allowed=new Set(FILES),seen=new Set();
   function walk(file){
     if(seen.has(file))return;seen.add(file);assert.ok(allowed.has(file),file);
@@ -255,7 +313,12 @@ test("W Y: standalone Build Output has exact dependency closure and no registere
     const source=fs.readFileSync(path.join(func,file),"utf8");
     for(const m of source.matchAll(/require\("([^"]+)"\)/g)){
       if(m[1].startsWith("node:")){assert.equal(m[1],"node:crypto");continue;}
-      assert.ok(m[1].startsWith("."));let dest=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));
+      if(!m[1].startsWith(".")){
+        assert.ok(["@vercel/blob","nodemailer"].includes(m[1]));
+        const resolved=require.resolve(m[1],{paths:[path.join(func,"ops/schedule-liveness")]});
+        assert.ok(resolved.startsWith(func+path.sep),resolved);continue;
+      }
+      let dest=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));
       if(!path.posix.extname(dest))dest+=".js";walk(dest);
     }
   }
