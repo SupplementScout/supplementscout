@@ -1,5 +1,5 @@
--- Restore the preceding RPC definition only; preserve review and execution history.
 begin;
+-- Restore the preceding RPC definition only; preserve review and execution history.
 do $publication_contract_preflight$
 begin
   if not exists (select 1 from pg_proc p

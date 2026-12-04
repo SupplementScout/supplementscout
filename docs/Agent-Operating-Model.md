@@ -6,8 +6,12 @@ one queue/executor and all approvals. Only sealed-catalogue ownership and exact
 expired/unstarted queued commercial expiry are in scope, with regressions and an
 unapplied SQL proposal. Quick/full/Guardian pass; owner-approved local Docker
 follow-up covers all59 integration files:200 passing cases and9 on a targeted
-configured-image retry, retaining the original setup failure. Protected tests and
-code are unchanged; live verification remains pending. No
+configured-image retry, retaining the original setup failure. Pre-release review
+adds one pending PRODUCTION migration through existing selectors/applicator, with
+CURRENT273 unchanged and planned274; staging120 remains unchanged. Actual
+concurrency probes and live READ ONLY lineage/ACL checks pass. Existing owner
+approval is still required for production rehearsal/apply, repository closeout,
+merge and deployment; live verification remains pending. No
 production writes, dispatch, source captures, merge/deployment or Phase A work.
 The [canonical repair record](retailer-automation/REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md)
 owns evidence and separate release gates; protected scope remains unchanged.

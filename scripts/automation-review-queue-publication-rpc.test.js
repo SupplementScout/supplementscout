@@ -29,7 +29,21 @@ const expiryProposal = fs.readFileSync(path.join(process.cwd(), "supabase/propos
 const expiryRollback = fs.readFileSync(path.join(process.cwd(), "supabase/rollbacks", `${expiryStem}_rollback.sql`), "utf8");
 
 test("expiry remains a proposed change to the existing atomic publisher and existing checkpoint", () => {
-  assert.equal(fs.existsSync(path.join(process.cwd(), "supabase/migrations", `${expiryStem}.sql`)), false);
+  const {PENDING_MIGRATIONS,migrationBinding,derivePostApplyMigrationBinding,sha256File}=require("./lib/environment-migrations");
+  const installed=path.join(process.cwd(), "supabase/migrations", `${expiryStem}.sql`);
+  assert.equal(fs.readFileSync(installed,"utf8").replaceAll("\r\n","\n"),expiryProposal.replaceAll("\r\n","\n"));
+  const pending=PENDING_MIGRATIONS.PRODUCTION.find(row=>row.filename===`${expiryStem}.sql`);
+  assert.ok(!migrationBinding("STAGING").versions.includes(expiryStem));
+  if(pending){
+    assert.equal(pending.sha256,sha256File(installed));
+    assert.ok(!migrationBinding("PRODUCTION").versions.includes(expiryStem));
+    const planned=derivePostApplyMigrationBinding("PRODUCTION");
+    assert.equal(planned.pre_ledger_count,273);assert.equal(planned.post_ledger_count,274);
+    assert.equal(planned.pending_count,1);assert.ok(planned.post_identifiers.includes(expiryStem));
+  }else assert.ok(migrationBinding("PRODUCTION").versions.includes(expiryStem));
+  const {unwrapTransaction}=require("./apply-selected-migrations");
+  assert.doesNotThrow(()=>unwrapTransaction(expiryProposal,`${expiryStem}.sql`));
+  assert.doesNotThrow(()=>unwrapTransaction(expiryRollback,`${expiryStem}_rollback.sql`));
   assert.equal(functionDefinition(expiryRollback), functionDefinition(proposedStateProposal));
   assert.doesNotMatch(expiryProposal, /create table|create (?:or replace )?function (?!public\.publish_automation_review_queue_changes)/i);
   assert.doesNotMatch(expiryProposal, /\b(?:insert into|update|delete from)\s+public\.(?:products|product_variants|retailer_products|offers|price_history)\b/i);

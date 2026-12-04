@@ -16,6 +16,15 @@ capture, production write/SQL, dispatch, merge or deployment. Phase A remains in
 its separate incident chat. Evidence, contract and release limits:
 [Review Queue lifecycle repair](REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md).
 
+Pre-release follow-up: actual concurrent-session probes3 PASS; production READ
+ONLY verifies exact function lineage/ACL, CURRENT273 and zero active parents at
+the recorded times. The identical SQL is now registered as one pending PRODUCTION
+migration through the existing selectors/applicator:273-to274, staging120 unchanged.
+The wrapper is compatible with that applicator; selected contracts116, quick/full,
+Guardian and inventory PASS. No production rehearsal/apply, CURRENT274 closeout,
+merge or deployment is authorized yet. The [exact release packet](evidence/REVIEW-QUEUE-PRE-RELEASE-REVIEW-2026-12-04.json)
+owns hashes, commands, live-read timestamps and required conditional closeout.
+
 **3 December 2026 PR593 independent-review runtime correction — same designated Draft:**
 Reviewed dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` and its exact
 manifest/lock remain unchanged. Owner authorizes only the documented runtime

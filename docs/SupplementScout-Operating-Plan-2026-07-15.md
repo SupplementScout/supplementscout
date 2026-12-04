@@ -7,8 +7,12 @@ bound unstarted queued commercial decisions. Whey685/870 and the owner-decision
 integrity audit remain protected. Code/local regressions and quick/full/Guardian
 pass. Owner-approved Docker follow-up verifies all59 integration files with200
 passing cases plus9 passing on a targeted configured-image retry; the original
-command's setup failure remains recorded. Code/protected tests are unchanged;
-live verification is pending.
+command's setup failure remains recorded. Pre-release review now verifies actual
+concurrent sessions and live READ ONLY function/ACL lineage, CURRENT273 and zero
+active parents at the recorded times. One identical PRODUCTION migration is pending
+through the existing applicator; planned274, staging120 unchanged. Quick/full and
+selected contract tests pass. No production rehearsal/apply or CURRENT274 closeout
+has occurred; live verification is pending.
 No production SQL/data write,
 dispatch, source capture, merge/deployment or Phase A work. Canonical evidence and
 separate release gates: [repair record](retailer-automation/REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md).

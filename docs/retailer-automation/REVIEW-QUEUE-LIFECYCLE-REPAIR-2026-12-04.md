@@ -1,11 +1,17 @@
 # Review Queue lifecycle repair — 4 December 2026
 
-**Status:** IMPLEMENTED FOR REVIEW; production verification pending.
+**Status:** PRE-RELEASE REVIEWED; one production migration pending separate owner approval; live verification pending.
 
 **Owner authority:** continue the approved root-cause repair using the existing
 system only. One scoped RA-001 follow-up; no retailer migration or second runtime.
 No merge, deployment, production SQL/data write, dispatch or source capture.
 Phase A belongs to the separate support incident and is outside this task.
+
+**Current pre-release evidence:**
+[review and exact migration packet](evidence/REVIEW-QUEUE-PRE-RELEASE-REVIEW-2026-12-04.json).
+The existing selector now registers the identical SQL as one pending PRODUCTION
+migration. CURRENT remains273; staging remains120 with its existing three pending
+entries. No production migration was applied or marked current.
 
 **Baseline:** main `153125501986eec5c384ea8268414cefe669dddb`, tree
 `6c385e4c5b4073c83414c83383ea393560b8e3df`. Work takes place in a clean,
@@ -163,19 +169,59 @@ weakening, production write, dispatch or deployment was needed for this follow-u
 
 ## Separate release gates
 
-The SQL is intentionally under `supabase/proposals/`, outside automatic migration
-selection. Its paired rollback restores the preceding function only and never
-revives expired approvals or deletes history. The proposal pins the preceding
-function body, owner, ACL and security/search-path settings and fails on drift.
-Code must not be described as production repaired before the matching RPC
-contract is separately approved and applied through the existing guarded process.
+The proposal and pending migration are byte-identical:
+`20261204180000_expire_unstarted_review_execution_at_publication.sql`, SHA256
+`dcbb1892470a34f0dd2932a79572323dcba55df91824b2ffc552dc67a46e7da2`.
+The paired rollback SHA256 is
+`a6e1a1963e3bf7b7eb74e05277ca9bde90ddc41fa8b389d662746d786afd4b5e`.
+The proposal pins the preceding function body, owner, ACL and security/search-path
+settings and fails on drift. It remains excluded from CURRENT and from staging.
 
-Before an owner-approved release: verify the current main and exact production
-function/ACL/checkpoint readback; retain the synthetic PostgreSQL proof, confirm
-the reviewed SQL/code pair and full gates, and stop on conflicting evidence.
-After release: use ordinary scheduled publication/worker artifacts and read-only
-queue/receipt/event checks to verify bounded ownership and expiry. Do not use old
-archives for production retries or trigger jobs to manufacture release evidence.
+Pre-release technical review:
+
+- Three actual concurrent-session probes PASS: worker claim first causes the
+  publisher to roll back; publisher expiry first rejects a late worker claim;
+  concurrent publication replay returns the existing receipt without writes.
+  PostgreSQL reports real transaction/advisory lock waits. Catalogue state is
+  unchanged. This supplements the existing17 negative-state regressions; no
+  production publisher/checkpoint logic changed during this review.
+- Production READ ONLY confirms CURRENT273/fingerprint9ca37b4d, exact publisher,
+  checkpoint and queue-request function bodies/owners/ACL, and zero active parent
+  plans at the recorded times. Separate existing owner/validator profiles retain
+  their role boundaries. No grants or credential changes were made. These dated
+  observations must be refreshed immediately before an approved apply.
+- The existing applicator rejected comments before BEGIN. Moving only the outer
+  header fixes that wrapper contract; function definitions are unchanged. Both
+  forward and rollback now pass its existing `unwrapTransaction` guard.
+- Selected-migration/RPC tests116 PASS; the existing integration metadata
+  assertion1 PASS; quick/full/Guardian/inventory PASS. Historical270-to273 receipts
+  retain their sealed inventories instead of inheriting a later pending proposal.
+
+Owner-approved execution must use the existing `apply-selected-migrations.js`:
+
+1. Recheck main/reviewed tree, production metadata, active plans and selected SQL
+   hashes. Stop on drift or conflicting in-flight work. Both rehearsal and apply
+   execute production DDL and remain unauthorized until a separate owner decision.
+2. Run its rollback-only rehearsal, then the exact one-migration apply. The packet
+   records both commands and the required confirmation `58dd9c689f4794f2`.
+3. Consume only this pending migration using the applicator's actual closeout
+   receipt. Record CURRENT274/fingerprint
+   `b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6`
+   only after matching live evidence; keep staging unchanged. Complete the standard
+   repository metadata/test closeout and gates before the authorized runtime merge.
+   SQL and repository bookkeeping must be coordinated: stale runtime migration
+   bindings can otherwise stop retailer execution safely until the update arrives.
+4. After separately approved merge/automatic shopping deployment, verify the new
+   RPC and observe ordinary publication/worker cycles through existing artifacts
+   and READ ONLY queue/receipt/event checks. Retain each retailer's existing
+   capability limits, including10 Reps artifact-only publication. No manual job,
+   source capture or new monitoring is included. Live repair is not claimed yet.
+
+The rollback restores the preceding function definition, preserving decisions and
+execution history. Any rollback must use the same guarded migration/ledger process
+and matching repository state; do not delete applied ledger history or deploy an
+old checkout with stale migration bindings. Schema2 requests fail before writes
+against the preceding RPC. Do not use archived source evidence as fresh authority.
 
 PR576, SEO20, Predators, Stage3OFF, the six Experiment01 URLs/cohort, existing
 guides, identity, nutrition mappings, catalogue and price history remain protected.

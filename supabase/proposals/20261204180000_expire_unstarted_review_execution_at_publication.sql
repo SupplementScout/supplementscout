@@ -1,6 +1,6 @@
+begin;
 -- PROPOSAL ONLY: separate owner approval required before production SQL.
 -- Reuses the existing publication RPC and execution checkpoint; no new runtime, table or executor.
-begin;
 do $publication_contract_preflight$
 begin
   if not exists (select 1 from pg_proc p

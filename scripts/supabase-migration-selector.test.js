@@ -103,15 +103,17 @@ const PLANNED_CONTROL_CLOSE_PENDING = Object.freeze({ filename: "20261107190000_
 const QUEUE_READER_PENDING = Object.freeze({filename:"20261119150000_read_automation_review_queue_page.sql",sha256:"062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa"});
 const STAGING_PENDING = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
 const CATALOG_HEALTH_COUNTS_PENDING = Object.freeze({filename:"20261120150000_add_catalog_health_review_counts.sql",sha256:"09d941a26ac97791dde4e5690f97b7cc97ea16630297b1637aa02373c3695072"});
-const PRODUCTION_PENDING = Object.freeze([]);
+const PRODUCTION_PENDING = Object.freeze([
+  Object.freeze({filename:"20261204180000_expire_unstarted_review_execution_at_publication.sql",sha256:"dcbb1892470a34f0dd2932a79572323dcba55df91824b2ffc552dc67a46e7da2"}),
+]);
 const SHARED_RELEASE_RECEIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/retailer-automation/evidence/SHARED-IMPORT-CONTRACTS-PRODUCTION-273-CLOSEOUT-2026-11-27.json"), "utf8"));
 const SHARED_RELEASE_PENDING = SHARED_RELEASE_RECEIPT.consumed_pending.ordered_filenames.map((filename, index) => ({ filename, sha256: SHARED_RELEASE_RECEIPT.consumed_pending.ordered_sha256[index] }));
 function sharedReleaseInput(sourceDir = SOURCE) { const c = CONTRACTS.PRODUCTION; return { environment: "PRODUCTION", projectRef: c.projectRef, sourceDir, databaseTarget: { target_environment: "PRODUCTION", project_ref: c.projectRef, database_identity: c.databaseIdentity }, remoteLedger: migrationBinding("PRODUCTION").versions.map(id => ({ version: id.slice(0, 14), name: id.slice(15) })) }; }
-test("shared contract closeout selects273 applied migrations with zero pending and preserves staging", () => {
+test("shared contract closeout stays applied while later production proposals remain pending", () => {
     const input = sharedReleaseInput(), selected = validateSelection(input);
     assert.equal(input.remoteLedger.length, 273);
-    assert.deepEqual(selected.pending_files, []);
-    assert.deepEqual(selected.pending_sha256s, {});
+    assert.deepEqual(selected.pending_files, PRODUCTION_PENDING.map(p=>p.filename));
+    assert.deepEqual(selected.pending_sha256s, Object.fromEntries(PRODUCTION_PENDING.map(p=>[p.filename,p.sha256])));
     assert.equal(selected.ledger_fingerprint, SHARED_RELEASE_RECEIPT.post_state.ledger_fingerprint);
     const staging = validateSelection(validInput());
     assert.deepEqual(staging.pending_files, STAGING_PENDING.map(x => x.filename));
@@ -135,7 +137,7 @@ test("shared receipt retains missing/modified SQL and unauthorized fourth-migrat
     assert.throws(() => validateSelection(sharedReleaseInput(extra)), /pending migration count mismatch/);
 });
 test("shared receipt preserves exact270-to273 derivation and rejects applying the consumed set again", () => {
-    const { validatePostApplyReadback, repositoryCloseoutForAttempt } = require("./apply-selected-migrations"), files = fs.readdirSync(SOURCE), names = new Set(SHARED_RELEASE_PENDING.map(x => x.filename)), base = files.filter(x => !names.has(x));
+    const { validatePostApplyReadback, repositoryCloseoutForAttempt } = require("./apply-selected-migrations"), files = fs.readdirSync(SOURCE).filter(file=>file<=SHARED_RELEASE_PENDING.at(-1).filename), names = new Set(SHARED_RELEASE_PENDING.map(x => x.filename)), base = files.filter(x => !names.has(x));
     const fingerprints = ["5d50dd04eaaa94e0c0839650fb4c1fedac1f77ad0bee6f90febafccc09958495", "361f76f835c7dc25fd40855caa21db59cecda52ebd46748ce9a5aa54ae16067b", SHARED_RELEASE_RECEIPT.post_state.ledger_fingerprint];
     for (let i = 0; i < 3; i++) {
         const pending = SHARED_RELEASE_PENDING.slice(0, i + 1), d = derivePostApplyMigrationBinding("PRODUCTION", { pendingMigrations: pending, migrationFiles: [...base, ...pending.map(x => x.filename)] });
@@ -143,18 +145,19 @@ test("shared receipt preserves exact270-to273 derivation and rejects applying th
         assert.equal(d.post_ledger_count, 271 + i);
         assert.equal(d.post_ledger_fingerprint, fingerprints[i]);
     }
-    const current = derivePostApplyMigrationBinding("PRODUCTION"), historical = derivePostApplyMigrationBinding("PRODUCTION", { pendingMigrations: SHARED_RELEASE_PENDING }), rows = current.post_identifiers.map(id => ({ version: id.slice(0, 14), name: id.slice(15) }));
+    const historicalContract={...CONTRACTS.PRODUCTION,ledgerCount:SHARED_RELEASE_RECEIPT.post_state.ledger_count,ledgerFingerprint:SHARED_RELEASE_RECEIPT.post_state.ledger_fingerprint,pending:[]};
+    const current = derivePostApplyMigrationBinding("PRODUCTION",{pendingMigrations:[],migrationFiles:files}), historical = derivePostApplyMigrationBinding("PRODUCTION", { pendingMigrations: SHARED_RELEASE_PENDING,migrationFiles:files }), rows = current.post_identifiers.map(id => ({ version: id.slice(0, 14), name: id.slice(15) }));
     assert.equal(validatePostApplyReadback(historical, rows).ledger_count, 273);
     assert.equal(current.status, "ALREADY_CLOSED");
     assert.equal(current.pending_count, 0);
-    assert.equal(repositoryCloseoutForAttempt({ mode: "apply", committed: true, derivation: current, contract: CONTRACTS.PRODUCTION, projectRef: CONTRACTS.PRODUCTION.projectRef, remoteLedger: rows }).evidence, null);
+    assert.equal(repositoryCloseoutForAttempt({ mode: "apply", committed: true, derivation: current, contract: historicalContract, projectRef: historicalContract.projectRef, remoteLedger: rows }).evidence, null);
     assert.throws(() => validateSelection({ ...sharedReleaseInput(), remoteLedger: rows.slice(0, 270) }), /remote ledger count mismatch/);
-    assert.deepEqual(CONTRACTS.PRODUCTION.pending, []);
+    assert.deepEqual(CONTRACTS.PRODUCTION.pending, PRODUCTION_PENDING);
 });
 test("shared receipt rejects reordered history, fingerprint drift, wrong environment and partial ledgers", () => {
     const { validatePostApplyReadback } = require("./apply-selected-migrations");
     assert.throws(() => derivePostApplyMigrationBinding("PRODUCTION", { pendingMigrations: [...SHARED_RELEASE_PENDING].reverse() }), /deterministic order/);
-    const d = derivePostApplyMigrationBinding("PRODUCTION", { pendingMigrations: SHARED_RELEASE_PENDING }), rows = d.post_identifiers.map(id => ({ version: id.slice(0, 14), name: id.slice(15) }));
+    const d = derivePostApplyMigrationBinding("PRODUCTION", { pendingMigrations: SHARED_RELEASE_PENDING,migrationFiles:fs.readdirSync(SOURCE).filter(file=>file<=SHARED_RELEASE_PENDING.at(-1).filename) }), rows = d.post_identifiers.map(id => ({ version: id.slice(0, 14), name: id.slice(15) }));
     assert.throws(() => validatePostApplyReadback(d, rows, "0".repeat(64)), /fingerprint mismatch/);
     const reversed = [...rows];
     [reversed[270], reversed[271]] = [reversed[271], reversed[270]];
