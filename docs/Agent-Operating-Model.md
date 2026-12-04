@@ -4,8 +4,10 @@
 Reuse the existing profiles, publisher and guarded execution checkpoint; retain
 one queue/executor and all approvals. Only sealed-catalogue ownership and exact
 expired/unstarted queued commercial expiry are in scope, with regressions and an
-unapplied SQL proposal. Quick/full/Guardian pass; broad Docker integration is
-unavailable and live verification remains pending. No
+unapplied SQL proposal. Quick/full/Guardian pass; owner-approved local Docker
+follow-up covers all59 integration files:200 passing cases and9 on a targeted
+configured-image retry, retaining the original setup failure. Protected tests and
+code are unchanged; live verification remains pending. No
 production writes, dispatch, source captures, merge/deployment or Phase A work.
 The [canonical repair record](retailer-automation/REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md)
 owns evidence and separate release gates; protected scope remains unchanged.

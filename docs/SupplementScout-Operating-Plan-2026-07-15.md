@@ -5,7 +5,10 @@ One RA-001 follow-up reuses existing publication and execution-control contracts
 no second system. Fix bounded lifecycle ownership and atomic expiry of exactly
 bound unstarted queued commercial decisions. Whey685/870 and the owner-decision
 integrity audit remain protected. Code/local regressions and quick/full/Guardian
-pass; broad Docker integration is unavailable and live verification is pending.
+pass. Owner-approved Docker follow-up verifies all59 integration files with200
+passing cases plus9 passing on a targeted configured-image retry; the original
+command's setup failure remains recorded. Code/protected tests are unchanged;
+live verification is pending.
 No production SQL/data write,
 dispatch, source capture, merge/deployment or Phase A work. Canonical evidence and
 separate release gates: [repair record](retailer-automation/REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md).

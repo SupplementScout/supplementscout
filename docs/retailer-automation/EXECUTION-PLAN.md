@@ -7,8 +7,10 @@ ownership to the sealed catalogue; preserve Whey685/870. Atomically close only a
 expired, exactly bound, unstarted QUEUED commercial request when fresh evidence
 changes; new evidence remains PENDING. The global owner-decision audit stays intact.
 Implementation and local incident/PostgreSQL regressions are prepared; quick/full
-and Guardian pass. Broad Docker integration is unavailable; live verification
-remains pending. The SQL remains a proposal with a
+and Guardian pass. Owner-approved Docker follow-up covers all59 integration files:
+200 cases pass in the full run; the one setup-blocked file passes9 cases through
+its existing image option. The original command failure remains recorded; no code
+or protected test was changed. Live verification remains pending. The SQL remains a proposal with a
 paired definition-only rollback. No migration programme, second system, source
 capture, production write/SQL, dispatch, merge or deployment. Phase A remains in
 its separate incident chat. Evidence, contract and release limits:

@@ -87,8 +87,9 @@ Regression evidence:
 - The existing disposable PostgreSQL integration runner includes the new SQL
   scenario; its inventory classification remains integration-only. No JavaScript
   test file was added/removed/renamed; the existing375-file manifest seal passes.
-- Docker was unavailable because local WSL is disabled. No WSL/system setting
-  was changed. The same real migrations, hashing helpers, audit/request triggers,
+- Docker was initially unavailable because local WSL was disabled. Before the
+  later owner-approved Docker startup, no local system setting was changed.
+  The same real migrations, hashing helpers, audit/request triggers,
   publisher and checkpoint were tested on temporary native PostgreSQL17.12,
   bound only to127.0.0.1:55483 with a random test password, then stopped. Only
   scratch copies of the test connection guard were adapted to this exact port;
@@ -104,13 +105,61 @@ Regression evidence:
 - `verify:full` PASS (4620 passed,3 skipped), including TypeScript, ESLint,
   deterministic safe tests, migration baseline and production build. A final
   repeat plus the final focused/version-handshake tests cover the last hardening.
-- `verify:project` and `verify:inventory` PASS. Broad `verify:integration` was
-  attempted and failed on Docker-dependent historical cases because the local
-  Docker engine is unavailable. It is not reported as passing; the changed SQL
-  has the separate real native PostgreSQL proof above. No unrelated tests or
-  local system settings were changed to hide this limitation.
+- `verify:project` and `verify:inventory` PASS. The initial broad integration
+  attempt failed because Docker was unavailable; the follow-up below supersedes
+  that verification limitation and retains the actual command outcomes.
 - This Draft branch alone is excluded from automatic Vercel deployment using
   the existing `vercel.json` branch map. No external deployment setting changed.
+
+## Owner-approved Docker follow-up — 4 December 2026
+
+The owner authorized local Docker startup and accepted Windows UAC. WslService
+changed from Disabled to Manual and started; the existing manual Docker service
+and Docker Desktop started. No production infrastructure setting changed.
+Application/test/SQL code remains exactly `239058ee3722c823942b3446235b80e238d42261`.
+
+The existing `npm run verify:integration` executed all59 registered integration
+files on disposable local Docker databases. Its first batch passed110/110;
+the second passed90 with one setup failure and zero skips. The modified atomic
+publication runner, including the17 expiry negatives, pre-upgrade version
+rejection and rollback, passed against real Docker PostgreSQL17.10.
+
+The single failing file was unchanged `shared-import-contracts.integration.test.js`.
+It explicitly uses `--pull never`, requires exact PostgreSQL17.6 and requires
+zero mounts. First the pinned image was absent. After downloading the official
+image, its declared anonymous data volume correctly failed that test's no-mount
+assertion. No SQL or application failure was observed in these setup attempts.
+
+The existing `SUPPLEMENTSCOUT_PG17_IMAGE` option was used for a temporary local
+fixture. Its filesystem comes from the exact official image digest
+`sha256:00bc86618629af00d2937fdc5a5d63db3ff8450acf52f0636ec813c7f4902929`;
+only image configuration inheritance is omitted, preserving the no-mount guard.
+Reproducible fixture Dockerfile (local QA only, no application runtime change):
+
+```dockerfile
+FROM postgres:17.6@sha256:00bc86618629af00d2937fdc5a5d63db3ff8450acf52f0636ec813c7f4902929 AS source
+FROM scratch
+COPY --from=source / /
+ENV PATH=/usr/lib/postgresql/17/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ENV LANG=en_US.utf8
+CMD ["postgres"]
+```
+
+The failed file alone was rerun with that image using the existing quality gate's
+`sanitizedEnvironment()` and checked integration classification:9/9 PASS, zero
+skips. It verifies the exact version/locale, no network/mounts/ports, real helper
+DDL, private access/RLS, approval contracts and actual concurrent lock behavior.
+PR576 files and all test guards remain untouched. Other200 passing cases were
+retained; no unchanged passing test needed another run. This establishes complete
+integration coverage with a configured retry, **not** a successful fresh run of
+the entire command. The original command's nonzero exit remains recorded.
+
+Evidence in this worktree: `tmp/verify-integration-docker.log` (110 PASS plus90 PASS
+and one missing-image failure), `tmp/verify-integration-docker-targeted-retry.log`
+(official-image volume rejection), `tmp/verify-integration-docker-configured-retry.log`
+(9 PASS), `tmp/docker-postgres-17-6-fixture-build.log` and
+`tmp/docker-service-start-result.json`. No code fix, new queue/executor, test
+weakening, production write, dispatch or deployment was needed for this follow-up.
 
 ## Separate release gates
 
