@@ -15,7 +15,7 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
-    // Review Queue expiry is a pending production-only contract change.
+    // Review Queue expiry is a production-only contract change.
     "20261204180000_expire_unstarted_review_execution_at_publication",
     // Exact Phase16 production release; these consumers are not installed on staging.
     "20261125100000_shared_import_contract_v4",
@@ -278,12 +278,7 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([
-    Object.freeze({
-      filename: "20261204180000_expire_unstarted_review_execution_at_publication.sql",
-      sha256: "dcbb1892470a34f0dd2932a79572323dcba55df91824b2ffc552dc67a46e7da2",
-    }),
-  ]),
+  PRODUCTION: Object.freeze([]),
 });
 
 function migrationIdentifier(filename) {

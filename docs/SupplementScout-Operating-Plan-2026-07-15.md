@@ -1,5 +1,16 @@
 # SupplementScout Operating Plan
 
+**4 December 2026 Review Queue release approval and SQL closeout:**
+The owner explicitly approved production rehearsal/apply, receipt-derived closeout,
+required gates, guarded PR594 merge and automatic shopping Production deployment.
+The one sealed migration passed rollback-only rehearsal and applied successfully;
+its actual applicator receipt binds CURRENT274/fingerprintb0276903 with no pending
+production migration. Catalogue counts are unchanged; staging120 and its three
+pending migrations stay unchanged. Existing publisher/checkpoint/queue only.
+Repository closeout and release gates are in progress; runtime/live repair is not
+yet verified. No manual retailer job, source capture, infrastructure/credential
+change or Phase A action is authorized. Evidence: [release record](retailer-automation/evidence/REVIEW-QUEUE-RELEASE-2026-12-04.json).
+
 **4 December 2026 Review Queue root-cause repair — owner-approved implementation for review:**
 One RA-001 follow-up reuses existing publication and execution-control contracts;
 no second system. Fix bounded lifecycle ownership and atomic expiry of exactly

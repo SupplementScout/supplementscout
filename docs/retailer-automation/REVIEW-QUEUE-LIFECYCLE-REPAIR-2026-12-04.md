@@ -1,8 +1,21 @@
 # Review Queue lifecycle repair — 4 December 2026
 
-**Status:** PRE-RELEASE REVIEWED; one production migration pending separate owner approval; live verification pending.
+**Status:** SQL APPLIED; receipt-derived CURRENT274; owner-approved runtime release in progress; live repair verification pending.
 
-**Owner authority:** continue the approved root-cause repair using the existing
+**Latest owner release authority:** the owner answered `zawierdzam` to the exact
+production rehearsal/apply, receipt closeout, guarded PR594 merge and automatic
+shopping deployment packet. The one migration is applied; catalogue counts are
+unchanged and staging remains120. The [release evidence](evidence/REVIEW-QUEUE-RELEASE-2026-12-04.json)
+and [actual applicator receipt](evidence/REVIEW-QUEUE-PRODUCTION-274-CLOSEOUT-2026-12-04.json)
+record the new state. Earlier Draft-only/pending statements below are historical.
+No manual retailer job, source capture, credentials/infrastructure or Phase A action
+is included. Runtime/live verification remains pending.
+This SQL-closeout snapshot precedes runtime merge. Final exact-commit CI, merge,
+automatic shopping deployment and public/read-only postflight evidence are recorded
+on [PR594](https://github.com/SupplementScout/supplementscout/pull/594). Ordinary
+source-cycle verification remains required before claiming live repair.
+
+**Earlier implementation authority (historical):** continue the approved root-cause repair using the existing
 system only. One scoped RA-001 follow-up; no retailer migration or second runtime.
 No merge, deployment, production SQL/data write, dispatch or source capture.
 Phase A belongs to the separate support incident and is outside this task.

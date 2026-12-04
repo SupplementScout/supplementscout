@@ -28,7 +28,7 @@ const expiryStem = "20261204180000_expire_unstarted_review_execution_at_publicat
 const expiryProposal = fs.readFileSync(path.join(process.cwd(), "supabase/proposals", `${expiryStem}.sql`), "utf8");
 const expiryRollback = fs.readFileSync(path.join(process.cwd(), "supabase/rollbacks", `${expiryStem}_rollback.sql`), "utf8");
 
-test("expiry remains a proposed change to the existing atomic publisher and existing checkpoint", () => {
+test("expiry reuses the atomic publisher and checkpoint with receipt-bound production activation", () => {
   const {PENDING_MIGRATIONS,migrationBinding,derivePostApplyMigrationBinding,sha256File}=require("./lib/environment-migrations");
   const installed=path.join(process.cwd(), "supabase/migrations", `${expiryStem}.sql`);
   assert.equal(fs.readFileSync(installed,"utf8").replaceAll("\r\n","\n"),expiryProposal.replaceAll("\r\n","\n"));
@@ -40,7 +40,27 @@ test("expiry remains a proposed change to the existing atomic publisher and exis
     const planned=derivePostApplyMigrationBinding("PRODUCTION");
     assert.equal(planned.pre_ledger_count,273);assert.equal(planned.post_ledger_count,274);
     assert.equal(planned.pending_count,1);assert.ok(planned.post_identifiers.includes(expiryStem));
-  }else assert.ok(migrationBinding("PRODUCTION").versions.includes(expiryStem));
+  }else {
+    const receipt = require("../docs/retailer-automation/evidence/REVIEW-QUEUE-PRODUCTION-274-CLOSEOUT-2026-12-04.json");
+    const binding = migrationBinding("PRODUCTION");
+    const { CONTRACTS } = require("./supabase-migration-selector");
+    assert.equal(receipt.kind, "selected-migration-repository-closeout-v1");
+    assert.equal(receipt.database_writes.migration_apply_count, 1);
+    assert.deepEqual(receipt.consumed_pending.ordered_filenames, [`${expiryStem}.sql`]);
+    assert.deepEqual(receipt.consumed_pending.ordered_sha256, [sha256File(installed)]);
+    assert.equal(binding.versions.filter(name => name === expiryStem).length, 1);
+    assert.equal(binding.versions.length, receipt.post_state.ledger_count);
+    assert.equal(binding.fingerprint, receipt.post_state.ledger_fingerprint);
+    assert.equal(CONTRACTS.PRODUCTION.ledgerCount, receipt.post_state.ledger_count);
+    assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, binding.fingerprint);
+    assert.equal(migrationBinding("STAGING").versions.length, 120);
+    const historical = derivePostApplyMigrationBinding("PRODUCTION", {
+      pendingMigrations: [{ filename: `${expiryStem}.sql`, sha256: sha256File(installed) }],
+    });
+    assert.equal(historical.pre_ledger_count, receipt.pre_state.ledger_count);
+    assert.equal(historical.pre_ledger_fingerprint, receipt.pre_state.ledger_fingerprint);
+    assert.equal(historical.post_ledger_fingerprint, receipt.post_state.ledger_fingerprint);
+  }
   const {unwrapTransaction}=require("./apply-selected-migrations");
   assert.doesNotThrow(()=>unwrapTransaction(expiryProposal,`${expiryStem}.sql`));
   assert.doesNotThrow(()=>unwrapTransaction(expiryRollback,`${expiryStem}_rollback.sql`));
