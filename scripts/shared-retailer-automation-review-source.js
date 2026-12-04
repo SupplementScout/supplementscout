@@ -5,6 +5,7 @@ const dotenv = require("dotenv");
 const { createClient } = require("@supabase/supabase-js");
 const {
   buildPublicationRpcRequest,
+  fetchActiveExecutionRequests,
   ACTIVE_STATUSES,
   sha256,
 } = require("./lib/automation-review-publisher");
@@ -250,6 +251,7 @@ async function fetchPublicationBaseline(db, source) {
   invariant(retailers?.length === 1 && String(retailers[0].id) === retailer.id && retailers[0].name === retailer.name && retailers[0].slug === retailer.slug, `${label} retailer binding mismatch`);
   const { data: activeRows, error: activeError } = await db.from("product_match_review_queue").select("*").eq("retailer_id", retailer.id).in("review_status", [...ACTIVE_STATUSES]).order("id", { ascending: true });
   if (activeError) throw activeError;
+  const executionRequests = await fetchActiveExecutionRequests(db, retailer.id, activeRows || []);
   const baselineRows = source.changedRows.map((changed) => source.baselineByOffer.get(changed.offer_id));
   const offerIds = baselineRows.map((row) => String(row.offer_id));
   const mappingIds = baselineRows.map((row) => String(row.mapping_id));
@@ -262,7 +264,7 @@ async function fetchPublicationBaseline(db, source) {
     db.from("product_variants").select(`id,display_name${source.profile.identityReviewReasons ? ",flavour_label,flavour_code" : ""}`).in("id", variantIds),
   ]) : [{ data: [] }, { data: [] }, { data: [] }, { data: [] }];
   for (const result of results) if (result.error) throw result.error;
-  return { catalogueCounts, activeRows: activeRows || [], offers: results[0].data || [], mappings: results[1].data || [], products: results[2].data || [], variants: results[3].data || [] };
+  return { catalogueCounts, activeRows: activeRows || [], executionRequests, offers: results[0].data || [], mappings: results[1].data || [], products: results[2].data || [], variants: results[3].data || [] };
 }
 
 function buildManifestRows(source, baseline, options) {
@@ -340,21 +342,25 @@ function buildManifestRows(source, baseline, options) {
 function buildOutput(source, baseline, rows, options, env = process.env) {
   const profile = source.profile;
   const retailer = source.retailer;
-  const priorReviewIds = baseline.activeRows.filter((row) => String(row.retailer_id) === retailer.id && profile.matchesActiveReview(row)).map((row) => String(row.offer_id));
+  const catalogueOfferIds = new Set(source.contract.catalogue_offer_ids);
+  const lifecycleRows = baseline.activeRows.filter(row => String(row.retailer_id) === retailer.id && profile.matchesActiveReview(row));
+  const ownedRows = lifecycleRows.filter(row => catalogueOfferIds.has(String(row.offer_id)));
+  const outsideCatalogueReviewIds = lifecycleRows.filter(row => !catalogueOfferIds.has(String(row.offer_id))).map(row => String(row.id));
+  const priorReviewIds = ownedRows.map(row => String(row.offer_id));
   const observedOfferIds = sortedIds([...source.contract.review_offer_ids, ...priorReviewIds]);
-  invariant(observedOfferIds.every((offerId) => source.contract.catalogue_offer_ids.includes(offerId)), `${profileLabel(profile)} active review is outside the fresh catalogue scope`);
+  invariant([...observedOfferIds, ...rows.map(row => String(row.offer_id))].every(offerId => catalogueOfferIds.has(offerId)), `${profileLabel(profile)} active review is outside the fresh catalogue scope`);
   const manifest = { schema_version: 1, kind: "automation-review-publisher-manifest", generated_at: source.contract.created_at, retailer_id: retailer.id, retailer: retailer.name, retailer_slug: retailer.slug, observed_offer_ids: observedOfferIds, workflow_run_id: options.sourceRunId, artifact_id: options.sourceArtifactId, commit_sha: options.sourceCommitSha, report_sha256: source.contract.file_hashes.report, artifact_sha256: options.sourceArtifactDigest, rows };
   const scopedActiveRows = profile.reviewType === "source-missing" || profile.manualReviewOnly
-    ? baseline.activeRows.filter(row => String(row.retailer_id) === retailer.id && profile.matchesActiveReview(row))
+    ? ownedRows
     : baseline.activeRows;
   invariant(!baseline.activeRows.some(row => String(row.retailer_id) === retailer.id
     && rows.some(incoming => incoming.offer_id === String(row.offer_id))
     && !scopedActiveRows.includes(row)), `${profileLabel(profile)} conflicting active review is outside this lifecycle`);
-  const request = buildPublicationRpcRequest(manifest, scopedActiveRows, { catalogueCounts: baseline.catalogueCounts });
+  const request = buildPublicationRpcRequest(manifest, scopedActiveRows, { catalogueCounts: baseline.catalogueCounts, executionRequests: baseline.executionRequests });
   // The RPC locks/counts all active retailer cards; lifecycle operations only own
   // the profile's review kinds, including when another kind shares an offer.
   request.expected_baseline.active_review_count = baseline.activeRows.length;
-  const operations = { CREATE: 0, REFRESH: 0, SUPERSEDE: 0, RESOLVE_BY_SOURCE: 0 };
+  const operations = { CREATE: 0, REFRESH: 0, SUPERSEDE: 0, RESOLVE_BY_SOURCE: 0, EXPIRE: 0 };
   for (const operation of request.operations) operations[operation.op] = (operations[operation.op] || 0) + 1;
   return bindDurableArtifactContract({
     schema_version: 1,
@@ -369,9 +375,9 @@ function buildOutput(source, baseline, rows, options, env = process.env) {
     github_context: { run_id: env.GITHUB_RUN_ID || null, run_attempt: env.GITHUB_RUN_ATTEMPT || null, commit_sha: env.GITHUB_SHA || null, event_name: env.GITHUB_EVENT_NAME || null, ref: env.GITHUB_REF || null },
     baseline: { catalogue_counts: baseline.catalogueCounts, active_review_count: baseline.activeRows.length },
     operations,
-    expected: { catalogue_writes: 0, final_active_review_count: baseline.activeRows.length + operations.CREATE - operations.SUPERSEDE - operations.RESOLVE_BY_SOURCE },
+    expected: { catalogue_writes: 0, final_active_review_count: baseline.activeRows.length + operations.CREATE - operations.SUPERSEDE - operations.RESOLVE_BY_SOURCE - operations.EXPIRE },
     request_summary: { operation_count: request.operations.length, changeset_fingerprint: request.changeset_fingerprint, publisher_batch_fingerprint: request.publisher_batch_fingerprint, idempotency_key: request.idempotency_key },
-    lifecycle_consistency: { one_future_rpc: true, no_direct_rest_writes: true, catalogue_writes: 0 },
+    lifecycle_consistency: { one_future_rpc: true, no_direct_rest_writes: true, catalogue_writes: 0, outside_catalogue_review_ids: outsideCatalogueReviewIds },
     request,
     reconciliation_manifest_sha256: sha256(manifest),
   }, {

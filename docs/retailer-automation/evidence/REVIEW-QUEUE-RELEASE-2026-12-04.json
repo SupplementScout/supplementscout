@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "kind": "review-queue-authorized-release",
+  "updated_at": "2026-12-04T20:26:09.819Z",
+  "status": "SQL_APPLIED_REPOSITORY_CLOSEOUT_PREPARED_RUNTIME_RELEASE_PENDING",
+  "pull_request": 594,
+  "approved_head": "d6e1bb28fbc69dfc75396d2d791211e0f8326687",
+  "baseline_main": "153125501986eec5c384ea8268414cefe669dddb",
+  "owner_authorization": {
+    "answer": "zawierdzam",
+    "scope": [
+      "rollback-only production migration rehearsal",
+      "exact one selected migration apply",
+      "receipt-derived repository closeout and required gates",
+      "guarded PR594 merge",
+      "automatic shopping application production deployment",
+      "read-only postflight and ordinary-cycle evidence"
+    ],
+    "phase_a": false,
+    "manual_retailer_jobs": false,
+    "new_runtime": false
+  },
+  "preflight": {
+    "generatedAt": "2026-12-04T20:15:16.172Z",
+    "mode": "READ_ONLY",
+    "productionWrites": 0,
+    "result": "PASS",
+    "identity": {
+      "current_user": "postgres",
+      "current_database": "postgres",
+      "read_only": "on",
+      "safe_update": null
+    },
+    "databaseTarget": {
+      "project_ref": "aftboxmrdgyhizicfsfu",
+      "database_oid": "5",
+      "database_identity": "supplementscout-production:aftboxmrdgyhizicfsfu",
+      "target_environment": "PRODUCTION",
+      "database_system_identifier": "7642734024280108049"
+    },
+    "ledger": {
+      "count": 273,
+      "fingerprint": "9ca37b4d56ca2815b01eb48bd4d01c37db9e06b46d4cb0c0cec2fa90673bd25b",
+      "pending": [
+        "20261204180000_expire_unstarted_review_execution_at_publication"
+      ]
+    },
+    "functions": [
+      {
+        "signature": "publish_automation_review_queue_changes(jsonb)",
+        "body_sha256": "f2f202967c00545cf6c080ed95ba50e655ecb4b26a3c02c6f3fad7ad3fc2a1d9",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "security_definer": true,
+        "volatility": "v",
+        "config": [
+          "search_path=\"\""
+        ]
+      },
+      {
+        "signature": "record_automation_review_execution_checkpoint(uuid,text,text,text,jsonb)",
+        "body_sha256": "5dedc54c408dc53dd1fa41157ba333d74b2db3fc2b35343b2d9ff75d8da213d3",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "security_definer": true,
+        "volatility": "v",
+        "config": [
+          "search_path=\"\""
+        ]
+      },
+      {
+        "signature": "queue_automation_review_execution(bigint,text,text,text,text,text,text,text)",
+        "body_sha256": "601044e9d29684595dcbd682cb1c0114b0a5a15323f2cf5f5a2a4d9b6f5c3af8",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "security_definer": true,
+        "volatility": "v",
+        "config": [
+          "search_path=\"\""
+        ]
+      }
+    ],
+    "metadataGeneratedAt": "2026-12-04T20:14:57.547Z",
+    "validatorIdentity": {
+      "session_user": "supplementscout_production_validator_login",
+      "current_user": "retailer_catalogue_production_validator",
+      "read_only": "on",
+      "safe_update": null
+    },
+    "activeParentCount": 0,
+    "activeParentSummary": [],
+    "credentialChanges": 0,
+    "roleGrants": 0
+  },
+  "migration": {
+    "rehearsal": {
+      "result": "PASS",
+      "mode": "rehearse",
+      "environment": "PRODUCTION",
+      "project_ref": "aftboxmrdgyhizicfsfu",
+      "pending": [
+        "20261204180000_expire_unstarted_review_execution_at_publication"
+      ],
+      "confirmation": "58dd9c689f4794f2",
+      "catalogue_counts_before": {
+        "products": "1494",
+        "product_variants": "4228",
+        "retailer_products": "4665",
+        "offers": "4665",
+        "price_history": "68907"
+      },
+      "catalogue_counts_expected": {
+        "products": "1494",
+        "product_variants": "4228",
+        "retailer_products": "4665",
+        "offers": "4665",
+        "price_history": "68907"
+      },
+      "catalogue_counts_after": {
+        "products": "1494",
+        "product_variants": "4228",
+        "retailer_products": "4665",
+        "offers": "4665",
+        "price_history": "68907"
+      },
+      "schema_checks": {
+        "queue_exists": true,
+        "duplicate_decision_exists": true,
+        "anon_cannot_read_queue": true,
+        "authenticated_cannot_read_queue": true
+      },
+      "committed": false,
+      "committed_state": null,
+      "closeout_status": "NOT_REQUIRED_REHEARSAL",
+      "closeout_evidence_path": null,
+      "post_ledger_count": null,
+      "post_ledger_fingerprint": null,
+      "consumed_pending_count": 0
+    },
+    "apply": {
+      "result": "PASS",
+      "mode": "apply",
+      "environment": "PRODUCTION",
+      "project_ref": "aftboxmrdgyhizicfsfu",
+      "pending": [
+        "20261204180000_expire_unstarted_review_execution_at_publication"
+      ],
+      "confirmation": "58dd9c689f4794f2",
+      "catalogue_counts_before": {
+        "products": "1494",
+        "product_variants": "4228",
+        "retailer_products": "4665",
+        "offers": "4665",
+        "price_history": "68907"
+      },
+      "catalogue_counts_expected": {
+        "products": "1494",
+        "product_variants": "4228",
+        "retailer_products": "4665",
+        "offers": "4665",
+        "price_history": "68907"
+      },
+      "catalogue_counts_after": {
+        "products": "1494",
+        "product_variants": "4228",
+        "retailer_products": "4665",
+        "offers": "4665",
+        "price_history": "68907"
+      },
+      "schema_checks": {
+        "queue_exists": true,
+        "duplicate_decision_exists": true,
+        "anon_cannot_read_queue": true,
+        "authenticated_cannot_read_queue": true
+      },
+      "committed": true,
+      "committed_state": {
+        "ledger_count": 274,
+        "ledger_fingerprint": "b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6",
+        "applied": [
+          "20261204180000_expire_unstarted_review_execution_at_publication"
+        ],
+        "catalogue_counts": {
+          "products": "1494",
+          "product_variants": "4228",
+          "retailer_products": "4665",
+          "offers": "4665",
+          "price_history": "68907"
+        }
+      },
+      "closeout_status": "CLOSEOUT_REQUIRED",
+      "closeout_evidence_path": "tmp/selected-migrations/production-b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6-repository-closeout.json",
+      "post_ledger_count": 274,
+      "post_ledger_fingerprint": "b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6",
+      "consumed_pending_count": 1
+    },
+    "receipt": "REVIEW-QUEUE-PRODUCTION-274-CLOSEOUT-2026-12-04.json",
+    "repository_current_readback": {
+      "result": "PASS",
+      "environment": "PRODUCTION",
+      "project_ref": "aftboxmrdgyhizicfsfu",
+      "database_state": "CURRENT",
+      "repository_closeout": "ALREADY_CLOSED",
+      "ledger_count": 274,
+      "ledger_fingerprint": "b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6",
+      "applied": [],
+      "expected_post_ledger_count": 274,
+      "expected_post_ledger_fingerprint": "b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6",
+      "catalogue_counts": {
+        "products": "1494",
+        "product_variants": "4228",
+        "retailer_products": "4665",
+        "offers": "4665",
+        "price_history": "68907"
+      },
+      "schema_checks": {
+        "queue_exists": true,
+        "duplicate_decision_exists": true,
+        "anon_cannot_read_queue": true,
+        "authenticated_cannot_read_queue": true
+      },
+      "database_writes": 0
+    },
+    "postapply_function_readback": {
+      "generatedAt": "2026-12-04T20:17:57.195Z",
+      "mode": "READ_ONLY",
+      "productionWrites": 0,
+      "result": "FUNCTIONS_AND_LEDGER_VERIFIED_INVENTORY_PENDING",
+      "identity": {
+        "current_user": "postgres",
+        "current_database": "postgres",
+        "read_only": "on",
+        "safe_update": null
+      },
+      "databaseTarget": {
+        "project_ref": "aftboxmrdgyhizicfsfu",
+        "database_oid": "5",
+        "database_identity": "supplementscout-production:aftboxmrdgyhizicfsfu",
+        "target_environment": "PRODUCTION",
+        "database_system_identifier": "7642734024280108049"
+      },
+      "ledger": {
+        "count": 274,
+        "fingerprint": "b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6",
+        "pending": []
+      },
+      "functions": [
+        {
+          "signature": "publish_automation_review_queue_changes(jsonb)",
+          "body_sha256": "10201cafd3bdd6ce21d5322751cd0c11a1f9efa3a7e8bfb186764ea7f04f980d",
+          "owner": "postgres",
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "security_definer": true,
+          "volatility": "v",
+          "config": [
+            "search_path=\"\""
+          ]
+        },
+        {
+          "signature": "record_automation_review_execution_checkpoint(uuid,text,text,text,jsonb)",
+          "body_sha256": "5dedc54c408dc53dd1fa41157ba333d74b2db3fc2b35343b2d9ff75d8da213d3",
+          "owner": "postgres",
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "security_definer": true,
+          "volatility": "v",
+          "config": [
+            "search_path=\"\""
+          ]
+        },
+        {
+          "signature": "queue_automation_review_execution(bigint,text,text,text,text,text,text,text)",
+          "body_sha256": "601044e9d29684595dcbd682cb1c0114b0a5a15323f2cf5f5a2a4d9b6f5c3af8",
+          "owner": "postgres",
+          "acl": "{postgres=X/postgres,service_role=X/postgres}",
+          "security_definer": true,
+          "volatility": "v",
+          "config": [
+            "search_path=\"\""
+          ]
+        }
+      ]
+    }
+  },
+  "shopping_target": {
+    "project": "supplementscout",
+    "project_id": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c",
+    "team_id": "team_1RQu0vdcBjVpCZcW3JqGdZcz",
+    "environment": "production",
+    "domain": "www.supplementscout.co.uk"
+  },
+  "validation": {
+    "selected_contracts": {
+      "passed": 116,
+      "failed": 0
+    },
+    "quick": "PASS",
+    "full": "RUNNING_LOCAL_AND_REQUIRED_AUTOMATIC_CI",
+    "ci": "PENDING_AUTOMATIC_CURRENT_HEAD_CHECKS",
+    "previous_integration_coverage": "All59 files covered:200 PASS plus configured retry9 PASS; original full-command setup failure retained; SQL function unchanged",
+    "evidence": [
+      {
+        "file": "tmp/review-release-closeout-contracts.log",
+        "sha256": "8fef51d8f8eea4964d1985491445721820da99c2c4c4d224a862658a85de73da"
+      },
+      {
+        "file": "tmp/verify-quick-current274-release.log",
+        "sha256": "c45b0ee1a1788ef344461e7e274915cd1d1e64b0c14f0977bc07756a9417f9c8"
+      }
+    ]
+  },
+  "runtime_release": {
+    "merge": "NOT_YET",
+    "deployment": "NOT_YET",
+    "live_repair": "UNVERIFIED",
+    "evidence_location": "https://github.com/SupplementScout/supplementscout/pull/594",
+    "snapshot_notice": "This committed SQL-closeout snapshot precedes merge; final exact-commit CI/deployment/readback evidence is recorded on PR594 after release. Ordinary source-cycle repair verification remains separate.",
+    "next_scheduled_source_cycles": {
+      "whey_okay": "2026-12-05T02:17:00Z",
+      "ebay_uk": "2026-12-05T05:43:00Z",
+      "schedule_delivery": "NOT_GUARANTEED",
+      "manual_dispatch_authorized": false
+    }
+  },
+  "protected_scope": {
+    "catalogue_counts_unchanged": true,
+    "source_capture": 0,
+    "manual_dispatches": 0,
+    "phase_a_actions": 0,
+    "credentials_changes": 0,
+    "staging_ledger_count": 120
+  },
+  "queue_before_runtime": {
+    "generated_at": "2026-12-04T20:21:04.740Z",
+    "phase": "before-runtime",
+    "read_only": "on",
+    "reviews": [
+      {
+        "id": "685",
+        "retailer_id": "3",
+        "review_status": "PENDING",
+        "row_sha256": "1296126bdb9426438472a22a408d534941e14daee79fcb46672a82f6b8d1fcc5"
+      },
+      {
+        "id": "870",
+        "retailer_id": "3",
+        "review_status": "PENDING",
+        "row_sha256": "5d9bab531614d4291792a314f51e861024a5040d9f511d46741645070acc520f"
+      },
+      {
+        "id": "12324",
+        "retailer_id": "12",
+        "review_status": "EXPIRED",
+        "row_sha256": "383477bb04c058a700c4a32c75a38eb1ccc0d029c9a9a34046f3f651da4683b0"
+      },
+      {
+        "id": "12325",
+        "retailer_id": "12",
+        "review_status": "EXPIRED",
+        "row_sha256": "2985d332fd445508b4ea63c2c48ee18b660410ffe9d63a7ab4fd87d0f2b171d7"
+      }
+    ],
+    "publications": [
+      {
+        "retailer_id": "3",
+        "slug": "whey-okay",
+        "workflow_run_id": "46725404373",
+        "commit_sha": "f5e03d3071b3a3bb3a8632ce5d11e6c51a3640bd",
+        "capture_timestamp": "2026-12-01T19:26:07.429Z",
+        "created_at": "2026-12-01T19:30:38.491Z",
+        "operation_count": 10,
+        "operation_counts": {
+          "CREATE": 0,
+          "EXPIRE": 0,
+          "REFRESH": 10,
+          "SUPERSEDE": 0,
+          "RESOLVE_BY_SOURCE": 0
+        },
+        "expired_execution_request_count": null
+      },
+      {
+        "retailer_id": "12",
+        "slug": "ebay-uk",
+        "workflow_run_id": "47043597181",
+        "commit_sha": "cbae731925d44e272684a36ab5eb78281310eaa0",
+        "capture_timestamp": "2026-12-03T05:52:21.005Z",
+        "created_at": "2026-12-03T05:58:19.162Z",
+        "operation_count": 88,
+        "operation_counts": {
+          "CREATE": 2,
+          "EXPIRE": 0,
+          "REFRESH": 84,
+          "SUPERSEDE": 1,
+          "RESOLVE_BY_SOURCE": 1
+        },
+        "expired_execution_request_count": null
+      }
+    ],
+    "database_writes": 0
+  }
+}

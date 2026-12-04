@@ -24,6 +24,59 @@ const proposedStateProposal = fs.readFileSync(proposedStateProposalPath, "utf8")
 const proposedStateRollback = fs.readFileSync(path.join(process.cwd(), "supabase", "rollbacks", "20261116210000_align_review_refresh_proposed_state_rollback.sql"), "utf8");
 const auditTriggerSql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20260830151000_extend_automation_review_execution_evidence.sql"), "utf8");
 const reasonContract = require("../config/automation-review-reason-codes.json");
+const expiryStem = "20261204180000_expire_unstarted_review_execution_at_publication";
+const expiryProposal = fs.readFileSync(path.join(process.cwd(), "supabase/proposals", `${expiryStem}.sql`), "utf8");
+const expiryRollback = fs.readFileSync(path.join(process.cwd(), "supabase/rollbacks", `${expiryStem}_rollback.sql`), "utf8");
+
+test("expiry reuses the atomic publisher and checkpoint with receipt-bound production activation", () => {
+  const {PENDING_MIGRATIONS,migrationBinding,derivePostApplyMigrationBinding,sha256File}=require("./lib/environment-migrations");
+  const installed=path.join(process.cwd(), "supabase/migrations", `${expiryStem}.sql`);
+  assert.equal(fs.readFileSync(installed,"utf8").replaceAll("\r\n","\n"),expiryProposal.replaceAll("\r\n","\n"));
+  const pending=PENDING_MIGRATIONS.PRODUCTION.find(row=>row.filename===`${expiryStem}.sql`);
+  assert.ok(!migrationBinding("STAGING").versions.includes(expiryStem));
+  if(pending){
+    assert.equal(pending.sha256,sha256File(installed));
+    assert.ok(!migrationBinding("PRODUCTION").versions.includes(expiryStem));
+    const planned=derivePostApplyMigrationBinding("PRODUCTION");
+    assert.equal(planned.pre_ledger_count,273);assert.equal(planned.post_ledger_count,274);
+    assert.equal(planned.pending_count,1);assert.ok(planned.post_identifiers.includes(expiryStem));
+  }else {
+    const receipt = require("../docs/retailer-automation/evidence/REVIEW-QUEUE-PRODUCTION-274-CLOSEOUT-2026-12-04.json");
+    const binding = migrationBinding("PRODUCTION");
+    const { CONTRACTS } = require("./supabase-migration-selector");
+    assert.equal(receipt.kind, "selected-migration-repository-closeout-v1");
+    assert.equal(receipt.database_writes.migration_apply_count, 1);
+    assert.deepEqual(receipt.consumed_pending.ordered_filenames, [`${expiryStem}.sql`]);
+    assert.deepEqual(receipt.consumed_pending.ordered_sha256, [sha256File(installed)]);
+    assert.equal(binding.versions.filter(name => name === expiryStem).length, 1);
+    assert.equal(binding.versions.length, receipt.post_state.ledger_count);
+    assert.equal(binding.fingerprint, receipt.post_state.ledger_fingerprint);
+    assert.equal(CONTRACTS.PRODUCTION.ledgerCount, receipt.post_state.ledger_count);
+    assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, binding.fingerprint);
+    assert.equal(migrationBinding("STAGING").versions.length, 120);
+    const historical = derivePostApplyMigrationBinding("PRODUCTION", {
+      pendingMigrations: [{ filename: `${expiryStem}.sql`, sha256: sha256File(installed) }],
+    });
+    assert.equal(historical.pre_ledger_count, receipt.pre_state.ledger_count);
+    assert.equal(historical.pre_ledger_fingerprint, receipt.pre_state.ledger_fingerprint);
+    assert.equal(historical.post_ledger_fingerprint, receipt.post_state.ledger_fingerprint);
+  }
+  const {unwrapTransaction}=require("./apply-selected-migrations");
+  assert.doesNotThrow(()=>unwrapTransaction(expiryProposal,`${expiryStem}.sql`));
+  assert.doesNotThrow(()=>unwrapTransaction(expiryRollback,`${expiryStem}_rollback.sql`));
+  assert.equal(functionDefinition(expiryRollback), functionDefinition(proposedStateProposal));
+  assert.doesNotMatch(expiryProposal, /create table|create (?:or replace )?function (?!public\.publish_automation_review_queue_changes)/i);
+  assert.doesNotMatch(expiryProposal, /\b(?:insert into|update|delete from)\s+public\.(?:products|product_variants|retailer_products|offers|price_history)\b/i);
+  assert.match(expiryProposal, /perform public\.record_automation_review_execution_checkpoint\(/);
+  assert.match(expiryProposal, /v_execution_request\.status <> 'QUEUED'/);
+  assert.match(expiryProposal, /v_existing_review\.expires_at > now\(\)/);
+  assert.match(expiryProposal, /v_existing_review\.expires_at > v_capture_timestamp/);
+  assert.match(expiryProposal, /v_operation->>'op' <> 'EXPIRE'/);
+  assert.match(expiryProposal, /p_request->>'schema_version' <> '2'/);
+  assert.match(expiryProposal, /PUBLICATION_CONTRACT_PRECONDITION_MISMATCH/);
+  assert.deepEqual(publicationReasonCodes(expiryProposal).sort(), [...reasonContract.reason_codes].sort());
+  assert.ok(expiryProposal.indexOf("from public.automation_review_execution_requests r") < expiryProposal.indexOf("from public.product_match_review_queue q"));
+});
 
 function functionDefinition(source) {
   return source.match(/create or replace function public\.publish_automation_review_queue_changes\(p_request jsonb\)[\s\S]*?\$\$;/i)?.[0] || "";

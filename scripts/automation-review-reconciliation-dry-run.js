@@ -6,6 +6,7 @@ const dotenv = require("dotenv");
 const { createClient } = require("@supabase/supabase-js");
 const {
   buildPublicationRpcRequest,
+  fetchActiveExecutionRequests,
   canonicalJson,
   sha256,
 } = require("./lib/automation-review-publisher");
@@ -463,6 +464,7 @@ async function fetchBaseline(db, sourceRows = []) {
   for (const row of allEbayRows || []) statusCounts[row.review_status] = (statusCounts[row.review_status] || 0) + 1;
   const { data: activeRows, error: activeError } = await db.from("product_match_review_queue").select("*").eq("retailer_id", RETAILER_ID).in("review_status", ACTIVE_STATUSES).order("id", { ascending: true });
   if (activeError) throw activeError;
+  const executionRequests = await fetchActiveExecutionRequests(db, RETAILER_ID, activeRows);
   let reviewStateRows = [];
   if (sourceRows.length) {
     const offerIds = sortedStrings(sourceRows.map((row) => row.offer_id));
@@ -496,6 +498,7 @@ async function fetchBaseline(db, sourceRows = []) {
     active_ebay_review_count: activeRows.length,
     queue_snapshot_hash: sha256(stableActive),
     active_rows: activeRows,
+    execution_requests: executionRequests,
     current_review_state_rows: reviewStateRows,
     active_row_locks: stableActive.map((row) => row.id).sort((a, b) => Number(a) - Number(b)),
   };
@@ -524,7 +527,7 @@ function buildOutput(source, baseline, manifestRows, outputPath, env = process.e
     observed_offer_ids: sortedStrings(source.report.semantic_source_rows.map((row) => row.offer_id)),
     rows: manifestRows,
   };
-  const request = buildPublicationRpcRequest(manifest, baseline.active_rows, { catalogueCounts: baseline.catalogue_counts });
+  const request = buildPublicationRpcRequest(manifest, baseline.active_rows, { catalogueCounts: baseline.catalogue_counts, executionRequests: baseline.execution_requests });
   const operationCounts = { CREATE: 0, REFRESH: 0, SUPERSEDE: 0, RESOLVE_BY_SOURCE: 0, EXPIRE: 0 };
   for (const operation of request.operations) operationCounts[operation.op] += 1;
   const expectedAuditDelta = request.operations.length;

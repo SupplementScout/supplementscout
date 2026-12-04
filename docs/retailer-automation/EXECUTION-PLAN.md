@@ -1,5 +1,41 @@
 # Retailer Automation Consolidation Execution Plan
 
+**4 December 2026 Review Queue release approval and SQL closeout:**
+The owner explicitly approved production rehearsal/apply, receipt-derived closeout,
+required gates, guarded PR594 merge and automatic shopping Production deployment.
+The one sealed migration passed rollback-only rehearsal and applied successfully;
+its actual applicator receipt binds CURRENT274/fingerprintb0276903 with no pending
+production migration. Catalogue counts are unchanged; staging120 and its three
+pending migrations stay unchanged. Existing publisher/checkpoint/queue only.
+Repository closeout and release gates are in progress; runtime/live repair is not
+yet verified. No manual retailer job, source capture, infrastructure/credential
+change or Phase A action is authorized. Evidence: [release record](evidence/REVIEW-QUEUE-RELEASE-2026-12-04.json).
+
+**4 December 2026 owner-approved Review Queue lifecycle repair — one RA-001 follow-up:**
+The approved diagnosis now proceeds to one reviewable correction using the existing
+profiles, shared publisher, EXPIRE operation and execution checkpoint. Bound source
+ownership to the sealed catalogue; preserve Whey685/870. Atomically close only an
+expired, exactly bound, unstarted QUEUED commercial request when fresh evidence
+changes; new evidence remains PENDING. The global owner-decision audit stays intact.
+Implementation and local incident/PostgreSQL regressions are prepared; quick/full
+and Guardian pass. Owner-approved Docker follow-up covers all59 integration files:
+200 cases pass in the full run; the one setup-blocked file passes9 cases through
+its existing image option. The original command failure remains recorded; no code
+or protected test was changed. Live verification remains pending. The SQL remains a proposal with a
+paired definition-only rollback. No migration programme, second system, source
+capture, production write/SQL, dispatch, merge or deployment. Phase A remains in
+its separate incident chat. Evidence, contract and release limits:
+[Review Queue lifecycle repair](REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md).
+
+Pre-release follow-up: actual concurrent-session probes3 PASS; production READ
+ONLY verifies exact function lineage/ACL, CURRENT273 and zero active parents at
+the recorded times. The identical SQL is now registered as one pending PRODUCTION
+migration through the existing selectors/applicator:273-to274, staging120 unchanged.
+The wrapper is compatible with that applicator; selected contracts116, quick/full,
+Guardian and inventory PASS. No production rehearsal/apply, CURRENT274 closeout,
+merge or deployment is authorized yet. The [exact release packet](evidence/REVIEW-QUEUE-PRE-RELEASE-REVIEW-2026-12-04.json)
+owns hashes, commands, live-read timestamps and required conditional closeout.
+
 **3 December 2026 PR593 independent-review runtime correction — same designated Draft:**
 Reviewed dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` and its exact
 manifest/lock remain unchanged. Owner authorizes only the documented runtime

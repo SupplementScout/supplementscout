@@ -1,5 +1,32 @@
 # SupplementScout Agent Operating Model
 
+**4 December 2026 Review Queue release approval and SQL closeout:**
+The owner explicitly approved production rehearsal/apply, receipt-derived closeout,
+required gates, guarded PR594 merge and automatic shopping Production deployment.
+The one sealed migration passed rollback-only rehearsal and applied successfully;
+its actual applicator receipt binds CURRENT274/fingerprintb0276903 with no pending
+production migration. Catalogue counts are unchanged; staging120 and its three
+pending migrations stay unchanged. Existing publisher/checkpoint/queue only.
+Repository closeout and release gates are in progress; runtime/live repair is not
+yet verified. No manual retailer job, source capture, infrastructure/credential
+change or Phase A action is authorized. Evidence: [release record](retailer-automation/evidence/REVIEW-QUEUE-RELEASE-2026-12-04.json).
+
+**4 December 2026 Review Queue repair — one owner-approved implementation:**
+Reuse the existing profiles, publisher and guarded execution checkpoint; retain
+one queue/executor and all approvals. Only sealed-catalogue ownership and exact
+expired/unstarted queued commercial expiry are in scope, with regressions and an
+unapplied SQL proposal. Quick/full/Guardian pass; owner-approved local Docker
+follow-up covers all59 integration files:200 passing cases and9 on a targeted
+configured-image retry, retaining the original setup failure. Pre-release review
+adds one pending PRODUCTION migration through existing selectors/applicator, with
+CURRENT273 unchanged and planned274; staging120 remains unchanged. Actual
+concurrency probes and live READ ONLY lineage/ACL checks pass. Existing owner
+approval is still required for production rehearsal/apply, repository closeout,
+merge and deployment; live verification remains pending. No
+production writes, dispatch, source captures, merge/deployment or Phase A work.
+The [canonical repair record](retailer-automation/REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md)
+owns evidence and separate release gates; protected scope remains unchanged.
+
 **3 December 2026 Phase A notification completion — one offline Draft:**
 The owner authorizes only Purelymail notification completion of released PR591,
 with maximum incremental USD1/month and no subscription upgrade. Reuse the isolated

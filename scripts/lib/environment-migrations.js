@@ -15,6 +15,8 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    // Review Queue expiry is a production-only contract change.
+    "20261204180000_expire_unstarted_review_execution_at_publication",
     // Exact Phase16 production release; these consumers are not installed on staging.
     "20261125100000_shared_import_contract_v4",
     "20261125101000_reviewed_format_correction_v2",

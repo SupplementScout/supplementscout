@@ -1227,7 +1227,7 @@ test("owner-authorized publication prepares all 259 operations without filtering
   assert.equal(source.contract.catalogue_offer_ids.length, 950);
   assert.equal(source.contract.executable_plan_count, 836);
   assert.equal(first.publication_mode, "OWNER_AUTHORIZED_ARTIFACT_ONLY");
-  assert.deepEqual(first.operations, { CREATE: 114, REFRESH: 0, SUPERSEDE: 109, RESOLVE_BY_SOURCE: 36 });
+  assert.deepEqual(first.operations, { CREATE: 114, REFRESH: 0, SUPERSEDE: 109, RESOLVE_BY_SOURCE: 36, EXPIRE: 0 });
   assert.equal(first.request.operations.length, 259);
   assert.deepEqual(first.request, second.request);
   assert.equal(first.expected.catalogue_writes, 0);
@@ -1281,7 +1281,7 @@ test("capture time alone preserves problem fingerprints; changed global source e
   assert.deepEqual(later.rows.map(r => r.source_row_fingerprint), first.rows.map(r => r.source_row_fingerprint));
   later.baseline.activeRows = first.rows.map((r, i) => ({ ...r, id: String(8000 + i) }));
   const refresh = buildFitHouseOutput(later.source, later.baseline, later.rows, later.options, later.env);
-  assert.deepEqual(refresh.operations, { CREATE: 0, REFRESH: 16, SUPERSEDE: 0, RESOLVE_BY_SOURCE: 0 });
+  assert.deepEqual(refresh.operations, { CREATE: 0, REFRESH: 16, SUPERSEDE: 0, RESOLVE_BY_SOURCE: 0, EXPIRE: 0 });
   const reportPath = path.join(fixture.directory, "production-dry-run.json");
   const report = JSON.parse(fs.readFileSync(reportPath));
   report.source.fingerprint = diagnostic.source.fingerprint = "d".repeat(64);
@@ -1723,6 +1723,24 @@ test("Whey Okay profile creates review-only source-missing cards and rejects imm
   assert.equal(rows.every((row) => row.operation_type === "MANUAL_REVIEW_IDENTITY" && row.reason_codes === "SOURCE_MISSING" && row.proposed_state.catalogue_action === "KEEP_UNCHANGED"), true);
   assert.equal(output.operations.CREATE, 10);
   assert.equal(output.expected.catalogue_writes, 0);
+
+  // Incident: historical SOURCE_MISSING cards outside the sealed 589 offers
+  // must remain visible and untouched, without extending this publisher's scope.
+  const protectedRows = [
+    { ...rows[0], id: "685", offer_id: "119" },
+    { ...rows[0], id: "870", offer_id: "428" },
+  ].map(row => ({ ...row, review_kind: "SOURCE_FAILURE", operation_type: "SOURCE_MISSING" }));
+  assert.equal(protectedRows.every(row => !contract.catalogue_offer_ids.includes(row.offer_id)), true);
+  baseline.activeRows = protectedRows;
+  const scopedOutput = buildFitHouseOutput(source, baseline, rows, options, env);
+  assert.equal(scopedOutput.operations.CREATE, 10);
+  assert.equal(scopedOutput.request.expected_baseline.active_review_count, 2);
+  assert.equal(scopedOutput.expected.final_active_review_count, 12);
+  assert.deepEqual(scopedOutput.lifecycle_consistency.outside_catalogue_review_ids, ["685", "870"]);
+  assert.equal(scopedOutput.request.operations.some(op => ["685", "870"].includes(op.expected.review_id)), false);
+  assert.throws(() => buildFitHouseOutput(source, baseline, [{ ...rows[0], offer_id: "119" }], options, env), /outside the fresh catalogue scope/);
+  baseline.activeRows.push({ ...rows[0], id: "999", review_kind: "SOURCE_FAILURE", operation_type: "MANUAL_REVIEW", reason_codes: "SOURCE_FAILURE" });
+  assert.throws(() => buildFitHouseOutput(source, baseline, rows, options, env), /outside this lifecycle/);
 
   const immutablePath = path.join(fixture.directory, "production-preflight-immutable.json");
   const immutable = JSON.parse(fs.readFileSync(immutablePath, "utf8"));

@@ -1,5 +1,33 @@
 # SupplementScout Operating Plan
 
+**4 December 2026 Review Queue release approval and SQL closeout:**
+The owner explicitly approved production rehearsal/apply, receipt-derived closeout,
+required gates, guarded PR594 merge and automatic shopping Production deployment.
+The one sealed migration passed rollback-only rehearsal and applied successfully;
+its actual applicator receipt binds CURRENT274/fingerprintb0276903 with no pending
+production migration. Catalogue counts are unchanged; staging120 and its three
+pending migrations stay unchanged. Existing publisher/checkpoint/queue only.
+Repository closeout and release gates are in progress; runtime/live repair is not
+yet verified. No manual retailer job, source capture, infrastructure/credential
+change or Phase A action is authorized. Evidence: [release record](retailer-automation/evidence/REVIEW-QUEUE-RELEASE-2026-12-04.json).
+
+**4 December 2026 Review Queue root-cause repair — owner-approved implementation for review:**
+One RA-001 follow-up reuses existing publication and execution-control contracts;
+no second system. Fix bounded lifecycle ownership and atomic expiry of exactly
+bound unstarted queued commercial decisions. Whey685/870 and the owner-decision
+integrity audit remain protected. Code/local regressions and quick/full/Guardian
+pass. Owner-approved Docker follow-up verifies all59 integration files with200
+passing cases plus9 passing on a targeted configured-image retry; the original
+command's setup failure remains recorded. Pre-release review now verifies actual
+concurrent sessions and live READ ONLY function/ACL lineage, CURRENT273 and zero
+active parents at the recorded times. One identical PRODUCTION migration is pending
+through the existing applicator; planned274, staging120 unchanged. Quick/full and
+selected contract tests pass. No production rehearsal/apply or CURRENT274 closeout
+has occurred; live verification is pending.
+No production SQL/data write,
+dispatch, source capture, merge/deployment or Phase A work. Canonical evidence and
+separate release gates: [repair record](retailer-automation/REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md).
+
 **3 December 2026 PR593 final runtime OIDC correction — same Draft, no activation:**
 Owner accepts dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` technically
 and authorizes the request-scoped runtime correction in the same Draft. Preserve
