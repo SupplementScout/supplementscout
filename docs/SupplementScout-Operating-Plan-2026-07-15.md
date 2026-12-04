@@ -1,5 +1,15 @@
 # SupplementScout Operating Plan
 
+**4 December 2026 Review Queue root-cause repair — owner-approved implementation for review:**
+One RA-001 follow-up reuses existing publication and execution-control contracts;
+no second system. Fix bounded lifecycle ownership and atomic expiry of exactly
+bound unstarted queued commercial decisions. Whey685/870 and the owner-decision
+integrity audit remain protected. Code/local regressions and quick/full/Guardian
+pass; broad Docker integration is unavailable and live verification is pending.
+No production SQL/data write,
+dispatch, source capture, merge/deployment or Phase A work. Canonical evidence and
+separate release gates: [repair record](retailer-automation/REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md).
+
 **3 December 2026 PR593 final runtime OIDC correction — same Draft, no activation:**
 Owner accepts dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` technically
 and authorizes the request-scoped runtime correction in the same Draft. Preserve

@@ -1,5 +1,19 @@
 # Retailer Automation Consolidation Execution Plan
 
+**4 December 2026 owner-approved Review Queue lifecycle repair — one RA-001 follow-up:**
+The approved diagnosis now proceeds to one reviewable correction using the existing
+profiles, shared publisher, EXPIRE operation and execution checkpoint. Bound source
+ownership to the sealed catalogue; preserve Whey685/870. Atomically close only an
+expired, exactly bound, unstarted QUEUED commercial request when fresh evidence
+changes; new evidence remains PENDING. The global owner-decision audit stays intact.
+Implementation and local incident/PostgreSQL regressions are prepared; quick/full
+and Guardian pass. Broad Docker integration is unavailable; live verification
+remains pending. The SQL remains a proposal with a
+paired definition-only rollback. No migration programme, second system, source
+capture, production write/SQL, dispatch, merge or deployment. Phase A remains in
+its separate incident chat. Evidence, contract and release limits:
+[Review Queue lifecycle repair](REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md).
+
 **3 December 2026 PR593 independent-review runtime correction — same designated Draft:**
 Reviewed dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` and its exact
 manifest/lock remain unchanged. Owner authorizes only the documented runtime

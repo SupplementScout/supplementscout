@@ -322,6 +322,7 @@ function applyOutput(report, data, extra = {}) {
     superseded_count: Number(data.superseded_count || 0),
     resolved_by_source_count: Number(data.resolved_by_source_count || 0),
     expired_count: Number(data.expired_count || 0),
+    expired_execution_request_count: Number(data.expired_execution_request_count || 0),
     catalogue_writes: 0,
     database_writes: Number(data.database_writes || 0),
     already_applied: data.already_applied === true,

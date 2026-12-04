@@ -131,6 +131,37 @@ function validateRetailerBinding(manifest, retailers) {
   if (!matched || matched.name !== manifest.retailer) fail("Review publisher retailer binding mismatch");
 }
 
+async function fetchActiveExecutionRequests(db, retailerId, activeRows) {
+  if (!activeRows.some(row => row.review_status === "APPROVED")) return [];
+  const { data, error } = await db.from("automation_review_execution_requests")
+    .select("id,review_id,retailer_id,retailer_slug,review_fingerprint,plan_fingerprint,operation_type,execution_mode,status,database_writes,run_id,completed_at")
+    .eq("retailer_id", retailerId).in("status", ["QUEUED", "DISPATCHED", "EXECUTING"]);
+  if (error) throw error;
+  return data || [];
+}
+
+function expiredQueuedExecution(active, manifest, requests = []) {
+  const expires = Date.parse(active.expires_at);
+  if (active.review_kind !== "COMMERCIAL_CHANGE"
+    || !["UPDATE_PRICE", "UPDATE_STOCK", "UPDATE_PRICE_AND_STOCK"].includes(active.operation_type)
+    || !Number.isFinite(expires) || expires > Date.parse(manifest.generated_at)) return null;
+  const bound = requests.filter(request => String(request.review_id) === String(active.id));
+  if (bound.length !== 1) return null;
+  const request = bound[0];
+  return request.status === "QUEUED"
+    && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(request.id)
+    && request.review_fingerprint === active.source_row_fingerprint
+    && /^[0-9a-f]{64}$/.test(active.plan_fingerprint)
+    && request.plan_fingerprint === active.plan_fingerprint
+    && String(request.retailer_id) === String(active.retailer_id)
+    && request.retailer_slug === manifest.retailer_slug
+    && request.operation_type === active.operation_type
+    && request.execution_mode === "review-queue"
+    && (request.database_writes == null || request.database_writes === 0)
+    && request.run_id == null && request.completed_at == null
+    ? request : null;
+}
+
 function planPublication(manifestInput, activeRowsInput, options = {}) {
   const manifest = validateManifest(manifestInput, options);
   const activeRows = (activeRowsInput || []).filter((row) => ACTIVE_STATUSES.has(row.review_status));
@@ -156,7 +187,13 @@ function planPublication(manifestInput, activeRowsInput, options = {}) {
     const key = activeProblemKey(active);
     if (incomingByProblem.has(rowProblemKey(active))) continue;
     if (!observed.has(key)) continue;
-    if (active.review_status === "APPROVED") fail("Approved decision requires controlled reconciliation before evidence replacement");
+    if (active.review_status === "APPROVED") {
+      const execution = expiredQueuedExecution(active, manifest, options.executionRequests);
+      if (!execution) fail("Approved decision requires controlled reconciliation before evidence replacement");
+      expired.push({ existing: active, execution_request: execution, replacement: null, replacement_id: null,
+        code: "REVIEW_EVIDENCE_EXPIRED", message: "Unstarted execution expired before fresh source reconciliation; new evidence requires a new owner decision." });
+      continue;
+    }
     // The replacement may already exist (a compatible historical card was
     // previously missed). Link to it instead of falsely resolving the problem.
     const replacement = incomingByOffer.get(key) || null;
@@ -322,11 +359,11 @@ function buildPublicationChangeset(manifestInput, activeRowsInput, options = {})
     });
   }
   for (const item of plan.expired) {
-    const op = item.replacement ? "SUPERSEDE" : "RESOLVE_BY_SOURCE";
+    const op = item.execution_request ? "EXPIRE" : item.replacement ? "SUPERSEDE" : "RESOLVE_BY_SOURCE";
     operations.push({
       op,
       expected: expectedState(item.existing),
-      row: null,
+      row: item.execution_request ? { execution_request_id: item.execution_request.id, plan_fingerprint: item.existing.plan_fingerprint, expires_at: item.existing.expires_at } : null,
       replacement_row: item.replacement
         ? {
           id: insertedIdsByKey[rowProblemKey(item.replacement)] || item.replacement_id,
@@ -361,7 +398,8 @@ function buildPublicationRpcRequest(manifestInput, activeRowsInput, options = {}
     commit_sha: manifest.commit_sha || null,
   };
   return {
-    schema_version: 1,
+    // Older deployed RPCs must reject coupled request expiry before any write.
+    schema_version: changeset.operations.some(op => op.op === "EXPIRE" && op.row?.execution_request_id) ? 2 : 1,
     kind: "automation-review-queue-publication",
     retailer: {
       id: String(manifest.retailer_id),
@@ -409,6 +447,7 @@ async function publishReviewManifest(manifestInput, store, options = {}) {
     const activeRows = await tx.fetchActiveRows(manifest.retailer_id, manifest.observed_offer_ids);
     const plan = planPublication(manifest, activeRows, options);
     if (options.mode === "dry-run") return { ...plan, mode: "dry-run", database_writes: 0 };
+    if (plan.expired.some(item => item.execution_request)) fail("Execution expiry requires the existing atomic publisher RPC");
     const insertedByKey = new Map();
     for (const row of plan.created) {
       const inserted = await tx.insertReviewRow({ ...row, decision_actor: "automation-review-publisher", decision_at: null });
@@ -446,6 +485,7 @@ module.exports = {
   buildPublicationChangeset,
   buildPublicationRpcRequest,
   canonicalJson,
+  fetchActiveExecutionRequests,
   planPublication,
   publishReviewManifest,
   publishReviewManifestViaRpc,

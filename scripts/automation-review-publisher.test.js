@@ -564,3 +564,31 @@ test("conflicting incoming problems, duplicate fingerprints and changed approved
   assert.throws(() => planPublication(manifest(), [active(), active({ id: "502" })]), /duplicate active problem/);
   assert.throws(() => planPublication(manifest({ rows: [row({ source_row_fingerprint: "e".repeat(64) })] }), [active({ review_status: "APPROVED" })]), /Approved decision/);
 });
+
+test("expired queued commercial approval closes through EXPIRE before changed evidence gets a new PENDING card", () => {
+  const approved = active({ review_status: "APPROVED", review_kind: "COMMERCIAL_CHANGE", operation_type: "UPDATE_PRICE", plan_fingerprint: "b".repeat(64), expires_at: "2026-12-01T17:41:01.476Z" });
+  const incoming = row({ review_kind: "COMMERCIAL_CHANGE", operation_type: "UPDATE_PRICE", source_row_fingerprint: "e".repeat(64) });
+  const input = manifest({ generated_at: "2026-12-04T06:33:40Z", rows: [incoming] });
+  const request = { id: "11111111-1111-4111-8111-111111111111", review_id: approved.id, retailer_id: "12", retailer_slug: "ebay-uk", review_fingerprint: approved.source_row_fingerprint, plan_fingerprint: approved.plan_fingerprint, operation_type: "UPDATE_PRICE", execution_mode: "review-queue", status: "QUEUED", database_writes: null, run_id: null, completed_at: null };
+  const options = { catalogueCounts: catalogueCounts(), executionRequests: [request] };
+  const output = buildPublicationRpcRequest(input, [approved], options);
+  assert.equal(output.schema_version, 2);
+  assert.deepEqual(output.operations.map(op => op.op), ["CREATE", "EXPIRE"]);
+  assert.equal(output.operations[0].row.review_status, "PENDING");
+  assert.deepEqual(output.operations[1].row, { execution_request_id: request.id, plan_fingerprint: approved.plan_fingerprint, expires_at: approved.expires_at });
+  assert.equal(output.operations[1].replacement_row, null);
+  // Unchanged approved evidence stays immutable; no blanket age-based cleanup.
+  assert.deepEqual(buildPublicationRpcRequest({ ...input, rows: [row({ ...approved, review_status: "PENDING" })] }, [approved], options).operations, []);
+  for (const change of [
+    { status: "DISPATCHED" }, { status: "EXECUTING" }, { status: "FAILED" },
+    { retailer_id: "9" }, { retailer_slug: "other" }, { review_id: "999" },
+    { review_fingerprint: "f".repeat(64) }, { plan_fingerprint: "f".repeat(64) },
+    { operation_type: "UPDATE_STOCK" }, { execution_mode: "other" },
+    { database_writes: 1 }, { run_id: "123" }, { completed_at: "2026-12-01T15:00:00Z" },
+  ]) assert.throws(() => buildPublicationRpcRequest(input, [approved], { ...options, executionRequests: [{ ...request, ...change }] }), /Approved decision/);
+  for (const expires_at of [null, "invalid", "2026-12-04T07:00:00Z"])
+    assert.throws(() => buildPublicationRpcRequest(input, [{ ...approved, expires_at }], options), /Approved decision/);
+  assert.throws(() => buildPublicationRpcRequest(input, [approved], { ...options, executionRequests: [] }), /Approved decision/);
+  assert.throws(() => buildPublicationRpcRequest(input, [approved], { ...options, executionRequests: [request, { ...request, id: "22222222-2222-4222-8222-222222222222" }] }), /Approved decision/);
+  assert.throws(() => buildPublicationRpcRequest(input, [{ ...approved, review_kind: "IDENTITY_CONFLICT" }], options), /Approved decision/);
+});

@@ -182,6 +182,16 @@ function reviewPublicationProposedStateScenarios(container) {
     assert.match(output(result), /SHARED_PUBLICATION_PROPOSED_STATE_PASS: partition=38 commercial=16 noncommercial=22 negative_cases=36/);
     requireSuccess(psqlFile(container, database, rollback), "restore preceding publication contract");
     requireSuccess(psqlFile(container, database, scenarios, ["expect_flat_rejection=1"]), "verify rollback restores preceding behavior");
+    requireSuccess(psqlFile(container, database, proposal), "restore current publisher before expiry scenarios");
+    requireSuccess(psqlFile(container, database, path.join(root, "supabase/migrations/20260830173000_create_automation_review_execution_requests.sql")), "load existing execution checkpoint and immutable request contract");
+    const beforeUpgrade = psqlFile(container, database, path.join(root, "supabase/test/automation_review_publication_expiry_scenarios.sql"), ["expect_pre_upgrade=1"]);
+    requireSuccess(beforeUpgrade, "reject coupled expiry against the preceding deployed RPC before writes");
+    assert.match(output(beforeUpgrade), /SHARED_PUBLICATION_PRE_UPGRADE_REJECTED_WITHOUT_WRITES/);
+    requireSuccess(psqlFile(container, database, path.join(root, "supabase/proposals/20261204180000_expire_unstarted_review_execution_at_publication.sql")), "apply isolated publication expiry proposal");
+    const expiry = psqlFile(container, database, path.join(root, "supabase/test/automation_review_publication_expiry_scenarios.sql"));
+    requireSuccess(expiry, "exercise atomic expiry, fresh owner decision, stale execution rejection and rollback");
+    assert.match(output(expiry), /SHARED_PUBLICATION_EXPIRY_PASS: negative_cases=17 atomic=true fresh_pending=true idempotent=true catalogue_writes=0/);
+    requireSuccess(psqlFile(container, database, path.join(root, "supabase/rollbacks/20261204180000_expire_unstarted_review_execution_at_publication_rollback.sql")), "restore preceding publisher without changing history");
     console.log("SHARED_PUBLICATION_POSTGRES_CASE PASS partition=38 commercial=16 noncommercial=22 shapes=flat,nested negative_cases=36 owner_immutable=true rollback=true");
   } finally {
     requireSuccess(exec(container, ["dropdb", "-U", "postgres", "--force", "--if-exists", database]), "drop isolated publication database");

@@ -24,6 +24,25 @@ const proposedStateProposal = fs.readFileSync(proposedStateProposalPath, "utf8")
 const proposedStateRollback = fs.readFileSync(path.join(process.cwd(), "supabase", "rollbacks", "20261116210000_align_review_refresh_proposed_state_rollback.sql"), "utf8");
 const auditTriggerSql = fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", "20260830151000_extend_automation_review_execution_evidence.sql"), "utf8");
 const reasonContract = require("../config/automation-review-reason-codes.json");
+const expiryStem = "20261204180000_expire_unstarted_review_execution_at_publication";
+const expiryProposal = fs.readFileSync(path.join(process.cwd(), "supabase/proposals", `${expiryStem}.sql`), "utf8");
+const expiryRollback = fs.readFileSync(path.join(process.cwd(), "supabase/rollbacks", `${expiryStem}_rollback.sql`), "utf8");
+
+test("expiry remains a proposed change to the existing atomic publisher and existing checkpoint", () => {
+  assert.equal(fs.existsSync(path.join(process.cwd(), "supabase/migrations", `${expiryStem}.sql`)), false);
+  assert.equal(functionDefinition(expiryRollback), functionDefinition(proposedStateProposal));
+  assert.doesNotMatch(expiryProposal, /create table|create (?:or replace )?function (?!public\.publish_automation_review_queue_changes)/i);
+  assert.doesNotMatch(expiryProposal, /\b(?:insert into|update|delete from)\s+public\.(?:products|product_variants|retailer_products|offers|price_history)\b/i);
+  assert.match(expiryProposal, /perform public\.record_automation_review_execution_checkpoint\(/);
+  assert.match(expiryProposal, /v_execution_request\.status <> 'QUEUED'/);
+  assert.match(expiryProposal, /v_existing_review\.expires_at > now\(\)/);
+  assert.match(expiryProposal, /v_existing_review\.expires_at > v_capture_timestamp/);
+  assert.match(expiryProposal, /v_operation->>'op' <> 'EXPIRE'/);
+  assert.match(expiryProposal, /p_request->>'schema_version' <> '2'/);
+  assert.match(expiryProposal, /PUBLICATION_CONTRACT_PRECONDITION_MISMATCH/);
+  assert.deepEqual(publicationReasonCodes(expiryProposal).sort(), [...reasonContract.reason_codes].sort());
+  assert.ok(expiryProposal.indexOf("from public.automation_review_execution_requests r") < expiryProposal.indexOf("from public.product_match_review_queue q"));
+});
 
 function functionDefinition(source) {
   return source.match(/create or replace function public\.publish_automation_review_queue_changes\(p_request jsonb\)[\s\S]*?\$\$;/i)?.[0] || "";

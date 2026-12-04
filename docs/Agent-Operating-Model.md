@@ -1,5 +1,15 @@
 # SupplementScout Agent Operating Model
 
+**4 December 2026 Review Queue repair — one owner-approved implementation:**
+Reuse the existing profiles, publisher and guarded execution checkpoint; retain
+one queue/executor and all approvals. Only sealed-catalogue ownership and exact
+expired/unstarted queued commercial expiry are in scope, with regressions and an
+unapplied SQL proposal. Quick/full/Guardian pass; broad Docker integration is
+unavailable and live verification remains pending. No
+production writes, dispatch, source captures, merge/deployment or Phase A work.
+The [canonical repair record](retailer-automation/REVIEW-QUEUE-LIFECYCLE-REPAIR-2026-12-04.md)
+owns evidence and separate release gates; protected scope remains unchanged.
+
 **3 December 2026 Phase A notification completion — one offline Draft:**
 The owner authorizes only Purelymail notification completion of released PR591,
 with maximum incremental USD1/month and no subscription upgrade. Reuse the isolated
