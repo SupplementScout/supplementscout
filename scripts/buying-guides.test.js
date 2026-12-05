@@ -19,7 +19,7 @@ function load(file, overrides = {}) {
     mod.require = (name) => {
       if (Object.hasOwn(overrides, name)) return overrides[name];
       if (name === "server-only") return {};
-      if (name === "next/link") return { __esModule: true, default: ({ children, href, ...props }) => React.createElement("a", { href, ...props }, children) };
+      if (name === "next/link") return { __esModule: true, default: ({ children, href, ...props }) => { const attributes = { ...props }; delete attributes.prefetch; return React.createElement("a", { href, ...attributes }, children); } };
       if (name === "next/cache") return { unstable_cache: (read) => read };
       if (name.endsWith("/supabase")) return { supabase: { from: () => { throw new Error("Unexpected live read in test"); } } };
       if (name.endsWith("/supabaseAdmin")) return { supabaseAdmin: {} };
@@ -42,6 +42,106 @@ const guides = load("app/lib/buyingGuides.ts");
 const now = new Date("2026-11-17T12:00:00Z");
 const deliveryFile = "app/guides/supplement-prices-including-delivery/page.tsx";
 const proteinFile = "app/guides/cost-per-25g-protein/page.tsx";
+const researchFile = "app/guides/uk-supplement-price-check-2026-12/page.tsx";
+
+test("dated price research reconciles every retailer observation, spread and denominator", () => {
+  const study = require("../app/lib/research/uk-supplement-price-check-2026-12-05.json");
+  const groups = study.groups;
+  const median = (values) => { const sorted = [...values].sort((a, b) => a - b); const mid = Math.floor(sorted.length / 2); return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2; };
+  assert.equal(groups.length, 50);
+  assert.equal(new Set(groups.map((group) => group.groupKey)).size, groups.length);
+  assert.equal(new Set(groups.map((group) => group.productId)).size, 21);
+  assert.equal(new Set(groups.map((group) => group.brand)).size, 10);
+  const retailerIds = new Set();
+  for (const group of groups) {
+    assert.equal(group.groupKey, `${group.productId}:${group.variantId}`);
+    assert.ok(group.packCount > 0 && group.sizeValue > 0);
+    assert.ok(group.flavourLabel && !/default|standard variant/i.test(group.flavourLabel));
+    assert.ok(group.retailerCount >= 2);
+    assert.equal(new Set(group.offers.map((offer) => offer.retailerId)).size, group.retailerCount);
+    for (const offer of group.offers) {
+      retailerIds.add(offer.retailerId);
+      assert.notEqual(offer.retailerId, "12", "marketplace seller is not assumed independent");
+      assert.ok(Number.isInteger(offer.productPence) && offer.productPence > 0);
+      assert.ok(Number.isInteger(offer.shippingPence) && offer.shippingPence >= 0);
+      assert.equal(offer.productPence + offer.shippingPence, offer.deliveredPence);
+      const age = Date.parse(study.snapshot.eligibilityAt) - Date.parse(offer.checkedAt);
+      assert.ok(age >= 0 && age <= 24 * 3_600_000);
+      assert.ok(offer.mappingId && offer.externalProductId && offer.externalVariantId);
+    }
+    assert.equal(group.lowestPence, Math.min(...group.offers.map((offer) => offer.deliveredPence)));
+    assert.equal(group.highestPence, Math.max(...group.offers.map((offer) => offer.deliveredPence)));
+    assert.equal(group.differencePence, group.highestPence - group.lowestPence);
+    assert.equal(group.percentageDifference, group.differencePence / group.lowestPence * 100);
+  }
+  assert.equal(retailerIds.size, 8);
+  assert.equal(groups.reduce((sum, group) => sum + group.offers.length, 0), 110);
+  assert.equal(median(groups.map((group) => group.differencePence)), study.summary.medianDifferencePence);
+  assert.equal(median(groups.map((group) => group.percentageDifference)), study.summary.medianPercentageDifference);
+  assert.equal(groups.filter((group) => group.differencePence >= 500).length, 22);
+  assert.equal(groups.filter((group) => group.percentageDifference >= 10).length, 31);
+  assert.equal(study.summary.distribution.reduce((sum, bucket) => sum + bucket.count, 0), 50);
+});
+
+test("research Draft is planned, noindex and canonical for base and parameter URLs", async () => {
+  const page = load(researchFile), lifecycle = load("app/lib/indexabilityLifecycle.ts");
+  const route = "/guides/uk-supplement-price-check-2026-12";
+  assert.equal(lifecycle.getLifecycleStatus(route), "planned");
+  assert.equal(lifecycle.isLifecycleSitemapEligible(route), false);
+  for (const params of [{}, { sort: "price" }, { variant: "783" }]) {
+    const metadata = await page.generateMetadata({ searchParams: Promise.resolve(params) });
+    assert.deepEqual(metadata.robots, { index: false, follow: true });
+    assert.equal(metadata.alternates.canonical, route);
+  }
+});
+
+test("research initial HTML contains historical results, complete data and exact buying continuation", async () => {
+  const page = load(researchFile);
+  const html = renderToStaticMarkup(await page.default());
+  assert.match(html, /Historical measurements, not current offers/);
+  assert.match(html, /£4\.78/);
+  assert.match(html, /22 of 50/);
+  assert.match(html, /110 retailer/);
+  assert.match(html, /2026-12-05T17:52:08\.824Z/);
+  assert.match(html, /\/product\/optimum-nutrition-micronised-creatine-317g\?variant=783/);
+  assert.match(html, /\/product\/applied-nutrition-abe-pump-500g\?variant=762/);
+  assert.match(html, /\/product\/optimum-nutrition-gold-standard-bcaa-train-sustain-266g\?variant=785/);
+  assert.match(html, /too few to support a general conclusion/);
+  assert.doesNotMatch(html, /href="\/go\//);
+  assert.doesNotMatch(html, /"@type":"(?:Product|Offer|AggregateRating)"/);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  const source = fs.readFileSync(path.join(root, researchFile), "utf8");
+  const reader = fs.readFileSync(path.join(root, "app/lib/ukSupplementPriceResearch.ts"), "utf8");
+  assert.doesNotMatch(source + reader, /supabase|\bfetch\s*\(|["']use client["']/);
+});
+
+test("research fails closed for an empty or failed archive instead of presenting false findings", async () => {
+  const moduleName = "../../lib/ukSupplementPriceResearch";
+  const original = load("app/lib/ukSupplementPriceResearch.ts");
+  for (const result of [{ error: false, rows: [] }, { error: true, rows: [] }]) {
+    const page = load(researchFile, { [moduleName]: { ...original, getUkSupplementPriceResearch: async () => result } });
+    await assert.rejects(page.default(), /temporarily unavailable/);
+  }
+});
+
+test("research does not prefetch live pricing routes and existing guides retain their default navigation", async () => {
+  const observed = [];
+  const link = { __esModule: true, default: (props) => {
+    observed.push({ href: props.href, prefetch: props.prefetch, hasPrefetch: Object.hasOwn(props, "prefetch") });
+    const { children, ...attributes } = props; delete attributes.prefetch;
+    return React.createElement("a", attributes, children);
+  } };
+  const page = load(researchFile, { "next/link": link });
+  renderToStaticMarkup(await page.default());
+  const liveDestinations = observed.filter(({ href }) => /^\/$|^\/search$|^\/(?:product\/|creatine$|pre-workout$|amino-acids$|whey-protein$|deals$|compare$)/.test(href));
+  assert.ok(liveDestinations.length >= 10);
+  assert.ok(liveDestinations.every(({ prefetch }) => prefetch === false));
+  observed.length = 0;
+  const { BuyingGuide } = load("app/components/BuyingGuide.tsx", { "next/link": link });
+  renderToStaticMarkup(React.createElement(BuyingGuide, { title: "Existing guide", breadcrumb: "Existing", structuredData: {} }, "Existing content"));
+  assert.ok(observed.length >= 4);
+  assert.ok(observed.every(({ hasPrefetch }) => hasPrefetch === false));
+});
 
 function product(target, { nutrition = true, price = 46.99, shipping = 3.99 } = {}) {
   const cnp = target.id === "865";

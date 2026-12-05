@@ -1,5 +1,24 @@
 # SupplementScout Operating Plan
 
+**5 December 2026 original UK price research — one proposed Draft:**
+The current owner request permits a complete read-only research/editorial
+package and one proposed route using the existing planned/noindex lifecycle;
+it does not approve launch. One isolated Draft prepares
+`/guides/uk-supplement-price-check-2026-12` from a fixed17:52UTC snapshot:
+50 exact variants,21 products,10 brands,8 direct retailer IDs,110 observations
+and GBP4.78 median observed delivered-price gap. The sample is selective and
+asynchronous; no market-wide saving or efficacy claim. Existing price/identity/
+freshness helpers are reused; historical data needs no runtime DB/API reads.
+Focused115, quick1625/full4653, TypeScript/build/Guardian and four-width
+actual-source QA pass; three historical skips/five lint warnings remain.
+Reading the archive causes zero runtime fetch/DB calls; a new-page-only
+prefetch opt-out preserves existing guide defaults. Exact-HEAD CI belongs on
+the single Draft. SEO20 stays frozen,
+all protected releases/Experiment01 and concurrent retailer work stay intact.
+Six verified editorial prospects and five unsent drafts form review material.
+Zero writes, source jobs, paid credits, messages, merge or deployment. No next
+task or roadmap reorder. Evidence: `docs/rollouts/authority-price-research-2026-12-05.json`.
+
 **5 December 2026 PR597 production release — LIVE VERIFIED:**
 The owner's subsequent release approval supersedes the earlier Draft-only scope.
 Exact reviewed HEAD `2f7b181cae0bd9ecb9dc2cb6d722b11f51246702` squash merged as

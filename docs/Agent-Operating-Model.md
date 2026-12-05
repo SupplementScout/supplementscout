@@ -1,5 +1,23 @@
 # SupplementScout Agent Operating Model
 
+**5 December 2026 original UK price research — one bounded Draft exception:**
+The current owner sprint permits one proposed research page using the existing
+planned lifecycle beside frozen SEO20. The sole implementation is
+`/guides/uk-supplement-price-check-2026-12`; keep it noindex, outside the emitted
+sitemap and without incoming links from current pages. Existing BuyingGuide,
+lifecycle cache/robots/error and price/identity/freshness mechanisms are reused.
+The dated50-variant/110-observation study is precomputed, with no runtime DB/API
+read, production write, retailer capture/dispatch, Google submission or outreach.
+Public source CSVs, a full historical table, editorial prospects and five unsent
+drafts support owner review. Focused115, quick1625/full4653, TypeScript/build,
+Guardian and four-width actual-source QA PASS, retaining three prior skips and
+five prior lint warnings. New-page-only prefetch opt-out prevents hidden live
+pricing reads; existing guide default output/navigation is unchanged.
+Exact-HEAD CI is recorded on the single Draft.
+No launch, merge, deployment, paid service or next task. Preserve all protected
+SEO/Experiment01, PR576, retailer/Review Queue/IndexNow/nutrition and PhaseA/B
+controls. Evidence: `docs/rollouts/authority-price-research-2026-12-05.json`.
+
 **5 December 2026 owner-approved single Gladiator manual refresh:**
 PR595 is released as main ec6f04a941131f3eb00dfeb6aeecde186367130c,
 with approved-tree parity, successful PR/main gates and shopping Production READY

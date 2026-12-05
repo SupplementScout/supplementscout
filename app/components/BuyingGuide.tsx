@@ -5,22 +5,23 @@ import ComparisonTransparencyLinks from "./ComparisonTransparencyLinks";
 import type { GuideOffer } from "../lib/buyingGuides";
 import { formatCurrency } from "../lib/pricing";
 
-export function BuyingGuide({ title, breadcrumb, structuredData, children }: {
-  title: string; breadcrumb: string; structuredData: unknown; children: ReactNode;
+export function BuyingGuide({ title, breadcrumb, structuredData, children, prefetch }: {
+  title: string; breadcrumb: string; structuredData: unknown; children: ReactNode; prefetch?: false;
 }) {
+  const linkProps = prefetch === false ? { prefetch: false } : {};
   return (
     <main className="min-w-0 min-h-screen bg-[var(--ss-page)] text-[var(--ss-ink)]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <header className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6">
-        <Link href="/" className="text-xl font-bold tracking-tight">SupplementScout</Link>
+        <Link href="/" {...linkProps} className="text-xl font-bold tracking-tight">SupplementScout</Link>
         <nav aria-label="Main navigation" className="flex flex-wrap gap-4 text-sm font-semibold">
-          <Link href="/search" className="underline underline-offset-4">Search supplements</Link>
-          <Link href="/how-we-compare" className="underline underline-offset-4">Our method</Link>
+          <Link href="/search" {...linkProps} className="underline underline-offset-4">Search supplements</Link>
+          <Link href="/how-we-compare" {...linkProps} className="underline underline-offset-4">Our method</Link>
         </nav>
       </header>
       <article className="mx-auto max-w-4xl px-4 pb-16 pt-6 sm:px-6 sm:pt-10">
         <nav aria-label="Breadcrumb" className="text-sm leading-6 text-zinc-600">
-          <ol className="flex flex-wrap gap-2"><li><Link href="/" className="underline">Home</Link></li><li aria-hidden="true">/</li><li aria-current="page">{breadcrumb}</li></ol>
+          <ol className="flex flex-wrap gap-2"><li><Link href="/" {...linkProps} className="underline">Home</Link></li><li aria-hidden="true">/</li><li aria-current="page">{breadcrumb}</li></ol>
         </nav>
         <p className="mt-8 text-sm font-semibold uppercase tracking-wider text-[var(--ss-accent)]">Buying guide</p>
         <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{title}</h1>
