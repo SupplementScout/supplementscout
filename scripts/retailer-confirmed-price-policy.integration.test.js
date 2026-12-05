@@ -1,0 +1,175 @@
+const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const test = require("node:test");
+const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
+const { priceWaveFixture, ROOT } = require("./test-fixtures/confirmed-price-policy");
+const { sealArtifact } = require("./lib/retailer-offer-sync/artifacts");
+const FORWARD = "supabase/proposals/20261205120000_add_common_confirmed_price_policy.sql";
+const ROLLBACK = "supabase/rollbacks/20261205120000_add_common_confirmed_price_policy_rollback.sql";
+const BASELINE = "scripts/test-fixtures/confirmed-price-validator-baseline.sql";
+const PRIVATE = "public.retailer_offer_sync_validate_batch_read_only_unreviewed_interna(jsonb,jsonb)";
+const quote = value => "'" + JSON.stringify(value).replaceAll("'", "''") + "'::jsonb";
+const run = (args, input) => spawnSync("docker", args, { cwd: ROOT, encoding: "utf8", input, timeout: 120000, maxBuffer: 8 * 1024 * 1024, windowsHide: true });
+
+function fixtureSetup() {
+  const atomic = fs.readFileSync(path.join(ROOT, "supabase/migrations/20260713180000_atomic_product_import_rpc.sql"), "utf8");
+  const helpers = atomic.slice(atomic.indexOf("create or replace function public.atomic_import_has_exact_keys"), atomic.indexOf("create or replace function public.atomic_import_normalize_size"));
+  return `create role anon nologin;create role authenticated nologin;create role service_role nologin;
+    create role retailer_catalogue_production_validator nologin noinherit;
+    create role retailer_catalogue_production_approver nologin noinherit;
+    create role retailer_catalogue_production_executor nologin noinherit;
+    ${helpers}
+    create function public.retailer_catalogue_sha256_json(value jsonb) returns text language sql immutable strict
+      as $$select encode(sha256(convert_to(public.atomic_import_canonical_json(value),'UTF8')),'hex')$$;
+    create function public.retailer_catalogue_raise(code text,message text) returns void language plpgsql
+      as $$begin raise exception '%: %',code,message;end$$;
+    create function public.retailer_catalogue_actual_database_target() returns jsonb language sql stable
+      as $$select '{"target_environment":"PRODUCTION","project_ref":"aftboxmrdgyhizicfsfu","database_identity":"supplementscout-production:aftboxmrdgyhizicfsfu"}'::jsonb$$;
+    -- Transport/attestation and the unrelated atomic validator are doubles.
+    -- The captured real policy validator, canonical hashing, proof checks and
+    -- dispatcher are the components tested here. This is not a production E2E claim.
+    create function public.retailer_catalogue_production_runtime_guard(environment text,ref text,identity text)
+      returns void language plpgsql as $$begin
+      if environment is distinct from 'PRODUCTION' or ref is distinct from 'aftboxmrdgyhizicfsfu'
+        or identity is distinct from 'supplementscout-production:aftboxmrdgyhizicfsfu' then raise exception 'TEST_TARGET_MISMATCH';end if;end$$;
+    create function public.retailer_catalogue_assert_migration_ledger(versions jsonb,fingerprint text)
+      returns text language sql stable as $$select fingerprint$$;
+    create function public.validate_product_import_plan_read_only(plan jsonb) returns jsonb language sql stable
+      as $$select '{"valid":true,"test_double":"atomic validator covered by existing integration suite"}'::jsonb$$;
+    create function public.retailer_offer_sync_validate_before_reviewed_mixed(request jsonb) returns jsonb language plpgsql stable
+      as $$begin return public.retailer_offer_sync_validate_batch_read_only_unreviewed_interna(request);end$$;
+    create table public.price_policy_test_sentinel(id integer primary key,value text);
+    create table public.retailer_catalogue_parent_plans(id uuid primary key,status text);
+    create table public.automation_review_execution_requests(id uuid primary key,status text);
+    insert into public.price_policy_test_sentinel values(1,'UNCHANGED');`;
+}
+
+function reseal(request, hash) {
+  request.artifact.action_manifest_fingerprint = hash({ state: "DRY_RUN_READY", rows: request.artifact.rows, expected_deltas: request.artifact.expected_deltas });
+  delete request.artifact.artifact_fingerprint;
+  request.artifact = sealArtifact(request.artifact);
+  for (const field of ["action_manifest_fingerprint", "artifact_fingerprint", "source_snapshot_fingerprint", "policy_fingerprint"]) request[field] = request.artifact[field];
+  request.batch_fingerprint = hash({ artifact_fingerprint: request.artifact.artifact_fingerprint, action_manifest_fingerprint: request.artifact.action_manifest_fingerprint,
+    policy_fingerprint: request.artifact.policy_fingerprint, source_snapshot_fingerprint: request.artifact.source_snapshot_fingerprint, row_count: request.artifact.rows.length, rows: request.artifact.rows });
+  if (request.retailer_price_confirmation) {
+    request.retailer_price_confirmation.proof_fingerprint = null;
+    request.retailer_price_confirmation.proof_fingerprint = hash(request.retailer_price_confirmation);
+  }
+  request.package_fingerprint = null; request.package_fingerprint = hash(request);
+  return request;
+}
+
+test("owner-approved price policy selection stays sealed and production-only", () => {
+  const { migrationBinding, PENDING_MIGRATIONS } = require("./lib/environment-migrations");
+  const identifier = path.basename(FORWARD, ".sql");
+  const pending = PENDING_MIGRATIONS.PRODUCTION.filter(row => row.filename === path.basename(FORWARD));
+  assert.equal(pending.length + Number(migrationBinding("PRODUCTION").versions.includes(identifier)), 1);
+  assert(!migrationBinding("STAGING").versions.includes(identifier));
+  assert.equal(migrationBinding("STAGING").versions.length, 120);
+  const sql = fs.readFileSync(path.join(ROOT, FORWARD), "utf8");
+  assert.equal(fs.readFileSync(path.join(ROOT, "supabase/migrations", path.basename(FORWARD)), "utf8").replaceAll("\r\n", "\n"), sql.replaceAll("\r\n", "\n"));
+  assert.doesNotMatch(sql, /\b(?:insert\s+into|update|delete\s+from)\s+public\./i);
+  assert(sql.includes("p_confirmed_price_proof jsonb"));
+  assert(!sql.includes("app.ordinary_price_confirmation"));
+  const policy = require("../config/retailer-confirmed-price-policy.json");
+  const { fingerprint } = require("./lib/retailer-offer-sync/artifacts");
+  assert(sql.includes(fingerprint(policy.rules)), "SQL must be resealed if the canonical policy changes");
+  const adapters = Object.fromEntries(Object.entries(policy.retailers).filter(([, row]) => row.adapter === "mixed-batch").map(([id, row]) => [id, row.slug]));
+  assert(sql.includes(JSON.stringify(adapters)), "SQL cohort must equal the prepared adapter cohort");
+  assert(sql.includes(`*100>=${policy.rules.maximum_absolute_change_pence}`));
+  assert(sql.includes(`*10000>=(v_before->>'price')::numeric*${policy.rules.maximum_relative_change_basis_points}`));
+});
+
+test("PostgreSQL validates exact confirmed price-only scope and rejects every widened or forged authority", { timeout: 180000 }, async t => {
+  if (run(["version", "--format", "{{.Server.Version}}"] ).status !== 0) return t.skip("Docker is required for this isolated integration test");
+  const container = `ss-price-policy-${crypto.randomBytes(5).toString("hex")}`;
+  t.after(() => run(["rm", "--force", container]));
+  const start = run(["run", "--detach", "--rm", "--pull=never", "--network", "none", "--name", container,
+    "-e", "POSTGRES_HOST_AUTH_METHOD=trust", "-v", `${ROOT.replaceAll("\\", "/")}:/workspace:ro`, process.env.PRICE_POLICY_TEST_POSTGRES_IMAGE || "postgres:17-alpine"]);
+  assert.equal(start.status, 0, start.stderr);
+  const sql = statement => run(["exec", "-i", container, "psql", "-X", "--no-psqlrc", "-v", "ON_ERROR_STOP=1", "-U", "postgres", "-d", "postgres", "-tA", "-f", "-"], statement);
+  const exec = statement => {const result = sql(statement); assert.equal(result.status, 0, result.stderr); return result.stdout.trim();};
+  waitForStablePostgres(() => sql("select 1"));
+  exec(fixtureSetup());
+  const load = relative => exec(fs.readFileSync(path.join(ROOT, relative), "utf8"));
+  load(BASELINE);
+  const lineageSql = "select jsonb_agg(jsonb_build_object('signature',p.oid::regprocedure::text,'body',p.prosrc,'owner',pg_get_userbyid(p.proowner),'acl',p.proacl,'definer',p.prosecdef,'volatility',p.provolatile,'config',p.proconfig) order by p.oid::regprocedure::text) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('require_retailer_price_confirmation','retailer_offer_sync_validate_batch_read_only_internal','retailer_offer_sync_validate_batch_read_only_unreviewed_interna','retailer_offer_sync_validate_manifest')";
+  const originalLineage = JSON.parse(exec(lineageSql));
+  const { verifySelectedMigrationPreflight } = require("./lib/selected-migration-preflight");
+  const selected = { filename: path.basename(FORWARD), sha256: require("./lib/environment-migrations").sha256File(path.join(ROOT, FORWARD)), preflight_required: true };
+  const preflightClient = { async query(statement) {
+    return { rows: [JSON.parse(exec(`select row_to_json(result) from (${statement.trim().replace(/;$/, "")}) result`))] };
+  } };
+  assert.equal((await verifySelectedMigrationPreflight(preflightClient, [selected], path.join(ROOT, "supabase/migrations")))[0].result, "PASS");
+  const fixture = priceWaveFixture({ ordinary: 380, proposed: "44.99" });
+  const built = await fixture.engine.buildRun("production", fixture.state, null, null, true);
+  const artifact = built.artifacts.find(row => row.rows.some(row => row.action === "UPDATE_PRICE"));
+  const request = fixture.engine.fixtureValidationRequest(built, artifact);
+  const invoke = (value, entry = "public.retailer_offer_sync_validate_batch_read_only_internal") => sql(`set role retailer_catalogue_production_validator;begin read only;select ${entry}(${quote(value)});rollback;`);
+  assert.notEqual(invoke(request).status, 0, "the old database must reject the new proof before any write");
+  for (const table of ["retailer_catalogue_parent_plans", "automation_review_execution_requests"]) {
+    exec(`insert into public.${table} values('10000000-0000-0000-0000-000000000001','${table.includes('parent') ? 'PLANNED' : 'QUEUED'}')`);
+    await assert.rejects(verifySelectedMigrationPreflight(preflightClient, [selected], path.join(ROOT, "supabase/migrations")), /OWNER_WITHDRAWAL_PENDING_CONTROL/);
+    const blocked = sql(fs.readFileSync(path.join(ROOT, FORWARD), "utf8"));
+    assert.notEqual(blocked.status, 0, "active control must block migration");
+    assert.match(blocked.stderr, /CONFIRMED_PRICE_POLICY_ACTIVE_CONTROL/);
+    assert.deepEqual(JSON.parse(exec(lineageSql)), originalLineage);
+    exec(`delete from public.${table}`);
+  }
+  load(FORWARD);
+  const accepted = invoke(request);
+  assert.equal(accepted.status, 0, accepted.stderr);
+  const result = JSON.parse(accepted.stdout.split("\n").find(row => row.trim().startsWith("{")));
+  assert.equal(result.valid, true); assert.equal(result.business_writes, 0); assert.equal(result.control_writes, 0);
+  assert.equal(result.rows.length, artifact.rows.length);
+  const negative = (name, mutate, { refresh = true } = {}) => {
+    const changed = structuredClone(request); mutate(changed);
+    if (refresh) reseal(changed, fixture.engine.canonicalHash);
+    const actual = invoke(changed);
+    assert.notEqual(actual.status, 0, name);
+    assert.match(actual.stderr, /RSBI_|permission denied|invalid input syntax/, name);
+  };
+  const priceRow = value => value.artifact.rows.find(row => row.action === "UPDATE_PRICE");
+  for (const [name, change] of [
+    ["50 percent equality", value => { priceRow(value).atomic_plan.offer.values.price = "45"; }],
+    ["GBP20 equality", value => {const row = priceRow(value); row.atomic_plan.expected_state.offer.price = "149"; row.atomic_plan.offer.values.price = "129";}],
+    ["zero price", value => {priceRow(value).atomic_plan.offer.values.price = "0";}],
+    ["malformed price", value => {priceRow(value).atomic_plan.offer.values.price = "NaN";}],
+    ["changed stock with forged unchanged flags", value => {priceRow(value).atomic_plan.offer.values.in_stock = false;}],
+    ["changed shipping", value => {priceRow(value).atomic_plan.offer.values.shipping_cost = "7.99";}],
+    ["changed product identity", value => {priceRow(value).atomic_plan.product.action = "create";}],
+    ["changed variant identity", value => {priceRow(value).atomic_plan.product_variant.action = "create";}],
+    ["changed mapping", value => {priceRow(value).atomic_plan.retailer_product.action = "update";}],
+    ["changed URL", value => {priceRow(value).atomic_plan.offer.values.url = "https://wrong.test/";}],
+    ["combined price and stock operation", value => {priceRow(value).action = "UPDATE_PRICE_AND_STOCK";}],
+    ["price hidden in a no-change row", value => {const row=priceRow(value);row.action="VERIFY_NO_CHANGE";row.changed_fields.price=false;}],
+    ["unconfirmed scope", value => {value.retailer_price_confirmation.confirmed_offer_ids.pop();}],
+    ["duplicate confirmation id", value => {value.retailer_price_confirmation.confirmed_offer_ids.push(value.retailer_price_confirmation.confirmed_offer_ids[0]);}],
+    ["wrong policy", value => {value.retailer_price_confirmation.policy_fingerprint = "f".repeat(64);}],
+    ["wrong mapped fingerprint", value => {value.retailer_price_confirmation.second_mapped_fingerprint = "f".repeat(64);}],
+    ["expired proof", value => {value.retailer_price_confirmation.second_captured_at = "2026-01-01T00:00:00Z";}],
+    ["reused first capture", value => {value.retailer_price_confirmation.second_captured_at = value.artifact.source_captured_at;}],
+    ["unknown extra proof field", value => {value.retailer_price_confirmation.extra_authority = true;}],
+    ["NULL retailer binding", value => {value.retailer_price_confirmation.retailer_id = null;}],
+    ["frozen retailer", value => {value.artifact.retailer_id = "13";value.artifact.retailer_slug = "predators-gear";value.retailer_price_confirmation.retailer_id = "13";value.retailer_price_confirmation.retailer_slug = "predators-gear";}],
+    ["unprepared adapter", value => {value.artifact.retailer_id = "12";value.artifact.retailer_slug = "ebay-uk";value.retailer_price_confirmation.retailer_id = "12";value.retailer_price_confirmation.retailer_slug = "ebay-uk";}],
+    ["wrong environment", value => {value.artifact.target_environment = "STAGING";}],
+  ]) negative(name, change);
+  negative("bad proof seal", value => {value.retailer_price_confirmation.proof_fingerprint = "f".repeat(64);}, {refresh:false});
+  negative("bad package seal", value => {value.package_fingerprint = "f".repeat(64);}, {refresh:false});
+  const withoutProof = structuredClone(request); delete withoutProof.retailer_price_confirmation; reseal(withoutProof, fixture.engine.canonicalHash);
+  assert.notEqual(invoke(withoutProof).status, 0, "unconfirmed wave still blocks");
+  assert.notEqual(sql(`set role retailer_catalogue_production_validator;select ${PRIVATE.slice(0, PRIVATE.indexOf('('))}(${quote(request)},${quote(request.retailer_price_confirmation)});`).status, 0, "private overload is inaccessible to callers");
+  const sameSession = sql(`set role retailer_catalogue_production_validator;begin read only;select public.retailer_offer_sync_validate_batch_read_only_internal(${quote(request)});select public.retailer_offer_sync_validate_batch_read_only_internal(${quote(withoutProof)});rollback;`);
+  assert.notEqual(sameSession.status, 0, "one confirmation never grants subsequent requests authority");
+  assert.equal(exec("select value from public.price_policy_test_sentinel where id=1"), "UNCHANGED");
+  assert.equal(exec(`select proacl::text from pg_proc where oid='${PRIVATE}'::regprocedure`), "{postgres=X/postgres}");
+  load(ROLLBACK);
+  assert.deepEqual(JSON.parse(exec(lineageSql)), originalLineage, "rollback restores exact function bodies, ownership, privileges and settings");
+  assert.equal(exec(`select to_regprocedure('${PRIVATE}') is null`), "t");
+  assert.notEqual(invoke(request).status, 0, "rollback restores the old rejection");
+  assert.equal(exec("select value from public.price_policy_test_sentinel where id=1"), "UNCHANGED");
+});

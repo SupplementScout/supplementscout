@@ -10,7 +10,11 @@ const {
 } = require("./lib/ekm-google-product-feed-reader");
 const {
   classifyExistingOffers,
+  confirmedPricePolicyFor,
+  ordinaryPriceOnlyOfferIds,
+  isolateAggregateRiskRows,
 } = require("./lib/retailer-offer-sync/classifier");
+const { confirmedPriceExecutionBatches, reviewReportRow } = require("./fit-house-offer-refresh");
 const { sealArtifact } = require("./lib/retailer-offer-sync/artifacts");
 const { canonicalTimestamp } = require("./lib/canonical-timestamp");
 const { fingerprint: snapshotFingerprint } = require("./lib/retailer-offer-sync/artifacts");
@@ -837,6 +841,7 @@ function projectFeedVariants(feed, targetByKey) {
   }));
 }
 function mappedFeedConfirmation(records, sourceVariants) {
+  const includeDelivery = Boolean(confirmedPricePolicyFor(config));
   const byKey = new Map(sourceVariants.map((row) => [row.source_key, row]));
   const matched = [];
   const missingSourceKeys = [];
@@ -852,6 +857,7 @@ function mappedFeedConfirmation(records, sourceVariants) {
       price: money(source.price),
       in_stock: Boolean(source.in_stock),
       url: source.url,
+      ...(includeDelivery ? { shipping_cost: money(source.shipping_cost), feed_shipping_cost: money(source.feed_shipping_cost) } : {}),
     });
   }
   matched.sort((left, right) => Number(left.offer_id) - Number(right.offer_id));
@@ -948,10 +954,16 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
     diagnostic.mappings_matched = firstMappedConfirmation.matched_count;
     diagnostic.mappings_missing = firstMappedConfirmation.missing_count;
   }
+  const ordinaryPricePolicy = options.isolateUnsafe && !reviewed && !options.reviewQueueSelection
+    ? confirmedPricePolicyFor(config, target) : null;
   const policy = {
     ...config.guardrails,
     required_matched_offers: scope.approvedMappingCount,
     store_url: config.store_url,
+    ...(ordinaryPricePolicy ? {
+      per_row_price_hard_block_ratio: Math.min(config.guardrails.per_row_price_hard_block_ratio,
+        ordinaryPricePolicy.maximum_relative_change_basis_points / 10000),
+    } : {}),
   };
   let classification = classifyExistingOffers({
     targets,
@@ -981,7 +993,8 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
       .filter((row) => row.reason === "HARD_PRICE_ANOMALY")
       .map((row) => String(row.offer_id))
       .sort((left, right) => Number(left) - Number(right));
-    if (aggregateReasons.has(classification.reason) || hardPriceOfferIds.length) {
+    const ordinaryPriceOfferIds = ordinaryPricePolicy ? ordinaryPriceOnlyOfferIds(classification, ordinaryPricePolicy, state.records) : [];
+    if (aggregateReasons.has(classification.reason) || (ordinaryPricePolicy ? ordinaryPriceOfferIds.length : hardPriceOfferIds.length)) {
       const secondCapturedAt = sourceCapturedAt();
       const secondFeed = await readFeedSnapshot(reader, secondCapturedAt);
       const secondHealth = sourceHealth(secondFeed);
@@ -1002,14 +1015,22 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
         second_source_fingerprint: secondFeed.semantic_fingerprint,
         second_captured_at: secondCapturedAt,
       };
-      if (hardPriceOfferIds.length) {
+      const reviewedHardPriceIds = ordinaryPricePolicy
+        ? hardPriceOfferIds.filter(id => ordinaryPriceOfferIds.includes(id)) : hardPriceOfferIds;
+      if (reviewedHardPriceIds.length) {
         classification = classifyExistingOffers({
           targets, sourceVariants: secondVariants, policy, sourceCapturedAt: capturedAt, now: new Date(capturedAt),
           sourceProductCount: secondFeed.product_count, previousSourceProductCount: config.source_baseline.product_count,
-          reviewedPriceAnomalyOfferIds: hardPriceOfferIds, quarantineUnsafeRows: true,
+          reviewedPriceAnomalyOfferIds: reviewedHardPriceIds, quarantineUnsafeRows: true,
         });
-        const confirmed = new Set((classification.rows || []).filter((row) => row.changed_fields.price && hardPriceOfferIds.includes(String(row.offer_id))).map((row) => String(row.offer_id)));
-        invariant(confirmed.size === hardPriceOfferIds.length, "confirmed Whey Okay price scope changed during reclassification");
+        const confirmed = new Set((classification.rows || []).filter((row) => row.changed_fields.price && reviewedHardPriceIds.includes(String(row.offer_id))).map((row) => String(row.offer_id)));
+        invariant(confirmed.size === reviewedHardPriceIds.length, "confirmed Whey Okay price scope changed during reclassification");
+      }
+      if (ordinaryPricePolicy) {
+        invariant(JSON.stringify(ordinaryPriceOnlyOfferIds(classification, ordinaryPricePolicy, state.records)) === JSON.stringify(ordinaryPriceOfferIds), "ordinary Whey price eligibility drift");
+        if (ordinaryPriceOfferIds.length) automaticPriceConfirmation = { kind: "retailer-two-capture-price-confirmation-v3", retailer_id: String(config.retailer_id), retailer_slug: config.retailer_slug, policy_fingerprint: ordinaryPricePolicy.policy_fingerprint, first_source_fingerprint: feed.semantic_fingerprint, second_source_fingerprint: secondFeed.semantic_fingerprint, first_mapped_fingerprint: firstMappedConfirmation.matched_fingerprint, second_mapped_fingerprint: secondMappedConfirmation.matched_fingerprint, second_captured_at: secondCapturedAt, confirmed_offer_ids: ordinaryPriceOfferIds };
+        if (aggregateReasons.has(classification.reason)) classification = isolateAggregateRiskRows(classification, { confirmedPriceOfferIds: ordinaryPriceOfferIds, confirmedPricePolicy: ordinaryPricePolicy });
+      } else if (hardPriceOfferIds.length) {
         automaticPriceConfirmation = { kind: "retailer-two-capture-price-confirmation-v1", retailer_id: String(config.retailer_id), retailer_slug: config.retailer_slug, first_source_fingerprint: feed.semantic_fingerprint, second_source_fingerprint: secondFeed.semantic_fingerprint, first_mapped_fingerprint: firstMappedConfirmation.matched_fingerprint, second_mapped_fingerprint: secondMappedConfirmation.matched_fingerprint, second_captured_at: secondCapturedAt, confirmed_offer_ids: hardPriceOfferIds };
       }
     }
@@ -1020,6 +1041,17 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
       result: "PASS",
       ...reviewedAuthorization.review,
     });
+  }
+  if (diagnostic && ordinaryPricePolicy) {
+    diagnostic.confirmed_price_policy = ordinaryPricePolicy;
+    if (automaticPriceConfirmation) {
+      const proof = automaticPriceConfirmation;
+      diagnostic.price_confirmation_scope = { kind: proof.kind, policy_fingerprint: proof.policy_fingerprint,
+        first_mapped_fingerprint: proof.first_mapped_fingerprint, second_mapped_fingerprint: proof.second_mapped_fingerprint,
+        confirmed_observation_offer_ids: proof.confirmed_offer_ids,
+        executable_price_offer_ids: classification.rows.filter(row => row.changed_fields.price).map(row => String(row.offer_id)),
+        quarantined_offer_ids: (classification.quarantined_rows || []).map(row => String(row.offer_id)), exclusions: [] };
+    }
   }
   if (
     !options.isolateUnsafe &&
@@ -1114,7 +1146,10 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
     });
   }
   const artifacts = [];
-  for (const batch of balancedExecutionBatches(rows, 50)) {
+  const batches = ordinaryPricePolicy && automaticPriceConfirmation
+    ? confirmedPriceExecutionBatches(rows, automaticPriceConfirmation.confirmed_offer_ids, other => balancedExecutionBatches(other, 50), 50, 20)
+    : balancedExecutionBatches(rows, 50);
+  for (const batch of batches) {
     const part = batch.map(executionRow);
     const expected = sumDeltas(part);
     const actionManifestFingerprint = canonicalHash({
@@ -1592,7 +1627,10 @@ async function executeRefresh(args, diagnostic) {
       { missing_rows: run.discovery.missing_rows },
     );
   }
-  const reviewRows = (run.classification.quarantined_rows || []).map((row) => ({ offer_id: String(row.offer_id), reason: row.reason, external_product_id: String(row.external_product_id), external_variant_id: String(row.external_variant_id) }));
+  const commonPricePolicy = confirmedPricePolicyFor(config, args.target);
+  const reviewRows = commonPricePolicy
+    ? (run.classification.quarantined_rows || []).map(row => reviewReportRow(row, { confirmedPricePolicy: commonPricePolicy }))
+    : (run.classification.quarantined_rows || []).map((row) => ({ offer_id: String(row.offer_id), reason: row.reason, external_product_id: String(row.external_product_id), external_variant_id: String(row.external_variant_id) }));
   const executablePlanCount = run.classification.rows.length;
   if (run.artifacts.length === 0) {
     const output = { result: "PASS_WITH_REVIEW", mode: args.mode, target: args.target, approved_mapping_count: run.approvedMappingCount, executable_plan_count: 0, executed_plan_count: 0, review_row_count: reviewRows.length, blocked_row_count: 0, scope: { mappings: run.approvedMappingCount, offers: run.approvedMappingCount, children: 0, rows: 0 }, review_rows: reviewRows, validator_batches: 0, safe_update: "unset" };

@@ -127,7 +127,7 @@ async function isolatedGladiatorRun(change) {
   return { run, records, captures };
 }
 
-test("Gladiator hard price isolation keeps ordinary price and stock plans without automatic price confirmation", async () => {
+test("Gladiator confirms only the ordinary price and keeps the larger price in review", async () => {
   const { run, records, captures } = await isolatedGladiatorRun((_records, variants) => {
     const byId = new Map(variants.map(row => [String(row.id), row]));
     byId.get(manifest.rows[0].external_variant_id).price = "20.00";
@@ -136,8 +136,9 @@ test("Gladiator hard price isolation keeps ordinary price and stock plans withou
   });
   assert.equal(run.classification.quarantined_rows.length, 1);
   assert.equal(run.classification.quarantined_rows[0].reason, "HARD_PRICE_ANOMALY");
-  assert.equal(run.automaticPriceConfirmation, null);
-  assert.equal(captures, 1);
+  assert.equal(run.automaticPriceConfirmation.kind, "retailer-two-capture-price-confirmation-v3");
+  assert.deepEqual(run.automaticPriceConfirmation.confirmed_offer_ids, [String(manifest.rows[1].offer_id)]);
+  assert.equal(captures, 2);
   const plans = run.artifacts.flatMap(artifact => artifact.rows);
   assert.equal(plans.length, 602);
   assert.ok(plans.every(row => row.offer_id !== String(records[0].offer.id)));
@@ -301,8 +302,8 @@ test("Gladiator OOS limits match the shared read-only validator policy", () => {
 test("environment binding freezes the classifier, reader, executor and Phase-B guarded atomic importer", () => {
   const immutable = {
     // Source identity and delivery quarantine are explicit policy capabilities;
-    // existing Shopify profiles retain their original classifier behavior.
-    "scripts/lib/retailer-offer-sync/classifier.js": "a195a9034d2e2ed1707913b1611e13186c911f54a1d2437831d5fdcfff9849d6",
+    // existing Shopify profiles retain their behavior with the common policy off.
+    "scripts/lib/retailer-offer-sync/classifier.js": "47c15d2a0824bb1dd60482ab4d283201cbb7d19363d2dc0708930f107ceaf4b1",
     "scripts/lib/shopify-snapshot-reader.js": "06d93e363ee95e4bbd73a17bd2292d9d258efb677634fa148685c42277811fce",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "0fde4978ab74f479bb25ff2956d304ba2df4e0caabb7a5769e0afc558208db0f",
@@ -426,7 +427,7 @@ test("Gladiator scheduled refresh reuses the shared guarded flow while manual ap
   // The source-kind adapter and preparation guard add no retailer condition to core.
   // Generic environment aliases retain precedence of every existing profile value.
   // Reviewed reseal: confirmed observations are accounted against guarded execution scope.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "ff3734b37cd63e623f3b02b2be8a516d1fd39c7bf40cba8a123dad178a7a8294");
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "11458aacff80f1495f222d3ddd212e45e9dbcedfad7f62ba0529a0ece54d0c46");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

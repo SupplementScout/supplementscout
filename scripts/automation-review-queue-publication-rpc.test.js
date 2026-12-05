@@ -49,12 +49,16 @@ test("expiry reuses the atomic publisher and checkpoint with receipt-bound produ
     assert.deepEqual(receipt.consumed_pending.ordered_filenames, [`${expiryStem}.sql`]);
     assert.deepEqual(receipt.consumed_pending.ordered_sha256, [sha256File(installed)]);
     assert.equal(binding.versions.filter(name => name === expiryStem).length, 1);
-    assert.equal(binding.versions.length, receipt.post_state.ledger_count);
-    assert.equal(binding.fingerprint, receipt.post_state.ledger_fingerprint);
-    assert.equal(CONTRACTS.PRODUCTION.ledgerCount, receipt.post_state.ledger_count);
+    const historicalFiles = fs.readdirSync(path.join(process.cwd(), "supabase/migrations"))
+      .filter(file => /^\d{14}_[a-z0-9_]+\.sql$/.test(file) && file <= `${expiryStem}.sql`);
+    const historicalBinding = migrationBinding("PRODUCTION", historicalFiles);
+    assert.equal(historicalBinding.versions.length, receipt.post_state.ledger_count);
+    assert.equal(historicalBinding.fingerprint, receipt.post_state.ledger_fingerprint);
+    assert.equal(CONTRACTS.PRODUCTION.ledgerCount, binding.versions.length);
     assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, binding.fingerprint);
     assert.equal(migrationBinding("STAGING").versions.length, 120);
     const historical = derivePostApplyMigrationBinding("PRODUCTION", {
+      migrationFiles: historicalFiles,
       pendingMigrations: [{ filename: `${expiryStem}.sql`, sha256: sha256File(installed) }],
     });
     assert.equal(historical.pre_ledger_count, receipt.pre_state.ledger_count);

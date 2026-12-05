@@ -5,6 +5,10 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 const { createRequire } = require("node:module");
+const { classifierFixture, compile } = require("./test-fixtures/confirmed-price-policy");
+// Preserve the historical v2 quarantine/proof regressions with the common rule
+// explicitly off. Its active v3 path is covered by retailer-confirmed-price-policy.test.js.
+const legacyClassifier = classifierFixture(false).classifier;
 
 const config = require("../config/retailers/simply-supplements-offer-sync.json");
 const { canonicalHash, isolateAggregatePriceChanges, loadApprovedManifest, projectSourceVariants, reconcileMissingMappedVariants, registrationRequest } = require("./simply-supplements-offer-refresh");
@@ -43,7 +47,8 @@ function priceContractFixture({ changed = 109, identityHeld = 3, secondDrift = f
   const reader = localRequire("./lib/shopify-snapshot-reader");
   const context = {
     module: fixtureModule, exports: fixtureModule.exports, __dirname: path.dirname(filename), __filename: filename,
-    require(name) { return name === "./lib/shopify-snapshot-reader" ? { ...reader,
+    require(name) { if (name === "./lib/retailer-offer-sync/classifier") return legacyClassifier;
+      return name === "./lib/shopify-snapshot-reader" ? { ...reader,
       async readShopifySnapshot(options) {
         reads++;
         const source = structuredClone(variants);
@@ -122,7 +127,11 @@ function checkPriceScope(engine, input, diagnostic = null) {
   return engine.fixtureConfirmedPriceScope(input.proof, input.observations, input.classification, input.rows, input.fingerprint, diagnostic);
 }
 
-const publication = require("./shared-retailer-automation-review-source");
+const publication = compile("scripts/shared-retailer-automation-review-source.js", {
+  "./lib/automation-review-publication-profiles": compile("scripts/lib/automation-review-publication-profiles.js", {
+    "./retailer-offer-sync/classifier": legacyClassifier,
+  }),
+});
 const publicationProfile = publication.profileFor("simply-supplements");
 const fileHash = file => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 

@@ -1,5 +1,64 @@
 const { actionForChanges, deltasForChanges, sumDeltas } = require("./action-contract");
 const { fingerprint, sortRows } = require("./artifacts");
+const confirmedPriceConfiguration = require("../../../config/retailer-confirmed-price-policy.json");
+
+function confirmedPricePolicyFor(retailer, target = "production") {
+  if (confirmedPriceConfiguration.enabled !== true || target !== "production") return null;
+  const id = String(retailer.retailer_id ?? retailer.id ?? retailer.retailer?.id ?? "");
+  if (!Array.isArray(confirmedPriceConfiguration.enabled_retailer_ids)) throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
+  if (!confirmedPriceConfiguration.enabled_retailer_ids.includes(id)) return null;
+  const slug = retailer.retailer_slug ?? retailer.slug ?? retailer.retailer?.slug;
+  const profile = confirmedPriceConfiguration.retailers[id];
+  if (!profile || profile.adapter !== "mixed-batch") return null;
+  const rules = confirmedPriceConfiguration.rules;
+  if (confirmedPriceConfiguration.schema_version !== 1 || profile.slug !== slug
+    || rules.kind !== "ordinary-price-only-v1" || rules.currency !== "GBP"
+    || !Number.isInteger(rules.maximum_relative_change_basis_points) || rules.maximum_relative_change_basis_points <= 0
+    || rules.maximum_relative_change_basis_points > 10000
+    || !Number.isSafeInteger(rules.maximum_absolute_change_pence) || rules.maximum_absolute_change_pence <= 0
+    || rules.unchanged_stock !== true || rules.unchanged_shipping !== true) {
+    throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
+  }
+  return { ...rules, policy_fingerprint: fingerprint(rules) };
+}
+
+function ordinaryPriceOnlyRow(row, policy) {
+  if (!policy) return false;
+  const { policy_fingerprint, ...rules } = policy;
+  if (policy_fingerprint !== fingerprint(confirmedPriceConfiguration.rules)
+    || fingerprint(rules) !== policy_fingerprint) return false;
+  if (row.reason && !["HARD_PRICE_ANOMALY", "MASS_PRICE", "MASS_CHANGE"].includes(row.reason)) return false;
+  if (!(row.action === "UPDATE_PRICE" || row.reason === "HARD_PRICE_ANOMALY")) return false;
+  const before = row.target, after = row.source;
+  if (!before || !after || before.external_product_id == null || before.external_variant_id == null
+    || String(before.external_product_id) === "" || String(before.external_variant_id) === ""
+    || String(before.external_product_id) !== String(after.external_product_id)
+    || String(before.external_variant_id) !== String(after.external_variant_id)
+    || typeof before.in_stock !== "boolean" || before.in_stock !== after.in_stock
+    || row.changed_fields?.stock === true || row.changed_fields?.url === true) return false;
+  const decimal = value => /^\d+(?:\.\d{1,2})?$/.test(String(value ?? "")) && Number.isSafeInteger(money(value));
+  if (![before.price, after.price, before.shipping_cost, after.shipping_cost].every(decimal)
+    || money(before.price) <= 0 || money(after.price) <= 0
+    || money(before.shipping_cost) !== money(after.shipping_cost)) return false;
+  const difference = Math.abs(money(after.price) - money(before.price));
+  return difference > 0 && difference < policy.maximum_absolute_change_pence
+    && BigInt(difference) * 10000n < BigInt(money(before.price)) * BigInt(policy.maximum_relative_change_basis_points);
+}
+
+function ordinaryPriceOnlyOfferIds(classification, policy, records = []) {
+  const rows = [...(classification.rows || []), ...(classification.quarantined_rows || [])];
+  const eligible = rows.filter(row => ordinaryPriceOnlyRow(row, policy));
+  const selected = new Set(eligible.map(row => String(row.offer_id)));
+  if (selected.size !== eligible.length) throw new Error("CONFIRMED_PRICE_SCOPE_DUPLICATE");
+  const recordById = new Map(records.map(record => [String(record.offer.id), record]));
+  const group = id => {
+    const record = recordById.get(String(id));
+    return record ? `${record.mapping.product_id}:${record.mapping.product_variant_id}` : null;
+  };
+  const heldGroups = new Set(rows.filter(row => !selected.has(String(row.offer_id)) && row.action !== "VERIFY_NO_CHANGE")
+    .map(row => group(row.offer_id)).filter(Boolean));
+  return [...selected].filter(id => !heldGroups.has(group(id))).sort((a, b) => Number(a) - Number(b));
+}
 
 const EXECUTABLE_ACTIONS = Object.freeze([
   "VERIFY_NO_CHANGE",
@@ -350,7 +409,7 @@ function partitionExecutableRows(classification, { approvedOfferIds } = {}) {
   };
 }
 
-function isolateAggregateRiskRows(classification) {
+function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [], confirmedPricePolicy = null } = {}) {
   const reason = classification?.reason;
   if (!["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"].includes(reason) || !Array.isArray(classification.rows)) {
     throw new Error("AGGREGATE_RISK_ISOLATION_INVALID");
@@ -359,14 +418,20 @@ function isolateAggregateRiskRows(classification) {
   for (const guard of classification.guard_evidence?.guards || []) {
     if (["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"].includes(guard?.guard) && guard.result === "BLOCK") blockedReasons.add(guard.guard);
   }
+  const confirmed = new Set(confirmedPriceOfferIds.map(String));
+  if (confirmed.size !== confirmedPriceOfferIds.length || [...confirmed].some(id => {
+    const row = classification.rows.find(item => String(item.offer_id) === id);
+    return !row || !ordinaryPriceOnlyRow(row, confirmedPricePolicy);
+  })) throw new Error("CONFIRMED_PRICE_SCOPE_INVALID");
   const riskReason = (row) => {
     if (blockedReasons.has("MASS_OOS") && Boolean(row.target?.in_stock) && !Boolean(row.source?.in_stock)) return "MASS_OOS";
+    if (confirmed.has(String(row.offer_id))) return null;
     if (blockedReasons.has("MASS_PRICE") && Boolean(row.changed_fields?.price)) return "MASS_PRICE";
     if (blockedReasons.has("MASS_CHANGE") && row.action !== "VERIFY_NO_CHANGE") return "MASS_CHANGE";
     return null;
   };
   const held = classification.rows.map((row) => ({ row, reason: riskReason(row) })).filter((item) => item.reason);
-  if (held.length === 0) throw new Error("AGGREGATE_RISK_ISOLATION_EMPTY");
+  if (held.length === 0 && confirmed.size === 0) throw new Error("AGGREGATE_RISK_ISOLATION_EMPTY");
   const heldIds = new Set(held.map(({ row }) => String(row.offer_id)));
   const quarantinedRows = [...(classification.quarantined_rows || []), ...held.map((item) => ({ ...item.row, reason: item.reason }))];
   if (new Set(quarantinedRows.map((row) => String(row.offer_id))).size !== quarantinedRows.length) {
@@ -374,11 +439,11 @@ function isolateAggregateRiskRows(classification) {
   }
   return {
     ...classification,
-    state: "DRY_RUN_READY_WITH_REVIEW",
+    state: quarantinedRows.length ? "DRY_RUN_READY_WITH_REVIEW" : "DRY_RUN_READY",
     reason: null,
     rows: classification.rows.filter((row) => !heldIds.has(String(row.offer_id))),
     quarantined_rows: quarantinedRows,
   };
 }
 
-module.exports = { buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, isolateAggregateRiskRows, partitionExecutableRows };
+module.exports = { buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows };

@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "kind": "confirmed-price-policy-production-release",
+  "date": "2026-12-05",
+  "status": "SQL_APPLIED_RELEASE_CANDIDATE_PREPARED",
+  "pull_request": 595,
+  "reviewed_head": "24004c18e0856940b41c5d84681b08236820844b",
+  "base_main": "17f31d2ba257ad3211a38c32573d795079674a3b",
+  "owner_authority": {
+    "quote": "jezeli wszsk jest ok to wdrazaj na prdukcje, bez spaghetti i latek",
+    "scope": [
+      "exact common policy release",
+      "one guarded SQL rehearsal/apply and receipt closeout",
+      "activation of ten prepared existing adapters",
+      "guarded merge and automatic shopping production deployment",
+      "read-only postflight and natural-cycle verification"
+    ],
+    "manual_retailer_jobs": false,
+    "workflow_dispatch": false,
+    "phase_a": false,
+    "new_system": false
+  },
+  "policy": {
+    "file": "config/retailer-confirmed-price-policy.json",
+    "rules": {
+      "kind": "ordinary-price-only-v1",
+      "currency": "GBP",
+      "maximum_relative_change_basis_points": 5000,
+      "maximum_absolute_change_pence": 2000,
+      "unchanged_stock": true,
+      "unchanged_shipping": true
+    },
+    "enabled_retailer_ids": [
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9",
+      "10",
+      "14",
+      "15",
+      "16"
+    ],
+    "not_deployed_yet": true
+  },
+  "migration": {
+    "filename": "20261205120000_add_common_confirmed_price_policy.sql",
+    "sha256": "98877b87771baca076da0856faaca529adbb59f7284c3470f0cff8c0b2d3045e",
+    "selected": false,
+    "preflight_required": true,
+    "rehearsed": true,
+    "applied": true,
+    "current": 275,
+    "planned": 275,
+    "staging_current": 120,
+    "staging_pending_unchanged": 3,
+    "ledger_fingerprint": "4e8510bd1bb6b710a7e2ecfb3f14a8aa128b3614ea8fb4a2b315bb6abb8d9435",
+    "receipt": "CONFIRMED-PRICE-PRODUCTION-275-CLOSEOUT-2026-12-05.json",
+    "catalogue_counts_unchanged": true
+  },
+  "preflight": {
+    "observed_at": "2026-12-05T12:45:52.484Z",
+    "result": "PASS_READ_ONLY",
+    "identity": {
+      "current_user": "postgres",
+      "current_database": "postgres",
+      "read_only": "on",
+      "safe_update": null
+    },
+    "target": {
+      "project_ref": "aftboxmrdgyhizicfsfu",
+      "database_oid": "5",
+      "database_identity": "supplementscout-production:aftboxmrdgyhizicfsfu",
+      "target_environment": "PRODUCTION",
+      "database_system_identifier": "7642734024280108049"
+    },
+    "ledger_count": 274,
+    "ledger_fingerprint": "b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6",
+    "pending": [
+      "20261205120000_add_common_confirmed_price_policy.sql"
+    ],
+    "functions": [
+      {
+        "signature": "approve_retailer_offer_sync_batch(jsonb)",
+        "body_sha256": "758baa05224c40e7917865c12fe6cd27a7be959db2e92667fb02fddb97c836cd",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_approver=X/postgres}",
+        "security_definer": false,
+        "volatility": "v",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "prepare_sequential_retailer_offer_sync_parent_approval(jsonb)",
+        "body_sha256": "44638ebd25dfa018d9fba75999c4716b36e8d03887a1dae7e497c3db00e3618b",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_approver=X/postgres}",
+        "security_definer": true,
+        "volatility": "v",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "require_retailer_price_confirmation(jsonb,text,text)",
+        "body_sha256": "20f0805383050d50849413077f0aacd2c1433b7fecc9aee4890cf2306c0bb485",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "v",
+        "config": [
+          "search_path=public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_parent_profiles()",
+        "body_sha256": "42b956696586a4a478f6089f4a33a752563008b2732cdca7697f51ae424733c1",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": false,
+        "volatility": "i",
+        "config": [
+          "search_path=\"\""
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_batch_read_only_internal(jsonb)",
+        "body_sha256": "f535004331193ce94df6977aaebab43d966d56e800375fcf21b98af74b94140c",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_validator=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_batch_read_only_unreviewed_interna(jsonb)",
+        "body_sha256": "9cdd15e6d7ea2549c2912ed58e1151bfa3138da73cec4a9695221dac1987adfe",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_validator=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_before_reviewed_mixed(jsonb)",
+        "body_sha256": "0262f13c5fe5ac29b3def8c6b281e3f5d41f602ac8b99a4406f59484ae789b84",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_manifest(jsonb)",
+        "body_sha256": "8962a3145c59cd39e915c257cf68baca0be0964540fb2d66af0387c44cf71336",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_discount_supplements_confirmed_price_read_only(jsonb)",
+        "body_sha256": "3b636a2c65713e423d0984db2ba6147de4265bdaa59055d43ae14e15d8b01735",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_dolphin_confirmed_price_read_only(jsonb)",
+        "body_sha256": "cf5ee77022fae0367fbcf714436fddce4bd65ae1cedd5777fd6dd58cc15c053c",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_fit_house_confirmed_price_read_only(jsonb)",
+        "body_sha256": "db5a2b7380c41bc06aee92161a35e3745d45df2510329277c1d1332a67a5d216",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_jons_confirmed_price_read_only(jsonb)",
+        "body_sha256": "66593e9e376805be1c86b1772353bc982bdd7c47889cb74ea0a9b5c982daf273",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_retailer_offer_sync_batch_read_only(jsonb)",
+        "body_sha256": "1dcf9c2c716a53cc3047ce608a08e45b13b594219f49fa433da3a58c9ca02a9c",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_validator=X/postgres}",
+        "security_definer": false,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_simply_confirmed_price_read_only(jsonb)",
+        "body_sha256": "6d92447731ecd90aff6a06fc98c24482fb930b6ce449478878f2efc4da89272e",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_whey_okay_confirmed_price_read_only(jsonb)",
+        "body_sha256": "b833db023235d40242ddf71144253dcabbd3e753c4e33cc645391fbb4b417b8f",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      }
+    ],
+    "nonterminal_parent_statuses": [],
+    "active_review_executions": [],
+    "production_writes": 0
+  },
+  "verification": {
+    "quick": "FINAL_EXACT_RELEASE_CANDIDATE_CHECK_RUNNING",
+    "full": "FINAL_EXACT_RELEASE_CANDIDATE_CHECK_RUNNING",
+    "isolated_postgres": {
+      "result": "PASS",
+      "tests": 2,
+      "skipped": 0,
+      "includes": "Exact shared preflight SELECT, blocker cases, forged proofs, strict bounds, private ACL and exact rollback"
+    },
+    "github": "Reviewed head checks SUCCESS; final release head checks required",
+    "initial_rehearsal": {
+      "result": "REJECTED_BEFORE_MIGRATION",
+      "reason": "SELECT result needed the existing blockers alias",
+      "production_writes": 0,
+      "regression_added": true,
+      "subsequent_rehearsal": "PASS_ROLLED_BACK"
+    },
+    "pending_state_selector_tests": {
+      "result": "12 expected pending/current-state assertions failed before receipt closeout; retained in activation-focused-final.log",
+      "remaining": "Recheck final receipt-bound CURRENT275 with no pending migrations"
+    },
+    "baseline_policy_compatibility": {
+      "result": "PASS",
+      "tests": 197,
+      "skipped": 0,
+      "scope": "All three producer families preserve installed registration-policy fingerprints. Fit exact confirmation regression stays untouched; the new rule has only its separate v3 proof fingerprint."
+    },
+    "initial_activation_recheck": {
+      "finding": "Common-rule inclusion unnecessarily changed the baseline policy fingerprint; removed before code publication. The effective-policy API keeps its baseline default and receives the common overlay only in ordinary production classification.",
+      "regressions": "Three active/off producer comparisons; existing exact-authority test unchanged"
+    },
+    "final_production_evidence": "Deployment and source-bound public/read-only postflight will be attached to PR595 after guarded merge; no current live price apply is claimed.",
+    "review_publication_contracts": {
+      "result": "PASS",
+      "tests": 149,
+      "skipped": 0
+    },
+    "existing_test_updates": "Historical PR594 ledger assertions now use the frozen through274 migration inventory; current selectors use receipt-bound275. Activation-aware publication tests assert the new bounded review reasons and exact scope error. Original SQL, receipt and protected exact-confirmation test remain unchanged.",
+    "safe_remainder": {
+      "result": "PASS",
+      "tests": 908,
+      "skipped": 0,
+      "scope": "Safe files241-313 plus current active common-policy cases; legacy Simply v2 regressions run the explicit disabled policy without changing their assertions."
+    }
+  },
+  "runtime": {
+    "deployed": false,
+    "active_rule": false,
+    "business_writes_performed": 0,
+    "manual_jobs": 0,
+    "state_at_capture": "Before guarded code merge; database275 is applied and verified"
+  },
+  "review_packet": "CONFIRMED-PRICE-POLICY-2026-12-05.json",
+  "migration_readback": {
+    "observed_at": "2026-12-05T12:54:47.381Z",
+    "result": "PASS_READ_ONLY",
+    "identity": {
+      "current_user": "postgres",
+      "current_database": "postgres",
+      "read_only": "on",
+      "safe_update": null
+    },
+    "target": {
+      "project_ref": "aftboxmrdgyhizicfsfu",
+      "database_oid": "5",
+      "database_identity": "supplementscout-production:aftboxmrdgyhizicfsfu",
+      "target_environment": "PRODUCTION",
+      "database_system_identifier": "7642734024280108049"
+    },
+    "ledger_count": 275,
+    "ledger_fingerprint": "4e8510bd1bb6b710a7e2ecfb3f14a8aa128b3614ea8fb4a2b315bb6abb8d9435",
+    "pending": [],
+    "functions": [
+      {
+        "signature": "approve_retailer_offer_sync_batch(jsonb)",
+        "body_sha256": "758baa05224c40e7917865c12fe6cd27a7be959db2e92667fb02fddb97c836cd",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_approver=X/postgres}",
+        "security_definer": false,
+        "volatility": "v",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "prepare_sequential_retailer_offer_sync_parent_approval(jsonb)",
+        "body_sha256": "44638ebd25dfa018d9fba75999c4716b36e8d03887a1dae7e497c3db00e3618b",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_approver=X/postgres}",
+        "security_definer": true,
+        "volatility": "v",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "require_retailer_price_confirmation(jsonb,text,text)",
+        "body_sha256": "74e5aa0789b75d48923d4548d034c81d922b4d7cd8e5fbc1c6efa215ddba9af3",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "v",
+        "config": [
+          "search_path=public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_parent_profiles()",
+        "body_sha256": "42b956696586a4a478f6089f4a33a752563008b2732cdca7697f51ae424733c1",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": false,
+        "volatility": "i",
+        "config": [
+          "search_path=\"\""
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_batch_read_only_internal(jsonb)",
+        "body_sha256": "16b30a47c4afbca5c8f63bae3395faab7e8ca7e7d9653916662156d16bbaca04",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_validator=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_batch_read_only_unreviewed_interna(jsonb,jsonb)",
+        "body_sha256": "7ffb694be6e7e456321ceb425e15a5625dbb83ac1e109868767c9af1a71866d3",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_batch_read_only_unreviewed_interna(jsonb)",
+        "body_sha256": "2ebe3d92f164d856ede67f169e8852f08e62fb5ed611666609d23983ebd5f8ee",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_validator=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_before_reviewed_mixed(jsonb)",
+        "body_sha256": "0262f13c5fe5ac29b3def8c6b281e3f5d41f602ac8b99a4406f59484ae789b84",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_manifest(jsonb)",
+        "body_sha256": "8962a3145c59cd39e915c257cf68baca0be0964540fb2d66af0387c44cf71336",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_discount_supplements_confirmed_price_read_only(jsonb)",
+        "body_sha256": "3b636a2c65713e423d0984db2ba6147de4265bdaa59055d43ae14e15d8b01735",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_dolphin_confirmed_price_read_only(jsonb)",
+        "body_sha256": "cf5ee77022fae0367fbcf714436fddce4bd65ae1cedd5777fd6dd58cc15c053c",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_fit_house_confirmed_price_read_only(jsonb)",
+        "body_sha256": "db5a2b7380c41bc06aee92161a35e3745d45df2510329277c1d1332a67a5d216",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_jons_confirmed_price_read_only(jsonb)",
+        "body_sha256": "66593e9e376805be1c86b1772353bc982bdd7c47889cb74ea0a9b5c982daf273",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_retailer_offer_sync_batch_read_only(jsonb)",
+        "body_sha256": "1dcf9c2c716a53cc3047ce608a08e45b13b594219f49fa433da3a58c9ca02a9c",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_validator=X/postgres}",
+        "security_definer": false,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_simply_confirmed_price_read_only(jsonb)",
+        "body_sha256": "6d92447731ecd90aff6a06fc98c24482fb930b6ce449478878f2efc4da89272e",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "validate_whey_okay_confirmed_price_read_only(jsonb)",
+        "body_sha256": "b833db023235d40242ddf71144253dcabbd3e753c4e33cc645391fbb4b417b8f",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "volatility": "s",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      }
+    ],
+    "catalogue_counts": {
+      "products": "1494",
+      "product_variants": "4228",
+      "retailer_products": "4665",
+      "offers": "4665",
+      "price_history": "69160"
+    },
+    "catalogue_counts_unchanged_since_migration": true,
+    "production_writes": 0
+  },
+  "updated_at": "2026-12-05T13:18:43.346Z",
+  "release_requirements": {
+    "local_quick_and_full": "must pass before merge",
+    "exact_head_github_checks": "Quality Gate, Baseline Validation and Guardian must pass",
+    "source_readonly_probe": "Current Gladiator build and real validator, without registration/approval/execution",
+    "final_readback": "Exact production commit/deployment plus public HTTP and database275 metadata; attached to PR595 after merge",
+    "manual_jobs": false
+  },
+  "file_sha256": {
+    "config/retailer-confirmed-price-policy.json": "c35834f51992b6108173b16325bed4dab8e76c84b9b5ffada0c1c89450c756f6",
+    "supabase/migrations/20261205120000_add_common_confirmed_price_policy.sql": "98877b87771baca076da0856faaca529adbb59f7284c3470f0cff8c0b2d3045e",
+    "supabase/rollbacks/20261205120000_add_common_confirmed_price_policy_rollback.sql": "886d5d9bd45111340a782a4b44532f756b4a9920fbc2b09a09a9e8c3aea175e9",
+    "docs/retailer-automation/evidence/CONFIRMED-PRICE-PRODUCTION-275-CLOSEOUT-2026-12-05.json": "8c106cb27956f44ce4f8753569b33f80c5db2d92e0a9edfa6fef70e1fae82dfd"
+  }
+}

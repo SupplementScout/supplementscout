@@ -135,6 +135,7 @@ const CONTRACTS = Object.freeze({
       "31dc3e6e90dab56dd00843bef441cfba400e1d9480d2940f41b46cfff6e32277",
     appliedExcluded: APPLIED_EXCLUSIONS.STAGING,
     excluded: Object.freeze({
+      "20261205120000_add_common_confirmed_price_policy.sql": "98877b87771baca076da0856faaca529adbb59f7284c3470f0cff8c0b2d3045e",
       "20261204180000_expire_unstarted_review_execution_at_publication.sql": "dcbb1892470a34f0dd2932a79572323dcba55df91824b2ffc552dc67a46e7da2",
       "20261125100000_shared_import_contract_v4.sql": "a763b5dea4c79540e8ec1d189147e66f42af1d252dd1b3837d5fcf9a98b8c27d",
       "20261125101000_reviewed_format_correction_v2.sql": "a144b66e910ec0fe129a9f3851359587602aba36c911563622f49adf71390e10",
@@ -492,9 +493,9 @@ const CONTRACTS = Object.freeze({
     projectRefEnvironmentKey: "SUPPLEMENTSCOUT_PRODUCTION_PROJECT_REF",
     databaseUrlEnvironmentKey: "SUPPLEMENTSCOUT_PRODUCTION_OWNER_DATABASE_URL",
     requiredDatabaseUser: "postgres",
-    ledgerCount: 274,
+    ledgerCount: 275,
     ledgerFingerprint:
-      "b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6",
+      "4e8510bd1bb6b710a7e2ecfb3f14a8aa128b3614ea8fb4a2b315bb6abb8d9435",
     appliedExcluded: APPLIED_EXCLUSIONS.PRODUCTION,
     excluded: Object.freeze({
       "20261109100000_add_owner_catalogue_withdrawal_lifecycle.sql":

@@ -15,6 +15,8 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    // Common confirmed-price policy is production-only.
+    "20261205120000_add_common_confirmed_price_policy",
     // Review Queue expiry is a production-only contract change.
     "20261204180000_expire_unstarted_review_execution_at_publication",
     // Exact Phase16 production release; these consumers are not installed on staging.
