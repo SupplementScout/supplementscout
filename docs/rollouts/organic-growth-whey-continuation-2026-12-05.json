@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "status": "CODE_COMPLETE_DRAFT_ONLY",
+  "authority": "Owner authorises complete read-only growth audit and one narrowly scoped buyer-value Draft. No merge or deployment.",
+  "baseMain": "6d796a134ea66fc434a216179b87dfeb212ab36d",
+  "branch": "feat/whey-exact-variant-continuation-20261205",
+  "route": "/whey-protein",
+  "problem": {
+    "publicReadAt": "2026-12-05T15:42:17Z",
+    "productId": 7,
+    "canonical": "/product/optimum-nutrition-gold-standard-whey-2-27kg",
+    "base": "Unavailable standard variant despite category showing a selected465g GBP32 offer",
+    "selected": {
+      "variantId": 4567,
+      "pack": "Double Rich Chocolate /465g",
+      "offerId": 4564,
+      "deliveredGBP": 32,
+      "shippingGBP": 0
+    },
+    "fix": "Existing confirmedComparisonVariantId + comparisonProductHref on thumbnail/name/CTA and Quick decision product/save links; no shared helper or product page changes"
+  },
+  "traffic": {
+    "source": "Existing authenticated read-only GSC/GA4 report; no new integration or configuration",
+    "latestFinalDate": "2026-12-03",
+    "periods": {
+      "last7": {
+        "start": "2026-11-27",
+        "end": "2026-12-03",
+        "days": 7,
+        "missing": [],
+        "status": "COMPLETE_FINAL",
+        "clicks": 18,
+        "impressions": 2355,
+        "ctr": 0.007643312101910828,
+        "position": 40.250106157112526,
+        "observedClicks": 18,
+        "observedImpressions": 2355
+      },
+      "last28": {
+        "start": "2026-11-06",
+        "end": "2026-12-03",
+        "days": 28,
+        "missing": [],
+        "status": "COMPLETE_FINAL",
+        "clicks": 66,
+        "impressions": 9797,
+        "ctr": 0.006736756149841788,
+        "position": 36.38113708278044,
+        "observedClicks": 66,
+        "observedImpressions": 9797
+      },
+      "previous28": {
+        "start": "2026-10-09",
+        "end": "2026-11-05",
+        "days": 28,
+        "missing": [],
+        "status": "COMPLETE_FINAL",
+        "clicks": 67,
+        "impressions": 8906,
+        "ctr": 0.00752301818998428,
+        "position": 34.74477880080845,
+        "observedClicks": 67,
+        "observedImpressions": 8906
+      },
+      "last90": {
+        "start": "2026-09-05",
+        "end": "2026-12-03",
+        "days": 90,
+        "missing": [],
+        "status": "COMPLETE_FINAL",
+        "clicks": 172,
+        "impressions": 25721,
+        "ctr": 0.006687142801601804,
+        "position": 37.03755686015318,
+        "observedClicks": 172,
+        "observedImpressions": 25721
+      }
+    },
+    "ga4": {
+      "last7": {
+        "weeks": 1,
+        "organicAllSearchSessions": 61,
+        "organicRetailerOfferEvents": 1,
+        "googleOrganicSessions": 58,
+        "UKAllOrganicSessions": 58,
+        "engagedSessions": "UNKNOWN: not collected",
+        "googleAttributedRetailerEvents": "UNKNOWN: channel-only events",
+        "landingPages": "UNKNOWN: not collected",
+        "purchaseEvents": "UNKNOWN: not collected",
+        "transactions": "UNKNOWN",
+        "commissions": "UNKNOWN"
+      },
+      "last28": {
+        "weeks": 4,
+        "organicAllSearchSessions": 246,
+        "organicRetailerOfferEvents": 10,
+        "googleOrganicSessions": 236,
+        "UKAllOrganicSessions": 237,
+        "engagedSessions": "UNKNOWN: not collected",
+        "googleAttributedRetailerEvents": "UNKNOWN: channel-only events",
+        "landingPages": "UNKNOWN: not collected",
+        "purchaseEvents": "UNKNOWN: not collected",
+        "transactions": "UNKNOWN",
+        "commissions": "UNKNOWN"
+      },
+      "previous28": {
+        "weeks": 4,
+        "organicAllSearchSessions": 286,
+        "organicRetailerOfferEvents": 10,
+        "googleOrganicSessions": 160,
+        "UKAllOrganicSessions": 273,
+        "engagedSessions": "UNKNOWN: not collected",
+        "googleAttributedRetailerEvents": "UNKNOWN: channel-only events",
+        "landingPages": "UNKNOWN: not collected",
+        "purchaseEvents": "UNKNOWN: not collected",
+        "transactions": "UNKNOWN",
+        "commissions": "UNKNOWN"
+      }
+    },
+    "privateRuns": [
+      {
+        "id": 47536690281,
+        "attempt": 2,
+        "periodEnd": "2026-12-04",
+        "note": "Successful retry after concurrent GA4 quota failure. Incomplete4December excluded."
+      },
+      {
+        "id": 47536992773,
+        "attempt": 1,
+        "periodEnd": "2026-12-03",
+        "note": "Complete latest7days"
+      },
+      {
+        "id": 47536995887,
+        "attempt": 1,
+        "periodEnd": "2026-09-24",
+        "note": "Existing report filled retained90-day evidence gap"
+      }
+    ],
+    "limitations": [
+      "Worldwide GSC; UK segmentation not collected by existing report",
+      "Weekly page/query reports capped at 100, page-query at 250. Aggregated observed rows are LOWER BOUNDS, absent rows UNKNOWN. Rankings are of returned rows, not a complete site-wide top list.",
+      "Weighted positions computed from returned impressions. CTR recomputed from counts.",
+      "GSC final rows deduplicated by date, newest generated snapshot wins; final API data may be revised.",
+      "GA4 user counts are not additive and are not summed. All-organic retailer events are not Google-only events or unique clicking sessions; no conversion rate inferred."
+    ],
+    "affiliateTransactions": "UNKNOWN",
+    "confirmedCommissions": "UNKNOWN"
+  },
+  "coverage": {
+    "at": "2026-12-05T15:33:42.963Z",
+    "counts": {
+      "allOffers": 4665,
+      "activeOffers": 4661,
+      "activeFamilies": 1448,
+      "inStockPositive": 3657,
+      "knownDelivery": 3657,
+      "freshKnown": 2011,
+      "passesExactOfferNormalizer": 1601,
+      "unmappedOrNoVariant": 0,
+      "missingDelivery": 0,
+      "staleKnown": 1646,
+      "familiesMultipleRetailers": 303,
+      "familiesMultipleFreshRetailers": 187,
+      "exactFreshMultiRetailerGroups": 239
+    },
+    "publicDeals": {
+      "readAt": "2026-12-05T15:33:41Z",
+      "snapshot": "2026-12-05T15:02Z",
+      "products": 86,
+      "offers": 398,
+      "retailers": 9
+    },
+    "separateCanonicalDeals": {
+      "visibleProducts": 103,
+      "qualifyingOffers": 507,
+      "freshRetailers": 9,
+      "productsWithMultipleFreshRetailers": 103,
+      "latestOfferCheckedAt": "2026-12-05T14:54:09.524+00:00"
+    },
+    "snapshotNote": "Different documented source times within the existing1h cache; public counts are not replaced by the later canonical count.",
+    "freshIncompletePackOffers": 410,
+    "missingShippingOffers": 0,
+    "unmappedOffers": 0,
+    "offlineFreshnessCounterfactual": {
+      "visibleProducts": 166,
+      "qualifyingOffers": 1119,
+      "freshRetailers": 12,
+      "productsWithMultipleFreshRetailers": 166,
+      "latestOfferCheckedAt": "2026-12-05T15:33:42.963Z",
+      "warning": "Not publishable evidence. Includes frozen/held scopes; no source fact or future uplift inferred, no timestamp/database change."
+    }
+  },
+  "competitor": {
+    "existingResearch": "docs/Competitive-Intelligence/WheyWise-Analysis-2026-07.md and November content-growth/SEO rollout evidence",
+    "sampleEntryURLs": 30,
+    "sampleEvidence": "Homepage+29 selected pages:HTTP200, self-canonical, sitemap presence and no explicit noindex. This is technical indexability, not Google ranking/indexation.",
+    "claimsOnly": {
+      "products": 797,
+      "brands": 182,
+      "retailers": 11,
+      "publishedBrandHubs": 43
+    },
+    "sitemaps": {
+      "wheywise": {
+        "total": 1456,
+        "counts": {
+          "/": 1,
+          "compare": 66,
+          "tools": 5,
+          "deals": 1,
+          "blog": 141,
+          "faq": 1,
+          "protein-reviews": 48,
+          "contact": 1,
+          "privacy": 1,
+          "affiliate-disclosure": 1,
+          "compare-supplements": 4,
+          "supplements-reviews": 5,
+          "vitamins": 1,
+          "compare-vitamins": 9,
+          "vitamin": 479,
+          "vitamins-reviews": 3,
+          "product": 689
+        }
+      },
+      "supplementscout": {
+        "total": 1489,
+        "counts": {
+          "guides": 12,
+          "/": 1,
+          "help-me-choose": 1,
+          "compare": 1,
+          "vitamins": 1,
+          "magnesium": 1,
+          "vitamin-d": 1,
+          "omega-3": 1,
+          "glucosamine": 1,
+          "hydration": 1,
+          "whey-protein": 1,
+          "whey-isolate": 1,
+          "vegan-protein": 1,
+          "mass-gainer": 1,
+          "protein-bars": 1,
+          "deals": 1,
+          "multivitamins": 1,
+          "pre-workout": 1,
+          "amino-acids": 1,
+          "brands": 3,
+          "retailers": 1,
+          "creatine": 1,
+          "how-we-compare": 1,
+          "data-freshness": 1,
+          "about": 1,
+          "affiliate-disclosure": 1,
+          "contact": 1,
+          "product": 1449
+        }
+      }
+    },
+    "trafficAndConversions": "UNKNOWN"
+  },
+  "priorities": {
+    "weights": {
+      "demand": 20,
+      "intent": 15,
+      "data": 15,
+      "offers": 15,
+      "advantage": 10,
+      "effort": 10,
+      "performance": 5,
+      "safety": 10
+    },
+    "rows": [
+      {
+        "target": "Whey protein price comparison: preserve the price-bearing exact variant on continuation",
+        "route": "/whey-protein",
+        "newURL": false,
+        "ratings": [
+          4,
+          5,
+          5,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "score": 91,
+        "decision": "SELECTED: one Draft only",
+        "blockers": "No merge/production authority. Current GA4 report cannot isolate this landing-to-retailer funnel. That limits commercial conclusions, but the broken continuation is independently reproduced."
+      },
+      {
+        "target": "Creatine buying value and delivered budgets",
+        "route": "/creatine",
+        "newURL": false,
+        "ratings": [
+          4,
+          5,
+          5,
+          3,
+          2,
+          4,
+          5,
+          5
+        ],
+        "score": 82,
+        "decision": "LEAVE CONTENT; retain next commercial coverage review",
+        "blockers": "Incremental content defect unproved. Source freshness must be observed through normal automation, with no dispatch/change in this sprint."
+      },
+      {
+        "target": "Current delivered-price deals and exact-variant shortlist",
+        "route": "/deals",
+        "newURL": false,
+        "ratings": [
+          1,
+          5,
+          5,
+          4,
+          3,
+          4,
+          5,
+          5
+        ],
+        "score": 75,
+        "decision": "NO PRESENTATION PR; operational coverage finding only",
+        "blockers": "Claim of only3 products disproved.1646 stale offers and410 fresh incomplete pack records remain data boundaries. Recent December changes need ordinary operating evidence."
+      },
+      {
+        "target": "Exact popular Cellucor C4 Original30-servings buying page",
+        "route": "/product/cellucor-c4-original-pre-workout-30-servings",
+        "newURL": false,
+        "ratings": [
+          4,
+          5,
+          2,
+          0,
+          3,
+          3,
+          5,
+          5
+        ],
+        "score": 64,
+        "decision": "DATA BLOCKED; no content rewrite",
+        "blockers": "Current offer readiness fails. No source job, price update or identity decision authorised."
+      },
+      {
+        "target": "Mainstream Myprotein versus Optimum Nutrition brand comparison",
+        "route": "Existing /compare and /whey-protein; proposed new editorial URL NOT selected",
+        "newURL": "Would need exact route/scope owner approval; do not create in this sprint",
+        "ratings": [
+          1,
+          5,
+          1,
+          0,
+          3,
+          2,
+          4,
+          3
+        ],
+        "score": 42,
+        "decision": "PROPOSAL ONLY; do not force a new route",
+        "blockers": "No verified pair-specific demand, insufficient fresh Myprotein coverage, no exact-route approval."
+      }
+    ]
+  },
+  "validation": {
+    "focused": {
+      "tests": 82,
+      "pass": 82,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "quick": {
+      "tests": 1623,
+      "pass": 1620,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 3
+    },
+    "full": {
+      "tests": 4651,
+      "pass": 4648,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 3
+    },
+    "typeScript": "PASS (quick/full)",
+    "eslint": "PASS (five existing warnings)",
+    "productionBuild": "PASS (full)",
+    "projectGuardian": "PASS before/after checkpoint and evidence updates; existing stale-date reminders retained",
+    "testInventory": {
+      "count": 377,
+      "sha256": "7a5c69112823e6f366fd60cbbf82857f02d3b154be3fe6fdc0ddb2ab0ce94ca0",
+      "membershipChanged": false,
+      "note": "Existing covered whey test extended by3 regressions; no test file added/removed/renamed."
+    },
+    "beforeFailure": "Corrected reproduction: existing route loses selected variant;1/20 focused assertions fails before implementation,20/20 passes after.",
+    "beforeAfter": {
+      "status": "PASS",
+      "at": "2026-12-05T15:57:51.234Z",
+      "metadataH1CanonicalRobotsSchema": "identical",
+      "displayedFactsAndPrices": "identical for all107 rendered cards (104 products +3 decisions)",
+      "selectedLinkOwnership": {
+        "uniqueLinks": 38,
+        "source": "retained actual GET/HEAD catalogue inputs",
+        "allActiveAndSameProduct": true
+      },
+      "clientJSBytes": {
+        "before": 673522,
+        "after": 673522,
+        "hashesIdentical": true
+      },
+      "cssBytes": {
+        "before": 82130,
+        "after": 82130,
+        "hashesIdentical": true
+      },
+      "htmlBytes": {
+        "before": 597198,
+        "after": 600050,
+        "delta": 2852
+      },
+      "warmTTFBMedianMs": {
+        "before": 39.859699999999975,
+        "after": 53.91839999999996,
+        "guard": 159.78954999999996,
+        "pass": true
+      },
+      "dataReads": {
+        "beforeCold": 2,
+        "afterCold": 0,
+        "note": "After retained the existing lifecycle cache. This is not a new query optimisation. Neither implementation nor query version changes.",
+        "beforeWarm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "afterWarm": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "newQueries": 0
+      },
+      "responsive": {
+        "widths": [
+          1440,
+          768,
+          390,
+          320
+        ],
+        "beforeLcpMs": [
+          184,
+          200,
+          156,
+          144
+        ],
+        "afterLcpMs": [
+          176,
+          172,
+          164,
+          156
+        ],
+        "beforeCLS": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "afterCLS": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "overflow": false,
+        "runtimeExceptions": 0,
+        "keyboard": true,
+        "limitation": "Local lab samples with the same read-only harness and image fallback; not field Core Web Vitals or proof of speed uplift."
+      },
+      "continuation": {
+        "variant": 4567,
+        "pack": "Double Rich Chocolate465g",
+        "deliveredGBP": 32,
+        "offer": 4564,
+        "href": "/go/4564?source=product_best_offer",
+        "beforeAfterIdentical": true,
+        "outboundRequests": 0
+      },
+      "transport": {
+        "allowedMethods": [
+          "GET",
+          "HEAD"
+        ],
+        "sourceWrites": 0,
+        "after": "only immutable captured responses, new capture prohibited"
+      },
+      "hashes": {
+        "before-capture.json": "da007abe540d9d645fc681b7d296ddb4f530ecc208c07d92364fef0473d3a5cd",
+        "after-capture.json": "e1a536cd0d93bc7eef93eba8619f46ce97264e20bf78f00b1b692dba9f8ad786",
+        "before-browser.json": "c0c22f816192f8310c5e29da560915b616731f8ec467d49ae5a425f4e334cd11",
+        "after-browser.json": "85591922ffaaf07d75693bf505325ea4198a20aeedb552679c1a997cb3272316",
+        "quick.log": "0bd88087e01559cf2b3599edfb69e0ffba13077d7421287eb23841296b183ec4",
+        "full-final.log": "2043d5cde16860eb4f03d580ff31f9c8cecae4603b5f08d0bd2503a950f6e9ab"
+      }
+    },
+    "ci": "Exact HEAD checks recorded on the Draft PR; no production verification claimed"
+  },
+  "measurement": {
+    "publication": "NOT AUTHORISED / NOT PUBLISHED",
+    "start": "Record actual future approved publication UTC before starting seven/28-complete-day windows",
+    "primary": "Absolute exact /whey-protein GSC clicks; impressions, returned queries and positions as context",
+    "secondary": "Existing retailer_offer_click only where current source/landing attribution supports it",
+    "targets": "300 then1000 organic clicks per complete28days; targets, not forecasts",
+    "revenue": "Only attributed affiliate transactions and confirmed commissions, never inferred from clicks",
+    "protectedClocks": "SEO20 frozen; Product Usefulness Experiment01 active through29December unchanged"
+  },
+  "invariants": {
+    "newRoutes": 0,
+    "newDependencies": 0,
+    "newClientJavaScript": 0,
+    "newQueries": 0,
+    "productionWrites": 0,
+    "googleSubmissions": 0,
+    "retailerDispatches": 0,
+    "analyticsScheduleChanges": 0,
+    "productIdentityChanges": 0,
+    "protectedProductPageChanges": 0,
+    "mergeOrDeploymentAuthorised": false,
+    "branchDeploymentsDisabled": true,
+    "rawAnalyticsCommitted": false
+  },
+  "localEvidence": "Ignored tmp/growth-audit/ contains retained private reports, actual GET/HEAD captures, responsive screenshots and full Polish report; not shipped."
+}

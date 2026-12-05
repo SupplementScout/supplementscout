@@ -1,5 +1,34 @@
 # SupplementScout SEO Execution Plan
 
+**5 December 2026 Organic Growth audit — one existing whey-route Draft only:**
+Owner authorizes read-only investigation and one buyer-useful Draft, with no merge
+or production release. Verified main is `6d796a134ea66fc434a216179b87dfeb212ab36d`.
+The existing authenticated report confirms final GSC through3December: the latest
+complete28days have9797 impressions/66 clicks versus8906/67 previously. Returned
+page/query exports are capped; unknown attribution and affiliate revenue stay unknown.
+Current public `/deals` has86 qualifying products, not the older three-product view;
+the separate canonical read and its cache timing are recorded in the evidence.
+
+The sole bounded implementation preserves the existing price-bearing variant in
+`/whey-protein` product-card and Quick decision product/save continuations, using
+the existing confirmed-identity/link helpers. Public proof: ON's base product opens
+an unavailable default, while the currently mapped4567 selection preserves465g,
+GBP32 delivered and offer4564. Cached rows, displayed facts/prices, canonical,
+robots, ItemList URLs, sitemap, query/cache contracts, analytics and affiliate
+redirects are unchanged. Three new regressions extend the existing covered test
+file; inventory377 is reviewed and unchanged. Focused82, quick1620 and full4648
+PASS; quick/full retain three historical skips. TypeScript, ESLint, build and
+Guardian PASS. Four-width local QA, actual captured variant ownership, metadata/
+schema, JS/CSS and offer-continuation parity PASS. This is CODE COMPLETE for Draft
+review, not a live release or growth claim. Exact-HEAD CI belongs on the single PR.
+
+No new route/task ID or roadmap reorder. SEO20 remains frozen/binding;
+Experiment01's six product pages and29December boundary, SEO17/21–34, PR576,
+Stage3OFF, IndexNow, retailer automation and PhaseA/B remain protected.
+Record an actual separately approved publication before7/28-complete-day windows;
+current GA4 cannot prove a landing-specific retailer conversion rate. Evidence:
+[bounded audit and local validation](rollouts/organic-growth-whey-continuation-2026-12-05.json).
+
 **1 December 2026 IndexNow Phase 1 — owner-approved Draft only:**
 Base main `70107b7fc516751f0bad7221b245223458900b34`; one root UTF-8 plain-text
 ownership asset through the existing Next public directory, required validation/

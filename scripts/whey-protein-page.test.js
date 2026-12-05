@@ -27,6 +27,7 @@ function compileModule(filename, options = {}) {
     if (request.endsWith("/indexabilityLifecycle")) return compileModule(path.join(process.cwd(), "app/lib/indexabilityLifecycle.ts"));
     if (request.endsWith("/lifecycleDataCache")) return { createLifecycleDataLoader: (_path, _version, load) => load };
     if (request.endsWith("/categoryControls")) return compileModule(path.join(process.cwd(), "app/lib/categoryControls.ts"));
+    if (request.endsWith("/comparisonProductLinks")) return compileModule(path.join(process.cwd(), "app/lib/comparisonProductLinks.ts"));
     if (request.endsWith("/CategoryComparisonControls")) return () => null;
     return originalLoad.call(this, request, parent, isMain);
   };
@@ -177,6 +178,7 @@ function Link({ href, children, ...props }) {
 
 function loadPage(result = fixtureResult()) {
   let calls = 0;
+  let decisionAnswers = [];
   const whey = loadWheyComparison();
   const page = compileModule(pagePath, {
     mocks: {
@@ -188,7 +190,10 @@ function loadPage(result = fixtureResult()) {
       },
       "../components/CategoryDecisionPanel": {
         __esModule: true,
-        default: ({ answers }) => React.createElement("section", null, `Quick decision ${answers.length}`),
+        default: ({ answers }) => {
+          decisionAnswers = answers;
+          return React.createElement("section", null, `Quick decision ${answers.length}`);
+        },
       },
       "../components/ComparisonTransparencyLinks": {
         __esModule: true,
@@ -206,8 +211,76 @@ function loadPage(result = fixtureResult()) {
       },
     },
   });
-  return { page, calls: () => calls };
+  return { page, calls: () => calls, decisionAnswers: () => decisionAnswers };
 }
+
+function variantLinkResult(offerOverrides = {}) {
+  return {
+    ...loadWheyComparison().normalizeWheyComparison([
+      rawProduct({
+        net_weight_g: 2270,
+        offers: [rawOffer({
+          product_variant: {
+            id: "4567", product_id: "1", is_active: true,
+            size_value: 465, size_unit: "g", product_format: "powder",
+            nutrition_override: {},
+          },
+          variant_resolution: "resolved",
+          ...offerOverrides,
+        })],
+      }),
+    ], { now: FIXTURE_NOW }),
+    error: false,
+  };
+}
+
+test("whey card and Quick decision preserve the price-bearing variant without changing canonical data", async () => {
+  const result = variantLinkResult();
+  const before = JSON.stringify(result);
+  const loaded = loadPage(result);
+  const html = renderToStaticMarkup(React.createElement(loaded.page.WheyProteinPageContent, { result }));
+  const links = [...html.matchAll(/href="(\/product\/example-whey-protein-1kg[^"]*)"/g)].map((m) => m[1]);
+  assert.equal(links.length, 3, "thumbnail, product name and purchase continuation");
+  assert.deepEqual([...new Set(links)], ["/product/example-whey-protein-1kg?variant=4567"]);
+  assert.equal(loaded.decisionAnswers()[0].productUrl, "/product/example-whey-protein-1kg?variant=4567");
+  assert.match(html, /465 g/);
+  assert.equal(JSON.stringify(result), before, "cached source rows remain unchanged");
+  assert.equal(loaded.page.buildWheyStructuredData(result.rows)["@graph"][1].itemListElement[0].url,
+    "https://www.supplementscout.co.uk/product/example-whey-protein-1kg");
+  assert.equal((await loaded.page.generateMetadata()).alternates.canonical, "/whey-protein");
+  assert.equal(loaded.calls(), 0, "link rendering adds no data read");
+});
+
+test("whey links never invent a selection for missing, inactive, foreign, malformed or unresolved identities", () => {
+  for (const overrides of [
+    { product_variant: null },
+    { product_variant: { id: "4567", product_id: "999", is_active: true } },
+    { product_variant: { id: "4567", product_id: "1", is_active: false } },
+    { product_variant: { id: "bad", product_id: "1", is_active: true } },
+    { variant_resolution: "legacy" },
+    { variant_resolution: "unresolved" },
+  ]) {
+    const result = variantLinkResult(overrides);
+    const loaded = loadPage(result);
+    const html = renderToStaticMarkup(React.createElement(loaded.page.WheyProteinPageContent, { result }));
+    assert.doesNotMatch(html, /\?variant=/);
+    assert.ok(loaded.decisionAnswers().every((answer) => !answer.productUrl.includes("?variant=")));
+  }
+});
+
+test("stale and out-of-stock whey offers cannot supply a variant continuation", () => {
+  for (const overrides of [
+    { in_stock: false },
+    { last_checked_at: "2026-07-27T11:00:00.000Z" },
+  ]) {
+    const result = variantLinkResult(overrides);
+    const loaded = loadPage(result);
+    const html = renderToStaticMarkup(React.createElement(loaded.page.WheyProteinPageContent, { result }));
+    assert.doesNotMatch(html, /\?variant=/);
+    assert.equal(loaded.decisionAnswers().length, 0);
+    assert.equal(result.rows[0].bestOffer, null);
+  }
+});
 
 test("Whey scope includes reviewed dairy whey and excludes broad protein leaks", () => {
   const { isWheyProteinProduct } = loadWheyComparison();
