@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "feat/confirmed-price-policy-20261205": false,
       "codex/review-queue-lifecycle-20261204": false,
       "fix/phase-a-zod-security-20261203": false,
       "feat/phase-a-notifications-20261203": false,

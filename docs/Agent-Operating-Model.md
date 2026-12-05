@@ -1,5 +1,24 @@
 # SupplementScout Agent Operating Model
 
+**5 December 2026 owner-approved common confirmed-price policy — one offline Draft:**
+The owner authorizes the existing-system implementation for review of a common
+ordinary PRICE-ONLY class: strictly below50% AND GBP20, two matching independent
+captures, exact existing identity, unchanged stock and shipping. Preserve every
+other guard and owner hold; do not release unrelated mixed/stock rows when a
+price wave is confirmed. Use the existing classifier, proof, guarded validator,
+executor and Review Queue. The shared rule is disabled; unsupported adapters
+remain review-only. One unapplied SQL proposal and isolated regressions are in
+scope. No source capture, dispatch, production SQL/data/control write, merge,
+deployment, activation or Phase A work is authorized. The closed PR594 lifecycle
+repair is not reopened. Current production metadata READ ONLY confirms ledger274,
+zero pending migrations and the existing validation function lineage. Offline
+code/local verification is complete for review: focused129, targeted isolated
+integration19, quick/full, build and Guardian PASS. Three existing archive-bound
+10 Reps cases are skipped; the new tests have no skips. The rule remains disabled,
+SQL unselected/unapplied and live release verification pending. Evidence:
+[common policy review packet](retailer-automation/evidence/CONFIRMED-PRICE-POLICY-2026-12-05.json).
+
+
 **4 December 2026 Review Queue release approval and SQL closeout:**
 The owner explicitly approved production rehearsal/apply, receipt-derived closeout,
 required gates, guarded PR594 merge and automatic shopping Production deployment.

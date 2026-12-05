@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "inventory": {
-    "count": 375,
-    "sha256": "6340924e0aa097789a18176e8f81a395306f2a5d4cd0333f9c8af78e7e9dba37"
+    "count": 377,
+    "sha256": "7a5c69112823e6f366fd60cbbf82857f02d3b154be3fe6fdc0ddb2ab0ce94ca0"
   },
   "integration": [
     "scripts/atomic-product-import-integration.test.js",
@@ -36,6 +36,7 @@
     "scripts/ra004-staging-preflight.integration.test.js",
     "scripts/ra004-staging-retailer-fixture.integration.test.js",
     "scripts/retailer-catalogue-control-ledger.integration.test.js",
+    "scripts/retailer-confirmed-price-policy.integration.test.js",
     "scripts/retailer-control-state-interface.integration.test.js",
     "scripts/retailer-identity-bootstrap.integration.test.js",
     "scripts/retailer-offer-expired-approval-close.integration.test.js",
@@ -140,6 +141,7 @@
     "scripts/ra004-staging-schema-inventory.test.js",
     "scripts/ra004-staging-source-observation-capture.test.js",
     "scripts/retailer-active-historical-reconciliation.test.js",
+    "scripts/retailer-confirmed-price-policy.test.js",
     "scripts/retailer-control-state-export.test.js",
     "scripts/retailer-identity-bootstrap.test.js",
     "scripts/retailer-incident-regression.test.js",

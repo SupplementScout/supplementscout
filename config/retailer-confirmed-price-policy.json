@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "enabled_retailer_ids": [],
+  "rules": {
+    "kind": "ordinary-price-only-v1",
+    "currency": "GBP",
+    "maximum_relative_change_basis_points": 5000,
+    "maximum_absolute_change_pence": 2000,
+    "unchanged_stock": true,
+    "unchanged_shipping": true
+  },
+  "retailers": {
+    "1": { "slug": "gym-high", "adapter": "pending" },
+    "3": { "slug": "whey-okay", "adapter": "mixed-batch" },
+    "4": { "slug": "discount-supplements", "adapter": "mixed-batch" },
+    "5": { "slug": "dolphin-fitness", "adapter": "mixed-batch" },
+    "7": { "slug": "simply-supplements", "adapter": "mixed-batch" },
+    "8": { "slug": "kior-health", "adapter": "mixed-batch" },
+    "9": { "slug": "fit-house", "adapter": "mixed-batch" },
+    "10": { "slug": "jon-s-supplements", "adapter": "mixed-batch" },
+    "11": { "slug": "6-pack-supplements", "adapter": "pending" },
+    "12": { "slug": "ebay-uk", "adapter": "pending" },
+    "14": { "slug": "10-reps", "adapter": "mixed-batch" },
+    "15": { "slug": "gladiator-nutrition", "adapter": "mixed-batch" },
+    "16": { "slug": "holland-barrett", "adapter": "mixed-batch" }
+  }
+}

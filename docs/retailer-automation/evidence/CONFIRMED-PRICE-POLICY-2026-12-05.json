@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "kind": "common-confirmed-price-policy-review-packet",
+  "date": "2026-12-05",
+  "status": "CODE_COMPLETE_OFFLINE_REVIEW_PENDING",
+  "base_main": "17f31d2ba257ad3211a38c32573d795079674a3b",
+  "branch": "feat/confirmed-price-policy-20261205",
+  "owner_authority": {
+    "implementation_for_review": true,
+    "relative_change_strictly_below_percent": 50,
+    "absolute_change_strictly_below_gbp": 20,
+    "both_limits_required": true,
+    "two_matching_separate_captures": true,
+    "price_only": true,
+    "stock_and_shipping_unchanged": true,
+    "production_activation": false,
+    "production_sql_apply": false,
+    "production_writes": false,
+    "source_capture": false,
+    "workflow_dispatch": false,
+    "merge": false,
+    "deployment": false
+  },
+  "existing_mechanisms": [
+    "scripts/lib/retailer-offer-sync/classifier.js",
+    "scripts/fit-house-offer-refresh.js",
+    "public.require_retailer_price_confirmation(jsonb,text,text)",
+    "public.retailer_offer_sync_validate_batch_read_only_internal(jsonb)",
+    "existing guarded mixed-batch executor and atomic price history",
+    "scripts/jons-offer-refresh.js",
+    "scripts/whey-okay-offer-refresh.js",
+    "scripts/lib/automation-review-publication-profiles.js"
+  ],
+  "policy_file": "config/retailer-confirmed-price-policy.json",
+  "production_metadata_readback": {
+    "ledger_count": 274,
+    "pending_migrations": 0,
+    "production_writes": 0,
+    "definition_hashes": {
+      "require_retailer_price_confirmation": "20f0805383050d50849413077f0aacd2c1433b7fecc9aee4890cf2306c0bb485",
+      "dispatcher": "f535004331193ce94df6977aaebab43d966d56e800375fcf21b98af74b94140c",
+      "unreviewed_validator": "9cdd15e6d7ea2549c2912ed58e1151bfa3138da73cec4a9695221dac1987adfe"
+    },
+    "observed_at": "2026-12-05T11:39:58.849Z",
+    "business_reads": 0,
+    "ledger_fingerprint": "b027690324df686eed31ae0bd9805e146b0ad54213cb5890c320c7b9c554e6f6",
+    "parent_profile_readback": "Current profiles bind manifests, not fixed policy fingerprints; no historical parent-profile rewrite is required."
+  },
+  "remaining": [
+    "Owner review of the Draft and exact disabled policy/SQL proposal; release gates below are not yet authorised"
+  ],
+  "protected": [
+    "Predators Gear",
+    "Phase A",
+    "PR576",
+    "SEO-20",
+    "Public Stage3 OFF",
+    "Product Usefulness Experiment01 protected URLs/cohort",
+    "Whey685/870",
+    "existing identity/nutrition/owner decisions and unrelated stock/shipping policies"
+  ],
+  "policy_fingerprint": "e7d39e8887b418f9f2e2b19fa14876f1cd591f6ab051907577f3aa9da6a63422",
+  "activation": {
+    "enabled": false,
+    "enabled_retailer_ids": [],
+    "production_sql_applied": false,
+    "production_migration_selection_changed": false,
+    "current_ledger_count": 274
+  },
+  "adapter_scope": [
+    {
+      "retailer_id": "1",
+      "slug": "gym-high",
+      "adapter": "pending",
+      "status": "EXISTING_PATH_UNCHANGED_NO_NEW_PRICE_AUTHORITY"
+    },
+    {
+      "retailer_id": "3",
+      "slug": "whey-okay",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    },
+    {
+      "retailer_id": "4",
+      "slug": "discount-supplements",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    },
+    {
+      "retailer_id": "5",
+      "slug": "dolphin-fitness",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    },
+    {
+      "retailer_id": "7",
+      "slug": "simply-supplements",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    },
+    {
+      "retailer_id": "8",
+      "slug": "kior-health",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    },
+    {
+      "retailer_id": "9",
+      "slug": "fit-house",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    },
+    {
+      "retailer_id": "10",
+      "slug": "jon-s-supplements",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    },
+    {
+      "retailer_id": "11",
+      "slug": "6-pack-supplements",
+      "adapter": "pending",
+      "status": "EXISTING_PATH_UNCHANGED_NO_NEW_PRICE_AUTHORITY"
+    },
+    {
+      "retailer_id": "12",
+      "slug": "ebay-uk",
+      "adapter": "pending",
+      "status": "EXISTING_PATH_UNCHANGED_NO_NEW_PRICE_AUTHORITY"
+    },
+    {
+      "retailer_id": "14",
+      "slug": "10-reps",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    },
+    {
+      "retailer_id": "15",
+      "slug": "gladiator-nutrition",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    },
+    {
+      "retailer_id": "16",
+      "slug": "holland-barrett",
+      "adapter": "mixed-batch",
+      "status": "PREPARED_DISABLED"
+    }
+  ],
+  "sql_proposal": {
+    "forward": "supabase/proposals/20261205120000_add_common_confirmed_price_policy.sql",
+    "rollback": "supabase/rollbacks/20261205120000_add_common_confirmed_price_policy_rollback.sql",
+    "selected": false,
+    "applied": false,
+    "new_tables": 0,
+    "new_executor": false,
+    "contract": "One private overload of the existing validator contains its authoritative body; the legacy one-argument entry delegates without confirmation. Only a verified request-local v3 proof permits the bounded price class. All original source, counter, row, manifest and target checks remain. No new session GUC or approval path."
+  },
+  "offline_replay": {
+    "fixture": "scripts/test-fixtures/confirmed-price-policy-captured-2026-12-04.json",
+    "source_date": "2026-12-04",
+    "purpose": "Historical eligibility comparison only; no current counts, price truth, approval, confirmed second live capture or execution claimed.",
+    "limits": {
+      "percent_strictly_below": 50,
+      "gbp_strictly_below": 20,
+      "operator": "AND"
+    },
+    "eligible_50_percent": 554,
+    "eligible_25_percent": 516,
+    "additional_eligible": 38,
+    "in_stock_at_snapshot": 397,
+    "retailers": [
+      {
+        "slug": "gladiator-nutrition",
+        "eligible": 380,
+        "prior": 380
+      },
+      {
+        "slug": "simply-supplements",
+        "eligible": 105,
+        "prior": 94
+      },
+      {
+        "slug": "holland-barrett",
+        "eligible": 69,
+        "prior": 42
+      }
+    ],
+    "remaining_reviews_in_original_644_wave_scope": 90,
+    "shipping_provenance": "Shopify uses the existing configured threshold projector on archived prices; Holland & Barrett uses archived feed delivery. No fresh checkout verification."
+  },
+  "verification": {
+    "focused_unit": {
+      "result": "PASS",
+      "tests": 129,
+      "fail": 0,
+      "skipped": 0
+    },
+    "focused_integration": {
+      "result": "PASS",
+      "files": 6,
+      "tests": 19,
+      "fail": 0,
+      "skipped": 0
+    },
+    "quick": {
+      "command": "npm run verify:quick",
+      "result": "PASS",
+      "tests": 1613,
+      "pass": 1610,
+      "fail": 0,
+      "skipped": 3,
+      "log_sha256": "11ef830d54df047a2a139ece555859ac7158fdd3306bc66ec5f46cd61fc69e38"
+    },
+    "full": {
+      "command": "npm run verify:full",
+      "result": "PASS",
+      "tests": 4641,
+      "pass": 4638,
+      "fail": 0,
+      "skipped": 3,
+      "log_sha256": "d4f0911a1adf63ca2451a22e26058175c5aafec09b66a1c5b3fb1f8703123fe5"
+    },
+    "guardian_before_evidence": "PASS",
+    "limitations": [
+      "New SQL tests use real captured policy/manifest validators and real JavaScript plans; target/ledger transport and unrelated atomic validation are explicit doubles. Existing disposable-PostgreSQL atomic/executor scenarios pass separately. This does not establish a live end-to-end release.",
+      "Persistent source errors can repeat in two captures. All other source, identity, owner, stock, delivery and guarded execution checks remain required.",
+      "GYM HIGH, 6 Pack and eBay keep their existing adapters; the common rule grants them no additional authority. 10 Reps source403 is not fixed by a price policy."
+    ],
+    "initial_quick_setup": {
+      "result": "FAIL_RETAINED",
+      "cause": "The fresh worktree lacked the separately locked local runtime test dependencies. Identical existing node_modules were reused after package and lock byte equality. No source/package/lock or incident change.",
+      "subsequent_result": "PASS"
+    },
+    "node_version": "v24.18.0",
+    "existing_skips": {
+      "count": 3,
+      "scope": "10 Reps archived reviewed-plan artifact cases; no new test skipped and no source collection attempted."
+    },
+    "existing_lint_warnings": 5,
+    "guardian_after_evidence": "PASS",
+    "inventory": {
+      "count": 377,
+      "sha256": "7a5c69112823e6f366fd60cbbf82857f02d3b154be3fe6fdc0ddb2ab0ce94ca0"
+    }
+  },
+  "release_gates": [
+    "Owner review of exact code and proposal",
+    "Separate approval and existing guarded migration programme for production rehearsal/apply",
+    "Merge/deployment approval and exact release evidence",
+    "Separate staged activation of supported retailer IDs, fresh natural source captures and postflight",
+    "Unsupported adapter work remains a separate bounded follow-up using existing paths"
+  ],
+  "file_sha256": {
+    "config/retailer-confirmed-price-policy.json": "4de03638b6f10f5e79a7fd88ba744a446cf02400cf29421f8501be7535fde9fa",
+    "scripts/test-fixtures/confirmed-price-policy-captured-2026-12-04.json": "ca6942b78a655d755c8eabed2ce63031e49989a64194c2b32b41a356546e86f7",
+    "supabase/proposals/20261205120000_add_common_confirmed_price_policy.sql": "900f38d6164f243285fc0bf804e6f3d28b283bddf6a898c39c3c4371f9a697d0",
+    "supabase/rollbacks/20261205120000_add_common_confirmed_price_policy_rollback.sql": "886d5d9bd45111340a782a4b44532f756b4a9920fbc2b09a09a9e8c3aea175e9",
+    "scripts/test-fixtures/confirmed-price-validator-baseline.sql": "a5afcac58cb1d8c3065d179bb34076cc1ed124df405e0c49dddebb0f4bdf4e44"
+  },
+  "problem_and_change": {
+    "problem": "Legitimate broad price waves can hit both MASS_PRICE and MASS_CHANGE; raising only one aggregate percentage still holds the same price rows.",
+    "historical_ablation": "Raising only MASS_PRICE to95% on the three archived waves still left644 review rows because MASS_CHANGE remained binding.",
+    "solution": "Recognise one bounded, separately confirmed price-only class inside the existing classifier and proof/validator path. Exempt exactly those IDs from both aggregate price/change predicates; retain original full guard evidence and every other held row.",
+    "stock_semantics": "Unchanged stock may be true or false. An already unavailable offer may receive a verified price but is not marked available.",
+    "shipping_semantics": "No catalogue delivery update is authorised. Reuse each connector's existing delivery authority. Whey preserves owner-reviewed catalogue delivery; raw feed delivery is also included in the two-capture fingerprint so its drift invalidates confirmation.",
+    "boundary_example": "GBP20 toGBP40 is+100% and GBP20 absolute, so a return from a50% sale remains in review under the selected strict bounds."
+  },
+  "review_artifact": {
+    "branch": "feat/confirmed-price-policy-20261205",
+    "draft": true,
+    "base": "17f31d2ba257ad3211a38c32573d795079674a3b",
+    "merge": false,
+    "deployment": false,
+    "production_activation": false,
+    "github_ci": "Pending the first Draft PR event"
+  }
+}

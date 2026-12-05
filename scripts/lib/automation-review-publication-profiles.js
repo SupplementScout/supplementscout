@@ -1,7 +1,7 @@
 const { reasonList, sha256 } = require("./automation-review-publisher");
 const { addDecimalStrings } = require("./canonical-json");
 const { actionForChanges } = require("./retailer-offer-sync/action-contract");
-const { buildGuardEvidence, isolateAggregateRiskRows } = require("./retailer-offer-sync/classifier");
+const { buildGuardEvidence, confirmedPricePolicyFor, isolateAggregateRiskRows } = require("./retailer-offer-sync/classifier");
 const stockIdentity = require("./fit-house-stock-identity");
 const sourceProfile = require("../../config/retailers/holland-barrett-offer-sync.json");
 const simplySourceProfile = require("../../config/retailers/simply-supplements-offer-sync.json");
@@ -307,7 +307,7 @@ function validateManualReviewEvidence(profile, { report, diagnostic, baselineByO
   const priceReviews = aggregate.filter(row => row.changed_fields.price);
   const prices = diagnostic.price_confirmation_scope;
   // A stock-return MASS_CHANGE has no price observations and needs no price proof.
-  if (priceReviews.length || prices) {
+  if ((priceReviews.length || prices) && !profile.confirmedPricePolicy) {
     invariant(prices && prices.first_mapped_fingerprint === confirmation.first_mapped_fingerprint
       && prices.second_mapped_fingerprint === confirmation.second_mapped_fingerprint, `${label} price confirmation binding drifted`);
     const checkIds = (actual, expected) => {
@@ -333,7 +333,9 @@ function validateManualReviewEvidence(profile, { report, diagnostic, baselineByO
       observed_offer: { price: row.new_price, in_stock: row.new_stock }, changed_fields: row.changed_fields,
       aggregate_guard: guard, aggregate_guard_sha256: guardFingerprint,
       mapped_source_fingerprint: confirmation.first_mapped_fingerprint,
-      ...(row.changed_fields.price ? { observation_sha256: prices.exclusions.find(item => item.offer_id === String(row.offer_id)).evidence_fingerprint } : {}),
+      ...(row.changed_fields.price ? { observation_sha256: profile.confirmedPricePolicy
+        ? sha256({ offer_id: row.offer_id, old_price: row.old_price, new_price: row.new_price, changed_fields: row.changed_fields, source_fingerprint: confirmation.first_mapped_fingerprint })
+        : prices.exclusions.find(item => item.offer_id === String(row.offer_id)).evidence_fingerprint } : {}),
     } };
   }) };
 }
@@ -353,7 +355,17 @@ function validateStandard(profile, context) {
     && stockChangeIds.length === report.stock_change_offer_ids.length,
   `${label} executable offer IDs drifted`);
 
-  if (profile.reviewType === "stock" || profile.stockOnlyCommercialChanges) {
+  if (profile.confirmedPricePolicy && profile.confirmationOnlyCommercialScope) {
+    const prices = diagnostic.price_confirmation_scope;
+    const confirmed = sortedIds((prices?.confirmed_observation_offer_ids || []).filter(id => executionIds.includes(id)));
+    invariant(stockChangeIds.length === 0 && verificationIds.length + confirmed.length === executableCount,
+      `${label} confirmed-price execution scope drifted`);
+    sameJson(sortedIds([...verificationIds, ...confirmed]), executionIds, `${label} confirmed-price offer IDs drifted`);
+    invariant(Number(report.classification?.VERIFY_NO_CHANGE || 0) === verificationIds.length
+      && Number(report.classification?.UPDATE_PRICE || 0) === confirmed.length
+      && Object.entries(report.classification || {}).every(([action, count]) => ["VERIFY_NO_CHANGE", "UPDATE_PRICE"].includes(action) || Number(count) === 0),
+    `${label} confirmed-price classification drifted`);
+  } else if (profile.reviewType === "stock" || profile.stockOnlyCommercialChanges) {
     invariant(stockChangeIds.length === 0, `${label} executable offer IDs drifted`);
     invariant(verificationIds.length === executableCount, `${label} verification offer IDs drifted`);
     sameJson(executionIds, verificationIds, `${label} executable and verified scopes differ`);
@@ -441,14 +453,19 @@ function validateWhey(profile, context) {
   sameJson(executionIds, artifactIds, `${label} executable artifacts drifted`);
   const reviewIds = sortedIds(report.review_rows.map((row) => row.offer_id));
   sameJson(reviewIds, sortedIds(run.classification.quarantined_rows.map((row) => row.offer_id)), `${label} quarantined review scope drifted`);
-  sameJson(reviewIds, sortedIds(run.discovery.missing_rows.map((row) => row.offer_id)), `${label} missing-source scope drifted`);
+  const missingIds = profile.confirmedPricePolicy
+    ? sortedIds(report.review_rows.filter(row => row.reason === "SOURCE_VARIANT_MISSING").map(row => row.offer_id)) : reviewIds;
+  sameJson(missingIds, sortedIds(run.discovery.missing_rows.map((row) => row.offer_id)), `${label} missing-source scope drifted`);
   invariant(executionIds.every((offerId) => !reviewIds.includes(offerId)), `${label} executable and review scopes overlap`);
   invariant(new Set([...executionIds, ...reviewIds]).size === profile.approvedMappingCount, `${label} approved scope is incomplete`);
   const actionCounts = {};
   for (const row of run.classification.rows) actionCounts[row.action] = (actionCounts[row.action] || 0) + 1;
   sameJson(actionCounts, report.classification || {}, `${label} classification counts drifted`);
-  const changedRows = normalizeMissingRows(report, baselineByOffer, label, invariant);
-  return { executableCount, executionIds, changedRows, reviewIds, codeCommit: run.head };
+  const changedRows = normalizeMissingRows(report, baselineByOffer, label, invariant,
+    profile.confirmedPricePolicy ? ["SOURCE_VARIANT_MISSING", ...Object.keys(profile.readOnlyReviewPolicies)] : undefined,
+    profile.readOnlyReviewPolicies);
+  return { executableCount, executionIds, changedRows, reviewIds, codeCommit: run.head,
+    ...(profile.confirmedPricePolicy ? { executableRows: run.classification.rows } : {}) };
 }
 
 function validateJons(profile, context) {
@@ -458,13 +475,17 @@ function validateJons(profile, context) {
   noWriteDiagnostic(diagnostic, label, invariant);
   const reviewIds = sortedIds(report.review_rows.map((row) => row.offer_id));
   const classifier = diagnostic.classifier_summary;
-  invariant(classifier?.scope?.reconciled === true && classifier.scope.reconciled_total === executableCount && classifier.scope.blocked_rows === 0, `${label} preflight classifier scope drifted`);
-  const executionIds = sortedIds(classifier.scope.scope_row_ids || []);
+  const aggregateIds = profile.confirmedPricePolicy
+    ? report.review_rows.filter(row => profile.classifierReviewReasons.includes(row.reason)).map(row => String(row.offer_id)) : [];
+  invariant(classifier?.scope?.reconciled === true && classifier.scope.reconciled_total === executableCount + aggregateIds.length && classifier.scope.blocked_rows === 0, `${label} preflight classifier scope drifted`);
+  const executionIds = sortedIds((classifier.scope.scope_row_ids || []).filter(id => !aggregateIds.includes(String(id))));
   invariant(executionIds.length === executableCount && new Set([...executionIds, ...reviewIds]).size === profile.approvedMappingCount, `${label} preflight classifier IDs drifted`);
   sameJson(sortedIds((classifier.quarantined_rows || []).map((row) => row.offer_id)), reviewIds, `${label} quarantined review scope drifted`);
   sameJson(classifier.action_counts || {}, report.classification || {}, `${label} preflight classifier actions drifted`);
   invariant(executionIds.every((offerId) => !reviewIds.includes(offerId)), `${label} executable offer IDs drifted`);
-  const changedRows = normalizeMissingRows(report, baselineByOffer, label, invariant);
+  const changedRows = normalizeMissingRows(report, baselineByOffer, label, invariant,
+    profile.confirmedPricePolicy ? ["SOURCE_VARIANT_MISSING", ...Object.keys(profile.readOnlyReviewPolicies)] : undefined,
+    profile.readOnlyReviewPolicies);
   return { executableCount, executionIds, changedRows, reviewIds };
 }
 
@@ -619,8 +640,55 @@ function matchesActiveReview(profile, row) {
         || (row.review_kind === "SOURCE_FAILURE" && row.operation_type === "SOURCE_MISSING"));
 }
 
+function validateConfirmedPriceEvidence(profile, context, validated) {
+  const { diagnostic, invariant, sameJson, sortedIds } = context;
+  const prices = diagnostic.price_confirmation_scope;
+  if (!prices) return;
+  const confirmation = diagnostic.aggregate_confirmation;
+  const hash = value => typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
+  invariant(prices.kind === "retailer-two-capture-price-confirmation-v3"
+    && prices.policy_fingerprint === profile.confirmedPricePolicy.policy_fingerprint
+    && confirmation?.result === "PASS" && hash(confirmation.first_mapped_fingerprint)
+    && confirmation.first_mapped_fingerprint === confirmation.second_mapped_fingerprint
+    && prices.first_mapped_fingerprint === confirmation.first_mapped_fingerprint
+    && prices.second_mapped_fingerprint === confirmation.second_mapped_fingerprint,
+  `${profile.retailer.name} ordinary price confirmation binding drifted`);
+  const observed = prices.confirmed_observation_offer_ids;
+  invariant(Array.isArray(observed) && observed.length > 0 && sortedIds(observed).length === observed.length
+    && Array.isArray(prices.exclusions), `${profile.retailer.name} ordinary price scope drifted`);
+  const changed = diagnostic.classifier_summary?.changed_rows
+    || validated.executableRows?.filter(row => row.action !== "VERIFY_NO_CHANGE") || [];
+  const priceIds = changed.filter(row => row.changed_fields.price).map(row => String(row.offer_id));
+  sameJson(sortedIds(prices.executable_price_offer_ids), sortedIds(priceIds), `${profile.retailer.name} ordinary executable price scope drifted`);
+  sameJson(sortedIds(prices.quarantined_offer_ids), validated.reviewIds, `${profile.retailer.name} ordinary review scope drifted`);
+  invariant(observed.every(id => validated.executionIds.includes(id)
+    ? changed.some(row => String(row.offer_id) === id && row.action === "UPDATE_PRICE" && row.changed_fields.stock === false && row.changed_fields.url === false)
+    : prices.exclusions.some(row => row.offer_id === id && validated.reviewIds.includes(id) && hash(row.evidence_fingerprint))),
+  `${profile.retailer.name} ordinary price observation escaped its partition`);
+}
+
 function profile(values) {
+  const ordinary = confirmedPricePolicyFor(values.retailer);
+  if (ordinary) {
+    const sourceMissing = values.reviewType === "source-missing";
+    values = { ...values, confirmedPricePolicy: ordinary,
+      confirmationOnlyCommercialScope: values.reviewType === "stock" || values.stockOnlyCommercialChanges === true,
+      reviewType: ["source-missing", "stock"].includes(values.reviewType) ? "mixed" : values.reviewType,
+      classifierCoverage: "mixed-partition",
+      manualReviewOnly: values.manualReviewOnly || sourceMissing,
+      classifierReviewReasons: [...new Set([...(values.classifierReviewReasons || []), "MASS_PRICE", "MASS_CHANGE", "MASS_OOS"])],
+      readOnlyReviewPolicies: Object.freeze({
+        HARD_PRICE_ANOMALY: SOURCE_REVIEW_POLICIES.HARD_PRICE_ANOMALY,
+        SHIPPING_POLICY_DRIFT: SOURCE_REVIEW_POLICIES.SHIPPING_POLICY_DRIFT,
+        MASS_PRICE: SOURCE_REVIEW_POLICIES.MASS_PRICE, MASS_CHANGE: SOURCE_REVIEW_POLICIES.MASS_CHANGE,
+        CANONICAL_IDENTITY_CONFLICT: SOURCE_REVIEW_POLICIES.CANONICAL_IDENTITY_CONFLICT,
+        ...(sourceMissing ? { MASS_OOS: SOURCE_REVIEW_POLICIES.MASS_CHANGE } : {}),
+        ...values.readOnlyReviewPolicies,
+      }),
+    };
+  }
   const publicationMode = values.publicationMode || "AUTOMATIC";
+  const validate = values.validate || validateStandard;
   if (!["AUTOMATIC", "OWNER_AUTHORIZED_ARTIFACT_ONLY"].includes(publicationMode)) throw new Error("Invalid publication mode");
   return Object.freeze({
     ...values,
@@ -632,7 +700,11 @@ function profile(values) {
     sourceFingerprint: values.sourceFingerprint || ((report) => report.source?.fingerprint),
     captureTimestamp: values.captureTimestamp || ((source) => source.diagnostic.timestamp),
     validateCapture: values.validateCapture || validateStandardCapture,
-    validate: values.validate || validateStandard,
+    validate: ordinary ? (profile, context) => {
+      const result = validate(profile, context);
+      validateConfirmedPriceEvidence(profile, context, result);
+      return result;
+    } : validate,
     validateChangedRows: values.validateChangedRows || validateStandardChangedRows,
     reviewCard: values.reviewCard || function card(beforeState, changed) { return reviewCard(this, beforeState, changed); },
     matchesActiveReview: values.matchesActiveReview || function activeReview(row) { return matchesActiveReview(this, row); },
