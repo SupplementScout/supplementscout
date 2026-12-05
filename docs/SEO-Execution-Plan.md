@@ -1,6 +1,38 @@
 # SupplementScout SEO Execution Plan
 
-**5 December 2026 Organic Growth audit — one existing whey-route Draft only:**
+**5 December 2026 PR597 production release — LIVE VERIFIED:**
+The owner's later approval authorizes the exact reviewed HEAD, squash merge,
+automatic Production and this evidence-only closeout, superseding the earlier
+Draft-only boundary below. Approved `2f7b181cae0bd9ecb9dc2cb6d722b11f51246702`
+merged as `720077f724b80921d6c7c0bfbc9698b273b6673f`; both trees are
+`b196a6a596bb13e2e03a249d242f5dfdf84c7353`. PR/main Quality Gate and Guardian,
+GitGuardian and Vercel pass. Production `dpl_4neqn8vn9dU9xwiLgHPyCPvKW4LU`
+is READY at `2026-12-05T16:22:10.154Z`, for the exact main SHA and custom domains.
+Public asset URLs/bootstrap expose that deployment ID as the public build marker.
+
+Independent public GET/Chrome checks pass all15 routes, including the six
+Experiment01 pages and six representative protected surfaces. All107 whey cards
+retain their facts/prices/ranking, metadata and canonical ItemList schema.
+Current source verifies4567, Double Rich Chocolate465g, offer4564, GBP32 plus
+GBP0 delivery, checked4December17:06UTC. The destination visibly distinguishes
+465g from the canonical2.27kg name. Its existing pack-mismatch schema guard
+continues to omit Product/Offer and preserve BreadcrumbList; no claim is added.
+All36 linked active variants match their product slugs. Four-width public QA,
+keyboard/focus, Quick decision product/save/compare, filters and sorting pass.
+Public warm median233.77->256.40ms passes the unchanged450.66ms guard; JS/CSS
+sizes are unchanged. Two generated asset hashes differ only in the expected
+deployment ID. Existing query/cache/read contracts remain unchanged; production
+per-request DB read counts are not exposed. [Live evidence and screenshots](rollouts/organic-growth-whey-continuation-2026-12-05.json).
+
+First complete reporting dates are6–12December and6December–2January, assessed
+only after settlement using the existing reporting definitions. Landing-to-
+retailer attribution, transactions/commissions and field CWV remain UNKNOWN.
+No schedule/submission, retailer job, data write, protected-clock change or next
+sprint. Frozen SEO20 remains the binding task. The minimal documentation closeout
+uses the established exact-parent ordinary fast-forward procedure; final main,
+CI, automatic deployment and public recheck are recorded on PR597.
+
+**Historical 5 December 2026 Organic Growth audit — Draft preparation:**
 Owner authorizes read-only investigation and one buyer-useful Draft, with no merge
 or production release. Verified main is `6d796a134ea66fc434a216179b87dfeb212ab36d`.
 The existing authenticated report confirms final GSC through3December: the latest

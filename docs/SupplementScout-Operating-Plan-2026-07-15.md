@@ -1,6 +1,28 @@
 # SupplementScout Operating Plan
 
-**5 December 2026 Organic Growth audit — one existing whey-route Draft only:**
+**5 December 2026 PR597 production release — LIVE VERIFIED:**
+The owner's subsequent release approval supersedes the earlier Draft-only scope.
+Exact reviewed HEAD `2f7b181cae0bd9ecb9dc2cb6d722b11f51246702` squash merged as
+`720077f724b80921d6c7c0bfbc9698b273b6673f`, with identical approved tree.
+PR/main gates pass; automatic Production `dpl_4neqn8vn9dU9xwiLgHPyCPvKW4LU`
+is READY at `2026-12-05T16:22:10.154Z` for that main SHA and the custom domains.
+Public verification confirms exact4567/Double Rich Chocolate465g/offer4564,
+GBP32 delivered, and clear selected-pack wording despite the2.27kg canonical name.
+All107 whey cards retain their facts/prices/ranking;36 linked active variants
+match their products. Metadata/schema,15 public routes, four-width QA, keyboard,
+filters, sorting and unchanged performance/read contracts pass. The existing
+pack-mismatch Product-schema exclusion remains unchanged. [Evidence](rollouts/organic-growth-whey-continuation-2026-12-05.json)
+includes public deployment markers and screenshots. Final documentation-only
+closeout SHA, main CI, automatic Production and public recheck belong on PR597,
+using the existing exact-parent ordinary fast-forward release process.
+Publication starts the complete settled reporting dates6–12December and
+6December–2January; no analytics schedule is changed. SEO20 stays frozen/binding,
+Experiment01 remains protected through29December, and all retailer/Gladiator/
+Review Queue/IndexNow/PhaseA/B/Stage3 boundaries remain unchanged. Zero business
+data writes, tracked retailer GETs or Google submissions. This release is closed;
+no next implementation or SEO task ID is authorized.
+
+**Historical 5 December 2026 Organic Growth audit — Draft preparation:**
 Verified main `6d796a134ea66fc434a216179b87dfeb212ab36d`; owner permits the read-only
 audit and one useful Draft, without merge/deployment or production data writes.
 The selected `/whey-protein` continuation keeps its verified best-offer variant

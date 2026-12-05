@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-05",
-  "status": "CODE_COMPLETE_DRAFT_ONLY",
-  "authority": "Owner authorises complete read-only growth audit and one narrowly scoped buyer-value Draft. No merge or deployment.",
+  "status": "LIVE_VERIFIED",
+  "authority": "Owner explicitly approved exact PR597 HEAD, protected squash merge, automatic Vercel Production, public verification and the necessary documentation-only closeout. The earlier Draft-only boundary is historical. No business-data writes or next implementation.",
   "baseMain": "6d796a134ea66fc434a216179b87dfeb212ab36d",
   "branch": "feat/whey-exact-variant-continuation-20261205",
   "route": "/whey-protein",
@@ -513,11 +513,32 @@
         "full-final.log": "2043d5cde16860eb4f03d580ff31f9c8cecae4603b5f08d0bd2503a950f6e9ab"
       }
     },
-    "ci": "Exact HEAD checks recorded on the Draft PR; no production verification claimed"
+    "ci": {
+      "approvedHead": "2f7b181cae0bd9ecb9dc2cb6d722b11f51246702",
+      "pr": {
+        "qualityGate": 47539595856,
+        "guardian": 47539595917,
+        "gitGuardian": "SUCCESS"
+      },
+      "releaseMain": {
+        "sha": "720077f724b80921d6c7c0bfbc9698b273b6673f",
+        "qualityGate": 47541558751,
+        "guardian": 47541558781,
+        "vercel": "SUCCESS",
+        "result": "PASS"
+      },
+      "integration": "SKIPPED by existing PR/main workflow; no DB or runtime change requires Docker tests",
+      "closeout": "Final exact-parent documentation commit, its main CI/deployment and public recheck are recorded on PR597."
+    }
   },
   "measurement": {
-    "publication": "NOT AUTHORISED / NOT PUBLISHED",
-    "start": "Record actual future approved publication UTC before starting seven/28-complete-day windows",
+    "publication": {
+      "sha": "720077f724b80921d6c7c0bfbc9698b273b6673f",
+      "at": "2026-12-05T16:22:10.154Z",
+      "firstPublicVerifiedAt": "2026-12-05T16:23:39.627Z",
+      "source": "Vercel Production READY plus verified custom-domain alias and independent public readback"
+    },
+    "start": "First complete reporting dates6–12December2026 (7days) and6December2026–2January2027 (28days), assessed only after settlement using existing property/date definitions. No new schedule or reporting workflow.",
     "primary": "Absolute exact /whey-protein GSC clicks; impressions, returned queries and positions as context",
     "secondary": "Existing retailer_offer_click only where current source/landing attribution supports it",
     "targets": "300 then1000 organic clicks per complete28days; targets, not forecasts",
@@ -535,9 +556,293 @@
     "analyticsScheduleChanges": 0,
     "productIdentityChanges": 0,
     "protectedProductPageChanges": 0,
-    "mergeOrDeploymentAuthorised": false,
+    "mergeOrDeploymentAuthorised": true,
     "branchDeploymentsDisabled": true,
     "rawAnalyticsCommitted": false
   },
-  "localEvidence": "Ignored tmp/growth-audit/ contains retained private reports, actual GET/HEAD captures, responsive screenshots and full Polish report; not shipped."
+  "localEvidence": "Ignored tmp/growth-audit/ contains retained private reports, actual GET/HEAD captures, responsive screenshots and full Polish report; not shipped.",
+  "release": {
+    "approvedHead": "2f7b181cae0bd9ecb9dc2cb6d722b11f51246702",
+    "squashSHA": "720077f724b80921d6c7c0bfbc9698b273b6673f",
+    "squashAt": "2026-12-05T16:21:35Z",
+    "approvedTree": "b196a6a596bb13e2e03a249d242f5dfdf84c7353",
+    "squashTree": "b196a6a596bb13e2e03a249d242f5dfdf84c7353",
+    "treeParity": true,
+    "preflight": {
+      "main": "6d796a134ea66fc434a216179b87dfeb212ab36d",
+      "branchProtectionConfigured": false,
+      "activeRules": [],
+      "normalMerge": true,
+      "bypass": false,
+      "unresolvedReviewThreads": 0,
+      "parallelScopePRs": 0
+    },
+    "deployment": {
+      "id": "dpl_4neqn8vn9dU9xwiLgHPyCPvKW4LU",
+      "projectId": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c",
+      "project": "supplementscout",
+      "repository": "SupplementScout/supplementscout",
+      "ref": "main",
+      "sha": "720077f724b80921d6c7c0bfbc9698b273b6673f",
+      "target": "production",
+      "source": "git",
+      "state": "READY",
+      "createdAt": "2026-12-05T16:21:38.439Z",
+      "readyAt": "2026-12-05T16:22:10.154Z",
+      "aliases": [
+        "www.supplementscout.co.uk",
+        "supplementscout.vercel.app",
+        "supplementscout.co.uk"
+      ],
+      "publicBuildIdentifier": "dpl_4neqn8vn9dU9xwiLgHPyCPvKW4LU",
+      "publicBuildEvidence": "Exact deployment ID embedded in public asset URLs, bootstrap data-deployment-id and CSS font URLs. No older deployment marker remains in the new page."
+    },
+    "publicVerification": {
+      "at": "2026-12-05T16:27:36.700Z",
+      "route": "/whey-protein",
+      "httpRoutes": [
+        {
+          "route": "/whey-protein",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=4567",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/creatine",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/whey-isolate",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/vegan-protein",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/deals",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/brands/per4m",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/compare",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/product/cnp-loaded-eaa-300g",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/product/cnp-creatine-monohydrate-250g",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/product/applied-nutrition-critical-mass-lean-mass-gainz-24kg",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/product/applied-nutrition-bcaa-amino-hydrate-450g",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/product/per4m-creatine-sherbet-310g",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/product/gym-high-mass-gainer-2100g",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        },
+        {
+          "route": "/sitemap.xml",
+          "status": 200,
+          "metadataAndSchema": "identical"
+        }
+      ],
+      "renderedCards": 107,
+      "displayedFactsPricesRanking": "identical",
+      "onlyVariantNavigationChanged": true,
+      "activeVariantOwnership": {
+        "variants": 36,
+        "products": 36,
+        "uniqueURLsIncludingSaveAnchors": 39,
+        "method": "Two complete bounded read-only GETs; each variant active and bound to its product slug"
+      },
+      "selectedProduct": {
+        "variant": 4567,
+        "pack": "Double Rich Chocolate465g",
+        "currentDeliveredGBP": 32,
+        "shippingGBP": 0,
+        "offerId": 4564,
+        "checkedAt": "2026-12-04T17:06:20.169+00:00",
+        "retailer": "Holland & Barrett",
+        "destination": "https://prf.hn/click/camref:1101l6ynVX/creativeref:1011l138009/destination:https%3A%2F%2Fwww.hollandandbarrett.com%2Fshop%2Fproduct%2Foptimum-nutrition-gold-standard-100-whey-powder-chocolate-60076739",
+        "outboundGETs": 0,
+        "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg"
+      },
+      "schema": "CollectionPage, ItemList canonical URLs and BreadcrumbList unchanged. Selected465g PDP retains the existing pack-mismatch fail-closed Product/Offer exclusion; only BreadcrumbList is emitted, identically before/after.",
+      "safeHEAD": "/go/4564 HEAD returns204 and noindex without database reads or click insertion; no tracked GET or retailer request",
+      "screenshots": [
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-1440.png",
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-768.png",
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-390.png",
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-320.png",
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-selected-465g.png"
+      ],
+      "responsive": {
+        "widths": [
+          1440,
+          768,
+          390,
+          320
+        ],
+        "documentOverflow": false,
+        "clippedCards": false,
+        "runtimeExceptions": 0,
+        "http5xx": 0,
+        "lcpMs": [
+          1120,
+          504,
+          420,
+          524
+        ],
+        "cls": [
+          0.0008476454806607162,
+          0,
+          0,
+          0
+        ],
+        "keyboard": {
+          "tag": "A",
+          "href": "/compare?left=771",
+          "visible": true,
+          "focusVisible": true,
+          "outlineStyle": "auto",
+          "outlineWidth": "1px"
+        },
+        "filters": {
+          "dialog": true,
+          "overflow": false
+        },
+        "sort": {
+          "url": "https://www.supplementscout.co.uk/whey-protein?sort=delivered_total",
+          "select": "delivered_total",
+          "robots": "noindex, follow",
+          "canonical": "https://www.supplementscout.co.uk/whey-protein",
+          "h1": "Compare Whey Protein Prices UK"
+        }
+      },
+      "performance": {
+        "warmMsBefore": 233.77490000000034,
+        "warmMsAfter": 256.39990000000034,
+        "unchangedGuard": 450.6623500000005,
+        "jsBytesBefore": 674080,
+        "jsBytesAfter": 674080,
+        "cssBytesBefore": 82539,
+        "cssBytesAfter": 82539,
+        "rawAssetHashChanges": 2,
+        "onlyAssetChange": "Exact expected Vercel deployment ID in generated bootstrap and font URLs; both assets are otherwise byte-identical after replacing only that ID.",
+        "htmlBytesBefore": 603711,
+        "htmlBytesAfter": 606631,
+        "HTMLDelta": 2920
+      },
+      "readContracts": {
+        "sourceQueriesChanged": false,
+        "localColdBefore": 2,
+        "localColdAfter": 0,
+        "localWarmBefore": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "localWarmAfter": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "note": "Exact released tree preserves existing loader/cache. Local instrumented evidence retained from approved HEAD; per-request production DB count is not exposed and is UNKNOWN."
+      },
+      "analytics": "Existing modules and event contracts unchanged; nonessential consent rejected and analytics/redirect requests blocked during browser QA",
+      "protected": "All six Experiment01 URLs and /creatine,/whey-isolate,/vegan-protein,/deals,/brands/per4m,/compare pass HTTP/metadata/schema parity; no source code changes to them",
+      "screenshotHashes": {
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-1440.png": "9bebf2e30ed9c275f9320cc9a12f1e3deba5857308d945c6757dd4bc7c501693",
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-320.png": "cba52e97314b9189f4127b89ff7faff3164f299b2d7ba0ef69c55b7133eb36dc",
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-390.png": "4468e09cbe5d10c72ca6b1ad50ceab3b2d83be2609ca13349ae175ca805fb881",
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-768.png": "ce23cdf47a6bc11c48d184c75113afba61ef6ca7607d5a2097e99155acca5759",
+        "docs/rollouts/organic-growth-whey-continuation-2026-12-05/production-selected-465g.png": "9e4a3e39a46636dfb461f4b69518b8ec749e1c9b208abfa2b2646b4c76c53df5"
+      }
+    },
+    "closeout": {
+      "scope": "Only the existing evidence file, two existing operating checkpoints, five public QA screenshots and their binary Git attributes.",
+      "expectedParent": "720077f724b80921d6c7c0bfbc9698b273b6673f",
+      "procedure": "Existing exact-parent ordinary fast-forward; fresh protection/rules/main checks and local commit gates, then automatic main CI/deployment and public recheck. No extra PR, force or bypass.",
+      "finalEvidence": "PR597 description carries final closeout SHA, main CI and final automatic deployment/public verification.",
+      "localValidation": {
+        "quick": {
+          "tests": 1623,
+          "pass": 1620,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "full": {
+          "tests": 4651,
+          "pass": 4648,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "TypeScript": "PASS",
+        "ESLint": "PASS;5 existing warnings",
+        "productionBuild": "PASS",
+        "migrationBaseline": "PASS",
+        "projectGuardian": "PASS before/after evidence changes",
+        "inventory": "377 unchanged",
+        "runtimeFilesChanged": 0,
+        "logHashes": {
+          "release-closeout-quick.log": "ae8f5d21ce5ee919811ff0994882fc4329a9e9a4f40b04fde22b06ad8275ce96",
+          "release-closeout-full.log": "bde884d528e702df2be73c44dd7a14236e5a9b6cdf433b4f48f8f01a33048093"
+        }
+      }
+    },
+    "productionBusinessWrites": 0,
+    "trackedRetailerGETs": 0,
+    "googleSubmissions": 0,
+    "retailerDispatches": 0,
+    "nextImplementationAuthorised": false,
+    "privateEvidenceHashes": {
+      "before-public.json": "27d5bf0b00b65bfea981dccadbce63fdc4b133a2bd8807789ebff3f70d65f119",
+      "after-public.json": "d060388e3e6858e8ddc730b176e9a41c0b476ad40b305ee0ac346fe5c6dd0e51",
+      "after-browser.json": "c2fd31d60b0e1f1bb803f2caa784e55ef2088de9cda1bdbff4eb407b38b56c46",
+      "after-source.json": "d592d952f847ab4059b8e1f37330698728f5031aafe32a1753b21442013689e9",
+      "after-ownership.json": "11820fa1f70dad150c49e5571f0a6d5116ada22773a95eb117a10d75316098a3",
+      "after-parity.json": "57fe9878b3bec66bebe2f37c976bc75ebf188137e73fa87f24dfef7c65fa824e",
+      "asset-differences.json": "0278bc79d0e678f556e196efe9c5ebbfc0e8a9e20ccc48f03f1150a09f60d2f7",
+      "safe-head.json": "640e1749ff8e8dc7292f16f3a435c313a452ea5252d62a253b3e3832f3155331"
+    }
+  }
 }
