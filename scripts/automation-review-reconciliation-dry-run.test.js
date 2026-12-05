@@ -2213,7 +2213,8 @@ test("shared retailer workflow publishes all registered profiles through one gen
   assert.match(gladiatorPublication, /inputs\.operation == 'review-only'/);
   assert.match(gladiatorPublication, /inputs\.retailer == 'gladiator-nutrition'/);
   assert.match(gladiatorPublication, /github\.event_name == 'schedule'[\s\S]*github\.event\.schedule == '17 8 \* \* \*'/);
-  assert.doesNotMatch(gladiatorPublication, /inputs\.operation == 'dry-run'|inputs\.operation == 'apply'/);
+  assert.doesNotMatch(gladiatorPublication, /inputs\.operation == 'dry-run'/);
+  assert.match(gladiatorPublication, /inputs\.operation == 'apply'/);
   const source = fs.readFileSync(path.join(process.cwd(), "scripts/shared-retailer-automation-review-source.js"), "utf8");
   assert.match(source, /buildPublicationRpcRequest/);
   assert.doesNotMatch(source, /publish_automation_review_queue_changes/);
