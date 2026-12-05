@@ -1,0 +1,1428 @@
+{
+  "schemaVersion": 1,
+  "sourceArchiveSHA256": "37d195bfe3eef590803d38b008c40aa8215e9474b3e2d4ab28c544f7876ccf6f",
+  "sourceSnapshotSHA256": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981",
+  "method": "From the unchanged 5 December 2026 archive only: combine retailer IDs 1 (GYM HIGH) and 3 (Whey Okay); retain the lowest eligible delivered total per exact variant (offer ID breaks ties); retain other storefronts separately without an ownership audit; require at least two comparison groups. Monetary values are pence. Quantiles interpolate at (n-1)*q.",
+  "relationshipCounts": {
+    "groups": 50,
+    "observations": 110,
+    "withRelated": 42,
+    "withBoth": 10,
+    "onlyRelated": 6
+  },
+  "summary": {
+    "groups": 44,
+    "products": 19,
+    "brands": 10,
+    "comparisonGroupObservations": 94,
+    "medianDifferencePence": 489,
+    "medianPercentageDifference": 19.93327773144287,
+    "q1Pence": 151,
+    "q3Pence": 686.5,
+    "minimumPence": 0,
+    "maximumPence": 1000,
+    "atLeast5GBP": 22,
+    "atLeast10Percent": 31,
+    "both5GBPAnd10Percent": 22,
+    "zeroDifference": 2,
+    "distribution": [
+      {
+        "label": "£0",
+        "count": 2
+      },
+      {
+        "label": "£0.01–£1.99",
+        "count": 11
+      },
+      {
+        "label": "£2–£4.99",
+        "count": 9
+      },
+      {
+        "label": "£5–£9.99",
+        "count": 20
+      },
+      {
+        "label": "£10+",
+        "count": 2
+      }
+    ]
+  },
+  "sensitivity": {
+    "oneVariantPerProductLowestVariantId": {
+      "groups": 19,
+      "products": 19,
+      "brands": 10,
+      "comparisonGroupObservations": 40,
+      "medianDifferencePence": 373,
+      "medianPercentageDifference": 17.72673733804476,
+      "q1Pence": 141,
+      "q3Pence": 607,
+      "minimumPence": 0,
+      "maximumPence": 900,
+      "atLeast5GBP": 8,
+      "atLeast10Percent": 12,
+      "both5GBPAnd10Percent": 8,
+      "zeroDifference": 2,
+      "distribution": [
+        {
+          "label": "£0",
+          "count": 2
+        },
+        {
+          "label": "£0.01–£1.99",
+          "count": 5
+        },
+        {
+          "label": "£2–£4.99",
+          "count": 4
+        },
+        {
+          "label": "£5–£9.99",
+          "count": 8
+        },
+        {
+          "label": "£10+",
+          "count": 0
+        }
+      ]
+    },
+    "checkLagAtMost6Hours": {
+      "groups": 44,
+      "products": 19,
+      "brands": 10,
+      "comparisonGroupObservations": 94,
+      "medianDifferencePence": 489,
+      "medianPercentageDifference": 19.93327773144287,
+      "q1Pence": 151,
+      "q3Pence": 686.5,
+      "minimumPence": 0,
+      "maximumPence": 1000,
+      "atLeast5GBP": 22,
+      "atLeast10Percent": 31,
+      "both5GBPAnd10Percent": 22,
+      "zeroDifference": 2,
+      "distribution": [
+        {
+          "label": "£0",
+          "count": 2
+        },
+        {
+          "label": "£0.01–£1.99",
+          "count": 11
+        },
+        {
+          "label": "£2–£4.99",
+          "count": 9
+        },
+        {
+          "label": "£5–£9.99",
+          "count": 20
+        },
+        {
+          "label": "£10+",
+          "count": 2
+        }
+      ]
+    },
+    "checkLagAtMost1Hour": {
+      "groups": 7,
+      "products": 4,
+      "brands": 3,
+      "comparisonGroupObservations": 14,
+      "medianDifferencePence": 151,
+      "medianPercentageDifference": 4.4437904649794,
+      "q1Pence": 75.5,
+      "q3Pence": 475.5,
+      "minimumPence": 0,
+      "maximumPence": 800,
+      "atLeast5GBP": 2,
+      "atLeast10Percent": 2,
+      "both5GBPAnd10Percent": 2,
+      "zeroDifference": 2,
+      "distribution": [
+        {
+          "label": "£0",
+          "count": 2
+        },
+        {
+          "label": "£0.01–£1.99",
+          "count": 3
+        },
+        {
+          "label": "£2–£4.99",
+          "count": 0
+        },
+        {
+          "label": "£5–£9.99",
+          "count": 2
+        },
+        {
+          "label": "£10+",
+          "count": 0
+        }
+      ]
+    }
+  },
+  "excludedGroupKeys": [
+    "367:1044",
+    "390:1064",
+    "403:1046",
+    "411:1047",
+    "367:1833",
+    "390:1836"
+  ],
+  "oneVariantPerProductGroupKeys": [
+    "407:2015",
+    "510:999",
+    "367:1834",
+    "403:956",
+    "71:1624",
+    "70:1623",
+    "942:1559",
+    "885:1421",
+    "849:1272",
+    "528:977",
+    "745:822",
+    "253:785",
+    "231:783",
+    "19:764",
+    "481:760",
+    "37:739",
+    "80:729",
+    "36:718",
+    "17:715"
+  ],
+  "groups": [
+    {
+      "groupKey": "403:956",
+      "productId": "403",
+      "variantId": "956",
+      "brand": "GYM HIGH",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1548",
+          "deliveredPence": 3549,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:9",
+          "retainedRetailerId": "9",
+          "offerId": "951",
+          "deliveredPence": 3398,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00"
+        }
+      ],
+      "lowestPence": 3398,
+      "highestPence": 3549,
+      "differencePence": 151,
+      "percentageDifference": 4.4437904649794,
+      "checkLagHours": 0.4850586111111111
+    },
+    {
+      "groupKey": "17:715",
+      "productId": "17",
+      "variantId": "715",
+      "brand": "Optimum Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "21",
+          "deliveredPence": 2556,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "783",
+          "deliveredPence": 2598,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2556,
+      "highestPence": 2598,
+      "differencePence": 42,
+      "percentageDifference": 1.643192488262911,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "36:721",
+      "productId": "36",
+      "variantId": "721",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "40",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:11",
+          "retainedRetailerId": "11",
+          "offerId": "2046",
+          "deliveredPence": 2799,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "777",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "37:739",
+      "productId": "37",
+      "variantId": "739",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "41",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:11",
+          "retainedRetailerId": "11",
+          "offerId": "1990",
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "796",
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2198,
+      "highestPence": 2998,
+      "differencePence": 800,
+      "percentageDifference": 36.39672429481347,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "231:783",
+      "productId": "231",
+      "variantId": "783",
+      "brand": "Optimum Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "235",
+          "deliveredPence": 2771,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "834",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 2771,
+      "differencePence": 373,
+      "percentageDifference": 15.55462885738115,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "510:999",
+      "productId": "510",
+      "variantId": "999",
+      "brand": "GYM HIGH",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "1",
+          "offerId": "538",
+          "deliveredPence": 3698,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00"
+        },
+        {
+          "key": "storefront:9",
+          "retainedRetailerId": "9",
+          "offerId": "990",
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00"
+        }
+      ],
+      "lowestPence": 2998,
+      "highestPence": 3698,
+      "differencePence": 700,
+      "percentageDifference": 23.34889926617745,
+      "checkLagHours": 2.0215355555555554
+    },
+    {
+      "groupKey": "36:718",
+      "productId": "36",
+      "variantId": "718",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1519",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:11",
+          "retainedRetailerId": "11",
+          "offerId": "2047",
+          "deliveredPence": 2799,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "774",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "36:719",
+      "productId": "36",
+      "variantId": "719",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1521",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "775",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "36:722",
+      "productId": "36",
+      "variantId": "722",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1520",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "778",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "36:725",
+      "productId": "36",
+      "variantId": "725",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1522",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "781",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "17:716",
+      "productId": "17",
+      "variantId": "716",
+      "brand": "Optimum Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1513",
+          "deliveredPence": 2556,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "784",
+          "deliveredPence": 2598,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2556,
+      "highestPence": 2598,
+      "differencePence": 42,
+      "percentageDifference": 1.643192488262911,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "17:717",
+      "productId": "17",
+      "variantId": "717",
+      "brand": "Optimum Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1514",
+          "deliveredPence": 2556,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "785",
+          "deliveredPence": 2598,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2556,
+      "highestPence": 2598,
+      "differencePence": 42,
+      "percentageDifference": 1.643192488262911,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "80:729",
+      "productId": "80",
+      "variantId": "729",
+      "brand": "Optimum Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1528",
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "786",
+          "deliveredPence": 2698,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2198,
+      "highestPence": 2698,
+      "differencePence": 500,
+      "percentageDifference": 22.747952684258415,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "80:730",
+      "productId": "80",
+      "variantId": "730",
+      "brand": "Optimum Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1529",
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "787",
+          "deliveredPence": 2698,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2198,
+      "highestPence": 2698,
+      "differencePence": 500,
+      "percentageDifference": 22.747952684258415,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "481:760",
+      "productId": "481",
+      "variantId": "760",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1549",
+          "deliveredPence": 4180,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "792",
+          "deliveredPence": 3498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 3498,
+      "highestPence": 4180,
+      "differencePence": 682,
+      "percentageDifference": 19.49685534591195,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "481:762",
+      "productId": "481",
+      "variantId": "762",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "storefront:15",
+          "retainedRetailerId": "15",
+          "offerId": "4256",
+          "deliveredPence": 4498,
+          "checkedAt": "2026-12-05T14:40:15.368+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "794",
+          "deliveredPence": 3498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 3498,
+      "highestPence": 4498,
+      "differencePence": 1000,
+      "percentageDifference": 28.58776443682104,
+      "checkLagHours": 1.2964741666666666
+    },
+    {
+      "groupKey": "481:763",
+      "productId": "481",
+      "variantId": "763",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1550",
+          "deliveredPence": 4180,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:15",
+          "retainedRetailerId": "15",
+          "offerId": "4253",
+          "deliveredPence": 4498,
+          "checkedAt": "2026-12-05T14:40:15.368+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "795",
+          "deliveredPence": 3498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 3498,
+      "highestPence": 4498,
+      "differencePence": 1000,
+      "percentageDifference": 28.58776443682104,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "37:740",
+      "productId": "37",
+      "variantId": "740",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1523",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:11",
+          "retainedRetailerId": "11",
+          "offerId": "1989",
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "797",
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2198,
+      "highestPence": 2998,
+      "differencePence": 800,
+      "percentageDifference": 36.39672429481347,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "37:742",
+      "productId": "37",
+      "variantId": "742",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1524",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "799",
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2198,
+      "highestPence": 2876,
+      "differencePence": 678,
+      "percentageDifference": 30.846223839854414,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "37:743",
+      "productId": "37",
+      "variantId": "743",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1525",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "800",
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2198,
+      "highestPence": 2876,
+      "differencePence": 678,
+      "percentageDifference": 30.846223839854414,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "37:744",
+      "productId": "37",
+      "variantId": "744",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1526",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "801",
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2198,
+      "highestPence": 2876,
+      "differencePence": 678,
+      "percentageDifference": 30.846223839854414,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "37:745",
+      "productId": "37",
+      "variantId": "745",
+      "brand": "Applied Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1527",
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:11",
+          "retainedRetailerId": "11",
+          "offerId": "1987",
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "802",
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2198,
+      "highestPence": 2998,
+      "differencePence": 800,
+      "percentageDifference": 36.39672429481347,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "19:764",
+      "productId": "19",
+      "variantId": "764",
+      "brand": "Dorian Yates",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1515",
+          "deliveredPence": 3030,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "827",
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2498,
+      "highestPence": 3030,
+      "differencePence": 532,
+      "percentageDifference": 21.297037630104082,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "19:765",
+      "productId": "19",
+      "variantId": "765",
+      "brand": "Dorian Yates",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1516",
+          "deliveredPence": 3030,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "828",
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2498,
+      "highestPence": 3030,
+      "differencePence": 532,
+      "percentageDifference": 21.297037630104082,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "19:766",
+      "productId": "19",
+      "variantId": "766",
+      "brand": "Dorian Yates",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1517",
+          "deliveredPence": 3030,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "829",
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2498,
+      "highestPence": 3030,
+      "differencePence": 532,
+      "percentageDifference": 21.297037630104082,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "19:768",
+      "productId": "19",
+      "variantId": "768",
+      "brand": "Dorian Yates",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1518",
+          "deliveredPence": 3030,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "831",
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2498,
+      "highestPence": 3030,
+      "differencePence": 532,
+      "percentageDifference": 21.297037630104082,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "253:785",
+      "productId": "253",
+      "variantId": "785",
+      "brand": "Optimum Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1540",
+          "deliveredPence": 2898,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "836",
+          "deliveredPence": 3198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2898,
+      "highestPence": 3198,
+      "differencePence": 300,
+      "percentageDifference": 10.351966873706004,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "253:786",
+      "productId": "253",
+      "variantId": "786",
+      "brand": "Optimum Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1541",
+          "deliveredPence": 2898,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "837",
+          "deliveredPence": 3198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2898,
+      "highestPence": 3198,
+      "differencePence": 300,
+      "percentageDifference": 10.351966873706004,
+      "checkLagHours": 5.204853055555556
+    },
+    {
+      "groupKey": "745:822",
+      "productId": "745",
+      "variantId": "822",
+      "brand": "CNP",
+      "comparisonGroups": [
+        {
+          "key": "storefront:10",
+          "retainedRetailerId": "10",
+          "offerId": "1021",
+          "deliveredPence": 2048,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "874",
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2048,
+      "highestPence": 2198,
+      "differencePence": 150,
+      "percentageDifference": 7.32421875,
+      "checkLagHours": 2.1051011111111113
+    },
+    {
+      "groupKey": "528:977",
+      "productId": "528",
+      "variantId": "977",
+      "brand": "Nutrend",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1805",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:9",
+          "retainedRetailerId": "9",
+          "offerId": "946",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 2398,
+      "differencePence": 0,
+      "percentageDifference": 0,
+      "checkLagHours": 0.4850586111111111
+    },
+    {
+      "groupKey": "510:1000",
+      "productId": "510",
+      "variantId": "1000",
+      "brand": "GYM HIGH",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "1",
+          "offerId": "2493",
+          "deliveredPence": 3698,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00"
+        },
+        {
+          "key": "storefront:9",
+          "retainedRetailerId": "9",
+          "offerId": "991",
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00"
+        }
+      ],
+      "lowestPence": 2998,
+      "highestPence": 3698,
+      "differencePence": 700,
+      "percentageDifference": 23.34889926617745,
+      "checkLagHours": 2.0215355555555554
+    },
+    {
+      "groupKey": "407:2015",
+      "productId": "407",
+      "variantId": "2015",
+      "brand": "CNP",
+      "comparisonGroups": [
+        {
+          "key": "storefront:10",
+          "retainedRetailerId": "10",
+          "offerId": "1018",
+          "deliveredPence": 1698,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00"
+        },
+        {
+          "key": "storefront:11",
+          "retainedRetailerId": "11",
+          "offerId": "2086",
+          "deliveredPence": 1999,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00"
+        }
+      ],
+      "lowestPence": 1698,
+      "highestPence": 1999,
+      "differencePence": 301,
+      "percentageDifference": 17.72673733804476,
+      "checkLagHours": 1.8950805555555557
+    },
+    {
+      "groupKey": "849:1272",
+      "productId": "849",
+      "variantId": "1272",
+      "brand": "Efectiv",
+      "comparisonGroups": [
+        {
+          "key": "storefront:10",
+          "retainedRetailerId": "10",
+          "offerId": "1200",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "1500",
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 2498,
+      "differencePence": 100,
+      "percentageDifference": 4.170141784820683,
+      "checkLagHours": 2.1051011111111113
+    },
+    {
+      "groupKey": "849:1273",
+      "productId": "849",
+      "variantId": "1273",
+      "brand": "Efectiv",
+      "comparisonGroups": [
+        {
+          "key": "storefront:10",
+          "retainedRetailerId": "10",
+          "offerId": "1201",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "1501",
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 2498,
+      "differencePence": 100,
+      "percentageDifference": 4.170141784820683,
+      "checkLagHours": 2.1051011111111113
+    },
+    {
+      "groupKey": "885:1421",
+      "productId": "885",
+      "variantId": "1421",
+      "brand": "Innovapharm",
+      "comparisonGroups": [
+        {
+          "key": "storefront:10",
+          "retainedRetailerId": "10",
+          "offerId": "1349",
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00"
+        },
+        {
+          "key": "storefront:15",
+          "retainedRetailerId": "15",
+          "offerId": "4342",
+          "deliveredPence": 4698,
+          "checkedAt": "2026-12-05T14:40:15.368+00:00"
+        }
+      ],
+      "lowestPence": 3898,
+      "highestPence": 4698,
+      "differencePence": 800,
+      "percentageDifference": 20.523345305284764,
+      "checkLagHours": 0.8086269444444445
+    },
+    {
+      "groupKey": "885:1422",
+      "productId": "885",
+      "variantId": "1422",
+      "brand": "Innovapharm",
+      "comparisonGroups": [
+        {
+          "key": "storefront:10",
+          "retainedRetailerId": "10",
+          "offerId": "1350",
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00"
+        },
+        {
+          "key": "storefront:15",
+          "retainedRetailerId": "15",
+          "offerId": "4341",
+          "deliveredPence": 4698,
+          "checkedAt": "2026-12-05T14:40:15.368+00:00"
+        }
+      ],
+      "lowestPence": 3898,
+      "highestPence": 4698,
+      "differencePence": 800,
+      "percentageDifference": 20.523345305284764,
+      "checkLagHours": 0.8086269444444445
+    },
+    {
+      "groupKey": "942:1559",
+      "productId": "942",
+      "variantId": "1559",
+      "brand": "Trained By JP",
+      "comparisonGroups": [
+        {
+          "key": "storefront:10",
+          "retainedRetailerId": "10",
+          "offerId": "1487",
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00"
+        },
+        {
+          "key": "storefront:4",
+          "retainedRetailerId": "4",
+          "offerId": "1505",
+          "deliveredPence": 3298,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00"
+        }
+      ],
+      "lowestPence": 2398,
+      "highestPence": 3298,
+      "differencePence": 900,
+      "percentageDifference": 37.53127606338615,
+      "checkLagHours": 2.1051011111111113
+    },
+    {
+      "groupKey": "70:1623",
+      "productId": "70",
+      "variantId": "1623",
+      "brand": "Optimum Nutrition",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1629",
+          "deliveredPence": 3098,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:5",
+          "retainedRetailerId": "5",
+          "offerId": "2490",
+          "deliveredPence": 2590,
+          "checkedAt": "2026-12-05T14:35:46.353+00:00"
+        }
+      ],
+      "lowestPence": 2590,
+      "highestPence": 3098,
+      "differencePence": 508,
+      "percentageDifference": 19.613899613899612,
+      "checkLagHours": 3.8336525
+    },
+    {
+      "groupKey": "71:1624",
+      "productId": "71",
+      "variantId": "1624",
+      "brand": "BioTech USA",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1630",
+          "deliveredPence": 2166,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:11",
+          "retainedRetailerId": "11",
+          "offerId": "2043",
+          "deliveredPence": 2298,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00"
+        }
+      ],
+      "lowestPence": 2166,
+      "highestPence": 2298,
+      "differencePence": 132,
+      "percentageDifference": 6.094182825484765,
+      "checkLagHours": 1.204671388888889
+    },
+    {
+      "groupKey": "71:1626",
+      "productId": "71",
+      "variantId": "1626",
+      "brand": "BioTech USA",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1632",
+          "deliveredPence": 2166,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:11",
+          "retainedRetailerId": "11",
+          "offerId": "2044",
+          "deliveredPence": 2298,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00"
+        }
+      ],
+      "lowestPence": 2166,
+      "highestPence": 2298,
+      "differencePence": 132,
+      "percentageDifference": 6.094182825484765,
+      "checkLagHours": 1.204671388888889
+    },
+    {
+      "groupKey": "403:1695",
+      "productId": "403",
+      "variantId": "1695",
+      "brand": "GYM HIGH",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1701",
+          "deliveredPence": 3549,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:9",
+          "retainedRetailerId": "9",
+          "offerId": "1972",
+          "deliveredPence": 3398,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00"
+        }
+      ],
+      "lowestPence": 3398,
+      "highestPence": 3549,
+      "differencePence": 151,
+      "percentageDifference": 4.4437904649794,
+      "checkLagHours": 0.4850586111111111
+    },
+    {
+      "groupKey": "403:1696",
+      "productId": "403",
+      "variantId": "1696",
+      "brand": "GYM HIGH",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1702",
+          "deliveredPence": 3549,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:9",
+          "retainedRetailerId": "9",
+          "offerId": "1973",
+          "deliveredPence": 3398,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00"
+        }
+      ],
+      "lowestPence": 3398,
+      "highestPence": 3549,
+      "differencePence": 151,
+      "percentageDifference": 4.4437904649794,
+      "checkLagHours": 0.4850586111111111
+    },
+    {
+      "groupKey": "367:1834",
+      "productId": "367",
+      "variantId": "1834",
+      "brand": "GYM HIGH",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "3",
+          "offerId": "1841",
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00"
+        },
+        {
+          "key": "storefront:9",
+          "retainedRetailerId": "9",
+          "offerId": "1980",
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00"
+        }
+      ],
+      "lowestPence": 3898,
+      "highestPence": 3898,
+      "differencePence": 0,
+      "percentageDifference": 0,
+      "checkLagHours": 0.4850586111111111
+    },
+    {
+      "groupKey": "510:1971",
+      "productId": "510",
+      "variantId": "1971",
+      "brand": "GYM HIGH",
+      "comparisonGroups": [
+        {
+          "key": "related:1+3",
+          "retainedRetailerId": "1",
+          "offerId": "2494",
+          "deliveredPence": 3698,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00"
+        },
+        {
+          "key": "storefront:9",
+          "retainedRetailerId": "9",
+          "offerId": "1952",
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00"
+        }
+      ],
+      "lowestPence": 2998,
+      "highestPence": 3698,
+      "differencePence": 700,
+      "percentageDifference": 23.34889926617745,
+      "checkLagHours": 2.0215355555555554
+    }
+  ]
+}

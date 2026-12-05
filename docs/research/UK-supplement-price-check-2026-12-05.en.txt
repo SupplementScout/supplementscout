@@ -2,13 +2,13 @@ UK Supplement Price Check: How Much Do Prices Differ Between Retailers?
 
 Original price research · 5 December 2026
 
-The same supplement variant had a median delivered-price gap of £4.78 between the lowest and highest covered retailer prices in our snapshot. We compared 50 exact variants from 21 product families and 10 brands across eight separately identified UK retailer storefronts. This describes the eligible products in our catalogue, rather than the whole UK market.
+Our original storefront-level comparison found a £4.78 median delivered-price gap across 50 exact supplement variants. It covered 21 product families and 10 brands at eight named UK storefronts, including commercially connected GYM HIGH and Whey Okay. Combining that pair leaves 44 qualifying variants and a £4.89 median gap. These are selective historical catalogue measurements, not a UK market estimate or a count of independently owned retailers.
 
 Historical measurements, not current offers
 
 Records retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and stock may have changed since those checks. Use our current delivered-price comparisons (/deals) for a new purchase.
 
-What we measured
+A. Original storefront-level measurement: 50 variants
 
 Exact variants
 
@@ -26,7 +26,7 @@ There were 110 retailer–variant observations. Each retailer contributed its lo
 
 For 22 of 50 variants (44.0%), the difference was at least £5. For 31 of 50 (62.0%), the higher delivered price was at least 10% above the lower one. The median percentage gap was 19.8%. These percentages compare prices; they are not guaranteed consumer savings.
 
-Delivered-price gaps across all 50 eligible variants
+Original storefront-level gaps across 50 eligible variants
 
 Highest minus lowest | Exact variants | Share of sample |
 
@@ -41,6 +41,46 @@ Highest minus lowest | Exact variants | Share of sample |
 £10+ | 2 | 4.0% |
 
 The observed gaps ranged from £0.00 to £10.00. A zero gap means the recorded delivered totals matched for that variant. It does not mean every retailer charged the same price.
+
+B. Combining commercially related storefronts: 44 variants
+
+Using the same archived observations, we treated GYM HIGH and Whey Okay as one comparison group and kept its lowest eligible delivered total for each exact variant. Other named retailers remain separate observed storefronts; their ultimate ownership has not been audited. We required at least two comparison groups. This is a sensitivity analysis of the original sample, not a representative UK market estimate.
+
+The six variants supplied only by that pair no longer qualify. The remaining 44 variants cover 19 product families and 10 brands, with 94 retained comparison-group observations. The original 50 variants and 110 source observations remain unchanged in analysis A and the archive below.
+
+Two analyses of the same 5 December 2026 archive
+
+Measure | A. Separate storefronts | B. Related pair combined |
+
+Exact variants / product families | 50 / 21 | 44 / 19 |
+
+Median delivered gap | £4.78 | £4.89 |
+
+Gap of at least £5 | 22 / 50 (44.0%) | 22 / 44 (50.0%) |
+
+Gap of at least 10% | 31 / 50 (62.0%) | 31 / 44 (70.5%) |
+
+Median percentage gap | 19.8% | 19.9% |
+
+Observed gap range | £0.00–£10.00 | £0.00–£10.00 |
+
+One variant per product: count / median gap | 21 / £3.01 | 19 / £3.73 |
+
+Related-pair-combined gaps across 44 qualifying variants
+
+Highest minus lowest | Exact variants | Share of sample B |
+
+£0 | 2 | 4.5% |
+
+£0.01–£1.99 | 11 | 25.0% |
+
+£2–£4.99 | 9 | 20.5% |
+
+£5–£9.99 | 20 | 45.5% |
+
+£10+ | 2 | 4.5% |
+
+For the one-variant-per-product checks in both columns, we selected the lowest eligible variant ID within each product family, rather than choosing by price gap. The grouped result has 19 observations and a £3.73 median; the original storefront result has 21 and £3.01. Neither removes the selective catalogue coverage.
 
 Three exact matches, including delivery
 
@@ -96,7 +136,11 @@ We took a bounded, read-only snapshot of SupplementScout’s existing reviewed c
 
 We grouped by the existing product ID and exact variant ID. Those reviewed records bind the flavour or confirmed unflavoured identity, formulation, size and pack count. We excluded unresolved generic variants, conflicting recorded flavour or pack labels, and source URL pack labels that did not agree with the matched pack. Cream of rice and energy RTD drinks were outside the study scope. A retailer’s shared parent product URL was not treated as a duplicate when distinct reviewed source variant IDs identified separate options.
 
-At least two different direct retailer IDs had to remain in each group. We excluded eBay UK because a marketplace label alone does not establish that its seller is independent of a covered direct retailer. The eight included storefronts were GYM HIGH, Whey Okay, Discount Supplements, Dolphin Fitness, Fit House, Jon's Supplements, 6 Pack Supplements, Gladiator Nutrition. We did not audit their ultimate corporate ownership.
+For original analysis A, at least two different direct retailer IDs had to remain in each exact-variant group. Different retailer IDs identify storefronts; they do not establish independent ownership. We excluded eBay UK because a marketplace label alone does not establish that its seller is independent of a covered direct retailer. The eight included storefronts were GYM HIGH, Whey Okay, Discount Supplements, Dolphin Fitness, Fit House, Jon's Supplements, 6 Pack Supplements, Gladiator Nutrition.
+
+Commercial relationship and comparison limits
+
+GYM HIGH and Whey Okay are commercially connected retail businesses. The original storefront-level analysis counts them separately and must not be read as a comparison of eight independently owned retailers. Of its 50 variants, 42 include at least one of those businesses, 10 include both, and 6 include no other storefront. Analysis B combines the pair and keeps its lowest observed delivered price per variant before requiring at least two comparison groups. Other storefronts remain separately observed; we have not audited their ultimate beneficial ownership.
 
 When a retailer had more than one qualifying listing for the same exact variant, we kept its lowest delivered total. We then subtracted the lowest retailer total from the highest. Delivery was included using the existing shared price calculation; missing delivery was never replaced with £0.
 
@@ -108,19 +152,21 @@ What this snapshot cannot tell us
 
 Coverage is selective. Only eligible multi-retailer matches in our existing catalogue qualified. Brands with more recorded flavours can contribute more observations. The sample was not random, sales-weighted or designed to represent all UK supplements.
 
-Flavours are related observations. Repeating the calculation with one variant per product family, selected by the lowest variant ID rather than its price gap, gave 21 observations and a £3.01 median gap. That sensitivity check is also not a representative market estimate.
+Flavours are related observations. The one-variant-per-product checks above reduce repeated flavours: 21 observations / £3.01 in A, and 19 / £3.73 in B. They are sensitivity checks, not representative market estimates.
 
-Checks were not simultaneous. All retained retailer checks for a variant were within six hours of one another. Requiring checks within one hour left only 3 variants, too few to support a general conclusion. The data does not isolate the cause of a difference.
+Checks were not simultaneous. All retained checks for a variant were within six hours in both analyses. Requiring retained checks within one hour leaves only 3 variants in A and 7 in B, too few to support a general conclusion. B uses the check time of the offer retained for the combined pair, so this subset can differ. The data does not isolate the cause of a price difference.
 
-Recorded delivery is not every checkout. The study uses the delivery charge attached to the approved offer. It does not test every postcode, basket threshold, membership, voucher or personalised offer. Confirm the total for your own order.
+Recorded delivery is not every UK checkout. The study uses the delivery charge attached to the approved offer. It does not establish availability or delivery cost for every UK postcode, including Northern Ireland, the Highlands or islands, or test every basket threshold, membership, voucher or personalised offer. Confirm eligibility and the total for your own order.
 
 A price gap is not a discount or a sale. We did not measure a price drop over time, actual purchases, commissions, or savings achieved by shoppers. Nor did we test taste, quality, efficacy or safety.
 
 SupplementScout is a comparison site and some retailer links may earn affiliate commission. The study’s selection and calculations did not use commission rates. The full dated comparison table below allows the reported sample and denominators to be checked.
 
-The dated comparison table
+The original dated storefront table and downloads
 
 Each entry is one matched variant. Retailer lines show the stored item price plus recorded delivery, the resulting total, the offer ID and its check time. Product and variant IDs identify the exact catalogue match. These archived figures remain dated even after current offers change.
+
+Download the unchanged supporting data for original analysis A, dated 5 December 2026: 50 exact-variant storefront comparisons (CSV) (/research/uk-supplement-price-check-2026-12-05.csv) or 110 retailer observations with source checks (CSV) (/research/uk-supplement-price-check-2026-12-05-offers.csv). These files describe A, not the 44-variant sensitivity B. To reproduce B, combine retailer IDs 1 and 3 in the observations file, keep their lowest delivered total for each exact variant, leave other retailer IDs separate, and retain variants with at least two comparison groups.
 
 View all 50 matched variants and 110 retailer observations
 

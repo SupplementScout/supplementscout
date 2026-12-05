@@ -1,5 +1,25 @@
 # SupplementScout Agent Operating Model
 
+**5 December 2026 PR598 editorial integrity — one existing Draft revision:**
+Reuse the fixed archive, reader, shared lifecycle, BuyingGuide and current tests.
+Keep original50/110 storefront data immutable. Visibly disclose commercially
+connected GYM HIGH/Whey Okay (42 present/10 both/6 exclusive variants), without
+individual identities or invented ownership structures. The separate grouped
+sensitivity keeps the pair's lowest eligible delivered total and at least two
+comparison groups:44 variants/19 products/GBP4.89 median/22 gaps >=GBP5.
+One-per-product checks retain the lowest eligible variant ID: original21/GBP3.01,
+grouped19/GBP3.73. Other storefronts' ultimate ownership is not audited.
+Only two unchanged sanitized CSVs become static download assets, with exact-path
+attachment/noindex headers; no API, new app route, dependency or runtime read.
+Five existing pitches remain unsent. Focused53, quick1628/full4656,
+TypeScript/ESLint/build/Guardian and actual-source four-width QA PASS; three prior
+skips/five lint warnings remain. SSR and static downloads need zero runtime
+fetch/DB calls, with unchanged JS. The packet is ready for owner review.
+Planned/noindex/follow, no emitted sitemap or new
+incoming links, deployment opt-out, zero production writes/source recapture and
+all protected SEO/Experiment01/PR576/retailer/IndexNow/Review Queue/nutrition/
+PhaseA/B boundaries remain. Owner review is the next decision, not launch.
+
 **5 December 2026 original UK price research — one bounded Draft exception:**
 The current owner sprint permits one proposed research page using the existing
 planned lifecycle beside frozen SEO20. The sole implementation is

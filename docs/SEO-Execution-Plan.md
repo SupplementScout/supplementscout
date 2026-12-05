@@ -1,5 +1,24 @@
 # SupplementScout SEO Execution Plan
 
+**5 December 2026 PR598 editorial integrity revision — same Draft only:**
+The current owner instruction narrows this work to the existing dated archive.
+Original analysis A remains50 storefront-level variants/21 products/110 source
+observations and GBP4.78 median. IDs do not establish independent ownership.
+GYM HIGH/Whey Okay appear in42 variants, together in10, exclusively in6.
+Analysis B combines that commercially connected pair at its lowest eligible
+delivered price and requires two comparison groups:44 variants/19 products,
+94 retained group observations, GBP4.89 median,22/44 gaps >=GBP5. One variant
+per product, chosen by lowest eligible ID: A21/GBP3.01; B19/GBP3.73.
+Visible methodology disclosure and both denominators, static copies of the
+two original sanitized CSVs and five revised unsent pitches support owner
+review. Focused53, quick1628/full4656, TypeScript/ESLint/build/Guardian
+and actual-source1440/768/390/320px QA PASS; three existing skips/five warnings
+remain. No runtime fetch/DB calls; unchanged JS. Ready for owner review only.
+No new route or source capture. Planned/noindex/follow, sitemap exclusion,
+zero new incoming links and branch deployment opt-out remain intact. No release,
+merge, outreach, production writes, next SEO task or change to protected scopes.
+Evidence: `docs/rollouts/authority-price-research-2026-12-05.json` (revision).
+
 **5 December 2026 original UK price research — one Draft-only preparation:**
 The owner's current sprint authorizes read-only research, editorial/distribution
 drafts and one proposed page through the existing planned lifecycle. Reuse the

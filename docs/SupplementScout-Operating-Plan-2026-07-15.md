@@ -1,5 +1,24 @@
 # SupplementScout Operating Plan
 
+**5 December 2026 PR598 editorial integrity revision — same Draft only:**
+The owner authorizes one archive-only revision of reviewed HEAD6e06e0c9.
+Preserve the original snapshot,50-variant storefront analysis and110 source
+observations. GYM HIGH and Whey Okay are commercially connected;42 variants
+include at least one,10 include both and6 include only that pair. Combining the
+pair at its lowest eligible delivered total gives44 variants/19 products,
+GBP4.89 median and22/44 gaps >=GBP5. Lowest-ID one-variant-per-product checks
+give21/GBP3.01 for the original and19/GBP3.73 for the combined analysis.
+Visible neutral disclosure, explicit denominators, unchanged sanitized static
+CSV downloads and five revised unsent pitches are prepared for owner review.
+Focused53, quick1628/full4656, TypeScript/ESLint/build/Guardian
+and actual-source1440/768/390/320px QA PASS; three existing skips/five lint
+warnings remain. SSR/noindex/canonical/download checks pass with zero runtime
+fetch/DB calls and unchanged JS payload. Ready for owner review, not launch.
+The route stays planned/noindex/follow, absent from emitted sitemap, with no new
+incoming links. No launch, merge, deployment, outreach, source recapture or
+production write. SEO20 and every existing protected scope remain unchanged.
+Evidence: `docs/rollouts/authority-price-research-2026-12-05.json` (revision).
+
 **5 December 2026 original UK price research — one proposed Draft:**
 The current owner request permits a complete read-only research/editorial
 package and one proposed route using the existing planned/noindex lifecycle;
