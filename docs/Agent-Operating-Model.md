@@ -1,5 +1,24 @@
 # SupplementScout Agent Operating Model
 
+**5 December 2026 owner-approved PR595 production release:**
+The owner authorizes release of the common confirmed-price rule after final
+checks, including the one selected production migration through the existing
+applicator, rollback-only rehearsal, receipt-derived closeout, guarded merge,
+automatic shopping deployment and activation of the ten prepared adapters.
+The bounds remain strictly below50% AND GBP20, two matching separate captures,
+exact existing identity and unchanged stock/catalogue delivery. Unsupported
+GYM HIGH/6 Pack/eBay and frozen Predators retain their existing paths. Preserve
+all other guards, holds, identity, nutrition and price-history contracts.
+No manual retailer job, workflow dispatch, infrastructure/credential change or
+Phase A/B action. The existing applicator rehearsed/rolled back and applied
+exactly one migration; receipt-bound CURRENT275 has zero pending production
+migrations. Staging120 and its three pending migrations are unchanged. Live
+READ ONLY confirms exact function bodies/ACL and unchanged catalogue counts.
+The installed baseline policy fingerprints stay unchanged; only the separate
+v3 proof binds the new price rule. Activation and final live verification
+remain pending until the guarded code release. Evidence: [release packet](retailer-automation/evidence/CONFIRMED-PRICE-POLICY-RELEASE-2026-12-05.json).
+
+
 **5 December 2026 owner-approved common confirmed-price policy — one offline Draft:**
 The owner authorizes the existing-system implementation for review of a common
 ordinary PRICE-ONLY class: strictly below50% AND GBP20, two matching independent

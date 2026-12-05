@@ -5,8 +5,10 @@ const test = require("node:test");
 const { ROOT, compile, classifierFixture, priceWaveFixture } = require("./test-fixtures/confirmed-price-policy");
 const config = require("../config/retailer-confirmed-price-policy.json");
 
-test("common policy is disabled and frozen/unsupported adapters gain no execution authority", () => {
-  assert.equal(config.enabled, false);
+test("approved activation grants only the prepared adapters bounded price authority", () => {
+  assert.equal(config.enabled, true);
+  assert.deepEqual(config.enabled_retailer_ids, Object.entries(config.retailers).filter(([, row]) => row.adapter === "mixed-batch").map(([id]) => id));
+  assert.equal(classifierFixture(false).classifier.confirmedPricePolicyFor({ id: 15, slug: "gladiator-nutrition" }), null);
   const { classifier } = classifierFixture();
   for (const id of [1, 11, 12, 13]) assert.equal(classifier.confirmedPricePolicyFor({ id, slug: config.retailers[id]?.slug }), null);
   assert.equal(classifier.confirmedPricePolicyFor({ id: 15, slug: "gladiator-nutrition" }, "staging"), null);
@@ -22,6 +24,17 @@ test("legacy captured-wave shape remains held with the new policy disabled", asy
   assert.equal(run.classification.rows.length, 179);
   assert.equal(run.classification.quarantined_rows.length, 424);
   assert.equal(run.automaticPriceConfirmation, null);
+});
+
+test("active Simply price wave releases109 prices and keeps three canonical conflicts held", async () => {
+  const fixture = priceWaveFixture({ profile: "simply-supplements", ordinary: 109, identityHeld: 3 });
+  const run = await fixture.engine.buildRun("production", fixture.state, null, null, true);
+  assert.equal(fixture.reads(), 2);
+  assert.equal(run.automaticPriceConfirmation.kind, "retailer-two-capture-price-confirmation-v3");
+  assert.equal(run.automaticPriceConfirmation.confirmed_offer_ids.length, 109);
+  assert.equal(run.classification.rows.length, 117);
+  assert.equal(run.classification.quarantined_rows.length, 3);
+  assert(run.classification.quarantined_rows.every(row => row.reason === "CANONICAL_IDENTITY_CONFLICT"));
 });
 
 test("confirmed price wave releases only its price-only rows and preserves every mixed/stock hold", async () => {
@@ -86,12 +99,28 @@ test("strict boundaries reject 50%, GBP20, zero, malformed prices and changed st
   assert.deepEqual(classifier.ordinaryPriceOnlyOfferIds({ rows: [row("30.00", "33.00")] }, { ...policy, maximum_relative_change_basis_points: 9000 }), []);
 });
 
-test("global defaults and current production migration binding are preserved until a separate activation", () => {
+test("approved production activation preserves staging, unsupported adapters and branch Preview isolation", () => {
   const bindings = require("./lib/environment-migrations");
-  assert.equal(bindings.migrationBinding("PRODUCTION").versions.length, 274);
-  assert.equal(config.enabled, false);
-  assert.deepEqual(config.enabled_retailer_ids, []);
+  assert.equal(bindings.migrationBinding("PRODUCTION").versions.length, 275);
+  assert.equal(config.enabled, true);
+  assert(config.enabled_retailer_ids.every(id => config.retailers[id].adapter === "mixed-batch"));
   assert(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8").includes('"feat/confirmed-price-policy-20261205": false'));
+});
+
+test("production price-policy closeout matches the actual one-migration receipt without changing staging", () => {
+  const receipt = require("../docs/retailer-automation/evidence/CONFIRMED-PRICE-PRODUCTION-275-CLOSEOUT-2026-12-05.json");
+  const { CONTRACTS, sha256File } = require("./supabase-migration-selector");
+  const { migrationBinding } = require("./lib/environment-migrations");
+  assert.equal(receipt.pre_state.ledger_count, 274);
+  assert.equal(receipt.post_state.ledger_count, 275);
+  assert.equal(receipt.consumed_pending.count, 1);
+  assert.deepEqual(receipt.consumed_pending.ordered_filenames, ["20261205120000_add_common_confirmed_price_policy.sql"]);
+  assert.equal(sha256File(path.join(ROOT, "supabase/migrations", receipt.consumed_pending.ordered_filenames[0])), receipt.consumed_pending.ordered_sha256[0]);
+  assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, receipt.post_state.ledger_fingerprint);
+  assert.deepEqual(CONTRACTS.PRODUCTION.pending, []);
+  assert.equal(migrationBinding("PRODUCTION").fingerprint, receipt.post_state.ledger_fingerprint);
+  assert.equal(migrationBinding("STAGING").versions.length, 120);
+  assert.equal(CONTRACTS.STAGING.pending.length, 3);
 });
 
 test("owner and identity holds retain their entire existing dependency group", () => {
@@ -130,6 +159,21 @@ for (const profile of ["simply-supplements", "jons-supplements", "whey-okay"]) {
         assert.equal(request.jons_price_confirmation, undefined);
       }
     }
+  });
+}
+
+for (const profile of ["gladiator-nutrition", "jons-supplements", "whey-okay"]) {
+  test(`${profile} activation preserves the installed registration policy fingerprint`, async () => {
+    const runs = [];
+    for (const enabled of [false, true]) {
+      const fixture = priceWaveFixture({ profile, enabled, ordinary: 0 });
+      runs.push(profile === "whey-okay"
+        ? await fixture.engine.buildRun("production", fixture.state, null, { isolateUnsafe: true })
+        : await fixture.engine.buildRun("production", fixture.state, null, null, true));
+    }
+    assert.equal(runs[1].artifacts[0].policy_fingerprint, runs[0].artifacts[0].policy_fingerprint);
+    assert.equal(runs[1].automaticPriceConfirmation, null);
+    assert.equal(runs[0].automaticPriceConfirmation, null);
   });
 }
 

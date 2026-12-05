@@ -42,6 +42,8 @@ function fixtureSetup() {
     create function public.retailer_offer_sync_validate_before_reviewed_mixed(request jsonb) returns jsonb language plpgsql stable
       as $$begin return public.retailer_offer_sync_validate_batch_read_only_unreviewed_interna(request);end$$;
     create table public.price_policy_test_sentinel(id integer primary key,value text);
+    create table public.retailer_catalogue_parent_plans(id uuid primary key,status text);
+    create table public.automation_review_execution_requests(id uuid primary key,status text);
     insert into public.price_policy_test_sentinel values(1,'UNCHANGED');`;
 }
 
@@ -60,11 +62,15 @@ function reseal(request, hash) {
   return request;
 }
 
-test("unapplied price policy proposal preserves production migration selection", () => {
+test("owner-approved price policy selection stays sealed and production-only", () => {
   const { migrationBinding, PENDING_MIGRATIONS } = require("./lib/environment-migrations");
-  assert.equal(migrationBinding("PRODUCTION").versions.length, 274);
-  assert(!PENDING_MIGRATIONS.PRODUCTION.some(row => row.filename === path.basename(FORWARD)));
+  const identifier = path.basename(FORWARD, ".sql");
+  const pending = PENDING_MIGRATIONS.PRODUCTION.filter(row => row.filename === path.basename(FORWARD));
+  assert.equal(pending.length + Number(migrationBinding("PRODUCTION").versions.includes(identifier)), 1);
+  assert(!migrationBinding("STAGING").versions.includes(identifier));
+  assert.equal(migrationBinding("STAGING").versions.length, 120);
   const sql = fs.readFileSync(path.join(ROOT, FORWARD), "utf8");
+  assert.equal(fs.readFileSync(path.join(ROOT, "supabase/migrations", path.basename(FORWARD)), "utf8").replaceAll("\r\n", "\n"), sql.replaceAll("\r\n", "\n"));
   assert.doesNotMatch(sql, /\b(?:insert\s+into|update|delete\s+from)\s+public\./i);
   assert(sql.includes("p_confirmed_price_proof jsonb"));
   assert(!sql.includes("app.ordinary_price_confirmation"));
@@ -92,12 +98,27 @@ test("PostgreSQL validates exact confirmed price-only scope and rejects every wi
   load(BASELINE);
   const lineageSql = "select jsonb_agg(jsonb_build_object('signature',p.oid::regprocedure::text,'body',p.prosrc,'owner',pg_get_userbyid(p.proowner),'acl',p.proacl,'definer',p.prosecdef,'volatility',p.provolatile,'config',p.proconfig) order by p.oid::regprocedure::text) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('require_retailer_price_confirmation','retailer_offer_sync_validate_batch_read_only_internal','retailer_offer_sync_validate_batch_read_only_unreviewed_interna','retailer_offer_sync_validate_manifest')";
   const originalLineage = JSON.parse(exec(lineageSql));
+  const { verifySelectedMigrationPreflight } = require("./lib/selected-migration-preflight");
+  const selected = { filename: path.basename(FORWARD), sha256: require("./lib/environment-migrations").sha256File(path.join(ROOT, FORWARD)), preflight_required: true };
+  const preflightClient = { async query(statement) {
+    return { rows: [JSON.parse(exec(`select row_to_json(result) from (${statement.trim().replace(/;$/, "")}) result`))] };
+  } };
+  assert.equal((await verifySelectedMigrationPreflight(preflightClient, [selected], path.join(ROOT, "supabase/migrations")))[0].result, "PASS");
   const fixture = priceWaveFixture({ ordinary: 380, proposed: "44.99" });
   const built = await fixture.engine.buildRun("production", fixture.state, null, null, true);
   const artifact = built.artifacts.find(row => row.rows.some(row => row.action === "UPDATE_PRICE"));
   const request = fixture.engine.fixtureValidationRequest(built, artifact);
   const invoke = (value, entry = "public.retailer_offer_sync_validate_batch_read_only_internal") => sql(`set role retailer_catalogue_production_validator;begin read only;select ${entry}(${quote(value)});rollback;`);
   assert.notEqual(invoke(request).status, 0, "the old database must reject the new proof before any write");
+  for (const table of ["retailer_catalogue_parent_plans", "automation_review_execution_requests"]) {
+    exec(`insert into public.${table} values('10000000-0000-0000-0000-000000000001','${table.includes('parent') ? 'PLANNED' : 'QUEUED'}')`);
+    await assert.rejects(verifySelectedMigrationPreflight(preflightClient, [selected], path.join(ROOT, "supabase/migrations")), /OWNER_WITHDRAWAL_PENDING_CONTROL/);
+    const blocked = sql(fs.readFileSync(path.join(ROOT, FORWARD), "utf8"));
+    assert.notEqual(blocked.status, 0, "active control must block migration");
+    assert.match(blocked.stderr, /CONFIRMED_PRICE_POLICY_ACTIVE_CONTROL/);
+    assert.deepEqual(JSON.parse(exec(lineageSql)), originalLineage);
+    exec(`delete from public.${table}`);
+  }
   load(FORWARD);
   const accepted = invoke(request);
   assert.equal(accepted.status, 0, accepted.stderr);

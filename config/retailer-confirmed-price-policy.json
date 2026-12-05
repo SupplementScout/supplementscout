@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "enabled": false,
-  "enabled_retailer_ids": [],
+  "enabled": true,
+  "enabled_retailer_ids": ["3", "4", "5", "7", "8", "9", "10", "14", "15", "16"],
   "rules": {
     "kind": "ordinary-price-only-v1",
     "currency": "GBP",

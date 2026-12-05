@@ -734,7 +734,7 @@ test("Fit House source adapter accepts the ordinary 270 safe confirmations plus 
   const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
   report.stock_change_offer_ids = [report.execution_offer_ids[0]];
   writeJson(reportPath, report);
-  assert.throws(() => buildFitHouseSourceContract(fixture.directory, env), /executable offer IDs drifted/);
+  assert.throws(() => buildFitHouseSourceContract(fixture.directory, env), /confirmed-price execution scope drifted/);
 });
 
 test("Fit House source adapter accepts the exact natural 273 plus 11 isolated partition", () => {
@@ -946,7 +946,7 @@ test("shared publication preserves two independently evidenced canonical conflic
     assert.equal(card.proposedState.catalogue_action, "KEEP_UNCHANGED");
     assert.deepEqual(card.sourceRecordEvidence, report.review_rows.find(review => review.offer_id === row.offer_id).source_record_evidence);
   }
-  assert.deepEqual(source.profile.classifierReviewReasons, ["MASS_OOS"]);
+  assert.deepEqual(source.profile.classifierReviewReasons, ["MASS_OOS", "MASS_PRICE", "MASS_CHANGE"]);
   writeJson(path.join(fixture.directory, "automation-review-source-contract.json"), first);
   const options = { profile: "10-reps", sourceArtifactDir: fixture.directory, sourceRunId: env.GITHUB_RUN_ID, sourceArtifactId: "999999", sourceCommitSha: env.GITHUB_SHA, sourceArtifactDigest: "c".repeat(64), sourceContractSha256: fileSha(path.join(fixture.directory, "automation-review-source-contract.json")), output: path.join(fixture.directory, "output.json") };
   const bound = verifyFitHouseSourceContract(options, new Date("2026-10-05T18:00:00Z"));

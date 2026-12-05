@@ -1071,7 +1071,7 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
   );
   const binding = migrationBinding(spec.environment);
   const head = process.env.GITHUB_SHA || git("rev-parse", "HEAD");
-  const policyFingerprint = sha256(JSON.stringify(ordinaryPricePolicy ? { config, confirmed_price_policy: ordinaryPricePolicy } : config));
+  const policyFingerprint = sha256(JSON.stringify(config));
   const adapterFingerprint = sha256(
     JSON.stringify({
       reader: fs.readFileSync(

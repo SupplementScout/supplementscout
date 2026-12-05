@@ -1,7 +1,33 @@
--- PROPOSAL ONLY. Not selected or applied. Existing validator/proof/executor only.
 begin;
+-- Owner-approved release candidate. Existing validator/proof/executor only.
 set local lock_timeout='5s';
 set local statement_timeout='60s';
+
+-- Reuse the existing write lock and selected-migration preflight contract.
+select pg_advisory_xact_lock(hashtextextended('retailer-offer-sync:global-execution',0));
+lock table public.retailer_catalogue_parent_plans in share mode;
+lock table public.automation_review_execution_requests in share mode;
+do $activity$
+declare v_selected_preflight_blockers jsonb;
+begin
+  -- SELECTED_MIGRATION_PREFLIGHT_BEGIN
+  with active_control as (
+    select 'CATALOGUE_PARENT'::text kind,id::text id,status::text status
+      from public.retailer_catalogue_parent_plans
+     where status not in ('COMPLETED','FAILED','EXPIRED','SUPERSEDED','CLOSED','CANCELLED','REJECTED')
+    union all
+    select 'REVIEW_EXECUTION',id::text,status::text
+      from public.automation_review_execution_requests
+     where status in ('QUEUED','DISPATCHED','EXECUTING')
+  )
+  select coalesce(jsonb_agg(to_jsonb(active_control) order by kind,id),'[]'::jsonb) as blockers
+    into v_selected_preflight_blockers from active_control;
+  -- SELECTED_MIGRATION_PREFLIGHT_END
+  if jsonb_array_length(v_selected_preflight_blockers)>0 then
+    raise exception 'CONFIRMED_PRICE_POLICY_ACTIVE_CONTROL: %',v_selected_preflight_blockers;
+  end if;
+end
+$activity$;
 
 do $guard$
 begin

@@ -82,8 +82,7 @@ function selectOwnerReconciledSourceVariants(sourceVariants,ownerApprovedMissing
   return ownerApprovedSix?.sourceVariants||ownerApprovedMissing?.sourceVariants||sourceVariants;
 }
 function normalizeExactScopeRows(rows){return rows.map(row=>({mapping_id:String(row.mapping_id),offer_id:String(row.offer_id),external_product_id:String(row.external_product_id),external_variant_id:String(row.external_variant_id),canonical_product_id:String(row.canonical_product_id),canonical_variant_id:String(row.canonical_variant_id)}))}
-function effectiveOfferPolicy(target="production"){
-  const ordinary=confirmedPricePolicyFor(config,target);
+function effectiveOfferPolicy(ordinary=null){
   return{...config.guardrails,required_matched_offers:config.approved_mapping_count,store_url:config.store_url,
     ...(ordinary?{per_row_price_hard_block_ratio:Math.min(config.guardrails.per_row_price_hard_block_ratio,ordinary.maximum_relative_change_basis_points/10000)}:{})};
 }
@@ -91,8 +90,9 @@ function runtimePolicyFingerprint(){
   // Execution authority is separately SHA-pinned and still included in the adapter/artifact fingerprint.
   // It must not change the installed business-policy/SQL guard contract.
   const policyConfig={...config};delete policyConfig.exact_confirmation_scope;delete policyConfig.require_exact_confirmation_scope;
-  const ordinary=confirmedPricePolicyFor(config);
-  return sha256({config:policyConfig,effective_guardrails:effectiveOfferPolicy(),...(ordinary?{confirmed_price_policy:ordinary}:{})});
+  // The common rule is bound by its own v3 proof fingerprint. Preserve the
+  // installed baseline contract used by existing registration and approvals.
+  return sha256({config:policyConfig,effective_guardrails:effectiveOfferPolicy()});
 }
 function uuid(){return crypto.randomUUID()}
 function write(name,value){fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,name),`${JSON.stringify(value,null,2)}\n`)}
@@ -865,7 +865,7 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
   }
   const ordinaryPricePolicy=!reviewed&&!reviewQueueSelection&&isolateUnsafe?confirmedPricePolicyFor(config,target):null;
   if(diagnostic&&ordinaryPricePolicy)diagnostic.confirmed_price_policy=ordinaryPricePolicy;
-  const policy=effectiveOfferPolicy(target);
+  const policy=effectiveOfferPolicy(ordinaryPricePolicy);
   const classifiedRaw=reviewed?.classify
     ? reviewed.classify({targets,sourceVariants:reconciled.sourceVariants,sourceCapturedAt:capturedAt,sourceFingerprint:snapshot.semantic_source_fingerprint})
     : classifyExistingOffers({targets,sourceVariants:reconciled.sourceVariants,policy,guardScope:{name:config.guard_scope_name,retailer:config.retailer_name},sourceCapturedAt:capturedAt,now:new Date(capturedAt),sourceProductCount:snapshot.products.length,previousSourceProductCount:config.source_baseline.product_count,quarantineUnsafeRows:isolateUnsafe});
