@@ -1,5 +1,21 @@
 # SupplementScout Operating Plan
 
+**5 December 2026 Organic Growth audit — one existing whey-route Draft only:**
+Verified main `6d796a134ea66fc434a216179b87dfeb212ab36d`; owner permits the read-only
+audit and one useful Draft, without merge/deployment or production data writes.
+The selected `/whey-protein` continuation keeps its verified best-offer variant
+through product-card and Quick decision product/save links, reusing existing
+identity/link helpers. No new route, query, client logic or data/price decision.
+Local focused82/quick1620/full4648, build/Guardian and four-width before/after QA
+PASS; three historical quick/full skips remain. CODE COMPLETE for Draft review;
+exact-HEAD CI is recorded on the PR and production verification remains pending
+separate release authority. The [evidence](rollouts/organic-growth-whey-continuation-2026-12-05.json)
+separates final Google data, capped exports, public/canonical Deals snapshots,
+unknown commercial attribution and local performance. SEO20 remains frozen and
+binding, Experiment01 remains protected through29December, and all existing
+retailer/Gladiator/Review Queue/PhaseA/B/IndexNow/Stage3 boundaries remain unchanged.
+The next retailer task below is not altered by this SEO exception.
+
 **5 December 2026 owner-approved single Gladiator manual refresh:**
 PR595 is released as main ec6f04a941131f3eb00dfeb6aeecde186367130c,
 with approved-tree parity, successful PR/main gates and shopping Production READY

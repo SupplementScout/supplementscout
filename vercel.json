@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "feat/whey-exact-variant-continuation-20261205": false,
       "feat/gladiator-manual-refresh-20261205": false,
       "feat/confirmed-price-policy-20261205": false,
       "codex/review-queue-lifecycle-20261204": false,

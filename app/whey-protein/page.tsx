@@ -33,6 +33,7 @@ import {
   formatCurrency,
   formatUnitPrice,
 } from "../lib/pricing";
+import { comparisonProductHref, confirmedComparisonVariantId } from "../lib/comparisonProductLinks";
 
 const siteUrl = "https://www.supplementscout.co.uk";
 const pagePath = "/whey-protein";
@@ -163,6 +164,7 @@ function WheyProductCard({
   const displayedPrice =
     row.bestOffer.deliveredPrice?.totalPrice ?? row.bestOffer.productPrice;
   const hasComparison = row.retailerCount >= 2;
+  const productHref = comparisonProductHref(row.productUrl, confirmedComparisonVariantId(row));
 
   return (
     <article className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6">
@@ -170,13 +172,13 @@ function WheyProductCard({
         <ComparisonProductThumbnail
           image={row.image}
           name={row.name}
-          productUrl={row.productUrl}
+          productUrl={productHref}
         />
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
             {position}. {row.brand || "Brand not stated"}
           </p>
-          <Link href={row.productUrl} className="block">
+          <Link href={productHref} className="block">
             <h3 className="mt-2 break-words text-xl font-bold text-zinc-950 hover:underline">
               {row.name}
             </h3>
@@ -244,7 +246,7 @@ function WheyProductCard({
           )}
 
           <Link
-            href={row.productUrl}
+            href={productHref}
             className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800"
           >
             Compare this product
@@ -265,7 +267,10 @@ export function WheyProteinPageContent({
   const jsonLd = buildWheyStructuredData(result.rows);
   const latestCheck = formatCheckedAt(result.summary.latestOfferCheckedAt);
   const decisionAnswers = selectCategoryDecisionAnswers(
-    categoryDecisionCandidates(result.rows, {
+    categoryDecisionCandidates(result.rows.map((row) => ({
+      ...row,
+      productUrl: comparisonProductHref(row.productUrl, confirmedComparisonVariantId(row)),
+    })), {
       valueBasis: "cost_per_25g_protein",
     })
   );
