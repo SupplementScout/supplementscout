@@ -306,7 +306,7 @@ jobs:
 
   gladiator-nutrition-offer-refresh:
     name: gladiator-nutrition-offer-refresh
-    if: ${{ github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && github.event.schedule == '17 8 * * *') || (github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && (inputs.operation == 'dry-run' || inputs.operation == 'review-only'))) }}
+    if: ${{ github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && github.event.schedule == '17 8 * * *') || (github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && (inputs.operation == 'dry-run' || inputs.operation == 'review-only' || inputs.operation == 'apply'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: production-readonly
@@ -317,6 +317,7 @@ jobs:
       review_scope_fingerprint: ${{ steps.review_source.outputs.review_scope_fingerprint }}
     env:
       RETAILER_REFRESH_PROFILE: gladiator-nutrition
+      RETAILER_REFRESH_MANUAL_APPLY: "true"
       RETAILER_DISPLAY_NAME: Gladiator Nutrition
       RETAILER_REFRESH_OUTPUT_DIRECTORY: tmp/gladiator-nutrition-offer-refresh
       RETAILER_REFRESH_CRON: "17 8 * * *"
@@ -340,6 +341,7 @@ jobs:
             test "$SELECTED_RETAILER" = "$RETAILER_REFRESH_PROFILE"
             case "$SELECTED_OPERATION" in
               dry-run|review-only) ;;
+              apply) test "$RETAILER_REFRESH_MANUAL_APPLY" = "true" ;;
               *) exit 1 ;;
             esac
           fi
@@ -381,10 +383,10 @@ jobs:
         run: node scripts/shared-retailer-automation-review-source.js --mode=bind --profile="$RETAILER_REFRESH_PROFILE" --source-artifact-dir="$RETAILER_REFRESH_OUTPUT_DIRECTORY"
 
       - name: Apply safe ${{ env.RETAILER_DISPLAY_NAME }} offer refresh rows
-        if: ${{ github.event_name == 'schedule' && github.event.schedule == env.RETAILER_REFRESH_CRON }}
+        if: &shared_existing_offer_apply_condition ${{ (github.event_name == 'schedule' && github.event.schedule == env.RETAILER_REFRESH_CRON) || (github.event_name == 'workflow_dispatch' && inputs.retailer == env.RETAILER_REFRESH_PROFILE && inputs.operation == 'apply' && env.RETAILER_REFRESH_MANUAL_APPLY == 'true') }}
         env:
           RETAILER_REFRESH_PHASE: apply
-          RETAILER_REFRESH_TRIGGER_TYPE: schedule
+          RETAILER_REFRESH_TRIGGER_TYPE: ${{ github.event_name }}
           RETAILER_REFRESH_SOURCE_URL: ${{ secrets[env.RETAILER_SOURCE_SECRET] }}
           RETAILER_REFRESH_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
           RETAILER_REFRESH_APPROVER_DATABASE_URL: ${{ secrets.JONS_SYNC_APPROVER_DATABASE_URL }}
@@ -392,17 +394,17 @@ jobs:
         run: node scripts/fit-house-offer-refresh.js --target=production --mode=apply --isolate-unsafe=true
 
       - name: Verify ${{ env.RETAILER_DISPLAY_NAME }} DB postflight read-only
-        if: ${{ github.event_name == 'schedule' && github.event.schedule == env.RETAILER_REFRESH_CRON }}
+        if: *shared_existing_offer_apply_condition
         env:
           RETAILER_REFRESH_SOURCE_URL: ${{ secrets[env.RETAILER_SOURCE_SECRET] }}
           RETAILER_REFRESH_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
         run: node scripts/retailer-offer-refresh-postflight.js --profile="$RETAILER_REFRESH_PROFILE" --mode=postflight --baseline="$RETAILER_REFRESH_OUTPUT_DIRECTORY"/production-db-baseline.json --execution="$RETAILER_REFRESH_OUTPUT_DIRECTORY"/production-apply.json --output="$RETAILER_REFRESH_OUTPUT_DIRECTORY"/production-db-postflight.json
 
       - name: Verify ${{ env.RETAILER_DISPLAY_NAME }} idempotency with a fresh source capture
-        if: ${{ github.event_name == 'schedule' && github.event.schedule == env.RETAILER_REFRESH_CRON }}
+        if: *shared_existing_offer_apply_condition
         env:
           RETAILER_REFRESH_PHASE: idempotency
-          RETAILER_REFRESH_TRIGGER_TYPE: schedule
+          RETAILER_REFRESH_TRIGGER_TYPE: ${{ github.event_name }}
           RETAILER_REFRESH_SOURCE_URL: ${{ secrets[env.RETAILER_SOURCE_SECRET] }}
           RETAILER_REFRESH_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
           RETAILER_REFRESH_APPROVER_DATABASE_URL: ${{ secrets.JONS_SYNC_APPROVER_DATABASE_URL }}
@@ -440,7 +442,7 @@ jobs:
 
   refresh-review-queue:
     needs: [fit-house-offer-refresh, ten-reps-offer-refresh, gladiator-nutrition-offer-refresh, holland-barrett-offer-refresh]
-    if: ${{ always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.operation == 'apply' || inputs.operation == 'review-only'))) && ((needs.fit-house-offer-refresh.outputs.artifact_id != '' && needs.fit-house-offer-refresh.outputs.artifact_digest != '' && needs.fit-house-offer-refresh.outputs.source_contract_sha256 != '' && needs.fit-house-offer-refresh.outputs.review_scope_fingerprint != '') || (needs.ten-reps-offer-refresh.outputs.artifact_id != '' && needs.ten-reps-offer-refresh.outputs.artifact_digest != '' && needs.ten-reps-offer-refresh.outputs.source_contract_sha256 != '' && needs.ten-reps-offer-refresh.outputs.review_scope_fingerprint != '') || (((github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && inputs.operation == 'review-only') || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.gladiator-nutrition-offer-refresh.outputs.artifact_id != '' && needs.gladiator-nutrition-offer-refresh.outputs.artifact_digest != '' && needs.gladiator-nutrition-offer-refresh.outputs.source_contract_sha256 != '' && needs.gladiator-nutrition-offer-refresh.outputs.review_scope_fingerprint != '')) || (always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.retailer == 'holland-barrett' && inputs.operation == 'review-only')) && needs.holland-barrett-offer-refresh.outputs.artifact_id != '' && needs.holland-barrett-offer-refresh.outputs.artifact_digest != '' && needs.holland-barrett-offer-refresh.outputs.source_contract_sha256 != '' && needs.holland-barrett-offer-refresh.outputs.review_scope_fingerprint != '') }}
+    if: ${{ always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.operation == 'apply' || inputs.operation == 'review-only'))) && ((needs.fit-house-offer-refresh.outputs.artifact_id != '' && needs.fit-house-offer-refresh.outputs.artifact_digest != '' && needs.fit-house-offer-refresh.outputs.source_contract_sha256 != '' && needs.fit-house-offer-refresh.outputs.review_scope_fingerprint != '') || (needs.ten-reps-offer-refresh.outputs.artifact_id != '' && needs.ten-reps-offer-refresh.outputs.artifact_digest != '' && needs.ten-reps-offer-refresh.outputs.source_contract_sha256 != '' && needs.ten-reps-offer-refresh.outputs.review_scope_fingerprint != '') || (((github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && (inputs.operation == 'review-only' || inputs.operation == 'apply')) || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.gladiator-nutrition-offer-refresh.outputs.artifact_id != '' && needs.gladiator-nutrition-offer-refresh.outputs.artifact_digest != '' && needs.gladiator-nutrition-offer-refresh.outputs.source_contract_sha256 != '' && needs.gladiator-nutrition-offer-refresh.outputs.review_scope_fingerprint != '')) || (always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.retailer == 'holland-barrett' && inputs.operation == 'review-only')) && needs.holland-barrett-offer-refresh.outputs.artifact_id != '' && needs.holland-barrett-offer-refresh.outputs.artifact_digest != '' && needs.holland-barrett-offer-refresh.outputs.source_contract_sha256 != '' && needs.holland-barrett-offer-refresh.outputs.review_scope_fingerprint != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: production-readonly
@@ -491,7 +493,7 @@ jobs:
           service-role-key: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           durable-sealed-artifacts-enforcement: ${{ vars.DURABLE_SEALED_ARTIFACTS_ENFORCEMENT }}
       - name: Reconcile and publish fresh Gladiator Nutrition Review Queue source
-        if: ${{ !cancelled() && steps.publication-checkout.outcome == 'success' && steps.publication-node.outcome == 'success' && steps.publication-install.outcome == 'success' && (((github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && inputs.operation == 'review-only') || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.gladiator-nutrition-offer-refresh.outputs.source_contract_sha256 != '') && needs.gladiator-nutrition-offer-refresh.outputs.artifact_id != '' && needs.gladiator-nutrition-offer-refresh.outputs.artifact_digest != '' && needs.gladiator-nutrition-offer-refresh.outputs.review_scope_fingerprint != '' }}
+        if: ${{ !cancelled() && steps.publication-checkout.outcome == 'success' && steps.publication-node.outcome == 'success' && steps.publication-install.outcome == 'success' && (((github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && (inputs.operation == 'review-only' || inputs.operation == 'apply')) || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.gladiator-nutrition-offer-refresh.outputs.source_contract_sha256 != '') && needs.gladiator-nutrition-offer-refresh.outputs.artifact_id != '' && needs.gladiator-nutrition-offer-refresh.outputs.artifact_digest != '' && needs.gladiator-nutrition-offer-refresh.outputs.review_scope_fingerprint != '' }}
         uses: ./.github/actions/publish-automation-review-queue
         with:
           display-name: Gladiator Nutrition

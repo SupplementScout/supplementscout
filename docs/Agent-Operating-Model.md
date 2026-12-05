@@ -1,5 +1,21 @@
 # SupplementScout Agent Operating Model
 
+**5 December 2026 owner-approved single Gladiator manual refresh:**
+PR595 is released as main ec6f04a941131f3eb00dfeb6aeecde186367130c,
+with approved-tree parity, successful PR/main gates and shopping Production READY
+(dpl_7tKdLMgMPNbdeXH7hFaCTkEZawgM). Its earlier pending-release wording below
+is historical. The owner now explicitly approves enabling the existing guarded
+manual APPLY path for Gladiator only, required tests/docs, guarded merge and
+normal shopping deployment, followed by ONE full manual Gladiator workflow run.
+This is the sole active retailer task. Reuse the current workflow, classifier,
+registration, approver, executor, DB postflight and Review Queue publication;
+retain genuine workflow_dispatch provenance and the global writer lock.
+Other retailers' manual permissions, scheduled paths and all price/stock/identity
+holds remain unchanged. No new executor, database migration, credential or
+infrastructure change; Phase A/B and every other protected area stay untouched.
+Local implementation is verified: focused194/194, quick1617 and full4645 PASS, with three existing archive skips; build/Guardian PASS. No new test files or production credentials in the quality gates. This is a pre-release snapshot; the release PR description records final deployment and the single live run. The authorized live run is pending. Evidence: [manual refresh packet](retailer-automation/evidence/GLADIATOR-MANUAL-REFRESH-2026-12-05.json).
+
+
 **5 December 2026 owner-approved PR595 production release:**
 The owner authorizes release of the common confirmed-price rule after final
 checks, including the one selected production migration through the existing

@@ -412,7 +412,7 @@ test("shared workflow retains declared cron routing and unaffected retailer runt
   assert.equal(crypto.createHash("sha256").update(runtimeBody(tenRepsJob).replaceAll("\r\n", "\n")).digest("hex"), "9b0d7ead1f35faa61ae9efebd189bb40932c76c1dbe0092a5cfc7531f6e676eb");
 });
 
-test("Gladiator scheduled refresh reuses the shared guarded flow while manual apply stays unavailable", () => {
+test("Gladiator manual apply reuses the scheduled guarded flow without changing the executor", () => {
   const runtime = fs.readFileSync(path.join(ROOT, "scripts/fit-house-offer-refresh.js"), "utf8");
   const workflow = fs.readFileSync(path.join(ROOT, ".github/workflows/fit-house-offer-refresh.yml"), "utf8");
   const parsedJob = require("js-yaml").load(workflow).jobs["gladiator-nutrition-offer-refresh"];
@@ -432,7 +432,8 @@ test("Gladiator scheduled refresh reuses the shared guarded flow while manual ap
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
   assert.match(gladiatorJob, /dry-run\|review-only/);
-  assert.doesNotMatch(gladiatorJob, /inputs\.operation == 'apply'/);
+  assert.match(gladiatorJob, /inputs\.operation == 'apply'/);
+  assert.equal(parsedJob.env.RETAILER_REFRESH_MANUAL_APPLY, "true");
   assert.match(gladiatorJob, /RETAILER_REFRESH_PROFILE: gladiator-nutrition/);
   assert.equal((gladiatorJob.match(/--mode=dry-run --isolate-unsafe=true/g) || []).length, 2);
   assert.equal((gladiatorJob.match(/--mode=apply --isolate-unsafe=true/g) || []).length, 1);
@@ -510,6 +511,55 @@ function pauseEligible(job, ctx) {
   assert.ok(line,"Missing existing job guard: "+job);return pauseEvaluate(line[1],ctx);
 }
 
+test("manual Gladiator APPLY runs the existing write/postflight stages only for its protected selection", () => {
+  const workflow=require("js-yaml").load(pauseWorkflow), gladiator=workflow.jobs["gladiator-nutrition-offer-refresh"], hb=workflow.jobs["holland-barrett-offer-refresh"];
+  const stages=gladiator.steps.filter(step=>/^(Apply safe|Verify .* DB postflight|Verify .* idempotency)/.test(step.name||""));
+  assert.equal(stages.length,3);
+  assert.equal(new Set(stages.map(step=>step.if)).size,1,"all write/postflight stages share one guard");
+  for(const retailer of ["gladiator-nutrition","holland-barrett","fit-house","10reps","all"])
+    for(const operation of ["apply","dry-run","review-only","control-recovery"])
+      for(const ref of ["refs/heads/main","refs/heads/feature"]){
+        const ctx=pauseContext("workflow_dispatch","",retailer,operation,ref);
+        ctx.env={...gladiator.env};ctx.inputs.validation_context="schedule";
+        const selected=retailer==="gladiator-nutrition"&&ref==="refs/heads/main"&&["apply","dry-run","review-only"].includes(operation);
+        assert.equal(pauseEligible("gladiator-nutrition-offer-refresh",ctx),selected);
+        for(const stage of stages)assert.equal(pauseEligible("gladiator-nutrition-offer-refresh",ctx)&&pauseEvaluate(stage.if.slice(3,-2),ctx),selected&&operation==="apply");
+      }
+  const hbContext=pauseContext("workflow_dispatch","","holland-barrett","apply");
+  hbContext.env={...hb.env};hbContext.vars.HOLLAND_BARRETT_REFRESH_ENABLED="true";
+  assert.equal(pauseEligible("holland-barrett-offer-refresh",hbContext),false);
+  for(const stage of stages)assert.equal(pauseEvaluate(stage.if.slice(3,-2),hbContext),false,"shared steps grant no H&B manual write");
+  for(const job of [gladiator,hb]){
+    const ctx=pauseContext("schedule","17 8 * * *");ctx.env={...job.env};ctx.vars.HOLLAND_BARRETT_REFRESH_ENABLED="true";
+    for(const stage of stages)assert.equal(pauseEvaluate(stage.if.slice(3,-2),ctx),true,"existing scheduled stages remain enabled");
+  }
+  for(const phase of ["apply","idempotency"]){
+    const step=gladiator.steps.find(step=>step.env?.RETAILER_REFRESH_PHASE===phase);
+    assert.equal(step.env.RETAILER_REFRESH_TRIGGER_TYPE,"${{ github.event_name }}");
+  }
+  const contextStep=gladiator.steps[0].run;
+  assert.match(contextStep,/apply\) test "\$RETAILER_REFRESH_MANUAL_APPLY" = "true"/);
+  assert.match(contextStep,/test "\$SELECTED_RETAILER" = "\$RETAILER_REFRESH_PROFILE"/);
+});
+
+test("manual Gladiator APPLY publishes sealed held rows through the existing queue only",()=>{
+  const workflow=require("js-yaml").load(pauseWorkflow);
+  const step=workflow.jobs["refresh-review-queue"].steps.find(step=>step.with?.profile==="gladiator-nutrition");
+  for(const operation of ["apply","review-only","dry-run"]){
+    const ctx=pauseContext("workflow_dispatch","","gladiator-nutrition",operation);
+    const outputs={artifact_id:"artifact",artifact_digest:"digest",source_contract_sha256:"contract",review_scope_fingerprint:"scope"};
+    Object.assign(ctx.needs["gladiator-nutrition-offer-refresh"].outputs,outputs);
+    assert.equal(pauseEligible("refresh-review-queue",ctx),operation!=="dry-run");
+    assert.equal(pauseEvaluate(step.if.slice(3,-2),ctx),operation!=="dry-run");
+    for(const key of Object.keys(outputs)){
+      ctx.needs["gladiator-nutrition-offer-refresh"].outputs[key]="";
+      assert.equal(pauseEligible("refresh-review-queue",ctx),false,"unsealed source must fail closed");
+      assert.equal(pauseEvaluate(step.if.slice(3,-2),ctx),false);
+      ctx.needs["gladiator-nutrition-offer-refresh"].outputs[key]=outputs[key];
+    }
+  }
+});
+
 test("Fit House restores only its exact daily cron on main",()=>{
   for(const cron of ["47 2 * * *","17 8 * * *","unknown"])
     for(const retailer of ["fit-house","all","10reps","gladiator-nutrition"])
@@ -565,8 +615,8 @@ test("shared scheduled queue publication cannot publish missing Fit outputs whil
   const fitStep=pauseJobs["refresh-review-queue"].match(/- name: Reconcile and publish fresh Fit House Review Queue source\n        if: \$\{\{ (.*) \}\}/);
   assert.ok(fitStep);assert.equal(pauseEvaluate(fitStep[1],ctx),false);
 });
-test("the reviewed H&B shared workflow retains the separately pinned Fit House and 10 Reps runtimes",()=>{
-  assert.equal(crypto.createHash("sha256").update(pauseWorkflow).digest("hex"),"6f0e3dd4a29d3ea6193270b1c11d8eb352a0093472f796133ef7757b8a3fa2d5");
+test("the reviewed Gladiator manual workflow retains the separately pinned Fit House and 10 Reps runtimes",()=>{
+  assert.equal(crypto.createHash("sha256").update(pauseWorkflow).digest("hex"),"0c7b34b851994e741ff50d75b8f54eb1ce860f5a4321b35ff8be4330fc8b2e58");
 });
 
 test("existing independent queue worker performs zero writes with an empty QUEUED inventory, a separate rollout precondition",async()=>{

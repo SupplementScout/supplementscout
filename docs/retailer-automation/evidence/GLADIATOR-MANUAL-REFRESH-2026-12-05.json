@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "gladiator-manual-refresh-release",
+  "date": "2026-12-05",
+  "status": "LOCAL_VERIFIED_LIVE_PENDING",
+  "baseline_main": "ec6f04a941131f3eb00dfeb6aeecde186367130c",
+  "owner_authorization": {
+    "manual_apply_retailer": "gladiator-nutrition",
+    "maximum_manual_runs": 1,
+    "guarded_merge": true,
+    "shopping_deployment": true,
+    "other_retailers": false
+  },
+  "existing_mechanisms": [
+    "Shared Retailer Offer Refresh",
+    "retailer-offer-production-write concurrency",
+    "fit-house-offer-refresh shared engine",
+    "existing registration/approver/executor",
+    "retailer-offer-refresh-postflight",
+    "shared sealed Review Queue publisher"
+  ],
+  "invariants": [
+    "no new executor/importer/approval path",
+    "actual workflow_dispatch provenance",
+    "unchanged stock/identity/price guardrails and owner holds",
+    "other retailer manual permissions unchanged",
+    "no migration/credentials/infrastructure/Phase A/B"
+  ],
+  "local_evidence": {
+    "focused": {
+      "tests": 194,
+      "passed": 194,
+      "skipped": 0
+    },
+    "quick": {
+      "result": "PASS",
+      "tests": 1620,
+      "passed": 1617,
+      "failed": 0,
+      "skipped": 3,
+      "log_sha256": "2846a0590e7e474321c3f2fd0515414b6e174fa57d07327af1997b8dca4fbbc8"
+    },
+    "full": {
+      "result": "PASS",
+      "tests": 4648,
+      "passed": 4645,
+      "failed": 0,
+      "skipped": 3,
+      "log_sha256": "f053d07f23148a060060a78e3b4667a39e4d38e711b6ce1d7e1489a5c5f5b9fb"
+    },
+    "project_guardian": "PASS",
+    "test_inventory": {
+      "count": 377,
+      "changed": false
+    },
+    "production_credentials_in_quality_gate": false
+  },
+  "live_evidence": null,
+  "snapshot": "Pre-release checkpoint. Final release and single-run closeout are recorded in the release PR description.",
+  "workflow_sha256": "0c7b34b851994e741ff50d75b8f54eb1ce860f5a4321b35ff8be4330fc8b2e58",
+  "shared_executor": "UNCHANGED",
+  "manual_runs_dispatched": 0
+}
