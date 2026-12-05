@@ -2895,5 +2895,586 @@
       "integrity-browser-extra.json": "7e03e38614053eac9953b3a1aa6c3195f0d5b0b10a0531210c72a2c044be4572",
       "integrity-article.en.html": "90f2472c85ab5eae788b0b0efd932a43f0cc9a7ec8210ff3bec3f1f3c7b85fd4"
     }
+  },
+  "finalEditorialRevision": {
+    "status": "PASS / READY FOR RELEASE REVIEW; PUBLICATION NOT STARTED",
+    "reviewedHead": "b111f887e33546cf9111f7166fc4607337c87de9",
+    "baseMain": "397f2546cb8d87748f09ca36369d91184a453d12",
+    "recordedAt": "2026-12-05T23:10:26.229Z",
+    "authorization": "Owner-approved editorial revision only, same Draft PR598. Stop before release. No further confirmation needed for these edits.",
+    "supersedes": "The public wording and editorial ordering in earlier revision records are historical. This final article and five unsent drafts use only the approved retailer-group methodology; no corporate relationship or verified ownership claim is made.",
+    "publicMethodology": "For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.",
+    "headline": "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap",
+    "primary": {
+      "label": "Main grouped analysis",
+      "variants": 44,
+      "products": 19,
+      "retainedObservations": 94,
+      "medianGapPence": 489,
+      "medianPercentageDifference": 19.93327773144287,
+      "atLeast5GBP": 22,
+      "onePerProduct": {
+        "products": 19,
+        "medianGapPence": 373
+      }
+    },
+    "secondary": {
+      "label": "Original historical storefront-level analysis",
+      "variants": 50,
+      "products": 21,
+      "retainedObservations": 110,
+      "medianGapPence": 478,
+      "medianPercentageDifference": 19.77358867267124,
+      "atLeast5GBP": 22,
+      "onePerProduct": {
+        "products": 21,
+        "medianGapPence": 301
+      }
+    },
+    "numericalReproduction": {
+      "status": "PASS",
+      "independentMethod": "Independent arithmetic from unchanged110-row sanitized observation CSV, without importing stored group statistics or application pricing code. Recompute item+recorded shipping, sort prices within exact product/variant, retain lowest price per comparison group, require two groups, use lower total for percentage denominator; lowest eligible variant ID per product.",
+      "sourceObservations": 110,
+      "allDerivedGroupsAndStatisticsMatchUnchangedArchive": true,
+      "sourceRecapture": 0
+    },
+    "preservation": {
+      "immutableSHA256": {
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json": "37d195bfe3eef590803d38b008c40aa8215e9474b3e2d4ab28c544f7876ccf6f",
+        "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json": "9513c4d946099dcd904eaf5961124fab1c183c4858aaf5d3e6fcf239dc352f20",
+        "docs/research/uk-supplement-price-check-2026-12-05.csv": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+        "docs/research/uk-supplement-price-check-2026-12-05-offers.csv": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+        "public/research/uk-supplement-price-check-2026-12-05.csv": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+        "public/research/uk-supplement-price-check-2026-12-05-offers.csv": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+        "tmp/authority-research-20261205/source-snapshot.json": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981"
+      },
+      "originalObservationsChanged": 0,
+      "newCSVFiles": 0,
+      "downloadLabels": "Original50-variant storefront comparisons and110 original observations; not44-variant CSVs"
+    },
+    "editorial": {
+      "primary44LeadsHeadlineIntroCardsAndComparisonColumns": true,
+      "original50Secondary": true,
+      "methodologyVisibleOnce": true,
+      "noUnsupportedOwnershipOrRelationshipClaims": true,
+      "exactSnapshotAndCheckTimesPreserved": true,
+      "sampleFlavourMarketplaceDeliveryAndTimeLimitsPreserved": true,
+      "affiliateDisclosurePreserved": true,
+      "gapsAreNotAchievedSavings": true,
+      "britishEnglishManuscriptUpdated": true,
+      "existingUnsentPitchesUpdated": 5,
+      "prospectsUnchanged": 6,
+      "outreachSent": 0
+    },
+    "architecture": {
+      "newRoutes": 0,
+      "newDependencies": 0,
+      "newQueries": 0,
+      "newPricingEngines": 0,
+      "newClientGenerators": 0,
+      "newRuntimeFetches": 0,
+      "readerCacheShellHeadersAndSchemaMechanismUnchanged": true,
+      "sourceParity": [
+        {
+          "file": "app/lib/ukSupplementPriceResearch.ts",
+          "normalizedSHA256": "0aa45f5167ecb28874bc3caa4472d131c286dbe03c154352bdb65226ba9d2d10",
+          "pass": true
+        },
+        {
+          "file": "app/components/BuyingGuide.tsx",
+          "normalizedSHA256": "c352267214bb7e21eb6970699e07fcfcf615637004e17bdb72821fad0c280393",
+          "pass": true
+        },
+        {
+          "file": "app/lib/indexabilityLifecycle.ts",
+          "normalizedSHA256": "288916c1e2234fd5e5a38bc1ee37f460b6cdcba717689cbe585d1694497f73bf",
+          "pass": true
+        },
+        {
+          "file": "app/lib/lifecycleDataCache.ts",
+          "normalizedSHA256": "8c452fecffa2dc1d7d4693b06ae0f5335993612ecf3eba8eeb2794e94337ae72",
+          "pass": true
+        },
+        {
+          "file": "app/sitemap.ts",
+          "normalizedSHA256": "305f26ed9e0360b6aed3d9de96e9ffd888c0f33d66ec4a1813a696a617f105cf",
+          "pass": true
+        },
+        {
+          "file": "next.config.ts",
+          "normalizedSHA256": "54d96476074851db3e848d6a7d145887e2b338eb9cb6c19e2b15fa6977bf43c5",
+          "pass": true
+        },
+        {
+          "file": "vercel.json",
+          "normalizedSHA256": "bc6dbee90964da3cf34107aaf5d065b96f8eb4bbe4adfd77955ab22ddcf96912",
+          "pass": true
+        },
+        {
+          "file": "scripts/quality-gate-manifest.json",
+          "normalizedSHA256": "01d27012d608cef06bb29b97faa55b31782112dbd35df33e76ea84503b022139",
+          "pass": true
+        },
+        {
+          "file": "app/brands/per4m/page.tsx",
+          "normalizedSHA256": "9b80e8c6299a6f8c51f9a56271093178123d7a84ee3cc80498b703a190445a9b",
+          "pass": true
+        },
+        {
+          "file": "app/product/[id]/page.tsx",
+          "normalizedSHA256": "b8f4006854a419bebacf65d0599cd5a7ca67bd5cbef73fb21720bb7702c2c691",
+          "pass": true
+        },
+        {
+          "file": "app/lib/productPresentation.ts",
+          "normalizedSHA256": "b431eb43f07a396c5be2ffa12e63296c506b80eacf17f81a3d4e0bc4a826000f",
+          "pass": true
+        },
+        {
+          "file": "app/lib/dealsPriceIntelligence.ts",
+          "normalizedSHA256": "cbb5af68140bb9e0cbc70ec549f4be041bab8d3652bf78ad6b1e95fe22f3ea91",
+          "pass": true
+        },
+        {
+          "file": "app/lib/pricing.ts",
+          "normalizedSHA256": "718cb7e131c6c46f527544a27e20e783612b63b7fae017f1562ce78237d65796",
+          "pass": true
+        },
+        {
+          "file": "app/lib/offerFreshness.ts",
+          "normalizedSHA256": "25b31c049b763954f625912469c72e20560d807789798cb39b6d6a54bb3adb4f",
+          "pass": true
+        }
+      ]
+    },
+    "lifecycle": {
+      "status": "planned",
+      "robots": "noindex, follow",
+      "canonical": "/guides/uk-supplement-price-check-2026-12",
+      "emittedSitemapEntries": 0,
+      "newIncomingSiteLinks": 0,
+      "branchDeploymentsDisabled": true
+    },
+    "validation": {
+      "focused": {
+        "startedAt": "2026-12-05T22:50:42.836Z",
+        "completedAt": "2026-12-05T22:50:55.765Z",
+        "args": [
+          "--test",
+          "scripts/buying-guides.test.js",
+          "scripts/indexability-lifecycle.test.js",
+          "scripts/lifecycle-data-cache.test.js",
+          "scripts/lifecycle-error-contract.test.js",
+          "scripts/sitemap-readiness.test.js"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 53,
+          "pass": 53,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "failures": []
+      },
+      "quick": {
+        "startedAt": "2026-12-05T22:52:00.132Z",
+        "completedAt": "2026-12-05T22:56:32.809Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "quick"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 1631,
+          "pass": 1628,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarnings": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "full": {
+        "startedAt": "2026-12-05T22:57:53.312Z",
+        "completedAt": "2026-12-05T23:07:07.688Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "full"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 4659,
+          "pass": 4656,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarnings": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "projectGuardian": "PASS before/after status and evidence changes",
+      "typeScript": "PASS",
+      "eslint": "PASS; zero errors/five existing warnings",
+      "build": "PASS",
+      "inventory": {
+        "count": 377,
+        "safe": 313,
+        "integration": 60,
+        "artifact": 4,
+        "quick": 73,
+        "review": "Existing test cases updated only; no test file added/removed/renamed and manifest unchanged"
+      },
+      "actualSource": {
+        "baselineHead": "b111f887e33546cf9111f7166fc4607337c87de9",
+        "baseline": "Fresh local HTTP200 capture before edits/build; all four screenshots byte-identical to the existing reviewed-head screenshots, reused without duplication",
+        "before": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 216,
+            "cls": 0,
+            "ttfbMs": 27.399999991059303,
+            "htmlBytes": 207535
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 132,
+            "cls": 0,
+            "ttfbMs": 29.100000008940697,
+            "htmlBytes": 207535
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 140,
+            "cls": 0,
+            "ttfbMs": 28.299999997019768,
+            "htmlBytes": 207535
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 128,
+            "cls": 0,
+            "ttfbMs": 23.19999998807907,
+            "htmlBytes": 207535
+          }
+        ],
+        "after": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 348,
+            "cls": 0,
+            "ttfbMs": 82.30000001192093,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 184,
+            "cls": 0,
+            "ttfbMs": 58.19999998807907,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 192,
+            "cls": 0,
+            "ttfbMs": 53,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 288,
+            "cls": 0,
+            "ttfbMs": 107.3999999910593,
+            "htmlBytes": 206352
+          }
+        ],
+        "http": {
+          "before": {
+            "at": "2026-12-05T22:46:17.774Z",
+            "phase": "before",
+            "status": 200,
+            "htmlBytes": 207578,
+            "htmlSHA256": "5d4084feb1a7434a5933780d0dbc441eb06557f8fb1510b40323295c031ba8d7",
+            "warmMedianTTFB": 49.847900000000095,
+            "jsBytes": 666717,
+            "cssBytes": 82325,
+            "control": {
+              "htmlBytes": 27940,
+              "visibleTextSHA256": "9f4869e1816aaa664c8670c42ea16d8cc11c541a5810f54989c66e78920502fb"
+            },
+            "robots": true,
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12"
+          },
+          "after": {
+            "at": "2026-12-05T23:07:44.874Z",
+            "phase": "after",
+            "status": 200,
+            "htmlBytes": 206395,
+            "htmlSHA256": "b0d5f22affe6f8dd86f88b366fc59b4befdb88b242b4eda42ce32a76d5f1ae7e",
+            "warmMedianTTFB": 57.45989999999995,
+            "jsBytes": 666717,
+            "cssBytes": 82325,
+            "control": {
+              "htmlBytes": 27940,
+              "visibleTextSHA256": "9f4869e1816aaa664c8670c42ea16d8cc11c541a5810f54989c66e78920502fb"
+            },
+            "robots": true,
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "downloads": [
+              {
+                "filename": "uk-supplement-price-check-2026-12-05.csv",
+                "bytes": 16577,
+                "sha256": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+                "robots": "noindex, follow",
+                "contentType": "text/csv; charset=utf-8"
+              },
+              {
+                "filename": "uk-supplement-price-check-2026-12-05-offers.csv",
+                "bytes": 30582,
+                "sha256": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+                "robots": "noindex, follow",
+                "contentType": "text/csv; charset=utf-8"
+              }
+            ]
+          }
+        },
+        "accessibility": {
+          "width": 320,
+          "h1": "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap",
+          "method": "For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.",
+          "methodHidden": false,
+          "primaryCards": [
+            "44",
+            "£4.89",
+            "22 of 44"
+          ],
+          "comparisonFocusable": true,
+          "comparisonScrolls": true,
+          "columns": [
+            "Measure",
+            "Main: retailer groups",
+            "Secondary: storefronts"
+          ],
+          "downloads": [
+            {
+              "href": "/research/uk-supplement-price-check-2026-12-05.csv",
+              "text": "50 exact-variant storefront comparisons (CSV)",
+              "tabIndex": 0
+            },
+            {
+              "href": "/research/uk-supplement-price-check-2026-12-05-offers.csv",
+              "text": "110 original retailer observations with source checks (CSV)",
+              "tabIndex": 0
+            }
+          ],
+          "bodyOverflow": false,
+          "schemaTypes": [
+            "WebPage",
+            "BreadcrumbList"
+          ],
+          "schemaName": "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap",
+          "keyboardScrollLeft": 40,
+          "methodScreenshot": {
+            "clip": {
+              "x": 0,
+              "y": 8214,
+              "width": 320,
+              "height": 900,
+              "scale": 1
+            },
+            "methodTop": 16.5,
+            "methodBottom": 318.5
+          },
+          "harnessNote": "Keyboard/focus scrolling affected the initial viewport-only screenshot alignment. The final method image uses measured document-coordinate capture with its complete bounds, without changing the application."
+        },
+        "interaction": {
+          "open": true,
+          "fullRows": 50,
+          "regionFocusable": true,
+          "overflow": false,
+          "headers": [
+            "Exact variant",
+            "Pack",
+            "Retailer observations",
+            "Gap"
+          ],
+          "links": [
+            "/product/optimum-nutrition-micronised-creatine-317g?variant=783",
+            "/product/applied-nutrition-abe-pump-500g?variant=762",
+            "/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g?variant=785"
+          ]
+        },
+        "exceptions": [],
+        "screenshots": [
+          {
+            "phase": "before",
+            "width": 1440,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-1440.png",
+            "sha256": "3c5f606e89d0d13999bcfee8fce8ec92b76a27d9cf7c454816ff1cb58fc7e59c",
+            "freshBaselineByteIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 1440,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-1440.png",
+            "sha256": "1c9805d0f1c0e69ad7fdcceeb872404562fc5bc3d2d03f6b5b366626352715d1"
+          },
+          {
+            "phase": "before",
+            "width": 768,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-768.png",
+            "sha256": "60fbda021740c915b8d07adcdbcd712c7c03e674e03946db33738ab75609dd75",
+            "freshBaselineByteIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 768,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-768.png",
+            "sha256": "3317e88bb3d172ed080dcda1a924ddd18aa53650a59061b3c0f50c8fe9ab09ed"
+          },
+          {
+            "phase": "before",
+            "width": 390,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-390.png",
+            "sha256": "e04a77bd7bb2f2f61c75a2dd0219a11e8bd381adf8488076f3ef670e4a990b5b",
+            "freshBaselineByteIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 390,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-390.png",
+            "sha256": "191fc43fe01ed9d710e1782b6227adf2b279a842c21da95f9f98002e31d2f51e"
+          },
+          {
+            "phase": "before",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-320.png",
+            "sha256": "6bb2e4ca3bd0ed6caed687cc20fc513e19c09e75bf8d8dbaeb7be603f14d8112",
+            "freshBaselineByteIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-320.png",
+            "sha256": "79115ab48556f3cfdf4db0efef4a31204539bd8f3597d48c237862e429a89cba"
+          },
+          {
+            "phase": "after",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-table-320.png",
+            "sha256": "fb97b77bb98e752c471a31827b4154e67f38339e2fe558c9da729b9b7e0387b2"
+          },
+          {
+            "phase": "after",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-methodology-320.png",
+            "sha256": "a7c44339b56e10c9e681453101da61d0c015e9591fca63c4a4b3206ab75e6514"
+          }
+        ],
+        "runtime": {
+          "guard": {
+            "at": "2026-12-05T23:07:32.610Z",
+            "pid": 20576,
+            "mode": "Local only; production credentials absent; external and database network forbidden"
+          },
+          "fetchCalls": 0,
+          "databaseCalls": 0,
+          "productionCredentials": false
+        },
+        "limits": "Unthrottled local lab observations; no production performance or field CWV claim"
+      }
+    },
+    "protected": {
+      "seo20": "Frozen; no title/experiment clock changes",
+      "seo21to34": "All existing guide/page source unchanged",
+      "experiment01": "All six URLs, cohort and29December window unchanged; no incoming links to them from the new page",
+      "pr576": "Untouched",
+      "retailers": "Automation, Review Queue, source approvals, identity mappings, offer publication and price history unchanged",
+      "other": "IndexNow, nutrition approval system, PhaseA/B unchanged"
+    },
+    "publication": "NOT STARTED",
+    "outreachSent": 0,
+    "productionWrites": 0,
+    "sourceRecaptures": 0,
+    "retailerRefreshes": 0,
+    "googleSubmissions": 0,
+    "merge": false,
+    "deployment": false,
+    "remainingBlockers": "No editorial or numerical blocker. Release, lifecycle/indexability transition, sitemap/internal linking, deployment/live verification and outreach remain outside this authorization.",
+    "finalHeadAndCI": "Exact final HEAD and exact-HEAD CI links recorded in existing PR598 description after commit; no self-referential commit hash in committed evidence.",
+    "privateEvidenceHashes": {
+      "final-editorial-source-hashes.json": "03a44312264fa2f07d7c91a7de72a665d5bff652a867d564ddb0c69452cef51c",
+      "final-editorial-recalculation.json": "9513c4d946099dcd904eaf5961124fab1c183c4858aaf5d3e6fcf239dc352f20",
+      "final-editorial-independent-summary.json": "1727c95b739d6206e0159c2de9912f328f5c5b6f646b131d74bba599a39fc2e6",
+      "final-editorial-focused.json": "9dd5afb33764e73b6e655d78884742cf41a9327a4a89d4d3f90a65841880cceb",
+      "final-editorial-quick.json": "7a924f9f4bec3d7a9c67143ac1c84c219a97ef160e3e9571124fb868a3f68f68",
+      "final-editorial-full.json": "7d7a91609eccb395426acba4c4a2507651234caab1c2315153eeec2aecf7907e",
+      "final-editorial-before-browser.json": "5ee84fe758ad70e5167b0849c69b7a963f89a691a158136f87258fa0eede71e4",
+      "final-editorial-after-browser.json": "6a1d27bf3af516dacbe988c52a82a9f4b84a11dc75b0b76a994ffce9fd70d17c",
+      "final-editorial-before-http.json": "31115b4f5160b7041d9a40f148e12bbdca91911a377a50c8c5ae9db1031bf54e",
+      "final-editorial-after-http.json": "608cf59dc66ae02e6f90a5c89689c0fd724aeac112e15cd11ed219b404907cfd",
+      "final-editorial-accessibility.json": "c3bbc271e05c76a983af194e9b83f7b157093991756d8e06dc968c74f0e65d98",
+      "final-editorial-article.en.html": "7b50cad891700e8f51594a4d92ca427dd101c824a0872992b69bc89f2d3685cc"
+    }
   }
 }

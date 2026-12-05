@@ -3,19 +3,21 @@ Publication and any outreach require separate owner decisions. The proposed webs
 
 1. TO: Women's Running editorial / digital team
 Verified contact path: https://www.womensrunning.co.uk/contact-us/
-SUBJECT: Research for a buying-cost sidebar: 50 exact supplement variants, delivery included
+SUBJECT: Research for a buying-cost sidebar: 44 exact supplement variants, delivery included
 
 Hello Women's Running team,
 
 Your 2026 protein-powder guide gives readers pack sizes and per-serving prices. We have prepared a complementary piece of original price research: what changes when someone compares the exact same supplement variant at different UK retailers, with delivery included?
 
-Our 5 December 2026 snapshot retained 50 matched variants from 21 product families across eight direct retailer storefronts. The median observed delivered-price gap was £4.78; 22 of the 50 gaps were at least £5. Packs, flavours and formulations were kept separate.
+Using existing SupplementScout catalogue records retrieved on 5 December 2026, our main grouped comparison covers 44 exact variants from 19 product families. The median delivered-price difference was £4.89; 22 of 44 differences were at least £5.
 
-Those eight names are storefronts, not eight independently owned businesses: GYM HIGH and Whey Okay are commercially connected. Combining them and retaining their lowest observed delivered total leaves 44 qualifying variants from 19 product families, a £4.89 median gap and 22 of 44 gaps of at least £5. Other storefronts' ultimate ownership has not been audited.
+For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.
 
-The reader-service angle is checking the final purchase cost after choosing a product, rather than another product ranking. This was a selective catalogue sample, not a representative survey or research specifically about women.
+The unchanged original storefront-level dataset remains secondary research: 50 variants, 21 product families, 110 retailer observations and a £4.78 median difference. Separately named retailers do not necessarily represent separately owned businesses; retailer ownership has not been verified.
 
-The unpublished article, full dated table and methodology are ready for independent review. We can share them if useful for a future buying-cost feature.
+The reader-service angle is checking the final purchase cost after choosing a product, rather than another product ranking. This was a selective catalogue sample, not a representative survey or research specifically about women. Checks were not simultaneous and recorded delivery may differ at checkout. SupplementScout is an affiliate-supported comparison site.
+
+The unpublished article, full dated table and methodology are ready for editorial review. We can share them if useful for a future buying-cost feature.
 
 SupplementScout Editorial Team
 
@@ -29,13 +31,15 @@ Hello Which? editorial team,
 
 Your protein-powder coverage considers cost alongside product evidence. We have prepared a small, auditable price study that keeps the product constant and compares the retailer instead.
 
-In existing verified offer records retrieved on 5 December 2026, 50 exact supplement variants qualified at two or more direct UK retailer storefronts. Across those variants the median highest-minus-lowest delivered total was £4.78; 22 of 50 differed by at least £5.
+Using existing SupplementScout catalogue records retrieved on 5 December 2026, our main grouped comparison covers 44 exact variants from 19 product families. The median delivered-price difference was £4.89; 22 of 44 differences were at least £5.
 
-This counts named storefronts, not independently owned businesses. GYM HIGH and Whey Okay are commercially connected; combining them, keeping their lowest eligible delivered total and requiring two remaining comparison groups leaves 44 variants / 19 product families, a £4.89 median gap and 22 of 44 gaps of at least £5. Other retailers' ultimate ownership has not been audited.
+For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.
 
-Every retained retailer observation includes item price, recorded delivery and its source check time. We excluded unknown shipping, stale offers, unresolved variants and marketplace sellers whose independence from direct retailers could not be established. The percentage calculation uses the lower delivered price as its denominator.
+The unchanged original storefront-level dataset remains secondary research: 50 variants, 21 product families, 110 retailer observations and a £4.78 median difference. Separately named retailers do not necessarily represent separately owned businesses; retailer ownership has not been verified.
 
-This is a non-representative catalogue snapshot, not a claim about average UK consumer savings. The unpublished article and row-level data are available for your scrutiny if the consumer-price angle is useful.
+Every retained retailer observation includes item price, recorded delivery and its source check time. We excluded unknown shipping, stale offers, unresolved variants and marketplace listings without a separately established seller comparison. The percentage calculation uses the lower delivered price as its denominator.
+
+This is a non-representative catalogue snapshot, not a claim about average UK consumer savings. Checks were not simultaneous and recorded delivery may differ at checkout. SupplementScout is an affiliate-supported comparison site. The unpublished article and row-level data are available for your scrutiny if the consumer-price angle is useful.
 
 SupplementScout Editorial Team
 
@@ -43,19 +47,21 @@ SupplementScout Editorial Team
 
 3. TO: NutraIngredients Europe editorial team
 Verified contact path: https://www.nutraingredients.com/Info/Contact-us/
-SUBJECT: Within-variant UK retailer price dispersion: a dated 50-variant dataset
+SUBJECT: Within-variant UK retailer price dispersion: a dated 44-variant grouped comparison
 
 Hello NutraIngredients Europe team,
 
 Your coverage of protein-powder price distributions has examined variation between products. We have prepared a different, narrower dataset: delivered-price differences between retailers for an already matched supplement variant.
 
-The 5 December 2026 snapshot contains 50 variants from 21 product families and 10 brands, with 110 retailer–variant observations across eight direct UK storefronts. The median monetary gap was £4.78; the separately calculated median percentage gap was 19.8%, measured against each variant's lowest delivered total.
+Using existing SupplementScout catalogue records retrieved on 5 December 2026, our main grouped comparison covers 44 exact variants from 19 product families. The median delivered-price difference was £4.89; 22 of 44 differences were at least £5. The separately calculated median percentage difference was 19.9%, measured against the lowest delivered total for each variant.
 
-We keep flavour, formulation, pack size and pack count constant. The method excludes marketplace sellers and ambiguous matches. A sensitivity check retaining one variant per product family produced a £3.01 median gap across 21 observations.
+For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.
 
-The original eight names are observed storefronts, not eight independently owned retailers. GYM HIGH and Whey Okay are commercially connected. Combining that pair at its lowest observed delivered total and requiring two comparison groups leaves 44 variants / 19 product families, a £4.89 median gap and 22 of 44 gaps of at least £5. Selecting one variant per product in that grouped sample gives 19 observations and £3.73. Other storefronts' ultimate ownership has not been audited.
+The unchanged original storefront-level dataset remains secondary research: 50 variants, 21 product families, 110 retailer observations and a £4.78 median difference. Separately named retailers do not necessarily represent separately owned businesses; retailer ownership has not been verified.
 
-The sample is selective and checks were asynchronous, so we make no market-wide pricing or causal claims. We can share the unpublished article, dated observations and calculation method for independent editorial assessment.
+We keep flavour, formulation, pack size and pack count constant. The method excludes marketplace sellers and ambiguous matches. The grouped one-variant-per-product check, selecting the lowest qualifying variant ID, gave 19 products and a £3.73 median; the original storefront check gave 21 products and £3.01.
+
+The sample is selective and checks were asynchronous, so we make no market-wide pricing or causal claims. Recorded delivery may differ at checkout. SupplementScout is an affiliate-supported comparison site. We can share the unpublished article, dated observations and calculation method for editorial assessment.
 
 SupplementScout Editorial Team
 
@@ -69,11 +75,15 @@ Hello 220 Triathlon team,
 
 Your recent protein-coffee article asked a useful value question: what is the buyer actually paying for? We have prepared a related purchasing-cost study, this time comparing the same supplement variant between UK retailers rather than different products.
 
-In our 5 December 2026 snapshot, 50 exact variants across eight direct retailer storefronts had a £4.78 median delivered-price gap. One documented example was Optimum Nutrition Micronised Creatine, Unflavoured 317g: £18.99 plus £4.99 delivery versus £23.72 plus £3.99, giving recorded totals of £23.98 and £27.71.
+Using existing SupplementScout catalogue records retrieved on 5 December 2026, our main grouped comparison covers 44 exact variants from 19 product families. The median delivered-price difference was £4.89; 22 of 44 differences were at least £5.
 
-Those are dated observations, not current deal promises or recommendations to take creatine. The study is a selective catalogue sample and does not assess suitability or sporting performance.
+For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.
 
-The eight names count storefronts, not independently owned businesses. GYM HIGH and Whey Okay are commercially connected. A sensitivity check combining them at their lowest observed delivered total leaves 44 qualifying variants from 19 product families, a £4.89 median gap and 22 of 44 gaps of at least £5. Other storefronts' ultimate ownership has not been audited.
+The unchanged original storefront-level dataset remains secondary research: 50 variants, 21 product families, 110 retailer observations and a £4.78 median difference. Separately named retailers do not necessarily represent separately owned businesses; retailer ownership has not been verified.
+
+One documented example was Optimum Nutrition Micronised Creatine, Unflavoured 317g: £18.99 plus £4.99 delivery versus £23.72 plus £3.99, giving recorded totals of £23.98 and £27.71.
+
+Those are dated observations, not current deal promises or recommendations to take creatine. The study is a selective catalogue sample and does not assess suitability or sporting performance. Checks were not simultaneous and recorded delivery may differ at checkout. SupplementScout is an affiliate-supported comparison site.
 
 The unpublished article and full source-linked data are ready if a practical price-check feature would help your readers.
 
@@ -89,12 +99,14 @@ Hello Athletics Weekly team,
 
 Your nutrition and supplements round-up puts prices alongside products, and your contact page invites ideas for reader-service features. We have prepared original data for a focused buying-cost story.
 
-We compared existing verified offers for 50 exact supplement variants on 5 December 2026. After matching flavour, formulation and pack details and including recorded delivery, the median observed retailer gap was £4.78. Twenty-two of the 50 variants differed by at least £5.
+Using existing SupplementScout catalogue records retrieved on 5 December 2026, our main grouped comparison covers 44 exact variants from 19 product families. The median delivered-price difference was £4.89; 22 of 44 differences were at least £5.
 
-The article includes documented examples from creatine, pre-workout and amino acids, plus every dated retailer observation. It does not recommend athletes use these products, assess efficacy or replace advice about supplement safety. Eight direct retailer storefronts qualified; this was not a representative UK market survey.
+For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.
 
-Those storefronts do not imply eight independently owned retailers. GYM HIGH and Whey Okay are commercially connected. Combining them at their lowest eligible delivered total, with at least two comparison groups still required, leaves 44 variants from 19 product families, a £4.89 median gap and 22 of 44 gaps of at least £5. Other storefronts' ultimate ownership has not been audited.
+The unchanged original storefront-level dataset remains secondary research: 50 variants, 21 product families, 110 retailer observations and a £4.78 median difference. Separately named retailers do not necessarily represent separately owned businesses; retailer ownership has not been verified.
 
-We can share the unpublished article and reproducible table for your independent consideration if a feature about checking purchase costs would be useful.
+The article includes documented examples from creatine, pre-workout and amino acids, plus every dated retailer observation. It does not recommend athletes use these products, assess efficacy or replace advice about supplement safety. This was not a representative UK market survey. Checks were not simultaneous and recorded delivery may differ at checkout. SupplementScout is an affiliate-supported comparison site.
+
+We can share the unpublished article and reproducible table for your editorial consideration if a feature about checking purchase costs would be useful.
 
 SupplementScout Editorial Team

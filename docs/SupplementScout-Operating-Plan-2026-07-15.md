@@ -1,5 +1,28 @@
 # SupplementScout Operating Plan
 
+**5 December 2026 PR598 final editorial revision — approved methodology only:**
+The owner authorizes one final editorial change on reviewed HEADb111f887.
+The primary result is the existing grouped44-variant/19-product analysis:
+GBP4.89 median,22/44 gaps >=GBP5,19.9% median percentage difference;
+one variant per product gives19/GBP3.73. Original50 variants/21 products/
+110 observations/GBP4.78 remain secondary storefront-level research.
+Use the owner's exact retailer-group methodology; the prior proposed relationship
+wording below is historical and superseded for article/manuscript/outreach.
+No retailer ownership or corporate relationship is asserted. The two JSON data
+archives, original snapshot and both original CSV downloads stay byte-identical.
+Only editorial content, existing tests and revision evidence change. Focused53,
+quick1628/full4656, TypeScript/ESLint/build/Guardian and actual-source
+1440/768/390/320px QA PASS; three prior skips/five lint warnings remain. SSR,
+metadata/schema, downloads and keyboard access pass with zero runtime fetch/DB
+reads and unchanged JS/CSS. Ready for release review; publication not started. Page remains planned/noindex/follow, outside
+emitted sitemap, without new incoming links and with branch deployments disabled.
+SEO20 stays frozen; SEO21–34, Experiment01 through29December2026, PR576 and all
+retailer/IndexNow/Review Queue/nutrition/PhaseA/B controls remain unchanged.
+No source recapture, refresh, new route/query/fetch/dependency, production write,
+Google submission, outreach, merge or deployment. Stop before release.
+Evidence: docs/rollouts/authority-price-research-2026-12-05.json (final revision).
+
+
 **5 December 2026 PR598 editorial integrity revision — same Draft only:**
 The owner authorizes one archive-only revision of reviewed HEAD6e06e0c9.
 Preserve the original snapshot,50-variant storefront analysis and110 source

@@ -183,16 +183,34 @@ test("research CSV downloads are unchanged sanitized archive projections with sc
   }
 });
 
-test("research visibly discloses related businesses and keeps both analyses and download denominators explicit", async () => {
-  const html = renderToStaticMarkup(await load(researchFile).default());
+test("research leads with the grouped result, uses approved methodology and preserves secondary archive labels", async () => {
+  const page = load(researchFile);
+  const html = renderToStaticMarkup(await page.default());
+  const approved = "For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.";
   const methodology = html.slice(html.indexOf('<section aria-labelledby="methodology"'), html.indexOf('<section aria-labelledby="sample-limits"'));
-  assert.match(methodology, /GYM HIGH and Whey Okay are commercially connected retail businesses/);
-  assert.match(methodology, /42 include at least one.*10 include both.*6 include no other storefront/);
-  assert.match(methodology, /Different retailer IDs identify storefronts; they do not establish independent ownership/);
-  assert.match(methodology, /have not audited their ultimate beneficial ownership/);
+  assert.ok(methodology.includes(approved));
+  assert.equal(html.split(approved).length - 1, 1, "approved method is visible once, without repeated disclosure");
+  assert.match(methodology, /Separately named retailers do not necessarily represent separately owned businesses; retailer ownership has not been verified/);
   assert.doesNotMatch(methodology, /<details/);
-  for (const text of [/A\. Original storefront-level measurement: 50 variants/, /B\. Combining commercially related storefronts: 44 variants/, /44 \/ 19/, /22 \/ 44 \(50\.0%\)/, /19 \/ £3\.73/, /21 \/ £3\.01/, /£4\.89/, /Northern Ireland, the Highlands or islands/, /These files describe A, not the 44-variant sensitivity B/]) assert.match(html, text);
+  const primary = html.slice(html.indexOf('<section aria-labelledby="findings"'), html.indexOf('<section aria-labelledby="storefront-analysis"'));
+  assert.match(primary, /44 exact variants/); assert.match(primary, /22 of 44/); assert.match(primary, /£4\.89/); assert.match(primary, /19\.9%/);
+  assert.doesNotMatch(primary, /£4\.78|22 of 50/);
+  const metadata = await page.generateMetadata();
+  assert.match(metadata.title, /44 Exact Variants, £4\.89/);
+  assert.match(metadata.description, /44 exact supplement variants, 19 product families and a £4\.89/);
+  for (const text of [/Secondary research: the original 50-variant storefront analysis/, /44 \/ 19/, /22 \/ 44 \(50\.0%\)/, /19 \/ £3\.73/, /21 \/ £3\.01/, /£4\.78/, /Northern Ireland, the Highlands or islands/, /unchanged original 50-variant storefront dataset/, /secondary storefront-level data, not a 44-variant grouped CSV/]) assert.match(html, text);
+  const comparison = html.slice(html.indexOf('id="analysis-denominators"'), html.indexOf('id="spread-distribution"'));
+  assert.match(comparison, /Main: retailer groups.*Secondary: storefronts/s);
+  assert.match(comparison, /£4\.89.*£4\.78/s);
   assert.equal((html.match(/href="\/research\/[^\"]+\.csv" download=""/g) || []).length, 2);
+  assert.doesNotMatch(html + metadata.title + metadata.description, /commercially connected|commercially related|independent research/i);
+  const drafts = fs.readFileSync(path.join(root, "docs/research/Outreach-drafts.en.txt"), "utf8");
+  assert.equal(drafts.split(approved).length - 1, 5);
+  assert.equal((drafts.match(/SupplementScout Editorial Team/g) || []).length, 5);
+  assert.doesNotMatch(drafts, /commercially connected|commercially related|independent research/i);
+  const study = require("../app/lib/research/uk-supplement-price-check-2026-12-05.json");
+  const grouped = require("../app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json");
+  for (const key of study.exampleKeys) assert.equal(grouped.groups.find((r) => r.groupKey === key).differencePence, study.groups.find((r) => r.groupKey === key).differencePence);
 });
 
 test("research Draft is planned, noindex and canonical for base and parameter URLs", async () => {
@@ -212,7 +230,7 @@ test("research initial HTML contains historical results, complete data and exact
   const html = renderToStaticMarkup(await page.default());
   assert.match(html, /Historical measurements, not current offers/);
   assert.match(html, /£4\.78/);
-  assert.match(html, /22 of 50/);
+  assert.match(html, /22 of 44/);
   assert.match(html, /110 retailer/);
   assert.match(html, /2026-12-05T17:52:08\.824Z/);
   assert.match(html, /\/product\/optimum-nutrition-micronised-creatine-317g\?variant=783/);
