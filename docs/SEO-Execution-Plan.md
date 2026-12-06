@@ -1,5 +1,20 @@
 # SupplementScout SEO Execution Plan
 
+**6 December 2026 Content Growth Sprint 06 — owner-authorised Draft preparation:**
+The latest owner request authorises two substantiated new buying guides and
+the absent /guides index after free research of13 existing guides and25 new
+candidate intents. Monthly protein budgeting and clear/regular whey value are
+distinct from existing intents. Creatine capsules and the bar-multipack fallback
+remain evidence-gated. Preserve existing13 articles, SEO20/SEO21–34, Experiment01
+through29December and completed PR597/598/599. Research/backlog:
+docs/research/content-growth-sprint06-2026-12-06.md; validation/handoff:
+docs/rollouts/content-growth-sprint06-2026-12-06.md. The three prepared routes
+use launch_approved solely to meet explicitly requested indexable Draft HTML;
+no release is authorised, none is live_verified. Deployment is disabled on
+this branch. This owner decision supersedes prior content STOP limits only
+within this scope. No production write, merge, deployment, paid credit, Google
+submission, social activity, outreach or automatic retry. Stop before release.
+
 **6 December 2026 PR599 — owner-approved production release LIVE VERIFIED:**
 Exact reviewed56a25e46 was ordinarily squash merged ase7dd2bf7ab260169fd71db73540b7d602cf30445
 with approved-tree parity5d1c600b, no force/admin/protection bypass. Automatic Git/main

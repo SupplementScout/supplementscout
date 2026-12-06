@@ -5,6 +5,23 @@
 hub  
 **Source of truth:** `app/lib/indexabilityLifecycle.ts`
 
+## 6 December 2026 — bounded owner decision for Sprint 06
+
+The owner explicitly requests indexable/crawlable Draft HTML for two new buying
+guides and the missing /guides index while separately forbidding merge and any
+deployment. These three routes use the existing `launch_approved` robots and
+sitemap state **in the prepared branch only** to implement that instruction.
+This narrow exception authorises prepared indexability, not release. Keep the
+PR Draft and branch deployment disabled; do not call these routes live_verified
+or start publication without a later release decision. All existing route
+statuses and query-parameter rules remain unchanged.
+
+The new editorial routes render retained local facts or a fixed guide index.
+They have no runtime comparison reader and therefore no comparison data to
+cache. Shared lifecycle robots, canonical, sitemap and error boundaries still
+apply. Every actual comparison reader continues to require the existing scoped
+cache/error contract below; no alternate cache or loader is introduced.
+
 ## Purpose
 
 This contract separates a page's approved launch state from its changing live

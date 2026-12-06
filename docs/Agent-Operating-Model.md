@@ -1,5 +1,18 @@
 # SupplementScout Agent Operating Model
 
+**6 December 2026 Content Growth Sprint 06 — owner-authorised Draft scope:**
+Prepare two evidenced UK buying guides and a lightweight /guides index after
+reviewing the existing13 guides, fresh main/public readbacks, UK final GSC and
+public competitor coverage. The owner's new scope overrides older no-next-
+content/STOP limits for this Draft only. There is no second autonomous agent
+or production-write authority. Keep SEO20 frozen and all SEO21–34, Experiment01
+through29December, PR576/597/598/599 and business-data systems protected.
+The owner requests indexable branch HTML but withholds release; document that
+bounded lifecycle decision, disable branch deployment and retain Draft status.
+No paid research, merge, deployment, data write, submission, social activity,
+outreach or retry. See docs/research/content-growth-sprint06-2026-12-06.md and
+docs/rollouts/content-growth-sprint06-2026-12-06.md. Stop after Draft handoff.
+
 **6 December 2026 PR599 — owner-approved production release LIVE VERIFIED:**
 Exact reviewed56a25e46 was ordinarily squash merged ase7dd2bf7ab260169fd71db73540b7d602cf30445
 with approved-tree parity5d1c600b, no force/admin/protection bypass. Automatic Git/main

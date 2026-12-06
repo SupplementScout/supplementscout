@@ -1,0 +1,73 @@
+{
+  "snapshotDate": "2026-12-06",
+  "retrievedAt": "2026-12-06T20:18:17.177Z",
+  "scope": "Two selected exact variants. Historical worked examples, not a live ranking or UK market average.",
+  "recordHashes": {
+    "isoXp": "a60ae9f07430472106045ecbfb553af16b250cb1be0ef8460437d6521377fb6a",
+    "clearWhey": "a390559651e98d0aea690cec0bfb2325b78938dc3389c5e7d6d1e80c9675a1dc"
+  },
+  "rows": [
+    {
+      "productId": 178,
+      "variantId": 735,
+      "offerId": 1536,
+      "mappingId": 1722,
+      "sourceUrl": "https://wheyokay.com/applied-nutrition-iso-xp-18kg-1113-p.asp",
+      "externalProductId": "1113",
+      "externalVariantId": "1117",
+      "name": "Applied Nutrition ISO-XP 1.8kg",
+      "slug": "applied-nutrition-iso-xp-18kg",
+      "flavour": "Vanilla",
+      "packCount": 1,
+      "weightG": 1800,
+      "retailer": "Whey Okay",
+      "itemPrice": 81.53,
+      "delivery": 3.99,
+      "checkedAt": "2026-12-06T10:27:25.32+00:00",
+      "nutrition": {
+        "evidence": "Manufacturer declares 1.8kg, 72 servings, one 25g scoop and approximately 22g protein per serving.",
+        "source_url": "https://appliednutrition.uk/products/iso-xp",
+        "source_type": "manufacturer_product_page",
+        "net_weight_g": 1800,
+        "product_format": "powder",
+        "serving_size_g": 25,
+        "nutrition_verified": true,
+        "protein_per_serving_g": 22,
+        "unit_pricing_verified": true,
+        "creatine_per_serving_g": null,
+        "serving_count_verified": 72
+      }
+    },
+    {
+      "productId": 338,
+      "variantId": 1020,
+      "offerId": 342,
+      "mappingId": 371,
+      "sourceUrl": "https://wheyokay.com/applied-nutrition-clear-whey-protein-875g-2418-p.asp",
+      "externalProductId": "2418",
+      "externalVariantId": "2419",
+      "name": "Applied Nutrition Clear Whey Protein 875g",
+      "slug": "applied-nutrition-clear-whey-protein-875g",
+      "flavour": "Cherry & Apple",
+      "packCount": 1,
+      "weightG": 875,
+      "retailer": "Whey Okay",
+      "itemPrice": 47.18,
+      "delivery": 3.99,
+      "checkedAt": "2026-12-06T10:27:25.32+00:00",
+      "nutrition": {
+        "evidence": "Common manufacturer nutrition table for variants of Clear Whey Protein (wspolna tabela producenta dla wariantow produktu). Retained UK/GBP page selects Cherry & Apple / 875g (35 Servings), manufacturer variant 40747781587111, SKU CW875CA. Shared panel declares 25 g serving and 21.27 g protein; no serving count was inferred. Page SHA-256 86bb96719a3f0f3239b0b85b6ac18b874dd7584b2d952a47be00cbf28b5e94cd; shared panel SHA-256 cf6572b2ff88a730c5b056fa98bdedba1e08e794a447bac527899f3817600f7a. Current manufacturer panel confirms the same tracked values; latest direct product HTML check returned 429, without retry.",
+        "source_url": "https://appliednutrition.uk/products/clear-whey-protein?variant=40747781587111",
+        "source_type": "manufacturer_product_page",
+        "net_weight_g": 875,
+        "product_format": "powder",
+        "serving_size_g": 25,
+        "nutrition_verified": true,
+        "protein_per_serving_g": 21.27,
+        "unit_pricing_verified": true,
+        "creatine_per_serving_g": null,
+        "serving_count_verified": 35
+      }
+    }
+  ]
+}

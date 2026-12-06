@@ -4,6 +4,22 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+**6 December 2026 Content Growth Sprint 06 — owner-authorised bounded Draft:**
+The latest owner request permits free research, up to three substantiated new
+UK buying guides and a missing lightweight /guides index. Two guides qualify:
+monthly protein budgeting and clear/regular whey value; creatine capsules lack
+a sufficient exact approved ingredient basis. This decision supersedes older
+STOP/no-next-content restrictions only for this Draft preparation. It does not
+reopen SEO20, SEO21–34, the six Experiment01 URLs frozen through29December,
+PR576/597/598/599, retailer automation, nutrition approvals or catalogue systems.
+Use existing lifecycle/metadata/schema/error/sitemap mechanisms. The three new
+routes are indexable in the prepared branch only, per the owner's explicit
+HTML requirement; no live verification or release permission follows. Branch
+deployment is disabled. No merge, deployment, production write, paid research,
+Google submission, outreach or automatic retry. Research and final evidence:
+docs/research/content-growth-sprint06-2026-12-06.md and
+docs/rollouts/content-growth-sprint06-2026-12-06.md. Stop after the focused Draft.
+
 **29 November 2026 SEO-34 owner approval:**
 Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
 Only the existing /mass-gainer SSR serving-cost answer, existing verified

@@ -51,6 +51,12 @@ const launchApprovedPaths = publicPaths.filter(
 );
 const researchPath = "/guides/uk-supplement-price-check-2026-12";
 const researchStatus = lifecycle.getLifecycleStatus(researchPath);
+// These editorial routes render retained local facts or an index, not live comparisons.
+const staticEditorialPaths = [
+  "/guides",
+  "/guides/protein-powder-monthly-cost-uk",
+  "/guides/clear-whey-vs-regular-whey-value",
+];
 
 const pageFiles = new Map(
   publicPaths.map((route) => [
@@ -94,8 +100,8 @@ test("the public lifecycle registry is complete, routable and separate from owne
     "/nootropics",
     "/carbohydrates",
   ]);
-  assert.deepEqual(launchApprovedPaths, researchStatus === "launch_approved" ? [researchPath] : []);
-  assert.equal(publicPaths.length, 34);
+  assert.deepEqual(launchApprovedPaths, [...(researchStatus === "launch_approved" ? [researchPath] : []), ...staticEditorialPaths]);
+  assert.equal(publicPaths.length, 37);
   for (const route of publicPaths) {
     assert.equal(fs.existsSync(pageFiles.get(route)), true, route);
     assert.equal(
@@ -212,6 +218,10 @@ test("all lifecycle hubs abort on a loader error and retain honest empty states"
   for (const [route, filename] of pageFiles) {
     const source = fs.readFileSync(filename, "utf8");
     assert.match(source, /export const dynamic = "force-dynamic";/, route);
+    if (staticEditorialPaths.includes(route)) {
+      assert.doesNotMatch(source, /getCached|createLifecycleDataLoader|\bsupabase\b|\bfetch\s*\(/, route);
+      continue;
+    }
     if (categoryCoverageRoutes.has(route)) {
       assert.match(source, /createCategoryCoverageLanding\(config\)/, route);
     } else {
@@ -252,7 +262,7 @@ test("robots and sitemap use the same lifecycle map without runtime coverage que
   for (const route of publicPaths) {
     const escaped = route.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     assert.equal(
-      (sitemap.match(new RegExp(`\\$\\{siteUrl\\}${escaped}`, "g")) || [])
+      (sitemap.match(new RegExp(`\\$\\{siteUrl\\}${escaped}(?=\x60)`, "g")) || [])
         .length,
       1,
       route
@@ -432,6 +442,10 @@ test("metadata stays database-free while every hub page uses its unique cached l
   const versions = new Set();
   for (const [route, filename] of pageFiles) {
     const source = fs.readFileSync(filename, "utf8");
+    if (staticEditorialPaths.includes(route)) {
+      assert.doesNotMatch(source, /\bsupabase\b|\bfetch\s*\(|createLifecycleDataLoader/, route);
+      continue;
+    }
     const loaderSource = route === "/deals"
       ? fs.readFileSync(path.join(process.cwd(), "app/lib/dealsPriceIntelligence.ts"), "utf8")
       : source;
