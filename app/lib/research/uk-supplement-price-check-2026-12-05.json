@@ -1,0 +1,3556 @@
+{
+  "schemaVersion": 1,
+  "path": "/guides/uk-supplement-price-check-2026-12",
+  "title": "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?",
+  "snapshot": {
+    "startedAt": "2026-12-05T17:52:06.116Z",
+    "finishedAt": "2026-12-05T17:52:08.824Z",
+    "eligibilityAt": "2026-12-05T17:52:08.824Z",
+    "rows": 4665,
+    "pages": [
+      {
+        "offset": 0,
+        "at": "2026-12-05T17:52:06.117Z",
+        "finishedAt": "2026-12-05T17:52:06.980Z",
+        "count": 1000,
+        "total": 4665
+      },
+      {
+        "offset": 1000,
+        "at": "2026-12-05T17:52:06.980Z",
+        "finishedAt": "2026-12-05T17:52:07.490Z",
+        "count": 1000,
+        "total": 4665
+      },
+      {
+        "offset": 2000,
+        "at": "2026-12-05T17:52:07.490Z",
+        "finishedAt": "2026-12-05T17:52:07.901Z",
+        "count": 1000,
+        "total": 4665
+      },
+      {
+        "offset": 3000,
+        "at": "2026-12-05T17:52:07.901Z",
+        "finishedAt": "2026-12-05T17:52:08.374Z",
+        "count": 1000,
+        "total": 4665
+      },
+      {
+        "offset": 4000,
+        "at": "2026-12-05T17:52:08.374Z",
+        "finishedAt": "2026-12-05T17:52:08.823Z",
+        "count": 665,
+        "total": 4665
+      }
+    ]
+  },
+  "methodology": {
+    "existingNormalizer": "app/lib/dealsPriceIntelligence.ts normalizeOffer; no buildDealsResult variant reduction",
+    "freshnessHours": 24,
+    "priceEngine": "app/lib/pricing.ts getDeliveredPrice",
+    "percentageDenominator": "Lowest qualifying delivered price for the same exact variant; (highest-lowest)/lowest*100",
+    "unitOfAnalysis": "One exact product ID + variant ID, with the lowest eligible offer per direct retailer ID",
+    "quantile": "Linear interpolation at (n-1)*q; median GBP and median percentages calculated separately",
+    "marketplace": "All eBay UK excluded: reviewed business-seller identity does not prove independence from direct retailers",
+    "identity": "Existing approved mappings only; literal source-option conflicts excluded; no fuzzy matches or writes",
+    "snapshotWarning": "Five paginated GETs over a bounded interval, not a database transaction or simultaneous checkout survey",
+    "scope": "Existing approved supplement products with explicit flavour/unflavoured identity; cream of rice and energy RTD drinks excluded despite broad legacy category labels"
+  },
+  "sourceSnapshotSHA256": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981",
+  "summary": {
+    "groups": 50,
+    "products": 21,
+    "brands": 10,
+    "retailers": [
+      {
+        "id": "1",
+        "name": "GYM HIGH",
+        "slug": "gym-high"
+      },
+      {
+        "id": "3",
+        "name": "Whey Okay",
+        "slug": "whey-okay"
+      },
+      {
+        "id": "4",
+        "name": "Discount Supplements",
+        "slug": "discount-supplements"
+      },
+      {
+        "id": "5",
+        "name": "Dolphin Fitness",
+        "slug": "dolphin-fitness"
+      },
+      {
+        "id": "9",
+        "name": "Fit House",
+        "slug": "fit-house"
+      },
+      {
+        "id": "10",
+        "name": "Jon's Supplements",
+        "slug": "jon-s-supplements"
+      },
+      {
+        "id": "11",
+        "name": "6 Pack Supplements",
+        "slug": "6-pack-supplements"
+      },
+      {
+        "id": "15",
+        "name": "Gladiator Nutrition",
+        "slug": "gladiator-nutrition"
+      }
+    ],
+    "retailerObservations": 110,
+    "medianDifferencePence": 478,
+    "medianPercentageDifference": 19.77358867267124,
+    "q1Pence": 200,
+    "q3Pence": 678,
+    "minimumPence": 0,
+    "maximumPence": 1000,
+    "atLeast5GBP": 22,
+    "atLeast10Percent": 31,
+    "both5GBPAnd10Percent": 22,
+    "zeroDifference": 1,
+    "distribution": [
+      {
+        "label": "£0",
+        "count": 1
+      },
+      {
+        "label": "£0.01–£1.99",
+        "count": 9
+      },
+      {
+        "label": "£2–£4.99",
+        "count": 18
+      },
+      {
+        "label": "£5–£9.99",
+        "count": 20
+      },
+      {
+        "label": "£10+",
+        "count": 2
+      }
+    ],
+    "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+    "latestCheck": "2026-12-05T15:58:02.675+00:00"
+  },
+  "sensitivity": {
+    "checkLagAtMost6Hours": {
+      "groups": 50,
+      "products": 21,
+      "brands": 10,
+      "retailers": [
+        {
+          "id": "1",
+          "name": "GYM HIGH",
+          "slug": "gym-high"
+        },
+        {
+          "id": "3",
+          "name": "Whey Okay",
+          "slug": "whey-okay"
+        },
+        {
+          "id": "4",
+          "name": "Discount Supplements",
+          "slug": "discount-supplements"
+        },
+        {
+          "id": "5",
+          "name": "Dolphin Fitness",
+          "slug": "dolphin-fitness"
+        },
+        {
+          "id": "9",
+          "name": "Fit House",
+          "slug": "fit-house"
+        },
+        {
+          "id": "10",
+          "name": "Jon's Supplements",
+          "slug": "jon-s-supplements"
+        },
+        {
+          "id": "11",
+          "name": "6 Pack Supplements",
+          "slug": "6-pack-supplements"
+        },
+        {
+          "id": "15",
+          "name": "Gladiator Nutrition",
+          "slug": "gladiator-nutrition"
+        }
+      ],
+      "retailerObservations": 110,
+      "medianDifferencePence": 478,
+      "medianPercentageDifference": 19.77358867267124,
+      "q1Pence": 200,
+      "q3Pence": 678,
+      "minimumPence": 0,
+      "maximumPence": 1000,
+      "atLeast5GBP": 22,
+      "atLeast10Percent": 31,
+      "both5GBPAnd10Percent": 22,
+      "zeroDifference": 1,
+      "distribution": [
+        {
+          "label": "£0",
+          "count": 1
+        },
+        {
+          "label": "£0.01–£1.99",
+          "count": 9
+        },
+        {
+          "label": "£2–£4.99",
+          "count": 18
+        },
+        {
+          "label": "£5–£9.99",
+          "count": 20
+        },
+        {
+          "label": "£10+",
+          "count": 2
+        }
+      ],
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00"
+    },
+    "checkLagAtMost1Hour": {
+      "groups": 3,
+      "products": 2,
+      "brands": 2,
+      "retailers": [
+        {
+          "id": "3",
+          "name": "Whey Okay",
+          "slug": "whey-okay"
+        },
+        {
+          "id": "9",
+          "name": "Fit House",
+          "slug": "fit-house"
+        },
+        {
+          "id": "10",
+          "name": "Jon's Supplements",
+          "slug": "jon-s-supplements"
+        },
+        {
+          "id": "15",
+          "name": "Gladiator Nutrition",
+          "slug": "gladiator-nutrition"
+        }
+      ],
+      "retailerObservations": 6,
+      "medianDifferencePence": 800,
+      "medianPercentageDifference": 20.523345305284764,
+      "q1Pence": 400,
+      "q3Pence": 800,
+      "minimumPence": 0,
+      "maximumPence": 800,
+      "atLeast5GBP": 2,
+      "atLeast10Percent": 2,
+      "both5GBPAnd10Percent": 2,
+      "zeroDifference": 1,
+      "distribution": [
+        {
+          "label": "£0",
+          "count": 1
+        },
+        {
+          "label": "£0.01–£1.99",
+          "count": 0
+        },
+        {
+          "label": "£2–£4.99",
+          "count": 0
+        },
+        {
+          "label": "£5–£9.99",
+          "count": 2
+        },
+        {
+          "label": "£10+",
+          "count": 0
+        }
+      ],
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T14:40:15.368+00:00"
+    },
+    "oneVariantPerProductLowestVariantId": {
+      "groups": 21,
+      "products": 21,
+      "brands": 10,
+      "retailers": [
+        {
+          "id": "1",
+          "name": "GYM HIGH",
+          "slug": "gym-high"
+        },
+        {
+          "id": "3",
+          "name": "Whey Okay",
+          "slug": "whey-okay"
+        },
+        {
+          "id": "4",
+          "name": "Discount Supplements",
+          "slug": "discount-supplements"
+        },
+        {
+          "id": "5",
+          "name": "Dolphin Fitness",
+          "slug": "dolphin-fitness"
+        },
+        {
+          "id": "9",
+          "name": "Fit House",
+          "slug": "fit-house"
+        },
+        {
+          "id": "10",
+          "name": "Jon's Supplements",
+          "slug": "jon-s-supplements"
+        },
+        {
+          "id": "11",
+          "name": "6 Pack Supplements",
+          "slug": "6-pack-supplements"
+        },
+        {
+          "id": "15",
+          "name": "Gladiator Nutrition",
+          "slug": "gladiator-nutrition"
+        }
+      ],
+      "retailerObservations": 45,
+      "medianDifferencePence": 301,
+      "medianPercentageDifference": 15.55462885738115,
+      "q1Pence": 200,
+      "q3Pence": 532,
+      "minimumPence": 0,
+      "maximumPence": 900,
+      "atLeast5GBP": 8,
+      "atLeast10Percent": 12,
+      "both5GBPAnd10Percent": 8,
+      "zeroDifference": 1,
+      "distribution": [
+        {
+          "label": "£0",
+          "count": 1
+        },
+        {
+          "label": "£0.01–£1.99",
+          "count": 4
+        },
+        {
+          "label": "£2–£4.99",
+          "count": 8
+        },
+        {
+          "label": "£5–£9.99",
+          "count": 8
+        },
+        {
+          "label": "£10+",
+          "count": 0
+        }
+      ],
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00"
+    }
+  },
+  "exampleKeys": [
+    "231:783",
+    "481:762",
+    "253:785"
+  ],
+  "groups": [
+    {
+      "groupKey": "403:956",
+      "productId": "403",
+      "variantId": "956",
+      "productName": "GYM HIGH Mass Gainer 2100g",
+      "slug": "gym-high-mass-gainer-2100g",
+      "brand": "GYM HIGH",
+      "category": "Mass Gainer",
+      "variantLabel": "Banana Split",
+      "flavourLabel": "Banana Split",
+      "packCount": 1,
+      "sizeValue": 2100,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-mass-gainer-2100g?variant=956",
+      "retailerCount": 3,
+      "lowestPence": 3398,
+      "highestPence": 3598,
+      "differencePence": 200,
+      "percentageDifference": 5.885815185403178,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "951",
+          "retailerId": "9",
+          "retailer": "Fit House",
+          "retailerSlug": "fit-house",
+          "mappingId": 1137,
+          "externalProductId": "9673598861552",
+          "externalVariantId": "48119187636464",
+          "sourceOptions": {
+            "option1": "Banana Split",
+            "option2": null,
+            "option3": null
+          },
+          "productPence": 2999,
+          "shippingPence": 399,
+          "deliveredPence": 3398,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00",
+          "sourceUrl": "https://fithouse.uk/products/gym-high-mass-gainer-2-1-kg?variant=48119187636464"
+        },
+        {
+          "id": "1548",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1734,
+          "externalProductId": "3141",
+          "externalVariantId": "3788",
+          "sourceOptions": {
+            "Flavour": "Banana Split"
+          },
+          "productPence": 3150,
+          "shippingPence": 399,
+          "deliveredPence": 3549,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-mass-gainer-2100g-3141-p.asp"
+        },
+        {
+          "id": "4",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 3,
+          "externalProductId": "661",
+          "externalVariantId": "676",
+          "sourceOptions": {
+            "Size": "2100g",
+            "Flavour": "Banana Split"
+          },
+          "productPence": 3199,
+          "shippingPence": 399,
+          "deliveredPence": 3598,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-mass-gainer/"
+        }
+      ]
+    },
+    {
+      "groupKey": "367:1044",
+      "productId": "367",
+      "variantId": "1044",
+      "productName": "GYM HIGH The Stacker 240g",
+      "slug": "gym-high-the-stacker-240g",
+      "brand": "GYM HIGH",
+      "category": "Health Supplements",
+      "variantLabel": "Electric Blue (Blue Raspberry & Lime)",
+      "flavourLabel": "Electric Blue (Blue Raspberry & Lime)",
+      "packCount": 1,
+      "sizeValue": 240,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-the-stacker-240g?variant=1044",
+      "retailerCount": 2,
+      "lowestPence": 3898,
+      "highestPence": 4198,
+      "differencePence": 300,
+      "percentageDifference": 7.6962544894817855,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "371",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 237,
+          "externalProductId": "2629",
+          "externalVariantId": "2630",
+          "sourceOptions": {
+            "Flavour": "Electric Blue (Blue Raspberry & Lime)"
+          },
+          "productPence": 3499,
+          "shippingPence": 399,
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-the-stacker-240g-2629-p.asp"
+        },
+        {
+          "id": "5",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 4,
+          "externalProductId": "696",
+          "externalVariantId": "697",
+          "sourceOptions": {
+            "Size": "240g",
+            "Flavour": "Electric Blue (Blue Raspberry & Lime)"
+          },
+          "productPence": 3799,
+          "shippingPence": 399,
+          "deliveredPence": 4198,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-the-stacker/"
+        }
+      ]
+    },
+    {
+      "groupKey": "17:715",
+      "productId": "17",
+      "variantId": "715",
+      "productName": "Optimum Nutrition Gold Standard Pre-Workout 330g",
+      "slug": "optimum-nutrition-gold-standard-pre-workout-330g",
+      "brand": "Optimum Nutrition",
+      "category": "Pre Workout",
+      "variantLabel": "Fruit Punch",
+      "flavourLabel": "Fruit Punch",
+      "packCount": 1,
+      "sizeValue": 330,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g?variant=715",
+      "retailerCount": 2,
+      "lowestPence": 2556,
+      "highestPence": 2598,
+      "differencePence": 42,
+      "percentageDifference": 1.643192488262911,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "21",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 539,
+          "externalProductId": "55",
+          "externalVariantId": "56",
+          "sourceOptions": {
+            "Flavour": "Fruit Punch"
+          },
+          "productPence": 2157,
+          "shippingPence": 399,
+          "deliveredPence": 2556,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/optimum-nutrition-gold-standard-pre-workout-330g-55-p.asp"
+        },
+        {
+          "id": "783",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 969,
+          "externalProductId": "4666319241263",
+          "externalVariantId": "37383501349060",
+          "sourceOptions": {
+            "Size": "330g",
+            "Flavour": "Fruit Punch"
+          },
+          "productPence": 2099,
+          "shippingPence": 499,
+          "deliveredPence": 2598,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/optimum-nutrition-gold-standard-pre-workout-330g?variant=37383501349060"
+        }
+      ]
+    },
+    {
+      "groupKey": "36:721",
+      "productId": "36",
+      "variantId": "721",
+      "productName": "Applied Nutrition Amino Fuel EAA 390g",
+      "slug": "applied-nutrition-amino-fuel-eaa-390g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Fruit Burst",
+      "flavourLabel": "Fruit Burst",
+      "packCount": 1,
+      "sizeValue": 390,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-amino-fuel-eaa-390g?variant=721",
+      "retailerCount": 3,
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "777",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 963,
+          "externalProductId": "7078560301252",
+          "externalVariantId": "41292466913476",
+          "sourceOptions": {
+            "Size": "390g",
+            "Flavour": "Fruit Burst"
+          },
+          "productPence": 1899,
+          "shippingPence": 499,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-amino-fuel-eaa-390g?variant=41292466913476"
+        },
+        {
+          "id": "2046",
+          "retailerId": "11",
+          "retailer": "6 Pack Supplements",
+          "retailerSlug": "6-pack-supplements",
+          "mappingId": 2232,
+          "externalProductId": "4733",
+          "externalVariantId": "29583",
+          "sourceOptions": {
+            "Retailer Flavour": "Fruit Burst"
+          },
+          "productPence": 2300,
+          "shippingPence": 499,
+          "deliveredPence": 2799,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00",
+          "sourceUrl": "https://6pack-supplements.co.uk/product/applied-nutrition-amino-fuel-essential-amino-acid-eaa-390g/"
+        },
+        {
+          "id": "40",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 35,
+          "externalProductId": "167",
+          "externalVariantId": "169",
+          "sourceOptions": {
+            "Flavour": "Fruit Burst"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-amino-fuel-eaa-390g-167-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "37:739",
+      "productId": "37",
+      "variantId": "739",
+      "productName": "Applied Nutrition BCAA Amino Hydrate 450g",
+      "slug": "applied-nutrition-bcaa-amino-hydrate-450g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Fruit Burst",
+      "flavourLabel": "Fruit Burst",
+      "packCount": 1,
+      "sizeValue": 450,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-bcaa-amino-hydrate-450g?variant=739",
+      "retailerCount": 3,
+      "lowestPence": 2198,
+      "highestPence": 2998,
+      "differencePence": 800,
+      "percentageDifference": 36.39672429481347,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "796",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 982,
+          "externalProductId": "4668331524143",
+          "externalVariantId": "32406458302511",
+          "sourceOptions": {
+            "Size": "450g",
+            "Flavour": "Fruit Burst"
+          },
+          "productPence": 1699,
+          "shippingPence": 499,
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-bcaa-amino-hydrate-450g?variant=32406458302511"
+        },
+        {
+          "id": "41",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 36,
+          "externalProductId": "172",
+          "externalVariantId": "173",
+          "sourceOptions": {
+            "Flavour": "Fruit Burst"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-bcaa-amino-hydrate-450g-172-p.asp"
+        },
+        {
+          "id": "1990",
+          "retailerId": "11",
+          "retailer": "6 Pack Supplements",
+          "retailerSlug": "6-pack-supplements",
+          "mappingId": 2176,
+          "externalProductId": "6303",
+          "externalVariantId": "6309",
+          "sourceOptions": {
+            "Flavour": "Fruit Burst"
+          },
+          "productPence": 2499,
+          "shippingPence": 499,
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00",
+          "sourceUrl": "https://6pack-supplements.co.uk/product/bcaa-amino-hydrate-450g-applied-nutrition/"
+        }
+      ]
+    },
+    {
+      "groupKey": "231:783",
+      "productId": "231",
+      "variantId": "783",
+      "productName": "Optimum Nutrition Micronised Creatine 317g",
+      "slug": "optimum-nutrition-micronised-creatine-317g",
+      "brand": "Optimum Nutrition",
+      "category": "Creatine",
+      "variantLabel": "Unflavoured",
+      "flavourLabel": "Unflavoured",
+      "packCount": 1,
+      "sizeValue": 317,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-micronised-creatine-317g?variant=783",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 2771,
+      "differencePence": 373,
+      "percentageDifference": 15.55462885738115,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "834",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1020,
+          "externalProductId": "4666319831087",
+          "externalVariantId": "32398067793967",
+          "sourceOptions": {
+            "Size": "317g",
+            "Flavour": "Unflavoured",
+            "Source Size": "93 Servings (317g)"
+          },
+          "productPence": 1899,
+          "shippingPence": 499,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/optimum-nutrition-micronized-creatine-317g?variant=32398067793967"
+        },
+        {
+          "id": "235",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 204,
+          "externalProductId": "1504",
+          "externalVariantId": "1504",
+          "sourceOptions": {},
+          "productPence": 2372,
+          "shippingPence": 399,
+          "deliveredPence": 2771,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/optimum-nutrition-micronised-creatine-317g-1504-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "390:1064",
+      "productId": "390",
+      "variantId": "1064",
+      "productName": "GYM HIGH Vegan Plant-Based-Protein Blend 600g",
+      "slug": "gym-high-vegan-plant-based-protein-blend-600g",
+      "brand": "GYM HIGH",
+      "category": "Health Supplements",
+      "variantLabel": "Berry Bliss",
+      "flavourLabel": "Berry Bliss",
+      "packCount": 1,
+      "sizeValue": 600,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-vegan-plant-based-protein-blend-600g?variant=1064",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 2598,
+      "differencePence": 200,
+      "percentageDifference": 8.340283569641366,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "394",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 546,
+          "externalProductId": "3072",
+          "externalVariantId": "3073",
+          "sourceOptions": {
+            "Flavour": "Berry Bliss"
+          },
+          "productPence": 1999,
+          "shippingPence": 399,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-vegan-plant-based-protein-blend-600g-3072-p.asp"
+        },
+        {
+          "id": "543",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 78,
+          "externalProductId": "703",
+          "externalVariantId": "704",
+          "sourceOptions": {
+            "Size": "600g",
+            "Flavour": "Berry Bliss"
+          },
+          "productPence": 2199,
+          "shippingPence": 399,
+          "deliveredPence": 2598,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-vegan-plant-based-protein-blend/"
+        }
+      ]
+    },
+    {
+      "groupKey": "403:1046",
+      "productId": "403",
+      "variantId": "1046",
+      "productName": "GYM HIGH Mass Gainer 2100g",
+      "slug": "gym-high-mass-gainer-2100g",
+      "brand": "GYM HIGH",
+      "category": "Mass Gainer",
+      "variantLabel": "Belgian Chocolate",
+      "flavourLabel": "Belgian Chocolate",
+      "packCount": 1,
+      "sizeValue": 2100,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-mass-gainer-2100g?variant=1046",
+      "retailerCount": 2,
+      "lowestPence": 3549,
+      "highestPence": 3598,
+      "differencePence": 49,
+      "percentageDifference": 1.3806706114398422,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "407",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 395,
+          "externalProductId": "3141",
+          "externalVariantId": "3142",
+          "sourceOptions": {
+            "Flavour": "Belgian Chocolate"
+          },
+          "productPence": 3150,
+          "shippingPence": 399,
+          "deliveredPence": 3549,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-mass-gainer-2100g-3141-p.asp"
+        },
+        {
+          "id": "2517",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 2703,
+          "externalProductId": "661",
+          "externalVariantId": "677",
+          "sourceOptions": {
+            "Size": "2100g",
+            "Flavour": "Belgian Chocolate"
+          },
+          "productPence": 3199,
+          "shippingPence": 399,
+          "deliveredPence": 3598,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-mass-gainer/"
+        }
+      ]
+    },
+    {
+      "groupKey": "411:1047",
+      "productId": "411",
+      "variantId": "1047",
+      "productName": "GYM HIGH The Stinger Zero Caffeine Pump Pre Workout 425g",
+      "slug": "gym-high-the-stinger-zero-caffeine-pump-pre-workout-425g",
+      "brand": "GYM HIGH",
+      "category": "Pre Workout",
+      "variantLabel": "Electric Red",
+      "flavourLabel": "Electric Red",
+      "packCount": 1,
+      "sizeValue": 425,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-the-stinger-zero-caffeine-pump-pre-workout-425g?variant=1047",
+      "retailerCount": 2,
+      "lowestPence": 3898,
+      "highestPence": 4198,
+      "differencePence": 300,
+      "percentageDifference": 7.6962544894817855,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "415",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 397,
+          "externalProductId": "3253",
+          "externalVariantId": "3254",
+          "sourceOptions": {
+            "Flavour": "Electric Red"
+          },
+          "productPence": 3499,
+          "shippingPence": 399,
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-the-stinger-zero-caffeine-pump-pre-workout-425g-3253-p.asp"
+        },
+        {
+          "id": "539",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 76,
+          "externalProductId": "680",
+          "externalVariantId": "681",
+          "sourceOptions": {
+            "Size": "425g",
+            "Flavour": "Electric Red"
+          },
+          "productPence": 3799,
+          "shippingPence": 399,
+          "deliveredPence": 4198,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-the-stinger/"
+        }
+      ]
+    },
+    {
+      "groupKey": "510:999",
+      "productId": "510",
+      "variantId": "999",
+      "productName": "GYM HIGH Whey Pro Synergy Dynamic 600g",
+      "slug": "gym-high-whey-pro-synergy-dynamic-600g",
+      "brand": "GYM HIGH",
+      "category": "Whey Protein",
+      "variantLabel": "Banana",
+      "flavourLabel": "Banana",
+      "packCount": 1,
+      "sizeValue": 600,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-whey-pro-synergy-dynamic-600g?variant=999",
+      "retailerCount": 2,
+      "lowestPence": 2998,
+      "highestPence": 3698,
+      "differencePence": 700,
+      "percentageDifference": 23.34889926617745,
+      "earliestCheck": "2026-12-05T11:14:51.415+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.0215355555555554,
+      "offers": [
+        {
+          "id": "990",
+          "retailerId": "9",
+          "retailer": "Fit House",
+          "retailerSlug": "fit-house",
+          "mappingId": 1176,
+          "externalProductId": "9554213830896",
+          "externalVariantId": "47792261431536",
+          "sourceOptions": {
+            "option1": "Banana",
+            "option2": null,
+            "option3": null
+          },
+          "productPence": 2599,
+          "shippingPence": 399,
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00",
+          "sourceUrl": "https://fithouse.uk/products/gym-high-whey-pro-synergy-tested-600g?variant=47792261431536"
+        },
+        {
+          "id": "538",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 137,
+          "externalProductId": "3627",
+          "externalVariantId": "4299",
+          "sourceOptions": {
+            "Size": "600g",
+            "Flavour": "Banana"
+          },
+          "productPence": 3299,
+          "shippingPence": 399,
+          "deliveredPence": 3698,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-whey-pro-synergy-dynamic-600g/"
+        }
+      ]
+    },
+    {
+      "groupKey": "36:718",
+      "productId": "36",
+      "variantId": "718",
+      "productName": "Applied Nutrition Amino Fuel EAA 390g",
+      "slug": "applied-nutrition-amino-fuel-eaa-390g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Candy Ice Blast",
+      "flavourLabel": "Candy Ice Blast",
+      "packCount": 1,
+      "sizeValue": 390,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-amino-fuel-eaa-390g?variant=718",
+      "retailerCount": 3,
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "774",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 960,
+          "externalProductId": "7078560301252",
+          "externalVariantId": "41292466880708",
+          "sourceOptions": {
+            "Size": "390g",
+            "Flavour": "Candy Ice Blast"
+          },
+          "productPence": 1899,
+          "shippingPence": 499,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-amino-fuel-eaa-390g?variant=41292466880708"
+        },
+        {
+          "id": "2047",
+          "retailerId": "11",
+          "retailer": "6 Pack Supplements",
+          "retailerSlug": "6-pack-supplements",
+          "mappingId": 2233,
+          "externalProductId": "4733",
+          "externalVariantId": "29586",
+          "sourceOptions": {
+            "Retailer Flavour": "Candy Ice Blast"
+          },
+          "productPence": 2300,
+          "shippingPence": 499,
+          "deliveredPence": 2799,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00",
+          "sourceUrl": "https://6pack-supplements.co.uk/product/applied-nutrition-amino-fuel-essential-amino-acid-eaa-390g/"
+        },
+        {
+          "id": "1519",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1705,
+          "externalProductId": "167",
+          "externalVariantId": "168",
+          "sourceOptions": {
+            "Flavour": "Candy Ice Blast"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-amino-fuel-eaa-390g-167-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "36:719",
+      "productId": "36",
+      "variantId": "719",
+      "productName": "Applied Nutrition Amino Fuel EAA 390g",
+      "slug": "applied-nutrition-amino-fuel-eaa-390g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Cherry Limeade",
+      "flavourLabel": "Cherry Limeade",
+      "packCount": 1,
+      "sizeValue": 390,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-amino-fuel-eaa-390g?variant=719",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "775",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 961,
+          "externalProductId": "7078560301252",
+          "externalVariantId": "55756327977338",
+          "sourceOptions": {
+            "Size": "390g",
+            "Flavour": "Cherry Limeade"
+          },
+          "productPence": 1899,
+          "shippingPence": 499,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-amino-fuel-eaa-390g?variant=55756327977338"
+        },
+        {
+          "id": "1521",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1707,
+          "externalProductId": "167",
+          "externalVariantId": "4028",
+          "sourceOptions": {
+            "Flavour": "Cherry Limeade"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-amino-fuel-eaa-390g-167-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "36:722",
+      "productId": "36",
+      "variantId": "722",
+      "productName": "Applied Nutrition Amino Fuel EAA 390g",
+      "slug": "applied-nutrition-amino-fuel-eaa-390g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Fruit Salad",
+      "flavourLabel": "Fruit Salad",
+      "packCount": 1,
+      "sizeValue": 390,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-amino-fuel-eaa-390g?variant=722",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "778",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 964,
+          "externalProductId": "7078560301252",
+          "externalVariantId": "41859721396420",
+          "sourceOptions": {
+            "Size": "390g",
+            "Flavour": "Fruit Salad"
+          },
+          "productPence": 1899,
+          "shippingPence": 499,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-amino-fuel-eaa-390g?variant=41859721396420"
+        },
+        {
+          "id": "1520",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1706,
+          "externalProductId": "167",
+          "externalVariantId": "170",
+          "sourceOptions": {
+            "Flavour": "Fruit Salad"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-amino-fuel-eaa-390g-167-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "36:725",
+      "productId": "36",
+      "variantId": "725",
+      "productName": "Applied Nutrition Amino Fuel EAA 390g",
+      "slug": "applied-nutrition-amino-fuel-eaa-390g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Raspberry Mojito",
+      "flavourLabel": "Raspberry Mojito",
+      "packCount": 1,
+      "sizeValue": 390,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-amino-fuel-eaa-390g?variant=725",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 2876,
+      "differencePence": 478,
+      "percentageDifference": 19.93327773144287,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "781",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 967,
+          "externalProductId": "7078560301252",
+          "externalVariantId": "55756328075642",
+          "sourceOptions": {
+            "Size": "390g",
+            "Flavour": "Raspberry Mojito"
+          },
+          "productPence": 1899,
+          "shippingPence": 499,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-amino-fuel-eaa-390g?variant=55756328075642"
+        },
+        {
+          "id": "1522",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1708,
+          "externalProductId": "167",
+          "externalVariantId": "4031",
+          "sourceOptions": {
+            "Flavour": "Raspberry Mojito"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-amino-fuel-eaa-390g-167-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "17:716",
+      "productId": "17",
+      "variantId": "716",
+      "productName": "Optimum Nutrition Gold Standard Pre-Workout 330g",
+      "slug": "optimum-nutrition-gold-standard-pre-workout-330g",
+      "brand": "Optimum Nutrition",
+      "category": "Pre Workout",
+      "variantLabel": "Green Apple",
+      "flavourLabel": "Green Apple",
+      "packCount": 1,
+      "sizeValue": 330,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g?variant=716",
+      "retailerCount": 2,
+      "lowestPence": 2556,
+      "highestPence": 2598,
+      "differencePence": 42,
+      "percentageDifference": 1.643192488262911,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "1513",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1699,
+          "externalProductId": "55",
+          "externalVariantId": "57",
+          "sourceOptions": {
+            "Flavour": "Green Apple"
+          },
+          "productPence": 2157,
+          "shippingPence": 399,
+          "deliveredPence": 2556,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/optimum-nutrition-gold-standard-pre-workout-330g-55-p.asp"
+        },
+        {
+          "id": "784",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 970,
+          "externalProductId": "4666319241263",
+          "externalVariantId": "37383501381828",
+          "sourceOptions": {
+            "Size": "330g",
+            "Flavour": "Green Apple"
+          },
+          "productPence": 2099,
+          "shippingPence": 499,
+          "deliveredPence": 2598,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/optimum-nutrition-gold-standard-pre-workout-330g?variant=37383501381828"
+        }
+      ]
+    },
+    {
+      "groupKey": "17:717",
+      "productId": "17",
+      "variantId": "717",
+      "productName": "Optimum Nutrition Gold Standard Pre-Workout 330g",
+      "slug": "optimum-nutrition-gold-standard-pre-workout-330g",
+      "brand": "Optimum Nutrition",
+      "category": "Pre Workout",
+      "variantLabel": "Watermelon",
+      "flavourLabel": "Watermelon",
+      "packCount": 1,
+      "sizeValue": 330,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g?variant=717",
+      "retailerCount": 2,
+      "lowestPence": 2556,
+      "highestPence": 2598,
+      "differencePence": 42,
+      "percentageDifference": 1.643192488262911,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "1514",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1700,
+          "externalProductId": "55",
+          "externalVariantId": "60",
+          "sourceOptions": {
+            "Flavour": "Watermelon"
+          },
+          "productPence": 2157,
+          "shippingPence": 399,
+          "deliveredPence": 2556,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/optimum-nutrition-gold-standard-pre-workout-330g-55-p.asp"
+        },
+        {
+          "id": "785",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 971,
+          "externalProductId": "4666319241263",
+          "externalVariantId": "37383501480132",
+          "sourceOptions": {
+            "Size": "330g",
+            "Flavour": "Watermelon"
+          },
+          "productPence": 2099,
+          "shippingPence": 499,
+          "deliveredPence": 2598,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/optimum-nutrition-gold-standard-pre-workout-330g?variant=37383501480132"
+        }
+      ]
+    },
+    {
+      "groupKey": "80:729",
+      "productId": "80",
+      "variantId": "729",
+      "productName": "Optimum Nutrition Amino Energy 270g",
+      "slug": "optimum-nutrition-amino-energy-270g",
+      "brand": "Optimum Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Fruit Fusion",
+      "flavourLabel": "Fruit Fusion",
+      "packCount": 1,
+      "sizeValue": 270,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-amino-energy-270g?variant=729",
+      "retailerCount": 2,
+      "lowestPence": 2198,
+      "highestPence": 2698,
+      "differencePence": 500,
+      "percentageDifference": 22.747952684258415,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "1528",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1714,
+          "externalProductId": "387",
+          "externalVariantId": "389",
+          "sourceOptions": {
+            "Flavour": "Fruit Fusion"
+          },
+          "productPence": 1799,
+          "shippingPence": 399,
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/optimum-nutrition-amino-energy-270g-387-p.asp"
+        },
+        {
+          "id": "786",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 972,
+          "externalProductId": "4666259931183",
+          "externalVariantId": "37383496892612",
+          "sourceOptions": {
+            "Size": "270g",
+            "Flavour": "Fruit Fusion"
+          },
+          "productPence": 2199,
+          "shippingPence": 499,
+          "deliveredPence": 2698,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/optimum-nutrition-amin-o-energy-270g?variant=37383496892612"
+        }
+      ]
+    },
+    {
+      "groupKey": "80:730",
+      "productId": "80",
+      "variantId": "730",
+      "productName": "Optimum Nutrition Amino Energy 270g",
+      "slug": "optimum-nutrition-amino-energy-270g",
+      "brand": "Optimum Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Lemon Lime",
+      "flavourLabel": "Lemon Lime",
+      "packCount": 1,
+      "sizeValue": 270,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-amino-energy-270g?variant=730",
+      "retailerCount": 2,
+      "lowestPence": 2198,
+      "highestPence": 2698,
+      "differencePence": 500,
+      "percentageDifference": 22.747952684258415,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "1529",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1715,
+          "externalProductId": "387",
+          "externalVariantId": "392",
+          "sourceOptions": {
+            "Flavour": "Lemon Lime"
+          },
+          "productPence": 1799,
+          "shippingPence": 399,
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/optimum-nutrition-amino-energy-270g-387-p.asp"
+        },
+        {
+          "id": "787",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 973,
+          "externalProductId": "4666259931183",
+          "externalVariantId": "37383496958148",
+          "sourceOptions": {
+            "Size": "270g",
+            "Flavour": "Lemon Lime"
+          },
+          "productPence": 2199,
+          "shippingPence": 499,
+          "deliveredPence": 2698,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/optimum-nutrition-amin-o-energy-270g?variant=37383496958148"
+        }
+      ]
+    },
+    {
+      "groupKey": "481:760",
+      "productId": "481",
+      "variantId": "760",
+      "productName": "Applied Nutrition ABE Pump 500g",
+      "slug": "applied-nutrition-abe-pump-500g",
+      "brand": "Applied Nutrition",
+      "category": "Pre Workout",
+      "variantLabel": "Blue Razz",
+      "flavourLabel": "Blue Razz",
+      "packCount": 1,
+      "sizeValue": 500,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-pump-500g?variant=760",
+      "retailerCount": 2,
+      "lowestPence": 3498,
+      "highestPence": 4180,
+      "differencePence": 682,
+      "percentageDifference": 19.49685534591195,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "792",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 978,
+          "externalProductId": "7412423819460",
+          "externalVariantId": "42348675858628",
+          "sourceOptions": {
+            "Size": "500g",
+            "Flavour": "Blue Razz"
+          },
+          "productPence": 2999,
+          "shippingPence": 499,
+          "deliveredPence": 3498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-abe-pump-pre-workout-500g?variant=42348675858628"
+        },
+        {
+          "id": "1549",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1735,
+          "externalProductId": "3727",
+          "externalVariantId": "3729",
+          "sourceOptions": {
+            "Flavour": "Blue Razz"
+          },
+          "productPence": 3781,
+          "shippingPence": 399,
+          "deliveredPence": 4180,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-abe-pump-500g-3727-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "481:762",
+      "productId": "481",
+      "variantId": "762",
+      "productName": "Applied Nutrition ABE Pump 500g",
+      "slug": "applied-nutrition-abe-pump-500g",
+      "brand": "Applied Nutrition",
+      "category": "Pre Workout",
+      "variantLabel": "Slush Puppie",
+      "flavourLabel": "Slush Puppie",
+      "packCount": 1,
+      "sizeValue": 500,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-pump-500g?variant=762",
+      "retailerCount": 2,
+      "lowestPence": 3498,
+      "highestPence": 4498,
+      "differencePence": 1000,
+      "percentageDifference": 28.58776443682104,
+      "earliestCheck": "2026-12-05T14:40:15.368+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 1.2964741666666666,
+      "offers": [
+        {
+          "id": "794",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 980,
+          "externalProductId": "7412423819460",
+          "externalVariantId": "56168623931770",
+          "sourceOptions": {
+            "Size": "500g",
+            "Flavour": "Slush Puppie"
+          },
+          "productPence": 2999,
+          "shippingPence": 499,
+          "deliveredPence": 3498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-abe-pump-pre-workout-500g?variant=56168623931770"
+        },
+        {
+          "id": "4256",
+          "retailerId": "15",
+          "retailer": "Gladiator Nutrition",
+          "retailerSlug": "gladiator-nutrition",
+          "mappingId": 4443,
+          "externalProductId": "7505788305453",
+          "externalVariantId": "57400143708534",
+          "sourceOptions": {
+            "Size": "40/20",
+            "Weight": "500g",
+            "Flavour": "Slush Puppie"
+          },
+          "productPence": 3799,
+          "shippingPence": 699,
+          "deliveredPence": 4498,
+          "checkedAt": "2026-12-05T14:40:15.368+00:00",
+          "sourceUrl": "https://gladiatornutrition.co.uk/products/applied-nutrition-abe-pump?variant=57400143708534"
+        }
+      ]
+    },
+    {
+      "groupKey": "481:763",
+      "productId": "481",
+      "variantId": "763",
+      "productName": "Applied Nutrition ABE Pump 500g",
+      "slug": "applied-nutrition-abe-pump-500g",
+      "brand": "Applied Nutrition",
+      "category": "Pre Workout",
+      "variantLabel": "Tigers Blood",
+      "flavourLabel": "Tigers Blood",
+      "packCount": 1,
+      "sizeValue": 500,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-pump-500g?variant=763",
+      "retailerCount": 3,
+      "lowestPence": 3498,
+      "highestPence": 4498,
+      "differencePence": 1000,
+      "percentageDifference": 28.58776443682104,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "795",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 981,
+          "externalProductId": "7412423819460",
+          "externalVariantId": "42348675956932",
+          "sourceOptions": {
+            "Size": "500g",
+            "Flavour": "Tigers Blood"
+          },
+          "productPence": 2999,
+          "shippingPence": 499,
+          "deliveredPence": 3498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-abe-pump-pre-workout-500g?variant=42348675956932"
+        },
+        {
+          "id": "1550",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1736,
+          "externalProductId": "3727",
+          "externalVariantId": "3730",
+          "sourceOptions": {
+            "Flavour": "Tigers Blood"
+          },
+          "productPence": 3781,
+          "shippingPence": 399,
+          "deliveredPence": 4180,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-abe-pump-500g-3727-p.asp"
+        },
+        {
+          "id": "4253",
+          "retailerId": "15",
+          "retailer": "Gladiator Nutrition",
+          "retailerSlug": "gladiator-nutrition",
+          "mappingId": 4440,
+          "externalProductId": "7505788305453",
+          "externalVariantId": "41714882641965",
+          "sourceOptions": {
+            "Size": "40/20",
+            "Weight": "500g",
+            "Flavour": "Tigers Blood"
+          },
+          "productPence": 3799,
+          "shippingPence": 699,
+          "deliveredPence": 4498,
+          "checkedAt": "2026-12-05T14:40:15.368+00:00",
+          "sourceUrl": "https://gladiatornutrition.co.uk/products/applied-nutrition-abe-pump?variant=41714882641965"
+        }
+      ]
+    },
+    {
+      "groupKey": "37:740",
+      "productId": "37",
+      "variantId": "740",
+      "productName": "Applied Nutrition BCAA Amino Hydrate 450g",
+      "slug": "applied-nutrition-bcaa-amino-hydrate-450g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Green Apple",
+      "flavourLabel": "Green Apple",
+      "packCount": 1,
+      "sizeValue": 450,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-bcaa-amino-hydrate-450g?variant=740",
+      "retailerCount": 3,
+      "lowestPence": 2198,
+      "highestPence": 2998,
+      "differencePence": 800,
+      "percentageDifference": 36.39672429481347,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "797",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 983,
+          "externalProductId": "4668331524143",
+          "externalVariantId": "32406458335279",
+          "sourceOptions": {
+            "Size": "450g",
+            "Flavour": "Green Apple"
+          },
+          "productPence": 1699,
+          "shippingPence": 499,
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-bcaa-amino-hydrate-450g?variant=32406458335279"
+        },
+        {
+          "id": "1523",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1709,
+          "externalProductId": "172",
+          "externalVariantId": "174",
+          "sourceOptions": {
+            "Flavour": "Green Apple"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-bcaa-amino-hydrate-450g-172-p.asp"
+        },
+        {
+          "id": "1989",
+          "retailerId": "11",
+          "retailer": "6 Pack Supplements",
+          "retailerSlug": "6-pack-supplements",
+          "mappingId": 2175,
+          "externalProductId": "6303",
+          "externalVariantId": "6308",
+          "sourceOptions": {
+            "Flavour": "Green Apple"
+          },
+          "productPence": 2499,
+          "shippingPence": 499,
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00",
+          "sourceUrl": "https://6pack-supplements.co.uk/product/bcaa-amino-hydrate-450g-applied-nutrition/"
+        }
+      ]
+    },
+    {
+      "groupKey": "37:742",
+      "productId": "37",
+      "variantId": "742",
+      "productName": "Applied Nutrition BCAA Amino Hydrate 450g",
+      "slug": "applied-nutrition-bcaa-amino-hydrate-450g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Lemon & Lime",
+      "flavourLabel": "Lemon & Lime",
+      "packCount": 1,
+      "sizeValue": 450,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-bcaa-amino-hydrate-450g?variant=742",
+      "retailerCount": 2,
+      "lowestPence": 2198,
+      "highestPence": 2876,
+      "differencePence": 678,
+      "percentageDifference": 30.846223839854414,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "799",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 985,
+          "externalProductId": "4668331524143",
+          "externalVariantId": "41292442599620",
+          "sourceOptions": {
+            "Size": "450g",
+            "Flavour": "Lemon & Lime"
+          },
+          "productPence": 1699,
+          "shippingPence": 499,
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-bcaa-amino-hydrate-450g?variant=41292442599620"
+        },
+        {
+          "id": "1524",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1710,
+          "externalProductId": "172",
+          "externalVariantId": "176",
+          "sourceOptions": {
+            "Flavour": "Lemon & Lime"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-bcaa-amino-hydrate-450g-172-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "37:743",
+      "productId": "37",
+      "variantId": "743",
+      "productName": "Applied Nutrition BCAA Amino Hydrate 450g",
+      "slug": "applied-nutrition-bcaa-amino-hydrate-450g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Orange & Mango",
+      "flavourLabel": "Orange & Mango",
+      "packCount": 1,
+      "sizeValue": 450,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-bcaa-amino-hydrate-450g?variant=743",
+      "retailerCount": 2,
+      "lowestPence": 2198,
+      "highestPence": 2876,
+      "differencePence": 678,
+      "percentageDifference": 30.846223839854414,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "800",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 986,
+          "externalProductId": "4668331524143",
+          "externalVariantId": "41292442632388",
+          "sourceOptions": {
+            "Size": "450g",
+            "Flavour": "Orange & Mango"
+          },
+          "productPence": 1699,
+          "shippingPence": 499,
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-bcaa-amino-hydrate-450g?variant=41292442632388"
+        },
+        {
+          "id": "1525",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1711,
+          "externalProductId": "172",
+          "externalVariantId": "177",
+          "sourceOptions": {
+            "Flavour": "Orange & Mango"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-bcaa-amino-hydrate-450g-172-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "37:744",
+      "productId": "37",
+      "variantId": "744",
+      "productName": "Applied Nutrition BCAA Amino Hydrate 450g",
+      "slug": "applied-nutrition-bcaa-amino-hydrate-450g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Pineapple",
+      "flavourLabel": "Pineapple",
+      "packCount": 1,
+      "sizeValue": 450,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-bcaa-amino-hydrate-450g?variant=744",
+      "retailerCount": 2,
+      "lowestPence": 2198,
+      "highestPence": 2876,
+      "differencePence": 678,
+      "percentageDifference": 30.846223839854414,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "801",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 987,
+          "externalProductId": "4668331524143",
+          "externalVariantId": "41292442665156",
+          "sourceOptions": {
+            "Size": "450g",
+            "Flavour": "Pineapple"
+          },
+          "productPence": 1699,
+          "shippingPence": 499,
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-bcaa-amino-hydrate-450g?variant=41292442665156"
+        },
+        {
+          "id": "1526",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1712,
+          "externalProductId": "172",
+          "externalVariantId": "178",
+          "sourceOptions": {
+            "Flavour": "Pineapple"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-bcaa-amino-hydrate-450g-172-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "37:745",
+      "productId": "37",
+      "variantId": "745",
+      "productName": "Applied Nutrition BCAA Amino Hydrate 450g",
+      "slug": "applied-nutrition-bcaa-amino-hydrate-450g",
+      "brand": "Applied Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Watermelon",
+      "flavourLabel": "Watermelon",
+      "packCount": 1,
+      "sizeValue": 450,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-bcaa-amino-hydrate-450g?variant=745",
+      "retailerCount": 3,
+      "lowestPence": 2198,
+      "highestPence": 2998,
+      "differencePence": 800,
+      "percentageDifference": 36.39672429481347,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "802",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 988,
+          "externalProductId": "4668331524143",
+          "externalVariantId": "32406458400815",
+          "sourceOptions": {
+            "Size": "450g",
+            "Flavour": "Watermelon"
+          },
+          "productPence": 1699,
+          "shippingPence": 499,
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/applied-nutrition-bcaa-amino-hydrate-450g?variant=32406458400815"
+        },
+        {
+          "id": "1527",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1713,
+          "externalProductId": "172",
+          "externalVariantId": "179",
+          "sourceOptions": {
+            "Flavour": "Watermelon"
+          },
+          "productPence": 2477,
+          "shippingPence": 399,
+          "deliveredPence": 2876,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/applied-nutrition-bcaa-amino-hydrate-450g-172-p.asp"
+        },
+        {
+          "id": "1987",
+          "retailerId": "11",
+          "retailer": "6 Pack Supplements",
+          "retailerSlug": "6-pack-supplements",
+          "mappingId": 2173,
+          "externalProductId": "6303",
+          "externalVariantId": "6305",
+          "sourceOptions": {
+            "Flavour": "Watermelon"
+          },
+          "productPence": 2499,
+          "shippingPence": 499,
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00",
+          "sourceUrl": "https://6pack-supplements.co.uk/product/bcaa-amino-hydrate-450g-applied-nutrition/"
+        }
+      ]
+    },
+    {
+      "groupKey": "19:764",
+      "productId": "19",
+      "variantId": "764",
+      "productName": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "slug": "dorian-yates-blood--guts-pre-workout-380g",
+      "brand": "Dorian Yates",
+      "category": "Pre Workout",
+      "variantLabel": "Blueberry",
+      "flavourLabel": "Blueberry",
+      "packCount": 1,
+      "sizeValue": 380,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=764",
+      "retailerCount": 2,
+      "lowestPence": 2498,
+      "highestPence": 3030,
+      "differencePence": 532,
+      "percentageDifference": 21.297037630104082,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "827",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1013,
+          "externalProductId": "7243002020036",
+          "externalVariantId": "54841535693178",
+          "sourceOptions": {
+            "Size": "380g",
+            "Flavour": "Blueberry"
+          },
+          "productPence": 1999,
+          "shippingPence": 499,
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g?variant=54841535693178"
+        },
+        {
+          "id": "1515",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1701,
+          "externalProductId": "65",
+          "externalVariantId": "68",
+          "sourceOptions": {
+            "Flavour": "Blueberry"
+          },
+          "productPence": 2631,
+          "shippingPence": 399,
+          "deliveredPence": 3030,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/dorian-yates-blood--guts-pre-workout-380g-65-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "19:765",
+      "productId": "19",
+      "variantId": "765",
+      "productName": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "slug": "dorian-yates-blood--guts-pre-workout-380g",
+      "brand": "Dorian Yates",
+      "category": "Pre Workout",
+      "variantLabel": "Bubblegum",
+      "flavourLabel": "Bubblegum",
+      "packCount": 1,
+      "sizeValue": 380,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=765",
+      "retailerCount": 2,
+      "lowestPence": 2498,
+      "highestPence": 3030,
+      "differencePence": 532,
+      "percentageDifference": 21.297037630104082,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "828",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1014,
+          "externalProductId": "7243002020036",
+          "externalVariantId": "41823844466884",
+          "sourceOptions": {
+            "Size": "380g",
+            "Flavour": "Bubblegum"
+          },
+          "productPence": 1999,
+          "shippingPence": 499,
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g?variant=41823844466884"
+        },
+        {
+          "id": "1516",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1702,
+          "externalProductId": "65",
+          "externalVariantId": "3087",
+          "sourceOptions": {
+            "Flavour": "Bubblegum"
+          },
+          "productPence": 2631,
+          "shippingPence": 399,
+          "deliveredPence": 3030,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/dorian-yates-blood--guts-pre-workout-380g-65-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "19:766",
+      "productId": "19",
+      "variantId": "766",
+      "productName": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "slug": "dorian-yates-blood--guts-pre-workout-380g",
+      "brand": "Dorian Yates",
+      "category": "Pre Workout",
+      "variantLabel": "Cola",
+      "flavourLabel": "Cola",
+      "packCount": 1,
+      "sizeValue": 380,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=766",
+      "retailerCount": 2,
+      "lowestPence": 2498,
+      "highestPence": 3030,
+      "differencePence": 532,
+      "percentageDifference": 21.297037630104082,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "829",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1015,
+          "externalProductId": "7243002020036",
+          "externalVariantId": "41823844499652",
+          "sourceOptions": {
+            "Size": "380g",
+            "Flavour": "Cola"
+          },
+          "productPence": 1999,
+          "shippingPence": 499,
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g?variant=41823844499652"
+        },
+        {
+          "id": "1517",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1703,
+          "externalProductId": "65",
+          "externalVariantId": "3088",
+          "sourceOptions": {
+            "Flavour": "Cola"
+          },
+          "productPence": 2631,
+          "shippingPence": 399,
+          "deliveredPence": 3030,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/dorian-yates-blood--guts-pre-workout-380g-65-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "19:768",
+      "productId": "19",
+      "variantId": "768",
+      "productName": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "slug": "dorian-yates-blood--guts-pre-workout-380g",
+      "brand": "Dorian Yates",
+      "category": "Pre Workout",
+      "variantLabel": "Mojito",
+      "flavourLabel": "Mojito",
+      "packCount": 1,
+      "sizeValue": 380,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=768",
+      "retailerCount": 2,
+      "lowestPence": 2498,
+      "highestPence": 3030,
+      "differencePence": 532,
+      "percentageDifference": 21.297037630104082,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "831",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1017,
+          "externalProductId": "7243002020036",
+          "externalVariantId": "54841535725946",
+          "sourceOptions": {
+            "Size": "380g",
+            "Flavour": "Mojito"
+          },
+          "productPence": 1999,
+          "shippingPence": 499,
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g?variant=54841535725946"
+        },
+        {
+          "id": "1518",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1704,
+          "externalProductId": "65",
+          "externalVariantId": "3854",
+          "sourceOptions": {
+            "Flavour": "Mojito"
+          },
+          "productPence": 2631,
+          "shippingPence": 399,
+          "deliveredPence": 3030,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/dorian-yates-blood--guts-pre-workout-380g-65-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "253:785",
+      "productId": "253",
+      "variantId": "785",
+      "productName": "Optimum Nutrition Gold Standard BCAA Train Sustain 266g",
+      "slug": "optimum-nutrition-gold-standard-bcaa-train-sustain-266g",
+      "brand": "Optimum Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Raspberry & Pomegranate",
+      "flavourLabel": "Raspberry & Pomegranate",
+      "packCount": 1,
+      "sizeValue": 266,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g?variant=785",
+      "retailerCount": 2,
+      "lowestPence": 2898,
+      "highestPence": 3198,
+      "differencePence": 300,
+      "percentageDifference": 10.351966873706004,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "1540",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1726,
+          "externalProductId": "1649",
+          "externalVariantId": "1653",
+          "sourceOptions": {
+            "Flavour": "Raspberry & Pomegranate"
+          },
+          "productPence": 2499,
+          "shippingPence": 399,
+          "deliveredPence": 2898,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/optimum-nutrition-gold-standard-bcaa-train-sustain-266g-1649-p.asp"
+        },
+        {
+          "id": "836",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1022,
+          "externalProductId": "4666290831407",
+          "externalVariantId": "32397830291503",
+          "sourceOptions": {
+            "Size": "266g",
+            "Flavour": "Raspberry & Pomegranate"
+          },
+          "productPence": 2699,
+          "shippingPence": 499,
+          "deliveredPence": 3198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/optimum-nutrition-gold-standard-bcaa-266g?variant=32397830291503"
+        }
+      ]
+    },
+    {
+      "groupKey": "253:786",
+      "productId": "253",
+      "variantId": "786",
+      "productName": "Optimum Nutrition Gold Standard BCAA Train Sustain 266g",
+      "slug": "optimum-nutrition-gold-standard-bcaa-train-sustain-266g",
+      "brand": "Optimum Nutrition",
+      "category": "Amino Acids",
+      "variantLabel": "Strawberry Kiwi",
+      "flavourLabel": "Strawberry Kiwi",
+      "packCount": 1,
+      "sizeValue": 266,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g?variant=786",
+      "retailerCount": 2,
+      "lowestPence": 2898,
+      "highestPence": 3198,
+      "differencePence": 300,
+      "percentageDifference": 10.351966873706004,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 5.204853055555556,
+      "offers": [
+        {
+          "id": "1541",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1727,
+          "externalProductId": "1649",
+          "externalVariantId": "1654",
+          "sourceOptions": {
+            "Flavour": "Strawberry Kiwi"
+          },
+          "productPence": 2499,
+          "shippingPence": 399,
+          "deliveredPence": 2898,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/optimum-nutrition-gold-standard-bcaa-train-sustain-266g-1649-p.asp"
+        },
+        {
+          "id": "837",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1023,
+          "externalProductId": "4666290831407",
+          "externalVariantId": "32397830324271",
+          "sourceOptions": {
+            "Size": "266g",
+            "Flavour": "Strawberry Kiwi"
+          },
+          "productPence": 2699,
+          "shippingPence": 499,
+          "deliveredPence": 3198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/optimum-nutrition-gold-standard-bcaa-266g?variant=32397830324271"
+        }
+      ]
+    },
+    {
+      "groupKey": "745:822",
+      "productId": "745",
+      "variantId": "822",
+      "productName": "CNP Loaded EAA 300g",
+      "slug": "cnp-loaded-eaa-300g",
+      "brand": "CNP",
+      "category": "Amino Acids",
+      "variantLabel": "Tropical Pineapple",
+      "flavourLabel": "Tropical Pineapple",
+      "packCount": 1,
+      "sizeValue": 300,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/cnp-loaded-eaa-300g?variant=822",
+      "retailerCount": 2,
+      "lowestPence": 2048,
+      "highestPence": 2198,
+      "differencePence": 150,
+      "percentageDifference": 7.32421875,
+      "earliestCheck": "2026-12-05T13:51:44.311+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 2.1051011111111113,
+      "offers": [
+        {
+          "id": "1021",
+          "retailerId": "10",
+          "retailer": "Jon's Supplements",
+          "retailerSlug": "jon-s-supplements",
+          "mappingId": 1207,
+          "externalProductId": "10034302124370",
+          "externalVariantId": "50608174891346",
+          "sourceOptions": {
+            "Flavour": "Tropical Pineapple"
+          },
+          "productPence": 1649,
+          "shippingPence": 399,
+          "deliveredPence": 2048,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00",
+          "sourceUrl": "https://jonssupplements.co.uk/products/cnp-professional-loaded-eaa-300g?variant=50608174891346"
+        },
+        {
+          "id": "874",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1060,
+          "externalProductId": "6080779157700",
+          "externalVariantId": "54945708081530",
+          "sourceOptions": {
+            "Size": "300g",
+            "Flavour": "Tropical Pineapple"
+          },
+          "productPence": 1699,
+          "shippingPence": 499,
+          "deliveredPence": 2198,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/cnp-pro-loaded-eaa-300g?variant=54945708081530"
+        }
+      ]
+    },
+    {
+      "groupKey": "528:977",
+      "productId": "528",
+      "variantId": "977",
+      "productName": "Nutrend  Pump Pre-Workout",
+      "slug": "nutrend--pump-pre-workout",
+      "brand": "Nutrend",
+      "category": "Pre Workout",
+      "variantLabel": "Tropical Blend",
+      "flavourLabel": "Tropical Blend",
+      "packCount": 1,
+      "sizeValue": 225,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/nutrend--pump-pre-workout?variant=977",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 2398,
+      "differencePence": 0,
+      "percentageDifference": 0,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T11:14:51.415+00:00",
+      "checkLagHours": 0.4850586111111111,
+      "offers": [
+        {
+          "id": "946",
+          "retailerId": "9",
+          "retailer": "Fit House",
+          "retailerSlug": "fit-house",
+          "mappingId": 1132,
+          "externalProductId": "9075701973232",
+          "externalVariantId": "46717945544944",
+          "sourceOptions": {
+            "option1": "Tropical Blend",
+            "option2": null,
+            "option3": null
+          },
+          "productPence": 1999,
+          "shippingPence": 399,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00",
+          "sourceUrl": "https://fithouse.uk/products/nutrend-pump-pre-workout-without-caffeine?variant=46717945544944"
+        },
+        {
+          "id": "1805",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1991,
+          "externalProductId": "4162",
+          "externalVariantId": "4163",
+          "sourceOptions": {
+            "Flavour": "Tropical Blend"
+          },
+          "productPence": 1999,
+          "shippingPence": 399,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/nutrend--pump-pre-workout-4162-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "510:1000",
+      "productId": "510",
+      "variantId": "1000",
+      "productName": "GYM HIGH Whey Pro Synergy Dynamic 600g",
+      "slug": "gym-high-whey-pro-synergy-dynamic-600g",
+      "brand": "GYM HIGH",
+      "category": "Whey Protein",
+      "variantLabel": "Strawberry",
+      "flavourLabel": "Strawberry",
+      "packCount": 1,
+      "sizeValue": 600,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-whey-pro-synergy-dynamic-600g?variant=1000",
+      "retailerCount": 2,
+      "lowestPence": 2998,
+      "highestPence": 3698,
+      "differencePence": 700,
+      "percentageDifference": 23.34889926617745,
+      "earliestCheck": "2026-12-05T11:14:51.415+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.0215355555555554,
+      "offers": [
+        {
+          "id": "991",
+          "retailerId": "9",
+          "retailer": "Fit House",
+          "retailerSlug": "fit-house",
+          "mappingId": 1177,
+          "externalProductId": "9554213830896",
+          "externalVariantId": "47792261497072",
+          "sourceOptions": {
+            "option1": "Strawberry",
+            "option2": null,
+            "option3": null
+          },
+          "productPence": 2599,
+          "shippingPence": 399,
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00",
+          "sourceUrl": "https://fithouse.uk/products/gym-high-whey-pro-synergy-tested-600g?variant=47792261497072"
+        },
+        {
+          "id": "2493",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 2679,
+          "externalProductId": "3627",
+          "externalVariantId": "4301",
+          "sourceOptions": {
+            "Size": "600g",
+            "Flavour": "Strawberry"
+          },
+          "productPence": 3299,
+          "shippingPence": 399,
+          "deliveredPence": 3698,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-whey-pro-synergy-dynamic-600g/"
+        }
+      ]
+    },
+    {
+      "groupKey": "407:2015",
+      "productId": "407",
+      "variantId": "2015",
+      "productName": "CNP Creatine Monohydrate 250g",
+      "slug": "cnp-creatine-monohydrate-250g",
+      "brand": "CNP",
+      "category": "Creatine",
+      "variantLabel": "Unflavoured",
+      "flavourLabel": "Unflavoured",
+      "packCount": 1,
+      "sizeValue": 250,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/cnp-creatine-monohydrate-250g?variant=2015",
+      "retailerCount": 2,
+      "lowestPence": 1698,
+      "highestPence": 1999,
+      "differencePence": 301,
+      "percentageDifference": 17.72673733804476,
+      "earliestCheck": "2026-12-05T11:58:02.021+00:00",
+      "latestCheck": "2026-12-05T13:51:44.311+00:00",
+      "checkLagHours": 1.8950805555555557,
+      "offers": [
+        {
+          "id": "1018",
+          "retailerId": "10",
+          "retailer": "Jon's Supplements",
+          "retailerSlug": "jon-s-supplements",
+          "mappingId": 1204,
+          "externalProductId": "10025211724114",
+          "externalVariantId": "50578552553810",
+          "sourceOptions": null,
+          "productPence": 1299,
+          "shippingPence": 399,
+          "deliveredPence": 1698,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00",
+          "sourceUrl": "https://jonssupplements.co.uk/products/cnp-creatine-250g?variant=50578552553810"
+        },
+        {
+          "id": "2086",
+          "retailerId": "11",
+          "retailer": "6 Pack Supplements",
+          "retailerSlug": "6-pack-supplements",
+          "mappingId": 2272,
+          "externalProductId": "4874",
+          "externalVariantId": "4874",
+          "sourceOptions": {
+            "Flavour": "Unflavoured",
+            "Retailer Flavour": "Unflavoured"
+          },
+          "productPence": 1500,
+          "shippingPence": 499,
+          "deliveredPence": 1999,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00",
+          "sourceUrl": "https://6pack-supplements.co.uk/product/cnp-creatine-monohydrate-powder-250g/"
+        }
+      ]
+    },
+    {
+      "groupKey": "849:1272",
+      "productId": "849",
+      "variantId": "1272",
+      "productName": "EFECTIV Hybrid Creatine + Hydration 300g",
+      "slug": "efectiv-hybrid-creatine-hydration-300g",
+      "brand": "Efectiv",
+      "category": "Creatine",
+      "variantLabel": "Mixed berry",
+      "flavourLabel": "Mixed berry",
+      "packCount": 1,
+      "sizeValue": 300,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/efectiv-hybrid-creatine-hydration-300g?variant=1272",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 2498,
+      "differencePence": 100,
+      "percentageDifference": 4.170141784820683,
+      "earliestCheck": "2026-12-05T13:51:44.311+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 2.1051011111111113,
+      "offers": [
+        {
+          "id": "1200",
+          "retailerId": "10",
+          "retailer": "Jon's Supplements",
+          "retailerSlug": "jon-s-supplements",
+          "mappingId": 1386,
+          "externalProductId": "10079892767058",
+          "externalVariantId": "52492028281170",
+          "sourceOptions": {
+            "Size": "300g",
+            "Flavour": "Mixed berry"
+          },
+          "productPence": 1999,
+          "shippingPence": 399,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00",
+          "sourceUrl": "https://jonssupplements.co.uk/products/efectiv-performance-creatine-300g?variant=52492028281170"
+        },
+        {
+          "id": "1500",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1686,
+          "externalProductId": "7181606846660",
+          "externalVariantId": "56208174449018",
+          "sourceOptions": {
+            "Flavour": "Mixed Berry"
+          },
+          "productPence": 1999,
+          "shippingPence": 499,
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/efectiv-nutrition-hybrid-creatine-300g?variant=56208174449018"
+        }
+      ]
+    },
+    {
+      "groupKey": "849:1273",
+      "productId": "849",
+      "variantId": "1273",
+      "productName": "EFECTIV Hybrid Creatine + Hydration 300g",
+      "slug": "efectiv-hybrid-creatine-hydration-300g",
+      "brand": "Efectiv",
+      "category": "Creatine",
+      "variantLabel": "Watermelon",
+      "flavourLabel": "Watermelon",
+      "packCount": 1,
+      "sizeValue": 300,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/efectiv-hybrid-creatine-hydration-300g?variant=1273",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 2498,
+      "differencePence": 100,
+      "percentageDifference": 4.170141784820683,
+      "earliestCheck": "2026-12-05T13:51:44.311+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 2.1051011111111113,
+      "offers": [
+        {
+          "id": "1201",
+          "retailerId": "10",
+          "retailer": "Jon's Supplements",
+          "retailerSlug": "jon-s-supplements",
+          "mappingId": 1387,
+          "externalProductId": "10079892767058",
+          "externalVariantId": "52537989497170",
+          "sourceOptions": {
+            "Size": "300g",
+            "Flavour": "Watermelon"
+          },
+          "productPence": 1999,
+          "shippingPence": 399,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00",
+          "sourceUrl": "https://jonssupplements.co.uk/products/efectiv-performance-creatine-300g?variant=52537989497170"
+        },
+        {
+          "id": "1501",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1687,
+          "externalProductId": "7181606846660",
+          "externalVariantId": "56208174481786",
+          "sourceOptions": {
+            "Flavour": "Watermelon"
+          },
+          "productPence": 1999,
+          "shippingPence": 499,
+          "deliveredPence": 2498,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/efectiv-nutrition-hybrid-creatine-300g?variant=56208174481786"
+        }
+      ]
+    },
+    {
+      "groupKey": "885:1421",
+      "productId": "885",
+      "variantId": "1421",
+      "productName": "Innovapharm MVPRE 3.0 Pre Workout 437g",
+      "slug": "innovapharm-mvpre-3-0-pre-workout-437g",
+      "brand": "Innovapharm",
+      "category": "Pre Workout",
+      "variantLabel": "Rocket Pop",
+      "flavourLabel": "Rocket Pop",
+      "packCount": 1,
+      "sizeValue": 437,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/innovapharm-mvpre-3-0-pre-workout-437g?variant=1421",
+      "retailerCount": 2,
+      "lowestPence": 3898,
+      "highestPence": 4698,
+      "differencePence": 800,
+      "percentageDifference": 20.523345305284764,
+      "earliestCheck": "2026-12-05T13:51:44.311+00:00",
+      "latestCheck": "2026-12-05T14:40:15.368+00:00",
+      "checkLagHours": 0.8086269444444445,
+      "offers": [
+        {
+          "id": "1349",
+          "retailerId": "10",
+          "retailer": "Jon's Supplements",
+          "retailerSlug": "jon-s-supplements",
+          "mappingId": 1535,
+          "externalProductId": "10076138045778",
+          "externalVariantId": "50786195243346",
+          "sourceOptions": {
+            "Size": "437g",
+            "Flavour": "Rocket Pop"
+          },
+          "productPence": 3499,
+          "shippingPence": 399,
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00",
+          "sourceUrl": "https://jonssupplements.co.uk/products/innovapharm-mvpre-3-0-pre-workout-437g?variant=50786195243346"
+        },
+        {
+          "id": "4342",
+          "retailerId": "15",
+          "retailer": "Gladiator Nutrition",
+          "retailerSlug": "gladiator-nutrition",
+          "mappingId": 4529,
+          "externalProductId": "8036899487789",
+          "externalVariantId": "43023707865133",
+          "sourceOptions": {
+            "Size": "40/20 Servings",
+            "Weight": "437g",
+            "Flavour": "Rocket Pop"
+          },
+          "productPence": 3999,
+          "shippingPence": 699,
+          "deliveredPence": 4698,
+          "checkedAt": "2026-12-05T14:40:15.368+00:00",
+          "sourceUrl": "https://gladiatornutrition.co.uk/products/innovapharm-mvpre-3-0-pre-workout?variant=43023707865133"
+        }
+      ]
+    },
+    {
+      "groupKey": "885:1422",
+      "productId": "885",
+      "variantId": "1422",
+      "productName": "Innovapharm MVPRE 3.0 Pre Workout 437g",
+      "slug": "innovapharm-mvpre-3-0-pre-workout-437g",
+      "brand": "Innovapharm",
+      "category": "Pre Workout",
+      "variantLabel": "Sweet Apple Punch",
+      "flavourLabel": "Sweet Apple Punch",
+      "packCount": 1,
+      "sizeValue": 437,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/innovapharm-mvpre-3-0-pre-workout-437g?variant=1422",
+      "retailerCount": 2,
+      "lowestPence": 3898,
+      "highestPence": 4698,
+      "differencePence": 800,
+      "percentageDifference": 20.523345305284764,
+      "earliestCheck": "2026-12-05T13:51:44.311+00:00",
+      "latestCheck": "2026-12-05T14:40:15.368+00:00",
+      "checkLagHours": 0.8086269444444445,
+      "offers": [
+        {
+          "id": "1350",
+          "retailerId": "10",
+          "retailer": "Jon's Supplements",
+          "retailerSlug": "jon-s-supplements",
+          "mappingId": 1536,
+          "externalProductId": "10076138045778",
+          "externalVariantId": "50786195276114",
+          "sourceOptions": {
+            "Size": "437g",
+            "Flavour": "Sweet Apple Punch"
+          },
+          "productPence": 3499,
+          "shippingPence": 399,
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00",
+          "sourceUrl": "https://jonssupplements.co.uk/products/innovapharm-mvpre-3-0-pre-workout-437g?variant=50786195276114"
+        },
+        {
+          "id": "4341",
+          "retailerId": "15",
+          "retailer": "Gladiator Nutrition",
+          "retailerSlug": "gladiator-nutrition",
+          "mappingId": 4528,
+          "externalProductId": "8036899487789",
+          "externalVariantId": "43023707832365",
+          "sourceOptions": {
+            "Size": "40/20 Servings",
+            "Weight": "437g",
+            "Flavour": "Sweet Apple Punch"
+          },
+          "productPence": 3999,
+          "shippingPence": 699,
+          "deliveredPence": 4698,
+          "checkedAt": "2026-12-05T14:40:15.368+00:00",
+          "sourceUrl": "https://gladiatornutrition.co.uk/products/innovapharm-mvpre-3-0-pre-workout?variant=43023707832365"
+        }
+      ]
+    },
+    {
+      "groupKey": "942:1559",
+      "productId": "942",
+      "variantId": "1559",
+      "productName": "Trained By JP Hydration 300g",
+      "slug": "trained-by-jp-hydration-300g",
+      "brand": "Trained By JP",
+      "category": "Health Supplements",
+      "variantLabel": "Pink Lemonade",
+      "flavourLabel": "Pink Lemonade",
+      "packCount": 1,
+      "sizeValue": 300,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/trained-by-jp-hydration-300g?variant=1559",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 3298,
+      "differencePence": 900,
+      "percentageDifference": 37.53127606338615,
+      "earliestCheck": "2026-12-05T13:51:44.311+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00",
+      "checkLagHours": 2.1051011111111113,
+      "offers": [
+        {
+          "id": "1487",
+          "retailerId": "10",
+          "retailer": "Jon's Supplements",
+          "retailerSlug": "jon-s-supplements",
+          "mappingId": 1673,
+          "externalProductId": "10272341852498",
+          "externalVariantId": "51546985464146",
+          "sourceOptions": {
+            "Size": "300g",
+            "Flavour": "Pink Lemonade"
+          },
+          "productPence": 1999,
+          "shippingPence": 399,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T13:51:44.311+00:00",
+          "sourceUrl": "https://jonssupplements.co.uk/products/trained-by-jp-hydration-300g?variant=51546985464146"
+        },
+        {
+          "id": "1505",
+          "retailerId": "4",
+          "retailer": "Discount Supplements",
+          "retailerSlug": "discount-supplements",
+          "mappingId": 1691,
+          "externalProductId": "16106761388410",
+          "externalVariantId": "56887381066106",
+          "sourceOptions": {
+            "Size": "300g",
+            "Flavour": "Pink Lemonade"
+          },
+          "productPence": 2799,
+          "shippingPence": 499,
+          "deliveredPence": 3298,
+          "checkedAt": "2026-12-05T15:58:02.675+00:00",
+          "sourceUrl": "https://www.discount-supplements.co.uk/products/trained-by-jp-tbjp-hydration-300g?variant=56887381066106"
+        }
+      ]
+    },
+    {
+      "groupKey": "70:1623",
+      "productId": "70",
+      "variantId": "1623",
+      "productName": "Optimum Nutrition 100% Plant Protein 684g",
+      "slug": "optimum-nutrition-100-plant-protein-684g",
+      "brand": "Optimum Nutrition",
+      "category": "Whey Protein",
+      "variantLabel": "Vanilla",
+      "flavourLabel": "Vanilla",
+      "packCount": 1,
+      "sizeValue": 684,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-100-plant-protein-684g?variant=1623",
+      "retailerCount": 2,
+      "lowestPence": 2590,
+      "highestPence": 3098,
+      "differencePence": 508,
+      "percentageDifference": 19.613899613899612,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T14:35:46.353+00:00",
+      "checkLagHours": 3.8336525,
+      "offers": [
+        {
+          "id": "2490",
+          "retailerId": "5",
+          "retailer": "Dolphin Fitness",
+          "retailerSlug": "dolphin-fitness",
+          "mappingId": 2676,
+          "externalProductId": "193943",
+          "externalVariantId": "193943-VANILLA",
+          "sourceOptions": null,
+          "productPence": 2195,
+          "shippingPence": 395,
+          "deliveredPence": 2590,
+          "checkedAt": "2026-12-05T14:35:46.353+00:00",
+          "sourceUrl": "https://www.dolphinfitness.co.uk/en/optimum-nutrition-gold-standard-100-percent-plant-684g/193943/vanilla"
+        },
+        {
+          "id": "1629",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1815,
+          "externalProductId": "308",
+          "externalVariantId": "311",
+          "sourceOptions": {
+            "Flavour": "Vanilla"
+          },
+          "productPence": 2699,
+          "shippingPence": 399,
+          "deliveredPence": 3098,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/optimum-nutrition-100-plant-protein-684g-308-p.asp"
+        }
+      ]
+    },
+    {
+      "groupKey": "71:1624",
+      "productId": "71",
+      "variantId": "1624",
+      "productName": "BioTech USA Vegan Protein 500g",
+      "slug": "biotech-usa-vegan-protein-500g",
+      "brand": "BioTech USA",
+      "category": "Whey Protein",
+      "variantLabel": "Forest Fruit",
+      "flavourLabel": "Forest Fruit",
+      "packCount": 1,
+      "sizeValue": 500,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/biotech-usa-vegan-protein-500g?variant=1624",
+      "retailerCount": 2,
+      "lowestPence": 2166,
+      "highestPence": 2298,
+      "differencePence": 132,
+      "percentageDifference": 6.094182825484765,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T11:58:02.021+00:00",
+      "checkLagHours": 1.204671388888889,
+      "offers": [
+        {
+          "id": "1630",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1816,
+          "externalProductId": "312",
+          "externalVariantId": "314",
+          "sourceOptions": {
+            "Flavour": "Forest Fruit"
+          },
+          "productPence": 1767,
+          "shippingPence": 399,
+          "deliveredPence": 2166,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/biotech-usa-vegan-protein-500g-312-p.asp"
+        },
+        {
+          "id": "2043",
+          "retailerId": "11",
+          "retailer": "6 Pack Supplements",
+          "retailerSlug": "6-pack-supplements",
+          "mappingId": 2229,
+          "externalProductId": "3945",
+          "externalVariantId": "3947",
+          "sourceOptions": {
+            "Retailer Flavour": "forest fruit"
+          },
+          "productPence": 1799,
+          "shippingPence": 499,
+          "deliveredPence": 2298,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00",
+          "sourceUrl": "https://6pack-supplements.co.uk/product/biotechusa-vegan-protein-500g/"
+        }
+      ]
+    },
+    {
+      "groupKey": "71:1626",
+      "productId": "71",
+      "variantId": "1626",
+      "productName": "BioTech USA Vegan Protein 500g",
+      "slug": "biotech-usa-vegan-protein-500g",
+      "brand": "BioTech USA",
+      "category": "Whey Protein",
+      "variantLabel": "Hazelnut",
+      "flavourLabel": "Hazelnut",
+      "packCount": 1,
+      "sizeValue": 500,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/biotech-usa-vegan-protein-500g?variant=1626",
+      "retailerCount": 2,
+      "lowestPence": 2166,
+      "highestPence": 2298,
+      "differencePence": 132,
+      "percentageDifference": 6.094182825484765,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T11:58:02.021+00:00",
+      "checkLagHours": 1.204671388888889,
+      "offers": [
+        {
+          "id": "1632",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1818,
+          "externalProductId": "312",
+          "externalVariantId": "316",
+          "sourceOptions": {
+            "Flavour": "Hazelnut"
+          },
+          "productPence": 1767,
+          "shippingPence": 399,
+          "deliveredPence": 2166,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/biotech-usa-vegan-protein-500g-312-p.asp"
+        },
+        {
+          "id": "2044",
+          "retailerId": "11",
+          "retailer": "6 Pack Supplements",
+          "retailerSlug": "6-pack-supplements",
+          "mappingId": 2230,
+          "externalProductId": "3945",
+          "externalVariantId": "3948",
+          "sourceOptions": {
+            "Retailer Flavour": "hazelnut"
+          },
+          "productPence": 1799,
+          "shippingPence": 499,
+          "deliveredPence": 2298,
+          "checkedAt": "2026-12-05T11:58:02.021+00:00",
+          "sourceUrl": "https://6pack-supplements.co.uk/product/biotechusa-vegan-protein-500g/"
+        }
+      ]
+    },
+    {
+      "groupKey": "403:1695",
+      "productId": "403",
+      "variantId": "1695",
+      "productName": "GYM HIGH Mass Gainer 2100g",
+      "slug": "gym-high-mass-gainer-2100g",
+      "brand": "GYM HIGH",
+      "category": "Mass Gainer",
+      "variantLabel": "Strawberries & Cream",
+      "flavourLabel": "Strawberries & Cream",
+      "packCount": 1,
+      "sizeValue": 2100,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-mass-gainer-2100g?variant=1695",
+      "retailerCount": 3,
+      "lowestPence": 3398,
+      "highestPence": 3598,
+      "differencePence": 200,
+      "percentageDifference": 5.885815185403178,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "1972",
+          "retailerId": "9",
+          "retailer": "Fit House",
+          "retailerSlug": "fit-house",
+          "mappingId": 2158,
+          "externalProductId": "9673598861552",
+          "externalVariantId": "48119187570928",
+          "sourceOptions": {
+            "flavour": "Strawberries & Cream"
+          },
+          "productPence": 2999,
+          "shippingPence": 399,
+          "deliveredPence": 3398,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00",
+          "sourceUrl": "https://fithouse.uk/products/gym-high-mass-gainer-2-1-kg?variant=48119187570928"
+        },
+        {
+          "id": "1701",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1887,
+          "externalProductId": "3141",
+          "externalVariantId": "3143",
+          "sourceOptions": {
+            "Flavour": "Strawberries & Cream"
+          },
+          "productPence": 3150,
+          "shippingPence": 399,
+          "deliveredPence": 3549,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-mass-gainer-2100g-3141-p.asp"
+        },
+        {
+          "id": "2518",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 2704,
+          "externalProductId": "661",
+          "externalVariantId": "678",
+          "sourceOptions": {
+            "Size": "2100g",
+            "Flavour": "Strawberries & Cream"
+          },
+          "productPence": 3199,
+          "shippingPence": 399,
+          "deliveredPence": 3598,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-mass-gainer/"
+        }
+      ]
+    },
+    {
+      "groupKey": "403:1696",
+      "productId": "403",
+      "variantId": "1696",
+      "productName": "GYM HIGH Mass Gainer 2100g",
+      "slug": "gym-high-mass-gainer-2100g",
+      "brand": "GYM HIGH",
+      "category": "Mass Gainer",
+      "variantLabel": "Vanilla Ice Cream",
+      "flavourLabel": "Vanilla Ice Cream",
+      "packCount": 1,
+      "sizeValue": 2100,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-mass-gainer-2100g?variant=1696",
+      "retailerCount": 3,
+      "lowestPence": 3398,
+      "highestPence": 3598,
+      "differencePence": 200,
+      "percentageDifference": 5.885815185403178,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "1973",
+          "retailerId": "9",
+          "retailer": "Fit House",
+          "retailerSlug": "fit-house",
+          "mappingId": 2159,
+          "externalProductId": "9673598861552",
+          "externalVariantId": "48119187603696",
+          "sourceOptions": {
+            "flavour": "Vanilla Ice Cream"
+          },
+          "productPence": 2999,
+          "shippingPence": 399,
+          "deliveredPence": 3398,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00",
+          "sourceUrl": "https://fithouse.uk/products/gym-high-mass-gainer-2-1-kg?variant=48119187603696"
+        },
+        {
+          "id": "1702",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 1888,
+          "externalProductId": "3141",
+          "externalVariantId": "3144",
+          "sourceOptions": {
+            "Flavour": "Vanilla Ice Cream"
+          },
+          "productPence": 3150,
+          "shippingPence": 399,
+          "deliveredPence": 3549,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-mass-gainer-2100g-3141-p.asp"
+        },
+        {
+          "id": "2519",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 2705,
+          "externalProductId": "661",
+          "externalVariantId": "679",
+          "sourceOptions": {
+            "Size": "2100g",
+            "Flavour": "Vanilla Ice Cream"
+          },
+          "productPence": 3199,
+          "shippingPence": 399,
+          "deliveredPence": 3598,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-mass-gainer/"
+        }
+      ]
+    },
+    {
+      "groupKey": "367:1833",
+      "productId": "367",
+      "variantId": "1833",
+      "productName": "GYM HIGH The Stacker 240g",
+      "slug": "gym-high-the-stacker-240g",
+      "brand": "GYM HIGH",
+      "category": "Health Supplements",
+      "variantLabel": "Sour Green Apple",
+      "flavourLabel": "Sour Green Apple",
+      "packCount": 1,
+      "sizeValue": 240,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-the-stacker-240g?variant=1833",
+      "retailerCount": 2,
+      "lowestPence": 3898,
+      "highestPence": 4198,
+      "differencePence": 300,
+      "percentageDifference": 7.6962544894817855,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "1840",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 2026,
+          "externalProductId": "2629",
+          "externalVariantId": "2631",
+          "sourceOptions": {
+            "Flavour": "Sour Green Apple"
+          },
+          "productPence": 3499,
+          "shippingPence": 399,
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-the-stacker-240g-2629-p.asp"
+        },
+        {
+          "id": "2513",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 2699,
+          "externalProductId": "696",
+          "externalVariantId": "698",
+          "sourceOptions": {
+            "Size": "240g",
+            "Flavour": "Sour Green Apple"
+          },
+          "productPence": 3799,
+          "shippingPence": 399,
+          "deliveredPence": 4198,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-the-stacker/"
+        }
+      ]
+    },
+    {
+      "groupKey": "367:1834",
+      "productId": "367",
+      "variantId": "1834",
+      "productName": "GYM HIGH The Stacker 240g",
+      "slug": "gym-high-the-stacker-240g",
+      "brand": "GYM HIGH",
+      "category": "Health Supplements",
+      "variantLabel": "Tropical Punch",
+      "flavourLabel": "Tropical Punch",
+      "packCount": 1,
+      "sizeValue": 240,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-the-stacker-240g?variant=1834",
+      "retailerCount": 3,
+      "lowestPence": 3898,
+      "highestPence": 4198,
+      "differencePence": 300,
+      "percentageDifference": 7.6962544894817855,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "1841",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 2027,
+          "externalProductId": "2629",
+          "externalVariantId": "3234",
+          "sourceOptions": {
+            "Flavour": "Tropical Punch"
+          },
+          "productPence": 3499,
+          "shippingPence": 399,
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-the-stacker-240g-2629-p.asp"
+        },
+        {
+          "id": "1980",
+          "retailerId": "9",
+          "retailer": "Fit House",
+          "retailerSlug": "fit-house",
+          "mappingId": 2166,
+          "externalProductId": "9676465242352",
+          "externalVariantId": "48129499693296",
+          "sourceOptions": {
+            "flavour": "Tropical Punch"
+          },
+          "productPence": 3499,
+          "shippingPence": 399,
+          "deliveredPence": 3898,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00",
+          "sourceUrl": "https://fithouse.uk/products/gym-high-stacker-30-servings?variant=48129499693296"
+        },
+        {
+          "id": "2514",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 2700,
+          "externalProductId": "696",
+          "externalVariantId": "699",
+          "sourceOptions": {
+            "Size": "240g",
+            "Flavour": "Tropical Punch"
+          },
+          "productPence": 3799,
+          "shippingPence": 399,
+          "deliveredPence": 4198,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-the-stacker/"
+        }
+      ]
+    },
+    {
+      "groupKey": "390:1836",
+      "productId": "390",
+      "variantId": "1836",
+      "productName": "GYM HIGH Vegan Plant-Based-Protein Blend 600g",
+      "slug": "gym-high-vegan-plant-based-protein-blend-600g",
+      "brand": "GYM HIGH",
+      "category": "Health Supplements",
+      "variantLabel": "Vanilla Delight",
+      "flavourLabel": "Vanilla Delight",
+      "packCount": 1,
+      "sizeValue": 600,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-vegan-plant-based-protein-blend-600g?variant=1836",
+      "retailerCount": 2,
+      "lowestPence": 2398,
+      "highestPence": 2598,
+      "differencePence": 200,
+      "percentageDifference": 8.340283569641366,
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.5065941666666665,
+      "offers": [
+        {
+          "id": "1843",
+          "retailerId": "3",
+          "retailer": "Whey Okay",
+          "retailerSlug": "whey-okay",
+          "mappingId": 2029,
+          "externalProductId": "3072",
+          "externalVariantId": "3075",
+          "sourceOptions": {
+            "Flavour": "Vanilla Delight"
+          },
+          "productPence": 1999,
+          "shippingPence": 399,
+          "deliveredPence": 2398,
+          "checkedAt": "2026-12-05T10:45:45.204+00:00",
+          "sourceUrl": "https://wheyokay.com/gym-high-vegan-plant-based-protein-blend-600g-3072-p.asp"
+        },
+        {
+          "id": "2512",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 2698,
+          "externalProductId": "703",
+          "externalVariantId": "706",
+          "sourceOptions": {
+            "Size": "600g",
+            "Flavour": "Vanilla Delight"
+          },
+          "productPence": 2199,
+          "shippingPence": 399,
+          "deliveredPence": 2598,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-vegan-plant-based-protein-blend/"
+        }
+      ]
+    },
+    {
+      "groupKey": "510:1971",
+      "productId": "510",
+      "variantId": "1971",
+      "productName": "GYM HIGH Whey Pro Synergy Dynamic 600g",
+      "slug": "gym-high-whey-pro-synergy-dynamic-600g",
+      "brand": "GYM HIGH",
+      "category": "Whey Protein",
+      "variantLabel": "Vanilla",
+      "flavourLabel": "Vanilla",
+      "packCount": 1,
+      "sizeValue": 600,
+      "sizeUnit": "g",
+      "productUrl": "https://www.supplementscout.co.uk/product/gym-high-whey-pro-synergy-dynamic-600g?variant=1971",
+      "retailerCount": 2,
+      "lowestPence": 2998,
+      "highestPence": 3698,
+      "differencePence": 700,
+      "percentageDifference": 23.34889926617745,
+      "earliestCheck": "2026-12-05T11:14:51.415+00:00",
+      "latestCheck": "2026-12-05T13:16:08.943+00:00",
+      "checkLagHours": 2.0215355555555554,
+      "offers": [
+        {
+          "id": "1952",
+          "retailerId": "9",
+          "retailer": "Fit House",
+          "retailerSlug": "fit-house",
+          "mappingId": 2138,
+          "externalProductId": "9554213830896",
+          "externalVariantId": "47792261464304",
+          "sourceOptions": {
+            "Flavour": "Vanilla"
+          },
+          "productPence": 2599,
+          "shippingPence": 399,
+          "deliveredPence": 2998,
+          "checkedAt": "2026-12-05T11:14:51.415+00:00",
+          "sourceUrl": "https://fithouse.uk/products/gym-high-whey-pro-synergy-tested-600g?variant=47792261464304"
+        },
+        {
+          "id": "2494",
+          "retailerId": "1",
+          "retailer": "GYM HIGH",
+          "retailerSlug": "gym-high",
+          "mappingId": 2680,
+          "externalProductId": "3627",
+          "externalVariantId": "4302",
+          "sourceOptions": {
+            "Size": "600g",
+            "Flavour": "Vanilla"
+          },
+          "productPence": 3299,
+          "shippingPence": 399,
+          "deliveredPence": 3698,
+          "checkedAt": "2026-12-05T13:16:08.943+00:00",
+          "sourceUrl": "https://gymhigh.co.uk/product/gym-high-whey-pro-synergy-dynamic-600g/"
+        }
+      ]
+    }
+  ]
+}

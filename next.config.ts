@@ -45,6 +45,14 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
         ],
       },
+      ...["uk-supplement-price-check-2026-12-05.csv", "uk-supplement-price-check-2026-12-05-offers.csv"].map((filename) => ({
+        source: `/research/${filename}`,
+        headers: [
+          { key: "Content-Type", value: "text/csv; charset=utf-8" },
+          { key: "Content-Disposition", value: `attachment; filename="${filename}"` },
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
+      })),
     ];
   },
 };

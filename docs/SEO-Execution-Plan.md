@@ -1,5 +1,91 @@
 # SupplementScout SEO Execution Plan
 
+**6 December 2026 owner-approved PR598 research publication:**
+The owner explicitly approves release of reviewed90b32522 on existing PR598:
+narrow launch_approved lifecycle promotion, shared sitemap eligibility and one
+contextual link each from /how-we-compare and the delivery buying guide, followed
+by required gates, ready-for-review, standard exact-HEAD squash merge, automatic
+main Production and independent public verification. Only after positive public
+readback may the route record live_verified through the established exact-parent
+closeout. This supersedes earlier Draft-only limits for this research release.
+Approved editorial text, primary44/19/GBP4.89 and secondary50/21/110/GBP4.78,
+both data archives, CSVs and5December snapshot remain unchanged. No new query,
+pricing engine, dependency, schema mechanism or extra app route. Local focused54, quick1629/full4657, TypeScript/ESLint/
+build/baseline/Guardian and four-width actual-source QA PASS; three prior skips/
+five lint warnings remain. Reader fetch/DB calls stay zero; unchanged JS/CSS.
+Live release verification is pending in the existing research packet.
+SEO20 remains frozen; SEO21–34, Experiment01 through29December, PR576 and all
+retailer/Gladiator/Review Queue/IndexNow/nutrition/PhaseA/B controls stay intact.
+No business-data write, source recapture, retailer refresh, Google/IndexNow
+submission, schedule, outreach or paid service. Google indexing state remains
+UNKNOWN until explicitly inspected; indexable is not confirmed indexed.
+After successful live closeout STOP; no further sprint or editorial contact.
+
+
+**5 December 2026 PR598 final editorial revision — approved methodology only:**
+The owner authorizes one final editorial change on reviewed HEADb111f887.
+The primary result is the existing grouped44-variant/19-product analysis:
+GBP4.89 median,22/44 gaps >=GBP5,19.9% median percentage difference;
+one variant per product gives19/GBP3.73. Original50 variants/21 products/
+110 observations/GBP4.78 remain secondary storefront-level research.
+Use the owner's exact retailer-group methodology; the prior proposed relationship
+wording below is historical and superseded for article/manuscript/outreach.
+No retailer ownership or corporate relationship is asserted. The two JSON data
+archives, original snapshot and both original CSV downloads stay byte-identical.
+Only editorial content, existing tests and revision evidence change. Focused53,
+quick1628/full4656, TypeScript/ESLint/build/Guardian and actual-source
+1440/768/390/320px QA PASS; three prior skips/five lint warnings remain. SSR,
+metadata/schema, downloads and keyboard access pass with zero runtime fetch/DB
+reads and unchanged JS/CSS. Ready for release review; publication not started. Page remains planned/noindex/follow, outside
+emitted sitemap, without new incoming links and with branch deployments disabled.
+SEO20 stays frozen; SEO21–34, Experiment01 through29December2026, PR576 and all
+retailer/IndexNow/Review Queue/nutrition/PhaseA/B controls remain unchanged.
+No source recapture, refresh, new route/query/fetch/dependency, production write,
+Google submission, outreach, merge or deployment. Stop before release.
+Evidence: docs/rollouts/authority-price-research-2026-12-05.json (final revision).
+
+
+**5 December 2026 PR598 editorial integrity revision — same Draft only:**
+The current owner instruction narrows this work to the existing dated archive.
+Original analysis A remains50 storefront-level variants/21 products/110 source
+observations and GBP4.78 median. IDs do not establish independent ownership.
+GYM HIGH/Whey Okay appear in42 variants, together in10, exclusively in6.
+Analysis B combines that commercially connected pair at its lowest eligible
+delivered price and requires two comparison groups:44 variants/19 products,
+94 retained group observations, GBP4.89 median,22/44 gaps >=GBP5. One variant
+per product, chosen by lowest eligible ID: A21/GBP3.01; B19/GBP3.73.
+Visible methodology disclosure and both denominators, static copies of the
+two original sanitized CSVs and five revised unsent pitches support owner
+review. Focused53, quick1628/full4656, TypeScript/ESLint/build/Guardian
+and actual-source1440/768/390/320px QA PASS; three existing skips/five warnings
+remain. No runtime fetch/DB calls; unchanged JS. Ready for owner review only.
+No new route or source capture. Planned/noindex/follow, sitemap exclusion,
+zero new incoming links and branch deployment opt-out remain intact. No release,
+merge, outreach, production writes, next SEO task or change to protected scopes.
+Evidence: `docs/rollouts/authority-price-research-2026-12-05.json` (revision).
+
+**5 December 2026 original UK price research — one Draft-only preparation:**
+The owner's current sprint authorizes read-only research, editorial/distribution
+drafts and one proposed page through the existing planned lifecycle. Reuse the
+shared exact-offer, delivered-price and24-hour freshness rules. The immutable
+17:52UTC snapshot supports50 exact variants/21 products/10 brands/8 direct
+retailer IDs, with110 retailer observations; median observed delivered gap GBP4.78.
+This selective, asynchronous catalogue sample is not a UK market estimate or
+guaranteed saving. Marketplace sellers, unresolved identities and scope/pack/
+flavour conflicts are excluded. The sole proposed route is
+`/guides/uk-supplement-price-check-2026-12`, registered `planned`, noindex and
+excluded by the shared sitemap adapter. No incoming links on existing pages.
+Local focused115, quick1625 and full4653 PASS; three existing archive skips and
+five existing lint warnings remain. TypeScript/build/Guardian and actual-source
+1440/768/390/320px QA pass. New-page-only prefetch opt-out keeps archive reading
+at zero runtime fetch/DB calls; existing guide defaults retain identical output.
+Exact-HEAD CI is recorded on the single Draft; no launch is approved.
+SEO20 remains frozen/binding, with no new SEO task ID. Preserve SEO21–34,
+Experiment01 through29December, PR576, IndexNow, all retailer/source/nutrition
+controls and PhaseA/B. No production writes, source dispatch, outreach send,
+merge, deployment or paid credits. Evidence: the research packet in
+`docs/rollouts/authority-price-research-2026-12-05.json`.
+
 **5 December 2026 PR597 production release — LIVE VERIFIED:**
 The owner's later approval authorizes the exact reviewed HEAD, squash merge,
 automatic Production and this evidence-only closeout, superseding the earlier

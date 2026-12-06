@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const Module = require("node:module");
+const { createHash } = require("node:crypto");
 const test = require("node:test");
 const ts = require("typescript");
 const React = require("react");
@@ -19,7 +20,7 @@ function load(file, overrides = {}) {
     mod.require = (name) => {
       if (Object.hasOwn(overrides, name)) return overrides[name];
       if (name === "server-only") return {};
-      if (name === "next/link") return { __esModule: true, default: ({ children, href, ...props }) => React.createElement("a", { href, ...props }, children) };
+      if (name === "next/link") return { __esModule: true, default: ({ children, href, ...props }) => { const attributes = { ...props }; delete attributes.prefetch; return React.createElement("a", { href, ...attributes }, children); } };
       if (name === "next/cache") return { unstable_cache: (read) => read };
       if (name.endsWith("/supabase")) return { supabase: { from: () => { throw new Error("Unexpected live read in test"); } } };
       if (name.endsWith("/supabaseAdmin")) return { supabaseAdmin: {} };
@@ -42,6 +43,252 @@ const guides = load("app/lib/buyingGuides.ts");
 const now = new Date("2026-11-17T12:00:00Z");
 const deliveryFile = "app/guides/supplement-prices-including-delivery/page.tsx";
 const proteinFile = "app/guides/cost-per-25g-protein/page.tsx";
+const researchFile = "app/guides/uk-supplement-price-check-2026-12/page.tsx";
+
+test("dated price research reconciles every retailer observation, spread and denominator", () => {
+  const study = require("../app/lib/research/uk-supplement-price-check-2026-12-05.json");
+  const groups = study.groups;
+  const median = (values) => { const sorted = [...values].sort((a, b) => a - b); const mid = Math.floor(sorted.length / 2); return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2; };
+  assert.equal(groups.length, 50);
+  assert.equal(new Set(groups.map((group) => group.groupKey)).size, groups.length);
+  assert.equal(new Set(groups.map((group) => group.productId)).size, 21);
+  assert.equal(new Set(groups.map((group) => group.brand)).size, 10);
+  const retailerIds = new Set();
+  for (const group of groups) {
+    assert.equal(group.groupKey, `${group.productId}:${group.variantId}`);
+    assert.ok(group.packCount > 0 && group.sizeValue > 0);
+    assert.ok(group.flavourLabel && !/default|standard variant/i.test(group.flavourLabel));
+    assert.ok(group.retailerCount >= 2);
+    assert.equal(new Set(group.offers.map((offer) => offer.retailerId)).size, group.retailerCount);
+    for (const offer of group.offers) {
+      retailerIds.add(offer.retailerId);
+      assert.notEqual(offer.retailerId, "12", "marketplace seller is not assumed independent");
+      assert.ok(Number.isInteger(offer.productPence) && offer.productPence > 0);
+      assert.ok(Number.isInteger(offer.shippingPence) && offer.shippingPence >= 0);
+      assert.equal(offer.productPence + offer.shippingPence, offer.deliveredPence);
+      const age = Date.parse(study.snapshot.eligibilityAt) - Date.parse(offer.checkedAt);
+      assert.ok(age >= 0 && age <= 24 * 3_600_000);
+      assert.ok(offer.mappingId && offer.externalProductId && offer.externalVariantId);
+    }
+    assert.equal(group.lowestPence, Math.min(...group.offers.map((offer) => offer.deliveredPence)));
+    assert.equal(group.highestPence, Math.max(...group.offers.map((offer) => offer.deliveredPence)));
+    assert.equal(group.differencePence, group.highestPence - group.lowestPence);
+    assert.equal(group.percentageDifference, group.differencePence / group.lowestPence * 100);
+  }
+  assert.equal(retailerIds.size, 8);
+  assert.equal(groups.reduce((sum, group) => sum + group.offers.length, 0), 110);
+  assert.equal(median(groups.map((group) => group.differencePence)), study.summary.medianDifferencePence);
+  assert.equal(median(groups.map((group) => group.percentageDifference)), study.summary.medianPercentageDifference);
+  assert.equal(groups.filter((group) => group.differencePence >= 500).length, 22);
+  assert.equal(groups.filter((group) => group.percentageDifference >= 10).length, 31);
+  assert.equal(study.summary.distribution.reduce((sum, bucket) => sum + bucket.count, 0), 50);
+});
+
+test("commercial-group sensitivity independently reproduces every retained offer, statistic and denominator", () => {
+  const originalPath = path.join(root, "app/lib/research/uk-supplement-price-check-2026-12-05.json");
+  const study = JSON.parse(fs.readFileSync(originalPath, "utf8"));
+  const derived = require("../app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json");
+  const archiveHash = createHash("sha256").update(fs.readFileSync(originalPath)).digest("hex");
+  assert.equal(archiveHash, "37d195bfe3eef590803d38b008c40aa8215e9474b3e2d4ab28c544f7876ccf6f", "original archive must remain byte-identical");
+  assert.equal(derived.sourceArchiveSHA256, archiveHash);
+  assert.equal(derived.sourceSnapshotSHA256, study.sourceSnapshotSHA256);
+  const related = (offer) => ["1", "3"].includes(offer.retailerId);
+  assert.deepEqual(derived.relationshipCounts, { groups: 50, observations: 110, withRelated: 42, withBoth: 10, onlyRelated: 6 });
+  assert.equal(study.groups.filter((g) => g.offers.some(related)).length, 42);
+  assert.equal(study.groups.filter((g) => g.offers.some((o) => o.retailerId === "1") && g.offers.some((o) => o.retailerId === "3")).length, 10);
+  const excluded = study.groups.filter((g) => g.offers.every(related));
+  assert.deepEqual(derived.excludedGroupKeys, excluded.map((g) => g.groupKey));
+  assert.equal(excluded.length, 6);
+  const expectedRows = [];
+  for (const group of study.groups) {
+    const combined = group.offers.filter(related).sort((a, b) => a.deliveredPence - b.deliveredPence || Number(a.id) - Number(b.id))[0];
+    const retained = [...group.offers.filter((o) => !related(o)), ...(combined ? [combined] : [])];
+    if (retained.length < 2) continue;
+    const row = derived.groups.find((r) => r.groupKey === group.groupKey);
+    assert.ok(row, group.groupKey);
+    assert.equal(new Set(row.comparisonGroups.map((o) => o.key)).size, retained.length);
+    assert.deepEqual(row.comparisonGroups.map((o) => o.offerId).sort(), retained.map((o) => o.id).sort());
+    for (const actual of row.comparisonGroups) {
+      const offer = retained.find((o) => o.id === actual.offerId);
+      assert.deepEqual(actual, { key: related(offer) ? "related:1+3" : `storefront:${offer.retailerId}`, retainedRetailerId: offer.retailerId, offerId: offer.id, deliveredPence: offer.deliveredPence, checkedAt: offer.checkedAt });
+    }
+    const prices = retained.map((o) => o.deliveredPence);
+    const low = Math.min(...prices), high = Math.max(...prices);
+    const lag = (Math.max(...retained.map((o) => Date.parse(o.checkedAt))) - Math.min(...retained.map((o) => Date.parse(o.checkedAt)))) / 3_600_000;
+    assert.equal(row.lowestPence, low); assert.equal(row.highestPence, high);
+    assert.equal(row.differencePence, high - low);
+    assert.equal(row.percentageDifference, (high - low) / low * 100);
+    assert.equal(row.checkLagHours, lag);
+    expectedRows.push({ ...group, differencePence: high - low, percentageDifference: (high - low) / low * 100, checkLagHours: lag, retained });
+  }
+  assert.equal(derived.groups.length, expectedRows.length);
+  const quantile = (values, q) => { const sorted = [...values].sort((a, b) => a - b), index = (sorted.length - 1) * q; return sorted[Math.floor(index)] + (index % 1) * (sorted[Math.ceil(index)] - sorted[Math.floor(index)]); };
+  function verifySummary(rows, summary) {
+    const gaps = rows.map((r) => r.differencePence), percentages = rows.map((r) => r.percentageDifference);
+    assert.deepEqual(summary, {
+      groups: rows.length, products: new Set(rows.map((r) => r.productId)).size, brands: new Set(rows.map((r) => r.brand)).size,
+      comparisonGroupObservations: rows.reduce((n, r) => n + r.retained.length, 0),
+      medianDifferencePence: quantile(gaps, .5), medianPercentageDifference: quantile(percentages, .5),
+      q1Pence: quantile(gaps, .25), q3Pence: quantile(gaps, .75), minimumPence: Math.min(...gaps), maximumPence: Math.max(...gaps),
+      atLeast5GBP: gaps.filter((n) => n >= 500).length, atLeast10Percent: percentages.filter((n) => n >= 10).length,
+      both5GBPAnd10Percent: rows.filter((r) => r.differencePence >= 500 && r.percentageDifference >= 10).length, zeroDifference: gaps.filter((n) => n === 0).length,
+      distribution: [["£0", (n) => n === 0], ["£0.01–£1.99", (n) => n > 0 && n < 200], ["£2–£4.99", (n) => n >= 200 && n < 500], ["£5–£9.99", (n) => n >= 500 && n < 1000], ["£10+", (n) => n >= 1000]].map(([label, predicate]) => ({ label, count: gaps.filter(predicate).length })),
+    });
+  }
+  const onePerProduct = [...new Set(expectedRows.map((r) => r.productId))].map((id) => expectedRows.filter((r) => r.productId === id).sort((a, b) => Number(a.variantId) - Number(b.variantId))[0]);
+  verifySummary(expectedRows, derived.summary);
+  verifySummary(onePerProduct, derived.sensitivity.oneVariantPerProductLowestVariantId);
+  verifySummary(expectedRows.filter((r) => r.checkLagHours <= 6), derived.sensitivity.checkLagAtMost6Hours);
+  verifySummary(expectedRows.filter((r) => r.checkLagHours <= 1), derived.sensitivity.checkLagAtMost1Hour);
+  assert.deepEqual([...derived.oneVariantPerProductGroupKeys].sort(), onePerProduct.map((r) => r.groupKey).sort());
+  assert.equal(derived.summary.groups, 44); assert.equal(derived.summary.products, 19);
+  assert.equal(derived.summary.medianDifferencePence, 489); assert.equal(derived.summary.atLeast5GBP, 22);
+  assert.equal(derived.sensitivity.oneVariantPerProductLowestVariantId.medianDifferencePence, 373);
+  const originalOnePerProduct = [...new Set(study.groups.map((r) => r.productId))].map((id) => study.groups.filter((r) => r.productId === id).sort((a, b) => Number(a.variantId) - Number(b.variantId))[0]);
+  assert.equal(originalOnePerProduct.length, 21);
+  assert.equal(quantile(originalOnePerProduct.map((r) => r.differencePence), .5), 301);
+});
+
+test("research CSV downloads are unchanged sanitized archive projections with scoped static headers", async () => {
+  const study = require("../app/lib/research/uk-supplement-price-check-2026-12-05.json");
+  const { parse } = require("csv-parse/sync");
+  const names = ["uk-supplement-price-check-2026-12-05.csv", "uk-supplement-price-check-2026-12-05-offers.csv"];
+  const expectedHashes = ["efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061", "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e"];
+  for (const [i, name] of names.entries()) {
+    const original = fs.readFileSync(path.join(root, "docs/research", name));
+    const download = fs.readFileSync(path.join(root, "public/research", name));
+    assert.deepEqual(download, original);
+    assert.equal(createHash("sha256").update(download).digest("hex"), expectedHashes[i]);
+    const rows = parse(download, { columns: true, skip_empty_lines: true });
+    assert.equal(rows.length, i === 0 ? 50 : 110);
+    const observations = study.groups.flatMap((g) => g.offers.map((o) => ({ group: g, offer: o })));
+    for (const row of rows) {
+      const source = i === 0 ? study.groups.find((g) => g.groupKey === row.groupKey) : observations.find(({ offer }) => offer.id === row.id)?.offer;
+      assert.ok(source);
+      assert.deepEqual(Object.keys(row).sort(), (i === 0 ? ["groupKey", "productName", "brand", "category", "variantLabel", "flavourLabel", "packCount", "sizeValue", "sizeUnit", "retailerCount", "lowestPence", "highestPence", "differencePence", "percentageDifference", "earliestCheck", "latestCheck", "productUrl"] : ["productId", "variantId", "productName", "flavourLabel", "packCount", "sizeValue", "sizeUnit", "retailerId", "retailer", "id", "mappingId", "externalProductId", "externalVariantId", "productPence", "shippingPence", "deliveredPence", "checkedAt", "sourceUrl"]).sort());
+      for (const [key, value] of Object.entries(row)) {
+        const expected = i === 1 && !Object.hasOwn(source, key) ? observations.find(({ offer }) => offer.id === row.id).group[key] : source[key];
+        assert.equal(value, String(expected), `${row.id || row.groupKey} ${key}`);
+        assert.doesNotMatch(value, /^[=+@\t\r]/, "no spreadsheet formula prefix");
+        if (key.endsWith("Url")) { const url = new URL(value); assert.equal(url.protocol, "https:"); assert.equal(url.username + url.password + url.hash, ""); for (const param of url.searchParams.keys()) assert.ok(["variant", "sku"].includes(param), param); }
+      }
+    }
+  }
+  const config = load("next.config.ts").default;
+  const rules = (await config.headers()).filter((r) => r.source.startsWith("/research/"));
+  assert.deepEqual(rules.map((r) => r.source), names.map((n) => `/research/${n}`));
+  for (const [i, rule] of rules.entries()) {
+    const headers = Object.fromEntries(rule.headers.map((h) => [h.key, h.value]));
+    assert.deepEqual(headers, { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="${names[i]}"`, "X-Robots-Tag": "noindex, follow" });
+  }
+});
+
+test("research leads with the grouped result, uses approved methodology and preserves secondary archive labels", async () => {
+  const page = load(researchFile);
+  const html = renderToStaticMarkup(await page.default());
+  const approved = "For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.";
+  const methodology = html.slice(html.indexOf('<section aria-labelledby="methodology"'), html.indexOf('<section aria-labelledby="sample-limits"'));
+  assert.ok(methodology.includes(approved));
+  assert.equal(html.split(approved).length - 1, 1, "approved method is visible once, without repeated disclosure");
+  assert.match(methodology, /Separately named retailers do not necessarily represent separately owned businesses; retailer ownership has not been verified/);
+  assert.doesNotMatch(methodology, /<details/);
+  const primary = html.slice(html.indexOf('<section aria-labelledby="findings"'), html.indexOf('<section aria-labelledby="storefront-analysis"'));
+  assert.match(primary, /44 exact variants/); assert.match(primary, /22 of 44/); assert.match(primary, /£4\.89/); assert.match(primary, /19\.9%/);
+  assert.doesNotMatch(primary, /£4\.78|22 of 50/);
+  const metadata = await page.generateMetadata();
+  assert.match(metadata.title, /44 Exact Variants, £4\.89/);
+  assert.match(metadata.description, /44 exact supplement variants, 19 product families and a £4\.89/);
+  for (const text of [/Secondary research: the original 50-variant storefront analysis/, /44 \/ 19/, /22 \/ 44 \(50\.0%\)/, /19 \/ £3\.73/, /21 \/ £3\.01/, /£4\.78/, /Northern Ireland, the Highlands or islands/, /unchanged original 50-variant storefront dataset/, /secondary storefront-level data, not a 44-variant grouped CSV/]) assert.match(html, text);
+  const comparison = html.slice(html.indexOf('id="analysis-denominators"'), html.indexOf('id="spread-distribution"'));
+  assert.match(comparison, /Main: retailer groups.*Secondary: storefronts/s);
+  assert.match(comparison, /£4\.89.*£4\.78/s);
+  assert.equal((html.match(/href="\/research\/[^\"]+\.csv" download=""/g) || []).length, 2);
+  assert.doesNotMatch(html + metadata.title + metadata.description, /commercially connected|commercially related|independent research/i);
+  const drafts = fs.readFileSync(path.join(root, "docs/research/Outreach-drafts.en.txt"), "utf8");
+  assert.equal(drafts.split(approved).length - 1, 5);
+  assert.equal((drafts.match(/SupplementScout Editorial Team/g) || []).length, 5);
+  assert.doesNotMatch(drafts, /commercially connected|commercially related|independent research/i);
+  const study = require("../app/lib/research/uk-supplement-price-check-2026-12-05.json");
+  const grouped = require("../app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json");
+  for (const key of study.exampleKeys) assert.equal(grouped.groups.find((r) => r.groupKey === key).differencePence, study.groups.find((r) => r.groupKey === key).differencePence);
+});
+
+test("approved research base is indexable and canonical while parameter duplicates remain noindex", async () => {
+  const page = load(researchFile), lifecycle = load("app/lib/indexabilityLifecycle.ts");
+  const route = "/guides/uk-supplement-price-check-2026-12";
+  assert.ok(["launch_approved", "live_verified"].includes(lifecycle.getLifecycleStatus(route)));
+  assert.equal(lifecycle.isLifecycleSitemapEligible(route), true);
+  for (const params of [{}, { sort: "price" }, { variant: "783" }]) {
+    const metadata = await page.generateMetadata({ searchParams: Promise.resolve(params) });
+    assert.deepEqual(metadata.robots, { index: Object.keys(params).length === 0, follow: true });
+    assert.equal(metadata.alternates.canonical, route);
+  }
+});
+
+test("research publication adds only two dated contextual source links with unchanged metadata and schema", () => {
+  const route = "/guides/uk-supplement-price-check-2026-12";
+  for (const [file, result] of [["app/how-we-compare/page.tsx", null], [deliveryFile, { rows: [], error: false }]]) {
+    const page = load(file);
+    const element = result ? React.createElement(page.DeliveryGuideContent, { result }) : page.default();
+    const html = renderToStaticMarkup(element);
+    assert.equal(html.split('href="' + route + '"').length - 1, 1);
+    assert.match(html, /December 2026 study of delivered-price differences/);
+    assert.match(html, /historical sample does not establish current prices|recorded sample, rather than current prices/);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+    assert.deepEqual(graph.map((r) => r["@type"]), ["WebPage", "BreadcrumbList"]);
+    assert.ok(graph[0].url.endsWith(result ? guides.DELIVERY_GUIDE_PATH : "/how-we-compare"));
+  }
+  const sitemap = fs.readFileSync(path.join(root, "app/sitemap.ts"), "utf8");
+  assert.equal(sitemap.split(route).length - 1, 1);
+});
+
+test("research initial HTML contains historical results, complete data and exact buying continuation", async () => {
+  const page = load(researchFile);
+  const html = renderToStaticMarkup(await page.default());
+  assert.match(html, /Historical measurements, not current offers/);
+  assert.match(html, /£4\.78/);
+  assert.match(html, /22 of 44/);
+  assert.match(html, /110 retailer/);
+  assert.match(html, /2026-12-05T17:52:08\.824Z/);
+  assert.match(html, /\/product\/optimum-nutrition-micronised-creatine-317g\?variant=783/);
+  assert.match(html, /\/product\/applied-nutrition-abe-pump-500g\?variant=762/);
+  assert.match(html, /\/product\/optimum-nutrition-gold-standard-bcaa-train-sustain-266g\?variant=785/);
+  assert.match(html, /too few to support a general conclusion/);
+  assert.doesNotMatch(html, /href="\/go\//);
+  assert.doesNotMatch(html, /"@type":"(?:Product|Offer|AggregateRating)"/);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  const source = fs.readFileSync(path.join(root, researchFile), "utf8");
+  const reader = fs.readFileSync(path.join(root, "app/lib/ukSupplementPriceResearch.ts"), "utf8");
+  assert.doesNotMatch(source + reader, /supabase|\bfetch\s*\(|["']use client["']/);
+});
+
+test("research fails closed for an empty or failed archive instead of presenting false findings", async () => {
+  const moduleName = "../../lib/ukSupplementPriceResearch";
+  const original = load("app/lib/ukSupplementPriceResearch.ts");
+  for (const result of [{ error: false, rows: [] }, { error: true, rows: [] }]) {
+    const page = load(researchFile, { [moduleName]: { ...original, getUkSupplementPriceResearch: async () => result } });
+    await assert.rejects(page.default(), /temporarily unavailable/);
+  }
+});
+
+test("research does not prefetch live pricing routes and existing guides retain their default navigation", async () => {
+  const observed = [];
+  const link = { __esModule: true, default: (props) => {
+    observed.push({ href: props.href, prefetch: props.prefetch, hasPrefetch: Object.hasOwn(props, "prefetch") });
+    const { children, ...attributes } = props; delete attributes.prefetch;
+    return React.createElement("a", attributes, children);
+  } };
+  const page = load(researchFile, { "next/link": link });
+  renderToStaticMarkup(await page.default());
+  const liveDestinations = observed.filter(({ href }) => /^\/$|^\/search$|^\/(?:product\/|creatine$|pre-workout$|amino-acids$|whey-protein$|deals$|compare$)/.test(href));
+  assert.ok(liveDestinations.length >= 10);
+  assert.ok(liveDestinations.every(({ prefetch }) => prefetch === false));
+  observed.length = 0;
+  const { BuyingGuide } = load("app/components/BuyingGuide.tsx", { "next/link": link });
+  renderToStaticMarkup(React.createElement(BuyingGuide, { title: "Existing guide", breadcrumb: "Existing", structuredData: {} }, "Existing content"));
+  assert.ok(observed.length >= 4);
+  assert.ok(observed.every(({ hasPrefetch }) => hasPrefetch === false));
+});
 
 function product(target, { nutrition = true, price = 46.99, shipping = 3.99 } = {}) {
   const cnp = target.id === "865";

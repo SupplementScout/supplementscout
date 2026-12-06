@@ -1,5 +1,88 @@
 # SupplementScout Operating Plan
 
+**6 December 2026 owner-approved PR598 research publication:**
+The owner explicitly approves release of reviewed90b32522 on existing PR598:
+narrow launch_approved lifecycle promotion, shared sitemap eligibility and one
+contextual link each from /how-we-compare and the delivery buying guide, followed
+by required gates, ready-for-review, standard exact-HEAD squash merge, automatic
+main Production and independent public verification. Only after positive public
+readback may the route record live_verified through the established exact-parent
+closeout. This supersedes earlier Draft-only limits for this research release.
+Approved editorial text, primary44/19/GBP4.89 and secondary50/21/110/GBP4.78,
+both data archives, CSVs and5December snapshot remain unchanged. No new query,
+pricing engine, dependency, schema mechanism or extra app route. Local focused54, quick1629/full4657, TypeScript/ESLint/
+build/baseline/Guardian and four-width actual-source QA PASS; three prior skips/
+five lint warnings remain. Reader fetch/DB calls stay zero; unchanged JS/CSS.
+Live release verification is pending in the existing research packet.
+SEO20 remains frozen; SEO21–34, Experiment01 through29December, PR576 and all
+retailer/Gladiator/Review Queue/IndexNow/nutrition/PhaseA/B controls stay intact.
+No business-data write, source recapture, retailer refresh, Google/IndexNow
+submission, schedule, outreach or paid service. Google indexing state remains
+UNKNOWN until explicitly inspected; indexable is not confirmed indexed.
+After successful live closeout STOP; no further sprint or editorial contact.
+
+
+**5 December 2026 PR598 final editorial revision — approved methodology only:**
+The owner authorizes one final editorial change on reviewed HEADb111f887.
+The primary result is the existing grouped44-variant/19-product analysis:
+GBP4.89 median,22/44 gaps >=GBP5,19.9% median percentage difference;
+one variant per product gives19/GBP3.73. Original50 variants/21 products/
+110 observations/GBP4.78 remain secondary storefront-level research.
+Use the owner's exact retailer-group methodology; the prior proposed relationship
+wording below is historical and superseded for article/manuscript/outreach.
+No retailer ownership or corporate relationship is asserted. The two JSON data
+archives, original snapshot and both original CSV downloads stay byte-identical.
+Only editorial content, existing tests and revision evidence change. Focused53,
+quick1628/full4656, TypeScript/ESLint/build/Guardian and actual-source
+1440/768/390/320px QA PASS; three prior skips/five lint warnings remain. SSR,
+metadata/schema, downloads and keyboard access pass with zero runtime fetch/DB
+reads and unchanged JS/CSS. Ready for release review; publication not started. Page remains planned/noindex/follow, outside
+emitted sitemap, without new incoming links and with branch deployments disabled.
+SEO20 stays frozen; SEO21–34, Experiment01 through29December2026, PR576 and all
+retailer/IndexNow/Review Queue/nutrition/PhaseA/B controls remain unchanged.
+No source recapture, refresh, new route/query/fetch/dependency, production write,
+Google submission, outreach, merge or deployment. Stop before release.
+Evidence: docs/rollouts/authority-price-research-2026-12-05.json (final revision).
+
+
+**5 December 2026 PR598 editorial integrity revision — same Draft only:**
+The owner authorizes one archive-only revision of reviewed HEAD6e06e0c9.
+Preserve the original snapshot,50-variant storefront analysis and110 source
+observations. GYM HIGH and Whey Okay are commercially connected;42 variants
+include at least one,10 include both and6 include only that pair. Combining the
+pair at its lowest eligible delivered total gives44 variants/19 products,
+GBP4.89 median and22/44 gaps >=GBP5. Lowest-ID one-variant-per-product checks
+give21/GBP3.01 for the original and19/GBP3.73 for the combined analysis.
+Visible neutral disclosure, explicit denominators, unchanged sanitized static
+CSV downloads and five revised unsent pitches are prepared for owner review.
+Focused53, quick1628/full4656, TypeScript/ESLint/build/Guardian
+and actual-source1440/768/390/320px QA PASS; three existing skips/five lint
+warnings remain. SSR/noindex/canonical/download checks pass with zero runtime
+fetch/DB calls and unchanged JS payload. Ready for owner review, not launch.
+The route stays planned/noindex/follow, absent from emitted sitemap, with no new
+incoming links. No launch, merge, deployment, outreach, source recapture or
+production write. SEO20 and every existing protected scope remain unchanged.
+Evidence: `docs/rollouts/authority-price-research-2026-12-05.json` (revision).
+
+**5 December 2026 original UK price research — one proposed Draft:**
+The current owner request permits a complete read-only research/editorial
+package and one proposed route using the existing planned/noindex lifecycle;
+it does not approve launch. One isolated Draft prepares
+`/guides/uk-supplement-price-check-2026-12` from a fixed17:52UTC snapshot:
+50 exact variants,21 products,10 brands,8 direct retailer IDs,110 observations
+and GBP4.78 median observed delivered-price gap. The sample is selective and
+asynchronous; no market-wide saving or efficacy claim. Existing price/identity/
+freshness helpers are reused; historical data needs no runtime DB/API reads.
+Focused115, quick1625/full4653, TypeScript/build/Guardian and four-width
+actual-source QA pass; three historical skips/five lint warnings remain.
+Reading the archive causes zero runtime fetch/DB calls; a new-page-only
+prefetch opt-out preserves existing guide defaults. Exact-HEAD CI belongs on
+the single Draft. SEO20 stays frozen,
+all protected releases/Experiment01 and concurrent retailer work stay intact.
+Six verified editorial prospects and five unsent drafts form review material.
+Zero writes, source jobs, paid credits, messages, merge or deployment. No next
+task or roadmap reorder. Evidence: `docs/rollouts/authority-price-research-2026-12-05.json`.
+
 **5 December 2026 PR597 production release — LIVE VERIFIED:**
 The owner's subsequent release approval supersedes the earlier Draft-only scope.
 Exact reviewed HEAD `2f7b181cae0bd9ecb9dc2cb6d722b11f51246702` squash merged as

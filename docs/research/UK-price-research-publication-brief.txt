@@ -1,0 +1,52 @@
+6 DECEMBER2026 OWNER-APPROVED PUBLICATION RELEASE
+The owner authorizes the existing controlled publication lifecycle, two contextual links, standard squash and automatic Production. The Draft-only limits below are historical. Editorial text, dated datasets, approved grouping wording and CSV labels remain unchanged. Live evidence and final closeout are recorded in the existing rollout packet and PR598. Outreach remains unauthorised and unsent.
+
+SUPPLEMENTSCOUT — UK SUPPLEMENT PRICE CHECK — 5 DECEMBER 2026
+
+FINAL EDITORIAL REVISION — EXISTING DRAFT PR598
+Reviewed parent: b111f887e33546cf9111f7166fc4607337c87de9.
+Verified main: 397f2546cb8d87748f09ca36369d91184a453d12.
+Proposed URL: /guides/uk-supplement-price-check-2026-12.
+Public-facing title: UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap.
+State: planned, noindex/follow, self-canonical, absent from emitted sitemap, no new incoming site links. Branch deployments remain disabled. This revision authorizes editorial changes only; publication has not started.
+
+APPROVED PUBLIC METHODOLOGY (VERBATIM)
+For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.
+
+This is a comparison rule, not a claim about corporate ownership or a commercial relationship. Separately named retailers do not necessarily represent separately owned businesses; retailer ownership has not been verified. The prior proposed relationship wording is superseded and absent from the article, manuscript and all five unsent pitches.
+
+PRIMARY GROUPED ANALYSIS
+44 exact variants, 19 product families, 10 brands and 94 retained retailer-group observations.
+Median delivered-price difference: GBP4.89.
+22/44 (50.0%) gaps >=GBP5; 31/44 (70.5%) >=10%; 22/44 satisfy both.
+Separately calculated median percentage difference: 19.9% (19.93327773144287% unrounded).
+Two zero gaps; range GBP0–10; quartiles151 and686.5 pence, interpolated at (n-1)*q.
+Distribution GBP0 /0.01–1.99 /2–4.99 /5–9.99 /10+: 2 /11 /9 /20 /2.
+One qualifying variant per product, selected by lowest variant ID rather than gap:19 products, GBP3.73 median.
+
+SECONDARY ORIGINAL STOREFRONT ANALYSIS
+50 variants, 21 product families, 10 brands, 110 original retailer observations across eight named storefronts.
+Median delivered-price difference GBP4.78; separate median percentage gap19.8%; 22/50 gaps >=GBP5; 31/50 >=10%.
+One variant per product:21 products, GBP3.01 median. This counts storefronts, not eight independently owned retailers.
+All original observations and the original filtered archive remain byte-identical. Grouping retailer IDs1 and3 at the lowest eligible delivered total leaves six pair-only variants without another comparison group; those six fail the main sample's comparison requirement. This explains50 versus44 without changing any product, variant, retailer, price, shipping or timestamp.
+
+SOURCE AND ELIGIBILITY
+Existing SupplementScout reviewed catalogue and published offer records, retrieved2026-12-05T17:52:06.116Z–17:52:08.824Z. Eligibility frozen at the latter time. Qualifying source checks10:45:45–15:58:02 UTC on5 December2026. Original4665-row acquisition was five paginated GETs, not a transaction or simultaneous checkout survey. No source recapture, new snapshot or retailer refresh in this revision.
+Eligible observations bind an active product and concrete reviewed variant, exact retailer mapping, formulation, flavour/unflavoured identity, size and pack count. In stock, positive item price, explicitly known delivery, check no more than24h old and not in the future. Lowest eligible delivered offer per original retailer ID, with offer ID breaking ties. Existing shared pricing/freshness/identity mechanisms only; no fuzzy rematching or data writes.
+Unresolved/generic variants, source-option or URL-pack conflicts, marketplace seller coverage uncertainty, cream of rice and energy RTD drinks are excluded. Existing broad category labels are not nutrition rankings. The main grouped calculation combines IDs1 and3 and keeps their lowest eligible delivered offer; all other recorded retailer IDs remain separate comparison groups, without an ownership claim.
+
+INTERPRETATION AND LIMITS
+This selective catalogue sample is not random, sales-weighted or representative of the UK supplement market. Repeated flavours are correlated; both one-per-product checks select by variant ID. All50 original and44 grouped variants have retained checks within6h; a1h ceiling leaves3 original and7 grouped variants because grouping retains only the selected offer's timestamp. Both small one-hour subsets are too limited for general conclusions.
+Recorded delivery does not test every UK postcode, Northern Ireland, Highlands/islands, basket threshold, membership, voucher or personalised checkout. No delivery restriction is invented. Price gaps do not establish discounts, price drops, actual purchases or consumer savings. No product testing, efficacy, safety, suitability or causal claim. SupplementScout's existing affiliate disclosure remains visible; selection/calculations do not use commission rates.
+Percentage gap=(highest delivered total-lowest delivered total)/lowest delivered total*100. Monetary and percentage medians are calculated separately. The three existing illustrative variants qualify in the grouped sample with unchanged observed gaps and retain original storefront labels, exact IDs, prices, shipping and check times; no link is added to the protected Experiment01 cohort.
+
+DATA ACCESS
+The two existing CSV downloads are unchanged original50-variant storefront data: uk-supplement-price-check-2026-12-05.csv (50 comparisons) and uk-supplement-price-check-2026-12-05-offers.csv (110 observations). They are not renamed or presented as44-variant CSVs. The page explains how to reproduce the grouped result from the original offer rows.
+The public/research copies remain byte-identical to docs/research. Existing exact-file CSV/attachment/noindex headers stay unchanged. No API, dependency, new route, client generator, runtime fetch or DB query. URL queries remain restricted to variant/sku; no secret, customer data, tracking token or private raw snapshot is exposed.
+Both app/lib/research JSON datasets and all CSVs remain unchanged. Snapshot SHA256:53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981. The rollout packet records all hashes, recalculations and validation evidence.
+
+EDITORIAL PACKAGE AND GOVERNANCE
+The British-English manuscript is rendered from the current Server Component. Five existing unsent personalised pitches lead with44 variants/19 products/GBP4.89, use the approved methodology and retain the secondary original dataset and selective-sample limits. Existing six editorial prospects remain unchanged; no new contact research or message is sent.
+Existing BuyingGuide, reader, static datasets, lifecycle cache/robots/error/sitemap, schema and prefetch controls are reused unchanged. WebPage/BreadcrumbList structured data follows the revised title/description; no Product/Offer claims are added. Existing incoming links and every unrelated system remain unchanged.
+SEO20 stays frozen; SEO21–34, Experiment01 through29December2026, PR576, retailer automation, IndexNow, Review Queue, nutrition and PhaseA/B remain protected. No new task ID, roadmap reorder, Google submission, paid service, source recapture, production write, outreach, merge or deployment.
+Readiness is recorded after focused, quick/full, TypeScript, ESLint, build, Guardian, four-width actual-source QA, metadata/download/schema/accessibility/performance checks and exact-HEAD CI. This editorial wording approval does not approve launch. Release/indexability/sitemap/internal linking/live verification and outreach remain separate owner decisions.

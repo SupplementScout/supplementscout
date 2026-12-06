@@ -23,3 +23,8 @@
 # GitHub workflow definitions must use LF on every platform.
 /.github/workflows/**/*.yml text eol=lf
 /.github/workflows/**/*.yaml text eol=lf
+
+# Preserve byte-identical dated research archives and their downloadable CSVs.
+/app/lib/research/uk-supplement-price-check-2026-12-05*.json text eol=lf
+/docs/research/uk-supplement-price-check-2026-12-05*.csv text eol=lf
+/public/research/uk-supplement-price-check-2026-12-05*.csv text eol=lf

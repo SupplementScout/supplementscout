@@ -112,6 +112,9 @@ export default function ComparisonMethodologyPage() {
           <p className="mt-4 leading-8 text-zinc-700">
             See <Link href="/guides/supplement-prices-including-delivery" className="font-semibold underline">how delivery can change the cheaper offer</Link>, or learn <Link href="/guides/cost-per-25g-protein" className="font-semibold underline">how cost per 25 g of protein works</Link> with exact-variant examples and clear limits where data is missing.
           </p>
+          <p className="mt-4 leading-8 text-zinc-700">
+            Our <Link href="/guides/uk-supplement-price-check-2026-12" prefetch={false} className="font-semibold underline">December 2026 study of delivered-price differences</Link> compares exact supplement variants using dated retailer observations. It describes the recorded sample, rather than current prices or a UK-wide average.
+          </p>
         </section>
         <div className="mt-12 grid gap-6">
           <section className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">

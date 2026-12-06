@@ -1,0 +1,4089 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "status": "CODE_COMPLETE_DRAFT_ONLY",
+  "authority": "Current owner permits original read-only research, full editorial/distribution preparation and one proposed Draft route when it follows existing governance. Shared planned lifecycle permits a noindex proposal before separate explicit launch approval. No merge, deployment, production-data/source write, message or paid cost.",
+  "baseMain": "397f2546cb8d87748f09ca36369d91184a453d12",
+  "branch": "feat/uk-supplement-price-research-20261205",
+  "route": "/guides/uk-supplement-price-check-2026-12",
+  "lifecycle": "planned",
+  "publication": "NOT APPROVED / NOT RELEASED",
+  "research": {
+    "status": "PASS",
+    "snapshot": {
+      "startedAt": "2026-12-05T17:52:06.116Z",
+      "finishedAt": "2026-12-05T17:52:08.824Z",
+      "eligibilityAt": "2026-12-05T17:52:08.824Z",
+      "rows": 4665,
+      "pages": [
+        {
+          "offset": 0,
+          "at": "2026-12-05T17:52:06.117Z",
+          "finishedAt": "2026-12-05T17:52:06.980Z",
+          "count": 1000,
+          "total": 4665
+        },
+        {
+          "offset": 1000,
+          "at": "2026-12-05T17:52:06.980Z",
+          "finishedAt": "2026-12-05T17:52:07.490Z",
+          "count": 1000,
+          "total": 4665
+        },
+        {
+          "offset": 2000,
+          "at": "2026-12-05T17:52:07.490Z",
+          "finishedAt": "2026-12-05T17:52:07.901Z",
+          "count": 1000,
+          "total": 4665
+        },
+        {
+          "offset": 3000,
+          "at": "2026-12-05T17:52:07.901Z",
+          "finishedAt": "2026-12-05T17:52:08.374Z",
+          "count": 1000,
+          "total": 4665
+        },
+        {
+          "offset": 4000,
+          "at": "2026-12-05T17:52:08.374Z",
+          "finishedAt": "2026-12-05T17:52:08.823Z",
+          "count": 665,
+          "total": 4665
+        }
+      ]
+    },
+    "coverageReconciliation": {
+      "at": "2026-12-05T17:52:08.824Z",
+      "freshKnownOffers": 1989,
+      "familiesWithTwoFreshKnownRetailerIds": 175,
+      "coarseExactGroupsFromExistingNormalizer": 261,
+      "strictResearchGroups": 50,
+      "acceptedOffersBeforeGroupMinimum": 778,
+      "additionalExclusionsOverlap": {
+        "explicit_flavour_or_unflavoured_identity_missing": 180,
+        "source_url_pack_label_not_same_as_mapped_pack": 121,
+        "outside_supplement_study_categories": 132,
+        "study_scope_excludes_cream_of_rice_and_energy_rtd": 58,
+        "recorded_source_flavour_not_literal_match": 29,
+        "generic_or_unresolved_variant": 2,
+        "marketplace_seller_independence_unverified": 182,
+        "recorded_source_pack_conflict": 252
+      }
+    },
+    "summary": {
+      "groups": 50,
+      "products": 21,
+      "brands": 10,
+      "retailers": [
+        {
+          "id": "1",
+          "name": "GYM HIGH",
+          "slug": "gym-high"
+        },
+        {
+          "id": "3",
+          "name": "Whey Okay",
+          "slug": "whey-okay"
+        },
+        {
+          "id": "4",
+          "name": "Discount Supplements",
+          "slug": "discount-supplements"
+        },
+        {
+          "id": "5",
+          "name": "Dolphin Fitness",
+          "slug": "dolphin-fitness"
+        },
+        {
+          "id": "9",
+          "name": "Fit House",
+          "slug": "fit-house"
+        },
+        {
+          "id": "10",
+          "name": "Jon's Supplements",
+          "slug": "jon-s-supplements"
+        },
+        {
+          "id": "11",
+          "name": "6 Pack Supplements",
+          "slug": "6-pack-supplements"
+        },
+        {
+          "id": "15",
+          "name": "Gladiator Nutrition",
+          "slug": "gladiator-nutrition"
+        }
+      ],
+      "retailerObservations": 110,
+      "medianDifferencePence": 478,
+      "medianPercentageDifference": 19.77358867267124,
+      "q1Pence": 200,
+      "q3Pence": 678,
+      "minimumPence": 0,
+      "maximumPence": 1000,
+      "atLeast5GBP": 22,
+      "atLeast10Percent": 31,
+      "both5GBPAnd10Percent": 22,
+      "zeroDifference": 1,
+      "distribution": [
+        {
+          "label": "£0",
+          "count": 1
+        },
+        {
+          "label": "£0.01–£1.99",
+          "count": 9
+        },
+        {
+          "label": "£2–£4.99",
+          "count": 18
+        },
+        {
+          "label": "£5–£9.99",
+          "count": 20
+        },
+        {
+          "label": "£10+",
+          "count": 2
+        }
+      ],
+      "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+      "latestCheck": "2026-12-05T15:58:02.675+00:00"
+    },
+    "sensitivity": {
+      "checkLagAtMost6Hours": {
+        "groups": 50,
+        "products": 21,
+        "brands": 10,
+        "retailers": [
+          {
+            "id": "1",
+            "name": "GYM HIGH",
+            "slug": "gym-high"
+          },
+          {
+            "id": "3",
+            "name": "Whey Okay",
+            "slug": "whey-okay"
+          },
+          {
+            "id": "4",
+            "name": "Discount Supplements",
+            "slug": "discount-supplements"
+          },
+          {
+            "id": "5",
+            "name": "Dolphin Fitness",
+            "slug": "dolphin-fitness"
+          },
+          {
+            "id": "9",
+            "name": "Fit House",
+            "slug": "fit-house"
+          },
+          {
+            "id": "10",
+            "name": "Jon's Supplements",
+            "slug": "jon-s-supplements"
+          },
+          {
+            "id": "11",
+            "name": "6 Pack Supplements",
+            "slug": "6-pack-supplements"
+          },
+          {
+            "id": "15",
+            "name": "Gladiator Nutrition",
+            "slug": "gladiator-nutrition"
+          }
+        ],
+        "retailerObservations": 110,
+        "medianDifferencePence": 478,
+        "medianPercentageDifference": 19.77358867267124,
+        "q1Pence": 200,
+        "q3Pence": 678,
+        "minimumPence": 0,
+        "maximumPence": 1000,
+        "atLeast5GBP": 22,
+        "atLeast10Percent": 31,
+        "both5GBPAnd10Percent": 22,
+        "zeroDifference": 1,
+        "distribution": [
+          {
+            "label": "£0",
+            "count": 1
+          },
+          {
+            "label": "£0.01–£1.99",
+            "count": 9
+          },
+          {
+            "label": "£2–£4.99",
+            "count": 18
+          },
+          {
+            "label": "£5–£9.99",
+            "count": 20
+          },
+          {
+            "label": "£10+",
+            "count": 2
+          }
+        ],
+        "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+        "latestCheck": "2026-12-05T15:58:02.675+00:00"
+      },
+      "checkLagAtMost1Hour": {
+        "groups": 3,
+        "products": 2,
+        "brands": 2,
+        "retailers": [
+          {
+            "id": "3",
+            "name": "Whey Okay",
+            "slug": "whey-okay"
+          },
+          {
+            "id": "9",
+            "name": "Fit House",
+            "slug": "fit-house"
+          },
+          {
+            "id": "10",
+            "name": "Jon's Supplements",
+            "slug": "jon-s-supplements"
+          },
+          {
+            "id": "15",
+            "name": "Gladiator Nutrition",
+            "slug": "gladiator-nutrition"
+          }
+        ],
+        "retailerObservations": 6,
+        "medianDifferencePence": 800,
+        "medianPercentageDifference": 20.523345305284764,
+        "q1Pence": 400,
+        "q3Pence": 800,
+        "minimumPence": 0,
+        "maximumPence": 800,
+        "atLeast5GBP": 2,
+        "atLeast10Percent": 2,
+        "both5GBPAnd10Percent": 2,
+        "zeroDifference": 1,
+        "distribution": [
+          {
+            "label": "£0",
+            "count": 1
+          },
+          {
+            "label": "£0.01–£1.99",
+            "count": 0
+          },
+          {
+            "label": "£2–£4.99",
+            "count": 0
+          },
+          {
+            "label": "£5–£9.99",
+            "count": 2
+          },
+          {
+            "label": "£10+",
+            "count": 0
+          }
+        ],
+        "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+        "latestCheck": "2026-12-05T14:40:15.368+00:00"
+      },
+      "oneVariantPerProductLowestVariantId": {
+        "groups": 21,
+        "products": 21,
+        "brands": 10,
+        "retailers": [
+          {
+            "id": "1",
+            "name": "GYM HIGH",
+            "slug": "gym-high"
+          },
+          {
+            "id": "3",
+            "name": "Whey Okay",
+            "slug": "whey-okay"
+          },
+          {
+            "id": "4",
+            "name": "Discount Supplements",
+            "slug": "discount-supplements"
+          },
+          {
+            "id": "5",
+            "name": "Dolphin Fitness",
+            "slug": "dolphin-fitness"
+          },
+          {
+            "id": "9",
+            "name": "Fit House",
+            "slug": "fit-house"
+          },
+          {
+            "id": "10",
+            "name": "Jon's Supplements",
+            "slug": "jon-s-supplements"
+          },
+          {
+            "id": "11",
+            "name": "6 Pack Supplements",
+            "slug": "6-pack-supplements"
+          },
+          {
+            "id": "15",
+            "name": "Gladiator Nutrition",
+            "slug": "gladiator-nutrition"
+          }
+        ],
+        "retailerObservations": 45,
+        "medianDifferencePence": 301,
+        "medianPercentageDifference": 15.55462885738115,
+        "q1Pence": 200,
+        "q3Pence": 532,
+        "minimumPence": 0,
+        "maximumPence": 900,
+        "atLeast5GBP": 8,
+        "atLeast10Percent": 12,
+        "both5GBPAnd10Percent": 8,
+        "zeroDifference": 1,
+        "distribution": [
+          {
+            "label": "£0",
+            "count": 1
+          },
+          {
+            "label": "£0.01–£1.99",
+            "count": 4
+          },
+          {
+            "label": "£2–£4.99",
+            "count": 8
+          },
+          {
+            "label": "£5–£9.99",
+            "count": 8
+          },
+          {
+            "label": "£10+",
+            "count": 0
+          }
+        ],
+        "earliestCheck": "2026-12-05T10:45:45.204+00:00",
+        "latestCheck": "2026-12-05T15:58:02.675+00:00"
+      }
+    },
+    "methodology": {
+      "existingNormalizer": "app/lib/dealsPriceIntelligence.ts normalizeOffer; no buildDealsResult variant reduction",
+      "freshnessHours": 24,
+      "priceEngine": "app/lib/pricing.ts getDeliveredPrice",
+      "percentageDenominator": "Lowest qualifying delivered price for the same exact variant; (highest-lowest)/lowest*100",
+      "unitOfAnalysis": "One exact product ID + variant ID, with the lowest eligible offer per direct retailer ID",
+      "quantile": "Linear interpolation at (n-1)*q; median GBP and median percentages calculated separately",
+      "marketplace": "All eBay UK excluded: reviewed business-seller identity does not prove independence from direct retailers",
+      "identity": "Existing approved mappings only; literal source-option conflicts excluded; no fuzzy matches or writes",
+      "snapshotWarning": "Five paginated GETs over a bounded interval, not a database transaction or simultaneous checkout survey"
+    },
+    "verification": {
+      "status": "PASS",
+      "at": "2026-12-05T18:57:34.110Z",
+      "groups": 50,
+      "retailerObservations": 110,
+      "retailers": 8,
+      "sourceSnapshotSHA256": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981",
+      "offlineReproduction": "Byte-identical eligible-groups.json from immutable source and pinned helpers",
+      "sourceBindings": "Every public observation independently reconciled to retained product/variant/retailer/source IDs, pack, flavour, stock, price, delivery and timestamp",
+      "examples": "Three exact variants outside the active Experiment01 cohort",
+      "businessWrites": 0,
+      "networkDuringVerification": 0
+    },
+    "sourceHash": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981",
+    "limitations": [
+      "Selective coverage, related flavours, no random or sales-weighted sampling",
+      "Different direct storefronts/retailer IDs; ultimate corporate ownership not audited",
+      "Asynchronous source checks, five paginated reads rather than an atomic checkout survey",
+      "Recorded delivery is not every postcode, basket or personalised offer",
+      "Group range is not a guaranteed saving, historical price drop, efficacy score or transaction"
+    ]
+  },
+  "implementation": {
+    "initialHTML": "Server rendered, precomputed dated archive with complete50-group/110-observation table",
+    "reused": [
+      "Existing audit-market-coverage spread precedent",
+      "dealsPriceIntelligence normalizeOffer",
+      "pricing getDeliveredPrice",
+      "offerFreshness24-hour rule",
+      "BuyingGuide and guideStructuredData",
+      "Shared lifecycle robots/cache/error/sitemap"
+    ],
+    "runtimeDBReads": 0,
+    "runtimeAPICalls": 0,
+    "newDependencies": 0,
+    "newClientEditorialModules": 0,
+    "existingIncomingLinksChanged": 0,
+    "clientArchiveLeak": false,
+    "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+    "robots": "noindex, follow",
+    "sitemap": "Registered once but excluded by planned lifecycle; public sitemap not modified by a release",
+    "schema": "Existing WebPage + BreadcrumbList; no Product/Offer/rating schema for historical prices",
+    "analytics": "Existing consent and navigation unchanged; browser QA blocks analytics/outbound requests while allowing RSC prefetch to verify the page itself opts out",
+    "affiliate": "Historical tables do not create /go links. Three current exact-variant PDP links reuse existing product/offer continuation.",
+    "prefetch": "New research links and its BuyingGuide header/breadcrumb opt out of prefetch. Existing guides retain their original default props and byte-identical default shell rendering. The final browser run permits RSC prefetch and confirms zero runtime fetch/DB calls while reading the article."
+  },
+  "validation": {
+    "focused": {
+      "startedAt": "2026-12-05T18:55:39.108Z",
+      "completedAt": "2026-12-05T18:55:45.474Z",
+      "args": [
+        "--test",
+        "scripts/buying-guides.test.js",
+        "scripts/indexability-lifecycle.test.js",
+        "scripts/deals-page.test.js",
+        "scripts/pricing.test.js",
+        "scripts/offer-freshness.test.js"
+      ],
+      "status": 0,
+      "totals": {
+        "tests": 115,
+        "pass": 115,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "failures": []
+    },
+    "quick": {
+      "startedAt": "2026-12-05T18:55:45.563Z",
+      "completedAt": "2026-12-05T18:58:12.079Z",
+      "args": [
+        "scripts/quality-gate.js",
+        "quick"
+      ],
+      "status": 0,
+      "totals": {
+        "tests": 1628,
+        "pass": 1625,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 3
+      },
+      "failures": [
+        "✖ 5 problems (0 errors, 5 warnings)"
+      ]
+    },
+    "full": {
+      "startedAt": "2026-12-05T18:58:52.784Z",
+      "completedAt": "2026-12-05T19:04:43.796Z",
+      "args": [
+        "scripts/quality-gate.js",
+        "full"
+      ],
+      "status": 0,
+      "totals": {
+        "tests": 4656,
+        "pass": 4653,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 3
+      },
+      "failures": [
+        "✖ 5 problems (0 errors, 5 warnings)"
+      ]
+    },
+    "inventory": {
+      "count": 377,
+      "sha256": "7a5c69112823e6f366fd60cbbf82857f02d3b154be3fe6fdc0ddb2ab0ce94ca0",
+      "review": "No test file added/removed/renamed; five research cases extend an existing quick/full file; inventory reviewed and unchanged"
+    },
+    "typeScript": "PASS in quick/full",
+    "eslint": "PASS;5 existing warnings",
+    "productionBuild": "PASS in full",
+    "projectGuardian": "PASS before and after; no structural failures",
+    "integration": "Not run: no DB/runtime-data change; existing CI isolation retained",
+    "reactReview": "Server-only content, no hooks or client data transfer, scoped headings/captions/table headers, native keyboard-accessible details and scroll regions, exact keys and no new dependency",
+    "browser": {
+      "phase": "after",
+      "rows": [
+        {
+          "width": 1440,
+          "scrollWidth": 1425,
+          "bodyWidth": 1425,
+          "h1": [
+            "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+          ],
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+          "robots": "noindex, follow",
+          "lcpMs": 508,
+          "cls": 0,
+          "ttfbMs": 371.1000000089407,
+          "htmlBytes": 190322,
+          "scripts": [
+            "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+            "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+            "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+            "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+            "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+            "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+            "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+            "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+            "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "http://127.0.0.1:3151/_next/static/chunks/1zt98kcv8ykyu.js",
+            "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "css": [
+            "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+          ],
+          "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nThe same supplement variant had a median delivered-price gap of £4.78 between the lowest and highest covered retailer prices in our snapshot. We compared 50 exact variants from 21 product families and 10 brands across eight separately identified UK retailer storefronts. This describes the eligible products in our catalogue, rather than the whole UK market.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and stock may have changed since those checks. Use our current delivered-price comparisons for a n"
+        },
+        {
+          "width": 768,
+          "scrollWidth": 753,
+          "bodyWidth": 753,
+          "h1": [
+            "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+          ],
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+          "robots": "noindex, follow",
+          "lcpMs": 136,
+          "cls": 0,
+          "ttfbMs": 54.8999999910593,
+          "htmlBytes": 190236,
+          "scripts": [
+            "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+            "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+            "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+            "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+            "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+            "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+            "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+            "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+            "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "css": [
+            "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+          ],
+          "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nThe same supplement variant had a median delivered-price gap of £4.78 between the lowest and highest covered retailer prices in our snapshot. We compared 50 exact variants from 21 product families and 10 brands across eight separately identified UK retailer storefronts. This describes the eligible products in our catalogue, rather than the whole UK market.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and stock may have changed since those checks. Use our current delivered-price comparisons for a n"
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "bodyWidth": 390,
+          "h1": [
+            "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+          ],
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+          "robots": "noindex, follow",
+          "lcpMs": 228,
+          "cls": 0,
+          "ttfbMs": 51,
+          "htmlBytes": 190236,
+          "scripts": [
+            "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+            "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+            "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+            "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+            "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+            "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+            "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+            "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+            "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "css": [
+            "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+          ],
+          "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nThe same supplement variant had a median delivered-price gap of £4.78 between the lowest and highest covered retailer prices in our snapshot. We compared 50 exact variants from 21 product families and 10 brands across eight separately identified UK retailer storefronts. This describes the eligible products in our catalogue, rather than the whole UK market.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and stock may have changed since those checks. Use our current delivered-price comparisons for a n"
+        },
+        {
+          "width": 320,
+          "scrollWidth": 320,
+          "bodyWidth": 320,
+          "h1": [
+            "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+          ],
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+          "robots": "noindex, follow",
+          "lcpMs": 160,
+          "cls": 0,
+          "ttfbMs": 35.29999999701977,
+          "htmlBytes": 190236,
+          "scripts": [
+            "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+            "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+            "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+            "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+            "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+            "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+            "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+            "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+            "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "css": [
+            "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+          ],
+          "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nThe same supplement variant had a median delivered-price gap of £4.78 between the lowest and highest covered retailer prices in our snapshot. We compared 50 exact variants from 21 product families and 10 brands across eight separately identified UK retailer storefronts. This describes the eligible products in our catalogue, rather than the whole UK market.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and stock may have changed since those checks. Use our current delivered-price comparisons for a n"
+        }
+      ],
+      "interaction": {
+        "open": true,
+        "fullRows": 50,
+        "regionFocusable": true,
+        "overflow": false,
+        "headers": [
+          "Exact variant",
+          "Pack",
+          "Retailer observations",
+          "Gap"
+        ],
+        "links": [
+          "/product/optimum-nutrition-micronised-creatine-317g?variant=783",
+          "/product/applied-nutrition-abe-pump-500g?variant=762",
+          "/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g?variant=785"
+        ]
+      },
+      "exceptions": [],
+      "errors": [],
+      "scope": "Actual local production build; no production credentials; analytics/outbound requests blocked. RSC prefetch is allowed to verify the new research page disables live-price prefetch itself. Before is the absent proposed route (404), not a comparable article performance baseline."
+    },
+    "http": {
+      "at": "2026-12-05T19:06:33.517Z",
+      "research": {
+        "before": {
+          "status": 404,
+          "warmMedianTTFB": 10.24199999999999,
+          "htmlBytes": 12851,
+          "assets": [
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/1cic2vlu0tna9.js",
+              "bytes": 44414,
+              "sha256": "3127e7e87df3adee3d0a0ea0ab9d6dd187bc2d6b7d32bd1e5939073b3187aae4"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/07u_h6i539_wj.js",
+              "bytes": 150333,
+              "sha256": "a55eb5e54523a25003f0d88845b5c0b518431431470ce9b598ac7a7276bd68d3"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/13z32p__4kqw0.js",
+              "bytes": 226355,
+              "sha256": "d66d447e9a5ce52073ca56389ca8d2dc8998a2a31f35092b55c9914c1541283e"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/turbopack-3huykbpk3tg28.js",
+              "bytes": 10580,
+              "sha256": "1c7c0da4e95ed1df65a60ed9f362fb038ca7c53406820c26924596d13af5d0aa"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/1i_kzpu60aa1q.js",
+              "bytes": 26874,
+              "sha256": "40c6d4a2e872a0249596dfa366ed16c526178ff7e2a0a5ff25800be1023868b2"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/44jrs6cffdco-.js",
+              "bytes": 54646,
+              "sha256": "84fdb22cd0dabc30f4203b737e7098c4011b1720841a1be96fad5bfc4ce09170"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "bytes": 112594,
+              "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/26f16j0dplny0.js",
+              "bytes": 24944,
+              "sha256": "4b36c097a5a62623b2ac2d4fe9cc84cb5e2d7811154e336499cd6546b9e9fe53"
+            },
+            {
+              "kind": "css",
+              "url": "/_next/static/chunks/3cd_q6-0qn_3f.css",
+              "bytes": 82130,
+              "sha256": "1053b35a1581179625d52a4e7cfe739657e9c57f0355e79f0fd217d3927fdfaa"
+            }
+          ],
+          "jsBytes": 650740,
+          "cssBytes": 82130
+        },
+        "after": {
+          "status": 200,
+          "warmMedianTTFB": 49.78409999999997,
+          "htmlBytes": 190236,
+          "assets": [
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/27jktro2p5rq9.js",
+              "bytes": 44414,
+              "sha256": "5261101892e2476e4346e19e86fd5f19cbcf7c765ff76e92eb9cefcc86b6db6a"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/07u_h6i539_wj.js",
+              "bytes": 150333,
+              "sha256": "a55eb5e54523a25003f0d88845b5c0b518431431470ce9b598ac7a7276bd68d3"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/3j9pm5otqxm82.js",
+              "bytes": 226355,
+              "sha256": "b1b792c2e87f2ccda94bb509027e476c0198db4d8506193a8a5a2161883556a3"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "bytes": 10580,
+              "sha256": "f6aa2fa69f90688b74a220e5c73f4ef7a57621a04ac92755c34b10ba82c30949"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/1vy7nwpje7b2k.js",
+              "bytes": 26874,
+              "sha256": "9f73d2039d42a952db19f75d6fe574f0f44e8dfed8a8a332579f892ec6e62863"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/14mrh2-p_w84d.js",
+              "bytes": 54646,
+              "sha256": "a3ac200f3ab8bfa57cf78882057741ddb5c0fbc9e2490c5d951c099b37484206"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/0se7mzw20ojz7.js",
+              "bytes": 897,
+              "sha256": "1ce156c768488000ef12c94e9479e4fc9c50868b22a24b14f34d778c21f380bc"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/3w6syq-vgy1-4.js",
+              "bytes": 15080,
+              "sha256": "b8c42834cbbe22713f399ff73ce1a44c3a1d3f7755bd86e20262347592241d60"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "bytes": 112594,
+              "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+            },
+            {
+              "kind": "js",
+              "url": "/_next/static/chunks/26f16j0dplny0.js",
+              "bytes": 24944,
+              "sha256": "4b36c097a5a62623b2ac2d4fe9cc84cb5e2d7811154e336499cd6546b9e9fe53"
+            },
+            {
+              "kind": "css",
+              "url": "/_next/static/chunks/3gkc-3x9gtv5r.css",
+              "bytes": 82325,
+              "sha256": "9b15501a06caa18656bf6a2ba0488bd612cfa2c15e89586b88da790b7a9d0358"
+            }
+          ],
+          "jsBytes": 666717,
+          "cssBytes": 82325
+        }
+      },
+      "control": {
+        "before": {
+          "status": 200,
+          "warmMedianTTFB": 10.046800000000019,
+          "htmlBytes": 27940
+        },
+        "after": {
+          "status": 200,
+          "warmMedianTTFB": 10.326199999999972,
+          "htmlBytes": 27940
+        },
+        "visibleContentParity": true
+      },
+      "runtime": {
+        "guard": {
+          "at": "2026-12-05T19:06:10.073Z",
+          "pid": 20240,
+          "mode": "Local only; production credentials absent; external and database network forbidden"
+        },
+        "fetchRequests": 0,
+        "databaseRequests": 0,
+        "productionCredentials": false
+      },
+      "limits": "Local production builds, unthrottled laboratory runs. The new route was404 before; its LCP/payload cannot be compared as an existing article improvement. No field CWV or production latency claim."
+    },
+    "protectedSourceParity": [
+      {
+        "file": "app/brands/per4m/page.tsx",
+        "pass": true,
+        "normalizedSHA256": "9b80e8c6299a6f8c51f9a56271093178123d7a84ee3cc80498b703a190445a9b"
+      },
+      {
+        "file": "app/product/[id]/page.tsx",
+        "pass": true,
+        "normalizedSHA256": "b8f4006854a419bebacf65d0599cd5a7ca67bd5cbef73fb21720bb7702c2c691"
+      },
+      {
+        "file": "app/lib/productPresentation.ts",
+        "pass": true,
+        "normalizedSHA256": "b431eb43f07a396c5be2ffa12e63296c506b80eacf17f81a3d4e0bc4a826000f"
+      },
+      {
+        "file": "app/lib/dealsPriceIntelligence.ts",
+        "pass": true,
+        "normalizedSHA256": "cbb5af68140bb9e0cbc70ec549f4be041bab8d3652bf78ad6b1e95fe22f3ea91"
+      },
+      {
+        "file": "app/lib/pricing.ts",
+        "pass": true,
+        "normalizedSHA256": "718cb7e131c6c46f527544a27e20e783612b63b7fae017f1562ce78237d65796"
+      },
+      {
+        "file": "app/lib/offerFreshness.ts",
+        "pass": true,
+        "normalizedSHA256": "25b31c049b763954f625912469c72e20560d807789798cb39b6d6a54bb3adb4f"
+      },
+      {
+        "file": "app/lib/lifecycleDataCache.ts",
+        "pass": true,
+        "normalizedSHA256": "8c452fecffa2dc1d7d4693b06ae0f5335993612ecf3eba8eeb2794e94337ae72"
+      },
+      {
+        "file": "scripts/quality-gate-manifest.json",
+        "pass": true,
+        "normalizedSHA256": "01d27012d608cef06bb29b97faa55b31782112dbd35df33e76ea84503b022139"
+      }
+    ],
+    "initialSetupFailure": "First quick attempt lacked the isolated ops/schedule-liveness dependencies in the new worktree. Reused already installed matching locked dependencies via local junction;102 environment contracts then PASS. No Phase A/automation code changed. Original failed log retained.",
+    "guideDefaultParity": {
+      "pass": true,
+      "defaultSSR": "Byte-identical to main for the shared guide shell with its original default props",
+      "navigation": "New optional prefetch=false is supplied only by the new research page. Existing guides omit the prop and retain their prior Link behaviour; covered by navigation regression.",
+      "bytes": 1321
+    },
+    "currentExactVariantLinks": [
+      {
+        "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-micronised-creatine-317g?variant=783",
+        "at": "2026-12-05T19:04:25.133Z",
+        "status": 200,
+        "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-micronised-creatine-317g",
+        "variantId": "783",
+        "productId": "231",
+        "flavour": "Unflavoured",
+        "pack": "1 x 317g",
+        "initialText": " Optimum Nutrition Micronised Creatine 317g | SupplementScout SupplementScout / Creatine / Optimum Nutrition Micronised Creatine 317g Optimum Nutrition Optimum Nutrition Micronised Creatine 317g Variant: Unflavoured / 317g Net weight 317 g Verified servings 93 servings Creatine per serving 3 g creatine per serving Lowest delivered price £23.98 £18.99 product + £4.99 delivery Discount Supplements Price checked 5 December 2026 2 in-stock offer s from 2 retailer s You’ll continue to the retailer’s external store. Go to Discount Supplements Compare Keep track of this supplement Saved only in this browser. No account needed. Save to My Supplements Choose a variant Unflavoured / 317g Unflavoured / 634 g Compare retailers Retailer offers 2 fresh in-stock offer s from 2 retailer s . Every displayed offer has a known delivered total. Discount Supplements Unflavoured / 317g Lowest delivered price Save £3.73 In stock Product £18.99 Delivery £4.99 Total £23.98 Selected product price: £18.99 Selected delivered total: £23.98 Price checked: 5 December 2026 Go to retailer · Unflavoured / 317g Whey O",
+        "retailerLinks": [
+          "/go/834?source=product_best_offer",
+          "/go/834?source=product_offer_list",
+          "/go/235?source=product_offer_list"
+        ],
+        "outboundGETs": 0
+      },
+      {
+        "url": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-pump-500g?variant=762",
+        "at": "2026-12-05T19:04:26.875Z",
+        "status": 200,
+        "canonical": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-pump-500g",
+        "variantId": "762",
+        "productId": "481",
+        "flavour": "Slush Puppie",
+        "pack": "1 x 500g",
+        "initialText": " Applied Nutrition ABE Pump 500g | SupplementScout SupplementScout / Pre Workout / Applied Nutrition ABE Pump 500g Applied Nutrition Applied Nutrition ABE Pump 500g Variant: Slush Puppie / 500g Net weight 500 g Lowest delivered price £34.98 £29.99 product + £4.99 delivery Discount Supplements Price checked 5 December 2026 2 in-stock offer s from 2 retailer s You’ll continue to the retailer’s external store. Go to Discount Supplements Compare Keep track of this supplement Saved only in this browser. No account needed. Save to My Supplements Choose a variant Blue Razz / 500g Default Red Hawaiian / 500g Slush Puppie / 500g Slush Puppie Twisted Citrus / 500g Tigers Blood / 500g Compare retailers Retailer offers 11 fresh in-stock offer s from 4 retailer s . Every displayed offer has a known delivered total. Compare tracked eBay UK offers with other retailers eBay UK 3 available variants Lowest delivered price Save £5.03 In stock Product £29.95 Delivery £0.00 Total £29.95 Available flavours Blue Razz / 500g Red Hawaiian / 500g Tigers Blood / 500g Selected: Blue Razz / 500g Selected product",
+        "retailerLinks": [
+          "/go/794?source=product_best_offer",
+          "/go/4736?source=product_offer_list",
+          "/go/792?source=product_offer_list",
+          "/go/1549?source=product_offer_list",
+          "/go/4256?source=product_offer_list"
+        ],
+        "outboundGETs": 0
+      },
+      {
+        "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g?variant=785",
+        "at": "2026-12-05T19:04:28.217Z",
+        "status": 200,
+        "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g",
+        "variantId": "785",
+        "productId": "253",
+        "flavour": "Raspberry & Pomegranate",
+        "pack": "1 x 266g",
+        "initialText": " Optimum Nutrition Gold Standard BCAA Train Sustain 266g | SupplementScout SupplementScout / Amino Acids / Optimum Nutrition Gold Standard BCAA Train Sustain 266g Optimum Nutrition Optimum Nutrition Gold Standard BCAA Train Sustain 266g Variant: Raspberry & Pomegranate / 266g Net weight 266 g Lowest delivered price £28.98 £24.99 product + £3.99 delivery Whey Okay Price checked 5 December 2026 2 in-stock offer s from 2 retailer s You’ll continue to the retailer’s external store. Go to Whey Okay Compare Keep track of this supplement Saved only in this browser. No account needed. Save to My Supplements Choose a variant Raspberry & Pomegranate / 266g Strawberry Kiwi / 266g Apple & Pear / 266g Peach Passion Fruit / 266g Cola / 266g Peach & Passionfruit / 266g Compare retailers Retailer offers 7 fresh in-stock offer s from 2 retailer s . Every displayed offer has a known delivered total. Whey Okay 5 available variants Lowest delivered price In stock Product £24.99 Delivery £3.99 Total £28.98 Available flavours Apple & Pear / 266g £24.99 · £28.98 delivered Cola / 266g £24.99 · £28.98 delive",
+        "retailerLinks": [
+          "/go/1540?source=product_best_offer",
+          "/go/257?source=product_offer_list",
+          "/go/836?source=product_offer_list"
+        ],
+        "outboundGETs": 0
+      }
+    ],
+    "initialPrefetchFinding": "An earlier guarded local run detected automatic Next Link target prefetch. No production credentials were present. The new-page-only opt-out and regression resolved this before final validation; original diagnostic log retained."
+  },
+  "distribution": {
+    "prospects": [
+      {
+        "name": "Women's Running",
+        "site": "https://www.womensrunning.co.uk/",
+        "article": "https://www.womensrunning.co.uk/health/the-best-protein-powder-for-women-2024/",
+        "articleTitle": "The best protein powder for women 2026",
+        "published": "18 June 2026",
+        "contact": "https://www.womensrunning.co.uk/contact-us/",
+        "contactPath": "Official Editorial/Digital contact links; no address inferred from obfuscated email",
+        "fit": "UK running publication with product prices and pack sizes in its protein coverage. The study adds a delivered-cost check after a reader chooses an exact product.",
+        "priority": "High",
+        "notes": "Research is not women-specific and cannot establish suitability or efficacy. Reviewed products need not overlap our sample."
+      },
+      {
+        "name": "Which?",
+        "site": "https://www.which.co.uk/",
+        "article": "https://www.which.co.uk/reviews/nutrition-and-supplements/article/best-protein-powders-afeIE1S1iWLw",
+        "articleTitle": "Best protein powders 2026: reviewed by nutrition experts",
+        "published": "8 January 2026",
+        "contact": "https://www.which.co.uk/about-which/get-in-touch-aBnhv8z1Uslr",
+        "contactPath": "Public contact/feedback form, also linked by the official editorial independence statement; general routing rather than a confirmed commissioning inbox",
+        "fit": "Consumer value reporting and published protein-powder comparisons. Exact-variant delivered totals give a narrow, auditable consumer-price angle.",
+        "priority": "Medium",
+        "notes": "Public introductory content was sufficient to verify topic fit. Subscriber-only ratings were not accessed. Do not imply Which? endorses our study or accepts submissions."
+      },
+      {
+        "name": "NutraIngredients Europe",
+        "site": "https://www.nutraingredients.com/",
+        "article": "https://www.nutraingredients.com/Article/2019/07/31/Lumina-Intelligence-report-finds-wide-range-of-prices-for-protein-powders-in-sports-nutrition/",
+        "articleTitle": "Lumina Intelligence report finds wide range of prices for protein powders in sports nutrition",
+        "published": "31 July 2019",
+        "contact": "https://www.nutraingredients.com/Info/Contact-us/",
+        "contactPath": "Official Editorial Team page, including the Europe editorial desk",
+        "fit": "Industry coverage has explicitly reported price distributions. Our within-variant retailer spread addresses a different question from between-product or international per-serving pricing.",
+        "priority": "High",
+        "notes": "Older article is evidence of topic fit, not evidence of current market conditions. Current official contact listing verified through public search; direct web-open was intermittent. No event, promotional or paid route proposed."
+      },
+      {
+        "name": "220 Triathlon",
+        "site": "https://www.220triathlon.com/",
+        "article": "https://www.220triathlon.com/news/starbucks-protein-coffee",
+        "articleTitle": "Has the protein craze gone too far? I tried Starbucks' new coffee to find out",
+        "published": "8 May 2026",
+        "contact": "https://www.220triathlon.com/contact-us",
+        "contactPath": "Official Get in touch page lists the editor contact link; editorial route, not advertising",
+        "fit": "UK endurance publication has examined protein-product value. The study supports a practical reader-service question about the delivered price of an already selected supplement.",
+        "priority": "Medium",
+        "notes": "The coffee article is a value-angle example; coffee products are not in this study. Official contact verified in public search; direct web-open was intermittent."
+      },
+      {
+        "name": "Cycling Weekly",
+        "site": "https://www.cyclingweekly.com/",
+        "article": "https://www.cyclingweekly.com/fitness/the-complete-guide-to-sports-drinks-recovery-31494",
+        "articleTitle": "Best recovery drinks for cycling: reviewed and rated",
+        "published": "Public 2026 buying-guide version",
+        "contact": "https://www.cyclingweekly.com/cycling-weekly/contact-us-70327",
+        "contactPath": "Official Contact us section lists cycling@futurenet.com; editorial team separately identified",
+        "fit": "Its recovery buying advice considers cost and pack formats. An exact-pack delivered-price sidebar would complement product selection without repeating product testing.",
+        "priority": "Medium",
+        "notes": "Our sample is not a cycling nutrition recommendation and does not test recovery performance. Use a price-method angle rather than claiming overlap with every reviewed product."
+      },
+      {
+        "name": "Athletics Weekly",
+        "site": "https://athleticsweekly.com/",
+        "article": "https://athleticsweekly.com/performance/nutrition/nutrition-and-supplement-round-up-1039950300/",
+        "articleTitle": "Nutrition and supplements round-up",
+        "published": "1 October 2021; updated 4 February 2025",
+        "contact": "https://athleticsweekly.com/contact/",
+        "contactPath": "Official Submit an article / editorial contact links. No obfuscated email address inferred.",
+        "fit": "UK athletics publication covers supplements with stated prices and explicitly offers an editorial ideas route. The research adds purchase-cost evidence, rather than another efficacy review.",
+        "priority": "Medium",
+        "notes": "Older round-up establishes topic fit only. Product recommendations, health claims and sample offers are not adopted."
+      }
+    ],
+    "count": 6,
+    "draftCount": 5,
+    "sent": 0,
+    "notes": "Free/public official content; no guest-post acceptance, paid placement, samples, backlink guarantee or forms submitted. Contact access limitations recorded per prospect."
+  },
+  "googleContext": {
+    "source": "Owner-supplied OpenSEO first-party GSC read dated5December; no Codex OpenSEO/paid-credit request",
+    "property": "sc-domain:supplementscout.co.uk",
+    "period": {
+      "start": "2026-11-06",
+      "end": "2026-12-03"
+    },
+    "pages": [
+      {
+        "path": "/",
+        "impressions": 667,
+        "clicks": 22,
+        "position": 8.8
+      },
+      {
+        "path": "/whey-protein",
+        "impressions": 434,
+        "clicks": 6,
+        "position": 16.7
+      },
+      {
+        "path": "/creatine",
+        "impressions": 403,
+        "clicks": 2,
+        "position": 34.1
+      },
+      {
+        "path": "/whey-isolate",
+        "impressions": 541,
+        "clicks": 2,
+        "position": 55.1
+      },
+      {
+        "path": "/brands/per4m",
+        "impressions": 769,
+        "clicks": 1,
+        "position": 8.9
+      }
+    ],
+    "inspectionSample": {
+      "selected": 20,
+      "indexed": 16,
+      "crawledNotIndexed": 4,
+      "scope": "Selected sample; not a site-wide indexing rate"
+    },
+    "backlinks": {
+      "source": "Owner-provided OpenSEO external estimates5December",
+      "supplementscout": {
+        "referringDomains": 48,
+        "backlinks": 50,
+        "filteredDomains": 0
+      },
+      "wheywise": {
+        "referringDomains": 84,
+        "backlinks": 99,
+        "filteredDomains": 8
+      },
+      "limits": "Tool-specific estimates/filter, not a Google penalty finding or proof of no good links; no disavow or link purchase"
+    }
+  },
+  "indexingDiagnostic": {
+    "at": "2026-12-05T18:00:37.158Z",
+    "productPages": [
+      {
+        "route": "/product/optimum-nutrition-gold-standard-whey-2-27kg",
+        "at": "2026-12-05T18:00:35.177Z",
+        "status": 200,
+        "finalUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+        "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+        "robots": "default index/follow; no explicit meta",
+        "xRobots": null,
+        "sitemap": true,
+        "bytes": 91493,
+        "elapsedMs": 1631.0563000000002,
+        "inspection": {
+          "generatedAt": "2026-11-28T18:35:56.177Z",
+          "file": "46176710475\\growth-analytics-46176710475-1\\weekly-2026-10-01.json",
+          "inspectionUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+          "state": "ok",
+          "verdict": "NEUTRAL",
+          "coverageState": "Crawled - currently not indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "googleCanonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+          "userCanonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+          "lastCrawlTime": "2026-07-17T15:13:28Z"
+        },
+        "internalLinks": [
+          "/_next/static/chunks/3e_69t44gibk7.css?dpl=dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+          "/_next/static/chunks/26f16j0dplny0.js?dpl=dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+          "/manifest.webmanifest",
+          "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+          "/favicon.ico?favicon.3te-tek2l7rxw.ico",
+          "/icon.png?icon.3oksd69msi_mm.png",
+          "/apple-icon.png?apple-icon.01_09tnvwjvgz.png",
+          "/",
+          "/whey-protein",
+          "/compare?left=7",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=4567",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=4566",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=7",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=1574",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=1571",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=712",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=713",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=1575",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=1572",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=1570",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=1577",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=1573",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=1576",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=4565",
+          "/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=4568",
+          "/go/765?source=product_offer_list",
+          "/go/1565?source=product_offer_list",
+          "/how-we-compare",
+          "/data-freshness",
+          "/my-supplements"
+        ],
+        "retailerLinks": [
+          "/go/765?source=product_offer_list",
+          "/go/1565?source=product_offer_list"
+        ],
+        "initialText": "Optimum Nutrition Gold Standard 100% Whey 2.27kg | SupplementScout SupplementScout / Whey Protein / Optimum Nutrition Gold Standard 100% Whey 2.27kg Optimum Nutrition Optimum Nutrition Gold Standard 100% Whey 2.27kg Variant: Standard variant Net weight 2.27 kg Verified servings 71 servings Protein per serving 24 g protein per serving Availability being rechecked Price unavailable Retailer availability is being rechecked. Latest verification: 28 June 2026 Evidence from 3 retailer s ; no old price is shown as current. No offer available Compare Keep track of this supplement Saved only in this browser. No account needed. Save to My Supplements Choose a variant Double Rich Chocolate / 465g Delicious Strawberry / 450g Default Cookies & Cream / 2kg Extreme Milk Chocolate / 2kg Chocolate / 2kg Vanilla / 2kg Chocolate Mint / 2kg Strawberry / 2kg Double Rich Chocolate / 2kg Chocolate Peanut Butter / 2kg Vanilla Ice Cream / 2kg White Chocolate Raspberry / 2kg Chocolate Hazelnut / 2270g French Vanilla Crème / 2280g Compare retailers Retailer offers 10 fresh in-stock offer s from 2 retailer s . Every displayed offer has a known delivered total. Discount Supplements 2 available variants Lowest delivered price In stock Product £89.95 Delivery £4.99 Total £94.94 Available flavours Chocolate / 2kg Vanilla / 2kg Selected: Chocolate / 2kg Selected product price: £89.95 Selected delivered total: £94.94 Price checked: 5 December 2026 Go to retailer · Chocolate / 2kg Whey Okay 8 available variants Lowest delivered price In stock Product £93.87 Delivery £3.99 Total £97.86 Available flavours Chocolate Mint / 2kg Chocolate Peanut Butter / 2kg Cookies & Cream / 2kg Double Rich Chocolate / 2kg Extreme Milk Chocolate / 2kg Strawberry / 2kg Vanilla Ice Cream / 2kg White Chocolate Raspberry / 2kg S",
+        "structuredTypes": [
+          "BreadcrumbList",
+          "ListItem",
+          "ListItem",
+          "ListItem"
+        ],
+        "ownerSuppliedGSC": {
+          "date": "2026-12-05",
+          "state": "Crawled - currently not indexed",
+          "source": "Current owner request, OpenSEO first-party GSC sample; exact inspection JSON and crawl timestamps not attached"
+        },
+        "latestKnownInspection": {
+          "generatedAt": "2026-11-28T18:35:56.177Z",
+          "file": "46176710475\\growth-analytics-46176710475-1\\weekly-2026-10-01.json",
+          "inspectionUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+          "state": "ok",
+          "verdict": "NEUTRAL",
+          "coverageState": "Crawled - currently not indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "googleCanonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+          "userCanonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+          "lastCrawlTime": "2026-07-17T15:13:28Z"
+        },
+        "productTemplateChange": "70107b7fc516751f0bad7221b245223458900b34|2026-12-01T13:45:09Z|Improve product buying usefulness (#584)",
+        "knownCrawlPredatesTemplateChange": true,
+        "offersAt": "2026-12-05T17:52:08.824Z",
+        "productIds": [
+          7
+        ],
+        "allOffers": 19,
+        "inStock": 18,
+        "freshKnown": 10,
+        "activeSameProductMapped": 10,
+        "retailers": [
+          "Discount Supplements",
+          "Whey Okay"
+        ],
+        "variants": [
+          {
+            "id": 712,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "Chocolate / 2kg",
+            "flavour_label": "Chocolate",
+            "product_format": "powder"
+          },
+          {
+            "id": 713,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "Vanilla / 2kg",
+            "flavour_label": "Vanilla",
+            "product_format": "powder"
+          },
+          {
+            "id": 1570,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "Double Rich Chocolate / 2kg",
+            "flavour_label": "Double Rich Chocolate",
+            "product_format": "powder"
+          },
+          {
+            "id": 1571,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "Extreme Milk Chocolate / 2kg",
+            "flavour_label": "Extreme Milk Chocolate",
+            "product_format": "powder"
+          },
+          {
+            "id": 1572,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "Strawberry / 2kg",
+            "flavour_label": "Strawberry",
+            "product_format": "powder"
+          },
+          {
+            "id": 1573,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "Vanilla Ice Cream / 2kg",
+            "flavour_label": "Vanilla Ice Cream",
+            "product_format": "powder"
+          },
+          {
+            "id": 1574,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "Cookies & Cream / 2kg",
+            "flavour_label": "Cookies & Cream",
+            "product_format": "powder"
+          },
+          {
+            "id": 1575,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "Chocolate Mint / 2kg",
+            "flavour_label": "Chocolate Mint",
+            "product_format": "powder"
+          },
+          {
+            "id": 1576,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "White Chocolate Raspberry / 2kg",
+            "flavour_label": "White Chocolate Raspberry",
+            "product_format": "powder"
+          },
+          {
+            "id": 1577,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 7,
+            "size_value": 2000,
+            "display_name": "Chocolate Peanut Butter / 2kg",
+            "flavour_label": "Chocolate Peanut Butter",
+            "product_format": "powder"
+          }
+        ],
+        "incomingFromInspectedSurfaces": [
+          "/whey-protein"
+        ],
+        "note": "Incoming-link check covers only nine selected existing surfaces, not all internal links. Fresh counts are offer-readiness diagnostics, not the research subset or proof of default-pack availability."
+      },
+      {
+        "route": "/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+        "at": "2026-12-05T18:00:35.517Z",
+        "status": 200,
+        "finalUrl": "https://www.supplementscout.co.uk/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+        "canonical": "https://www.supplementscout.co.uk/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+        "robots": "default index/follow; no explicit meta",
+        "xRobots": null,
+        "sitemap": true,
+        "bytes": 57145,
+        "elapsedMs": 1738.5194000000001,
+        "inspection": {
+          "generatedAt": "2026-11-28T18:04:54.131Z",
+          "file": "46173871769\\growth-analytics-46173871769-1\\weekly-2026-11-12.json",
+          "inspectionUrl": "https://www.supplementscout.co.uk/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+          "state": "ok",
+          "verdict": "NEUTRAL",
+          "coverageState": "Crawled - currently not indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "googleCanonical": "https://www.supplementscout.co.uk/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+          "userCanonical": "https://www.supplementscout.co.uk/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+          "lastCrawlTime": "2026-09-22T11:21:12Z"
+        },
+        "internalLinks": [
+          "/_next/static/chunks/3e_69t44gibk7.css?dpl=dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+          "/_next/static/chunks/26f16j0dplny0.js?dpl=dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+          "/manifest.webmanifest",
+          "https://www.supplementscout.co.uk/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+          "/favicon.ico?favicon.3te-tek2l7rxw.ico",
+          "/icon.png?icon.3oksd69msi_mm.png",
+          "/apple-icon.png?apple-icon.01_09tnvwjvgz.png",
+          "/",
+          "/whey-isolate",
+          "/compare?left=746",
+          "/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg?variant=1197",
+          "/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg?variant=1196",
+          "/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg?variant=824",
+          "/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg?variant=826",
+          "/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg?variant=827",
+          "/how-we-compare",
+          "/data-freshness",
+          "/my-supplements"
+        ],
+        "retailerLinks": [],
+        "initialText": "Efectiv Nutrition Grass-Fed Whey Protein Isolate 2kg | SupplementScout SupplementScout / Whey Isolate / Efectiv Nutrition Grass-Fed Whey Protein Isolate 2kg Efectiv Nutrition Efectiv Nutrition Grass-Fed Whey Protein Isolate 2kg Choose an exact flavour and pack to see its current price. Available variants are listed below. Net weight 2 kg Verified servings 66 servings Protein per serving 27 g protein per serving Choose a variant Price unavailable Retailer availability is being rechecked. No offer available Compare Choose a variant Vanilla Ice Cream / 2000g Strawberry Milkshake / 2000g Chocolate / 2kg Strawberry / 2kg Vanilla / 2kg Compare retailers Retailer offers Availability being rechecked . What these prices mean Recently checked Only fresh in-stock offers are ranked as current. Delivery stays explicit Unknown delivery is never assumed to be free. Verified unit costs Per-serving and per-unit values appear only with supporting data. How we compare prices Data freshness Product summary Efectiv Nutrition Grass-Fed Whey Protein Isolate 2kg is a supplement. This 2 kg product contains 66 verified servings. Key facts Brand Efectiv Nutrition Category Whey Protein Product format Powder Net weight 2 kg Verified servings 66 servings Serving size 30 g Protein per serving 27 g protein per serving Recorded prices Price history Current delivered price Unavailable Lowest recorded Unavailable Recorded trend More records needed History period Not available More price records are needed to draw a history chart. Price history uses recorded delivered totals where both product price and delivery were known. My Supplements",
+        "structuredTypes": [
+          "BreadcrumbList",
+          "ListItem",
+          "ListItem",
+          "ListItem"
+        ],
+        "ownerSuppliedGSC": {
+          "date": "2026-12-05",
+          "state": "Crawled - currently not indexed",
+          "source": "Current owner request, OpenSEO first-party GSC sample; exact inspection JSON and crawl timestamps not attached"
+        },
+        "latestKnownInspection": {
+          "generatedAt": "2026-11-28T18:04:54.131Z",
+          "file": "46173871769\\growth-analytics-46173871769-1\\weekly-2026-11-12.json",
+          "inspectionUrl": "https://www.supplementscout.co.uk/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+          "state": "ok",
+          "verdict": "NEUTRAL",
+          "coverageState": "Crawled - currently not indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "googleCanonical": "https://www.supplementscout.co.uk/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+          "userCanonical": "https://www.supplementscout.co.uk/product/efectiv-nutrition-grass-fed-whey-protein-isolate-2kg",
+          "lastCrawlTime": "2026-09-22T11:21:12Z"
+        },
+        "productTemplateChange": "70107b7fc516751f0bad7221b245223458900b34|2026-12-01T13:45:09Z|Improve product buying usefulness (#584)",
+        "knownCrawlPredatesTemplateChange": true,
+        "offersAt": "2026-12-05T17:52:08.824Z",
+        "productIds": [
+          746
+        ],
+        "allOffers": 6,
+        "inStock": 3,
+        "freshKnown": 0,
+        "activeSameProductMapped": 0,
+        "retailers": [],
+        "variants": [],
+        "incomingFromInspectedSurfaces": [
+          "/guides/cost-per-25g-protein",
+          "/whey-protein"
+        ],
+        "note": "Incoming-link check covers only nine selected existing surfaces, not all internal links. Fresh counts are offer-readiness diagnostics, not the research subset or proof of default-pack availability."
+      },
+      {
+        "route": "/product/applied-nutrition-critical-whey-2kg",
+        "at": "2026-12-05T18:00:36.281Z",
+        "status": 200,
+        "finalUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-critical-whey-2kg",
+        "canonical": "https://www.supplementscout.co.uk/product/applied-nutrition-critical-whey-2kg",
+        "robots": "default index/follow; no explicit meta",
+        "xRobots": null,
+        "sitemap": true,
+        "bytes": 93357,
+        "elapsedMs": 1561.6489999999994,
+        "inspection": {
+          "generatedAt": "2026-11-17T20:14:01.347Z",
+          "file": "44166526954\\growth-analytics-44166526954-2\\weekly-2026-11-15.json",
+          "inspectionUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-critical-whey-2kg",
+          "state": "ok",
+          "verdict": "PASS",
+          "coverageState": "Submitted and indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "googleCanonical": "https://www.supplementscout.co.uk/product/applied-nutrition-critical-whey-2kg",
+          "userCanonical": "https://www.supplementscout.co.uk/product/applied-nutrition-critical-whey-2kg",
+          "lastCrawlTime": "2026-07-16T18:44:28Z"
+        },
+        "internalLinks": [
+          "/_next/static/chunks/3e_69t44gibk7.css?dpl=dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+          "/_next/static/chunks/26f16j0dplny0.js?dpl=dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+          "/manifest.webmanifest",
+          "https://www.supplementscout.co.uk/product/applied-nutrition-critical-whey-2kg",
+          "/favicon.ico?favicon.3te-tek2l7rxw.ico",
+          "/icon.png?icon.3oksd69msi_mm.png",
+          "/apple-icon.png?apple-icon.01_09tnvwjvgz.png",
+          "/",
+          "/whey-protein",
+          "/brands/applied-nutrition",
+          "/compare?left=743",
+          "/product/applied-nutrition-critical-whey-2kg?variant=4570",
+          "/product/applied-nutrition-critical-whey-2kg?variant=807",
+          "/product/applied-nutrition-critical-whey-2kg?variant=804",
+          "/product/applied-nutrition-critical-whey-2kg?variant=800",
+          "/product/applied-nutrition-critical-whey-2kg?variant=811",
+          "/product/applied-nutrition-critical-whey-2kg?variant=810",
+          "/product/applied-nutrition-critical-whey-2kg?variant=803",
+          "/product/applied-nutrition-critical-whey-2kg?variant=809",
+          "/product/applied-nutrition-critical-whey-2kg?variant=802",
+          "/product/applied-nutrition-critical-whey-2kg?variant=808",
+          "/product/applied-nutrition-critical-whey-2kg?variant=801",
+          "/product/applied-nutrition-critical-whey-2kg?variant=812",
+          "/product/applied-nutrition-critical-whey-2kg?variant=805",
+          "/product/applied-nutrition-critical-whey-2kg?variant=813",
+          "/product/applied-nutrition-critical-whey-2kg?variant=1996",
+          "/product/applied-nutrition-critical-whey-2kg?variant=1993",
+          "/product/applied-nutrition-critical-whey-2kg?variant=1995",
+          "/product/applied-nutrition-critical-whey-2kg?variant=1994",
+          "/retailers/ebay-uk",
+          "/go/1553?source=product_offer_list",
+          "/go/4758?source=product_offer_list",
+          "/how-we-compare",
+          "/data-freshness",
+          "/my-supplements"
+        ],
+        "retailerLinks": [
+          "/go/1553?source=product_offer_list",
+          "/go/4758?source=product_offer_list"
+        ],
+        "initialText": "Applied Nutrition Critical Whey 2kg | SupplementScout SupplementScout / Whey Protein / Applied Nutrition Critical Whey 2kg Applied Nutrition Applied Nutrition Critical Whey 2kg Choose an exact flavour and pack to see its current price. Available variants are listed below. Net weight 2 kg Verified servings 61 servings Protein per serving 24 g protein per serving Choose a variant Prices by variant Select an exact flavour and pack below to see its price and retailer link. Choose flavour and pack Compare Choose a variant Vanilla Ice Cream / 825g Frappuccino / 2kg Chocolate / 2kg Banana / 2kg Vanilla Matcha / 2kg Vanilla / 2kg Choco Hazelnut / 2kg Strawberry / 2kg Caramel Latte / 2kg Salted Caramel / 2kg Banana Strawberry / 2kg White Choco Hazelnut / 2kg Cookies & Cream / 2kg White Chocolate Pistachio / 2kg White Chocolate Raspberry / 2kg Vanilla Ice Cream / 2kg Banana Milkshake / 2kg Strawberry Milkshake / 2kg Compare retailers Retailer offers 10 fresh in-stock offer s from 2 retailer s . Every displayed offer has a known delivered total. Compare tracked eBay UK offers with other retailers Whey Okay 6 available variants Lowest delivered price Save £2.09 In stock Product £49.87 Delivery £3.99 Total £53.86 Available flavours Caramel Latte / 2kg Choco Hazelnut / 2kg Frappuccino / 2kg Salted Caramel / 2kg Vanilla Matcha / 2kg White Choco Hazelnut / 2kg Selected: Caramel Latte / 2kg Selected product price: £49.87 Selected delivered total: £53.86 Price checked: 5 December 2026 Go to retailer · Caramel Latte / 2kg eBay UK 4 available variants In stock Product £55.95 Delivery £0.00 Total £55.95 Available flavours Caramel Latte / 2kg Salted Caramel / 2kg Vanilla Matcha / 2kg White Choco Hazelnut / 2kg Selected: Caramel Latte / 2kg Selected product price: £55.95 Selected delivered to",
+        "structuredTypes": [
+          "BreadcrumbList",
+          "ListItem",
+          "ListItem",
+          "ListItem"
+        ],
+        "ownerSuppliedGSC": {
+          "date": "2026-12-05",
+          "state": "Crawled - currently not indexed",
+          "source": "Current owner request, OpenSEO first-party GSC sample; exact inspection JSON and crawl timestamps not attached"
+        },
+        "latestKnownInspection": {
+          "generatedAt": "2026-11-17T20:14:01.347Z",
+          "file": "44166526954\\growth-analytics-44166526954-2\\weekly-2026-11-15.json",
+          "inspectionUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-critical-whey-2kg",
+          "state": "ok",
+          "verdict": "PASS",
+          "coverageState": "Submitted and indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "googleCanonical": "https://www.supplementscout.co.uk/product/applied-nutrition-critical-whey-2kg",
+          "userCanonical": "https://www.supplementscout.co.uk/product/applied-nutrition-critical-whey-2kg",
+          "lastCrawlTime": "2026-07-16T18:44:28Z"
+        },
+        "productTemplateChange": "70107b7fc516751f0bad7221b245223458900b34|2026-12-01T13:45:09Z|Improve product buying usefulness (#584)",
+        "knownCrawlPredatesTemplateChange": true,
+        "offersAt": "2026-12-05T17:52:08.824Z",
+        "productIds": [
+          743
+        ],
+        "allOffers": 51,
+        "inStock": 50,
+        "freshKnown": 10,
+        "activeSameProductMapped": 10,
+        "retailers": [
+          "Whey Okay",
+          "eBay UK"
+        ],
+        "variants": [
+          {
+            "id": 802,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 743,
+            "size_value": 2000,
+            "display_name": "Caramel Latte / 2kg",
+            "flavour_label": "Caramel Latte",
+            "product_format": "powder"
+          },
+          {
+            "id": 803,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 743,
+            "size_value": 2000,
+            "display_name": "Choco Hazelnut / 2kg",
+            "flavour_label": "Choco Hazelnut",
+            "product_format": "powder"
+          },
+          {
+            "id": 807,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 743,
+            "size_value": 2000,
+            "display_name": "Frappuccino / 2kg",
+            "flavour_label": "Frappuccino",
+            "product_format": "powder"
+          },
+          {
+            "id": 808,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 743,
+            "size_value": 2000,
+            "display_name": "Salted Caramel / 2kg",
+            "flavour_label": "Salted Caramel",
+            "product_format": "powder"
+          },
+          {
+            "id": 811,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 743,
+            "size_value": 2000,
+            "display_name": "Vanilla Matcha / 2kg",
+            "flavour_label": "Vanilla Matcha",
+            "product_format": "powder"
+          },
+          {
+            "id": 812,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 743,
+            "size_value": 2000,
+            "display_name": "White Choco Hazelnut / 2kg",
+            "flavour_label": "White Choco Hazelnut",
+            "product_format": "powder"
+          }
+        ],
+        "incomingFromInspectedSurfaces": [
+          "/whey-protein",
+          "/deals"
+        ],
+        "note": "Incoming-link check covers only nine selected existing surfaces, not all internal links. Fresh counts are offer-readiness diagnostics, not the research subset or proof of default-pack availability."
+      },
+      {
+        "route": "/product/ghost-legend-v4-pre-workout-660g",
+        "at": "2026-12-05T18:00:36.655Z",
+        "status": 200,
+        "finalUrl": "https://www.supplementscout.co.uk/product/ghost-legend-v4-pre-workout-660g",
+        "canonical": "https://www.supplementscout.co.uk/product/ghost-legend-v4-pre-workout-660g",
+        "robots": "default index/follow; no explicit meta",
+        "xRobots": null,
+        "sitemap": true,
+        "bytes": 84193,
+        "elapsedMs": 1478.0353999999998,
+        "inspection": {
+          "generatedAt": "2026-11-28T18:04:12.922Z",
+          "file": "46173812047\\growth-analytics-46173812047-1\\weekly-2026-11-19.json",
+          "inspectionUrl": "https://www.supplementscout.co.uk/product/ghost-legend-v4-pre-workout-660g",
+          "state": "ok",
+          "verdict": "NEUTRAL",
+          "coverageState": "Crawled - currently not indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "googleCanonical": "https://www.supplementscout.co.uk/product/ghost-legend-v4-pre-workout-660g",
+          "userCanonical": "https://www.supplementscout.co.uk/product/ghost-legend-v4-pre-workout-660g",
+          "lastCrawlTime": "2026-07-17T04:49:16Z"
+        },
+        "internalLinks": [
+          "/_next/static/chunks/3e_69t44gibk7.css?dpl=dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+          "/_next/static/chunks/26f16j0dplny0.js?dpl=dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+          "/manifest.webmanifest",
+          "https://www.supplementscout.co.uk/product/ghost-legend-v4-pre-workout-660g",
+          "/favicon.ico?favicon.3te-tek2l7rxw.ico",
+          "/icon.png?icon.3oksd69msi_mm.png",
+          "/apple-icon.png?apple-icon.01_09tnvwjvgz.png",
+          "/",
+          "/pre-workout",
+          "/compare?left=6",
+          "/product/ghost-legend-v4-pre-workout-660g?variant=1740",
+          "/product/ghost-legend-v4-pre-workout-660g?variant=8",
+          "/product/ghost-legend-v4-pre-workout-660g?variant=1001",
+          "/product/ghost-legend-v4-pre-workout-660g?variant=1741",
+          "/product/ghost-legend-v4-pre-workout-660g?variant=1738",
+          "/product/ghost-legend-v4-pre-workout-660g?variant=1739",
+          "/retailers/ebay-uk",
+          "/go/2720?source=product_offer_list",
+          "/go/1746?source=product_offer_list",
+          "/how-we-compare",
+          "/data-freshness",
+          "/my-supplements"
+        ],
+        "retailerLinks": [
+          "/go/2720?source=product_offer_list",
+          "/go/1746?source=product_offer_list"
+        ],
+        "initialText": "Ghost Legend V4 Pre-Workout 660g | SupplementScout SupplementScout / Pre Workout / Ghost Legend V4 Pre-Workout 660g Ghost Ghost Legend V4 Pre-Workout 660g Variant: Standard variant Availability being rechecked Price unavailable Retailer availability is being rechecked. Latest verification: 28 June 2026 Evidence from 1 retailer ; no old price is shown as current. No offer available Compare Keep track of this supplement Saved only in this browser. No account needed. Save to My Supplements Choose a variant Blue Raspberry / 660g Default Orange Cream / 660g Sour Watermelon / 660g Warheads Sour Watermelon / 660g Welch's Grape / 660g Compare retailers Retailer offers 6 fresh in-stock offer s from 2 retailer s . Every displayed offer has a known delivered total. Compare tracked eBay UK offers with other retailers eBay UK Welch's Grape / 660g Lowest delivered price Save £0.28 In stock Product £39.99 Delivery £2.99 Total £42.98 Selected product price: £39.99 Selected delivered total: £42.98 Price checked: 5 December 2026 Go to retailer · Welch's Grape / 660g Whey Okay 5 available variants Lowest delivered price In stock Product £39.27 Delivery £3.99 Total £43.26 Available flavours Blue Raspberry / 660g £39.27 · £43.26 delivered Orange Cream / 660g £39.27 · £43.26 delivered Sour Watermelon / 660g £39.27 · £43.26 delivered Warheads Sour Watermelon / 660g £39.27 · £43.26 delivered Welch's Grape / 660g £39.27 · £43.26 delivered Selected: Blue Raspberry / 660g Selected product price: £39.27 Selected delivered total: £43.26 Price checked: 5 December 2026 Go to retailer · Blue Raspberry / 660g What these prices mean Recently checked Only fresh in-stock offers are ranked as current. Delivery stays explicit Unknown delivery is never assumed to be free. Verified unit costs Per-serving and ",
+        "structuredTypes": [
+          "BreadcrumbList",
+          "ListItem",
+          "ListItem",
+          "ListItem"
+        ],
+        "ownerSuppliedGSC": {
+          "date": "2026-12-05",
+          "state": "Crawled - currently not indexed",
+          "source": "Current owner request, OpenSEO first-party GSC sample; exact inspection JSON and crawl timestamps not attached"
+        },
+        "latestKnownInspection": {
+          "generatedAt": "2026-11-28T18:04:12.922Z",
+          "file": "46173812047\\growth-analytics-46173812047-1\\weekly-2026-11-19.json",
+          "inspectionUrl": "https://www.supplementscout.co.uk/product/ghost-legend-v4-pre-workout-660g",
+          "state": "ok",
+          "verdict": "NEUTRAL",
+          "coverageState": "Crawled - currently not indexed",
+          "indexingState": "INDEXING_ALLOWED",
+          "robotsTxtState": "ALLOWED",
+          "googleCanonical": "https://www.supplementscout.co.uk/product/ghost-legend-v4-pre-workout-660g",
+          "userCanonical": "https://www.supplementscout.co.uk/product/ghost-legend-v4-pre-workout-660g",
+          "lastCrawlTime": "2026-07-17T04:49:16Z"
+        },
+        "productTemplateChange": "70107b7fc516751f0bad7221b245223458900b34|2026-12-01T13:45:09Z|Improve product buying usefulness (#584)",
+        "knownCrawlPredatesTemplateChange": true,
+        "offersAt": "2026-12-05T17:52:08.824Z",
+        "productIds": [
+          6
+        ],
+        "allOffers": 7,
+        "inStock": 7,
+        "freshKnown": 6,
+        "activeSameProductMapped": 6,
+        "retailers": [
+          "Whey Okay",
+          "eBay UK"
+        ],
+        "variants": [
+          {
+            "id": 1001,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 6,
+            "size_value": 660,
+            "display_name": "Orange Cream / 660g",
+            "flavour_label": "Orange Cream",
+            "product_format": "powder"
+          },
+          {
+            "id": 1738,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 6,
+            "size_value": 660,
+            "display_name": "Warheads Sour Watermelon / 660g",
+            "flavour_label": "Warheads Sour Watermelon",
+            "product_format": "powder"
+          },
+          {
+            "id": 1739,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 6,
+            "size_value": 660,
+            "display_name": "Welch's Grape / 660g",
+            "flavour_label": "Welch's Grape",
+            "product_format": "powder"
+          },
+          {
+            "id": 1740,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 6,
+            "size_value": 660,
+            "display_name": "Blue Raspberry / 660g",
+            "flavour_label": "Blue Raspberry",
+            "product_format": "powder"
+          },
+          {
+            "id": 1741,
+            "is_active": true,
+            "size_unit": "g",
+            "pack_count": 1,
+            "product_id": 6,
+            "size_value": 660,
+            "display_name": "Sour Watermelon / 660g",
+            "flavour_label": "Sour Watermelon",
+            "product_format": "powder"
+          }
+        ],
+        "incomingFromInspectedSurfaces": [
+          "/deals"
+        ],
+        "note": "Incoming-link check covers only nine selected existing surfaces, not all internal links. Fresh counts are offer-readiness diagnostics, not the research subset or proof of default-pack availability."
+      }
+    ],
+    "creatineMerchantListings": {
+      "status": "Future decision item; no schema edits",
+      "source": "Owner-supplied GSC 5 December: indexed /creatine with Merchant Listings errors affecting multiple nested products",
+      "exactErrorFields": "UNKNOWN: detailed issue export not supplied",
+      "currentStructuredTypes": [
+        "CollectionPage",
+        "ItemList",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "ListItem",
+        "Product",
+        "Offer",
+        "Organization",
+        "BreadcrumbList",
+        "ListItem",
+        "ListItem"
+      ],
+      "interpretation": "Merchant Listings eligibility is distinct from category indexation. No invented images, ratings, policies or delivery; obtain exact issue examples and compare current source before any separately scoped fix."
+    }
+  },
+  "protected": {
+    "seo20": "Frozen; no title/experiment clock changes",
+    "seo21to34": "All existing guide/page source unchanged",
+    "experiment01": "All six URLs, cohort and29December window unchanged; no incoming links to them from the new page",
+    "pr576": "Untouched",
+    "retailers": "Automation, Review Queue, source approvals, identity mappings, offer publication and price history unchanged",
+    "other": "IndexNow, nutrition approval system, PhaseA/B unchanged"
+  },
+  "guardrails": {
+    "productionBusinessDataWrites": 0,
+    "sourceCapturesOrDispatches": 0,
+    "googleSubmissions": 0,
+    "emailsOrMessagesSent": 0,
+    "paidServicesOrOpenSEOCredits": 0,
+    "newAutomation": 0,
+    "merges": 0,
+    "deployments": 0,
+    "vercelBranchDeploymentEnabled": false
+  },
+  "ownerNextDecision": "Review the exact research/sample limitations and proposed URL; separately authorize controlled launch and its required live verification. Outreach remains a separate explicit decision. No automatic next task.",
+  "ci": "Exact final HEAD status and Draft URL recorded in the single PR description after creation",
+  "privateEvidence": "Ignored tmp/authority-research-20261205 retains immutable raw source, offline analysis/reproduction, HTTP/HTML captures and original logs; no raw credentials or private analytics uploaded",
+  "privateHashes": {
+    "source-snapshot.json": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981",
+    "eligible-groups.json": "8b08eb1a2b93d7b1056a99bc9f1ccc867e33456ed91501cd45d71d3c2795e806",
+    "study-summary.json": "75b87181b1a2f872127fde085a4bb7758cb0bc469405483e4d996fbe26bbc294",
+    "exclusions.json": "647c35687b368c1226328e54244276b5c73ed81e53f8cd050412af5252e149e6",
+    "analysis-provenance.json": "f33aebc9530f8e7dcd8cef19a71741bbdbe01683d56ec1411c984f1d501ab236",
+    "research-verification.json": "45b8630027bb79f312767366b279343286f1614b1694d166707880d2abcb1bd4",
+    "coverage-reconciliation.json": "1ae45f3d3b1b362e2a56e16f6898db745de180033bdb27b8421be8dc1c160b88",
+    "public-readback.json": "d10157a62b52d02c05ec48ca10219cdfa0102b414626b42fd000b3c5ccb9ec17",
+    "indexing-diagnostic.json": "2e3fdb087e76a7f6c99985499d1a6de4154dfd333edc3ff7a226a5f87bb7b917",
+    "quick.log": "f8dfa28c5a0622638b885f7132d72ba7d1ec3e222d5ddbd2502bcfaee5af4eb0",
+    "quick-navigation.log": "5b5b41dedc55ba97226a89ac6c4e68a266747992682d87d63c9a453269518b66",
+    "full-navigation.log": "75ebf25e869013b5002e60b7cd4e94c49c3e907f0bf8eff23c5d4a5c2b9e906a",
+    "navigation-focused.log": "83ef1756f42fd3d32a0b920df6cc0ce80216170615332c15120cb7461b3fa969",
+    "before-browser.json": "ac565c0c7a06a1b2eb06b701407433575578bda4b751e40a82df52bc1aa44a79",
+    "after-navigation-browser.json": "90832ee6765759eb093f7d92c671e2afac47f6fa43a736f6bd3457100146c999",
+    "http-qa.json": "a9ddda804122476973864c8bc36710e7a5cce83d2eeb6ac17ad732d0f8feecf4",
+    "editorial-prospects.json": "78c3e9739832e7f1b9ea7e9eb814c90ddd8d9d19224389520fa7fd568d578544",
+    "outreach-drafts.json": "e96056da909830800c3205712d3c8362e0e6f202d95e45bcd73d22281a0d1fb8",
+    "Editorial-article.en.txt": "ee14d6bd88001e202aa574553904dcce7e3eac6f11a26ae44118cd432a1d6ab4",
+    "guide-default-parity.json": "2b6d689a14c8c8b45aa06a412e6207eb727e12b29d4a239c10eb76f1d3a97867",
+    "current-link-readback.json": "dc2abd54408ef3101e0190ac6db317b46ea76de346f266e765f0ae2d90fd336c",
+    "runtime-fetch-before-prefetch-fix.ndjson": "31a8b42b63abd3a60ce0dbb98208caefb49bd9221808719436e7158daa007b84"
+  },
+  "editorialIntegrityRevision": {
+    "status": "READY FOR OWNER REVIEW / DRAFT ONLY",
+    "reviewedHead": "6e06e0c93b8213ad851ec42842e087cd2e7dfd09",
+    "baseMain": "397f2546cb8d87748f09ca36369d91184a453d12",
+    "recordedAt": "2026-12-05T21:50:55.343Z",
+    "authorization": "One bounded revision of existing Draft PR598. No merge, deployment, publication, outreach send, source recapture/refresh, production write or new app route.",
+    "relationship": {
+      "source": "Owner-provided relationship; counts independently reproduced from unchanged archived retailer IDs",
+      "counts": {
+        "groups": 50,
+        "observations": 110,
+        "withRelated": 42,
+        "withBoth": 10,
+        "onlyRelated": 6
+      },
+      "visibleMethodologyDisclosure": "GYM HIGH and Whey Okay are commercially connected retail businesses. The original storefront-level analysis counts them separately and must not be read as a comparison of eight independently owned retailers. Of its 50 variants, 42 include at least one of those businesses, 10 include both, and 6 include no other storefront. Analysis B combines the pair and keeps its lowest observed delivered price per variant before requiring at least two comparison groups. Other storefronts remain separately observed; we have not audited their ultimate beneficial ownership.",
+      "individualIdentityDisclosed": false,
+      "corporateStructureInvented": false,
+      "otherUltimateOwnershipAudited": false
+    },
+    "analyses": {
+      "A": {
+        "label": "Original historical storefront-level measurement; immutable",
+        "variants": 50,
+        "products": 21,
+        "storefrontNames": 8,
+        "sourceObservations": 110,
+        "medianGapPence": 478,
+        "atLeast5GBP": 22,
+        "oneVariantPerProduct": {
+          "selection": "lowest qualifying variant ID",
+          "count": 21,
+          "medianGapPence": 301
+        }
+      },
+      "B": {
+        "label": "Commercially related storefront sensitivity; not a UK market estimate",
+        "method": "From the unchanged 5 December 2026 archive only: combine retailer IDs 1 (GYM HIGH) and 3 (Whey Okay); retain the lowest eligible delivered total per exact variant (offer ID breaks ties); retain other storefronts separately without an ownership audit; require at least two comparison groups. Monetary values are pence. Quantiles interpolate at (n-1)*q.",
+        "summary": {
+          "groups": 44,
+          "products": 19,
+          "brands": 10,
+          "comparisonGroupObservations": 94,
+          "medianDifferencePence": 489,
+          "medianPercentageDifference": 19.93327773144287,
+          "q1Pence": 151,
+          "q3Pence": 686.5,
+          "minimumPence": 0,
+          "maximumPence": 1000,
+          "atLeast5GBP": 22,
+          "atLeast10Percent": 31,
+          "both5GBPAnd10Percent": 22,
+          "zeroDifference": 2,
+          "distribution": [
+            {
+              "label": "£0",
+              "count": 2
+            },
+            {
+              "label": "£0.01–£1.99",
+              "count": 11
+            },
+            {
+              "label": "£2–£4.99",
+              "count": 9
+            },
+            {
+              "label": "£5–£9.99",
+              "count": 20
+            },
+            {
+              "label": "£10+",
+              "count": 2
+            }
+          ]
+        },
+        "sensitivities": {
+          "oneVariantPerProductLowestVariantId": {
+            "groups": 19,
+            "products": 19,
+            "brands": 10,
+            "comparisonGroupObservations": 40,
+            "medianDifferencePence": 373,
+            "medianPercentageDifference": 17.72673733804476,
+            "q1Pence": 141,
+            "q3Pence": 607,
+            "minimumPence": 0,
+            "maximumPence": 900,
+            "atLeast5GBP": 8,
+            "atLeast10Percent": 12,
+            "both5GBPAnd10Percent": 8,
+            "zeroDifference": 2,
+            "distribution": [
+              {
+                "label": "£0",
+                "count": 2
+              },
+              {
+                "label": "£0.01–£1.99",
+                "count": 5
+              },
+              {
+                "label": "£2–£4.99",
+                "count": 4
+              },
+              {
+                "label": "£5–£9.99",
+                "count": 8
+              },
+              {
+                "label": "£10+",
+                "count": 0
+              }
+            ]
+          },
+          "checkLagAtMost6Hours": {
+            "groups": 44,
+            "products": 19,
+            "brands": 10,
+            "comparisonGroupObservations": 94,
+            "medianDifferencePence": 489,
+            "medianPercentageDifference": 19.93327773144287,
+            "q1Pence": 151,
+            "q3Pence": 686.5,
+            "minimumPence": 0,
+            "maximumPence": 1000,
+            "atLeast5GBP": 22,
+            "atLeast10Percent": 31,
+            "both5GBPAnd10Percent": 22,
+            "zeroDifference": 2,
+            "distribution": [
+              {
+                "label": "£0",
+                "count": 2
+              },
+              {
+                "label": "£0.01–£1.99",
+                "count": 11
+              },
+              {
+                "label": "£2–£4.99",
+                "count": 9
+              },
+              {
+                "label": "£5–£9.99",
+                "count": 20
+              },
+              {
+                "label": "£10+",
+                "count": 2
+              }
+            ]
+          },
+          "checkLagAtMost1Hour": {
+            "groups": 7,
+            "products": 4,
+            "brands": 3,
+            "comparisonGroupObservations": 14,
+            "medianDifferencePence": 151,
+            "medianPercentageDifference": 4.4437904649794,
+            "q1Pence": 75.5,
+            "q3Pence": 475.5,
+            "minimumPence": 0,
+            "maximumPence": 800,
+            "atLeast5GBP": 2,
+            "atLeast10Percent": 2,
+            "both5GBPAnd10Percent": 2,
+            "zeroDifference": 2,
+            "distribution": [
+              {
+                "label": "£0",
+                "count": 2
+              },
+              {
+                "label": "£0.01–£1.99",
+                "count": 3
+              },
+              {
+                "label": "£2–£4.99",
+                "count": 0
+              },
+              {
+                "label": "£5–£9.99",
+                "count": 2
+              },
+              {
+                "label": "£10+",
+                "count": 0
+              }
+            ]
+          }
+        },
+        "excludedGroupKeys": [
+          "367:1044",
+          "390:1064",
+          "403:1046",
+          "411:1047",
+          "367:1833",
+          "390:1836"
+        ],
+        "derivedArchive": "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json"
+      }
+    },
+    "preservation": {
+      "sourceRecaptures": 0,
+      "retailerRefreshes": 0,
+      "unchangedSHA256": {
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json": "37d195bfe3eef590803d38b008c40aa8215e9474b3e2d4ab28c544f7876ccf6f",
+        "docs/research/uk-supplement-price-check-2026-12-05.csv": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+        "docs/research/uk-supplement-price-check-2026-12-05-offers.csv": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+        "tmp/authority-research-20261205/source-snapshot.json": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981"
+      },
+      "originalObservationsChanged": 0,
+      "downloadCopiesByteIdentical": true,
+      "lfAttributes": "Exact dated JSON/CSV patterns preserve sealed bytes on checkout"
+    },
+    "editorial": {
+      "exactSnapshotAndCheckTimes": true,
+      "selectiveSample": true,
+      "repeatedFlavours": true,
+      "marketplaceSellerLimits": true,
+      "asynchronousChecks": true,
+      "ukPostcodeAndCheckoutLimits": true,
+      "affiliateDisclosure": true,
+      "noGuaranteedSavingsOrProductTestingClaims": true,
+      "unsentPitchesRevised": 5,
+      "outreachSent": 0,
+      "prospectsUnchanged": 6
+    },
+    "downloads": {
+      "decision": "INCLUDED IN DRAFT ONLY",
+      "files": [
+        {
+          "filename": "uk-supplement-price-check-2026-12-05.csv",
+          "bytes": 16577,
+          "sha256": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+          "robots": "noindex, follow",
+          "contentType": "text/csv; charset=utf-8"
+        },
+        {
+          "filename": "uk-supplement-price-check-2026-12-05-offers.csv",
+          "bytes": 30582,
+          "sha256": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+          "robots": "noindex, follow",
+          "contentType": "text/csv; charset=utf-8"
+        }
+      ],
+      "mechanism": "Existing public folder; plain download anchors; exact-path CSV/attachment/noindex headers",
+      "source": "Byte-identical existing sanitized docs/research CSVs, original analysis A only",
+      "checks": "Exact column allowlists; every cell reconciles to archived source; HTTPS/no credentials/no fragment; URL queries variant/sku only; no spreadsheet formula prefix",
+      "newAPIEndpoints": 0,
+      "newDependencies": 0,
+      "newRuntimeDatabaseReads": 0,
+      "newAppRoutes": 0,
+      "privateSnapshotPublished": false,
+      "policy": "No existing static-asset publication policy conflicts; user explicitly authorizes assessment and inclusion of these two existing sanitized CSVs",
+      "formulaCellsIndependentlyChecked": 2830
+    },
+    "lifecycle": {
+      "status": "planned",
+      "robots": "noindex, follow",
+      "canonical": "/guides/uk-supplement-price-check-2026-12",
+      "emittedSitemapEntries": 0,
+      "newIncomingSiteLinks": 0,
+      "branchDeploymentDisabled": true,
+      "ownerLaunchApproval": "REQUIRED SEPARATELY; not granted by this task"
+    },
+    "validation": {
+      "focused": {
+        "startedAt": "2026-12-05T21:38:19.687Z",
+        "completedAt": "2026-12-05T21:38:36.191Z",
+        "args": [
+          "--test",
+          "scripts/buying-guides.test.js",
+          "scripts/indexability-lifecycle.test.js",
+          "scripts/lifecycle-data-cache.test.js",
+          "scripts/lifecycle-error-contract.test.js",
+          "scripts/sitemap-readiness.test.js"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 53,
+          "pass": 53,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "failures": []
+      },
+      "quick": {
+        "startedAt": "2026-12-05T21:39:19.366Z",
+        "completedAt": "2026-12-05T21:46:03.758Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "quick"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 1631,
+          "pass": 1628,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarningSummary": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "full": {
+        "startedAt": "2026-12-05T21:40:17.127Z",
+        "completedAt": "2026-12-05T21:49:14.337Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "full"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 4659,
+          "pass": 4656,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarningSummary": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "typeScript": "PASS (quick/full)",
+      "eslint": "PASS; five existing warnings, zero errors",
+      "build": "PASS (full)",
+      "projectGuardian": "PASS before/after revision",
+      "inventory": {
+        "count": 377,
+        "sha256": "7a5c69112823e6f366fd60cbbf82857f02d3b154be3fe6fdc0ddb2ab0ce94ca0",
+        "review": "Three cases added inside existing quick/full test file; no test file added/removed/renamed; manifest reviewed, inventory unchanged"
+      },
+      "protectedParity": [
+        {
+          "file": "app/brands/per4m/page.tsx",
+          "pass": true,
+          "normalizedSHA256": "9b80e8c6299a6f8c51f9a56271093178123d7a84ee3cc80498b703a190445a9b",
+          "reviewedHeadParity": true
+        },
+        {
+          "file": "app/product/[id]/page.tsx",
+          "pass": true,
+          "normalizedSHA256": "b8f4006854a419bebacf65d0599cd5a7ca67bd5cbef73fb21720bb7702c2c691",
+          "reviewedHeadParity": true
+        },
+        {
+          "file": "app/lib/productPresentation.ts",
+          "pass": true,
+          "normalizedSHA256": "b431eb43f07a396c5be2ffa12e63296c506b80eacf17f81a3d4e0bc4a826000f",
+          "reviewedHeadParity": true
+        },
+        {
+          "file": "app/lib/dealsPriceIntelligence.ts",
+          "pass": true,
+          "normalizedSHA256": "cbb5af68140bb9e0cbc70ec549f4be041bab8d3652bf78ad6b1e95fe22f3ea91",
+          "reviewedHeadParity": true
+        },
+        {
+          "file": "app/lib/pricing.ts",
+          "pass": true,
+          "normalizedSHA256": "718cb7e131c6c46f527544a27e20e783612b63b7fae017f1562ce78237d65796",
+          "reviewedHeadParity": true
+        },
+        {
+          "file": "app/lib/offerFreshness.ts",
+          "pass": true,
+          "normalizedSHA256": "25b31c049b763954f625912469c72e20560d807789798cb39b6d6a54bb3adb4f",
+          "reviewedHeadParity": true
+        },
+        {
+          "file": "app/lib/lifecycleDataCache.ts",
+          "pass": true,
+          "normalizedSHA256": "8c452fecffa2dc1d7d4693b06ae0f5335993612ecf3eba8eeb2794e94337ae72",
+          "reviewedHeadParity": true
+        },
+        {
+          "file": "scripts/quality-gate-manifest.json",
+          "pass": true,
+          "normalizedSHA256": "01d27012d608cef06bb29b97faa55b31782112dbd35df33e76ea84503b022139",
+          "reviewedHeadParity": true
+        }
+      ],
+      "reactReview": "Existing shell unchanged in this revision; server-rendered static data, no hooks/new client modules, stable keys, scoped headings/captions/headers, keyboard scroll regions and native details/download anchors"
+    },
+    "actualSourceQA": {
+      "story": "Page request -> server-only precomputed archive reader -> complete SSR article; download click -> byte-identical public CSV with scoped headers. No API/database boundary.",
+      "baseline": "Actual local production build of reviewed HEAD6e06e0c9, captured before edits/build replacement; same existing article HTTP200, not the old404 baseline",
+      "before": {
+        "browser": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 468,
+            "cls": 0,
+            "ttfbMs": 67.09999999403954,
+            "htmlBytes": 190236,
+            "scripts": [
+              "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+              "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+              "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+              "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1zt98kcv8ykyu.js",
+              "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+            ],
+            "css": [
+              "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+            ],
+            "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nThe same supplement variant had a median delivered-price gap of £4.78 between the lowest and highest covered retailer prices in our snapshot. We compared 50 exact variants from 21 product families and 10 brands across eight separately identified UK retailer storefronts. This describes the eligible products in our catalogue, rather than the whole UK market.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and stock may have changed since those checks. Use our current delivered-price comparisons for a n"
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 232,
+            "cls": 0,
+            "ttfbMs": 89.8999999910593,
+            "htmlBytes": 190236,
+            "scripts": [
+              "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+              "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+              "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+              "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+            ],
+            "css": [
+              "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+            ],
+            "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nThe same supplement variant had a median delivered-price gap of £4.78 between the lowest and highest covered retailer prices in our snapshot. We compared 50 exact variants from 21 product families and 10 brands across eight separately identified UK retailer storefronts. This describes the eligible products in our catalogue, rather than the whole UK market.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and stock may have changed since those checks. Use our current delivered-price comparisons for a n"
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 196,
+            "cls": 0,
+            "ttfbMs": 61.5,
+            "htmlBytes": 190236,
+            "scripts": [
+              "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+              "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+              "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+              "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+            ],
+            "css": [
+              "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+            ],
+            "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nThe same supplement variant had a median delivered-price gap of £4.78 between the lowest and highest covered retailer prices in our snapshot. We compared 50 exact variants from 21 product families and 10 brands across eight separately identified UK retailer storefronts. This describes the eligible products in our catalogue, rather than the whole UK market.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and stock may have changed since those checks. Use our current delivered-price comparisons for a n"
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 312,
+            "cls": 0,
+            "ttfbMs": 106.29999999701977,
+            "htmlBytes": 190236,
+            "scripts": [
+              "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+              "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+              "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+              "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+            ],
+            "css": [
+              "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+            ],
+            "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nThe same supplement variant had a median delivered-price gap of £4.78 between the lowest and highest covered retailer prices in our snapshot. We compared 50 exact variants from 21 product families and 10 brands across eight separately identified UK retailer storefronts. This describes the eligible products in our catalogue, rather than the whole UK market.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and stock may have changed since those checks. Use our current delivered-price comparisons for a n"
+          }
+        ],
+        "http": {
+          "at": "2026-12-05T21:33:44.922Z",
+          "phase": "before",
+          "status": 200,
+          "htmlBytes": 190322,
+          "htmlSHA256": "740a81439d36165945f94be182c21d06a980922384c7493c7ea0864d594174bc",
+          "warmMedianTTFB": 70.38240000000008,
+          "jsBytes": 666717,
+          "cssBytes": 82325,
+          "assets": [
+            {
+              "url": "/_next/static/chunks/3gkc-3x9gtv5r.css",
+              "bytes": 82325,
+              "sha256": "9b15501a06caa18656bf6a2ba0488bd612cfa2c15e89586b88da790b7a9d0358"
+            },
+            {
+              "url": "/_next/static/chunks/26f16j0dplny0.js",
+              "bytes": 24944,
+              "sha256": "4b36c097a5a62623b2ac2d4fe9cc84cb5e2d7811154e336499cd6546b9e9fe53"
+            },
+            {
+              "url": "/_next/static/chunks/27jktro2p5rq9.js",
+              "bytes": 44414,
+              "sha256": "5261101892e2476e4346e19e86fd5f19cbcf7c765ff76e92eb9cefcc86b6db6a"
+            },
+            {
+              "url": "/_next/static/chunks/07u_h6i539_wj.js",
+              "bytes": 150333,
+              "sha256": "a55eb5e54523a25003f0d88845b5c0b518431431470ce9b598ac7a7276bd68d3"
+            },
+            {
+              "url": "/_next/static/chunks/3j9pm5otqxm82.js",
+              "bytes": 226355,
+              "sha256": "b1b792c2e87f2ccda94bb509027e476c0198db4d8506193a8a5a2161883556a3"
+            },
+            {
+              "url": "/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "bytes": 10580,
+              "sha256": "f6aa2fa69f90688b74a220e5c73f4ef7a57621a04ac92755c34b10ba82c30949"
+            },
+            {
+              "url": "/_next/static/chunks/1vy7nwpje7b2k.js",
+              "bytes": 26874,
+              "sha256": "9f73d2039d42a952db19f75d6fe574f0f44e8dfed8a8a332579f892ec6e62863"
+            },
+            {
+              "url": "/_next/static/chunks/14mrh2-p_w84d.js",
+              "bytes": 54646,
+              "sha256": "a3ac200f3ab8bfa57cf78882057741ddb5c0fbc9e2490c5d951c099b37484206"
+            },
+            {
+              "url": "/_next/static/chunks/0se7mzw20ojz7.js",
+              "bytes": 897,
+              "sha256": "1ce156c768488000ef12c94e9479e4fc9c50868b22a24b14f34d778c21f380bc"
+            },
+            {
+              "url": "/_next/static/chunks/3w6syq-vgy1-4.js",
+              "bytes": 15080,
+              "sha256": "b8c42834cbbe22713f399ff73ce1a44c3a1d3f7755bd86e20262347592241d60"
+            },
+            {
+              "url": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "bytes": 112594,
+              "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+            }
+          ],
+          "control": {
+            "htmlBytes": 27940,
+            "visibleTextSHA256": "9f4869e1816aaa664c8670c42ea16d8cc11c541a5810f54989c66e78920502fb"
+          },
+          "robots": true,
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12"
+        }
+      },
+      "after": {
+        "browser": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 184,
+            "cls": 0,
+            "ttfbMs": 49.900000005960464,
+            "htmlBytes": 207535,
+            "scripts": [
+              "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+              "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+              "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+              "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1zt98kcv8ykyu.js",
+              "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+            ],
+            "css": [
+              "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+            ],
+            "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nOur original storefront-level comparison found a £4.78 median delivered-price gap across 50 exact supplement variants. It covered 21 product families and 10 brands at eight named UK storefronts, including commercially connected GYM HIGH and Whey Okay. Combining that pair leaves 44 qualifying variants and a £4.89 median gap. These are selective historical catalogue measurements, not a UK market estimate or a count of independently owned retailers.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and st"
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 136,
+            "cls": 0,
+            "ttfbMs": 43.900000005960464,
+            "htmlBytes": 207535,
+            "scripts": [
+              "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+              "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+              "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+              "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+            ],
+            "css": [
+              "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+            ],
+            "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nOur original storefront-level comparison found a £4.78 median delivered-price gap across 50 exact supplement variants. It covered 21 product families and 10 brands at eight named UK storefronts, including commercially connected GYM HIGH and Whey Okay. Combining that pair leaves 44 qualifying variants and a £4.89 median gap. These are selective historical catalogue measurements, not a UK market estimate or a count of independently owned retailers.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and st"
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 220,
+            "cls": 0,
+            "ttfbMs": 61.70000000298023,
+            "htmlBytes": 207535,
+            "scripts": [
+              "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+              "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+              "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+              "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+            ],
+            "css": [
+              "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+            ],
+            "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nOur original storefront-level comparison found a £4.78 median delivered-price gap across 50 exact supplement variants. It covered 21 product families and 10 brands at eight named UK storefronts, including commercially connected GYM HIGH and Whey Okay. Combining that pair leaves 44 qualifying variants and a £4.89 median gap. These are selective historical catalogue measurements, not a UK market estimate or a count of independently owned retailers.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and st"
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 128,
+            "cls": 0,
+            "ttfbMs": 27.899999991059303,
+            "htmlBytes": 207535,
+            "scripts": [
+              "http://127.0.0.1:3151/_next/static/chunks/27jktro2p5rq9.js",
+              "http://127.0.0.1:3151/_next/static/chunks/07u_h6i539_wj.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3j9pm5otqxm82.js",
+              "http://127.0.0.1:3151/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "http://127.0.0.1:3151/_next/static/chunks/1vy7nwpje7b2k.js",
+              "http://127.0.0.1:3151/_next/static/chunks/14mrh2-p_w84d.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0se7mzw20ojz7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/3w6syq-vgy1-4.js",
+              "http://127.0.0.1:3151/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "http://127.0.0.1:3151/_next/static/chunks/26f16j0dplny0.js"
+            ],
+            "css": [
+              "http://127.0.0.1:3151/_next/static/chunks/3gkc-3x9gtv5r.css"
+            ],
+            "content": "Home\n/\nUK supplement price check\n\nBUYING GUIDE\n\nUK Supplement Price Check: How Much Do Prices Differ Between Retailers?\n\nORIGINAL PRICE RESEARCH · 5 DECEMBER 2026\n\nOur original storefront-level comparison found a £4.78 median delivered-price gap across 50 exact supplement variants. It covered 21 product families and 10 brands at eight named UK storefronts, including commercially connected GYM HIGH and Whey Okay. Combining that pair leaves 44 qualifying variants and a £4.89 median gap. These are selective historical catalogue measurements, not a UK market estimate or a count of independently owned retailers.\n\nHistorical measurements, not current offers\n\nRecords retrieved on 5 December 2026 at 17:52:08 UTC, during a read lasting from 17:52:06 to 17:52:08 UTC. Qualifying source checks ran from 10:45:45 to 15:58:02 UTC that day. Prices and st"
+          }
+        ],
+        "http": {
+          "at": "2026-12-05T21:49:55.477Z",
+          "phase": "after",
+          "status": 200,
+          "htmlBytes": 207578,
+          "htmlSHA256": "5d4084feb1a7434a5933780d0dbc441eb06557f8fb1510b40323295c031ba8d7",
+          "warmMedianTTFB": 45.44209999999998,
+          "jsBytes": 666717,
+          "cssBytes": 82325,
+          "assets": [
+            {
+              "url": "/_next/static/chunks/3gkc-3x9gtv5r.css",
+              "bytes": 82325,
+              "sha256": "9b15501a06caa18656bf6a2ba0488bd612cfa2c15e89586b88da790b7a9d0358"
+            },
+            {
+              "url": "/_next/static/chunks/26f16j0dplny0.js",
+              "bytes": 24944,
+              "sha256": "4b36c097a5a62623b2ac2d4fe9cc84cb5e2d7811154e336499cd6546b9e9fe53"
+            },
+            {
+              "url": "/_next/static/chunks/27jktro2p5rq9.js",
+              "bytes": 44414,
+              "sha256": "5261101892e2476e4346e19e86fd5f19cbcf7c765ff76e92eb9cefcc86b6db6a"
+            },
+            {
+              "url": "/_next/static/chunks/07u_h6i539_wj.js",
+              "bytes": 150333,
+              "sha256": "a55eb5e54523a25003f0d88845b5c0b518431431470ce9b598ac7a7276bd68d3"
+            },
+            {
+              "url": "/_next/static/chunks/3j9pm5otqxm82.js",
+              "bytes": 226355,
+              "sha256": "b1b792c2e87f2ccda94bb509027e476c0198db4d8506193a8a5a2161883556a3"
+            },
+            {
+              "url": "/_next/static/chunks/turbopack-05o9g6l_1hb89.js",
+              "bytes": 10580,
+              "sha256": "f6aa2fa69f90688b74a220e5c73f4ef7a57621a04ac92755c34b10ba82c30949"
+            },
+            {
+              "url": "/_next/static/chunks/1vy7nwpje7b2k.js",
+              "bytes": 26874,
+              "sha256": "9f73d2039d42a952db19f75d6fe574f0f44e8dfed8a8a332579f892ec6e62863"
+            },
+            {
+              "url": "/_next/static/chunks/14mrh2-p_w84d.js",
+              "bytes": 54646,
+              "sha256": "a3ac200f3ab8bfa57cf78882057741ddb5c0fbc9e2490c5d951c099b37484206"
+            },
+            {
+              "url": "/_next/static/chunks/0se7mzw20ojz7.js",
+              "bytes": 897,
+              "sha256": "1ce156c768488000ef12c94e9479e4fc9c50868b22a24b14f34d778c21f380bc"
+            },
+            {
+              "url": "/_next/static/chunks/3w6syq-vgy1-4.js",
+              "bytes": 15080,
+              "sha256": "b8c42834cbbe22713f399ff73ce1a44c3a1d3f7755bd86e20262347592241d60"
+            },
+            {
+              "url": "/_next/static/chunks/0cz1d0mv5g_q7.js",
+              "bytes": 112594,
+              "sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+            }
+          ],
+          "control": {
+            "htmlBytes": 27940,
+            "visibleTextSHA256": "9f4869e1816aaa664c8670c42ea16d8cc11c541a5810f54989c66e78920502fb"
+          },
+          "robots": true,
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+          "downloads": [
+            {
+              "filename": "uk-supplement-price-check-2026-12-05.csv",
+              "bytes": 16577,
+              "sha256": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+              "robots": "noindex, follow",
+              "contentType": "text/csv; charset=utf-8"
+            },
+            {
+              "filename": "uk-supplement-price-check-2026-12-05-offers.csv",
+              "bytes": 30582,
+              "sha256": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+              "robots": "noindex, follow",
+              "contentType": "text/csv; charset=utf-8"
+            }
+          ]
+        },
+        "interaction": {
+          "open": true,
+          "fullRows": 50,
+          "regionFocusable": true,
+          "overflow": false,
+          "headers": [
+            "Exact variant",
+            "Pack",
+            "Retailer observations",
+            "Gap"
+          ],
+          "links": [
+            "/product/optimum-nutrition-micronised-creatine-317g?variant=783",
+            "/product/applied-nutrition-abe-pump-500g?variant=762",
+            "/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g?variant=785"
+          ]
+        },
+        "exceptions": [],
+        "disclosureAndKeyboard": {
+          "width": 320,
+          "disclosure": "Commercial relationship and comparison limits\n\nGYM HIGH and Whey Okay are commercially connected retail businesses. The original storefront-level analysis counts them separately and must not be read as a comparison of eight independently owned retailers. Of its 50 variants, 42 include at least one of those businesses, 10 include both, and 6 include no other storefront. Analysis B combines the pair and keeps its lowest observed delivered price per variant before requiring at least two comparison groups. Other storefronts remain separately observed; we have not audited their ultimate beneficial ownership.",
+          "disclosureInsideCollapsedDetails": false,
+          "relatedCounts": true,
+          "analysisTableFocusable": true,
+          "analysisTableScrolls": true,
+          "downloads": [
+            {
+              "href": "/research/uk-supplement-price-check-2026-12-05.csv",
+              "text": "50 exact-variant storefront comparisons (CSV)",
+              "tabIndex": 0
+            },
+            {
+              "href": "/research/uk-supplement-price-check-2026-12-05-offers.csv",
+              "text": "110 retailer observations with source checks (CSV)",
+              "tabIndex": 0
+            }
+          ],
+          "bodyOverflow": false,
+          "keyboardScrollLeft": 40
+        },
+        "disclosureViewport": {
+          "top": -0.5,
+          "bottom": 637.5,
+          "viewportHeight": 900,
+          "text": "Commercial relationship and comparison limits\n\nGYM HIGH and Whey Okay are commercially connected retail businesses. The original storefront-level analysis counts them separately and must not be read as a comparison of eight independently owned retailers. Of its 50 variants, 42 include at least one of those businesses, 10 include both, and 6 include no other storefront. Analysis B combines the pair and keeps its lowest observed delivered price per variant before requiring at least two comparison groups. Other storefronts remain separately observed; we have not audited their ultimate beneficial ownership."
+        }
+      },
+      "screenshots": [
+        {
+          "phase": "before",
+          "width": 1440,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-before-1440.png",
+          "sha256": "d3eeade37c75106e1c866f5d3d9d429914368178af80d242ebe9b97914ea0b5e"
+        },
+        {
+          "phase": "before",
+          "width": 768,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-before-768.png",
+          "sha256": "789fea5039e8a48c00b111acf05e502d76719e0019afe11caa62dad1cb822706"
+        },
+        {
+          "phase": "before",
+          "width": 390,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-before-390.png",
+          "sha256": "0747866c3ffc1ae5cfdea8fe8bb1dc941d9ca77bb9d9d1c576359bde4d76ebdc"
+        },
+        {
+          "phase": "before",
+          "width": 320,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-before-320.png",
+          "sha256": "5dbe812f506570de33687342ce5627479a9cde83b29662fe19b41b85c821e862"
+        },
+        {
+          "phase": "after",
+          "width": 1440,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-1440.png",
+          "sha256": "3c5f606e89d0d13999bcfee8fce8ec92b76a27d9cf7c454816ff1cb58fc7e59c"
+        },
+        {
+          "phase": "after",
+          "width": 768,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-768.png",
+          "sha256": "60fbda021740c915b8d07adcdbcd712c7c03e674e03946db33738ab75609dd75"
+        },
+        {
+          "phase": "after",
+          "width": 390,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-390.png",
+          "sha256": "e04a77bd7bb2f2f61c75a2dd0219a11e8bd381adf8488076f3ef670e4a990b5b"
+        },
+        {
+          "phase": "after",
+          "width": 320,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-320.png",
+          "sha256": "6bb2e4ca3bd0ed6caed687cc20fc513e19c09e75bf8d8dbaeb7be603f14d8112"
+        },
+        {
+          "width": 320,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-table-320.png",
+          "sha256": "3fa0fd7b6f0a57769d02561e4d2eca2d68aa2a2ba52a76186624e45929799cc1"
+        },
+        {
+          "width": 320,
+          "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-disclosure-320.png",
+          "sha256": "218cf1de86e31c3c18770f5df3a1797f3ab500c5e20a7172a5a4c503c6458a28"
+        }
+      ],
+      "runtime": {
+        "guard": {
+          "at": "2026-12-05T21:49:43.794Z",
+          "pid": 26512,
+          "mode": "Local only; production credentials absent; external and database network forbidden"
+        },
+        "fetchCalls": 0,
+        "databaseCalls": 0,
+        "productionCredentials": false
+      },
+      "limits": "Unthrottled local laboratory observations; no production performance or field CWV claim. Same JS payload; minor HTML/CSS growth for explicit sensitivity and disclosure.",
+      "harnessNotes": "The first extra keyboard probe omitted native ArrowRight key codes; the corrected probe scrolls40px with no application change. The first disclosure-only screenshot captured smooth scroll before settling; the final screenshot uses instant scroll and asserts its visible viewport bounds. Four-width render checks passed initially."
+    },
+    "protected": {
+      "seo20": "Frozen; no title/experiment clock changes",
+      "seo21to34": "All existing guide/page source unchanged",
+      "experiment01": "All six URLs, cohort and29December window unchanged; no incoming links to them from the new page",
+      "pr576": "Untouched",
+      "retailers": "Automation, Review Queue, source approvals, identity mappings, offer publication and price history unchanged",
+      "other": "IndexNow, nutrition approval system, PhaseA/B unchanged",
+      "existingBuyingGuideSourceUnchangedInRevision": true,
+      "indexabilityRegistryUnchangedInRevision": true,
+      "sitemapSourceUnchangedInRevision": true
+    },
+    "productionWrites": 0,
+    "externalPublication": false,
+    "merge": false,
+    "deployment": false,
+    "publicationBlockers": [
+      "Separate explicit owner approval of sensitive disclosure and exact final Draft required before launch",
+      "Launch/indexability transition, sitemap inclusion, internal linking, release and live readback are a later separately authorized change",
+      "Outreach remains a separate explicit owner decision"
+    ],
+    "finalHeadAndCI": "Exact final commit and its CI/check URLs are recorded in existing PR598 description after the commit; no self-referential commit hash is fabricated in this packet",
+    "evidenceHashes": {
+      "integrity-focused.json": "a551cac0a484f893446f5c3ea116e194afaf61a613a1834064606e82f0c24f5c",
+      "integrity-quick.json": "1adefcdb65515f5857cfb4142399c32d273222ba18237fe7d49bd5db4b0aa839",
+      "integrity-full.json": "3d1483771abb2bb432e91b27a84b27e5191b5fca117ae1075e5e7fa18c479c3a",
+      "integrity-before-http.json": "59b78ab8fbcf51ea4cc49c04190f6804992044ee10ef0ef713fdab698f79c712",
+      "integrity-after-http.json": "bff44f03383aa7efe10f06f3e35580b1a66d21aeac22cf99d15196c2f36a1ca9",
+      "integrity-before-browser.json": "5a10270ac90cbeecb63aab708c47217802a41459a67b6e1b96d3baf3cc7e4c41",
+      "integrity-after-browser.json": "634e185fc6cb6f8a134baf814f61c2d4503a8259de5b33f66678a94c6f256f73",
+      "integrity-browser-extra.json": "7e03e38614053eac9953b3a1aa6c3195f0d5b0b10a0531210c72a2c044be4572",
+      "integrity-article.en.html": "90f2472c85ab5eae788b0b0efd932a43f0cc9a7ec8210ff3bec3f1f3c7b85fd4"
+    }
+  },
+  "finalEditorialRevision": {
+    "status": "PASS / READY FOR RELEASE REVIEW; PUBLICATION NOT STARTED",
+    "reviewedHead": "b111f887e33546cf9111f7166fc4607337c87de9",
+    "baseMain": "397f2546cb8d87748f09ca36369d91184a453d12",
+    "recordedAt": "2026-12-05T23:10:26.229Z",
+    "authorization": "Owner-approved editorial revision only, same Draft PR598. Stop before release. No further confirmation needed for these edits.",
+    "supersedes": "The public wording and editorial ordering in earlier revision records are historical. This final article and five unsent drafts use only the approved retailer-group methodology; no corporate relationship or verified ownership claim is made.",
+    "publicMethodology": "For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.",
+    "headline": "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap",
+    "primary": {
+      "label": "Main grouped analysis",
+      "variants": 44,
+      "products": 19,
+      "retainedObservations": 94,
+      "medianGapPence": 489,
+      "medianPercentageDifference": 19.93327773144287,
+      "atLeast5GBP": 22,
+      "onePerProduct": {
+        "products": 19,
+        "medianGapPence": 373
+      }
+    },
+    "secondary": {
+      "label": "Original historical storefront-level analysis",
+      "variants": 50,
+      "products": 21,
+      "retainedObservations": 110,
+      "medianGapPence": 478,
+      "medianPercentageDifference": 19.77358867267124,
+      "atLeast5GBP": 22,
+      "onePerProduct": {
+        "products": 21,
+        "medianGapPence": 301
+      }
+    },
+    "numericalReproduction": {
+      "status": "PASS",
+      "independentMethod": "Independent arithmetic from unchanged110-row sanitized observation CSV, without importing stored group statistics or application pricing code. Recompute item+recorded shipping, sort prices within exact product/variant, retain lowest price per comparison group, require two groups, use lower total for percentage denominator; lowest eligible variant ID per product.",
+      "sourceObservations": 110,
+      "allDerivedGroupsAndStatisticsMatchUnchangedArchive": true,
+      "sourceRecapture": 0
+    },
+    "preservation": {
+      "immutableSHA256": {
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json": "37d195bfe3eef590803d38b008c40aa8215e9474b3e2d4ab28c544f7876ccf6f",
+        "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json": "9513c4d946099dcd904eaf5961124fab1c183c4858aaf5d3e6fcf239dc352f20",
+        "docs/research/uk-supplement-price-check-2026-12-05.csv": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+        "docs/research/uk-supplement-price-check-2026-12-05-offers.csv": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+        "public/research/uk-supplement-price-check-2026-12-05.csv": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+        "public/research/uk-supplement-price-check-2026-12-05-offers.csv": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+        "tmp/authority-research-20261205/source-snapshot.json": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981"
+      },
+      "originalObservationsChanged": 0,
+      "newCSVFiles": 0,
+      "downloadLabels": "Original50-variant storefront comparisons and110 original observations; not44-variant CSVs"
+    },
+    "editorial": {
+      "primary44LeadsHeadlineIntroCardsAndComparisonColumns": true,
+      "original50Secondary": true,
+      "methodologyVisibleOnce": true,
+      "noUnsupportedOwnershipOrRelationshipClaims": true,
+      "exactSnapshotAndCheckTimesPreserved": true,
+      "sampleFlavourMarketplaceDeliveryAndTimeLimitsPreserved": true,
+      "affiliateDisclosurePreserved": true,
+      "gapsAreNotAchievedSavings": true,
+      "britishEnglishManuscriptUpdated": true,
+      "existingUnsentPitchesUpdated": 5,
+      "prospectsUnchanged": 6,
+      "outreachSent": 0
+    },
+    "architecture": {
+      "newRoutes": 0,
+      "newDependencies": 0,
+      "newQueries": 0,
+      "newPricingEngines": 0,
+      "newClientGenerators": 0,
+      "newRuntimeFetches": 0,
+      "readerCacheShellHeadersAndSchemaMechanismUnchanged": true,
+      "sourceParity": [
+        {
+          "file": "app/lib/ukSupplementPriceResearch.ts",
+          "normalizedSHA256": "0aa45f5167ecb28874bc3caa4472d131c286dbe03c154352bdb65226ba9d2d10",
+          "pass": true
+        },
+        {
+          "file": "app/components/BuyingGuide.tsx",
+          "normalizedSHA256": "c352267214bb7e21eb6970699e07fcfcf615637004e17bdb72821fad0c280393",
+          "pass": true
+        },
+        {
+          "file": "app/lib/indexabilityLifecycle.ts",
+          "normalizedSHA256": "288916c1e2234fd5e5a38bc1ee37f460b6cdcba717689cbe585d1694497f73bf",
+          "pass": true
+        },
+        {
+          "file": "app/lib/lifecycleDataCache.ts",
+          "normalizedSHA256": "8c452fecffa2dc1d7d4693b06ae0f5335993612ecf3eba8eeb2794e94337ae72",
+          "pass": true
+        },
+        {
+          "file": "app/sitemap.ts",
+          "normalizedSHA256": "305f26ed9e0360b6aed3d9de96e9ffd888c0f33d66ec4a1813a696a617f105cf",
+          "pass": true
+        },
+        {
+          "file": "next.config.ts",
+          "normalizedSHA256": "54d96476074851db3e848d6a7d145887e2b338eb9cb6c19e2b15fa6977bf43c5",
+          "pass": true
+        },
+        {
+          "file": "vercel.json",
+          "normalizedSHA256": "bc6dbee90964da3cf34107aaf5d065b96f8eb4bbe4adfd77955ab22ddcf96912",
+          "pass": true
+        },
+        {
+          "file": "scripts/quality-gate-manifest.json",
+          "normalizedSHA256": "01d27012d608cef06bb29b97faa55b31782112dbd35df33e76ea84503b022139",
+          "pass": true
+        },
+        {
+          "file": "app/brands/per4m/page.tsx",
+          "normalizedSHA256": "9b80e8c6299a6f8c51f9a56271093178123d7a84ee3cc80498b703a190445a9b",
+          "pass": true
+        },
+        {
+          "file": "app/product/[id]/page.tsx",
+          "normalizedSHA256": "b8f4006854a419bebacf65d0599cd5a7ca67bd5cbef73fb21720bb7702c2c691",
+          "pass": true
+        },
+        {
+          "file": "app/lib/productPresentation.ts",
+          "normalizedSHA256": "b431eb43f07a396c5be2ffa12e63296c506b80eacf17f81a3d4e0bc4a826000f",
+          "pass": true
+        },
+        {
+          "file": "app/lib/dealsPriceIntelligence.ts",
+          "normalizedSHA256": "cbb5af68140bb9e0cbc70ec549f4be041bab8d3652bf78ad6b1e95fe22f3ea91",
+          "pass": true
+        },
+        {
+          "file": "app/lib/pricing.ts",
+          "normalizedSHA256": "718cb7e131c6c46f527544a27e20e783612b63b7fae017f1562ce78237d65796",
+          "pass": true
+        },
+        {
+          "file": "app/lib/offerFreshness.ts",
+          "normalizedSHA256": "25b31c049b763954f625912469c72e20560d807789798cb39b6d6a54bb3adb4f",
+          "pass": true
+        }
+      ]
+    },
+    "lifecycle": {
+      "status": "planned",
+      "robots": "noindex, follow",
+      "canonical": "/guides/uk-supplement-price-check-2026-12",
+      "emittedSitemapEntries": 0,
+      "newIncomingSiteLinks": 0,
+      "branchDeploymentsDisabled": true
+    },
+    "validation": {
+      "focused": {
+        "startedAt": "2026-12-05T22:50:42.836Z",
+        "completedAt": "2026-12-05T22:50:55.765Z",
+        "args": [
+          "--test",
+          "scripts/buying-guides.test.js",
+          "scripts/indexability-lifecycle.test.js",
+          "scripts/lifecycle-data-cache.test.js",
+          "scripts/lifecycle-error-contract.test.js",
+          "scripts/sitemap-readiness.test.js"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 53,
+          "pass": 53,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "failures": []
+      },
+      "quick": {
+        "startedAt": "2026-12-05T22:52:00.132Z",
+        "completedAt": "2026-12-05T22:56:32.809Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "quick"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 1631,
+          "pass": 1628,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarnings": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "full": {
+        "startedAt": "2026-12-05T22:57:53.312Z",
+        "completedAt": "2026-12-05T23:07:07.688Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "full"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 4659,
+          "pass": 4656,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarnings": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "projectGuardian": "PASS before/after status and evidence changes",
+      "typeScript": "PASS",
+      "eslint": "PASS; zero errors/five existing warnings",
+      "build": "PASS",
+      "inventory": {
+        "count": 377,
+        "safe": 313,
+        "integration": 60,
+        "artifact": 4,
+        "quick": 73,
+        "review": "Existing test cases updated only; no test file added/removed/renamed and manifest unchanged"
+      },
+      "actualSource": {
+        "baselineHead": "b111f887e33546cf9111f7166fc4607337c87de9",
+        "baseline": "Fresh local HTTP200 capture before edits/build; all four screenshots byte-identical to the existing reviewed-head screenshots, reused without duplication",
+        "before": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 216,
+            "cls": 0,
+            "ttfbMs": 27.399999991059303,
+            "htmlBytes": 207535
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 132,
+            "cls": 0,
+            "ttfbMs": 29.100000008940697,
+            "htmlBytes": 207535
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 140,
+            "cls": 0,
+            "ttfbMs": 28.299999997019768,
+            "htmlBytes": 207535
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: How Much Do Prices Differ Between Retailers?"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 128,
+            "cls": 0,
+            "ttfbMs": 23.19999998807907,
+            "htmlBytes": 207535
+          }
+        ],
+        "after": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 348,
+            "cls": 0,
+            "ttfbMs": 82.30000001192093,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 184,
+            "cls": 0,
+            "ttfbMs": 58.19999998807907,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 192,
+            "cls": 0,
+            "ttfbMs": 53,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 288,
+            "cls": 0,
+            "ttfbMs": 107.3999999910593,
+            "htmlBytes": 206352
+          }
+        ],
+        "http": {
+          "before": {
+            "at": "2026-12-05T22:46:17.774Z",
+            "phase": "before",
+            "status": 200,
+            "htmlBytes": 207578,
+            "htmlSHA256": "5d4084feb1a7434a5933780d0dbc441eb06557f8fb1510b40323295c031ba8d7",
+            "warmMedianTTFB": 49.847900000000095,
+            "jsBytes": 666717,
+            "cssBytes": 82325,
+            "control": {
+              "htmlBytes": 27940,
+              "visibleTextSHA256": "9f4869e1816aaa664c8670c42ea16d8cc11c541a5810f54989c66e78920502fb"
+            },
+            "robots": true,
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12"
+          },
+          "after": {
+            "at": "2026-12-05T23:07:44.874Z",
+            "phase": "after",
+            "status": 200,
+            "htmlBytes": 206395,
+            "htmlSHA256": "b0d5f22affe6f8dd86f88b366fc59b4befdb88b242b4eda42ce32a76d5f1ae7e",
+            "warmMedianTTFB": 57.45989999999995,
+            "jsBytes": 666717,
+            "cssBytes": 82325,
+            "control": {
+              "htmlBytes": 27940,
+              "visibleTextSHA256": "9f4869e1816aaa664c8670c42ea16d8cc11c541a5810f54989c66e78920502fb"
+            },
+            "robots": true,
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "downloads": [
+              {
+                "filename": "uk-supplement-price-check-2026-12-05.csv",
+                "bytes": 16577,
+                "sha256": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+                "robots": "noindex, follow",
+                "contentType": "text/csv; charset=utf-8"
+              },
+              {
+                "filename": "uk-supplement-price-check-2026-12-05-offers.csv",
+                "bytes": 30582,
+                "sha256": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+                "robots": "noindex, follow",
+                "contentType": "text/csv; charset=utf-8"
+              }
+            ]
+          }
+        },
+        "accessibility": {
+          "width": 320,
+          "h1": "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap",
+          "method": "For this comparison, GYM HIGH and Whey Okay were counted as one retailer group. We retained the lowest eligible delivered price for each exact variant and required at least one other retailer group for comparison.",
+          "methodHidden": false,
+          "primaryCards": [
+            "44",
+            "£4.89",
+            "22 of 44"
+          ],
+          "comparisonFocusable": true,
+          "comparisonScrolls": true,
+          "columns": [
+            "Measure",
+            "Main: retailer groups",
+            "Secondary: storefronts"
+          ],
+          "downloads": [
+            {
+              "href": "/research/uk-supplement-price-check-2026-12-05.csv",
+              "text": "50 exact-variant storefront comparisons (CSV)",
+              "tabIndex": 0
+            },
+            {
+              "href": "/research/uk-supplement-price-check-2026-12-05-offers.csv",
+              "text": "110 original retailer observations with source checks (CSV)",
+              "tabIndex": 0
+            }
+          ],
+          "bodyOverflow": false,
+          "schemaTypes": [
+            "WebPage",
+            "BreadcrumbList"
+          ],
+          "schemaName": "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap",
+          "keyboardScrollLeft": 40,
+          "methodScreenshot": {
+            "clip": {
+              "x": 0,
+              "y": 8214,
+              "width": 320,
+              "height": 900,
+              "scale": 1
+            },
+            "methodTop": 16.5,
+            "methodBottom": 318.5
+          },
+          "harnessNote": "Keyboard/focus scrolling affected the initial viewport-only screenshot alignment. The final method image uses measured document-coordinate capture with its complete bounds, without changing the application."
+        },
+        "interaction": {
+          "open": true,
+          "fullRows": 50,
+          "regionFocusable": true,
+          "overflow": false,
+          "headers": [
+            "Exact variant",
+            "Pack",
+            "Retailer observations",
+            "Gap"
+          ],
+          "links": [
+            "/product/optimum-nutrition-micronised-creatine-317g?variant=783",
+            "/product/applied-nutrition-abe-pump-500g?variant=762",
+            "/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g?variant=785"
+          ]
+        },
+        "exceptions": [],
+        "screenshots": [
+          {
+            "phase": "before",
+            "width": 1440,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-1440.png",
+            "sha256": "3c5f606e89d0d13999bcfee8fce8ec92b76a27d9cf7c454816ff1cb58fc7e59c",
+            "freshBaselineByteIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 1440,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-1440.png",
+            "sha256": "1c9805d0f1c0e69ad7fdcceeb872404562fc5bc3d2d03f6b5b366626352715d1"
+          },
+          {
+            "phase": "before",
+            "width": 768,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-768.png",
+            "sha256": "60fbda021740c915b8d07adcdbcd712c7c03e674e03946db33738ab75609dd75",
+            "freshBaselineByteIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 768,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-768.png",
+            "sha256": "3317e88bb3d172ed080dcda1a924ddd18aa53650a59061b3c0f50c8fe9ab09ed"
+          },
+          {
+            "phase": "before",
+            "width": 390,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-390.png",
+            "sha256": "e04a77bd7bb2f2f61c75a2dd0219a11e8bd381adf8488076f3ef670e4a990b5b",
+            "freshBaselineByteIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 390,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-390.png",
+            "sha256": "191fc43fe01ed9d710e1782b6227adf2b279a842c21da95f9f98002e31d2f51e"
+          },
+          {
+            "phase": "before",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/integrity-after-320.png",
+            "sha256": "6bb2e4ca3bd0ed6caed687cc20fc513e19c09e75bf8d8dbaeb7be603f14d8112",
+            "freshBaselineByteIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-320.png",
+            "sha256": "79115ab48556f3cfdf4db0efef4a31204539bd8f3597d48c237862e429a89cba"
+          },
+          {
+            "phase": "after",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-table-320.png",
+            "sha256": "fb97b77bb98e752c471a31827b4154e67f38339e2fe558c9da729b9b7e0387b2"
+          },
+          {
+            "phase": "after",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-methodology-320.png",
+            "sha256": "a7c44339b56e10c9e681453101da61d0c015e9591fca63c4a4b3206ab75e6514"
+          }
+        ],
+        "runtime": {
+          "guard": {
+            "at": "2026-12-05T23:07:32.610Z",
+            "pid": 20576,
+            "mode": "Local only; production credentials absent; external and database network forbidden"
+          },
+          "fetchCalls": 0,
+          "databaseCalls": 0,
+          "productionCredentials": false
+        },
+        "limits": "Unthrottled local lab observations; no production performance or field CWV claim"
+      }
+    },
+    "protected": {
+      "seo20": "Frozen; no title/experiment clock changes",
+      "seo21to34": "All existing guide/page source unchanged",
+      "experiment01": "All six URLs, cohort and29December window unchanged; no incoming links to them from the new page",
+      "pr576": "Untouched",
+      "retailers": "Automation, Review Queue, source approvals, identity mappings, offer publication and price history unchanged",
+      "other": "IndexNow, nutrition approval system, PhaseA/B unchanged"
+    },
+    "publication": "NOT STARTED",
+    "outreachSent": 0,
+    "productionWrites": 0,
+    "sourceRecaptures": 0,
+    "retailerRefreshes": 0,
+    "googleSubmissions": 0,
+    "merge": false,
+    "deployment": false,
+    "remainingBlockers": "No editorial or numerical blocker. Release, lifecycle/indexability transition, sitemap/internal linking, deployment/live verification and outreach remain outside this authorization.",
+    "finalHeadAndCI": "Exact final HEAD and exact-HEAD CI links recorded in existing PR598 description after commit; no self-referential commit hash in committed evidence.",
+    "privateEvidenceHashes": {
+      "final-editorial-source-hashes.json": "03a44312264fa2f07d7c91a7de72a665d5bff652a867d564ddb0c69452cef51c",
+      "final-editorial-recalculation.json": "9513c4d946099dcd904eaf5961124fab1c183c4858aaf5d3e6fcf239dc352f20",
+      "final-editorial-independent-summary.json": "1727c95b739d6206e0159c2de9912f328f5c5b6f646b131d74bba599a39fc2e6",
+      "final-editorial-focused.json": "9dd5afb33764e73b6e655d78884742cf41a9327a4a89d4d3f90a65841880cceb",
+      "final-editorial-quick.json": "7a924f9f4bec3d7a9c67143ac1c84c219a97ef160e3e9571124fb868a3f68f68",
+      "final-editorial-full.json": "7d7a91609eccb395426acba4c4a2507651234caab1c2315153eeec2aecf7907e",
+      "final-editorial-before-browser.json": "5ee84fe758ad70e5167b0849c69b7a963f89a691a158136f87258fa0eede71e4",
+      "final-editorial-after-browser.json": "6a1d27bf3af516dacbe988c52a82a9f4b84a11dc75b0b76a994ffce9fd70d17c",
+      "final-editorial-before-http.json": "31115b4f5160b7041d9a40f148e12bbdca91911a377a50c8c5ae9db1031bf54e",
+      "final-editorial-after-http.json": "608cf59dc66ae02e6f90a5c89689c0fd724aeac112e15cd11ed219b404907cfd",
+      "final-editorial-accessibility.json": "c3bbc271e05c76a983af194e9b83f7b157093991756d8e06dc968c74f0e65d98",
+      "final-editorial-article.en.html": "7b50cad891700e8f51594a4d92ca427dd101c824a0872992b69bc89f2d3685cc"
+    }
+  },
+  "publicationRelease": {
+    "date": "2026-12-06",
+    "status": "PRE_RELEASE_VERIFIED / NOT MERGED",
+    "approvedEditorialHead": "90b325224fcf5cf90351b7897b9c275109d1c0a2",
+    "expectedMain": "397f2546cb8d87748f09ca36369d91184a453d12",
+    "ownerAuthorisation": "Explicit publication approval: existing PR598, launch_approved, shared sitemap, two links, standard squash, automatic main Production, independent live readback and necessary exact-parent live_verified closeout. No additional confirmation needed.",
+    "preflight": {
+      "at": "2026-12-06T00:23:26.444Z",
+      "approvedHead": "90b325224fcf5cf90351b7897b9c275109d1c0a2",
+      "main": "397f2546cb8d87748f09ca36369d91184a453d12",
+      "unresolvedReviewThreads": 0,
+      "reviewThreads": 0,
+      "mainRules": [],
+      "worktreesChecked": 383,
+      "otherFunctionalScopeChanges": [],
+      "completeDiffSHA256": "f5b5a69d76dafebac93a9044165995f05acdcea8e1078af304bf2ded772f676b",
+      "diffPaths": [
+        ".gitattributes",
+        "app/components/BuyingGuide.tsx",
+        "app/guides/uk-supplement-price-check-2026-12/error.tsx",
+        "app/guides/uk-supplement-price-check-2026-12/page.tsx",
+        "app/lib/indexabilityLifecycle.ts",
+        "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json",
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json",
+        "app/lib/ukSupplementPriceResearch.ts",
+        "app/sitemap.ts",
+        "docs/Agent-Operating-Model.md",
+        "docs/SEO-Execution-Plan.md",
+        "docs/SupplementScout-Operating-Plan-2026-07-15.md",
+        "docs/research/Editorial-prospects-2026-12-05.txt",
+        "docs/research/Outreach-drafts.en.txt",
+        "docs/research/UK-price-research-publication-brief.txt",
+        "docs/research/UK-supplement-price-check-2026-12-05.en.txt",
+        "docs/research/uk-supplement-price-check-2026-12-05-offers.csv",
+        "docs/research/uk-supplement-price-check-2026-12-05.csv",
+        "docs/rollouts/authority-price-research-2026-12-05.json",
+        "docs/rollouts/authority-price-research-2026-12-05/.gitattributes",
+        "docs/rollouts/authority-price-research-2026-12-05/after-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/after-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/after-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/after-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/before-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/before-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/before-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/before-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-methodology-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-table-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-after-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-after-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-after-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-after-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-before-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-before-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-before-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-before-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-disclosure-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-table-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/table-320.png",
+        "next.config.ts",
+        "public/research/uk-supplement-price-check-2026-12-05-offers.csv",
+        "public/research/uk-supplement-price-check-2026-12-05.csv",
+        "scripts/buying-guides.test.js",
+        "scripts/indexability-lifecycle.test.js",
+        "vercel.json"
+      ],
+      "sourceHashesPreserved": true,
+      "staleWorktreeRegistrationsSkipped": [
+        "C:/Projects/supplementscout-favicon",
+        "C:/Users/gogym/AppData/Local/Temp/supplementscout-ebay-hard-price-isolation"
+      ]
+    },
+    "lifecycle": {
+      "route": "/guides/uk-supplement-price-check-2026-12",
+      "before": "planned",
+      "release": "launch_approved",
+      "final": "live_verified only after positive production readback",
+      "robotsBase": "index, follow",
+      "unapprovedParameters": "noindex, follow; clean canonical",
+      "sitemap": "Existing single source entry; shared filter now includes canonical exactly once"
+    },
+    "internalLinks": [
+      "/how-we-compare",
+      "/guides/supplement-prices-including-delivery"
+    ],
+    "linkPolicy": "One contextual SSR Next Link per source, dated sample caveat; new links prefetch=false. No sitewide navigation or experiment links.",
+    "unchanged": {
+      "articleSourceSHA256": "ed7f96755b8aab24d030d95e289ae1357bc85a489808c714280fcea01224f626",
+      "editorialTextAndMethodology": true,
+      "sourceHashes": {
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json": "37d195bfe3eef590803d38b008c40aa8215e9474b3e2d4ab28c544f7876ccf6f",
+        "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json": "9513c4d946099dcd904eaf5961124fab1c183c4858aaf5d3e6fcf239dc352f20",
+        "docs/research/uk-supplement-price-check-2026-12-05.csv": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+        "docs/research/uk-supplement-price-check-2026-12-05-offers.csv": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+        "public/research/uk-supplement-price-check-2026-12-05.csv": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+        "public/research/uk-supplement-price-check-2026-12-05-offers.csv": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+        "tmp/authority-research-20261205/source-snapshot.json": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981"
+      },
+      "sourceRecaptures": 0,
+      "sourceObservationsChanged": 0,
+      "newDependencies": 0,
+      "newQueries": 0,
+      "newPricingEngine": 0,
+      "newRoutes": 0,
+      "workflowsCredentialsAndBusinessData": true
+    },
+    "validation": {
+      "focused": {
+        "startedAt": "2026-12-06T00:21:00.355Z",
+        "completedAt": "2026-12-06T00:21:06.656Z",
+        "args": [
+          "--test",
+          "scripts/buying-guides.test.js",
+          "scripts/indexability-lifecycle.test.js",
+          "scripts/lifecycle-data-cache.test.js",
+          "scripts/lifecycle-error-contract.test.js"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 54,
+          "pass": 54,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "failures": [],
+        "lintWarnings": []
+      },
+      "quick": {
+        "startedAt": "2026-12-06T00:22:16.758Z",
+        "completedAt": "2026-12-06T00:24:16.720Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "quick"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 1632,
+          "pass": 1629,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarnings": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "full": {
+        "startedAt": "2026-12-06T00:27:02.461Z",
+        "completedAt": "2026-12-06T00:30:47.008Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "full"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 4660,
+          "pass": 4657,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarnings": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "inventory": {
+        "files": 377,
+        "safe": 313,
+        "integration": 60,
+        "artifact": 4,
+        "quick": 73,
+        "manifestUnchanged": true,
+        "review": "One meaningful SSR publication-links case added within existing quick/full file; no test file added/removed/renamed"
+      },
+      "typescript": "PASS",
+      "eslint": "PASS; five existing warnings/zero errors",
+      "build": "PASS",
+      "baseline": "PASS",
+      "guardian": "PASS before/after checkpoint/evidence changes",
+      "reactReview": "Only two server-rendered contextual links added to existing TSX; no hooks, client module, new abstraction, dependency or data flow. Existing content/metadata/schema functions unchanged.",
+      "lab": {
+        "baselineHead": "90b32522",
+        "before": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 168,
+            "cls": 0,
+            "ttfbMs": 18.599999994039536,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 84,
+            "cls": 0,
+            "ttfbMs": 20.30000001192093,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 96,
+            "cls": 0,
+            "ttfbMs": 19,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 88,
+            "cls": 0,
+            "ttfbMs": 16.200000017881393,
+            "htmlBytes": 206352
+          }
+        ],
+        "after": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "index, follow",
+            "lcpMs": 132,
+            "cls": 0,
+            "ttfbMs": 32.5,
+            "htmlBytes": 206348
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "index, follow",
+            "lcpMs": 84,
+            "cls": 0,
+            "ttfbMs": 20.400000005960464,
+            "htmlBytes": 206348
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "index, follow",
+            "lcpMs": 68,
+            "cls": 0,
+            "ttfbMs": 22,
+            "htmlBytes": 206348
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "index, follow",
+            "lcpMs": 84,
+            "cls": 0,
+            "ttfbMs": 16.30000001192093,
+            "htmlBytes": 206348
+          }
+        ],
+        "interaction": {
+          "open": true,
+          "fullRows": 50,
+          "regionFocusable": true,
+          "overflow": false,
+          "headers": [
+            "Exact variant",
+            "Pack",
+            "Retailer observations",
+            "Gap"
+          ],
+          "links": [
+            "/product/optimum-nutrition-micronised-creatine-317g?variant=783",
+            "/product/applied-nutrition-abe-pump-500g?variant=762",
+            "/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g?variant=785"
+          ]
+        },
+        "exceptions": [],
+        "httpBefore": {
+          "at": "2026-12-06T00:26:14.957Z",
+          "phase": "before",
+          "status": 200,
+          "htmlBytes": 206395,
+          "htmlSHA256": "b0d5f22affe6f8dd86f88b366fc59b4befdb88b242b4eda42ce32a76d5f1ae7e",
+          "warmMedianTTFB": 26.866800000000012,
+          "jsBytes": 666717,
+          "cssBytes": 82325,
+          "control": {
+            "htmlBytes": 27940,
+            "visibleTextSHA256": "9f4869e1816aaa664c8670c42ea16d8cc11c541a5810f54989c66e78920502fb"
+          },
+          "robots": false,
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12"
+        },
+        "httpAfter": {
+          "at": "2026-12-06T00:31:24.921Z",
+          "phase": "after",
+          "status": 200,
+          "htmlBytes": 206391,
+          "htmlSHA256": "70bbc92bd42a0c48daa066f5e7f621f9b2f768ab33799b9949ac8ae53def6e09",
+          "warmMedianTTFB": 28.529200000000003,
+          "jsBytes": 666717,
+          "cssBytes": 82325,
+          "control": {
+            "htmlBytes": 28736,
+            "visibleTextSHA256": "84aa124d76a907b31ef7beaa69b872b41d95cbd0a918149df70e45ba5369a54f",
+            "researchLinkAdded": true
+          },
+          "robots": true,
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+          "downloads": [
+            {
+              "filename": "uk-supplement-price-check-2026-12-05.csv",
+              "bytes": 16577,
+              "sha256": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+              "robots": "noindex, follow",
+              "contentType": "text/csv; charset=utf-8"
+            },
+            {
+              "filename": "uk-supplement-price-check-2026-12-05-offers.csv",
+              "bytes": 30582,
+              "sha256": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+              "robots": "noindex, follow",
+              "contentType": "text/csv; charset=utf-8"
+            }
+          ]
+        },
+        "screenshots": [
+          {
+            "phase": "before",
+            "width": 1440,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-1440.png",
+            "sha256": "1c9805d0f1c0e69ad7fdcceeb872404562fc5bc3d2d03f6b5b366626352715d1",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "before",
+            "width": 768,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-768.png",
+            "sha256": "3317e88bb3d172ed080dcda1a924ddd18aa53650a59061b3c0f50c8fe9ab09ed",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "before",
+            "width": 390,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-390.png",
+            "sha256": "191fc43fe01ed9d710e1782b6227adf2b279a842c21da95f9f98002e31d2f51e",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "before",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-320.png",
+            "sha256": "79115ab48556f3cfdf4db0efef4a31204539bd8f3597d48c237862e429a89cba",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 1440,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-1440.png",
+            "sha256": "1c9805d0f1c0e69ad7fdcceeb872404562fc5bc3d2d03f6b5b366626352715d1",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 768,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-768.png",
+            "sha256": "3317e88bb3d172ed080dcda1a924ddd18aa53650a59061b3c0f50c8fe9ab09ed",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 390,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-390.png",
+            "sha256": "191fc43fe01ed9d710e1782b6227adf2b279a842c21da95f9f98002e31d2f51e",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-320.png",
+            "sha256": "79115ab48556f3cfdf4db0efef4a31204539bd8f3597d48c237862e429a89cba",
+            "reusedIdentical": true
+          }
+        ],
+        "runtimeFetchCalls": 0,
+        "runtimeDatabaseCalls": 0,
+        "productionCredentials": false,
+        "performanceGuard": "Existing warm median limit max(250ms,1.5x baseline), unchanged JS and CSS within2%; no field CWV claim"
+      }
+    },
+    "productionBefore": {
+      "at": "2026-12-06T00:25:00.835Z",
+      "phase": "before",
+      "expectedMain": "397f2546cb8d87748f09ca36369d91184a453d12",
+      "expectedDeployment": "dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+      "article": {
+        "status": 404,
+        "metadata": {
+          "title": "404: This page could not be found.",
+          "robots": "noindex",
+          "description": "Compare supplement prices from UK retailers. Check delivery costs, price history, cost per serving and find the best real price.",
+          "schema": []
+        },
+        "htmlBytes": 15397,
+        "ttfbMs": 174.1345,
+        "xRobotsTag": null,
+        "schemaTypes": []
+      },
+      "sitemap": {
+        "status": 200,
+        "articleOccurrences": 0,
+        "totalURLs": 1489
+      },
+      "sources": [
+        {
+          "path": "/how-we-compare",
+          "status": 200,
+          "metadata": {
+            "title": "How We Compare Supplement Prices | SupplementScout",
+            "robots": "index, follow",
+            "canonical": "https://www.supplementscout.co.uk/how-we-compare",
+            "description": "Learn how SupplementScout compares supplement prices, delivery costs, retailer coverage, price history and verified value metrics.",
+            "schema": [
+              {
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "WebPage",
+                    "@id": "https://www.supplementscout.co.uk/how-we-compare",
+                    "url": "https://www.supplementscout.co.uk/how-we-compare",
+                    "name": "How SupplementScout compares supplement prices",
+                    "description": "Learn how SupplementScout compares supplement prices, delivery costs, retailer coverage, price history and verified value metrics.",
+                    "breadcrumb": {
+                      "@id": "https://www.supplementscout.co.uk/how-we-compare#breadcrumb"
+                    }
+                  },
+                  {
+                    "@type": "BreadcrumbList",
+                    "@id": "https://www.supplementscout.co.uk/how-we-compare#breadcrumb",
+                    "itemListElement": [
+                      {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://www.supplementscout.co.uk"
+                      },
+                      {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "How we compare",
+                        "item": "https://www.supplementscout.co.uk/how-we-compare"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "researchLinkOccurrences": 0,
+          "htmlBytes": 30682
+        },
+        {
+          "path": "/guides/supplement-prices-including-delivery",
+          "status": 200,
+          "metadata": {
+            "title": "Supplement Prices Including Delivery: A UK Comparison | SupplementScout",
+            "robots": "index, follow",
+            "canonical": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery",
+            "description": "Compare checked UK supplement offers for the same variant and pack, with product price, delivery and the final delivered total shown apart.",
+            "schema": [
+              {
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "WebPage",
+                    "@id": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery",
+                    "url": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery",
+                    "name": "Can a higher product price be cheaper after delivery?",
+                    "description": "Compare checked UK supplement offers for the same variant and pack, with product price, delivery and the final delivered total shown apart.",
+                    "breadcrumb": {
+                      "@id": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery#breadcrumb"
+                    }
+                  },
+                  {
+                    "@type": "BreadcrumbList",
+                    "@id": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery#breadcrumb",
+                    "itemListElement": [
+                      {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://www.supplementscout.co.uk"
+                      },
+                      {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Can a higher product price be cheaper after delivery?",
+                        "item": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "researchLinkOccurrences": 0,
+          "htmlBytes": 35748
+        }
+      ],
+      "downloads": [
+        {
+          "name": "uk-supplement-price-check-2026-12-05.csv",
+          "status": 404,
+          "sha256": "9ce0528b76742fac58bdcb921540708171dbea50b797b1851e229e75d514f205",
+          "bytes": 15397,
+          "contentType": "text/html; charset=utf-8",
+          "disposition": "inline; filename=\"404\""
+        },
+        {
+          "name": "uk-supplement-price-check-2026-12-05-offers.csv",
+          "status": 404,
+          "sha256": "9ce0528b76742fac58bdcb921540708171dbea50b797b1851e229e75d514f205",
+          "bytes": 15397,
+          "contentType": "text/html; charset=utf-8",
+          "disposition": "inline; filename=\"404\""
+        }
+      ],
+      "indexing": {
+        "indexable": false,
+        "googleIndexed": "UNKNOWN",
+        "googleCrawl": "UNKNOWN",
+        "googleOrIndexNowSubmission": false
+      },
+      "productionBusinessWrites": 0,
+      "trackedOutboundGETs": 0
+    },
+    "productionAfter": "PENDING automatic deployment and independent public readback",
+    "measurement": {
+      "siteLevelBaseline": {
+        "from": "2026-11-06",
+        "to": "2026-12-03",
+        "impressions": 9797,
+        "clicks": 66
+      },
+      "articleMetrics": "UNKNOWN before publication/settled reporting",
+      "googleIndexed": "UNKNOWN",
+      "firstConfirmedGoogleCrawl": "UNKNOWN",
+      "publicationTime": "PENDING",
+      "settledPeriods": "Assess only complete settled periods using existing reporting; no forecast, growth claim or new schedule"
+    },
+    "protected": {
+      "seo20": "Frozen; no title/experiment clock changes",
+      "seo21to34": "All existing guide/page source unchanged",
+      "experiment01": "All six URLs, cohort and29December window unchanged; no incoming links to them from the new page",
+      "pr576": "Untouched",
+      "retailers": "Automation, Review Queue, source approvals, identity mappings, offer publication and price history unchanged",
+      "other": "IndexNow, nutrition approval system, PhaseA/B unchanged"
+    },
+    "productionBusinessWrites": 0,
+    "outreachSent": 0,
+    "googleOrIndexNowSubmissions": 0,
+    "paidServices": 0,
+    "exactHeadCIAndRelease": "Final reviewed HEAD, exact-HEAD checks, squash/main SHA and automatic deployment receipts are recorded on PR598 after commit; no self-referential hash in this packet."
+  }
+}
