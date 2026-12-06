@@ -1,5 +1,27 @@
 # SupplementScout Agent Operating Model
 
+**6 December 2026 owner-approved PR598 research publication:**
+The owner explicitly approves release of reviewed90b32522 on existing PR598:
+narrow launch_approved lifecycle promotion, shared sitemap eligibility and one
+contextual link each from /how-we-compare and the delivery buying guide, followed
+by required gates, ready-for-review, standard exact-HEAD squash merge, automatic
+main Production and independent public verification. Only after positive public
+readback may the route record live_verified through the established exact-parent
+closeout. This supersedes earlier Draft-only limits for this research release.
+Approved editorial text, primary44/19/GBP4.89 and secondary50/21/110/GBP4.78,
+both data archives, CSVs and5December snapshot remain unchanged. No new query,
+pricing engine, dependency, schema mechanism or extra app route. Local focused54, quick1629/full4657, TypeScript/ESLint/
+build/baseline/Guardian and four-width actual-source QA PASS; three prior skips/
+five lint warnings remain. Reader fetch/DB calls stay zero; unchanged JS/CSS.
+Live release verification is pending in the existing research packet.
+SEO20 remains frozen; SEO21–34, Experiment01 through29December, PR576 and all
+retailer/Gladiator/Review Queue/IndexNow/nutrition/PhaseA/B controls stay intact.
+No business-data write, source recapture, retailer refresh, Google/IndexNow
+submission, schedule, outreach or paid service. Google indexing state remains
+UNKNOWN until explicitly inspected; indexable is not confirmed indexed.
+After successful live closeout STOP; no further sprint or editorial contact.
+
+
 **5 December 2026 PR598 final editorial revision — approved methodology only:**
 The owner authorizes one final editorial change on reviewed HEADb111f887.
 The primary result is the existing grouped44-variant/19-product analysis:

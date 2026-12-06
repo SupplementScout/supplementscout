@@ -213,16 +213,33 @@ test("research leads with the grouped result, uses approved methodology and pres
   for (const key of study.exampleKeys) assert.equal(grouped.groups.find((r) => r.groupKey === key).differencePence, study.groups.find((r) => r.groupKey === key).differencePence);
 });
 
-test("research Draft is planned, noindex and canonical for base and parameter URLs", async () => {
+test("approved research base is indexable and canonical while parameter duplicates remain noindex", async () => {
   const page = load(researchFile), lifecycle = load("app/lib/indexabilityLifecycle.ts");
   const route = "/guides/uk-supplement-price-check-2026-12";
-  assert.equal(lifecycle.getLifecycleStatus(route), "planned");
-  assert.equal(lifecycle.isLifecycleSitemapEligible(route), false);
+  assert.ok(["launch_approved", "live_verified"].includes(lifecycle.getLifecycleStatus(route)));
+  assert.equal(lifecycle.isLifecycleSitemapEligible(route), true);
   for (const params of [{}, { sort: "price" }, { variant: "783" }]) {
     const metadata = await page.generateMetadata({ searchParams: Promise.resolve(params) });
-    assert.deepEqual(metadata.robots, { index: false, follow: true });
+    assert.deepEqual(metadata.robots, { index: Object.keys(params).length === 0, follow: true });
     assert.equal(metadata.alternates.canonical, route);
   }
+});
+
+test("research publication adds only two dated contextual source links with unchanged metadata and schema", () => {
+  const route = "/guides/uk-supplement-price-check-2026-12";
+  for (const [file, result] of [["app/how-we-compare/page.tsx", null], [deliveryFile, { rows: [], error: false }]]) {
+    const page = load(file);
+    const element = result ? React.createElement(page.DeliveryGuideContent, { result }) : page.default();
+    const html = renderToStaticMarkup(element);
+    assert.equal(html.split('href="' + route + '"').length - 1, 1);
+    assert.match(html, /December 2026 study of delivered-price differences/);
+    assert.match(html, /historical sample does not establish current prices|recorded sample, rather than current prices/);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+    assert.deepEqual(graph.map((r) => r["@type"]), ["WebPage", "BreadcrumbList"]);
+    assert.ok(graph[0].url.endsWith(result ? guides.DELIVERY_GUIDE_PATH : "/how-we-compare"));
+  }
+  const sitemap = fs.readFileSync(path.join(root, "app/sitemap.ts"), "utf8");
+  assert.equal(sitemap.split(route).length - 1, 1);
 });
 
 test("research initial HTML contains historical results, complete data and exact buying continuation", async () => {

@@ -3476,5 +3476,614 @@
       "final-editorial-accessibility.json": "c3bbc271e05c76a983af194e9b83f7b157093991756d8e06dc968c74f0e65d98",
       "final-editorial-article.en.html": "7b50cad891700e8f51594a4d92ca427dd101c824a0872992b69bc89f2d3685cc"
     }
+  },
+  "publicationRelease": {
+    "date": "2026-12-06",
+    "status": "PRE_RELEASE_VERIFIED / NOT MERGED",
+    "approvedEditorialHead": "90b325224fcf5cf90351b7897b9c275109d1c0a2",
+    "expectedMain": "397f2546cb8d87748f09ca36369d91184a453d12",
+    "ownerAuthorisation": "Explicit publication approval: existing PR598, launch_approved, shared sitemap, two links, standard squash, automatic main Production, independent live readback and necessary exact-parent live_verified closeout. No additional confirmation needed.",
+    "preflight": {
+      "at": "2026-12-06T00:23:26.444Z",
+      "approvedHead": "90b325224fcf5cf90351b7897b9c275109d1c0a2",
+      "main": "397f2546cb8d87748f09ca36369d91184a453d12",
+      "unresolvedReviewThreads": 0,
+      "reviewThreads": 0,
+      "mainRules": [],
+      "worktreesChecked": 383,
+      "otherFunctionalScopeChanges": [],
+      "completeDiffSHA256": "f5b5a69d76dafebac93a9044165995f05acdcea8e1078af304bf2ded772f676b",
+      "diffPaths": [
+        ".gitattributes",
+        "app/components/BuyingGuide.tsx",
+        "app/guides/uk-supplement-price-check-2026-12/error.tsx",
+        "app/guides/uk-supplement-price-check-2026-12/page.tsx",
+        "app/lib/indexabilityLifecycle.ts",
+        "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json",
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json",
+        "app/lib/ukSupplementPriceResearch.ts",
+        "app/sitemap.ts",
+        "docs/Agent-Operating-Model.md",
+        "docs/SEO-Execution-Plan.md",
+        "docs/SupplementScout-Operating-Plan-2026-07-15.md",
+        "docs/research/Editorial-prospects-2026-12-05.txt",
+        "docs/research/Outreach-drafts.en.txt",
+        "docs/research/UK-price-research-publication-brief.txt",
+        "docs/research/UK-supplement-price-check-2026-12-05.en.txt",
+        "docs/research/uk-supplement-price-check-2026-12-05-offers.csv",
+        "docs/research/uk-supplement-price-check-2026-12-05.csv",
+        "docs/rollouts/authority-price-research-2026-12-05.json",
+        "docs/rollouts/authority-price-research-2026-12-05/.gitattributes",
+        "docs/rollouts/authority-price-research-2026-12-05/after-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/after-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/after-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/after-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/before-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/before-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/before-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/before-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-methodology-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/final-editorial-table-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-after-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-after-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-after-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-after-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-before-1440.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-before-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-before-390.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-before-768.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-disclosure-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/integrity-table-320.png",
+        "docs/rollouts/authority-price-research-2026-12-05/table-320.png",
+        "next.config.ts",
+        "public/research/uk-supplement-price-check-2026-12-05-offers.csv",
+        "public/research/uk-supplement-price-check-2026-12-05.csv",
+        "scripts/buying-guides.test.js",
+        "scripts/indexability-lifecycle.test.js",
+        "vercel.json"
+      ],
+      "sourceHashesPreserved": true,
+      "staleWorktreeRegistrationsSkipped": [
+        "C:/Projects/supplementscout-favicon",
+        "C:/Users/gogym/AppData/Local/Temp/supplementscout-ebay-hard-price-isolation"
+      ]
+    },
+    "lifecycle": {
+      "route": "/guides/uk-supplement-price-check-2026-12",
+      "before": "planned",
+      "release": "launch_approved",
+      "final": "live_verified only after positive production readback",
+      "robotsBase": "index, follow",
+      "unapprovedParameters": "noindex, follow; clean canonical",
+      "sitemap": "Existing single source entry; shared filter now includes canonical exactly once"
+    },
+    "internalLinks": [
+      "/how-we-compare",
+      "/guides/supplement-prices-including-delivery"
+    ],
+    "linkPolicy": "One contextual SSR Next Link per source, dated sample caveat; new links prefetch=false. No sitewide navigation or experiment links.",
+    "unchanged": {
+      "articleSourceSHA256": "ed7f96755b8aab24d030d95e289ae1357bc85a489808c714280fcea01224f626",
+      "editorialTextAndMethodology": true,
+      "sourceHashes": {
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json": "37d195bfe3eef590803d38b008c40aa8215e9474b3e2d4ab28c544f7876ccf6f",
+        "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json": "9513c4d946099dcd904eaf5961124fab1c183c4858aaf5d3e6fcf239dc352f20",
+        "docs/research/uk-supplement-price-check-2026-12-05.csv": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+        "docs/research/uk-supplement-price-check-2026-12-05-offers.csv": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+        "public/research/uk-supplement-price-check-2026-12-05.csv": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+        "public/research/uk-supplement-price-check-2026-12-05-offers.csv": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+        "tmp/authority-research-20261205/source-snapshot.json": "53e85cfb43abfc2a6d73f945df5636425a04a362aa844d4a6183658318efc981"
+      },
+      "sourceRecaptures": 0,
+      "sourceObservationsChanged": 0,
+      "newDependencies": 0,
+      "newQueries": 0,
+      "newPricingEngine": 0,
+      "newRoutes": 0,
+      "workflowsCredentialsAndBusinessData": true
+    },
+    "validation": {
+      "focused": {
+        "startedAt": "2026-12-06T00:21:00.355Z",
+        "completedAt": "2026-12-06T00:21:06.656Z",
+        "args": [
+          "--test",
+          "scripts/buying-guides.test.js",
+          "scripts/indexability-lifecycle.test.js",
+          "scripts/lifecycle-data-cache.test.js",
+          "scripts/lifecycle-error-contract.test.js"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 54,
+          "pass": 54,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "failures": [],
+        "lintWarnings": []
+      },
+      "quick": {
+        "startedAt": "2026-12-06T00:22:16.758Z",
+        "completedAt": "2026-12-06T00:24:16.720Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "quick"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 1632,
+          "pass": 1629,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarnings": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "full": {
+        "startedAt": "2026-12-06T00:27:02.461Z",
+        "completedAt": "2026-12-06T00:30:47.008Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "full"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 4660,
+          "pass": 4657,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "failures": [],
+        "lintWarnings": [
+          "✖ 5 problems (0 errors, 5 warnings)"
+        ]
+      },
+      "inventory": {
+        "files": 377,
+        "safe": 313,
+        "integration": 60,
+        "artifact": 4,
+        "quick": 73,
+        "manifestUnchanged": true,
+        "review": "One meaningful SSR publication-links case added within existing quick/full file; no test file added/removed/renamed"
+      },
+      "typescript": "PASS",
+      "eslint": "PASS; five existing warnings/zero errors",
+      "build": "PASS",
+      "baseline": "PASS",
+      "guardian": "PASS before/after checkpoint/evidence changes",
+      "reactReview": "Only two server-rendered contextual links added to existing TSX; no hooks, client module, new abstraction, dependency or data flow. Existing content/metadata/schema functions unchanged.",
+      "lab": {
+        "baselineHead": "90b32522",
+        "before": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 168,
+            "cls": 0,
+            "ttfbMs": 18.599999994039536,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 84,
+            "cls": 0,
+            "ttfbMs": 20.30000001192093,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 96,
+            "cls": 0,
+            "ttfbMs": 19,
+            "htmlBytes": 206352
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "noindex, follow",
+            "lcpMs": 88,
+            "cls": 0,
+            "ttfbMs": 16.200000017881393,
+            "htmlBytes": 206352
+          }
+        ],
+        "after": [
+          {
+            "width": 1440,
+            "scrollWidth": 1425,
+            "bodyWidth": 1425,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "index, follow",
+            "lcpMs": 132,
+            "cls": 0,
+            "ttfbMs": 32.5,
+            "htmlBytes": 206348
+          },
+          {
+            "width": 768,
+            "scrollWidth": 753,
+            "bodyWidth": 753,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "index, follow",
+            "lcpMs": 84,
+            "cls": 0,
+            "ttfbMs": 20.400000005960464,
+            "htmlBytes": 206348
+          },
+          {
+            "width": 390,
+            "scrollWidth": 390,
+            "bodyWidth": 390,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "index, follow",
+            "lcpMs": 68,
+            "cls": 0,
+            "ttfbMs": 22,
+            "htmlBytes": 206348
+          },
+          {
+            "width": 320,
+            "scrollWidth": 320,
+            "bodyWidth": 320,
+            "h1": [
+              "UK Supplement Price Check: 44 Exact Variants, £4.89 Median Delivered Gap"
+            ],
+            "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+            "robots": "index, follow",
+            "lcpMs": 84,
+            "cls": 0,
+            "ttfbMs": 16.30000001192093,
+            "htmlBytes": 206348
+          }
+        ],
+        "interaction": {
+          "open": true,
+          "fullRows": 50,
+          "regionFocusable": true,
+          "overflow": false,
+          "headers": [
+            "Exact variant",
+            "Pack",
+            "Retailer observations",
+            "Gap"
+          ],
+          "links": [
+            "/product/optimum-nutrition-micronised-creatine-317g?variant=783",
+            "/product/applied-nutrition-abe-pump-500g?variant=762",
+            "/product/optimum-nutrition-gold-standard-bcaa-train-sustain-266g?variant=785"
+          ]
+        },
+        "exceptions": [],
+        "httpBefore": {
+          "at": "2026-12-06T00:26:14.957Z",
+          "phase": "before",
+          "status": 200,
+          "htmlBytes": 206395,
+          "htmlSHA256": "b0d5f22affe6f8dd86f88b366fc59b4befdb88b242b4eda42ce32a76d5f1ae7e",
+          "warmMedianTTFB": 26.866800000000012,
+          "jsBytes": 666717,
+          "cssBytes": 82325,
+          "control": {
+            "htmlBytes": 27940,
+            "visibleTextSHA256": "9f4869e1816aaa664c8670c42ea16d8cc11c541a5810f54989c66e78920502fb"
+          },
+          "robots": false,
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12"
+        },
+        "httpAfter": {
+          "at": "2026-12-06T00:31:24.921Z",
+          "phase": "after",
+          "status": 200,
+          "htmlBytes": 206391,
+          "htmlSHA256": "70bbc92bd42a0c48daa066f5e7f621f9b2f768ab33799b9949ac8ae53def6e09",
+          "warmMedianTTFB": 28.529200000000003,
+          "jsBytes": 666717,
+          "cssBytes": 82325,
+          "control": {
+            "htmlBytes": 28736,
+            "visibleTextSHA256": "84aa124d76a907b31ef7beaa69b872b41d95cbd0a918149df70e45ba5369a54f",
+            "researchLinkAdded": true
+          },
+          "robots": true,
+          "canonical": "https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12",
+          "downloads": [
+            {
+              "filename": "uk-supplement-price-check-2026-12-05.csv",
+              "bytes": 16577,
+              "sha256": "efd803acb5fa418b44e296c985456ec05322f5bda953ed9fd5912c85a9a2e061",
+              "robots": "noindex, follow",
+              "contentType": "text/csv; charset=utf-8"
+            },
+            {
+              "filename": "uk-supplement-price-check-2026-12-05-offers.csv",
+              "bytes": 30582,
+              "sha256": "41a0b0caf0bdd1a413e49bb148501819bbcd263dd3feb4a2f4397683e746ba1e",
+              "robots": "noindex, follow",
+              "contentType": "text/csv; charset=utf-8"
+            }
+          ]
+        },
+        "screenshots": [
+          {
+            "phase": "before",
+            "width": 1440,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-1440.png",
+            "sha256": "1c9805d0f1c0e69ad7fdcceeb872404562fc5bc3d2d03f6b5b366626352715d1",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "before",
+            "width": 768,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-768.png",
+            "sha256": "3317e88bb3d172ed080dcda1a924ddd18aa53650a59061b3c0f50c8fe9ab09ed",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "before",
+            "width": 390,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-390.png",
+            "sha256": "191fc43fe01ed9d710e1782b6227adf2b279a842c21da95f9f98002e31d2f51e",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "before",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-320.png",
+            "sha256": "79115ab48556f3cfdf4db0efef4a31204539bd8f3597d48c237862e429a89cba",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 1440,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-1440.png",
+            "sha256": "1c9805d0f1c0e69ad7fdcceeb872404562fc5bc3d2d03f6b5b366626352715d1",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 768,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-768.png",
+            "sha256": "3317e88bb3d172ed080dcda1a924ddd18aa53650a59061b3c0f50c8fe9ab09ed",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 390,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-390.png",
+            "sha256": "191fc43fe01ed9d710e1782b6227adf2b279a842c21da95f9f98002e31d2f51e",
+            "reusedIdentical": true
+          },
+          {
+            "phase": "after",
+            "width": 320,
+            "file": "docs/rollouts/authority-price-research-2026-12-05/final-editorial-after-320.png",
+            "sha256": "79115ab48556f3cfdf4db0efef4a31204539bd8f3597d48c237862e429a89cba",
+            "reusedIdentical": true
+          }
+        ],
+        "runtimeFetchCalls": 0,
+        "runtimeDatabaseCalls": 0,
+        "productionCredentials": false,
+        "performanceGuard": "Existing warm median limit max(250ms,1.5x baseline), unchanged JS and CSS within2%; no field CWV claim"
+      }
+    },
+    "productionBefore": {
+      "at": "2026-12-06T00:25:00.835Z",
+      "phase": "before",
+      "expectedMain": "397f2546cb8d87748f09ca36369d91184a453d12",
+      "expectedDeployment": "dpl_7Db89eUMwyqSiEq24ygLJtqi2cAA",
+      "article": {
+        "status": 404,
+        "metadata": {
+          "title": "404: This page could not be found.",
+          "robots": "noindex",
+          "description": "Compare supplement prices from UK retailers. Check delivery costs, price history, cost per serving and find the best real price.",
+          "schema": []
+        },
+        "htmlBytes": 15397,
+        "ttfbMs": 174.1345,
+        "xRobotsTag": null,
+        "schemaTypes": []
+      },
+      "sitemap": {
+        "status": 200,
+        "articleOccurrences": 0,
+        "totalURLs": 1489
+      },
+      "sources": [
+        {
+          "path": "/how-we-compare",
+          "status": 200,
+          "metadata": {
+            "title": "How We Compare Supplement Prices | SupplementScout",
+            "robots": "index, follow",
+            "canonical": "https://www.supplementscout.co.uk/how-we-compare",
+            "description": "Learn how SupplementScout compares supplement prices, delivery costs, retailer coverage, price history and verified value metrics.",
+            "schema": [
+              {
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "WebPage",
+                    "@id": "https://www.supplementscout.co.uk/how-we-compare",
+                    "url": "https://www.supplementscout.co.uk/how-we-compare",
+                    "name": "How SupplementScout compares supplement prices",
+                    "description": "Learn how SupplementScout compares supplement prices, delivery costs, retailer coverage, price history and verified value metrics.",
+                    "breadcrumb": {
+                      "@id": "https://www.supplementscout.co.uk/how-we-compare#breadcrumb"
+                    }
+                  },
+                  {
+                    "@type": "BreadcrumbList",
+                    "@id": "https://www.supplementscout.co.uk/how-we-compare#breadcrumb",
+                    "itemListElement": [
+                      {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://www.supplementscout.co.uk"
+                      },
+                      {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "How we compare",
+                        "item": "https://www.supplementscout.co.uk/how-we-compare"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "researchLinkOccurrences": 0,
+          "htmlBytes": 30682
+        },
+        {
+          "path": "/guides/supplement-prices-including-delivery",
+          "status": 200,
+          "metadata": {
+            "title": "Supplement Prices Including Delivery: A UK Comparison | SupplementScout",
+            "robots": "index, follow",
+            "canonical": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery",
+            "description": "Compare checked UK supplement offers for the same variant and pack, with product price, delivery and the final delivered total shown apart.",
+            "schema": [
+              {
+                "@context": "https://schema.org",
+                "@graph": [
+                  {
+                    "@type": "WebPage",
+                    "@id": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery",
+                    "url": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery",
+                    "name": "Can a higher product price be cheaper after delivery?",
+                    "description": "Compare checked UK supplement offers for the same variant and pack, with product price, delivery and the final delivered total shown apart.",
+                    "breadcrumb": {
+                      "@id": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery#breadcrumb"
+                    }
+                  },
+                  {
+                    "@type": "BreadcrumbList",
+                    "@id": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery#breadcrumb",
+                    "itemListElement": [
+                      {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://www.supplementscout.co.uk"
+                      },
+                      {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Can a higher product price be cheaper after delivery?",
+                        "item": "https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "researchLinkOccurrences": 0,
+          "htmlBytes": 35748
+        }
+      ],
+      "downloads": [
+        {
+          "name": "uk-supplement-price-check-2026-12-05.csv",
+          "status": 404,
+          "sha256": "9ce0528b76742fac58bdcb921540708171dbea50b797b1851e229e75d514f205",
+          "bytes": 15397,
+          "contentType": "text/html; charset=utf-8",
+          "disposition": "inline; filename=\"404\""
+        },
+        {
+          "name": "uk-supplement-price-check-2026-12-05-offers.csv",
+          "status": 404,
+          "sha256": "9ce0528b76742fac58bdcb921540708171dbea50b797b1851e229e75d514f205",
+          "bytes": 15397,
+          "contentType": "text/html; charset=utf-8",
+          "disposition": "inline; filename=\"404\""
+        }
+      ],
+      "indexing": {
+        "indexable": false,
+        "googleIndexed": "UNKNOWN",
+        "googleCrawl": "UNKNOWN",
+        "googleOrIndexNowSubmission": false
+      },
+      "productionBusinessWrites": 0,
+      "trackedOutboundGETs": 0
+    },
+    "productionAfter": "PENDING automatic deployment and independent public readback",
+    "measurement": {
+      "siteLevelBaseline": {
+        "from": "2026-11-06",
+        "to": "2026-12-03",
+        "impressions": 9797,
+        "clicks": 66
+      },
+      "articleMetrics": "UNKNOWN before publication/settled reporting",
+      "googleIndexed": "UNKNOWN",
+      "firstConfirmedGoogleCrawl": "UNKNOWN",
+      "publicationTime": "PENDING",
+      "settledPeriods": "Assess only complete settled periods using existing reporting; no forecast, growth claim or new schedule"
+    },
+    "protected": {
+      "seo20": "Frozen; no title/experiment clock changes",
+      "seo21to34": "All existing guide/page source unchanged",
+      "experiment01": "All six URLs, cohort and29December window unchanged; no incoming links to them from the new page",
+      "pr576": "Untouched",
+      "retailers": "Automation, Review Queue, source approvals, identity mappings, offer publication and price history unchanged",
+      "other": "IndexNow, nutrition approval system, PhaseA/B unchanged"
+    },
+    "productionBusinessWrites": 0,
+    "outreachSent": 0,
+    "googleOrIndexNowSubmissions": 0,
+    "paidServices": 0,
+    "exactHeadCIAndRelease": "Final reviewed HEAD, exact-HEAD checks, squash/main SHA and automatic deployment receipts are recorded on PR598 after commit; no self-referential hash in this packet."
   }
 }
