@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "date": "2026-12-06",
-  "status": "DRAFT ONLY; NOT PUBLISHED",
+  "status": "LIVE VERIFIED — owner-approved PR599 release; original Sprint02 discovery retained",
   "baseMain": "36492fdce3408dc1c73094756c9c9704343d8a2d",
   "branch": "feat/organic-acquisition-sprint02-20261206",
   "authority": "Owner's Organic Traffic Acquisition Sprint 02: evidence plus one justified existing unprotected URL in one Draft PR; STOP before merge or deployment.",
@@ -817,15 +817,27 @@
     "confirmedAffiliateRevenue": "UNKNOWN"
   },
   "measurement": {
-    "publicationAt": null,
-    "status": "NOT STARTED; Draft only",
+    "publicationAt": "2026-12-06T12:30:01.664Z",
+    "status": "Publication started; first complete GSC reporting date7December2026. No settled post-release outcome yet.",
     "onSeparateReleaseApproval": "Record actual first public release timestamp T0, commit/deployment identity and live readback. Do not reset the PR597 or Experiment01 clock.",
     "gsc": "Exact canonical /protein-bars: page totals and separate query+page rows; query set compare protein bars, protein bar comparison, protein bars comparison, how do protein bar prices compare across the leading brands?; all-country and country=gbr as separately labelled reports; clicks/impressions/CTR/average position; dataState=final.",
     "windows": "First complete7 and28 reporting days after T0, only after final settlement, compared with equal pre-release complete windows. The current Nov7–Dec4 report is discovery, not automatically the eventual release baseline.",
     "ga4": "If authorised read access is available: exact landingPagePlusQueryString normalized to /protein-bars, Organic Search sessions and sessionSourceMedium. Count retailer_offer_click from the same landing sessions; deduplicate session/users as appropriate. Exclude known test/internal evidence using existing process; consent and cross-device loss stay explicit.",
     "googleAttribution": "Call a retailer click Google-attributed only with matching sessionSourceMedium=google / organic and page/session evidence. Aggregate Organic Search includes Bing and potentially other sources.",
     "funnel": "Existing view_category → select_category_decision_answer or product continuation → view_product → retailer_offer_click, with product_id/variant_id where exposed. Existing /go records alone do not prove the original organic landing page.",
-    "revenue": "Only confirmed affiliate-network transactions/commissions and verified attribution. Missing data is UNKNOWN, not £0; no guarantee or projection."
+    "revenue": "Only confirmed affiliate-network transactions/commissions and verified attribution. Missing data is UNKNOWN, not £0; no guarantee or projection.",
+    "firstCompleteGSCDate": "2026-12-07",
+    "firstSevenDayWindow": {
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "assess": "Only after GSC dataState=final"
+    },
+    "firstTwentyEightDayWindow": {
+      "start": "2026-12-07",
+      "end": "2027-01-03",
+      "assess": "Only after final settlement"
+    },
+    "ga4Timezone": "Use the configured GA4 property timezone when attributable access is available; do not infer source or revenue from an organic-channel aggregate."
   },
   "protected": [
     "SEO20 frozen",
@@ -849,7 +861,7 @@
     "qaMethod": "Paired local production builds from the same captured real source with a frozen eligibility clock and dummy Supabase credentials; GET-only fixture responses, all external DB access forbidden. Images/analytics/retailer GETs blocked in browser; lab metrics are not field CWV.",
     "ci": "Final exact-HEAD Quality Gate, Guardian and GitGuardian receipts are maintained on the Draft PR; no self-referential commit hash here.",
     "guardian": "PASS before/after checkpoints, quick/full and final evidence readback on6December2026; final exact-HEAD CI receipt on Draft PR",
-    "liveVerification": "NOT STARTED for this change; no release authorised",
+    "liveVerification": "PASS: current public exact-squash deployment,6 eligible products/20 confirmed links,4 safe unavailable rows,10 protected metadata controls and four public widths; final evidence-only closeout receipts on PR599.",
     "focused": {
       "tests": 76,
       "failed": 0,
@@ -1086,5 +1098,382 @@
     ],
     "readOnly": true,
     "privateQueryAndSourceSnapshotsNotCommitted": true
+  },
+  "publicationRelease": {
+    "status": "LIVE VERIFIED; final documentation-only exact-parent closeout receipts on PR599",
+    "authority": "Owner6December explicitly authorised exact56a25e46, ordinary squash, automatic main Production, independent live verification and necessary evidence-only closeout. No further feature or sprint.",
+    "reviewedHead": "56a25e460279151bd97d9223e7e2d3338b22e91b",
+    "squash": "e7dd2bf7ab260169fd71db73540b7d602cf30445",
+    "approvedTree": "5d1c600b2ee35c65458b89f259f2dae1dfc1918e",
+    "squashTree": "5d1c600b2ee35c65458b89f259f2dae1dfc1918e",
+    "mainBefore": "36492fdce3408dc1c73094756c9c9704343d8a2d",
+    "mergedAt": "2026-12-06T12:29:27Z",
+    "normalMerge": {
+      "squash": true,
+      "force": false,
+      "admin": false,
+      "bypass": false,
+      "branchProtectionObserved": "No legacy protection, active branch rules or rulesets. Ordinary server-enforced merge; controls unchanged."
+    },
+    "firstProduction": {
+      "id": "dpl_7ykox2KovkQkYGZFiGsDMCtvXQZG",
+      "readyAt": "2026-12-06T12:30:01.664Z",
+      "sha": "e7dd2bf7ab260169fd71db73540b7d602cf30445",
+      "source": "git",
+      "target": "production",
+      "project": {
+        "id": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c",
+        "name": "supplementscout",
+        "framework": "nextjs"
+      },
+      "aliases": [
+        "www.supplementscout.co.uk",
+        "supplementscout.vercel.app",
+        "supplementscout.co.uk"
+      ]
+    },
+    "firstConfirmedPublicReadbackAt": "2026-12-06T12:32:06.897Z",
+    "firstCompleteVerificationAt": "2026-12-06T12:33:36.965Z",
+    "currentExample": {
+      "productId": "271",
+      "path": "/product/grenade-carb-killa-protein-bar-60g",
+      "variantId": "1763",
+      "flavour": "Caramel Chaos",
+      "packCount": 1,
+      "offerId": "1769",
+      "price": 2.49,
+      "shipping": 3.99,
+      "delivered": 6.48,
+      "checkedAt": "2026-12-06T10:27:25.32+00:00",
+      "sourceAgeMs": 7395452,
+      "retailer": "Whey Okay",
+      "href": "/product/grenade-carb-killa-protein-bar-60g?variant=1763",
+      "qualifying": true,
+      "destination": {
+        "at": "2026-12-06T12:33:28.798Z",
+        "status": 200,
+        "canonical": "https://www.supplementscout.co.uk/product/grenade-carb-killa-protein-bar-60g",
+        "matchedVariantAndPrice": true
+      }
+    },
+    "currentData": {
+      "readAt": "2026-12-06T12:30:40.772Z",
+      "eligibleProducts": 6,
+      "offers": 42,
+      "namedRetailers": 5,
+      "visibleProductsIncludingUnavailable": 10,
+      "safeUnavailableProducts": 4,
+      "variantLinks": 20,
+      "method": "Bounded GET-only existing catalogue/offer/mapping read; no external price capture, source refresh or business-data write. Original archives and observations unchanged."
+    },
+    "publicQA": {
+      "http": 200,
+      "indexFollow": true,
+      "selfCanonical": true,
+      "parameterNoindex": true,
+      "sitemapOccurrences": 1,
+      "metadataAndSocialUnchanged": true,
+      "structuredDataUnchanged": true,
+      "canonicalProductSchemaURLs": true,
+      "allCardTextPricesOrderUnchanged": true,
+      "allSixDestinationVariantsPricesMatched": true,
+      "quickDecisionProductAndSave": true,
+      "productIdCompareContract": true,
+      "realSavedDataModified": false,
+      "trackedRetailerGETs": 0,
+      "images": {
+        "selectedAndAllSixQualifyingProductImages200": true,
+        "existingUnavailableCnpImage404": true,
+        "beforeAfterCnpSourceURLUnchanged": true,
+        "otherImages200": 9
+      },
+      "widths": [
+        {
+          "width": 1440,
+          "scrollWidth": 1425,
+          "lcpMs": 452,
+          "cls": 0.00031339196675900276,
+          "keyboard": {
+            "first": {
+              "text": "See product",
+              "href": "/product/grenade-carb-killa-protein-bar-60g?variant=1763",
+              "outline": "auto",
+              "height": 44
+            },
+            "compare": "/compare?left=271",
+            "save": "/product/grenade-carb-killa-protein-bar-60g?variant=1763#save-to-my-supplements"
+          },
+          "filters": "desktop sidebar",
+          "exceptions": [],
+          "http5xx": []
+        },
+        {
+          "width": 768,
+          "scrollWidth": 753,
+          "lcpMs": 324,
+          "cls": 0,
+          "keyboard": {
+            "first": {
+              "text": "See product",
+              "href": "/product/grenade-carb-killa-protein-bar-60g?variant=1763",
+              "outline": "auto",
+              "height": 44
+            },
+            "compare": "/compare?left=271",
+            "save": "/product/grenade-carb-killa-protein-bar-60g?variant=1763#save-to-my-supplements"
+          },
+          "filters": "native keyboard open/Escape PASS",
+          "exceptions": [],
+          "http5xx": []
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390,
+          "lcpMs": 220,
+          "cls": 0,
+          "keyboard": {
+            "first": {
+              "text": "See product",
+              "href": "/product/grenade-carb-killa-protein-bar-60g?variant=1763",
+              "outline": "auto",
+              "height": 44
+            },
+            "compare": "/compare?left=271",
+            "save": "/product/grenade-carb-killa-protein-bar-60g?variant=1763#save-to-my-supplements"
+          },
+          "filters": "native keyboard open/Escape PASS",
+          "exceptions": [],
+          "http5xx": []
+        },
+        {
+          "width": 320,
+          "scrollWidth": 320,
+          "lcpMs": 396,
+          "cls": 0,
+          "keyboard": {
+            "first": {
+              "text": "See product",
+              "href": "/product/grenade-carb-killa-protein-bar-60g?variant=1763",
+              "outline": "auto",
+              "height": 44
+            },
+            "compare": "/compare?left=271",
+            "save": "/product/grenade-carb-killa-protein-bar-60g?variant=1763#save-to-my-supplements"
+          },
+          "filters": "native keyboard open/Escape PASS",
+          "exceptions": [],
+          "http5xx": []
+        }
+      ],
+      "protectedMetadataRoutes": [
+        {
+          "path": "/whey-protein",
+          "status": 200,
+          "unchanged": true
+        },
+        {
+          "path": "/brands/per4m",
+          "status": 200,
+          "unchanged": true
+        },
+        {
+          "path": "/mass-gainer",
+          "status": 200,
+          "unchanged": true
+        },
+        {
+          "path": "/guides/uk-supplement-price-check-2026-12",
+          "status": 200,
+          "unchanged": true
+        },
+        {
+          "path": "/product/cnp-loaded-eaa-300g",
+          "status": 200,
+          "unchanged": true
+        },
+        {
+          "path": "/product/cnp-creatine-monohydrate-250g",
+          "status": 200,
+          "unchanged": true
+        },
+        {
+          "path": "/product/applied-nutrition-critical-mass-lean-mass-gainz-24kg",
+          "status": 200,
+          "unchanged": true
+        },
+        {
+          "path": "/product/applied-nutrition-bcaa-amino-hydrate-450g",
+          "status": 200,
+          "unchanged": true
+        },
+        {
+          "path": "/product/per4m-creatine-sherbet-310g",
+          "status": 200,
+          "unchanged": true
+        },
+        {
+          "path": "/product/gym-high-mass-gainer-2100g",
+          "status": 200,
+          "unchanged": true
+        }
+      ],
+      "runtimeErrorScan": "No error/fatal groups returned for this deployment in the scoped10minute Vercel log query; not complete production-wide observability."
+    },
+    "performance": {
+      "method": "Six warm unauthenticated public TTFB samples per build; unthrottled browser lab, not field CWV.",
+      "beforeMedianTTFBMs": 172.40239999999994,
+      "firstProductionMedianTTFBMs": 190.2254499999999,
+      "guardMs": 358.6035999999999,
+      "pass": true,
+      "htmlBytesBefore": 93937,
+      "htmlBytesAfter": 94457,
+      "jsBytes": 674080,
+      "cssBytes": 82734,
+      "clientJsAndCssUnchanged": true,
+      "localCategoryReads": "2 cold/0 warm from existing instrumented paired local build proof; source unchanged",
+      "productionDatabaseReadCount": "UNKNOWN; not measurable in production; no zero-read claim"
+    },
+    "validation": {
+      "focused": {
+        "tests": 76,
+        "pass": 76,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "quick": {
+        "tests": 1634,
+        "pass": 1631,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 3
+      },
+      "full": {
+        "tests": 4662,
+        "pass": 4659,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 3
+      },
+      "existingLintWarnings": 5,
+      "manifestFiles": 377,
+      "typeScript": "PASS",
+      "eslint": "PASS",
+      "build": "PASS",
+      "baselineControls": "PASS",
+      "guardian": "PASS",
+      "approvedPrCI": [
+        {
+          "name": "Quality Gate",
+          "id": 47646622832,
+          "status": "SUCCESS",
+          "head": "56a25e460279151bd97d9223e7e2d3338b22e91b"
+        },
+        {
+          "name": "Guardian",
+          "id": 47646622891,
+          "status": "SUCCESS",
+          "head": "56a25e460279151bd97d9223e7e2d3338b22e91b"
+        },
+        {
+          "name": "GitGuardian",
+          "status": "SUCCESS",
+          "head": "56a25e460279151bd97d9223e7e2d3338b22e91b"
+        }
+      ],
+      "squashMainCI": [
+        {
+          "conclusion": "success",
+          "headSha": "e7dd2bf7ab260169fd71db73540b7d602cf30445",
+          "status": "completed",
+          "url": "https://github.com/SupplementScout/supplementscout/actions/runs/47649540279",
+          "id": 47649540279
+        },
+        {
+          "conclusion": "success",
+          "headSha": "e7dd2bf7ab260169fd71db73540b7d602cf30445",
+          "status": "completed",
+          "url": "https://github.com/SupplementScout/supplementscout/actions/runs/47649540369",
+          "id": 47649540369
+        }
+      ],
+      "integration": "SKIPPED by existing selector; not executed"
+    },
+    "measurement": {
+      "t0": "2026-12-06T12:30:01.664Z",
+      "firstFullGSCDate": "2026-12-07",
+      "sevenDays": "7–13December2026",
+      "twentyEightDays": "7December2026–3January2027",
+      "baseline": "UK final7November–4December: /protein-bars35 impressions/0 clicks/position21.0; exact compare protein bars8/0/5.8. Pre-publication observations, not change outcomes.",
+      "policy": "Keep UK separate from global; exact page/query CTR and average position; attributable organic landing sessions/navigation/outbounds only when source/session evidence exists; confirmed affiliate revenue only. No lift claim; existing PR597 and Experiment01 clocks untouched."
+    },
+    "protectedSystems": "SEO20/SEO21–34/Experiment01 through29December/PR576/PR597/PR598/retailers/Gladiator/nutrition/Review Queue/IndexNow/PhaseA/B/Google/affiliate contracts unchanged",
+    "productionBusinessDataWrites": 0,
+    "outreachSent": 0,
+    "paidCredits": 0,
+    "newSourceRefreshes": 0,
+    "googleSubmissions": 0,
+    "limitations": [
+      "One pre-existing CNP ProDough image URL returns404 on an unavailable product card; identical before/after source and image code, outside this navigation-only release. All6 qualifying product images return200.",
+      "Field CWV, production-wide DB counts, post-release traffic/conversion/affiliate uplift remain unmeasured; no guarantee."
+    ],
+    "closeout": {
+      "scope": [
+        "docs/SupplementScout-Operating-Plan-2026-07-15.md",
+        "docs/SEO-Execution-Plan.md",
+        "docs/Agent-Operating-Model.md",
+        "docs/rollouts/organic-acquisition-sprint02-2026-12-06.json"
+      ],
+      "parent": "e7dd2bf7ab260169fd71db73540b7d602cf30445",
+      "ordinaryExactParentFastForwardOnly": true,
+      "newFunctionalChanges": false,
+      "newPR": false,
+      "finalHeadAndDeploymentReceipt": "PR599 final release receipt; a commit cannot contain its own final SHA.",
+      "localValidation": {
+        "quick": {
+          "tests": 1634,
+          "pass": 1631,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "full": {
+          "tests": 4662,
+          "pass": 4659,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "guardian": "PASS",
+        "typescript": "PASS",
+        "eslint": "PASS; five existing warnings",
+        "build": "PASS",
+        "baseline": "PASS",
+        "newFunctionalChanges": false
+      }
+    },
+    "evidence": {
+      "localDirectory": "tmp/organic-sprint02-20261206",
+      "publicHttpSHA256": "fbe4102e4900a333c32593f339e5478c7e1bf1fc981568721125b05cf739fac6",
+      "currentMatchSHA256": "7f3671fc9128b852caf8e36e2ff0bd0a44d22a0575066127a9437aeddee232a7",
+      "screenshots": [
+        {
+          "width": 1440,
+          "sha256": "2e08e722519e258d3376edcd81f3be7162bb996cb8b843d2aa55109348e93732"
+        },
+        {
+          "width": 768,
+          "sha256": "dd56262921699329326ee08a8d98f3bfd8368faa5cd2bb035a21413f3052ab14"
+        },
+        {
+          "width": 390,
+          "sha256": "1578cb5d3fe91fd660de84d16459b9d40b527aa990294c64dbddd2f236cba7ef"
+        },
+        {
+          "width": 320,
+          "sha256": "591b69313806331e907cff06b6c56a18de1136e69e5b19f06288af45010de423"
+        }
+      ]
+    }
   }
 }

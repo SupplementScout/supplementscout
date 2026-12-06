@@ -1,5 +1,33 @@
 # SupplementScout Operating Plan
 
+**6 December 2026 PR599 — owner-approved production release LIVE VERIFIED:**
+Exact reviewed56a25e46 was ordinarily squash merged ase7dd2bf7ab260169fd71db73540b7d602cf30445
+with approved-tree parity5d1c600b, no force/admin/protection bypass. Automatic Git/main
+Productiondpl_7ykox2KovkQkYGZFiGsDMCtvXQZG is READY at2026-12-06T12:30:01.664Z; public
+readback2026-12-06T12:32:06.897Z confirms exact deployment,HTTP200,index/follow,self-canonical,
+unchanged metadata/schema and one sitemap entry. All6 current price-bearing rows
+retain20 confirmed variant links;4 unavailable rows keep safe fallback. Grenade
+Caramel Chaos60g variant1763/product271/offer1769 genuinely qualifies at2026-12-06T12:30:40.772Z:
+GBP2.49+GBP3.99 delivery=GBP6.48, checked6December10:27:25UTC. No historical price
+was forced. Quick decision product/save, product-ID compare and four public widths
+with native keyboard/focus/filter/Escape pass; no retailer GET or real saved-data write.
+Prices/order/card text,JS674080B/CSS82734B and10 protected-route metadata checks
+remain unchanged. Public warm median172.40->190.23ms stays within358.60ms guard;
+lab observations are not field CWV; production-wide DB reads UNKNOWN. One unchanged
+CNP unavailable-card image404 is retained as a pre-existing limitation. Fresh focused76,
+quick1631/full4659,TypeScript/ESLint/build/baseline/Guardian PASS;3 prior skips/5 warnings.
+Approved PR CI/GitGuardian and exact-squash main CI pass. Only necessary existing
+evidence/checkpoints are updated after positive live verification; exact-parent
+closeout CI/deployment consistency receipts are on PR599. This owner release decision
+supersedes the prior Draft-only limit for599 only. SEO20/SEO21–34/Experiment01 through
+29December,PR576/597/598 and retailer/Gladiator/nutrition/Review Queue/IndexNow/PhaseA/B
+remain protected. No business-data write,source refresh,Google submission,schedule,
+new feature,outreach or paid credit. T0=2026-12-06T12:30:01.664Z; first complete GSC
+windows7–13December and7December–3January, assessed only after final settlement.
+UK baseline35 impressions/0 clicks/21.0 and exact compare protein bars8/0/5.8 are
+pre-release, not growth results. Close this evidence-only release and STOP.
+
+
 **6 December 2026 Organic Traffic Acquisition Sprint 02 — owner-approved Draft only:**
 The owner's new bounded acquisition request supersedes the prior STOP only for
 read-only evidence and one justified Draft change on existing /protein-bars.
