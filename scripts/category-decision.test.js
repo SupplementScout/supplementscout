@@ -162,6 +162,9 @@ test("only approved route families enable a verified value basis", () => {
     if (route === "mass-gainer") {
       assert.match(source, /categoryDecisionCandidates\(result\.rows\.map\(/);
       assert.match(source, /comparisonProductHref\(row\.productUrl, confirmedMassGainerVariantId\(row\)\)/);
+    } else if (route === "protein-bars") {
+      assert.match(source, /categoryDecisionCandidates\(result\.rows\.map\(/);
+      assert.match(source, /comparisonProductHref\(row\.productUrl, confirmedComparisonVariantId\(row\)\)/);
     } else {
       assert.match(source, /categoryDecisionCandidates\(result\.rows\)/);
     }

@@ -20,6 +20,7 @@ function compileModule(filename, mocks = {}) {
     if (request.endsWith("/indexabilityLifecycle")) return compileModule(path.join(process.cwd(), "app/lib/indexabilityLifecycle.ts"));
     if (request.endsWith("/lifecycleDataCache")) return { createLifecycleDataLoader: (_path, _version, load) => load };
     if (request.endsWith("/categoryControls")) return compileModule(path.join(process.cwd(), "app/lib/categoryControls.ts"));
+    if (request.endsWith("/comparisonProductLinks")) return compileModule(path.join(process.cwd(), "app/lib/comparisonProductLinks.ts"));
     if (request.endsWith("/nutritionMetrics")) return compileModule(path.join(process.cwd(), "app/lib/nutritionMetrics.ts"));
     if (request.endsWith("/CategoryComparisonControls")) return () => null;
     return originalLoad.call(this, request, parent, isMain);
@@ -54,6 +55,68 @@ function loadComparison(rows = []) {
 }
 
 const FIXTURE_NOW = new Date("2026-08-23T12:00:00.000Z");
+
+function loadContinuationPage(result) {
+  let answers = [];
+  let reads = 0;
+  const page = compileModule(path.join(process.cwd(), "app/protein-bars/page.tsx"), {
+    next: {},
+    "next/link": { __esModule: true, default: ({ href, children }) => React.createElement("a", { href }, children) },
+    "../components/ComparisonProductVisuals": require("./test-helpers/comparison-product-visuals"),
+    "../components/CategoryViewAnalytics": { __esModule: true, default: () => null },
+    "../components/CategoryDecisionPanel": { __esModule: true, default: (props) => { answers = props.answers; return null; } },
+    "../components/ComparisonTransparencyLinks": { __esModule: true, default: () => null },
+    "../lib/pricing": pricing,
+    "../lib/categoryDecision": categoryDecision,
+    "../lib/proteinBarsComparison": { getProteinBarsComparison: async () => { reads += 1; return result; } },
+  });
+  return { page, answers: () => answers, reads: () => reads };
+}
+
+test("bar card and Quick decision retain the price-bearing flavour and pack without mutating cached rows", async () => {
+  const result = { ...loadComparison().normalizeProteinBarsComparison([
+    rawProduct(1, "Example Protein Bars Box", [rawOffer(10, 1, 12, {
+      product_variant: variant(101, 12, { product_id: 1, flavour_label: "Caramel" }),
+    })]),
+  ], { now: FIXTURE_NOW }), error: false };
+  const original = JSON.stringify(result);
+  const loaded = loadContinuationPage(result);
+  const html = renderToStaticMarkup(React.createElement(loaded.page.ProteinBarsPageContent, { result }));
+  const hrefs = [...html.matchAll(/href="(\/product\/product-1[^"]*)"/g)].map((match) => match[1]);
+  assert.deepEqual(hrefs, Array(3).fill("/product/product-1?variant=101"), "thumbnail, name and CTA retain one exact variant");
+  assert.equal(loaded.answers()[0].productUrl, "/product/product-1?variant=101", "See product and Save product share this URL through the existing decision panel");
+  assert.equal(loaded.answers()[0].id, "1", "Add to comparison retains its product-ID contract");
+  assert.equal(JSON.stringify(result), original);
+  assert.equal(loaded.reads(), 0, "link rendering adds no data read");
+  assert.equal(loaded.page.buildProteinBarsStructuredData(result.rows)["@graph"][1].itemListElement[0].url,
+    "https://www.supplementscout.co.uk/product/product-1");
+  assert.equal((await loaded.page.generateMetadata()).alternates.canonical, "/protein-bars");
+});
+
+test("bar continuation fails closed for foreign, inactive, malformed, unresolved, stale and wrong-pack offers", () => {
+  const valid = variant(101, 12, { product_id: 1 });
+  for (const overrides of [
+    { product_variant: null },
+    { product_variant: { ...valid, product_id: 2 } },
+    { product_variant: { ...valid, is_active: false } },
+    { product_variant: { ...valid, id: "bad" } },
+    { product_variant: { ...valid, id: undefined } },
+    { product_variant: { ...valid, pack_count: 1 } },
+    { variant_resolution: "unresolved" },
+    { variant_resolution: "legacy" },
+    { in_stock: false },
+    { last_checked_at: "2026-08-22T11:59:59.000Z" },
+  ]) {
+    const result = { ...loadComparison().normalizeProteinBarsComparison([
+      rawProduct(1, "Example Protein Bars Box", [rawOffer(10, 1, 12, { product_variant: valid, ...overrides })]),
+    ], { now: FIXTURE_NOW }), error: false };
+    const loaded = loadContinuationPage(result);
+    const html = renderToStaticMarkup(React.createElement(loaded.page.ProteinBarsPageContent, { result }));
+    assert.doesNotMatch(html, /\?variant=/);
+    assert.ok(loaded.answers().every((answer) => !answer.productUrl.includes("?variant=")));
+  }
+});
+
 function variant(id, packCount, overrides = {}) {
   return { id, size_value: 60, size_unit: "g", pack_count: packCount, product_format: "snack", is_active: true, is_default: false, ...overrides };
 }

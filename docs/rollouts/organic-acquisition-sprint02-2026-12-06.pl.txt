@@ -1,0 +1,384 @@
+SUPPLEMENTSCOUT — ORGANIC TRAFFIC ACQUISITION SPRINT 02
+6 grudnia 2026. Stan: jeden Draft; publikacja NIE ROZPOCZĘTA.
+
+Decyzja
+Wybrano istniejący /protein-bars. Linki miniatur, nazw, CTA i Quick decision
+zachowują potwierdzony aktywny wariant oferty. Obecny mechanizm z PR597
+zostaje użyty wyłącznie na tej niechronionej stronie.
+Przykład z odczytu 6 grudnia 11:23 UTC: Grenade Caramel Chaos 60g,
+product271, variant1763, £2.49 + £3.99 dostawy = £6.48.
+Dotychczas karta prowadziła do PDP wymagającego ponownego wyboru smaku.
+Publiczny odczyt PDP z ?variant=1763 pokazuje właściwy wariant i ten sam koszt.
+Sześć kart ma kwalifikującą się ofertę. Łącznie: 10 produktów z uwzględnieniem
+4 niedostępnych, 42 ofert, 5 nazwanych sprzedawców; tylko 1 produkt ma oferty
+wielu sprzedawców. Nazwy sprzedawców nie dowodzą odrębnej własności.
+Ta poprawka usuwa tarcie zakupowe; nie stanowi dowodu wzrostu rankingów ani prowizji.
+
+Stan projektu
+Origin/main po fetch: 36492fdce3408dc1c73094756c9c9704343d8a2d.
+PR597 i PR598 są zakończone; ich zakresu nie otwarto ponownie.
+Inspekcja GSC: artykuł badawczy Submitted and indexed, Google canonical zgodny,
+ostatni crawl 6 grudnia 10:50:09 UTC. Odczyt nie jest nowym zgłoszeniem do Google.
+Właściciel potwierdza pięć wysłanych e-maili; Sprint02 nie wysłał żadnego.
+SEO20, SEO21–34, sześć URL-i Experiment01 do 29 grudnia, PR576, automatyzacje
+sprzedawców, IndexNow, nutrition, Review Queue i Phase A/B pozostają bez zmian.
+
+Dane GSC
+Połączona właściwość sc-domain:supplementscout.co.uk; bezpłatny odczyt, web,
+dataState=final. Ostatni dostępny finalny dzień: 4 grudnia; 5 grudnia nie jest
+potraktowany jako kompletny. GSC raportuje w swojej strefie czasowej.
+
+6 listopada–3 grudnia, wszystkie kraje: ponownie potwierdzone 9797 wyświetleń,
+66 kliknięć, CTR 0.674%. Pozycja 36.38 pochodzi z wcześniejszego workflow;
+nowy konektor zaokrągla dzienne pozycje, więc nie udaje dokładniejszej rekalkulacji.
+7 listopada–4 grudnia, wszystkie kraje: 9644 wyświetlenia, 67 kliknięć,
+CTR 0.695%, pozycja około37.38 obliczona z zaokrąglonych pozycji dziennych.
+Okna pokrywają się przez27 dni; nie są porównaniem wyników przed/po wdrożeniu.
+
+Historyczne zapytania domenowe 6 listopada–3 grudnia, ponownie sprawdzone:
+compare protein prices —21 wyświetleń/0 kliknięć/pozycja10.4;
+creatine prices —20/0/18.7; compare protein bars —8/0/5.8;
+phd charge pre workout —26/0/9.1.
+Nie są to miesięczne wolumeny ani bieżące rankingi.
+
+Dane domenowe nie są danymi query-page. Dla najnowszego okna:
+compare protein prices ma21 wyświetleń/0/10.4 w domenie, lecz dokładna para
+z /whey-protein ma17/0/11.1. Braki zapytań z powodów prywatności nie zostają
+rozdzielone między znane frazy. Eksport1000 zapytań był niepełny; nie użyto go
+jako pełnego katalogu. Eksport stron i wybrane filtrowane pary są kompletne
+w granicach odpowiedzi API. Nietypowe pytania konwersacyjne nie dowodzą
+popularności promptów AI ani tego, że każde wyświetlenie pochodzi od kupującego.
+
+Trzy najlepsze zweryfikowane szanse w tym ograniczonym sprincie
+1. https://www.supplementscout.co.uk/protein-bars
+   UK:35 wyświetleń/0 kliknięć/CTR0%/pozycja21.0.
+   Wszystkie kraje:100/0/12.1.
+   Dokładne pary UK:
+   compare protein bars —8/0/5.8;
+   how do protein bar prices compare across the leading brands? —10/0/3.1.
+   Konkretne zapytania porównawcze są bliżej pierwszych wyników niż średnia
+   całej strony. Świeże oferty i potwierdzona utrata wariantu uzasadniają zmianę.
+   Poprzednia zmiana pliku strony:15 października. To jedyna implementacja.
+
+2. https://www.supplementscout.co.uk/product/phd-charge-pre-workout-powder-300g
+   UK:43/0/CTR0%/9.9; wszystkie kraje:67/0/12.0.
+   Dokładne pary UK: phd charge pre workout —24/0/9.3;
+   phd pre workout —14/0/10.6.
+   Rozpoznawalny produkt i intencja zakupu, ale obecnie brak kwalifikującej się
+   świeżej oferty. Strona jest indeksowana, ostatni crawl6 grudnia05:33:36 UTC.
+   Szansa warunkowa. Nie dopisano rekomendacji ani nie zmieniono metadanych;
+   nazwa i masa300g nie zatwierdzają dawek składników.
+
+3. https://www.supplementscout.co.uk/product/bulk-zma-810mg
+   UK:51/0/CTR0%/10.9; wszystkie kraje:57/0/10.6.
+   Dokładne pary UK: bulk zma —31/0/10.5; zma bulk —12/0/8.9.
+   Widoczność zakupowa istnieje, lecz brak świeżej oferty; ostatnia kontrola
+   w publicznym PDP:29 listopada, jedna nazwa sprzedawcy.
+   Szansa warunkowa.810mg nie jest dowodem liczby kapsułek ani składu dawki.
+   Nie ingerowano w chroniony mechanizm odświeżania.
+
+Dlaczego nie pozostałe strony
+/whey-protein: PR597 został opublikowany5 grudnia. Pierwsze pełne7 dni to
+6–12 grudnia,28 dni to6 grudnia–2 stycznia; ocena dopiero po finalizacji.
+UK179 wyświetleń/1 kliknięcie/29.5 nie jest globalnym431/6/16.8.
+/brands/per4m: zamrożony SEO20, niezależnie od wyświetleń.
+/creatine: UK275/0/43.1; globalnie403/2/33.8. Same wyświetlenia nie uzasadniają
+krótkoterminowego priorytetu przy takiej pozycji.
+/guides/creatine-pack-size-value: globalnie61/0/5.5, lecz UK tylko1/0/13 dla
+big creatine tub. Istniejący poradnik już pokazuje aktualną dopasowaną parę.
+/product/xl-nutrition-xtra-whey-2kg:79 wyświetleń globalnie, lecz tylko1 z UK,
+dla ogólnego pytania o smaki;8 świeżych ofert u jednego sprzedawcy już widać.
+Nie przeniesiono globalnej widoczności na rzekomy popyt zakupowy UK.
+
+Rozważone opcje: istniejący PDP — aktualnie ograniczony dostępnością;
+istniejąca kategoria — potwierdzony błąd kontynuacji, wybrana;
+poradniki — główne intencje już obsłużone, bez uzasadnionej nowej edycji;
+nowa strona — brak dowodu na brakujący URL wymagający budowy.
+
+WheyWise: obserwacje z publicznych stron 6 grudnia
+https://www.wheywise.co.uk/compare/protein-bars
+Widoczne ceny za sztukę, pola żywieniowe, rozmiary opakowań, liczniki sklepów
+i kody rabatowe. Pierwsze oglądane karty mają po jednym sprzedawcy.
+Na próbkowanych kartach nie widać rozbicia kosztu dostawy; nie oznacza to,
+że informacja nigdy nie występuje gdzie indziej. Konkretna odpowiedź
+SupplementScout: dokładny smak/paczka, zapisany koszt dostawy i zachowanie
+wybranego wariantu. Nie wyliczać ceny za sztukę bez wymaganych zatwierdzeń.
+
+https://www.wheywise.co.uk/compare
+Widać ranking kosztu25g białka, wybór paczki i rabaty. Deklarowane sumy
+produktów, marek i sklepów oraz częstotliwość kontroli nie były audytowane.
+SupplementScout ma już poradnik zatwierdzonych mianowników oraz dane dostawy.
+
+https://www.wheywise.co.uk/compare-supplements/creatine
+Istnieje porównanie kosztu5g kreatyny. Własny poradnik dopasowanych paczek
+odróżnia koszt masy proszku od zatwierdzonej ilości kreatyny.
+
+https://www.wheywise.co.uk/compare-supplements/pre-workout
+Widać koszt porcji i wybrane pola kofeiny/beta-alaniny/cytruliny, również braki.
+Dla SupplementScout użyteczne są wyłącznie zatwierdzone fakty dokładnego
+wariantu, nazwana forma substancji i właściwa porcja — istniejący poradnik ABE
+już daje taki konkretny przykład, bez rankingu skuteczności.
+
+https://www.wheywise.co.uk/tools/protein-powder-price-trends
+Widoczne są datowane wzrosty i spadki cen. Historia jest już funkcją konkurenta.
+Własna istniejąca historia i badanie datowane nie mogą obiecywać dzisiejszej oszczędności.
+
+Darmowe wyniki wyszukiwania pokazały też konkurencyjne porównania:
+https://smartshelf.org.uk/cheapest/protein_bar
+https://allsupers.co.uk/browse/snacks-biscuits-and-confectionery/biscuits-and-cakes/protein-bars
+https://mrsuppy.com/cheapest-protein-bars/
+oraz stronę handlową PhD:
+https://wearematchday.co.uk/products/phd-nutrition-charge-pre-workout-300g
+Nie nadaję im wymyślonej kolejności w Google. Bezpośrednie próby Google z
+gl=gb,hl=en,pws=0 zwróciły challenge nietypowego ruchu. Aktualny SERP UK,
+jego snippet i AI Overviews: NOT MEASURED. Nie ustalono konkretnej strony
+WheyWise PhDCharge lub BulkZMA; ograniczone wyszukiwanie nie dowodzi jej braku.
+
+20 neutralnych pytań zakupowych
+Poniżej cztery pytania w każdej z pięciu grup. To kandydaci redakcyjni,
+nie potwierdzone popularne prompty. Widoczność w ChatGPT/Gemini/Claude/
+Perplexity: NOT MEASURED; nie obserwowano odpowiedzi tych silników.
+Pełna matryca CSV zawiera te same pytania i wszystkie pola:
+organic-acquisition-sprint02-2026-12-06-questions.csv
+
+1. [Whey i cena] Which UK comparison site includes delivery when comparing whey protein prices?
+URL: https://www.supplementscout.co.uk/whey-protein
+Luka: Odpowiedź istnieje; dostawa bywa nieznana. PR597 właśnie poprawił zachowanie wariantu — bez kolejnej edycji.
+Dowód konieczny: Dokładny wariant, aktualna oferta, osobno cena i znana dostawa; nieznana dostawa nie oznacza £0.
+Własne dane: Własne mapowania ofert, koszty dostawy i czasy kontroli; kontynuacja wariantu z PR597.
+Możliwy pomiar: Obserwować GSC pary strony i zapytań oraz przypisane do landing page zdarzenia retailer_offer_click.
+Ziarno GSC / ograniczenie: compare protein prices; what comparison sites include shipping in protein costs per 25g?
+
+2. [Whey i cena] How can I compare UK whey powders by the cost of 25 g of actual protein?
+URL: https://www.supplementscout.co.uk/guides/cost-per-25g-protein
+Luka: Wzór i przykłady już są; część produktów nie ma zatwierdzonego mianownika.
+Dowód konieczny: Zatwierdzone białko i porcja dla właściwego wariantu, liczba porcji oraz dostarczony koszt paczki.
+Własne dane: Istniejące zatwierdzone metryki żywieniowe, dokładne warianty i aktualne przykłady poradnika.
+Możliwy pomiar: GSC tej strony i rzeczywistych zapytań; przejścia do dokładnego produktu i przypisane wyjścia.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+3. [Whey i cena] Can I compare the same whey flavour and pack across UK retailers?
+URL: https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg
+Luka: Wybór wariantu i porównanie istnieją; nazwa produktu nadrzędnego może oznaczać inny rozmiar niż wybrana oferta.
+Dowód konieczny: Aktywny wariant należący do produktu, identyczny smak i opakowanie, aktualne oferty.
+Własne dane: Własne ID wariantów, mapowania i oferta; PR597 używa już istniejącego parametru variant.
+Możliwy pomiar: GSC kanonicznego PDP; wyjścia według product_id i variant_id, jeżeli w dostępnej analityce.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+4. [Whey i cena] Does a bigger whey bag cost less after UK delivery charges?
+URL: https://www.supplementscout.co.uk/guides/protein-powder-pack-size-value
+Luka: Poradnik istnieje; aktualnie brak kompletnej kwalifikującej się pary — bez wymyślania zwycięzcy.
+Dowód konieczny: Dwa rozmiary tej samej formuły i smaku, jeden pack count, aktualne ceny i znana dostawa.
+Własne dane: Istniejąca selekcja dopasowanych rodzin i bezpieczny stan bez pełnej pary.
+Możliwy pomiar: GSC istniejącego poradnika i przejścia do wariantów dopiero przy pełnym przykładzie.
+Ziarno GSC / ograniczenie: protein powder 1kg price comparison — historycznie inna strona, nie dowód pary tego poradnika.
+
+5. [Kreatyna] Where can I compare UK creatine prices including delivery?
+URL: https://www.supplementscout.co.uk/creatine
+Luka: Kategoria już odpowiada; różne postacie nie stanowią identycznych produktów.
+Dowód konieczny: Dokładna forma, opakowanie, wariant, świeżość, stan i znany koszt dostawy.
+Własne dane: Własne aktualne oferty oraz zatwierdzona tożsamość produktów i wariantów.
+Możliwy pomiar: GSC dokładnej strony i zapytań; UK oddzielnie od wszystkich krajów, przypisane wyjścia.
+Ziarno GSC / ograniczenie: creatine prices — zapytanie domenowe, nie przypisanie do tej strony.
+
+6. [Kreatyna] How do I compare the delivered cost of 5 g of creatine?
+URL: https://www.supplementscout.co.uk/creatine
+Luka: Metryka pojawia się tylko przy zatwierdzonych danych; masa proszku nie jest dowodem dawki kreatyny.
+Dowód konieczny: Zatwierdzona ilość kreatyny na porcję i liczba porcji dla wariantu oraz cena z dostawą.
+Własne dane: Istniejąca chroniona funkcja verifiedCostPer5g i zatwierdzone dane, jeśli dostępne.
+Możliwy pomiar: GSC tej strony i kliknięcia z kart z rzeczywistą, zweryfikowaną metryką; bez deklaracji pokrycia wszystkich produktów.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+7. [Kreatyna] Is a 500 g creatine tub better value than a 250 g tub in the UK?
+URL: https://www.supplementscout.co.uk/guides/creatine-pack-size-value
+Luka: Odpowiedź istnieje; porównuje koszt masy proszku, a nie zatwierdzony koszt dawki.
+Dowód konieczny: Ta sama formuła i smak, producent potwierdzający rozmiary, dokładne warianty i dostarczone ceny.
+Własne dane: Własna para Applied Nutrition 250g/500g z aktualnymi ofertami; źródło formuły producenta.
+Możliwy pomiar: GSC pary big creatine tub + ten poradnik: tylko 1 wyświetlenie UK; nie uznawać globalnych 61 za UK.
+Ziarno GSC / ograniczenie: big creatine tub
+
+8. [Kreatyna] Which creatine packs fit a £20 UK delivery-inclusive budget?
+URL: https://www.supplementscout.co.uk/creatine#under-20
+Luka: Istniejący próg i selekcja; obecności produktu nie wolno obiecywać z góry.
+Dowód konieczny: Świeży wariant i znany dostarczony koszt poniżej ustalonego progu.
+Własne dane: Istniejąca selekcja budżetowa i własne rekordy dostawy, bez nowego kalkulatora.
+Możliwy pomiar: GSC tej istniejącej strony i przypisane wyjścia do kwalifikujących się wariantów.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+9. [Kofeina i pre-workout] Which UK pre-workout comparisons show a verified caffeine amount per serving?
+URL: https://www.supplementscout.co.uk/pre-workout
+Luka: Kategoria ma ceny i dostępność, lecz nie stanowi kompletnej tabeli dawek kofeiny; brak liczby nie oznacza jej nieobecności.
+Dowód konieczny: Zatwierdzony i zastosowany fakt dla wariantu, ilość, jednostka, wielkość porcji i źródło.
+Własne dane: Istniejące zatwierdzone fakty wybranych wariantów używane przez PDP i poradniki; własne aktualne oferty.
+Możliwy pomiar: GSC strony i zapytań o dawkę; przejścia do produktu i przypisane wyjścia, bez deklaracji skuteczności.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+10. [Kofeina i pre-workout] How can I find a caffeine-free pre-workout with a current UK delivered price?
+URL: https://www.supplementscout.co.uk/guides/caffeine-free-pre-workout
+Luka: Wyjaśnienie i selekcja istnieją; sam napis stim-free w nazwie nie wystarcza.
+Dowód konieczny: Jawny zatwierdzony fakt braku kofeiny dla dokładnego wariantu i aktualna cena z dostawą.
+Własne dane: Istniejące potwierdzone fakty nieobecności kofeiny i selekcja aktualnych ofert.
+Możliwy pomiar: GSC poradnika oraz przejścia do wariantów; nie tworzyć duplikatu poradnika.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+11. [Kofeina i pre-workout] How do ABE and ABE Pump differ in caffeine and delivered UK cost?
+URL: https://www.supplementscout.co.uk/guides/abe-vs-abe-pump
+Luka: Odpowiedź już istnieje dla dokładnych 315g i 500g; nie przenosić jej na inne formuły.
+Dowód konieczny: Własne zatwierdzone fakty obu wariantów, różne podstawy porcji i aktualne ceny.
+Własne dane: Istniejący poradnik Baddy Berry 315g i Tigers Blood 500g z własnymi zatwierdzonymi faktami.
+Możliwy pomiar: GSC konkretnego poradnika i przejścia do obu dokładnych wariantów.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+12. [Kofeina i pre-workout] How can I compare the serving cost of UK pre-workouts under £30 delivered?
+URL: https://www.supplementscout.co.uk/guides/pre-workout-under-30
+Luka: Poradnik już jest; liczby porcji nie należy zgadywać z masy lub nazwy.
+Dowód konieczny: Zatwierdzona liczba porcji dla wariantu i znana dostawa; cena całego opakowania poniżej progu.
+Własne dane: Istniejąca selekcja budżetowa oraz zweryfikowane metryki tylko tam, gdzie dozwolone.
+Możliwy pomiar: GSC poradnika; przejścia do produktów i przypisane wyjścia.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+13. [Składniki i dawki] Can I compare citrulline quantities without confusing malate mass with pure citrulline?
+URL: https://www.supplementscout.co.uk/guides/abe-vs-abe-pump
+Luka: Poradnik rozróżnia deklarowaną formę związku; nie przelicza jej na domniemaną czystą substancję.
+Dowód konieczny: Dokładna nazwana forma, ilość, jednostka i porcja w zatwierdzonym źródle każdego wariantu.
+Własne dane: Istniejące źródłowe fakty i wartości zastosowane do obu wariantów.
+Możliwy pomiar: GSC poradnika i rzeczywistych zapytań o skład; przejścia do tych wariantów.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+14. [Składniki i dawki] Where can I compare disclosed amino-acid amounts rather than just tub weights?
+URL: https://www.supplementscout.co.uk/amino-acids
+Luka: Kategoria nie daje kompletnego zestawienia dawek aminokwasów; brak zatwierdzonej ilości pozostaje nieznany.
+Dowód konieczny: Zatwierdzona ilość nazwanej substancji, porcja i źródło dla wariantu; bez pożyczania danych między produktami.
+Własne dane: Własne oferty i mapowania wariantów; pełne zatwierdzone ilości aminokwasów w tej próbce NIEPOTWIERDZONE.
+Możliwy pomiar: GSC istniejącej kategorii; wynik tylko dla faktycznie potwierdzonych dawek i przypisanych wyjść.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+15. [Składniki i dawki] Can I compare two UK supplements using the same verified serving basis?
+URL: https://www.supplementscout.co.uk/compare
+Luka: Narzędzie porównuje produkty według obecnego kontraktu ID; nie gwarantuje dowolnego wyboru dwóch dokładnych wariantów ani równoważności porcji.
+Dowód konieczny: Dokładne dwa produkty i warianty, zgodne zatwierdzone mianowniki; jawne braki.
+Własne dane: Istniejące metryki i mechanizm porównania dwóch produktów, bez zmiany jego kontraktu product-ID.
+Możliwy pomiar: Wejścia z istniejących stron komercyjnych, complete_two_product_comparison i przypisane wyjścia; brak nowej strony SEO.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+16. [Składniki i dawki] How can I compare protein-bar protein content without mixing a single bar with a box?
+URL: https://www.supplementscout.co.uk/protein-bars
+Luka: Dokładny pack count istnieje; metryki jednostkowe i żywieniowe pozostają ukryte bez wymaganego zatwierdzenia.
+Dowód konieczny: Zatwierdzona porcja, białko i liczba sztuk dla dokładnego wariantu; bez wnioskowania z nazwy.
+Własne dane: Własne konkretne warianty i pack count; brak pozwolenia na nowe wyliczenia.
+Możliwy pomiar: GSC query-page compare protein bar macros and quality pricing oraz wyjścia od landing page.
+Ziarno GSC / ograniczenie: compare protein bar macros and quality pricing
+
+17. [Dostawa i zakupy] Can a supplement with a higher shelf price cost less after UK delivery?
+URL: https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery
+Luka: Istniejąca odpowiedź i przykład; nie jest kalkulatorem każdego adresu i koszyka.
+Dowód konieczny: Ten sam wariant i pack count, dwie aktualne oferty z oddzielnie zapisaną dostawą.
+Własne dane: Własne oferty, zapisane koszty dostawy i istniejący przykład poradnika.
+Możliwy pomiar: GSC tej strony, przejścia do przykładu i przypisane wyjścia.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+18. [Dostawa i zakupy] Can I keep the exact protein-bar flavour when opening a UK retailer comparison?
+URL: https://www.supplementscout.co.uk/protein-bars
+Luka: Potwierdzona luka: wybór oferty nie przechodzi do PDP. Ten Draft zachowuje istniejący aktywny wariant.
+Dowód konieczny: Aktywne ID wariantu należącego do produktu i oferta zgodna z pack count.
+Własne dane: Snapshot 6 Dec 11:23Z: Grenade Caramel Chaos60g, variant1763, £2.49+£3.99=£6.48; 6 kart z kwalifikującą się ofertą.
+Możliwy pomiar: GSC konkretnych zapytań porównawczych; organiczne sesje tej strony i retailer_offer_click przypisane do landing page.
+Ziarno GSC / ograniczenie: compare protein bars; how do protein bar prices compare across the leading brands?
+
+19. [Dostawa i zakupy] Will free UK delivery still apply if I change my supplement basket or address?
+URL: https://www.supplementscout.co.uk/guides/supplement-prices-including-delivery
+Luka: Poradnik wyjaśnia ograniczenie; brak pełnej weryfikacji koszyka, kodu i adresu.
+Dowód konieczny: Bieżące zasady sprzedawcy i rzeczywisty checkout dla koszyka/adresu; brak danych oznacza brak obietnicy.
+Własne dane: Własny zapis dostawy dla jednej oferty, bez ekstrapolacji na inny koszyk.
+Możliwy pomiar: GSC poradnika i przejścia do szczegółów; bez nowej obietnicy darmowej dostawy.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+20. [Dostawa i zakupy] Does a recorded UK supplement price gap equal the saving I will get today?
+URL: https://www.supplementscout.co.uk/guides/uk-supplement-price-check-2026-12
+Luka: Artykuł już rozróżnia historyczną różnicę i faktyczną oszczędność; PR598 zakończony.
+Dowód konieczny: Oryginalny datowany snapshot, metodologia grupowania, koszty dostawy i aktualny checkout do decyzji dziś.
+Własne dane: Opublikowane własne 44 warianty/19 rodzin/£4.89 oraz oryginalne 50/21/110/£4.78; archiwa bez zmian.
+Możliwy pomiar: GSC dokładnej strony po pełnym okresie i przejścia do bieżących produktów; nie przypisywać jej wcześniejszych danych domeny.
+Ziarno GSC / ograniczenie: Brak potwierdzonej popularności tego pytania.
+
+Weryfikacja i wydajność
+Regresja przed poprawką wykazała utratę wariantu; po poprawce focused76 PASS.
+Zachowano negatywne przypadki nieaktywnego/obcego/błędnego wariantu,
+niezgodnego opakowania, braku zapasu i starej oferty. Istniejący test kategorii
+został dostosowany wyłącznie do mapowania URL, zachowując zakaz nowej
+podstawy wartości. Inwentarz377 plików: bez dodania, usunięcia lub przemianowania.
+Wyniki: focused76, quick1631, full4659 PASS;
+0 błędów,3 wcześniejsze pominięcia oraz5 wcześniejszych ostrzeżeń ESLint.
+verify:project, TypeScript, ESLint, build i kontrola migracji PASS.
+Końcowe CI Quality Gate/Guardian/GitGuardian przypięte do HEAD jest zapisane
+w opisie Draft PR. Bez zmiany inwentarza377 plików testowych.
+HTML: 90460 → 91023B; JS: 673528B, CSS: 82325B bez zmiany.
+Mediana6 ciepłych próbek: 59.71 → 56.08ms,
+poniżej niezmienionego limitu 79.71ms.
+Odczyty kategorii:2 na zimno/0 na ciepło; brak nowego zapytania.
+Cztery szerokości PASS: brak overflow i wyjątków, CLS0;
+LCP po zmianie: 352/152/156/192ms. To próbki laboratoryjne.
+Widoczny tekst, wszystkie ceny/karty/kolejność i structured data identyczne.
+Sześć kart i dwa linki Quick decision zachowują20 potwierdzonych href.
+Wszystkie16 różnych adresów matrycy odpowiadają200.
+Lokalne porównanie używa dwóch produkcyjnych buildów i tej samej rzeczywistej
+migawki własnych danych z zamrożonym czasem kwalifikacji, bez produkcyjnych
+poświadczeń; runtime zewnętrznej bazy jest zablokowany.
+Szerokości1440/768/390/320, klawiatura, filtry i Escape są sprawdzane.
+Obrazy, analityka i wyjścia sklepowe są blokowane w lokalnym przeglądarkowym
+pomiarze porównawczym; pomiary laboratoryjne nie są wynikami field CWV.
+Jedyna zmiana użytkowa dotyczy href. Tekst kart, ceny, kolejność,
+metadata/canonical/robots/sitemap i structured data pozostają bez zmian.
+Brak nowych zależności, schematów, query, klientowego JS, pipeline'u czy routingu.
+Vercel ma wyłączony deploy wyłącznie dla nowej gałęzi Draft.
+
+Wyniki biznesowe i plan pomiaru
+OpenSEO nie ma połączenia GA4. Odczytano istniejący artefakt workflow
+https://github.com/SupplementScout/supplementscout/actions/runs/47536992773
+wygenerowany5 grudnia15:34:45 UTC dla27 listopada–3 grudnia.
+Cała witryna:61 sesji organicznych,14 użytkowników,356 odsłon,1 retailer_offer_click.
+Sesje:58 google / organic,3 bing / organic. Ten jeden outbound nie ma tu
+przypisania do konkretnej strony lub źródła. Nie jest dowodem kliknięcia
+z Google ani konwersji /protein-bars. Zgoda użytkownika, ruch wewnętrzny/testowy
+i brak powiązania sesji ograniczają wnioskowanie.
+
+Data publikacji zmiany: NIE MA, Draft. Po osobnej zgodzie na release zapisać
+rzeczywisty T0, SHA/deployment i publiczny odczyt. Nie zerować zegara PR597 ani
+Experiment01. Użyć pierwszych pełnych7 i28 dni poT0 oraz równych pełnych okien
+przed publikacją; czekać na dataState=final. Obecne okno odkrywania szans nie
+jest automatycznie bazą przyszłego wdrożenia.
+
+GSC: dokładna kanoniczna strona /protein-bars oraz osobne pary query-page:
+compare protein bars; protein bar comparison; protein bars comparison;
+how do protein bar prices compare across the leading brands?
+Oddzielnie UK i wszystkie kraje, impressions/clicks/CTR/average position.
+Nie traktować zmiany pozycji czy CTR małej próbki jako dowodu przyczynowego.
+
+Jeżeli istniejący autoryzowany odczyt GA4 udostępni dane: organiczne sesje
+z landingPagePlusQueryString znormalizowanym do /protein-bars oraz zdarzenia
+retailer_offer_click w tych samych sesjach. Google dopiero przy potwierdzonym
+sessionSourceMedium=google / organic; osobno Bing i reszta Organic Search.
+Wykorzystać istniejące view_category, select_category_decision_answer,
+view_product i retailer_offer_click oraz product_id/variant_id, gdzie dostępne.
+Sama tabela kliknięć /go nie odtwarza pierwotnej organicznej landing page.
+Potwierdzona prowizja tylko z potwierdzonej transakcji sieci afiliacyjnej
+i dostępnego powiązania. Brak danych to UNKNOWN, nie £0.
+
+Nieznane: bieżący SERP UK i snippet, odpowiedzi silników AI, field CWV,
+sesje/wyjścia organiczne przypisane do /protein-bars, potwierdzone transakcje
+i przychód afiliacyjny. Nie podano prognoz wzrostu lub gwarantowanej prowizji.
+
+Następna czynność akwizycyjna bez nowej funkcji
+Ręczny bezpłatny odczyt trzech SERP-ów UK dla wskazanych dokładnych zapytań:
+zapisać rzeczywisty tytuł/snippet, konkurencyjne strony i sposób pokazania
+dostawy; wykorzystać go do oceny istniejących stron, bez tworzenia nowej
+funkcji. Równolegle ocenić PR597 dopiero po finalizacji6–12 grudnia przy
+istniejącym raportowaniu. To propozycja kolejnego ograniczonego kroku,
+nie rozpoczęta druga implementacja, zgłoszenie do Google lub nowy outreach.
+
+Granica końcowa
+Jeden nowy Draft. Link PR i finalny HEAD są podane w końcowym przekazaniu
+oraz opisie PR, aby nie zapisywać samoodwołującego SHA we własnym commicie.
+NO MERGE. NO DEPLOYMENT. PRODUCTION WRITES ZERO. OUTREACH THIS SPRINT ZERO.
+PAID OPENSEO CREDITS ZERO. PAID AI API REQUESTS ZERO.
+STOP przed release.
