@@ -1,5 +1,26 @@
 # SupplementScout Agent Operating Model
 
+**6 December 2026 PR598 research — public production verified:**
+Owner-approved release HEADce07fc79 squash merged as4a205bd8023ebaf7f917f85bdcce5f829bab4f56 with approved-tree
+parity and standard controls. Automatic Productiondpl_FfWoUaqa6WCdVKEAUefjfVKU3VRX is READY
+at2026-12-06T00:39:26.826Z; unauthenticated public readback2026-12-06T00:41:37.298Z confirms the exact build,
+HTTP200, index/follow, self-canonical, approved44-variant primary/50-variant
+secondary article, exact methodology, two unchanged CSV downloads, one sitemap
+entry and one contextual link from each approved source. Source metadata/schema
+are unchanged. Four public widths and keyboard/table QA pass with zero overflow,
+runtime exceptions or tracked outbound GETs. Existing lab query/read/performance
+contracts stay unchanged. Only this route now records live_verified, after that
+positive readback; final exact-parent closeout CI/deployment consistency remains
+pending and is recorded on PR598. No second functional change or extra PR.
+Google indexed/first crawl/traffic remain UNKNOWN; indexable is not indexed.
+Site baseline9797 impressions/66 clicks is site-level. First complete article
+windows are7–13December and7December–3January, assessed only after settlement.
+No new report schedule, submission, business-data write, retailer/source refresh,
+outreach, paid service or protected-scope change. SEO20/SEO21–34/Experiment01
+through29December, PR576 and retailer/Gladiator/Review Queue/IndexNow/nutrition/
+PhaseA/B remain protected. Complete this evidence-only closeout, then STOP.
+
+
 **6 December 2026 owner-approved PR598 research publication:**
 The owner explicitly approves release of reviewed90b32522 on existing PR598:
 narrow launch_approved lifecycle promotion, shared sitemap eligibility and one
