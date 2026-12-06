@@ -1,5 +1,29 @@
 # SupplementScout SEO Execution Plan
 
+**6 December 2026 Organic Traffic Acquisition Sprint 02 — owner-approved Draft only:**
+The owner's new bounded acquisition request supersedes the prior STOP only for
+read-only evidence and one justified Draft change on existing /protein-bars.
+Current main36492fdc and completed PR597/598 were checked; PR598 is not reopened.
+Fresh final GSC ends4December: Nov7–Dec4 all-country9644 impressions/67 clicks;
+UK and exact query-page evidence are recorded separately, not monthly volume.
+The bar page has35 UK impressions/0 clicks; exact compare protein bars has8 at5.8.
+Six eligible price-bearing bar cards lose their confirmed variant on navigation;
+reuse existing link helpers for thumbnail/name/CTA and Quick decision product/save.
+No prices, order, source identity, query, cache, metadata, schema or client code change.
+PhDCharge and BulkZMA have UK demand but no qualifying current offers; no invented
+content fix. Twenty neutral candidate questions are mapped to existing URLs;
+AI visibility and current GoogleUK SERP positions are NOT MEASURED (Google challenge).
+Read-only inspection confirms the published research indexed6December; owner
+reports five editorial emails already sent. This sprint sends none.
+SEO20 stays frozen; SEO21–34, all six Experiment01 URLs through29December,
+PR576, PR597/598, retailer automation, IndexNow, nutrition, Review Queue and
+PhaseA/B remain unchanged. One Draft only; branch deployment disabled. No merge,
+deployment, business-data write, retailer refresh, Google submission, paid credit,
+AI API call, schedule or outreach. Focused76 PASS; final validation/CI evidence
+is recorded in docs/rollouts/organic-acquisition-sprint02-2026-12-06.json and on
+the Draft PR. Publication NOT STARTED; traffic/revenue uplift not established.
+Complete this bounded validation and report, then STOP before release.
+
 **6 December 2026 PR598 research — public production verified:**
 Owner-approved release HEADce07fc79 squash merged as4a205bd8023ebaf7f917f85bdcce5f829bab4f56 with approved-tree
 parity and standard controls. Automatic Productiondpl_FfWoUaqa6WCdVKEAUefjfVKU3VRX is READY

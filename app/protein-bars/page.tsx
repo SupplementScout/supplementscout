@@ -26,6 +26,7 @@ import {
   type ProteinBarsComparisonRow,
 } from "../lib/proteinBarsComparison";
 import { formatCurrency } from "../lib/pricing";
+import { comparisonProductHref, confirmedComparisonVariantId } from "../lib/comparisonProductLinks";
 
 const siteUrl = "https://www.supplementscout.co.uk";
 const pagePath = "/protein-bars";
@@ -118,13 +119,14 @@ function ProteinBarCard({ row, position }: { row: ProteinBarsComparisonRow; posi
   }
   const retailerNames = [...new Set(row.offers.map((offer) => offer.retailer.name))];
   const displayedPrice = row.bestOffer.deliveredPrice?.totalPrice ?? row.bestOffer.productPrice;
+  const productHref = comparisonProductHref(row.productUrl, confirmedComparisonVariantId(row));
   return (
     <article className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6">
       <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-4 lg:grid-cols-[128px_minmax(0,1fr)_20rem] lg:items-center lg:gap-5">
-        <ComparisonProductThumbnail image={row.image} name={row.name} productUrl={row.productUrl} />
+        <ComparisonProductThumbnail image={row.image} name={row.name} productUrl={productHref} />
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{position}. {row.brand || "Brand not stated"}</p>
-          <Link href={row.productUrl} className="block"><h3 className="mt-2 break-words text-xl font-bold hover:underline">{row.name}</h3></Link>
+          <Link href={productHref} className="block"><h3 className="mt-2 break-words text-xl font-bold hover:underline">{row.name}</h3></Link>
           <p className="mt-2 text-sm font-semibold text-zinc-800">Exact pack: {row.packCount} {row.packCount === 1 ? "bar" : "bars"}</p>
           <p className="mt-3 text-sm leading-6 text-zinc-700">{row.offerCount} recently checked exact-pack offer{row.offerCount === 1 ? "" : "s"} from {retailerNames.join(", ")}.</p>
           <OfferCheckedBadge checkedAt={row.lastCheckedAt} />
@@ -134,7 +136,7 @@ function ProteinBarCard({ row, position }: { row: ProteinBarsComparisonRow; posi
           <p className="mt-1 text-2xl font-extrabold">{formatCurrency(displayedPrice)}</p>
           <p className="mt-1 text-sm text-zinc-600">{row.bestOffer.deliveredPrice ? "Includes known delivery" : "Product price; delivery not known"}</p>
           <p className="mt-1 text-sm font-medium text-zinc-700">Available at {row.bestOffer.retailer.name}</p>
-          <Link href={row.productUrl} className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800">Compare this product</Link>
+          <Link href={productHref} className="mt-4 flex min-h-11 items-center justify-center rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800">Compare this product</Link>
         </div>
       </div>
     </article>
@@ -145,7 +147,10 @@ export function ProteinBarsPageContent({ result, controlView }: { result: Protei
   const latestCheck = formatCheckedAt(result.summary.latestOfferCheckedAt);
   const jsonLd = buildProteinBarsStructuredData(result.rows);
   const decisionAnswers = selectCategoryDecisionAnswers(
-    categoryDecisionCandidates(result.rows)
+    categoryDecisionCandidates(result.rows.map((row) => ({
+      ...row,
+      productUrl: comparisonProductHref(row.productUrl, confirmedComparisonVariantId(row)),
+    })))
   );
   return (
     <main className="min-h-screen bg-zinc-50 text-zinc-950">
