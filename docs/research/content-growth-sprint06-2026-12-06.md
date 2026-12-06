@@ -2,6 +2,7 @@
 
 Owner-authorised research and one Draft PR; no release. Base main:
 `bd61f48a3b25f2c539e6fdbebe72577b87857f60`, fetched on 6 December 2026.
+Prepared change: [Draft PR600](https://github.com/SupplementScout/supplementscout/pull/600).
 The detailed inventory, 66 query/page observations and all 25 candidate briefs
 are in [the research dataset](content-growth-sprint06-2026-12-06.json).
 
