@@ -110,3 +110,52 @@ retry occurred. Both original price-study datasets and CSVs remain unchanged.
 
 PUBLICATION: NOT STARTED. OUTREACH: ZERO. PRODUCTION DATA WRITES: ZERO.
 MERGES: ZERO. DEPLOYMENTS: ZERO. GOOGLE SUBMISSIONS: ZERO. PAID CREDITS: ZERO.
+
+## 6 December 2026 — PR600 homepage discovery correction
+
+Owner-authorised correction on the existing Draft branch only. Fetched main
+bd61f48a3b25f2c539e6fdbebe72577b87857f60 and confirmed reviewed PR HEAD
+fc1f9ca13fbfaaa36ae25f88123f130e56b5f5ca. Public readback21:58UTC confirms
+the original homepage200 with Guides pointing to /how-we-compare; that method
+page also returns200. No publication or production mutation is authorised.
+
+HomeHeader's single existing navigation array now sends Guides to /guides
+for desktop and mobile. The existing homepage footer gains one ordinary
+Buying guides anchor to /guides. Its How we compare anchor and the separate
+ComparisonTransparencyLinks path remain. Labels, layout classes, mobile
+portal/focus/keyboard/scroll logic and all data readers are unchanged.
+The two existing test files assert those destinations and exactly15 distinct
+guide links matching the real guide routes. No new test file or manifest change.
+
+Focused115/115, verify:project before/after, quick1633 PASS and full4661 PASS;
+0 failures,3 existing skips,5 existing lint warnings. TypeScript, ESLint,
+baseline migration validation and Next16.2.9 production build PASS. Inventory
+remains377 files. Local full completed6December22:20:46UTC with sanitised
+credentials; no production/integration database was used.
+
+Paired local production-build QA passes1440/768/390/320 with no body overflow
+and unchanged header dimensions. Native Enter follows desktop/mobile Guides,
+the Buying guides footer anchor, a hub article and the retained method anchor.
+Mobile Tab/Shift+Tab focus trapping, Escape focus return and scroll-lock cleanup
+pass. All15 distinct guide destinations, the hub and method return200; titles,
+descriptions, robots and canonicals retain the reviewed contracts. The homepage
+retains its existing default-indexable robots state; all16 guide/hub sitemap
+entries occur once. Structured data parses and arbitrary guide parameters stay
+noindex/follow with clean canonicals. Screenshots were manually reviewed.
+
+Client scripts678333->678325B; gzip203805->203802B. Exactly one changed chunk
+is byte-identical after substituting only the Guides destination; all other
+client chunks and both CSS hashes are identical. Nine warm homepage GETs have
+median88.90->74.93ms, within the prior138.90ms laboratory guard. No additional
+warm data reads; cached initial after-read count0 versus baseline cold5 is not
+a production read-count measurement. Data-loader source is byte-unchanged and
+ordinary anchors introduce no new data reader or prefetch. This is local QA
+with an empty catalogue fixture, not a field Core Web Vitals claim.
+
+Only this existing PR600 evidence file is updated. Guide text, nutrition,
+snapshots, metadata, lifecycle, sitemap, styles and protected experiments/
+PR597/598/599 remain byte-unchanged. Raw paired-build, navigation and asset
+proofs are in the ignored task evidence directory (nav-*). Exact final HEAD
+and full/Guardian/GitGuardian CI receipts are read back on PR600 before handoff.
+Keep Draft; no merge, deployment, production write, Google submission or
+OpenSEO/private-research export. Stop before publication.

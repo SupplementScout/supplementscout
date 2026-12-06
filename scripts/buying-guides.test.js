@@ -79,7 +79,9 @@ test("Sprint 06 pages render historical prices, exact variant links and accessib
       assert.match(html, /scope="row"/);
       assert.match(html, /tabindex="0"/);
     } else {
-      for (const slug of fs.readdirSync(path.join(root,"app/guides")).filter(s => fs.existsSync(path.join(root,"app/guides",s,"page.tsx")))) assert.match(html, new RegExp(`/guides/${slug}`));
+      const guideHrefs = [...html.matchAll(/href="(\/guides\/[^"?]+)"/g)].map(match => match[1]);
+      assert.equal(guideHrefs.length, 15);
+      assert.deepEqual(guideHrefs.sort(), fs.readdirSync(path.join(root,"app/guides")).filter(s => fs.existsSync(path.join(root,"app/guides",s,"page.tsx"))).map(slug => `/guides/${slug}`).sort());
     }
   }
 });
