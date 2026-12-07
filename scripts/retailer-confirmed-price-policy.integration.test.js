@@ -125,6 +125,20 @@ test("PostgreSQL validates exact confirmed price-only scope and rejects every wi
   const result = JSON.parse(accepted.stdout.split("\n").find(row => row.trim().startsWith("{")));
   assert.equal(result.valid, true); assert.equal(result.business_writes, 0); assert.equal(result.control_writes, 0);
   assert.equal(result.rows.length, artifact.rows.length);
+  const penceFixture = priceWaveFixture({ ordinary: 1, proposed: "8.00", mutate(records) {
+    records[0].offer.price = "6.40"; records[0].offer.total_price = "6.40";
+  } });
+  const penceRun = await penceFixture.engine.buildRun("production", penceFixture.state, null, null, true);
+  const penceArtifact = penceRun.artifacts.find(item => item.rows.some(row => row.offer_id === "900001"));
+  const penceRequest = penceFixture.engine.fixtureValidationRequest(penceRun, penceArtifact);
+  const exactBoundary = invoke(penceRequest);
+  assert.equal(exactBoundary.status, 0, exactBoundary.stderr);
+  const priorFloatMetrics = structuredClone(penceRequest);
+  priorFloatMetrics.guardrails.price_anomaly_count = 0;
+  reseal(priorFloatMetrics, fixture.engine.canonicalHash);
+  const rejectedMetrics = invoke(priorFloatMetrics);
+  assert.notEqual(rejectedMetrics.status, 0);
+  assert.match(rejectedMetrics.stderr, /RSBI_EXPECTED_STATE_MISMATCH/);
   const negative = (name, mutate, { refresh = true } = {}) => {
     const changed = structuredClone(request); mutate(changed);
     if (refresh) reseal(changed, fixture.engine.canonicalHash);

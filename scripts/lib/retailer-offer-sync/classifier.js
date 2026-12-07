@@ -431,7 +431,9 @@ function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [],
     return null;
   };
   const held = classification.rows.map((row) => ({ row, reason: riskReason(row) })).filter((item) => item.reason);
-  if (held.length === 0 && confirmed.size === 0) throw new Error("AGGREGATE_RISK_ISOLATION_EMPTY");
+  // An earlier identity guard may already have quarantined the triggering rows.
+  if (held.length === 0 && confirmed.size === 0
+    && !(classification.quarantined_rows || []).some((row) => riskReason(row))) throw new Error("AGGREGATE_RISK_ISOLATION_EMPTY");
   const heldIds = new Set(held.map(({ row }) => String(row.offer_id)));
   const quarantinedRows = [...(classification.quarantined_rows || []), ...held.map((item) => ({ ...item.row, reason: item.reason }))];
   if (new Set(quarantinedRows.map((row) => String(row.offer_id))).size !== quarantinedRows.length) {

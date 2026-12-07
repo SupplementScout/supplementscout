@@ -78,6 +78,44 @@ test("delivery is part of both confirmation fingerprints even when the legacy pr
   assert.notEqual(fixture.engine.mappedOfferSourceFingerprint(fixture.state.records, changed), before);
 });
 
+test("validation counts the exact 25 percent boundary in pence, as PostgreSQL does", async () => {
+  // Captured H&B offer 4645 changed GBP6.40 -> GBP8.00. Binary pound
+  // subtraction produced 0.24999999999999994 and disagreed with SQL numeric.
+  const fixture = priceWaveFixture({ ordinary: 1, proposed: "8.00", mutate(records) {
+    records[0].offer.price = "6.40";
+    records[0].offer.total_price = "6.40";
+  } });
+  const run = await fixture.engine.buildRun("production", fixture.state, null, null, true);
+  const artifact = run.artifacts.find(item => item.rows.some(row => row.offer_id === "900001"));
+  const request = fixture.engine.fixtureValidationRequest(run, artifact);
+  assert.equal(request.guardrails.price_anomaly_count, 1);
+  assert.equal(request.guardrails.limits.price_anomaly_ratio, "0.25");
+  assert.equal(request.retailer_price_confirmation.kind, "retailer-two-capture-price-confirmation-v3");
+  assert.deepEqual(request.retailer_price_confirmation.confirmed_offer_ids, ["900001"]);
+});
+
+test("shared dry-run reports every mixed price and stock transition for publication", async t => {
+  const directory = fs.mkdtempSync(path.join(ROOT, "tmp", "mixed-stock-report-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const fixture = priceWaveFixture({ ordinary: 0, mutate(records, variants) {
+    for (let i = 0; i < 13; i++) {
+      records[i].offer.in_stock = false;
+      if (i < 12) variants[i].price = "33.00";
+    }
+  } });
+  await fixture.engine.fixtureDryRun(fixture.state, directory, {
+    GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule", GITHUB_REF: "refs/heads/main",
+    GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_RUN_ID: "900000002",
+    GITHUB_RUN_ATTEMPT: "1", GITHUB_SHA: "7".repeat(40), RETAILER_REFRESH_PHASE: "preflight",
+  });
+  const result = JSON.parse(fs.readFileSync(path.join(directory, "production-dry-run.json"), "utf8"));
+  assert.equal(result.classification.UPDATE_PRICE_AND_STOCK, 12);
+  assert.equal(result.classification.UPDATE_STOCK, 1);
+  assert.deepEqual(result.stock_change_offer_ids, Array.from({ length: 13 }, (_, i) => String(900001 + i)));
+  assert.equal(result.expected_deltas.logical_field_deltas.offer_stock_updates, 13);
+  assert.equal(result.executed_plan_count, 0);
+});
+
 test("Whey feed delivery drift invalidates confirmation while preserving its reviewed catalogue shipping authority", async () => {
   const fixture = priceWaveFixture({ profile: "whey-okay", secondDrift: "shipping" });
   await assert.rejects(fixture.engine.buildRun("production", fixture.state, null, { isolateUnsafe: true }), /changed between confirmation captures/);

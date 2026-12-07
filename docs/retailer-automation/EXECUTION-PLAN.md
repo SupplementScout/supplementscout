@@ -1,5 +1,20 @@
 # Retailer Automation Consolidation Execution Plan
 
+**7 December 2026 P0 retailer reliability — owner-authorised preparation:**
+The current owner request designates one bounded incident repair: read-only
+diagnosis, minimal shared corrections, regressions, local gates and one PR.
+Confirmed defects are aggregate isolation after identity quarantine, incomplete
+mixed-stock reporting and floating-point validation metrics. Separate blockers
+are10Reps source403, missing/late upstream schedule delivery and unverified
+independent notifications. Reuse existing readers, classifier, plans, approvals,
+executor, postflight, Review Queue and watchdog. No RA-002/consolidation programme,
+new infrastructure, schedule/permission change, dispatch, production data/control
+write, merge or deployment is authorised. Previous release records remain
+historical evidence. Status: FIX PREPARED; INCIDENT OPEN; release needs a separate
+owner decision. Preserve PR600/601, every protected experiment and all other
+scope. Evidence and precise recovery conditions:
+[7 December incident](RETAILER-RELIABILITY-INCIDENT-2026-12-07.md).
+
 **5 December 2026 owner-approved single Gladiator manual refresh:**
 PR595 is released as main ec6f04a941131f3eb00dfeb6aeecde186367130c,
 with approved-tree parity, successful PR/main gates and shopping Production READY
