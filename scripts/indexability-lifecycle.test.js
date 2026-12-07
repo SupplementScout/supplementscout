@@ -56,6 +56,7 @@ const staticEditorialPaths = [
   "/guides",
   "/guides/protein-powder-monthly-cost-uk",
   "/guides/clear-whey-vs-regular-whey-value",
+  "/guides/protein-flavour-price-differences",
 ];
 
 const pageFiles = new Map(
@@ -100,8 +101,11 @@ test("the public lifecycle registry is complete, routable and separate from owne
     "/nootropics",
     "/carbohydrates",
   ]);
-  assert.deepEqual(launchApprovedPaths, researchStatus === "launch_approved" ? [researchPath] : []);
-  assert.equal(publicPaths.length, 37);
+  assert.deepEqual(launchApprovedPaths, [
+    ...(researchStatus === "launch_approved" ? [researchPath] : []),
+    "/guides/protein-flavour-price-differences",
+  ]);
+  assert.equal(publicPaths.length, 38);
   for (const route of publicPaths) {
     assert.equal(fs.existsSync(pageFiles.get(route)), true, route);
     assert.equal(

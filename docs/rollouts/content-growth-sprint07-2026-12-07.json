@@ -1,0 +1,762 @@
+{
+  "date": "2026-12-07",
+  "status": "CODE COMPLETE",
+  "scope": "One focused Draft only; no release",
+  "baseMain": "41a0975030621b20ecc33ded565e076aa55fec30",
+  "branch": "content/uk-buying-guides-sprint07-20261207",
+  "headAndPR": "Exact final SHA and Draft URL are recorded on the PR after push; a commit cannot include its own hash.",
+  "publishedBaseline": {
+    "guides": 15,
+    "hub": "/guides",
+    "PR600": "LIVE VERIFIED; not reopened",
+    "verifiedAt": "2026-12-07T14:15:41.682Z"
+  },
+  "newGuide": {
+    "path": "/guides/protein-flavour-price-differences",
+    "status": "planned",
+    "robots": "noindex, follow",
+    "emittedSitemap": false,
+    "source": "app/lib/research/protein-flavour-prices-2026-12-07.json",
+    "observations": 8,
+    "variants": 7,
+    "families": 2,
+    "publicationT0": null,
+    "publication": "NOT STARTED"
+  },
+  "backlog": {
+    "path": "docs/research/content-growth-sprint06-2026-12-06.json",
+    "reviewed": 25,
+    "prepared": 1,
+    "held": 19,
+    "consolidate": 1,
+    "fullyCovered": 4,
+    "noQuotaFiller": true
+  },
+  "research": {
+    "primary": "Four ISO-XP1.8kg flavours at the same storefront tie at8552p delivered.",
+    "counterexample": "Three plant684g flavours tie at3098p at the same storefront; Vanilla2590p at another storefront illustrates a508p coverage/date/retailer gap, not a flavour effect.",
+    "priceChecks": [
+      "2026-12-06T14:35:31.781+00:00",
+      "2026-12-07T11:37:18.204+00:00"
+    ],
+    "snapshotRetrievedAt": "2026-12-07T14:12:51.058Z",
+    "nutrition": "No protein-unit/serving calculation or new approval. No cross-flavour equivalence.",
+    "limits": [
+      "Selected examples are not UK representative.",
+      "Recorded shipping is not a postcode/basket quote.",
+      "Checks are not simultaneous.",
+      "Different storefront names do not prove different ownership.",
+      "Price gaps are not actual savings."
+    ],
+    "publicResearch": "Existing backlog Sprint07 review retains source URLs and observations; no private evidence exported.",
+    "GoogleUK": "302 consent redirect; no bypass or rank claim",
+    "GSC": "Final UK web7Nov–4Dec;266 protein-filtered query/page rows. Exact new intent has no returned row; adjacent sachet query2impressions/0clicks at63.5. Not search volume."
+  },
+  "validation": {
+    "focused": {
+      "startedAt": "2026-12-07T14:31:07.921Z",
+      "completedAt": "2026-12-07T14:31:27.107Z",
+      "args": [
+        "--test",
+        "scripts/buying-guides.test.js",
+        "scripts/indexability-lifecycle.test.js"
+      ],
+      "status": 0,
+      "totals": {
+        "tests": 59,
+        "pass": 59,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "lintWarnings": [],
+      "failures": []
+    },
+    "quick": {
+      "startedAt": "2026-12-07T14:28:59.291Z",
+      "completedAt": "2026-12-07T14:33:27.100Z",
+      "args": [
+        "scripts/quality-gate.js",
+        "quick"
+      ],
+      "status": 0,
+      "totals": {
+        "tests": 1639,
+        "pass": 1636,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 3
+      },
+      "lintWarnings": [
+        {
+          "problems": 5,
+          "errors": 0,
+          "warnings": 5
+        }
+      ],
+      "failures": []
+    },
+    "full": {
+      "startedAt": "2026-12-07T14:33:57.285Z",
+      "completedAt": "2026-12-07T14:37:52.732Z",
+      "args": [
+        "scripts/quality-gate.js",
+        "full"
+      ],
+      "status": 0,
+      "totals": {
+        "tests": 4667,
+        "pass": 4664,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 3
+      },
+      "lintWarnings": [
+        {
+          "problems": 5,
+          "errors": 0,
+          "warnings": 5
+        }
+      ],
+      "failures": []
+    },
+    "environmentSetupRegression": {
+      "startedAt": "2026-12-07T14:28:49.982Z",
+      "completedAt": "2026-12-07T14:28:59.062Z",
+      "args": [
+        "--test",
+        "scripts/automation-schedule-liveness.test.js",
+        "scripts/automation-schedule-notifications.test.js"
+      ],
+      "status": 0,
+      "totals": {
+        "tests": 102,
+        "pass": 102,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "lintWarnings": [],
+      "failures": []
+    },
+    "initialQuickIssue": "New isolated worktree lacked already-locked ops/schedule-liveness/node_modules. Identical lock hashes verified, existing installation linked locally;102 incident checks and complete quick/full then pass. No operational source/test changes.",
+    "typescript": "PASS",
+    "eslint": "PASS;5 existing warnings",
+    "build": "PASS",
+    "baselineMigrations": "PASS",
+    "guardian": "PASS",
+    "inventoryFiles": 377,
+    "inventoryManifest": "Reviewed; unchanged count/hash because no test file added/removed/renamed.",
+    "integration": "Not run against production; existing isolated policy retained.",
+    "ci": "Exact-head Quality Gate, Guardian and GitGuardian results are recorded on the Draft PR."
+  },
+  "browser": {
+    "startedAt": "2026-12-07T14:38:41.248Z",
+    "completedAt": "2026-12-07T14:39:18.971Z",
+    "PASS": true,
+    "views": [
+      {
+        "route": "/guides",
+        "width": 1440,
+        "scroll": 1425,
+        "title": "UK Supplement Buying Guides | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides",
+        "robots": "index, follow",
+        "tables": 0,
+        "exceptions": [],
+        "errors": []
+      },
+      {
+        "route": "/guides",
+        "width": 768,
+        "scroll": 753,
+        "title": "UK Supplement Buying Guides | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides",
+        "robots": "index, follow",
+        "tables": 0,
+        "exceptions": [],
+        "errors": []
+      },
+      {
+        "route": "/guides",
+        "width": 390,
+        "scroll": 390,
+        "title": "UK Supplement Buying Guides | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides",
+        "robots": "index, follow",
+        "tables": 0,
+        "exceptions": [],
+        "errors": []
+      },
+      {
+        "route": "/guides",
+        "width": 320,
+        "scroll": 320,
+        "title": "UK Supplement Buying Guides | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides",
+        "robots": "index, follow",
+        "tables": 0,
+        "exceptions": [],
+        "errors": []
+      },
+      {
+        "route": "/guides/protein-flavour-price-differences",
+        "width": 1440,
+        "scroll": 1425,
+        "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+        "robots": "noindex, follow",
+        "tables": 2,
+        "exceptions": [],
+        "errors": []
+      },
+      {
+        "route": "/guides/protein-flavour-price-differences",
+        "width": 768,
+        "scroll": 753,
+        "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+        "robots": "noindex, follow",
+        "tables": 2,
+        "exceptions": [],
+        "errors": []
+      },
+      {
+        "route": "/guides/protein-flavour-price-differences",
+        "width": 390,
+        "scroll": 390,
+        "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+        "robots": "noindex, follow",
+        "tables": 2,
+        "exceptions": [],
+        "errors": []
+      },
+      {
+        "route": "/guides/protein-flavour-price-differences",
+        "width": 320,
+        "scroll": 320,
+        "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+        "robots": "noindex, follow",
+        "tables": 2,
+        "exceptions": [],
+        "errors": []
+      }
+    ],
+    "keyboard": [
+      {
+        "table": 0,
+        "tab": true,
+        "left": 40,
+        "scroll": 345,
+        "width": 286,
+        "outline": "auto"
+      },
+      {
+        "table": 1,
+        "tab": true,
+        "left": 40,
+        "scroll": 522,
+        "width": 286,
+        "outline": "auto"
+      }
+    ],
+    "home": [
+      {
+        "width": 1440,
+        "scroll": 1425,
+        "footer": 1,
+        "method": 1
+      },
+      {
+        "width": 768,
+        "scroll": 753,
+        "footer": 1,
+        "method": 1
+      },
+      {
+        "width": 390,
+        "scroll": 390,
+        "footer": 1,
+        "method": 1
+      },
+      {
+        "width": 320,
+        "scroll": 320,
+        "footer": 1,
+        "method": 1
+      }
+    ],
+    "libraryNavigation": true,
+    "guideLinks": 16,
+    "sitemapGuideEntries": 16,
+    "newDraftSitemapEntries": 0,
+    "queryNoindex": true,
+    "links": [
+      {
+        "href": "/",
+        "status": 200
+      },
+      {
+        "href": "/product/applied-nutrition-iso-xp-18kg?variant=732",
+        "status": 200
+      },
+      {
+        "href": "/product/applied-nutrition-iso-xp-18kg?variant=1762",
+        "status": 200
+      },
+      {
+        "href": "/product/applied-nutrition-iso-xp-18kg?variant=734",
+        "status": 200
+      },
+      {
+        "href": "/product/applied-nutrition-iso-xp-18kg?variant=735",
+        "status": 200
+      },
+      {
+        "href": "/product/optimum-nutrition-100-plant-protein-684g?variant=1034",
+        "status": 200
+      },
+      {
+        "href": "/product/optimum-nutrition-100-plant-protein-684g?variant=1622",
+        "status": 200
+      },
+      {
+        "href": "/product/optimum-nutrition-100-plant-protein-684g?variant=1623",
+        "status": 200
+      },
+      {
+        "href": "/guides/cost-per-25g-protein",
+        "status": 200
+      },
+      {
+        "href": "/guides/protein-powder-pack-size-value",
+        "status": 200
+      },
+      {
+        "href": "/whey-protein",
+        "status": 200
+      },
+      {
+        "href": "/vegan-protein",
+        "status": 200
+      },
+      {
+        "href": "/guides",
+        "status": 200
+      },
+      {
+        "href": "/affiliate-disclosure",
+        "status": 200
+      },
+      {
+        "href": "/how-we-compare",
+        "status": 200
+      },
+      {
+        "href": "/guides/supplement-prices-including-delivery",
+        "status": 200
+      },
+      {
+        "href": "/data-freshness",
+        "status": 200
+      }
+    ],
+    "retailerRedirectGets": 0,
+    "productionWrites": 0
+  },
+  "independent": {
+    "at": "2026-12-07T14:35:10.663Z",
+    "PASS": true,
+    "base": "41a0975030621b20ecc33ded565e076aa55fec30",
+    "publishedGuideSourcesUnchanged": 15,
+    "homepageAndComponentsUnchanged": true,
+    "existingLifecycleStatesUnchanged": true,
+    "historicalResearchAndNutritionUnchanged": true,
+    "backlogBriefsReviewed": 25,
+    "sourceRowsIndependentlyMatched": 8,
+    "existingPriceEngineReconciled": true,
+    "productionBusinessDataWrites": 0
+  },
+  "performance": {
+    "PASS": true,
+    "at": "2026-12-07T14:41:36.727Z",
+    "sampleCount": 5,
+    "environment": "Same machine, isolated actual production builds; empty existing catalogue fixture. Lab samples, not field CWV or production-wide telemetry.",
+    "rows": [
+      {
+        "route": "/",
+        "beforeMedian": 75.58849999999984,
+        "afterMedian": 28.856200000000058,
+        "guard": 125.58849999999984,
+        "jsDelta": 0,
+        "gzipDelta": -2,
+        "cssDelta": 0,
+        "cssHashesIdentical": true
+      },
+      {
+        "route": "/guides",
+        "beforeMedian": 48.65179999999987,
+        "afterMedian": 29.419899999999984,
+        "guard": 98.65179999999987,
+        "jsDelta": 0,
+        "gzipDelta": 1,
+        "cssDelta": 0,
+        "cssHashesIdentical": true
+      },
+      {
+        "route": "/guides/protein-powder-monthly-cost-uk",
+        "beforeMedian": 45.496900000000096,
+        "afterMedian": 29.23759999999993,
+        "guard": 95.4969000000001,
+        "jsDelta": 2,
+        "gzipDelta": 3,
+        "cssDelta": 0,
+        "cssHashesIdentical": true
+      }
+    ],
+    "newGuide": {
+      "route": "/guides/protein-flavour-price-differences",
+      "http": 200,
+      "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout",
+      "robots": "noindex, follow",
+      "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+      "scripts": [
+        "/_next/static/chunks/3ulg-5bhzlvid.js",
+        "/_next/static/chunks/21kxh31v02lor.js",
+        "/_next/static/chunks/3j9pm5otqxm82.js",
+        "/_next/static/chunks/turbopack-22fuc1rx0zw_h.js",
+        "/_next/static/chunks/2a4wgjcou7v8s.js",
+        "/_next/static/chunks/14mrh2-p_w84d.js",
+        "/_next/static/chunks/2op2oh5lwmuva.js",
+        "/_next/static/chunks/3uaq6nm1cd_te.js",
+        "/_next/static/chunks/0nxrr48e7ua33.js",
+        "/_next/static/chunks/0cz1d0mv5g_q7.js",
+        "/_next/static/chunks/26f16j0dplny0.js"
+      ],
+      "css": [
+        "/_next/static/chunks/3gkc-3x9gtv5r.css"
+      ],
+      "jsBytes": 667622,
+      "gzipBytes": 200882,
+      "cssBytes": 82325,
+      "samples": [
+        15.514300000000048,
+        28.860500000000002,
+        29.452599999999848,
+        29.208799999999883,
+        31.998299999999972
+      ],
+      "median": 29.208799999999883
+    },
+    "changedAssets": [
+      {
+        "before": "/_next/static/chunks/27jktro2p5rq9.js",
+        "after": "/_next/static/chunks/3ulg-5bhzlvid.js",
+        "beforeBytes": 44414,
+        "afterBytes": 44414,
+        "firstDifferenceBefore": "39470);var u=((n={})[n.Before=1]=\"Before\",n[n.EarlyStatic=2]=\"EarlySta",
+        "firstDifferenceAfter": "65185);var u=((n={})[n.Before=1]=\"Before\",n[n.EarlyStatic=2]=\"EarlySta",
+        "review": "Generated module/chunk references and minifier naming vary. All existing client source and dependencies are unchanged; the added route only re-exports the same shared error boundary. Byte deltas are measured separately; byte-identical JavaScript is not claimed."
+      },
+      {
+        "before": "/_next/static/chunks/0isrdnxsjfcee.js",
+        "after": "/_next/static/chunks/21kxh31v02lor.js",
+        "beforeBytes": 150333,
+        "afterBytes": 150333,
+        "firstDifferenceBefore": "39470,(e,t,r)=>{\"use strict\";function n(){let e,t,r=new Promise((r,n)=",
+        "firstDifferenceAfter": "65185,(e,t,r)=>{\"use strict\";function n(){let e,t,r=new Promise((r,n)=",
+        "review": "Generated module/chunk references and minifier naming vary. All existing client source and dependencies are unchanged; the added route only re-exports the same shared error boundary. Byte deltas are measured separately; byte-identical JavaScript is not claimed."
+      },
+      {
+        "before": "/_next/static/chunks/2v1kroobpl4rn.js",
+        "after": "/_next/static/chunks/3j9pm5otqxm82.js",
+        "beforeBytes": 226355,
+        "afterBytes": 226355,
+        "firstDifferenceBefore": "55466);function d({navigatedAt:e,initialRSCPayload:t,initialFlightStre",
+        "firstDifferenceAfter": "96167);function d({navigatedAt:e,initialRSCPayload:t,initialFlightStre",
+        "review": "Generated module/chunk references and minifier naming vary. All existing client source and dependencies are unchanged; the added route only re-exports the same shared error boundary. Byte deltas are measured separately; byte-identical JavaScript is not claimed."
+      },
+      {
+        "before": "/_next/static/chunks/turbopack-2b-vexbv0n3h0.js",
+        "after": "/_next/static/chunks/turbopack-22fuc1rx0zw_h.js",
+        "beforeBytes": 10580,
+        "afterBytes": 10580,
+        "firstDifferenceBefore": "27jktro2p5rq9.js\",\"static/chunks/0isrdnxsjfcee.js\",\"static/chunks/2v1k",
+        "firstDifferenceAfter": "3ulg-5bhzlvid.js\",\"static/chunks/21kxh31v02lor.js\",\"static/chunks/3j9p",
+        "review": "Generated module/chunk references and minifier naming vary. All existing client source and dependencies are unchanged; the added route only re-exports the same shared error boundary. Byte deltas are measured separately; byte-identical JavaScript is not claimed."
+      },
+      {
+        "before": "/_next/static/chunks/24vex8tcbe9_y.js",
+        "after": "/_next/static/chunks/2a4wgjcou7v8s.js",
+        "beforeBytes": 26874,
+        "afterBytes": 26874,
+        "firstDifferenceBefore": "59003,e=>{\"use strict\";let t={view_product:[\"product_id\",\"product_name",
+        "firstDifferenceAfter": "74083,e=>{\"use strict\";let t={view_product:[\"product_id\",\"product_name",
+        "review": "Generated module/chunk references and minifier naming vary. All existing client source and dependencies are unchanged; the added route only re-exports the same shared error boundary. Byte deltas are measured separately; byte-identical JavaScript is not claimed."
+      },
+      {
+        "before": "/_next/static/chunks/1od_-2dmacpyn.js",
+        "after": "/_next/static/chunks/2op2oh5lwmuva.js",
+        "beforeBytes": 901,
+        "afterBytes": 901,
+        "firstDifferenceBefore": "56850,e=>{\"use strict\";var t=e.i(43476);e.s([\"default\",0,function({uns",
+        "firstDifferenceAfter": "79681,e=>{\"use strict\";var t=e.i(43476);e.s([\"default\",0,function({uns",
+        "review": "Generated module/chunk references and minifier naming vary. All existing client source and dependencies are unchanged; the added route only re-exports the same shared error boundary. Byte deltas are measured separately; byte-identical JavaScript is not claimed."
+      },
+      {
+        "before": "/_next/static/chunks/40ibw0fuozpsv.js",
+        "after": "/_next/static/chunks/2up5ogzr02i9e.js",
+        "beforeBytes": 899,
+        "afterBytes": 901,
+        "firstDifferenceBefore": "56850,e=>{\"use strict\";var t=e.i(43476);e.s([\"default\",0,function({uns",
+        "firstDifferenceAfter": "79681,e=>{\"use strict\";var t=e.i(43476);e.s([\"default\",0,function({uns",
+        "review": "Generated module/chunk references and minifier naming vary. All existing client source and dependencies are unchanged; the added route only re-exports the same shared error boundary. Byte deltas are measured separately; byte-identical JavaScript is not claimed."
+      },
+      {
+        "before": "/_next/static/chunks/36hppsnyk6b4j.js",
+        "after": "/_next/static/chunks/0nxrr48e7ua33.js",
+        "beforeBytes": 15080,
+        "afterBytes": 15080,
+        "firstDifferenceBefore": "37288,e=>{\"use strict\";var t=e.i(43476),r=e.i(71645);e.s([\"default\",0,",
+        "firstDifferenceAfter": "51013,e=>{\"use strict\";var t=e.i(43476),r=e.i(71645);e.s([\"default\",0,",
+        "review": "Generated module/chunk references and minifier naming vary. All existing client source and dependencies are unchanged; the added route only re-exports the same shared error boundary. Byte deltas are measured separately; byte-identical JavaScript is not claimed."
+      }
+    ],
+    "warmReads": [
+      {
+        "route": "/guides",
+        "additionalRuntimeReads": 0
+      },
+      {
+        "route": "/guides/protein-flavour-price-differences",
+        "additionalRuntimeReads": 0
+      },
+      {
+        "route": "/",
+        "additionalRuntimeReads": 0
+      }
+    ],
+    "newClientApplicationLogic": 0,
+    "notes": "Generated module identifiers, chunk references and minifier names vary; JavaScript byte identity is not claimed. The new error boundary re-exports the existing component. No new dependency or runtime pricing reader."
+  },
+  "protected": {
+    "SEO20": "frozen/binding; sole IN PROGRESS",
+    "SEO21Through35": "unchanged",
+    "PRs": [
+      576,
+      597,
+      598,
+      599,
+      600
+    ],
+    "Experiment01": "All six URLs protected through29December2026; no source changes",
+    "retailerAutomation": "unchanged",
+    "tenReps": "outage state unchanged",
+    "WheyOkayEKM": "unchanged",
+    "Gladiator": "unchanged",
+    "nutrition": "unchanged",
+    "ReviewQueue": "unchanged",
+    "IndexNow": "unchanged",
+    "PhaseAB": "unchanged",
+    "branchProtection": "unchanged"
+  },
+  "measurement": "Existing backlog defines intent, future actual T0, settled UK7/28-day query/page metrics, attributable commercial navigation and retailer clicks where available, confirmed affiliate revenue only when available. No AI visibility or growth claim; no schedule.",
+  "merge": 0,
+  "deployment": 0,
+  "productionDataWrites": 0,
+  "paidCredits": 0,
+  "outreach": 0,
+  "social": 0,
+  "GoogleSubmissions": 0,
+  "privateExports": 0,
+  "preReleasePreparation": {
+    "date": "2026-12-07",
+    "status": "CODE COMPLETE; Draft only",
+    "reviewedHead": "b733e0db2d4c7b26ba27975ec5d676f8ab4d9e9b",
+    "main": "41a0975030621b20ecc33ded565e076aa55fec30",
+    "pullRequest": "https://github.com/SupplementScout/supplementscout/pull/601",
+    "finalHead": "Recorded in PR601 after push; a commit cannot include its own SHA.",
+    "scope": "Only the existing new route lifecycle changes from planned to launch_approved, with existing tests and necessary status/evidence updates. Article and source arithmetic are not reopened.",
+    "route": "/guides/protein-flavour-price-differences",
+    "lifecycle": "launch_approved",
+    "cleanRobots": "index, follow",
+    "parameterRobots": "noindex, follow",
+    "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+    "emittedSitemapOccurrences": 1,
+    "publicationApproval": false,
+    "publicationT0": null,
+    "branchDeploymentDisabled": true,
+    "validation": {
+      "focused": {
+        "startedAt": "2026-12-07T15:29:16.511Z",
+        "completedAt": "2026-12-07T15:29:22.009Z",
+        "args": [
+          "--test",
+          "scripts/buying-guides.test.js",
+          "scripts/indexability-lifecycle.test.js",
+          "scripts/sitemap-freshness.test.js"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 67,
+          "pass": 67,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "lintWarnings": [],
+        "failures": []
+      },
+      "quick": {
+        "startedAt": "2026-12-07T15:30:59.247Z",
+        "completedAt": "2026-12-07T15:32:58.182Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "quick"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 1639,
+          "pass": 1636,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "lintWarnings": [
+          {
+            "problems": 5,
+            "errors": 0,
+            "warnings": 5
+          }
+        ],
+        "failures": []
+      },
+      "full": {
+        "startedAt": "2026-12-07T15:33:47.167Z",
+        "completedAt": "2026-12-07T15:37:43.146Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "full"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 4667,
+          "pass": 4664,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "lintWarnings": [
+          {
+            "problems": 5,
+            "errors": 0,
+            "warnings": 5
+          }
+        ],
+        "failures": []
+      },
+      "typescript": "PASS",
+      "eslint": "PASS;5 existing warnings",
+      "build": "PASS",
+      "guardian": "PASS",
+      "inventoryFiles": 377,
+      "inventoryManifest": "Reviewed and unchanged: no test file added/removed/renamed.",
+      "integration": "Existing isolated policy; no production credentials.",
+      "exactHeadCI": "Final Quality Gate, Guardian and GitGuardian receipts are recorded on PR601."
+    },
+    "http": {
+      "at": "2026-12-07T15:38:10.870Z",
+      "completedAt": "2026-12-07T15:38:11.228Z",
+      "PASS": true,
+      "actualIsolatedProductionBuild": true,
+      "productionCredentials": false,
+      "results": [
+        {
+          "path": "/guides/protein-flavour-price-differences",
+          "http": 200,
+          "robots": "index, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        },
+        {
+          "path": "/guides/protein-flavour-price-differences?utm_source=qa",
+          "http": 200,
+          "robots": "noindex, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        },
+        {
+          "path": "/guides/protein-flavour-price-differences?flavour=vanilla",
+          "http": 200,
+          "robots": "noindex, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        },
+        {
+          "path": "/guides/protein-flavour-price-differences?sort=price&page=2",
+          "http": 200,
+          "robots": "noindex, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        },
+        {
+          "path": "/guides/protein-flavour-price-differences?arbitrary=a&arbitrary=b",
+          "http": 200,
+          "robots": "noindex, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        }
+      ],
+      "newSitemapEntries": 1,
+      "guideAndHubSitemapEntries": 17,
+      "sitemapUnique": true,
+      "indexLinks": 16,
+      "all16IntendedGuideLinks": [
+        "/guides/protein-flavour-price-differences",
+        "/guides/protein-powder-monthly-cost-uk",
+        "/guides/clear-whey-vs-regular-whey-value",
+        "/guides/cost-per-25g-protein",
+        "/guides/protein-powder-pack-size-value",
+        "/guides/protein-powder-under-30",
+        "/guides/whey-isolate-vs-concentrate",
+        "/guides/mass-gainer-vs-whey-protein",
+        "/guides/mass-gainer-under-40",
+        "/guides/per4m-whey-vs-applied-nutrition-critical-whey",
+        "/guides/creatine-pack-size-value",
+        "/guides/caffeine-free-pre-workout",
+        "/guides/pre-workout-under-30",
+        "/guides/abe-vs-abe-pump",
+        "/guides/supplement-prices-including-delivery",
+        "/guides/uk-supplement-price-check-2026-12"
+      ],
+      "productionWrites": 0
+    },
+    "preservation": {
+      "at": "2026-12-07T15:32:05.550Z",
+      "PASS": true,
+      "reviewedHead": "b733e0db2d4c7b26ba27975ec5d676f8ab4d9e9b",
+      "publishedGuidesUnchanged": 15,
+      "newArticleUnchanged": true,
+      "indexSourceAnd16LinksUnchanged": true,
+      "allOtherLifecycleStatesUnchanged": true,
+      "unchangedSnapshotHashes": {
+        "app/lib/research/protein-flavour-prices-2026-12-07.json": "35a6b2d4078966f9803259b20dea82ce3f31f7d5f1e240e3c1e0197c61d1d830",
+        "app/lib/research/protein-buying-examples-2026-12-06.json": "4251e7ce3ab2052177c4805b2952ed62ef0b68e6051bf4a646e26e4038cde9c8",
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json": "37d195bfe3eef590803d38b008c40aa8215e9474b3e2d4ab28c544f7876ccf6f",
+        "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json": "9513c4d946099dcd904eaf5961124fab1c183c4858aaf5d3e6fcf239dc352f20"
+      },
+      "newPages": 0,
+      "newComponents": 0,
+      "newDependencies": 0,
+      "newRuntimeQueries": 0,
+      "newClientLogic": 0,
+      "branchDeploymentDisabled": true
+    },
+    "merge": 0,
+    "deployment": 0,
+    "GoogleSubmissions": 0,
+    "productionDataWrites": 0
+  }
+}

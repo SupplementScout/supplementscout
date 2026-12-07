@@ -1,5 +1,24 @@
 # SupplementScout Agent Operating Model
 
+**7 December 2026 Content Growth Sprint 07 — bounded owner-authorised Draft:**
+The latest owner request permits free public/first-party research and one
+focused Draft after reviewing the existing25-brief backlog. One matched-flavour
+guide qualifies; samples, RTD and weaker alternatives remain evidence-gated.
+This supersedes earlier no-next-sprint wording only for this scope. Preserve
+PR600 and all15 published articles; the existing /guides index gets one link.
+PR601 pre-release preparation changes only this route to launch_approved:
+index/follow and one emitted sitemap entry in the prepared build. Arbitrary
+parameters remain noindex with the base canonical. This is not publication
+approval; PR601 stays Draft and branch deployment remains disabled. SEO20 remains
+frozen/binding; SEO21–35, Experiment01 through29December, PR576/597/598/599/600
+and all catalogue/nutrition/retailer/security controls retain their states.
+No merge, deployment, production business-data write, offer refresh, Google
+submission, paid credit, private external export, outreach, social activity or
+schedule. The existing Sprint06 backlog remains the editorial source of truth;
+validation and Draft handoff: docs/rollouts/content-growth-sprint07-2026-12-07.md.
+Stop after the justified Draft; publication needs a later owner decision.
+
+
 **7 December 2026 PR600 — owner-approved production release LIVE VERIFIED:**
 Exact reviewed 1b9b21af0e1079cd4d4ce26b164a5e3ab545ad02 was ordinarily squash merged as
 038d69fc12d460bccf1db2178122b57536548492; tree761c35e914c0f87b1a136aa27645fbb930985eea

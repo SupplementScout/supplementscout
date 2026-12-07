@@ -5,6 +5,18 @@
 hub  
 **Source of truth:** `app/lib/indexabilityLifecycle.ts`
 
+## 7 December 2026 — Sprint07 Draft scope
+
+The owner authorises one new matched-flavour editorial page and one addition
+to the existing guides index. The owner subsequently authorised PR601 preparation at reviewed HEAD b733e0db:
+only this route becomes launch_approved, with index/follow and exactly one
+emitted sitemap entry. Parameters remain noindex with the base canonical.
+Existing live routes keep their states. This remains Draft preparation, not
+production publication approval.
+Static retained facts need no data-cache loader; the required error boundary
+re-exports LifecycleHubError, with no new client behaviour. No release or
+branch deployment is authorised. See the Sprint07 rollout evidence.
+
 ## 7 December 2026 — PR600 release verified
 
 Owner-approved PR600 was normally squash merged as 038d69fc12d460bccf1db2178122b57536548492.

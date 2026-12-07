@@ -80,11 +80,97 @@ test("Sprint 06 pages render historical prices, exact variant links and accessib
       assert.match(html, /tabindex="0"/);
     } else {
       const guideHrefs = [...html.matchAll(/href="(\/guides\/[^"?]+)"/g)].map(match => match[1]);
-      assert.equal(guideHrefs.length, 15);
+      assert.equal(guideHrefs.length, 16);
       assert.deepEqual(guideHrefs.sort(), fs.readdirSync(path.join(root,"app/guides")).filter(s => fs.existsSync(path.join(root,"app/guides",s,"page.tsx"))).map(slug => `/guides/${slug}`).sort());
     }
   }
 });
+const flavourFile = "app/guides/protein-flavour-price-differences/page.tsx";
+const flavourSnapshot = require("../app/lib/research/protein-flavour-prices-2026-12-07.json");
+
+test("Sprint 07 retained offers preserve exact canonical flavours, packs, source mappings and dated delivery", () => {
+  const {rows, retrievedAt} = flavourSnapshot;
+  assert.equal(rows.length, 8);
+  assert.equal(new Set(rows.map(r => r.offerId)).size, 8);
+  assert.equal(new Set(rows.map(r => r.variantId)).size, 7);
+  assert.deepEqual(rows.filter(r => r.productId === 178).map(r => r.variantId), [732,1762,734,735]);
+  assert.deepEqual([...new Set(rows.filter(r => r.productId === 70).map(r => r.variantId))], [1034,1622,1623]);
+  for (const row of rows) {
+    assert.equal(row.packCount, 1);
+    assert.equal(row.weightG, row.productId === 178 ? 1800 : 684);
+    assert.equal(row.slug, row.productId === 178 ? "applied-nutrition-iso-xp-18kg" : "optimum-nutrition-100-plant-protein-684g");
+    assert.ok(row.mappingId && row.externalProductId && row.externalVariantId);
+    assert.equal(row.retailerGroup, row.retailerId === 3 ? "group:1+3" : "storefront:5");
+    assert.equal(row.externalProductId, row.retailerId === 5 ? "193943" : row.productId === 178 ? "1113" : "308");
+    if (row.sourceOptions) assert.equal(row.sourceOptions.Flavour, row.flavour);
+    else assert.ok(row.sourceUrl.endsWith("/193943/vanilla"));
+    assert.ok(Number.isInteger(row.productPence) && row.productPence > 0);
+    assert.ok(Number.isInteger(row.shippingPence) && row.shippingPence >= 0);
+    assert.equal(row.deliveredPence, row.productPence + row.shippingPence);
+    const age = Date.parse(retrievedAt) - Date.parse(row.checkedAt);
+    assert.ok(age >= 0 && age <= 86400000);
+  }
+});
+
+test("Sprint 07 equal within-storefront flavour prices cannot explain the cross-retailer 508p gap", () => {
+  const iso = flavourSnapshot.rows.filter(r => r.productId === 178);
+  assert.ok(iso.every(r => r.retailerId === 3 && r.productPence === 8153 && r.shippingPence === 399 && r.deliveredPence === 8552));
+  assert.equal(Math.max(...iso.map(r => r.deliveredPence)) - Math.min(...iso.map(r => r.deliveredPence)), 0);
+  const plant = flavourSnapshot.rows.filter(r => r.productId === 70), sameStore = plant.filter(r => r.retailerId === 3);
+  assert.equal(sameStore.length, 3);
+  assert.ok(sameStore.every(r => r.productPence === 2699 && r.shippingPence === 399 && r.deliveredPence === 3098));
+  const other = plant.find(r => r.retailerId === 5), vanilla = sameStore.find(r => r.flavour === "Vanilla"), chocolate = sameStore.find(r => r.flavour === "Chocolate");
+  assert.equal(other.productPence, 2195); assert.equal(other.shippingPence, 395);
+  assert.equal(vanilla.deliveredPence - other.deliveredPence, 508);
+  assert.equal(chocolate.deliveredPence - other.deliveredPence, 508);
+  assert.notEqual(vanilla.checkedAt, other.checkedAt);
+  assert.equal(chocolate.deliveredPence - vanilla.deliveredPence, 0);
+});
+
+test("Sprint 07 prepared launch is indexable once in sitemap, with base canonicals and noindex parameters without live data reads", async () => {
+  const page = load(flavourFile), metadata = await page.generateMetadata();
+  const route = "/guides/protein-flavour-price-differences";
+  assert.deepEqual(metadata.robots, {index:true,follow:true});
+  for (const params of [{utm_source:"qa"}, {flavour:"vanilla"}, {sort:"price",page:"2"}]) {
+    const queryMetadata = await page.generateMetadata({searchParams:Promise.resolve(params)});
+    assert.deepEqual(queryMetadata.robots, {index:false,follow:true});
+    assert.equal(queryMetadata.alternates.canonical, route);
+  }
+  assert.equal(metadata.alternates.canonical, route);
+  const lifecycle = load("app/lib/indexabilityLifecycle.ts");
+  assert.equal(lifecycle.getLifecycleStatus(route), "launch_approved");
+  assert.equal(lifecycle.isLifecycleSitemapEligible(route), true);
+  const html = renderToStaticMarkup(React.createElement(page.default));
+  assert.equal((html.match(/<h1\b/g)||[]).length, 1);
+  assert.equal((html.match(/<caption\b/g)||[]).length, 2);
+  assert.equal((html.match(/role="region"/g)||[]).length, 2);
+  assert.equal((html.match(/tabindex="0"/g)||[]).length, 2);
+  for (const row of flavourSnapshot.rows) assert.ok(html.includes(`/product/${row.slug}?variant=${row.variantId}`));
+  for (const href of ["/guides", "/whey-protein", "/vegan-protein", "/guides/cost-per-25g-protein", "/guides/protein-powder-pack-size-value", "/affiliate-disclosure", "/how-we-compare"]) assert.ok(html.includes(`href="${href}"`));
+  for (const phrase of ["Historical", "£85.52", "£5.08", "not simultaneous", "cannot be attributed to flavour alone", "not representative", "not evidence of an actual shopper saving", "do not necessarily represent separately owned businesses"]) assert.ok(html.includes(phrase), phrase);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.deepEqual(schema['@graph'].map(n => n['@type']), ['WebPage','BreadcrumbList']);
+  assert.equal(schema['@graph'][0].url, 'https://www.supplementscout.co.uk'+route);
+  assert.doesNotMatch(html, /FAQPage|ratingValue|"@type":"Article"|href="(?:undefined|#)"/);
+  const source = fs.readFileSync(path.join(root, flavourFile), "utf8");
+  assert.doesNotMatch(source, /use client|fetch\(|supabase|createLifecycleDataLoader|retailer_offer_click/);
+  const hub = renderToStaticMarkup(React.createElement(load("app/guides/page.tsx").default));
+  assert.equal((hub.match(/href="\/guides\/protein-flavour-price-differences"/g)||[]).length, 1);
+  let sitemapReads = 0;
+  const sitemap = load("app/sitemap.ts", {"./lib/supabase": {supabase: {from: (table) => {
+    assert.equal(table, "products");
+    const query = {select: () => query, eq: () => query, is: () => query, not: () => query, order: () => query,
+      range: async () => { sitemapReads++; return {data:[],error:null,count:0}; }};
+    return query;
+  }}}});
+  const emitted = await sitemap.default();
+  const urls = emitted.map(entry => entry.url);
+  assert.equal(urls.filter(url => url === "https://www.supplementscout.co.uk" + route).length, 1);
+  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 17);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.equal(sitemapReads, 1, "only the existing empty product-sitemap read is needed");
+});
+
 const now = new Date("2026-11-17T12:00:00Z");
 const deliveryFile = "app/guides/supplement-prices-including-delivery/page.tsx";
 const proteinFile = "app/guides/cost-per-25g-protein/page.tsx";
