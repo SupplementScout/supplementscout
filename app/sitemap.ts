@@ -76,6 +76,7 @@ async function loadActiveProducts() {
 }
 
 const staticPages: MetadataRoute.Sitemap = [
+  { url: `${siteUrl}/guides/protein-flavour-price-differences`, changeFrequency: "monthly", priority: 0.6 },
   { url: `${siteUrl}/guides`, changeFrequency: "monthly", priority: 0.6 },
   { url: `${siteUrl}/guides/protein-powder-monthly-cost-uk`, changeFrequency: "monthly", priority: 0.6 },
   { url: `${siteUrl}/guides/clear-whey-vs-regular-whey-value`, changeFrequency: "monthly", priority: 0.6 },

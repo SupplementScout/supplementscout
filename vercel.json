@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "content/uk-buying-guides-sprint07-20261207": false,
       "content/uk-buying-guides-sprint06-20261206": false,
       "feat/organic-acquisition-sprint02-20261206": false,
       "feat/uk-supplement-price-research-20261205": false,

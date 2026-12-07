@@ -16,6 +16,7 @@ export async function generateMetadata({ searchParams }: Props = {}): Promise<Me
 
 const groups = [
   { title: "Protein value and budgeting", links: [
+    ["protein-flavour-price-differences", "Do different protein flavours cost more?", "Matched flavour prices and a separate retailer-coverage example."],
     ["protein-powder-monthly-cost-uk", "Plan a monthly protein powder budget", "Separate what you consume from the cash needed for a whole pack."],
     ["clear-whey-vs-regular-whey-value", "Clear whey versus regular whey value", "A dated exact-pack example: lower upfront price, higher protein unit cost."],
     ["cost-per-25g-protein", "Cost per 25 g of actual protein", "Use verified protein quantities rather than powder weight."],

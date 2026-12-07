@@ -2,11 +2,51 @@
 
 Owner-authorised research and one Draft PR; no release. Base main:
 `bd61f48a3b25f2c539e6fdbebe72577b87857f60`, fetched on 6 December 2026.
-Prepared change: [Draft PR600](https://github.com/SupplementScout/supplementscout/pull/600).
+Sprint06 prepared change: [PR600, now merged and LIVE VERIFIED](https://github.com/SupplementScout/supplementscout/pull/600).
 The detailed inventory, 66 query/page observations and all 25 candidate briefs
 are in [the research dataset](content-growth-sprint06-2026-12-06.json).
 
-## Decision
+## 7 December 2026 — Sprint 07 review of the same 25-brief backlog
+
+Current main41a09750 and public readback verify15 published guides plus /guides.
+PR600's monthly and clear-whey articles are now LIVE VERIFIED and are not
+rewritten. The JSON candidates retain their Sprint06 decision and now record
+a current decision, coverage and reason for every one of the25 briefs. This
+remains the editorial source of truth; no second backlog was created.
+
+Prepare **one** distinct Draft: /guides/protein-flavour-price-differences.
+Eight retained observations cover seven variants in two separate families.
+Four matched ISO-XP1.8kg flavours tie at£85.52 delivered at Whey Okay. Three
+Optimum Nutrition684g flavours tie at£30.98 there; a separate£25.90 Vanilla
+record at Dolphin Fitness illustrates a£5.08 retailer/coverage/date gap, not
+a causal flavour premium. The selection is not a UK market sample.
+
+Candidate B (samples) is HOLD: genuine public30g sachets exist, but no matched
+approved sample/full-pack formula-version/quantity/delivery pair was established.
+No PER4M nutrition was collected or transferred. Candidate C (RTD) is HOLD:
+energy drinks are not protein shakes, and the scoped Huel variants lack fresh
+qualifying offers and approved own-variant protein quantities. Plant/casein
+value alternatives lack their own exact approved protein basis; subscriptions,
+thresholds and bundles lack matched eligible contract/basket evidence. They
+remain research priorities, not quota replacements. Blend/source and matching
+method topics overlap existing pages and do not justify thin duplicates.
+
+Free public WheyWise blog/review and five adjacent buying pages were checked.
+Their unit-cost, chocolate, source-type and subscription coverage is adjacent
+to the selected within-family question; no exhaustive absence or ranking claim.
+Google UK returned302 to its consent screen; no bypass or rank claim. Final UK
+GSC7Nov–4Dec query/page evidence contains266 protein-filtered rows. The exact
+new intent has no returned row; clear-whey sachets has2 impressions/0clicks at
+63.5 on an existing product. This is not monthly demand or a growth forecast.
+
+New route: planned, noindex/follow, excluded from emitted sitemap. The existing
+index receives one link; all15 old articles, homepage and protected systems
+remain unchanged. No release T0, indexing, AI visibility, attribution or revenue
+is claimed for the Draft. Future measurement uses actual approved publication
+T0 and settled complete UK7/28-day data; no schedule is created. Validation:
+[existing Sprint07 rollout evidence](../rollouts/content-growth-sprint07-2026-12-07.md).
+
+## Sprint 06 historical decision
 
 Prepare two original buying guides and the missing `/guides` index. Retain the
 existing 13 guides unchanged. The first two proposed topics have enough exact

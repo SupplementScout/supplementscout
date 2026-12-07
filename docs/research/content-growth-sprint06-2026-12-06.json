@@ -1774,9 +1774,9 @@
       ],
       "intent": "Monthly purchase planning",
       "commercialRelevance": "High",
-      "existingUrl": null,
+      "existingUrl": "/guides/protein-powder-monthly-cost-uk",
       "intendedUrl": "/guides/protein-powder-monthly-cost-uk",
-      "decision": "SELECTED",
+      "decision": "LIVE VERIFIED",
       "evidence": "Reviewed ISO-XP735: £85.52,72x22g; public SERP monthly pricing pages",
       "evidenceClass": "Reviewed first-party example + public SERP observed",
       "competitorPages": [
@@ -1794,7 +1794,14 @@
       "clinicalRisk": "None; arithmetic only",
       "researchEffort": "Low",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "SELECTED",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "FULL",
+        "reason": "Published by PR600; retain the monthly budget article unchanged."
+      }
     },
     {
       "priority": 2,
@@ -1806,9 +1813,9 @@
       ],
       "intent": "Compare drink format and protein purchase",
       "commercialRelevance": "High",
-      "existingUrl": null,
+      "existingUrl": "/guides/clear-whey-vs-regular-whey-value",
       "intendedUrl": "/guides/clear-whey-vs-regular-whey-value",
-      "decision": "SELECTED",
+      "decision": "LIVE VERIFIED",
       "evidence": "Reviewed735/1020 exact nutrition and same check time; public SERP clear comparisons",
       "evidenceClass": "Reviewed first-party example + public SERP observed",
       "competitorPages": [
@@ -1827,7 +1834,14 @@
       "clinicalRisk": "None; avoid digestion/taste outcomes",
       "researchEffort": "Low",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "SELECTED",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "FULL",
+        "reason": "Published by PR600; retain the clear/regular whey article unchanged."
+      }
     },
     {
       "priority": 3,
@@ -1859,7 +1873,14 @@
       "clinicalRisk": "No outcome claims; approved named compound required",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "HOLD",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "NOT_COVERED",
+        "reason": "Existing capsule form/quantity approval gap remains; no new nutrition collection or approval."
+      }
     },
     {
       "priority": 4,
@@ -1873,7 +1894,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/protein-bar-singles-vs-multipacks",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Single271/1763 known; qualifying exact multipack missing in scoped readback",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -1891,7 +1912,14 @@
       "clinicalRisk": "None; price per bar only",
       "researchEffort": "Medium",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "Category and pack-size methods exist; a verified identical-flavour singles/multipack purchase pair is still required."
+      }
     },
     {
       "priority": 5,
@@ -1905,7 +1933,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/ready-to-drink-protein-vs-powder-cost",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need approved exact bottled and powder nutrition plus recorded shipping",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -1923,7 +1951,14 @@
       "clinicalRisk": "Avoid effectiveness claims",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "Candidate C: scoped active RTD catalogue includes energy drinks and Huel records without fresh qualifying offers or approved own-variant protein quantities; neither is a valid shake/powder value pair."
+      }
     },
     {
       "priority": 6,
@@ -1937,7 +1972,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/protein-samples-vs-full-tub-value",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need same-formula exact sample and full pack source records",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -1955,7 +1990,14 @@
       "clinicalRisk": "None; no taste testing claimed",
       "researchEffort": "Medium",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "Candidate B: genuine 30g PER4M sachets are publicly discoverable, but the scoped catalogue read supplies no exact matched sample/full-pack pair. Current manufacturer copy refers to 810g/1.8kg, not permission to transfer old 2.01kg nutrition. Delivery and formulation/version equivalence are not established. No sample nutrition inferred or collected."
+      }
     },
     {
       "priority": 7,
@@ -1969,7 +2011,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/protein-subscription-vs-one-off-cost",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need official dated subscription, renewal, delivery and cancellation terms",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -1987,7 +2029,14 @@
       "clinicalRisk": "No medical claims; contractual claims need official evidence",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "NOT_COVERED",
+        "reason": "Official recurring renewal/cancellation/delivery terms and matched one-off price are needed. Competitor assertions are not source approval."
+      }
     },
     {
       "priority": 8,
@@ -2001,7 +2050,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/supplement-free-delivery-threshold-value",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need approved exact basket and official retailer delivery policy; one-pack shipping is insufficient",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2019,7 +2068,14 @@
       "clinicalRisk": "None",
       "researchEffort": "Medium",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "The published delivery guide covers totals. Distinct marginal-basket intent requires a qualifying exact basket and dated official threshold; recorded single-pack shipping alone cannot establish a checkout result."
+      }
     },
     {
       "priority": 9,
@@ -2033,7 +2089,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/protein-discount-code-price-check",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need official valid code terms and reproducible exact checkout; no synthetic promo offers",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2051,39 +2107,90 @@
       "clinicalRisk": "None; advert claims evidence needed",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "No reproducible eligible promotional checkout or stacking terms; existing current-price pages cover basic comparison."
+      }
     },
     {
       "priority": 10,
       "cluster": "Labels",
-      "primaryQuery": "why protein powder flavours have different prices UK",
+      "primaryQuery": "do protein powder flavours have different prices UK",
       "supportingQuestions": [
-        "Same pack and formula?",
-        "Does protein content differ?"
+        "Do matched flavours cost the same at one storefront?",
+        "Can a lower flavour quote reflect different retailer coverage?",
+        "Which exact variant and delivery total should I check?"
       ],
       "intent": "Understand a flavour-specific purchase",
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/protein-flavour-price-differences",
-      "decision": "BACKLOG",
-      "evidence": "Need at least two exact same-family flavour prices and own approved labels",
-      "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
+      "decision": "DRAFT PREPARED",
+      "evidence": "Eight retained7December observations: seven exact variants in two separate families. Four ISO-XP1.8kg flavours tie at8552p; three ON684g flavours tie at3098p within Whey Okay. A second-storefront Vanilla quote2590p supplies a508p coverage/date gap, not a flavour premium.",
+      "evidenceClass": "Existing approved identities/mappings and retained dated retailer offers; source GET and public identity readback verified. Selected historical case study, not national evidence.",
       "competitorPages": [
         {
+          "url": "https://www.wheywise.co.uk/blog/best-chocolate-protein-powder-uk",
+          "relationship": "Adjacent flavour selection across products; no copied taste or ranking claims."
+        },
+        {
           "url": "https://www.wheywise.co.uk/blog/how-to-calculate-protein-cost-per-serving",
-          "relationship": "Adjacent theme unless exact intent stated"
+          "relationship": "Adjacent unit-cost method; selected page instead controls exact flavour/pack/storefront."
         }
       ],
       "possibleInternalLinks": [
+        "/guides",
         "/whey-protein",
-        "/guides/cost-per-25g-protein"
+        "/vegan-protein",
+        "/guides/cost-per-25g-protein",
+        "/guides/protein-powder-pack-size-value",
+        "/guides/supplement-prices-including-delivery",
+        "/product/applied-nutrition-iso-xp-18kg?variant=735",
+        "/product/optimum-nutrition-100-plant-protein-684g?variant=1623"
       ],
-      "cannibalisation": "Medium: keep exact-flavour question separate from general unit-cost formula",
-      "originalDataAngle": "Requires bounded approved exact-variant evidence; do not fabricate examples",
+      "cannibalisation": "Low within this scope: same-family/flavour/storefront control and coverage confounding. Existing25g protein method, pack-size and cross-retailer study retain their primary intents.",
+      "originalDataAngle": "Controlled same-storefront flavour ties plus a separate same-flavour cross-storefront counterexample; exact source IDs and non-simultaneous dates retained.",
       "clinicalRisk": "None; no flavour ratings",
       "researchEffort": "Medium",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "Candidate A: eight retained observations, seven exact variants, two separate families. Four matched ISO-XP flavours tie at 8552p; three same-store plant flavours tie at3098p. Separate Vanilla storefront coverage produces508p, not a causal flavour premium. New distinct guide prepared, planned/noindex, not published.",
+        "publicationBrief": {
+          "productIds": [
+            178,
+            70
+          ],
+          "variantIds": [
+            732,
+            1762,
+            734,
+            735,
+            1034,
+            1622,
+            1623
+          ],
+          "sourceSnapshot": "app/lib/research/protein-flavour-prices-2026-12-07.json",
+          "ownApprovedNutrition": "Read existing ISO-XP evidence for identity only; no nutrient or serving arithmetic published, and no approval created.",
+          "priceDates": [
+            "2026-12-06T14:35:31.781+00:00",
+            "2026-12-07T11:37:18.204+00:00"
+          ],
+          "delivery": "Only recorded399p/395p; postcode/basket/threshold checkout not verified.",
+          "commercialRelevance": "Helps readers keep the chosen exact flavour and identify a current retailer offer without assuming a family-level starting price.",
+          "sourceQuality": "Approved active canonical identities and mapped source identifiers; exact source options and timestamps checked. Official/public pages establish identity, not feed price or stock approval.",
+          "newInformation": "No observed flavour premium in the controlled sets; a508p apparent difference also appears when flavour is held constant and retailer changes."
+        }
+      },
+      "sprint06PrimaryQuery": "why protein powder flavours have different prices UK"
     },
     {
       "priority": 11,
@@ -2097,7 +2204,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/protein-powder-reformulation-pack-check",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need retained manufacturer old/new labels and exact version identities",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2115,7 +2222,14 @@
       "clinicalRisk": "No outcome claims; avoid unsupported shrinkflation claims",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "NOT_COVERED",
+        "reason": "Exact old/new manufacturer versions and historical labels required; no reformulation or shrinkflation inferred from weight/name."
+      }
     },
     {
       "priority": 12,
@@ -2129,7 +2243,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/plant-protein-vs-whey-cost",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need approved exact plant and whey label quantities",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2147,7 +2261,14 @@
       "clinicalRisk": "Medium; any completeness/health discussion needs primary authoritative sources",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "Plant and whey categories exist; scoped plant variants lack own approved protein quantities. Do not inherit parent nutrition or claim equivalent formula/health outcomes."
+      }
     },
     {
       "priority": 13,
@@ -2161,7 +2282,7 @@
       "commercialRelevance": "Medium",
       "existingUrl": null,
       "intendedUrl": "/guides/casein-vs-whey-price",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need approved casein exact nutrition, source identity and fresh comparable offers",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2179,7 +2300,14 @@
       "clinicalRisk": "High if discussing sleep/absorption; keep purchase-only or obtain clinical review",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "NOT_COVERED",
+        "reason": "Casein product67 has recorded purchase prices but no own approved exact-variant protein basis; a cross-formula premium-isolate pair alone is a weak answer to broader casein value."
+      }
     },
     {
       "priority": 14,
@@ -2193,7 +2321,7 @@
       "commercialRelevance": "Medium",
       "existingUrl": null,
       "intendedUrl": "/guides/beef-protein-vs-whey-cost",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "BeefXP749 tracked; exact per-flavour nutrition approval still needed",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2211,7 +2339,14 @@
       "clinicalRisk": "Medium; amino acid/medical claims require primary evidence",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "Approved own-flavour beef protein quantities and source identity still required. Clear whey article does not prove beef formula equivalence."
+      }
     },
     {
       "priority": 15,
@@ -2225,7 +2360,7 @@
       "commercialRelevance": "Medium",
       "existingUrl": null,
       "intendedUrl": "/guides/whey-blend-vs-single-source-value",
-      "decision": "BACKLOG",
+      "decision": "CONSOLIDATE",
       "evidence": "Need official ingredient lists and exact approved finished-product nutrition",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2243,7 +2378,14 @@
       "clinicalRisk": "Medium; no quality hierarchy inferred",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "High cannibalisation with existing isolate/concentrate formula-choice guide. No separate thin article; frozen guide is not reopened."
+      }
     },
     {
       "priority": 16,
@@ -2257,7 +2399,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/creatine-gummies-vs-powder-cost",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need approved exact gummy quantity/form and count; catalogue name is not proof",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2275,7 +2417,14 @@
       "clinicalRisk": "Medium; no dosing/efficacy claims",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "NOT_COVERED",
+        "reason": "Own approved gummy form/quantity/count missing; no quantity inferred from catalogue title."
+      }
     },
     {
       "priority": 17,
@@ -2289,7 +2438,7 @@
       "commercialRelevance": "Medium",
       "existingUrl": null,
       "intendedUrl": "/guides/electrolyte-powder-label-value",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need approved exact sodium/serving records; no extra nutrition collection authorised here",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2307,7 +2456,14 @@
       "clinicalRisk": "High if recommending intake or hydration outcomes; defer clinical advice",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "NOT_COVERED",
+        "reason": "Approved sodium/serving evidence missing; no clinical hydration advice or new nutrition task."
+      }
     },
     {
       "priority": 18,
@@ -2321,7 +2477,7 @@
       "commercialRelevance": "Medium",
       "existingUrl": null,
       "intendedUrl": "/guides/eaa-powder-vs-capsules-cost",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need approved named ingredient panel and exact pack counts for both formats",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2339,7 +2495,14 @@
       "clinicalRisk": "High for performance claims; purchase-only scope",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "NOT_COVERED",
+        "reason": "Exact own-formula quantified amino-acid and pack-count pair missing."
+      }
     },
     {
       "priority": 19,
@@ -2353,7 +2516,7 @@
       "commercialRelevance": "Medium",
       "existingUrl": null,
       "intendedUrl": "/guides/imported-supplements-uk-total-cost",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need current HMRC/import rules, official delivery and exact UK/non-UK product identity",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2371,7 +2534,14 @@
       "clinicalRisk": "Legal and product compliance review required; no guidance without current primary sources",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "Delivery method is already covered; cross-border legal/import advice and exact final purchase need current official evidence and separately bounded review."
+      }
     },
     {
       "priority": 20,
@@ -2385,7 +2555,7 @@
       "commercialRelevance": "Medium",
       "existingUrl": null,
       "intendedUrl": "/guides/short-dated-protein-powder-buying-checks",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need official FSA date-label guidance and exact retailer date disclosures; no assumptions about safety",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2403,7 +2573,14 @@
       "clinicalRisk": "High food-safety risk; authoritative review before commissioning",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "NOT_COVERED",
+        "reason": "Food-safety/date-label evidence and an exact disclosed retail date required; no safety inference."
+      }
     },
     {
       "priority": 21,
@@ -2417,7 +2594,7 @@
       "commercialRelevance": "High",
       "existingUrl": null,
       "intendedUrl": "/guides/supplement-bundle-vs-separate-packs",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need official exact bundle quantities and separately recorded eligible basket totals",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2435,7 +2612,14 @@
       "clinicalRisk": "None; no combined-use recommendations",
       "researchEffort": "Medium",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "Need an exact bundle and equivalent individually purchasable contents, dated eligible prices and both basket deliveries. Sample bundles found publicly are not a matched approved comparison."
+      }
     },
     {
       "priority": 22,
@@ -2449,7 +2633,7 @@
       "commercialRelevance": "Medium",
       "existingUrl": null,
       "intendedUrl": "/guides/protein-bars-vs-shakes-cost",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need approved exact bar and bottled-shake nutrition and their recorded delivery",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2467,7 +2651,14 @@
       "clinicalRisk": "Medium if satiety or diet claims; exclude those",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "PARTIAL",
+        "reason": "Current bar category and protein-unit method do not supply a verified exact bar/bottled-shake protein pair."
+      }
     },
     {
       "priority": 23,
@@ -2481,7 +2672,7 @@
       "commercialRelevance": "High",
       "existingUrl": "/how-we-compare",
       "intendedUrl": "/how-we-compare",
-      "decision": "EXISTING: future contextual addition only",
+      "decision": "EXISTING",
       "evidence": "Existing identity and variant-resolution mechanism; future shopper examples need review",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2499,7 +2690,14 @@
       "clinicalRisk": "None",
       "researchEffort": "Low",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "EXISTING: future contextual addition only",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "FULL",
+        "reason": "Use /how-we-compare and existing exact variant links; high cannibalisation, no new article."
+      }
     },
     {
       "priority": 24,
@@ -2513,7 +2711,7 @@
       "commercialRelevance": "Medium",
       "existingUrl": null,
       "intendedUrl": "/guides/supplement-testing-logo-buying-checks",
-      "decision": "BACKLOG",
+      "decision": "HOLD",
       "evidence": "Need official LGC programme definitions and exact current certification registry; no testing performed here",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2531,7 +2729,14 @@
       "clinicalRisk": "Medium; certification is not a medical endorsement",
       "researchEffort": "High",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "BACKLOG",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "NOT_COVERED",
+        "reason": "Official current programme definitions plus exact product registry evidence needed; no certification inferred."
+      }
     },
     {
       "priority": 25,
@@ -2545,7 +2750,7 @@
       "commercialRelevance": "High",
       "existingUrl": "/guides/uk-supplement-price-check-2026-12",
       "intendedUrl": "/guides/uk-supplement-price-check-2026-12",
-      "decision": "EXISTING: retain protected approved copy",
+      "decision": "EXISTING",
       "evidence": "Existing44/19/£4.89 primary and50/21/110/£4.78 storefront secondary; no new research page",
       "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
       "competitorPages": [
@@ -2563,7 +2768,14 @@
       "clinicalRisk": "None",
       "researchEffort": "Low",
       "searchVolume": "UNKNOWN",
-      "keywordDifficulty": "UNKNOWN"
+      "keywordDifficulty": "UNKNOWN",
+      "sprint06Decision": "EXISTING: retain protected approved copy",
+      "latestReview": {
+        "date": "2026-12-07",
+        "sprint": "07",
+        "coverage": "FULL",
+        "reason": "Approved PR598 study already covers gaps versus savings; preserve original44/50 datasets and published text."
+      }
     }
   ],
   "selected": [
@@ -2577,5 +2789,139 @@
     "preparedGuideLinks": 15
   },
   "aiVisibility": "NOT MEASURED",
-  "paidCredits": 0
+  "paidCredits": 0,
+  "sprint07Review": {
+    "date": "2026-12-07",
+    "base": "41a0975030621b20ecc33ded565e076aa55fec30",
+    "published": {
+      "guides": 15,
+      "hubHTTP": 200,
+      "verifiedAt": "2026-12-07T14:15:41.682Z",
+      "allGuideHTTP200": true,
+      "allGuideIndexFollow": true,
+      "publicationT0": "2026-12-07T12:47:45.174Z",
+      "googleIndexing": "PR600 initial inspection unknown to Google; not re-inspected in this research sprint"
+    },
+    "backlogCount": 25,
+    "selected": [
+      "/guides/protein-flavour-price-differences"
+    ],
+    "draftCount": 1,
+    "competitor": {
+      "observedAt": "2026-12-07T14:15:41.682Z",
+      "blog": "https://www.wheywise.co.uk/blog",
+      "reviews": "https://www.wheywise.co.uk/protein-reviews",
+      "reviewedPages": [
+        {
+          "url": "https://www.wheywise.co.uk/blog/best-chocolate-protein-powder-uk",
+          "http": 200,
+          "title": "Best Chocolate Protein Powder UK 2026: Prices Checked"
+        },
+        {
+          "url": "https://www.wheywise.co.uk/blog/how-to-calculate-protein-cost-per-serving",
+          "http": 200,
+          "title": "Protein Cost Per 25g UK: Formula and Worked Example"
+        },
+        {
+          "url": "https://www.wheywise.co.uk/blog/whey-protein-bundles-subscriptions-uk",
+          "http": 200,
+          "title": "Whey Protein Bundles and Subscriptions UK: Worth It in 2026?"
+        },
+        {
+          "url": "https://www.wheywise.co.uk/blog/best-casein-protein-uk-2026",
+          "http": 200,
+          "title": "Best Casein Protein UK 2026: Slow-Release Powders Ranked"
+        },
+        {
+          "url": "https://www.wheywise.co.uk/blog/vegan-protein-vs-whey-protein-uk",
+          "http": 200,
+          "title": "Vegan Protein vs Whey UK: Which Is Better? | WheyWise"
+        }
+      ],
+      "finding": "Broad cost/unit, chocolate selection, source-type and bundle/subscription coverage. Opportunity inferred: explain matched flavour prices versus changing retailer coverage, using own exact-variant records. No claim of absent competitor content beyond inspected pages.",
+      "traffic": "UNKNOWN",
+      "rankings": "NOT MEASURED",
+      "copying": "No titles, structure, taste tests, reviews or health claims copied"
+    },
+    "serp": {
+      "searchQueries": [
+        "protein powder different flavours different prices UK",
+        "protein powder samples sachets vs tub value UK",
+        "ready to drink protein shakes vs powder cost UK"
+      ],
+      "publicSources": [
+        "https://www.musclesupply.co.uk/blogs/buying-guides/best-protein-powder-samples-uk-brands-flavours-to-try",
+        "https://www.theboxsupplements.co.uk/collections/protein-samples",
+        "https://per4mbetter.com/products/per4m-whey-advanced-protein-sample",
+        "https://appliednutrition.uk/collections/protein-shakes"
+      ],
+      "googleUK": {
+        "url": "https://www.google.co.uk/search?q=protein+powder+flavour+price+difference+UK&hl=en&gl=gb",
+        "at": "2026-12-07T14:17:01.910Z",
+        "http": 302,
+        "location": "https://consent.google.co.uk/ml?continue=https://www.google.co.uk/search%3Fq%3Dprotein%2Bpowder%2Bflavour%2Bprice%2Bdifference%2BUK%26hl%3Den%26gl%3Dgb&gl=GB&m=0&pc=srp&uxe=bip&cm=2&hl=en&src=1",
+        "challenge": false,
+        "excerpt": " 302 Moved 302 Moved The document has moved here . "
+      },
+      "limitation": "Google UK ordinary GET redirected302 to consent; no result positions obtained, no bypass. Web search supplies discovery only, not verified Google UK ranks.",
+      "volume": "UNKNOWN",
+      "difficulty": "UNKNOWN"
+    },
+    "gsc": {
+      "start": "2026-11-07",
+      "end": "2026-12-04",
+      "country": "gbr",
+      "dataState": "final",
+      "type": "web",
+      "filter": "query contains protein",
+      "rows": 266,
+      "hasMore": false,
+      "exactNewIntent": "NO ROW in returned scoped query-page rows; not evidence of zero demand",
+      "sampleAdjacent": {
+        "query": "clear whey protein sachets",
+        "url": "https://www.supplementscout.co.uk/product/myprotein-clear-whey-protein-isolate",
+        "impressions": 2,
+        "clicks": 0,
+        "position": 63.5
+      },
+      "note": "Reported historical impressions are not monthly search volume or a prediction. Long persona-like rows excluded from prioritisation; no raw private GSC payload committed."
+    },
+    "evidence": {
+      "snapshot": "app/lib/research/protein-flavour-prices-2026-12-07.json",
+      "retrievedAt": "2026-12-07T14:12:51.058Z",
+      "rows": 8,
+      "variants": 7,
+      "families": 2,
+      "raw": "Ignored local evidence only; no external export",
+      "formula": "ISO-XP own existing approved variant evidence/source checked; plant comparison is only within its existing canonical family. No nutrition equivalence or formula-effect inference.",
+      "publicChecks": "Product pages checked for identities only; their displayed prices/stock were not imported."
+    },
+    "measurement": {
+      "targetIntent": "Whether a flavour costs more within an exact family/pack at the same storefront; distinguish retailer coverage from flavour effect.",
+      "publicationT0": null,
+      "publication": "NOT STARTED",
+      "indexing": "NOT APPLICABLE: Draft route planned/noindex and not deployed",
+      "UKGSC": {
+        "impressions": "NOT AVAILABLE before publication",
+        "queries": "NOT AVAILABLE before publication",
+        "clicks": "NOT AVAILABLE before publication",
+        "ctr": "NOT AVAILABLE before publication",
+        "averagePosition": "NOT AVAILABLE before publication"
+      },
+      "commercialNavigation": "Existing page_view/product navigation and retailer outbound mechanism only; attribution availability must be checked after future approved release. No new tracking.",
+      "retailerOutboundClicks": "NOT MEASURED",
+      "affiliateRevenue": "NOT MEASURED",
+      "aiDiscovery": "NOT MEASURED",
+      "evaluation": "Set actual publication T0 only after future approval; evaluate complete settled UK7/28-day windows, not partial launch day; no schedule or traffic promise."
+    },
+    "nextPriorities": [
+      "Obtain existing approved exact sample/full-pack identity, formula version and delivery evidence for candidate B; adjacent GSC sachet query is a small observed signal, not demand volume.",
+      "Review an actual qualifying bottled protein shake with own approved protein amount and delivery before candidate C.",
+      "Matched basket/official threshold evidence for free-delivery decisions; keep separate from existing delivered-total guide."
+    ],
+    "paidCredits": 0,
+    "productionWrites": 0,
+    "outreach": 0,
+    "social": 0
+  }
 }

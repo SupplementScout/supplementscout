@@ -1,5 +1,22 @@
 # SupplementScout SEO Execution Plan
 
+**7 December 2026 Content Growth Sprint 07 — bounded owner-authorised Draft:**
+The latest owner request permits free public/first-party research and one
+focused Draft after reviewing the existing25-brief backlog. One matched-flavour
+guide qualifies; samples, RTD and weaker alternatives remain evidence-gated.
+This supersedes earlier no-next-sprint wording only for this scope. Preserve
+PR600 and all15 published articles; the existing /guides index gets one link.
+New /guides/protein-flavour-price-differences stays planned/noindex/follow and
+outside the emitted sitemap; branch deployment is disabled. SEO20 remains
+frozen/binding; SEO21–35, Experiment01 through29December, PR576/597/598/599/600
+and all catalogue/nutrition/retailer/security controls retain their states.
+No merge, deployment, production business-data write, offer refresh, Google
+submission, paid credit, private external export, outreach, social activity or
+schedule. The existing Sprint06 backlog remains the editorial source of truth;
+validation and Draft handoff: docs/rollouts/content-growth-sprint07-2026-12-07.md.
+Stop after the justified Draft; publication needs a later owner decision.
+
+
 **7 December 2026 PR600 — owner-approved production release LIVE VERIFIED:**
 Exact reviewed 1b9b21af0e1079cd4d4ce26b164a5e3ab545ad02 was ordinarily squash merged as
 038d69fc12d460bccf1db2178122b57536548492; tree761c35e914c0f87b1a136aa27645fbb930985eea
@@ -1519,6 +1536,8 @@ Console evidence and user value.
 
 | SEO-35 | P1 | Prepare two substantiated UK protein buying guides and the missing /guides index under the owner's Sprint06 decision. | `LIVE VERIFIED` | Owner-approved PR600 squash038d69fc, tree parity761c35e9; automatic Productiondpl_Gtgu9CvmF3rxhm2Q9iPzhNmyv9eD READY2026-12-07T12:47:45.174Z. Three public routes200/index/follow/self-canonical,15 guide links,16 sitemap entries, four widths/keyboard PASS. Fresh focused115, reviewed quick1633/full4661 and main CI PASS. No business-data writes; source/pricing/nutrition/protected systems unchanged. Evidence: docs/rollouts/content-growth-sprint06-2026-12-06.md. |
 
+| SEO-36 | P1 | Prepare a substantiated matched-flavour price guide after reviewing the existing25-brief backlog. | `CODE COMPLETE` | Owner-authorised Sprint07 Draft only: one matched-flavour guide, planned/noindex, excluded from emitted sitemap;16-link index. Focused59, quick1636/full4664, TypeScript/ESLint/build/baseline/Guardian PASS,3 existing skips/5 warnings. Four-width actual-build/keyboard/17-link QA, retained-source8-row reconciliation and existing performance guard PASS. Exact-head CI recorded on Draft; no release. Evidence: docs/rollouts/content-growth-sprint07-2026-12-07.md. |
+
 ## 6. Current active task
 
 Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
@@ -1802,6 +1821,22 @@ SEO-07 manual evidence queue is now complete:
 - Preserve the existing catalogue, merge, import and automation safety rules.
 
 ## 11. Execution evidence
+
+### SEO-36 — 7 December 2026 CODE COMPLETE / Draft only
+
+The owner's bounded Sprint07 request authorises one distinct matched-flavour
+guide after review of all25 existing briefs. Fifteen published guides remain
+unchanged; the existing library gains one link. Eight retained observations
+for seven variants distinguish within-storefront price ties from a508p
+cross-storefront/date/coverage gap. Samples/RTD and weaker alternatives remain
+HOLD for their exact evidence gaps; no quota article or new nutrition task.
+Focused59, quick1636/full4664, TS/ESLint/build/baseline/Guardian and actual-build
+four-width/keyboard/17-link QA pass. Existing CSS/client-source/read contracts
+and protected systems are preserved. Route planned/noindex/outside sitemap;
+branch deployment disabled. Exact-head CI receipts are on the Draft PR.
+Only SEO20 remains IN PROGRESS and frozen/binding. No publication, deployment,
+production business-data write, paid credit, Google submission or outreach.
+[Evidence](rollouts/content-growth-sprint07-2026-12-07.md).
 
 ### SEO-35 — 7 December 2026 LIVE VERIFIED / production release
 

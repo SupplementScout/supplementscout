@@ -4,6 +4,24 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+**7 December 2026 Content Growth Sprint 07 — bounded owner-authorised Draft:**
+The latest owner request permits free public/first-party research and one
+focused Draft after reviewing the existing25-brief backlog. One matched-flavour
+guide qualifies; samples, RTD and weaker alternatives remain evidence-gated.
+This supersedes earlier no-next-sprint wording only for this scope. Preserve
+PR600 and all15 published articles; the existing /guides index gets one link.
+New /guides/protein-flavour-price-differences stays planned/noindex/follow and
+outside the emitted sitemap; branch deployment is disabled. SEO20 remains
+frozen/binding; SEO21–35, Experiment01 through29December, PR576/597/598/599/600
+and all catalogue/nutrition/retailer/security controls retain their states.
+No merge, deployment, production business-data write, offer refresh, Google
+submission, paid credit, private external export, outreach, social activity or
+schedule. The existing Sprint06 backlog remains the editorial source of truth;
+validation and Draft handoff: docs/rollouts/content-growth-sprint07-2026-12-07.md.
+Stop after the justified Draft; publication needs a later owner decision.
+
+
+
 **7 December 2026 PR600 — owner-approved production release LIVE VERIFIED:**
 Exact reviewed 1b9b21af0e1079cd4d4ce26b164a5e3ab545ad02 was ordinarily squash merged as
 038d69fc12d460bccf1db2178122b57536548492; tree761c35e914c0f87b1a136aa27645fbb930985eea
