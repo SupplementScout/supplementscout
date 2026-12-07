@@ -1,5 +1,35 @@
 # SupplementScout Operating Plan
 
+**7 December 2026 PR600 — owner-approved production release LIVE VERIFIED:**
+Exact reviewed 1b9b21af0e1079cd4d4ce26b164a5e3ab545ad02 was ordinarily squash merged as
+038d69fc12d460bccf1db2178122b57536548492; tree761c35e914c0f87b1a136aa27645fbb930985eea
+is identical to the approved tree. Existing checks pass; no force/admin bypass
+or branch-rule change. The owner's explicit correction confirms absent branch
+protection is not a prerequisite. Automatic Git/main Production dpl_Gtgu9CvmF3rxhm2Q9iPzhNmyv9eD
+is READY at 2026-12-07T12:47:45.174Z; first public hub200 readback completed
+2026-12-07T12:49:10.464Z. Independent public QA verifies the three new
+routes,15 guide destinations,16 unique guide/hub sitemap entries, exact735/1020
+links, query noindex/base canonicals, JSON-LD and homepage desktop/mobile/footer
+discovery. All13 prior guide metadata and six protected product routes pass;
+four widths and keyboard/table/menu QA pass with no new-route resource errors.
+Fresh focused115 and Guardian pass; approved quick1633/full4661, TS/ESLint/build
+and reviewed GitGuardian pass. Squash main full/Guardian/Vercel CI pass.
+Minimal lifecycle/evidence closeout is gated separately before its main push.
+Only the three verified routes now become live_verified; no article, price,
+nutrition, snapshot, dependency, importer or new runtime reader change.
+SEO20/SEO21–34, Experiment01 through29December, PR576/597/598/599 and all
+retailer/Gladiator/10Reps/WheyOkay/ReviewQueue/IndexNow/PhaseA/B controls stay
+protected. Production business-data writes0, paid credits0, outreach0, social0.
+T0=2026-12-07T12:47:45.174Z; complete reporting windows8–14December2026 and
+8December2026–4January2027, assessed only with settled final data. Initial GSC
+readback: all3 URLs unknown to Google; technical indexability is not indexation.
+Existing Google OAuth and inspection tools are read-only: submission0, no
+IndexNow substitution or scope expansion. AI visibility NOT MEASURED. This
+release decision supersedes earlier Draft-only STOP limits for PR600 alone.
+Finish the bounded closeout and STOP; no next sprint. Evidence:
+docs/rollouts/content-growth-sprint06-2026-12-06.md and companion JSON.
+
+
 **6 December 2026 Content Growth Sprint 06 — bounded Draft preparation:**
 The owner's latest strategy decision authorises free content research and up
 to three evidence-backed guides. Prepared scope is two distinct guides

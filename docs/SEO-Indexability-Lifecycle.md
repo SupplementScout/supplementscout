@@ -5,6 +5,16 @@
 hub  
 **Source of truth:** `app/lib/indexabilityLifecycle.ts`
 
+## 7 December 2026 — PR600 release verified
+
+Owner-approved PR600 was normally squash merged as 038d69fc12d460bccf1db2178122b57536548492.
+Automatic Production dpl_Gtgu9CvmF3rxhm2Q9iPzhNmyv9eD is READY; independent public
+verification of /guides and both new protein guides passed before their three
+registry states changed to live_verified. Prior Draft-only limits below are
+historical. Robots/sitemap behaviour stays index/follow and emitted; all other
+route states, caches, errors and source data are unchanged. See the existing
+Sprint06 rollout evidence for deployment timestamps, tests and public readback.
+
 ## 6 December 2026 — bounded owner decision for Sprint 06
 
 The owner explicitly requests indexable/crawlable Draft HTML for two new buying

@@ -51,10 +51,10 @@ export const PUBLIC_INDEXABILITY_LIFECYCLE = Object.freeze({
   "/guides/per4m-whey-vs-applied-nutrition-critical-whey": "live_verified",
   "/guides/abe-vs-abe-pump": "live_verified",
   "/guides/uk-supplement-price-check-2026-12": "live_verified",
-  // Sprint 06: owner requested indexable Draft code; release remains withheld.
-  "/guides": "launch_approved",
-  "/guides/protein-powder-monthly-cost-uk": "launch_approved",
-  "/guides/clear-whey-vs-regular-whey-value": "launch_approved",
+  // PR600: owner-approved production release independently verified 7 December 2026.
+  "/guides": "live_verified",
+  "/guides/protein-powder-monthly-cost-uk": "live_verified",
+  "/guides/clear-whey-vs-regular-whey-value": "live_verified",
 } satisfies Readonly<Record<string, IndexabilityLifecycleStatus>>);
 
 /** Reserved decisions which deliberately do not create public routes. */

@@ -92,7 +92,7 @@ test("approved public routes have one explicit live-verified lifecycle", () => {
 
 test("the public lifecycle registry is complete, routable and separate from owner-deferred decisions", () => {
   assert.ok(["launch_approved", "live_verified"].includes(researchStatus));
-  assert.equal(liveVerifiedPaths.length, researchStatus === "live_verified" ? 29 : 28);
+  assert.equal(liveVerifiedPaths.length, researchStatus === "live_verified" ? 32 : 31);
   assert.deepEqual(plannedPaths, [
     "/testosterone-boosters",
     "/fat-burners",
@@ -100,7 +100,7 @@ test("the public lifecycle registry is complete, routable and separate from owne
     "/nootropics",
     "/carbohydrates",
   ]);
-  assert.deepEqual(launchApprovedPaths, [...(researchStatus === "launch_approved" ? [researchPath] : []), ...staticEditorialPaths]);
+  assert.deepEqual(launchApprovedPaths, researchStatus === "launch_approved" ? [researchPath] : []);
   assert.equal(publicPaths.length, 37);
   for (const route of publicPaths) {
     assert.equal(fs.existsSync(pageFiles.get(route)), true, route);

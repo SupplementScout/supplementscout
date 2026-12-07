@@ -629,5 +629,897 @@
   "productionDataWrites": 0,
   "paidCredits": 0,
   "outreach": 0,
-  "googleSubmissions": 0
+  "googleSubmissions": 0,
+  "release": {
+    "status": "LIVE VERIFIED",
+    "ownerApprovedHead": "1b9b21af0e1079cd4d4ce26b164a5e3ab545ad02",
+    "squashSha": "038d69fc12d460bccf1db2178122b57536548492",
+    "approvedTree": "761c35e914c0f87b1a136aa27645fbb930985eea",
+    "preReleaseMain": "bd61f48a3b25f2c539e6fdbebe72577b87857f60",
+    "mergedAt": "2026-12-07T12:47:08Z",
+    "projectId": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c",
+    "teamId": "team_1RQu0vdcBjVpCZcW3JqGdZcz",
+    "deployment": {
+      "id": "dpl_Gtgu9CvmF3rxhm2Q9iPzhNmyv9eD",
+      "url": "supplementscout-fqv6h7rr3-supplement-scout.vercel.app",
+      "name": "supplementscout",
+      "target": "production",
+      "readyState": "READY",
+      "createdAt": 1796647630888,
+      "buildingAt": 1796647632218,
+      "ready": 1796647665174,
+      "meta": {
+        "githubCommitRef": "main",
+        "githubCommitSha": "038d69fc12d460bccf1db2178122b57536548492",
+        "githubCommitMessage": "Publish UK protein buying guides and guides index (#600)\n\nPublish the UK monthly protein budgeting guide and the clear-versus-conventional\nwhey value guide, using retained exact-variant nutrition and historical delivered\nprices dated 6 December 2026. Add the guides index with all15 guide links an...",
+        "githubRepo": "supplementscout",
+        "githubOrg": "SupplementScout"
+      },
+      "alias": [
+        "www.supplementscout.co.uk",
+        "supplementscout.vercel.app",
+        "supplementscout.co.uk"
+      ],
+      "firstReadyAt": "2026-12-07T12:47:45.174Z"
+    },
+    "publicationT0": "2026-12-07T12:47:45.174Z",
+    "firstPublicReadback": "2026-12-07T12:49:10.464Z",
+    "verifiedUrls": [
+      {
+        "url": "https://www.supplementscout.co.uk/guides",
+        "http": 200,
+        "title": "UK Supplement Buying Guides | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides",
+        "robots": "index, follow"
+      },
+      {
+        "url": "https://www.supplementscout.co.uk/guides/protein-powder-monthly-cost-uk",
+        "http": 200,
+        "title": "How Much Does Protein Powder Cost Per Month in the UK? | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides/protein-powder-monthly-cost-uk",
+        "robots": "index, follow"
+      },
+      {
+        "url": "https://www.supplementscout.co.uk/guides/clear-whey-vs-regular-whey-value",
+        "http": 200,
+        "title": "Clear Whey vs Regular Whey: Which Is Better Value in the UK? | SupplementScout",
+        "canonical": "https://www.supplementscout.co.uk/guides/clear-whey-vs-regular-whey-value",
+        "robots": "index, follow"
+      }
+    ],
+    "publicQa": {
+      "startedAt": "2026-12-07T12:51:17.439Z",
+      "completedAt": "2026-12-07T12:52:19.390Z",
+      "views": [
+        {
+          "route": "/guides",
+          "width": 1440,
+          "scroll": 1425,
+          "h1": "UK Supplement Buying Guides",
+          "title": "UK Supplement Buying Guides | SupplementScout",
+          "description": "Make sense of supplement pack prices, protein value, delivery and exact product choices. Browse SupplementScout's UK buying guides and original price research.",
+          "canonical": "https://www.supplementscout.co.uk/guides",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides",
+          "width": 768,
+          "scroll": 753,
+          "h1": "UK Supplement Buying Guides",
+          "title": "UK Supplement Buying Guides | SupplementScout",
+          "description": "Make sense of supplement pack prices, protein value, delivery and exact product choices. Browse SupplementScout's UK buying guides and original price research.",
+          "canonical": "https://www.supplementscout.co.uk/guides",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides",
+          "width": 390,
+          "scroll": 390,
+          "h1": "UK Supplement Buying Guides",
+          "title": "UK Supplement Buying Guides | SupplementScout",
+          "description": "Make sense of supplement pack prices, protein value, delivery and exact product choices. Browse SupplementScout's UK buying guides and original price research.",
+          "canonical": "https://www.supplementscout.co.uk/guides",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides",
+          "width": 320,
+          "scroll": 320,
+          "h1": "UK Supplement Buying Guides",
+          "title": "UK Supplement Buying Guides | SupplementScout",
+          "description": "Make sense of supplement pack prices, protein value, delivery and exact product choices. Browse SupplementScout's UK buying guides and original price research.",
+          "canonical": "https://www.supplementscout.co.uk/guides",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides/protein-powder-monthly-cost-uk",
+          "width": 1440,
+          "scroll": 1425,
+          "h1": "How Much Does Protein Powder Cost Per Month in the UK?",
+          "title": "How Much Does Protein Powder Cost Per Month in the UK? | SupplementScout",
+          "description": "Plan a protein powder budget with a dated UK delivered-price example. Separate the cash paid for a pack from monthly use, scoop cost and actual protein cost.",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-powder-monthly-cost-uk",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/0lc7ouhjxhufe.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/308ujrdr5rv1m.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides/protein-powder-monthly-cost-uk",
+          "width": 768,
+          "scroll": 753,
+          "h1": "How Much Does Protein Powder Cost Per Month in the UK?",
+          "title": "How Much Does Protein Powder Cost Per Month in the UK? | SupplementScout",
+          "description": "Plan a protein powder budget with a dated UK delivered-price example. Separate the cash paid for a pack from monthly use, scoop cost and actual protein cost.",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-powder-monthly-cost-uk",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/0lc7ouhjxhufe.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides/protein-powder-monthly-cost-uk",
+          "width": 390,
+          "scroll": 390,
+          "h1": "How Much Does Protein Powder Cost Per Month in the UK?",
+          "title": "How Much Does Protein Powder Cost Per Month in the UK? | SupplementScout",
+          "description": "Plan a protein powder budget with a dated UK delivered-price example. Separate the cash paid for a pack from monthly use, scoop cost and actual protein cost.",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-powder-monthly-cost-uk",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/0lc7ouhjxhufe.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides/protein-powder-monthly-cost-uk",
+          "width": 320,
+          "scroll": 320,
+          "h1": "How Much Does Protein Powder Cost Per Month in the UK?",
+          "title": "How Much Does Protein Powder Cost Per Month in the UK? | SupplementScout",
+          "description": "Plan a protein powder budget with a dated UK delivered-price example. Separate the cash paid for a pack from monthly use, scoop cost and actual protein cost.",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-powder-monthly-cost-uk",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/0lc7ouhjxhufe.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides/clear-whey-vs-regular-whey-value",
+          "width": 1440,
+          "scroll": 1425,
+          "h1": "Clear Whey vs Regular Whey: Which Is Better Value in the UK?",
+          "title": "Clear Whey vs Regular Whey: Which Is Better Value in the UK? | SupplementScout",
+          "description": "A dated UK clear whey and regular whey comparison: exact flavours, delivered pack prices and approved protein quantities. See why the cheaper pack can cost more per 25 g.",
+          "canonical": "https://www.supplementscout.co.uk/guides/clear-whey-vs-regular-whey-value",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/0mcgaqeqrndcv.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/308ujrdr5rv1m.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides/clear-whey-vs-regular-whey-value",
+          "width": 768,
+          "scroll": 753,
+          "h1": "Clear Whey vs Regular Whey: Which Is Better Value in the UK?",
+          "title": "Clear Whey vs Regular Whey: Which Is Better Value in the UK? | SupplementScout",
+          "description": "A dated UK clear whey and regular whey comparison: exact flavours, delivered pack prices and approved protein quantities. See why the cheaper pack can cost more per 25 g.",
+          "canonical": "https://www.supplementscout.co.uk/guides/clear-whey-vs-regular-whey-value",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/0mcgaqeqrndcv.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides/clear-whey-vs-regular-whey-value",
+          "width": 390,
+          "scroll": 390,
+          "h1": "Clear Whey vs Regular Whey: Which Is Better Value in the UK?",
+          "title": "Clear Whey vs Regular Whey: Which Is Better Value in the UK? | SupplementScout",
+          "description": "A dated UK clear whey and regular whey comparison: exact flavours, delivered pack prices and approved protein quantities. See why the cheaper pack can cost more per 25 g.",
+          "canonical": "https://www.supplementscout.co.uk/guides/clear-whey-vs-regular-whey-value",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/0mcgaqeqrndcv.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        },
+        {
+          "route": "/guides/clear-whey-vs-regular-whey-value",
+          "width": 320,
+          "scroll": 320,
+          "h1": "Clear Whey vs Regular Whey: Which Is Better Value in the UK?",
+          "title": "Clear Whey vs Regular Whey: Which Is Better Value in the UK? | SupplementScout",
+          "description": "A dated UK clear whey and regular whey comparison: exact flavours, delivered pack prices and approved protein quantities. See why the cheaper pack can cost more per 25 g.",
+          "canonical": "https://www.supplementscout.co.uk/guides/clear-whey-vs-regular-whey-value",
+          "robots": "index, follow",
+          "clientScripts": [
+            "/_next/static/chunks/27jktro2p5rq9.js",
+            "/_next/static/chunks/1lla7pcicnp8l.js",
+            "/_next/static/chunks/3j9pm5otqxm82.js",
+            "/_next/static/chunks/turbopack-3ahou5tdl-m8j.js",
+            "/_next/static/chunks/2qss5m6h08xun.js",
+            "/_next/static/chunks/1xdsaumin0uei.js",
+            "/_next/static/chunks/34y7uf3af_ykn.js",
+            "/_next/static/chunks/0mcgaqeqrndcv.js",
+            "/_next/static/chunks/1g6uvfg1tvcpm.js",
+            "/_next/static/chunks/0cz1d0mv5g_q7.js",
+            "/_next/static/chunks/26f16j0dplny0.js"
+          ],
+          "exceptions": [],
+          "resourceErrors": []
+        }
+      ],
+      "keyboard": [
+        {
+          "route": "/guides/protein-powder-monthly-cost-uk",
+          "tabReachable": true,
+          "left": 40,
+          "scroll": 444,
+          "width": 286,
+          "outline": "auto"
+        },
+        {
+          "route": "/guides/clear-whey-vs-regular-whey-value",
+          "tabReachable": true,
+          "left": 0,
+          "scroll": 286,
+          "width": 286,
+          "outline": "auto"
+        }
+      ],
+      "flow": [
+        {
+          "width": 1440,
+          "header": true,
+          "footer": true,
+          "methodRetained": true,
+          "keyboard": true
+        },
+        {
+          "width": 768,
+          "header": true,
+          "footer": true,
+          "methodRetained": true,
+          "keyboard": true
+        },
+        {
+          "width": 390,
+          "header": true,
+          "footer": true,
+          "methodRetained": true,
+          "keyboard": true
+        },
+        {
+          "width": 320,
+          "header": true,
+          "footer": true,
+          "methodRetained": true,
+          "keyboard": true
+        }
+      ],
+      "checks": [
+        {
+          "path": "/guides",
+          "parameters": "noindex/follow; clean base canonical",
+          "pass": true
+        },
+        {
+          "path": "/guides/protein-powder-monthly-cost-uk",
+          "parameters": "noindex/follow; clean base canonical",
+          "pass": true
+        },
+        {
+          "path": "/guides/clear-whey-vs-regular-whey-value",
+          "parameters": "noindex/follow; clean base canonical",
+          "pass": true
+        }
+      ],
+      "protectedReadback": [
+        {
+          "path": "/product/cnp-loaded-eaa-300g",
+          "http": 200,
+          "title": "CNP Loaded EAA 300g | SupplementScout",
+          "canonical": "https://www.supplementscout.co.uk/product/cnp-loaded-eaa-300g"
+        },
+        {
+          "path": "/product/cnp-creatine-monohydrate-250g",
+          "http": 200,
+          "title": "CNP Creatine Monohydrate 250g | SupplementScout",
+          "canonical": "https://www.supplementscout.co.uk/product/cnp-creatine-monohydrate-250g"
+        },
+        {
+          "path": "/product/applied-nutrition-critical-mass-lean-mass-gainz-24kg",
+          "http": 200,
+          "title": "Applied Nutrition Critical Mass Lean Mass Gainz 2.4kg | SupplementScout",
+          "canonical": "https://www.supplementscout.co.uk/product/applied-nutrition-critical-mass-lean-mass-gainz-24kg"
+        },
+        {
+          "path": "/product/applied-nutrition-bcaa-amino-hydrate-450g",
+          "http": 200,
+          "title": "Applied Nutrition BCAA Amino Hydrate 450g | SupplementScout",
+          "canonical": "https://www.supplementscout.co.uk/product/applied-nutrition-bcaa-amino-hydrate-450g"
+        },
+        {
+          "path": "/product/per4m-creatine-sherbet-310g",
+          "http": 200,
+          "title": "Per4m Creatine Sherbet 310g | SupplementScout",
+          "canonical": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-310g"
+        },
+        {
+          "path": "/product/gym-high-mass-gainer-2100g",
+          "http": 200,
+          "title": "GYM HIGH Mass Gainer 2100g | SupplementScout",
+          "canonical": "https://www.supplementscout.co.uk/product/gym-high-mass-gainer-2100g"
+        }
+      ],
+      "linkResults": [
+        {
+          "href": "/",
+          "http": 200
+        },
+        {
+          "href": "/guides/protein-powder-monthly-cost-uk",
+          "http": 200
+        },
+        {
+          "href": "/guides/clear-whey-vs-regular-whey-value",
+          "http": 200
+        },
+        {
+          "href": "/guides/cost-per-25g-protein",
+          "http": 200
+        },
+        {
+          "href": "/guides/protein-powder-pack-size-value",
+          "http": 200
+        },
+        {
+          "href": "/guides/protein-powder-under-30",
+          "http": 200
+        },
+        {
+          "href": "/guides/whey-isolate-vs-concentrate",
+          "http": 200
+        },
+        {
+          "href": "/guides/mass-gainer-vs-whey-protein",
+          "http": 200
+        },
+        {
+          "href": "/guides/mass-gainer-under-40",
+          "http": 200
+        },
+        {
+          "href": "/guides/per4m-whey-vs-applied-nutrition-critical-whey",
+          "http": 200
+        },
+        {
+          "href": "/guides/creatine-pack-size-value",
+          "http": 200
+        },
+        {
+          "href": "/guides/caffeine-free-pre-workout",
+          "http": 200
+        },
+        {
+          "href": "/guides/pre-workout-under-30",
+          "http": 200
+        },
+        {
+          "href": "/guides/abe-vs-abe-pump",
+          "http": 200
+        },
+        {
+          "href": "/guides/supplement-prices-including-delivery",
+          "http": 200
+        },
+        {
+          "href": "/guides/uk-supplement-price-check-2026-12",
+          "http": 200
+        },
+        {
+          "href": "/whey-protein",
+          "http": 200
+        },
+        {
+          "href": "/creatine",
+          "http": 200
+        },
+        {
+          "href": "/pre-workout",
+          "http": 200
+        },
+        {
+          "href": "/mass-gainer",
+          "http": 200
+        },
+        {
+          "href": "/affiliate-disclosure",
+          "http": 200
+        },
+        {
+          "href": "/how-we-compare",
+          "http": 200
+        },
+        {
+          "href": "/data-freshness",
+          "http": 200
+        },
+        {
+          "href": "/product/applied-nutrition-iso-xp-18kg?variant=735",
+          "http": 200
+        },
+        {
+          "href": "/guides",
+          "http": 200
+        },
+        {
+          "href": "/product/applied-nutrition-clear-whey-protein-875g?variant=1020",
+          "http": 200
+        },
+        {
+          "href": "/whey-isolate",
+          "http": 200
+        }
+      ],
+      "guideDestinations": 15,
+      "sitemapEntries": 16,
+      "oldMetadataParity": true,
+      "newRuntimeDataReaders": 0,
+      "productionWideReadCounts": "NOT MEASURED; source and isolated contracts prove no new reader",
+      "productionBusinessDataWrites": 0,
+      "retailerOutboundGets": 0,
+      "analyticsBlocked": true
+    },
+    "comparativeLabPerformance": {
+      "before": [
+        {
+          "path": "/",
+          "times": [
+            634.232,
+            798.7902000000013,
+            780.1157000000003,
+            779.3063000000002,
+            682.9328999999998
+          ],
+          "median": 779.3063000000002
+        },
+        {
+          "path": "/guides/uk-supplement-price-check-2026-12",
+          "times": [
+            296.1926000000003,
+            215.96299999999974,
+            452.03259999999864,
+            268.6180000000004,
+            231.1996999999992
+          ],
+          "median": 268.6180000000004
+        }
+      ],
+      "after": [
+        {
+          "path": "/",
+          "times": [
+            912.7559000000001,
+            862.3956999999991,
+            874.2672999999995,
+            1055.9743999999992,
+            972.8984
+          ],
+          "median": 912.7559000000001
+        },
+        {
+          "path": "/guides/uk-supplement-price-check-2026-12",
+          "times": [
+            331.4909000000007,
+            343.73779999999897,
+            380.0727000000006,
+            275.8760999999995,
+            313.9958000000006
+          ],
+          "median": 331.4909000000007
+        },
+        {
+          "path": "/guides",
+          "times": [
+            216.71420000000035,
+            211.96920000000136,
+            241.9997999999996,
+            231.3139999999985,
+            176.8827000000001
+          ],
+          "median": 216.71420000000035
+        },
+        {
+          "path": "/guides/protein-powder-monthly-cost-uk",
+          "times": [
+            247.2456999999995,
+            222.16309999999976,
+            283.01870000000054,
+            249.42459999999846,
+            258.3202999999994
+          ],
+          "median": 249.42459999999846
+        },
+        {
+          "path": "/guides/clear-whey-vs-regular-whey-value",
+          "times": [
+            263.99800000000323,
+            179.03719999999885,
+            178.064699999999,
+            226.24629999999888,
+            345.21879999999874
+          ],
+          "median": 226.24629999999888
+        }
+      ],
+      "fieldCwv": "NOT MEASURED; observations are not a field improvement claim"
+    },
+    "mainCi": {
+      "full": "SUCCESS",
+      "guardian": "SUCCESS",
+      "vercel": "SUCCESS",
+      "run": "https://github.com/SupplementScout/supplementscout/actions/runs/47823656693"
+    },
+    "preflight": {
+      "headUnchanged": true,
+      "mainUnchanged": true,
+      "unexpectedCommits": 0,
+      "blockingReviews": 0,
+      "threads": 0,
+      "focused": 115,
+      "guardian": "PASS",
+      "qualityGate": "SUCCESS",
+      "gitGuardian": "SUCCESS",
+      "ordinaryMerge": true,
+      "noAdminOrProtectionBypass": true,
+      "noProtectionChanges": true
+    },
+    "closeout": {
+      "expectedParent": "038d69fc12d460bccf1db2178122b57536548492",
+      "scope": "Existing lifecycle/test expectations and necessary existing evidence/checkpoints only",
+      "newPr": false,
+      "ordinaryFastForwardOnly": true,
+      "validation": "PASS",
+      "finalMainAndDeploymentReceipt": "Recorded on PR600 after exact-head checks; a commit cannot contain its own final SHA.",
+      "localValidation": {
+        "focused": {
+          "startedAt": "2026-12-07T12:55:42.250Z",
+          "completedAt": "2026-12-07T12:55:50.677Z",
+          "args": [
+            "--test",
+            "scripts/indexability-lifecycle.test.js",
+            "scripts/project-guardian.test.js",
+            "scripts/buying-guides.test.js",
+            "scripts/home-navigation-ux.test.js",
+            "scripts/sitemap-freshness.test.js"
+          ],
+          "status": 0,
+          "totals": {
+            "tests": 94,
+            "pass": 94,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "lintWarnings": [],
+          "failures": []
+        },
+        "statusCountRegression": {
+          "startedAt": "2026-12-07T13:01:21.219Z",
+          "completedAt": "2026-12-07T13:01:25.183Z",
+          "args": [
+            "--test",
+            "scripts/buying-guides-sprint4.test.js",
+            "scripts/indexability-lifecycle.test.js"
+          ],
+          "status": 0,
+          "totals": {
+            "tests": 47,
+            "pass": 47,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "lintWarnings": [],
+          "failures": []
+        },
+        "quick": {
+          "startedAt": "2026-12-07T13:01:25.311Z",
+          "completedAt": "2026-12-07T13:04:03.541Z",
+          "args": [
+            "scripts/quality-gate.js",
+            "quick"
+          ],
+          "status": 0,
+          "totals": {
+            "tests": 1636,
+            "pass": 1633,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 3
+          },
+          "lintWarnings": [
+            {
+              "problems": 5,
+              "errors": 0,
+              "warnings": 5
+            }
+          ],
+          "failures": []
+        },
+        "full": {
+          "startedAt": "2026-12-07T13:04:24.998Z",
+          "completedAt": "2026-12-07T13:09:37.451Z",
+          "args": [
+            "scripts/quality-gate.js",
+            "full"
+          ],
+          "status": 0,
+          "totals": {
+            "tests": 4664,
+            "pass": 4661,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 3
+          },
+          "lintWarnings": [
+            {
+              "problems": 5,
+              "errors": 0,
+              "warnings": 5
+            }
+          ],
+          "failures": []
+        },
+        "guardian": {
+          "startedAt": "2026-12-07T12:55:41.874Z",
+          "completedAt": "2026-12-07T12:55:42.124Z",
+          "args": [
+            "scripts/project-guardian.js"
+          ],
+          "status": 0,
+          "totals": {},
+          "lintWarnings": [],
+          "failures": []
+        },
+        "typescript": "PASS",
+        "eslint": "PASS;5 existing warnings",
+        "build": "PASS",
+        "baseline": "PASS",
+        "testInventory": 377,
+        "integration": "Not run against production; isolated quality policy preserved"
+      },
+      "statusOnlyChanges": [
+        "app/lib/indexabilityLifecycle.ts",
+        "scripts/indexability-lifecycle.test.js",
+        "scripts/buying-guides-sprint4.test.js"
+      ],
+      "note": "The old exact other-live-guides assertion was updated12→14 after the two new articles were independently verified. The strict assertion remains; no test threshold was relaxed."
+    },
+    "google": {
+      "initial": {
+        "ok": true,
+        "siteUrl": "sc-domain:supplementscout.co.uk",
+        "results": [
+          {
+            "url": "https://www.supplementscout.co.uk/guides",
+            "result": {
+              "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:supplementscout.co.uk&id=hjv4WCJiC8Vc4Hujp4plfw&utm_medium=link&utm_source=api",
+              "indexStatusResult": {
+                "verdict": "NEUTRAL",
+                "coverageState": "URL is unknown to Google",
+                "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+                "indexingState": "INDEXING_STATE_UNSPECIFIED",
+                "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+              },
+              "mobileUsabilityResult": {
+                "verdict": "VERDICT_UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "url": "https://www.supplementscout.co.uk/guides/protein-powder-monthly-cost-uk",
+            "result": {
+              "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:supplementscout.co.uk&id=Q1UG5JeZKDkgqbG_QcISvQ&utm_medium=link&utm_source=api",
+              "indexStatusResult": {
+                "verdict": "NEUTRAL",
+                "coverageState": "URL is unknown to Google",
+                "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+                "indexingState": "INDEXING_STATE_UNSPECIFIED",
+                "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+              },
+              "mobileUsabilityResult": {
+                "verdict": "VERDICT_UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "url": "https://www.supplementscout.co.uk/guides/clear-whey-vs-regular-whey-value",
+            "result": {
+              "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:supplementscout.co.uk&id=6FLDSxOkA3RIgjD0C5n_dQ&utm_medium=link&utm_source=api",
+              "indexStatusResult": {
+                "verdict": "NEUTRAL",
+                "coverageState": "URL is unknown to Google",
+                "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+                "indexingState": "INDEXING_STATE_UNSPECIFIED",
+                "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+              },
+              "mobileUsabilityResult": {
+                "verdict": "VERDICT_UNSPECIFIED"
+              }
+            }
+          }
+        ],
+        "meta": {
+          "projectId": "47627dbd-9404-4bef-8ae2-4e4b112e40bf",
+          "url": "https://app.openseo.so/p/47627dbd-9404-4bef-8ae2-4e4b112e40bf/settings/integrations"
+        }
+      },
+      "submission": 0,
+      "existingScopes": "webmasters.readonly; URL Inspection is read-only",
+      "reason": "No existing authorised Google URL-submission capability; no new process or scope expansion"
+    },
+    "measurement": {
+      "firstComplete7Days": [
+        "2026-12-08",
+        "2026-12-14"
+      ],
+      "firstComplete28Days": [
+        "2026-12-08",
+        "2027-01-04"
+      ],
+      "requireFinalSettledData": true,
+      "aiVisibility": "NOT MEASURED",
+      "trafficGrowth": "NOT MEASURED",
+      "revenue": "NOT MEASURED"
+    },
+    "productionBusinessDataWrites": 0,
+    "paidCredits": 0,
+    "outreach": 0,
+    "social": 0,
+    "sourceRefreshes": 0,
+    "privateRepositoryExports": 0
+  }
 }

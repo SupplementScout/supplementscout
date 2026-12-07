@@ -1,5 +1,35 @@
 # SupplementScout SEO Execution Plan
 
+**7 December 2026 PR600 — owner-approved production release LIVE VERIFIED:**
+Exact reviewed 1b9b21af0e1079cd4d4ce26b164a5e3ab545ad02 was ordinarily squash merged as
+038d69fc12d460bccf1db2178122b57536548492; tree761c35e914c0f87b1a136aa27645fbb930985eea
+is identical to the approved tree. Existing checks pass; no force/admin bypass
+or branch-rule change. The owner's explicit correction confirms absent branch
+protection is not a prerequisite. Automatic Git/main Production dpl_Gtgu9CvmF3rxhm2Q9iPzhNmyv9eD
+is READY at 2026-12-07T12:47:45.174Z; first public hub200 readback completed
+2026-12-07T12:49:10.464Z. Independent public QA verifies the three new
+routes,15 guide destinations,16 unique guide/hub sitemap entries, exact735/1020
+links, query noindex/base canonicals, JSON-LD and homepage desktop/mobile/footer
+discovery. All13 prior guide metadata and six protected product routes pass;
+four widths and keyboard/table/menu QA pass with no new-route resource errors.
+Fresh focused115 and Guardian pass; approved quick1633/full4661, TS/ESLint/build
+and reviewed GitGuardian pass. Squash main full/Guardian/Vercel CI pass.
+Minimal lifecycle/evidence closeout is gated separately before its main push.
+Only the three verified routes now become live_verified; no article, price,
+nutrition, snapshot, dependency, importer or new runtime reader change.
+SEO20/SEO21–34, Experiment01 through29December, PR576/597/598/599 and all
+retailer/Gladiator/10Reps/WheyOkay/ReviewQueue/IndexNow/PhaseA/B controls stay
+protected. Production business-data writes0, paid credits0, outreach0, social0.
+T0=2026-12-07T12:47:45.174Z; complete reporting windows8–14December2026 and
+8December2026–4January2027, assessed only with settled final data. Initial GSC
+readback: all3 URLs unknown to Google; technical indexability is not indexation.
+Existing Google OAuth and inspection tools are read-only: submission0, no
+IndexNow substitution or scope expansion. AI visibility NOT MEASURED. This
+release decision supersedes earlier Draft-only STOP limits for PR600 alone.
+Finish the bounded closeout and STOP; no next sprint. Evidence:
+docs/rollouts/content-growth-sprint06-2026-12-06.md and companion JSON.
+
+
 **6 December 2026 Content Growth Sprint 06 — owner-authorised Draft preparation:**
 The latest owner request authorises two substantiated new buying guides and
 the absent /guides index after free research of13 existing guides and25 new
@@ -1487,7 +1517,7 @@ Console evidence and user value.
 
 | SEO-34 | P1 | Complete verified-serving buying answer on /mass-gainer using existing card metrics and confirmed variant links. | `CODE COMPLETE` | Owner-approved exact copy, existing fields and confirmed variant links pass focused67/full4361,0FAIL,3 historical SKIP,inventory373. Paired local builds prove SEO/read/client-JS parity, both control cards, four-width QA and existing performance guard. Draft only; final-head CI and separate release approval remain required. No merge/deployment/data write. Evidence: docs/rollouts/seo34-mass-gainer-serving-value-2026-11-29.md. |
 
-| SEO-35 | P1 | Prepare two substantiated UK protein buying guides and the missing /guides index under the owner's Sprint06 decision. | `CODE COMPLETE` | Draft PR#600 only; two guides,15-link index,13-guide inventory and25-intent backlog. Focused64,quick1633/full4661 PASS,3 existing skips,5 existing lint warnings. Four-width local production-build QA,29 links, metadata/schema/sitemap and lab performance pass. No release or live_verified claim. Evidence: docs/rollouts/content-growth-sprint06-2026-12-06.md. Final-head CI remains the PR handoff gate. |
+| SEO-35 | P1 | Prepare two substantiated UK protein buying guides and the missing /guides index under the owner's Sprint06 decision. | `LIVE VERIFIED` | Owner-approved PR600 squash038d69fc, tree parity761c35e9; automatic Productiondpl_Gtgu9CvmF3rxhm2Q9iPzhNmyv9eD READY2026-12-07T12:47:45.174Z. Three public routes200/index/follow/self-canonical,15 guide links,16 sitemap entries, four widths/keyboard PASS. Fresh focused115, reviewed quick1633/full4661 and main CI PASS. No business-data writes; source/pricing/nutrition/protected systems unchanged. Evidence: docs/rollouts/content-growth-sprint06-2026-12-06.md. |
 
 ## 6. Current active task
 
@@ -1772,6 +1802,40 @@ SEO-07 manual evidence queue is now complete:
 - Preserve the existing catalogue, merge, import and automation safety rules.
 
 ## 11. Execution evidence
+
+### SEO-35 — 7 December 2026 LIVE VERIFIED / production release
+
+**7 December 2026 PR600 — owner-approved production release LIVE VERIFIED:**
+Exact reviewed 1b9b21af0e1079cd4d4ce26b164a5e3ab545ad02 was ordinarily squash merged as
+038d69fc12d460bccf1db2178122b57536548492; tree761c35e914c0f87b1a136aa27645fbb930985eea
+is identical to the approved tree. Existing checks pass; no force/admin bypass
+or branch-rule change. The owner's explicit correction confirms absent branch
+protection is not a prerequisite. Automatic Git/main Production dpl_Gtgu9CvmF3rxhm2Q9iPzhNmyv9eD
+is READY at 2026-12-07T12:47:45.174Z; first public hub200 readback completed
+2026-12-07T12:49:10.464Z. Independent public QA verifies the three new
+routes,15 guide destinations,16 unique guide/hub sitemap entries, exact735/1020
+links, query noindex/base canonicals, JSON-LD and homepage desktop/mobile/footer
+discovery. All13 prior guide metadata and six protected product routes pass;
+four widths and keyboard/table/menu QA pass with no new-route resource errors.
+Fresh focused115 and Guardian pass; approved quick1633/full4661, TS/ESLint/build
+and reviewed GitGuardian pass. Squash main full/Guardian/Vercel CI pass.
+Minimal lifecycle/evidence closeout is gated separately before its main push.
+Only the three verified routes now become live_verified; no article, price,
+nutrition, snapshot, dependency, importer or new runtime reader change.
+SEO20/SEO21–34, Experiment01 through29December, PR576/597/598/599 and all
+retailer/Gladiator/10Reps/WheyOkay/ReviewQueue/IndexNow/PhaseA/B controls stay
+protected. Production business-data writes0, paid credits0, outreach0, social0.
+T0=2026-12-07T12:47:45.174Z; complete reporting windows8–14December2026 and
+8December2026–4January2027, assessed only with settled final data. Initial GSC
+readback: all3 URLs unknown to Google; technical indexability is not indexation.
+Existing Google OAuth and inspection tools are read-only: submission0, no
+IndexNow substitution or scope expansion. AI visibility NOT MEASURED. This
+release decision supersedes earlier Draft-only STOP limits for PR600 alone.
+Finish the bounded closeout and STOP; no next sprint. Evidence:
+docs/rollouts/content-growth-sprint06-2026-12-06.md and companion JSON.
+
+Public production readback and local tests are recorded in the release evidence.
+
 
 ### SEO-35 — 6 December 2026 CODE COMPLETE / Draft only
 
