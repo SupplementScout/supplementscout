@@ -173,6 +173,12 @@ test("mobile menu exposes the five working discovery and comparison destinations
   )?.[1];
   assert.ok(navigationItemsBlock);
   assert.equal((navigationItemsBlock.match(/\{ label:/g) || []).length, 5);
+  assert.match(navigationItemsBlock, /\{ label: "Guides", href: "\/guides" \}/);
+  assert.equal((headerSource.match(/navigationItems\.map\(/g) || []).length, 2);
+  const footer = pageSource.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+  assert.ok(footer);
+  assert.match(footer, /<a href="\/guides"[^>]*>\s*Buying guides\s*<\/a>/);
+  assert.match(footer, /<a href="\/how-we-compare"[^>]*>\s*How we compare\s*<\/a>/);
   assert.equal(
     collectAstNodes(
       headerAst,

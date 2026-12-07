@@ -353,6 +353,9 @@ export default async function Home() {
             <a href="/how-we-compare" className="hover:text-zinc-950">
               How we compare
             </a>
+            <a href="/guides" className="hover:text-zinc-950">
+              Buying guides
+            </a>
             <a href="/data-freshness" className="hover:text-zinc-950">
               Data freshness
             </a>

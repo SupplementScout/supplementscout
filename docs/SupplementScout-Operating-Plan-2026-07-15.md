@@ -1,5 +1,22 @@
 # SupplementScout Operating Plan
 
+**6 December 2026 Content Growth Sprint 06 — bounded Draft preparation:**
+The owner's latest strategy decision authorises free content research and up
+to three evidence-backed guides. Prepared scope is two distinct guides
+(monthly protein budget; clear/regular whey value) and the independently
+missing /guides index, linking all13 existing guides plus the two new ones.
+Existing13 remain unchanged; creatine capsules and a bar-multipack replacement
+remain evidence-gated. The research inventory and25-topic editorial backlog
+are in docs/research/content-growth-sprint06-2026-12-06.md. Validation and Draft
+handoff evidence are in docs/rollouts/content-growth-sprint06-2026-12-06.md.
+Only prepared indexable HTML is authorised: lifecycle launch_approved in the
+branch is not merge/deployment permission or live_verified. SEO20 stays frozen,
+SEO21–34 and Experiment01 through29December retain their existing states.
+PR576/597/598/599 and retailer/nutrition/catalogue controls remain protected.
+No production write, merge, deployment, Google submission, paid credit, social
+activity, outreach or retry. One Draft only; stop before release. This dated
+decision supersedes older content STOP limits solely for the scope above.
+
 **6 December 2026 PR599 — owner-approved production release LIVE VERIFIED:**
 Exact reviewed56a25e46 was ordinarily squash merged ase7dd2bf7ab260169fd71db73540b7d602cf30445
 with approved-tree parity5d1c600b, no force/admin/protection bypass. Automatic Git/main

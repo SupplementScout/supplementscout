@@ -1,5 +1,20 @@
 # SupplementScout SEO Execution Plan
 
+**6 December 2026 Content Growth Sprint 06 — owner-authorised Draft preparation:**
+The latest owner request authorises two substantiated new buying guides and
+the absent /guides index after free research of13 existing guides and25 new
+candidate intents. Monthly protein budgeting and clear/regular whey value are
+distinct from existing intents. Creatine capsules and the bar-multipack fallback
+remain evidence-gated. Preserve existing13 articles, SEO20/SEO21–34, Experiment01
+through29December and completed PR597/598/599. Research/backlog:
+docs/research/content-growth-sprint06-2026-12-06.md; validation/handoff:
+docs/rollouts/content-growth-sprint06-2026-12-06.md. The three prepared routes
+use launch_approved solely to meet explicitly requested indexable Draft HTML;
+no release is authorised, none is live_verified. Deployment is disabled on
+this branch. This owner decision supersedes prior content STOP limits only
+within this scope. No production write, merge, deployment, paid credit, Google
+submission, social activity, outreach or automatic retry. Stop before release.
+
 **6 December 2026 PR599 — owner-approved production release LIVE VERIFIED:**
 Exact reviewed56a25e46 was ordinarily squash merged ase7dd2bf7ab260169fd71db73540b7d602cf30445
 with approved-tree parity5d1c600b, no force/admin/protection bypass. Automatic Git/main
@@ -1472,6 +1487,8 @@ Console evidence and user value.
 
 | SEO-34 | P1 | Complete verified-serving buying answer on /mass-gainer using existing card metrics and confirmed variant links. | `CODE COMPLETE` | Owner-approved exact copy, existing fields and confirmed variant links pass focused67/full4361,0FAIL,3 historical SKIP,inventory373. Paired local builds prove SEO/read/client-JS parity, both control cards, four-width QA and existing performance guard. Draft only; final-head CI and separate release approval remain required. No merge/deployment/data write. Evidence: docs/rollouts/seo34-mass-gainer-serving-value-2026-11-29.md. |
 
+| SEO-35 | P1 | Prepare two substantiated UK protein buying guides and the missing /guides index under the owner's Sprint06 decision. | `CODE COMPLETE` | Draft PR#600 only; two guides,15-link index,13-guide inventory and25-intent backlog. Focused64,quick1633/full4661 PASS,3 existing skips,5 existing lint warnings. Four-width local production-build QA,29 links, metadata/schema/sitemap and lab performance pass. No release or live_verified claim. Evidence: docs/rollouts/content-growth-sprint06-2026-12-06.md. Final-head CI remains the PR handoff gate. |
+
 ## 6. Current active task
 
 Content Growth exception: SEO-34 beside frozen SEO-20; Draft PR only.
@@ -1755,6 +1772,29 @@ SEO-07 manual evidence queue is now complete:
 - Preserve the existing catalogue, merge, import and automation safety rules.
 
 ## 11. Execution evidence
+
+### SEO-35 — 6 December 2026 CODE COMPLETE / Draft only
+
+The owner's Content Growth Sprint06 strategy decision permits bounded new
+content beside the frozen SEO20 measurement, without reopening SEO21–34.
+Two verified exact variants support monthly protein budgeting and a clear/
+regular whey format/value comparison. A third guide is withheld because the
+creatine capsule ingredient/form basis and matched bar multipack remain
+insufficient. The independently missing /guides index links all13 existing
+guides and the two prepared guides. Old articles and price archives are intact.
+
+Draft PR#600, code commit e029ed1bd6c68c255169a46c51f036367999c4e9:
+focused64/64; quick1633 PASS,3 existing SKIP; full4661 PASS,3 existing SKIP;
+TypeScript, ESLint (5 prior warnings), build, baseline migrations and Guardian
+PASS. Local production-build QA covers1440/768/390/320, native keyboard/table
+focus,29 internal links, query-parameter noindex, clean canonicals, WebPage/
+BreadcrumbList schema and one sitemap entry per new route. Existing CI on
+that code commit passes full/Guardian/GitGuardian; the documentation closeout
+head is verified separately on the PR. No public production verification is
+claimed for new routes. Their branch-only launch_approved state implements
+explicitly requested indexable Draft HTML; release remains withheld. Evidence:
+docs/rollouts/content-growth-sprint06-2026-12-06.md. No merge, deployment,
+production write, paid credit, Google submission, social activity or outreach.
 
 ### SEO-34 — 29 November 2026 CODE COMPLETE / Draft only
 

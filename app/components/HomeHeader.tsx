@@ -11,7 +11,7 @@ const navigationItems = [
   { label: "Supplements", href: "#categories" },
   { label: "Compare", href: "/compare" },
   { label: "Best Deals", href: "/deals" },
-  { label: "Guides", href: "/how-we-compare" },
+  { label: "Guides", href: "/guides" },
   { label: "Help Me Choose", href: "/help-me-choose" },
 ];
 

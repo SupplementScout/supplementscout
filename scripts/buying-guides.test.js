@@ -40,6 +40,51 @@ function load(file, overrides = {}) {
   return compile(path.join(root, file));
 }
 const guides = load("app/lib/buyingGuides.ts");
+const buyingSnapshot = require("../app/lib/research/protein-buying-examples-2026-12-06.json");
+const contentGrowthFiles = ["app/guides/page.tsx", "app/guides/protein-powder-monthly-cost-uk/page.tsx", "app/guides/clear-whey-vs-regular-whey-value/page.tsx"];
+
+test("Sprint 06 retained exact nutrition reverses the pack-price ordering without a live read", () => {
+  const [regular, clear] = buyingSnapshot.rows;
+  assert.deepEqual(buyingSnapshot.rows.map(r => [r.productId, r.variantId, r.offerId, r.mappingId]), [[178,735,1536,1722],[338,1020,342,371]]);
+  assert.ok(buyingSnapshot.rows.every(r => r.checkedAt === "2026-12-06T10:27:25.32+00:00" && r.packCount === 1 && r.nutrition.nutrition_verified && r.nutrition.unit_pricing_verified));
+  const pack = r => Math.round(r.itemPrice * 100) + Math.round(r.delivery * 100);
+  const protein = r => r.nutrition.serving_count_verified * r.nutrition.protein_per_serving_g;
+  assert.ok(pack(clear) < pack(regular));
+  assert.ok(pack(clear) / protein(clear) > pack(regular) / protein(regular));
+  assert.equal((pack(clear) / protein(clear) * 25 / 100).toFixed(2), "1.72");
+  assert.equal((pack(regular) / protein(regular) * 25 / 100).toFixed(2), "1.35");
+  assert.equal((pack(regular) / 72 * 30 / 100).toFixed(2), "35.63");
+  assert.equal((pack(regular) / protein(regular) * 750 / 100).toFixed(2), "40.49");
+  assert.notEqual((pack(regular) / 72 * 30 / 100).toFixed(2), (pack(regular) / protein(regular) * 750 / 100).toFixed(2));
+});
+
+test("Sprint 06 pages render historical prices, exact variant links and accessible metadata without a runtime database", async () => {
+  for (const file of contentGrowthFiles) {
+    const page = load(file);
+    const metadata = await page.generateMetadata();
+    const route = "/" + file.replace(/^app\//, "").replace(/\/page.tsx$/, "");
+    assert.equal(metadata.alternates.canonical, route);
+    assert.deepEqual(metadata.robots, {index:true,follow:true});
+    assert.deepEqual((await page.generateMetadata({searchParams:Promise.resolve({utm_source:"qa"})})).robots, {index:false,follow:true});
+    const html = renderToStaticMarkup(React.createElement(page.default));
+    assert.equal((html.match(/<h1\b/g)||[]).length, 1);
+    assert.match(html, /application\/ld\+json/);
+    assert.match(html, /affiliate-disclosure/);
+    assert.doesNotMatch(html, /href="(?:undefined|#)"|\/go\//);
+    if (file !== contentGrowthFiles[0]) {
+      assert.match(html, /Historical/);
+      assert.match(html, /6 December 2026/);
+      assert.match(html, /variant=735/);
+      assert.match(html, /<caption/);
+      assert.match(html, /scope="row"/);
+      assert.match(html, /tabindex="0"/);
+    } else {
+      const guideHrefs = [...html.matchAll(/href="(\/guides\/[^"?]+)"/g)].map(match => match[1]);
+      assert.equal(guideHrefs.length, 15);
+      assert.deepEqual(guideHrefs.sort(), fs.readdirSync(path.join(root,"app/guides")).filter(s => fs.existsSync(path.join(root,"app/guides",s,"page.tsx"))).map(slug => `/guides/${slug}`).sort());
+    }
+  }
+});
 const now = new Date("2026-11-17T12:00:00Z");
 const deliveryFile = "app/guides/supplement-prices-including-delivery/page.tsx";
 const proteinFile = "app/guides/cost-per-25g-protein/page.tsx";
