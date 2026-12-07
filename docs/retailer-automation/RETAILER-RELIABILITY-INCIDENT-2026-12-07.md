@@ -1,14 +1,16 @@
 # Retailer reliability incident — 7 December 2026
 
-Status: **FIX PREPARED — PRODUCTION INCIDENT OPEN**.
+Status: **FIX VERIFIED — SCHEDULED RECOVERY PENDING**.
 Base: `f7c45b8e1c3b9507a8476066e65ca309bec8aa7a`.
 Branch: `fix/retailer-reliability-20261207`.
 
-The owner's P0 instruction authorizes read-only diagnosis, a minimal repair,
-regressions, local gates and one standard PR. It does not authorize release,
-production data/control writes, dispatch, schedule/permission changes or paid
-operations. This is the designated retailer preparation task, not RA-002 or a
-new consolidation programme. PR600/601 and protected SEO experiments stay closed.
+The initial P0 preparation was followed by explicit owner release approval for
+PR602 at `9e3d1252d9b81211d5775cd974047f26d2431149`. The normal squash release
+and its verification below are complete. Production business-data/control writes,
+dispatch, schedule/permission changes and paid operations remain unauthorized.
+This is the designated retailer incident, not RA-002 or a new consolidation
+programme. PR600/601 and protected SEO experiments stay closed. The earlier
+observations below retain their original timestamps and are not recovery proof.
 
 ## Confirmed causes
 
@@ -174,8 +176,8 @@ results separately; local checks do not prove production recovery.
 
 ## Release boundary and closure condition
 
-Incident remains OPEN. The PR requires a separate owner release approval.
-After an approved normal release, verify effective execution, DB postflight,
+Incident remains OPEN pending scheduled recovery. After the verified release,
+verify effective execution, DB postflight,
 idempotency, Review Queue publication and actual freshness through normal
 scheduled runs. Fit House's262 prepared plans are not applied.10Reps source
 access and GitHub schedule delivery remain separate external blockers; the
@@ -185,3 +187,59 @@ verification. No support message or notification has been sent.
 Use `FIX VERIFIED — SCHEDULED RECOVERY PENDING` only after deployment and live
 verification, when the required natural scheduled recovery is still pending.
 Do not call this production incident resolved from local tests or a PR.
+
+## Owner-approved release receipt — 7 December 2026
+
+PR602 was marked ready and normally squash-merged with the exact approved HEAD
+required by `--match-head-commit`; no security setting or bypass was changed.
+Squash/main: `cc4041657efd6ff6f690f529d9715b7853e0b9d4`, merged18:31:54UTC.
+Approved and released trees both equal `5b6fe02341bd6d2b0fb2b29a4f8b9be723ccd12b`;
+the full tree diff is empty. Exact-head PR Quality Gate47889692379,
+Guardian47889692211 and GitGuardian succeeded. Main Quality Gate
+[47891734608](https://github.com/SupplementScout/supplementscout/actions/runs/47891734608)
+and Guardian
+[47891734713](https://github.com/SupplementScout/supplementscout/actions/runs/47891734713)
+succeeded; the unchanged integration CI job was skipped. Completed local gates
+were not repeated; Project Guardian passed before/after this evidence closeout.
+
+Automatic shopping Production deployment `dpl_DVKj8xSV4UVHmEXwobaPwtJfZxhR`,
+project `prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c`, binds that exact main commit and
+the public domain. It reached READY at18:32:27.734UTC (release T0).
+Independent public GET readback at18:39:19–18:39:20UTC returned200 for `/`,
+`/whey-protein` and `/pre-workout`, with expected titles and no Vercel error.
+This verifies deployed code, not execution of the pending retailer refreshes.
+No manual production business-data write or workflow dispatch was performed.
+
+## Remaining systems — read-only follow-up
+
+**GitHub schedule delivery:** worker cron `8,38 * * * *` still has latest observed
+scheduled runs00:05:51 and07:54:11UTC on7December (47720115474,47775626258);
+there is no later scheduled run at the post-release recheck. Watchdog47775443083
+detected the worker gap. The retained delayed retailer runs and immediate runner
+starts above localize the observed delay before execution, not to these repaired
+retailer checks. GitHub documents that
+[scheduled events can be delayed or dropped](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+The exact provider-side cause is not exposed by the available API. The smallest
+next action is GitHub Support investigation with these workflow/run times and
+the retained cron evidence. No ticket was sent; no new scheduler, retry,
+schedule change, freshness relaxation or mass dispatch is proposed here.
+
+**Existing independent observer:** the public `/api/liveness` alias returned503
+`DEPLOYMENT_PAUSED` at18:35:06.653UTC, before the function handler. This is
+stronger evidence than the ambiguous `live:false` project field. The alias
+resolves to older READY `dpl_FaFv33LHx4HKyem4xg3VeBbEK7k9`; the latest attempted
+deployment `dpl_91YWnicEBinN8pWT4aZLRWh2iXtU` is ERROR, with build log
+`STATE_PREFLIGHT_OR_BUILD_BLOCKED:BLOB_GET_HTTP_403` and
+`node controlled-live-test.js` exit1. The underlying reason for that Blob403
+is not established. The isolated tracked builder intentionally emits disabled
+observer/notification switches and no Cron; Git deployment is disabled.
+PR593's corrected runtime OIDC handling is already on main, but a shopping
+deployment does not deploy this separate ops project. Reuse the existing
+[Phase A operational procedure](WATCHDOG-CORRELATION-HARDENING-2026-11-19.md):
+resolve the existing private-state access preflight, verify the corrected isolated
+artifact in the separately owner-approved attended OIDC/notification test,
+complete the documented temporary-bypass cleanup, then consider activation of
+the existing observer through its existing approval gates. No authenticated
+observer call, Blob/SMTP operation, unpause, activation or setting change occurred.
+Alerts can expose missing events; they cannot repair GitHub's delivery service.
+10Reps HTTP403 remains a separate external retailer blocker.
