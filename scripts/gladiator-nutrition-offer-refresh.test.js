@@ -303,7 +303,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
   const immutable = {
     // Source identity and delivery quarantine are explicit policy capabilities;
     // existing Shopify profiles retain their behavior with the common policy off.
-    "scripts/lib/retailer-offer-sync/classifier.js": "47c15d2a0824bb1dd60482ab4d283201cbb7d19363d2dc0708930f107ceaf4b1",
+    // 7 December: retain an already isolated identity risk without stopping safe rows.
+    "scripts/lib/retailer-offer-sync/classifier.js": "97dfd8d8c8742c0c187fe04c2c936f5e2baf640abf77d0e820905fdcfa478324",
     "scripts/lib/shopify-snapshot-reader.js": "06d93e363ee95e4bbd73a17bd2292d9d258efb677634fa148685c42277811fce",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "0fde4978ab74f479bb25ff2956d304ba2df4e0caabb7a5769e0afc558208db0f",
@@ -426,8 +427,9 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Other profiles keep the shared pre-source owner-policy gate and generic path.
   // The source-kind adapter and preparation guard add no retailer condition to core.
   // Generic environment aliases retain precedence of every existing profile value.
-  // Reviewed reseal: confirmed observations are accounted against guarded execution scope.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "11458aacff80f1495f222d3ddd212e45e9dbcedfad7f62ba0529a0ece54d0c46");
+  // 7 December: complete mixed-stock reporting and pence-based validator metrics.
+  // Plans, approvals, execution authority and all policy thresholds are unchanged.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "e081179f75fbe87fe3c1e126ed1f1e38587d000c80fac27db6787efe0aaee5e8");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

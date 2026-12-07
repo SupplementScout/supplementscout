@@ -98,6 +98,23 @@ test("aggregate guard failures isolate only risky rows through the shared review
   assert.throws(() => isolateAggregateRiskRows({ state: "BLOCKED", reason: "MASS_OOS", rows: [unchanged], quarantined_rows: [] }), /AGGREGATE_RISK_ISOLATION_EMPTY/);
 });
 
+test("aggregate isolation preserves an existing identity quarantine without blocking unchanged offers", () => {
+  const unchanged = { offer_id: "1", action: "VERIFY_NO_CHANGE", changed_fields: { price: false, stock: false }, target: { in_stock: true }, source: { in_stock: true } };
+  // The identity guard has already removed the stock transition which triggered
+  // MASS_OOS. Its original source/target evidence remains in quarantine.
+  const held = { offer_id: "2", action: "BLOCK_IDENTITY_DRIFT", reason: "SOURCE_VARIANT_FLAVOUR_CONFLICT",
+    changed_fields: { price: false, stock: false, url: false, blocked: true }, target: { in_stock: true }, source: { in_stock: false } };
+  const input = { state: "BLOCKED", reason: "MASS_OOS", rows: [unchanged], quarantined_rows: [held],
+    guard_evidence: { guards: [{ guard: "MASS_OOS", result: "BLOCK" }] } };
+  const result = isolateAggregateRiskRows(input);
+  assert.equal(result.state, "DRY_RUN_READY_WITH_REVIEW");
+  assert.deepEqual(result.rows, [unchanged]);
+  assert.deepEqual(result.quarantined_rows, [held]);
+  assert.deepEqual(result.guard_evidence, input.guard_evidence);
+  assert.deepEqual(partitionExecutableRows(result, { approvedOfferIds: ["1", "2"] }).executable_rows, [unchanged]);
+  assert.throws(() => isolateAggregateRiskRows({ ...input, quarantined_rows: [{ ...held, target: { in_stock: false } }] }), /AGGREGATE_RISK_ISOLATION_EMPTY/);
+});
+
 test("closed action enum and changed-field bitmap cover all six executable actions", () => {
   assert.equal(ACTIONS.length, 8);
   assert.equal(config.target_shopify_identity_groups.flatMap((group) => group.external_variant_ids.map((variant) => `${group.external_product_id}:${variant}`)).length, 26);
