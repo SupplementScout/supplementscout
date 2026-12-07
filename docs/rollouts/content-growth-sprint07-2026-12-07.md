@@ -5,6 +5,54 @@ research and one focused Draft PR, with up to three articles only when justified
 No merge, deployment, Google submission, production business-data write, paid
 credit, outreach, social activity or automatic publication/retry is authorised.
 
+## 7 December 2026 — owner-approved release LIVE VERIFIED
+
+Approved HEAD: `ce606dbcf17341b6f189c40b3883f8baf0137331`. Ordinary Ready for Review and exact-head
+squash merge through the authorised GitHub CLI produced `cea7e6a82f2201bf00172d76b13123b6ff0bd9f7`
+at16:10:53UTC, with identical approved tree `88f4a2cc44083d61b7567d1c1136b86632ac06e7`.
+No admin/force bypass, permission change or branch-protection change.
+Automatic Git/main Production: `dpl_F7PMvMBnZeuYShJ1hKWF1g53kzTY` in project
+supplementscout/prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c, READY/T0
+`2026-12-07T16:11:30.922Z`. First public guide200: `2026-12-07T16:13:20.125Z`.
+Public HTML on both guide and library contains the exact deployment marker.
+Provider project, commit, Production target and www/apex aliases were verified.
+
+Independent public verification:30 addresses HTTP200; new guide/library index/
+follow, correct title/description/H1, self-canonical, WebPage/BreadcrumbList,
+query noindex/base canonical, all16 guide destinations and17 unique guide/hub
+sitemap entries. All30 article/library internal destinations return200 without
+redirects. Public1440/768/390/320 layouts, native table focus/ArrowRight, visible
+focus, library Enter navigation, homepage header/footer and mobile Escape/focus
+controls pass. Zero new guide/library resource errors or runtime exceptions.
+Desktop/mobile screenshots were inspected with the existing consent prompt;
+analytics and outbound tracking were blocked in the isolated QA profile.
+All15 old guide metadata and six protected product pages retain their baseline.
+Historical prices85.52/30.98/25.90 and508p gap, seven variant links, grouping,
+timestamps and all four source archive blobs are unchanged. No source refresh.
+
+Approved full/Guardian/GitGuardian SUCCESS; fresh focused67/Guardian PASS.
+Squash main Quality Gate47863200720 and Guardian47863200511 SUCCESS; Vercel
+commit status SUCCESS. Integration remains isolated/skipped by existing policy.
+Only after these checks is the guide promoted to live_verified. The library
+was already live and its lifecycle is untouched. Minimal status/test/evidence
+closeout is validated separately before its ordinary fast-forward main push;
+final exact SHA and deployment receipts are recorded on PR601 after that push.
+Closeout validation: focused96, quick1636/full4664, zero failures, three existing
+skips; TypeScript, ESLint (five existing warnings), build, baseline and Guardian
+PASS. Inventory377 unchanged. The exact other-live-guide count changes14 to15,
+with strict equality retained. Scope audit proves only one lifecycle state and
+necessary tests/status/evidence changed. No guard or content assertion weakened.
+No article, index, metadata implementation, sitemap source, pricing, nutrition,
+mapping, catalogue, automation, dependency or client source change in closeout.
+
+Initial read-only Search Console inspection: both URLs unknown to Google;
+confirmed indexing is NOT ESTABLISHED. No submission, paid credit, AI-visibility
+claim, outreach, social action, business-data write or automatic retry. T0
+measurement windows use settled complete UK data:8–14December2026 and
+8December2026–4January2027; no schedule is created. Earlier Draft and prepared
+indexability evidence below remains historical. Publication is complete;
+finish only the bounded verified closeout and STOP.
+
 ## PR601 final pre-release preparation — 7 December 2026
 
 The owner authorised the existing Draft at reviewed HEAD

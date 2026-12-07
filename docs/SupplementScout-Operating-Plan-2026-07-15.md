@@ -1,5 +1,28 @@
 # SupplementScout Operating Plan
 
+**7 December 2026 PR601 — owner-approved publication LIVE VERIFIED:**
+Approved ce606dbcf17341b6f189c40b3883f8baf0137331 was normally squash merged as
+cea7e6a82f2201bf00172d76b13123b6ff0bd9f7, with identical tree
+88f4a2cc44083d61b7567d1c1136b86632ac06e7. Git/main Production
+dpl_F7PMvMBnZeuYShJ1hKWF1g53kzTY is READY at 2026-12-07T16:11:30.922Z;
+first public guide200 readback completed 2026-12-07T16:13:20.125Z.
+Independent public verification passes new guide/library metadata, index/follow,
+canonical/schema,16 guide links,17 unique sitemap entries,30 internal links,
+four widths, native keyboard/table/menu controls and no new-page errors.
+All15 prior guide metadata and six protected product pages are unchanged.
+Approved CI/Guardian/GitGuardian and squash main CI/Guardian/Vercel pass.
+Only the verified guide now changes launch_approved to live_verified; final
+closeout gates and exact final commit/deployment receipts are recorded on PR601.
+Article, snapshots, prices, variants, grouping, client code and readers stay
+unchanged. SEO20 remains frozen/binding; SEO21–35, Experiment01 through29December,
+PR576/597/598/599/600 and all retailer/nutrition/security controls are preserved.
+Initial GSC: both URLs unknown to Google; indexability is not confirmed indexing.
+No Google submission, business-data write, paid tool, outreach, social activity
+or further content. This release supersedes prior Draft-only limits for PR601.
+Finish the bounded lifecycle/evidence closeout and STOP. Evidence:
+docs/rollouts/content-growth-sprint07-2026-12-07.md and companion JSON.
+
+
 **7 December 2026 Content Growth Sprint 07 — bounded owner-authorised Draft:**
 The latest owner request permits free public/first-party research and one
 focused Draft after reviewing the existing25-brief backlog. One matched-flavour

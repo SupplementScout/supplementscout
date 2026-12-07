@@ -8,6 +8,10 @@ are in [the research dataset](content-growth-sprint06-2026-12-06.json).
 
 ## 7 December 2026 — Sprint 07 review of the same 25-brief backlog
 
+Publication closeout: PR601 is merged and LIVE VERIFIED at 2026-12-07T16:11:30.922Z.
+Candidate10 is complete;16 guides are now published. All other decisions and
+HOLD evidence gates are unchanged. The Draft assessment below is historical.
+
 Current main41a09750 and public readback verify15 published guides plus /guides.
 PR600's monthly and clear-whey articles are now LIVE VERIFIED and are not
 rewritten. The JSON candidates retain their Sprint06 decision and now record

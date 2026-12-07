@@ -1,5 +1,28 @@
 # SupplementScout SEO Execution Plan
 
+**7 December 2026 PR601 — owner-approved publication LIVE VERIFIED:**
+Approved ce606dbcf17341b6f189c40b3883f8baf0137331 was normally squash merged as
+cea7e6a82f2201bf00172d76b13123b6ff0bd9f7, with identical tree
+88f4a2cc44083d61b7567d1c1136b86632ac06e7. Git/main Production
+dpl_F7PMvMBnZeuYShJ1hKWF1g53kzTY is READY at 2026-12-07T16:11:30.922Z;
+first public guide200 readback completed 2026-12-07T16:13:20.125Z.
+Independent public verification passes new guide/library metadata, index/follow,
+canonical/schema,16 guide links,17 unique sitemap entries,30 internal links,
+four widths, native keyboard/table/menu controls and no new-page errors.
+All15 prior guide metadata and six protected product pages are unchanged.
+Approved CI/Guardian/GitGuardian and squash main CI/Guardian/Vercel pass.
+Only the verified guide now changes launch_approved to live_verified; final
+closeout gates and exact final commit/deployment receipts are recorded on PR601.
+Article, snapshots, prices, variants, grouping, client code and readers stay
+unchanged. SEO20 remains frozen/binding; SEO21–35, Experiment01 through29December,
+PR576/597/598/599/600 and all retailer/nutrition/security controls are preserved.
+Initial GSC: both URLs unknown to Google; indexability is not confirmed indexing.
+No Google submission, business-data write, paid tool, outreach, social activity
+or further content. This release supersedes prior Draft-only limits for PR601.
+Finish the bounded lifecycle/evidence closeout and STOP. Evidence:
+docs/rollouts/content-growth-sprint07-2026-12-07.md and companion JSON.
+
+
 **7 December 2026 Content Growth Sprint 07 — bounded owner-authorised Draft:**
 The latest owner request permits free public/first-party research and one
 focused Draft after reviewing the existing25-brief backlog. One matched-flavour
@@ -1538,7 +1561,7 @@ Console evidence and user value.
 
 | SEO-35 | P1 | Prepare two substantiated UK protein buying guides and the missing /guides index under the owner's Sprint06 decision. | `LIVE VERIFIED` | Owner-approved PR600 squash038d69fc, tree parity761c35e9; automatic Productiondpl_Gtgu9CvmF3rxhm2Q9iPzhNmyv9eD READY2026-12-07T12:47:45.174Z. Three public routes200/index/follow/self-canonical,15 guide links,16 sitemap entries, four widths/keyboard PASS. Fresh focused115, reviewed quick1633/full4661 and main CI PASS. No business-data writes; source/pricing/nutrition/protected systems unchanged. Evidence: docs/rollouts/content-growth-sprint06-2026-12-06.md. |
 
-| SEO-36 | P1 | Prepare a substantiated matched-flavour price guide after reviewing the existing25-brief backlog. | `CODE COMPLETE` | Existing Draft PR601 now prepares only the route as launch_approved/index/follow, exactly once in emitted sitemap; parameters stay noindex with the base canonical. Article, snapshots,15 published guides and16-link index unchanged. Fresh focused67, quick1636/full4664, TypeScript/ESLint/build/baseline/Guardian and actual-build HTTP PASS;3 existing skips/5 warnings. Exact-head CI receipts on Draft; no merge/deployment/publication approval. Evidence: docs/rollouts/content-growth-sprint07-2026-12-07.md. |
+| SEO-36 | P1 | Publish the substantiated matched-flavour guide under the owner-approved Sprint07 release. | `LIVE VERIFIED` | PR601 approved ce606dbc normally squash merged as cea7e6a8 with tree parity88f4a2cc. Production dpl_F7PMvMBnZeuYShJ1hKWF1g53kzTY READY 2026-12-07T16:11:30.922Z; public readback 2026-12-07T16:13:20.125Z and independent 30-address/16-guide-link/17-sitemap-entry/four-width/keyboard verification PASS.15 prior guide metadata and six protected products unchanged. PR/main CI and Guardian, reviewed GitGuardian PASS. Article/source snapshots/prices unchanged; no business-data writes. Evidence: docs/rollouts/content-growth-sprint07-2026-12-07.md. |
 
 ## 6. Current active task
 
@@ -1823,6 +1846,31 @@ SEO-07 manual evidence queue is now complete:
 - Preserve the existing catalogue, merge, import and automation safety rules.
 
 ## 11. Execution evidence
+
+### SEO-36 — 7 December 2026 LIVE VERIFIED / production release
+
+**7 December 2026 PR601 — owner-approved publication LIVE VERIFIED:**
+Approved ce606dbcf17341b6f189c40b3883f8baf0137331 was normally squash merged as
+cea7e6a82f2201bf00172d76b13123b6ff0bd9f7, with identical tree
+88f4a2cc44083d61b7567d1c1136b86632ac06e7. Git/main Production
+dpl_F7PMvMBnZeuYShJ1hKWF1g53kzTY is READY at 2026-12-07T16:11:30.922Z;
+first public guide200 readback completed 2026-12-07T16:13:20.125Z.
+Independent public verification passes new guide/library metadata, index/follow,
+canonical/schema,16 guide links,17 unique sitemap entries,30 internal links,
+four widths, native keyboard/table/menu controls and no new-page errors.
+All15 prior guide metadata and six protected product pages are unchanged.
+Approved CI/Guardian/GitGuardian and squash main CI/Guardian/Vercel pass.
+Only the verified guide now changes launch_approved to live_verified; final
+closeout gates and exact final commit/deployment receipts are recorded on PR601.
+Article, snapshots, prices, variants, grouping, client code and readers stay
+unchanged. SEO20 remains frozen/binding; SEO21–35, Experiment01 through29December,
+PR576/597/598/599/600 and all retailer/nutrition/security controls are preserved.
+Initial GSC: both URLs unknown to Google; indexability is not confirmed indexing.
+No Google submission, business-data write, paid tool, outreach, social activity
+or further content. This release supersedes prior Draft-only limits for PR601.
+Finish the bounded lifecycle/evidence closeout and STOP. Evidence:
+docs/rollouts/content-growth-sprint07-2026-12-07.md and companion JSON.
+
 
 ### SEO-36 — 7 December 2026 PR601 pre-release preparation
 

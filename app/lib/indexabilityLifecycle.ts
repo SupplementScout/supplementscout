@@ -55,8 +55,8 @@ export const PUBLIC_INDEXABILITY_LIFECYCLE = Object.freeze({
   "/guides": "live_verified",
   "/guides/protein-powder-monthly-cost-uk": "live_verified",
   "/guides/clear-whey-vs-regular-whey-value": "live_verified",
-  // PR601: indexable preparation only; owner publication approval remains separate.
-  "/guides/protein-flavour-price-differences": "launch_approved",
+  // PR601: owner-approved production release independently verified 7 December 2026.
+  "/guides/protein-flavour-price-differences": "live_verified",
 } satisfies Readonly<Record<string, IndexabilityLifecycleStatus>>);
 
 /** Reserved decisions which deliberately do not create public routes. */

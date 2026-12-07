@@ -758,5 +758,294 @@
     "deployment": 0,
     "GoogleSubmissions": 0,
     "productionDataWrites": 0
+  },
+  "release": {
+    "status": "LIVE VERIFIED",
+    "approvedHead": "ce606dbcf17341b6f189c40b3883f8baf0137331",
+    "squash": "cea7e6a82f2201bf00172d76b13123b6ff0bd9f7",
+    "approvedTree": "88f4a2cc44083d61b7567d1c1136b86632ac06e7",
+    "mergedAt": "2026-12-07T16:10:53Z",
+    "deployment": {
+      "id": "dpl_F7PMvMBnZeuYShJ1hKWF1g53kzTY",
+      "name": "supplementscout",
+      "url": "supplementscout-o3fad26va-supplement-scout.vercel.app",
+      "projectId": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c",
+      "teamId": "team_1RQu0vdcBjVpCZcW3JqGdZcz",
+      "proof": "Provider list filtered by projectId and exact SHA; get_project verifies ID/name; get_deployment verifies target, commit and aliases.",
+      "target": "production",
+      "readyState": "READY",
+      "createdAt": 1796659855725,
+      "ready": 1796659890922,
+      "firstReadyAt": "2026-12-07T16:11:30.922Z",
+      "alias": [
+        "www.supplementscout.co.uk",
+        "supplementscout.vercel.app",
+        "supplementscout.co.uk"
+      ],
+      "meta": {
+        "githubCommitSha": "cea7e6a82f2201bf00172d76b13123b6ff0bd9f7",
+        "githubCommitRef": "main"
+      }
+    },
+    "publicationT0": "2026-12-07T16:11:30.922Z",
+    "firstPublicReadback": "2026-12-07T16:13:20.125Z",
+    "publicVerification": {
+      "at": "2026-12-07T16:15:41.885Z",
+      "PASS": true,
+      "approvedHead": "ce606dbcf17341b6f189c40b3883f8baf0137331",
+      "squash": "cea7e6a82f2201bf00172d76b13123b6ff0bd9f7",
+      "approvedTree": "88f4a2cc44083d61b7567d1c1136b86632ac06e7",
+      "publicationT0": "2026-12-07T16:11:30.922Z",
+      "firstPublicReadback": "2026-12-07T16:13:20.125Z",
+      "deploymentId": "dpl_F7PMvMBnZeuYShJ1hKWF1g53kzTY",
+      "publicHTTP200": 30,
+      "unchangedPriorGuideMetadata": 15,
+      "protectedProductPages": 6,
+      "metadataAndSchema": true,
+      "exactDeploymentPublicMarkers": true,
+      "historicalSourceBlobs": {
+        "app/lib/research/protein-flavour-prices-2026-12-07.json": "80fa1206a0a78a2d71d3725f4505131de7006bb5",
+        "app/lib/research/protein-buying-examples-2026-12-06.json": "5ade91351b1e997501b63103b1224ca3b21e94d9",
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json": "be50eb03148f6e670f6ef27e7ca37d54734193b9",
+        "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json": "fd6ef57f190fdad57ee6b36bcdc052ae4dc4131c"
+      },
+      "guideLinks": 16,
+      "articleAndLibraryViews": 8,
+      "homeWidths": 4,
+      "nativeTableControls": 2,
+      "internalLinks": 30,
+      "GoogleIndexStatus": {
+        "at": "2026-12-07T16:14:27.708Z",
+        "ok": true,
+        "siteUrl": "sc-domain:supplementscout.co.uk",
+        "results": [
+          {
+            "url": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+            "result": {
+              "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:supplementscout.co.uk&id=HoZiMwMOgQUyuR9B2oCvdQ&utm_medium=link&utm_source=api",
+              "indexStatusResult": {
+                "verdict": "NEUTRAL",
+                "coverageState": "URL is unknown to Google",
+                "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+                "indexingState": "INDEXING_STATE_UNSPECIFIED",
+                "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+              },
+              "mobileUsabilityResult": {
+                "verdict": "VERDICT_UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "url": "https://www.supplementscout.co.uk/guides",
+            "result": {
+              "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:supplementscout.co.uk&id=NKSk22POWKrMFW4J7fm7iQ&utm_medium=link&utm_source=api",
+              "indexStatusResult": {
+                "verdict": "NEUTRAL",
+                "coverageState": "URL is unknown to Google",
+                "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+                "indexingState": "INDEXING_STATE_UNSPECIFIED",
+                "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+              },
+              "mobileUsabilityResult": {
+                "verdict": "VERDICT_UNSPECIFIED"
+              }
+            }
+          }
+        ],
+        "meta": {
+          "projectId": "47627dbd-9404-4bef-8ae2-4e4b112e40bf",
+          "url": "https://app.openseo.so/p/47627dbd-9404-4bef-8ae2-4e4b112e40bf/settings/integrations"
+        }
+      },
+      "productionBusinessDataWrites": 0
+    },
+    "browserSummary": {
+      "views": 8,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "homeWidths": 4,
+      "keyboardTables": 2,
+      "guideLinks": 16,
+      "internalLinks": 30,
+      "resourcesAndRuntime": "No new guide/library errors",
+      "analyticsBlocked": true,
+      "retailerOutboundGets": 0
+    },
+    "mainCI": {
+      "quality": "SUCCESS",
+      "qualityRun": 47863200720,
+      "guardian": "SUCCESS",
+      "guardianRun": 47863200511,
+      "Vercel": "SUCCESS",
+      "reviewedGitGuardian": "SUCCESS"
+    },
+    "closeout": {
+      "status": "Local validation PASS; exact final SHA/CI/deployment receipts on merged PR601",
+      "finalHead": "Recorded on merged PR601; not self-referential",
+      "lifecycle": "Only new guide launch_approved to live_verified",
+      "articleAndSnapshotsUnchanged": true,
+      "validation": {
+        "focused": {
+          "startedAt": "2026-12-07T16:18:55.562Z",
+          "completedAt": "2026-12-07T16:19:02.138Z",
+          "args": [
+            "--test",
+            "scripts/buying-guides.test.js",
+            "scripts/indexability-lifecycle.test.js",
+            "scripts/buying-guides-sprint4.test.js",
+            "scripts/sitemap-freshness.test.js"
+          ],
+          "status": 0,
+          "totals": {
+            "tests": 96,
+            "pass": 96,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0
+          },
+          "lintWarnings": [],
+          "failures": []
+        },
+        "quick": {
+          "startedAt": "2026-12-07T16:19:02.217Z",
+          "completedAt": "2026-12-07T16:21:00.666Z",
+          "args": [
+            "scripts/quality-gate.js",
+            "quick"
+          ],
+          "status": 0,
+          "totals": {
+            "tests": 1639,
+            "pass": 1636,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 3
+          },
+          "lintWarnings": [
+            {
+              "problems": 5,
+              "errors": 0,
+              "warnings": 5
+            }
+          ],
+          "failures": []
+        },
+        "full": {
+          "startedAt": "2026-12-07T16:21:34.455Z",
+          "completedAt": "2026-12-07T16:25:27.310Z",
+          "args": [
+            "scripts/quality-gate.js",
+            "full"
+          ],
+          "status": 0,
+          "totals": {
+            "tests": 4667,
+            "pass": 4664,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 3
+          },
+          "lintWarnings": [
+            {
+              "problems": 5,
+              "errors": 0,
+              "warnings": 5
+            }
+          ],
+          "failures": []
+        },
+        "guardian": "PASS before/after evidence update",
+        "TypeScript": "PASS",
+        "ESLint": "PASS;5 existing warnings",
+        "build": "PASS",
+        "baseline": "PASS",
+        "inventory": 377,
+        "scope": {
+          "at": "2026-12-07T16:21:13.157Z",
+          "PASS": true,
+          "base": "cea7e6a82f2201bf00172d76b13123b6ff0bd9f7",
+          "newLifecycle": "live_verified",
+          "allOtherLifecycleStatesUnchanged": true,
+          "articleIndexAndAllGuideSourcesUnchanged": true,
+          "historicalSnapshotsPricesVariantsGroupingTimestampsUnchanged": true,
+          "allOtherBacklogDecisionsUnchanged": true,
+          "dependenciesClientQueriesAndProtectedSystemsUnchanged": true,
+          "businessDataWrites": 0
+        }
+      }
+    },
+    "Google": {
+      "initial": {
+        "at": "2026-12-07T16:14:27.708Z",
+        "ok": true,
+        "siteUrl": "sc-domain:supplementscout.co.uk",
+        "results": [
+          {
+            "url": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+            "result": {
+              "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:supplementscout.co.uk&id=HoZiMwMOgQUyuR9B2oCvdQ&utm_medium=link&utm_source=api",
+              "indexStatusResult": {
+                "verdict": "NEUTRAL",
+                "coverageState": "URL is unknown to Google",
+                "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+                "indexingState": "INDEXING_STATE_UNSPECIFIED",
+                "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+              },
+              "mobileUsabilityResult": {
+                "verdict": "VERDICT_UNSPECIFIED"
+              }
+            }
+          },
+          {
+            "url": "https://www.supplementscout.co.uk/guides",
+            "result": {
+              "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:supplementscout.co.uk&id=NKSk22POWKrMFW4J7fm7iQ&utm_medium=link&utm_source=api",
+              "indexStatusResult": {
+                "verdict": "NEUTRAL",
+                "coverageState": "URL is unknown to Google",
+                "robotsTxtState": "ROBOTS_TXT_STATE_UNSPECIFIED",
+                "indexingState": "INDEXING_STATE_UNSPECIFIED",
+                "pageFetchState": "PAGE_FETCH_STATE_UNSPECIFIED"
+              },
+              "mobileUsabilityResult": {
+                "verdict": "VERDICT_UNSPECIFIED"
+              }
+            }
+          }
+        ],
+        "meta": {
+          "projectId": "47627dbd-9404-4bef-8ae2-4e4b112e40bf",
+          "url": "https://app.openseo.so/p/47627dbd-9404-4bef-8ae2-4e4b112e40bf/settings/integrations"
+        }
+      },
+      "submission": 0,
+      "indexing": "NOT CONFIRMED"
+    },
+    "measurement": {
+      "T0": "2026-12-07T16:11:30.922Z",
+      "firstCompleteUK7Days": [
+        "2026-12-08",
+        "2026-12-14"
+      ],
+      "firstCompleteUK28Days": [
+        "2026-12-08",
+        "2027-01-04"
+      ],
+      "settledFinalDataOnly": true,
+      "AIVisibility": "NOT MEASURED",
+      "trafficOrRevenueUplift": "NOT MEASURED",
+      "newSchedule": false
+    },
+    "businessDataWrites": 0,
+    "paidCredits": 0,
+    "outreach": 0,
+    "social": 0,
+    "sourceRefreshes": 0,
+    "privateExports": 0,
+    "manualDeployments": 0
   }
 }

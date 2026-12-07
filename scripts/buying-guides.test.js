@@ -127,7 +127,7 @@ test("Sprint 07 equal within-storefront flavour prices cannot explain the cross-
   assert.equal(chocolate.deliveredPence - vanilla.deliveredPence, 0);
 });
 
-test("Sprint 07 prepared launch is indexable once in sitemap, with base canonicals and noindex parameters without live data reads", async () => {
+test("Sprint 07 verified release is indexable once in sitemap, with base canonicals and noindex parameters without live data reads", async () => {
   const page = load(flavourFile), metadata = await page.generateMetadata();
   const route = "/guides/protein-flavour-price-differences";
   assert.deepEqual(metadata.robots, {index:true,follow:true});
@@ -138,7 +138,7 @@ test("Sprint 07 prepared launch is indexable once in sitemap, with base canonica
   }
   assert.equal(metadata.alternates.canonical, route);
   const lifecycle = load("app/lib/indexabilityLifecycle.ts");
-  assert.equal(lifecycle.getLifecycleStatus(route), "launch_approved");
+  assert.equal(lifecycle.getLifecycleStatus(route), "live_verified");
   assert.equal(lifecycle.isLifecycleSitemapEligible(route), true);
   const html = renderToStaticMarkup(React.createElement(page.default));
   assert.equal((html.match(/<h1\b/g)||[]).length, 1);

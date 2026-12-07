@@ -5,6 +5,16 @@
 hub  
 **Source of truth:** `app/lib/indexabilityLifecycle.ts`
 
+## 7 December 2026 — PR601 production verified
+
+The owner approved exact ce606dbc and the normal CLI squash release. Production
+dpl_F7PMvMBnZeuYShJ1hKWF1g53kzTY is READY and public guide/library
+readback passes. Only /guides/protein-flavour-price-differences now records
+live_verified after verification. Robots remain index/follow, parameters remain
+noindex/base-canonical and the sitemap remains unchanged with one entry.
+Earlier Draft/preparation limits below are historical. No new cache, reader,
+content or client mechanism. Evidence: Sprint07 rollout and merged PR601.
+
 ## 7 December 2026 — Sprint07 Draft scope
 
 The owner authorises one new matched-flavour editorial page and one addition

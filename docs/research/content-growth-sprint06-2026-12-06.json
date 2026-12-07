@@ -2127,9 +2127,9 @@
       ],
       "intent": "Understand a flavour-specific purchase",
       "commercialRelevance": "High",
-      "existingUrl": null,
+      "existingUrl": "/guides/protein-flavour-price-differences",
       "intendedUrl": "/guides/protein-flavour-price-differences",
-      "decision": "DRAFT PREPARED",
+      "decision": "LIVE VERIFIED",
       "evidence": "Eight retained7December observations: seven exact variants in two separate families. Four ISO-XP1.8kg flavours tie at8552p; three ON684g flavours tie at3098p within Whey Okay. A second-storefront Vanilla quote2590p supplies a508p coverage/date gap, not a flavour premium.",
       "evidenceClass": "Existing approved identities/mappings and retained dated retailer offers; source GET and public identity readback verified. Selected historical case study, not national evidence.",
       "competitorPages": [
@@ -2163,7 +2163,7 @@
         "date": "2026-12-07",
         "sprint": "07",
         "coverage": "PARTIAL",
-        "reason": "Candidate A: eight retained observations, seven exact variants, two separate families. Four matched ISO-XP flavours tie at 8552p; three same-store plant flavours tie at3098p. Separate Vanilla storefront coverage produces508p, not a causal flavour premium. New distinct guide prepared, planned/noindex, not published.",
+        "reason": "Published by owner-approved PR601 at 2026-12-07T16:11:30.922Z; preserve article and source snapshot. No further article commissioned.",
         "publicationBrief": {
           "productIds": [
             178,
@@ -2188,9 +2188,17 @@
           "commercialRelevance": "Helps readers keep the chosen exact flavour and identify a current retailer offer without assuming a family-level starting price.",
           "sourceQuality": "Approved active canonical identities and mapped source identifiers; exact source options and timestamps checked. Official/public pages establish identity, not feed price or stock approval.",
           "newInformation": "No observed flavour premium in the controlled sets; a508p apparent difference also appears when flavour is held constant and retailer changes."
+        },
+        "preReleaseReason": "Candidate A: eight retained observations, seven exact variants, two separate families. Four matched ISO-XP flavours tie at 8552p; three same-store plant flavours tie at3098p. Separate Vanilla storefront coverage produces508p, not a causal flavour premium. New distinct guide prepared, planned/noindex, not published.",
+        "publication": {
+          "squash": "cea7e6a82f2201bf00172d76b13123b6ff0bd9f7",
+          "deploymentId": "dpl_F7PMvMBnZeuYShJ1hKWF1g53kzTY",
+          "T0": "2026-12-07T16:11:30.922Z",
+          "publicReadback": "2026-12-07T16:13:20.125Z"
         }
       },
-      "sprint06PrimaryQuery": "why protein powder flavours have different prices UK"
+      "sprint06PrimaryQuery": "why protein powder flavours have different prices UK",
+      "preReleaseDecision": "DRAFT PREPARED"
     },
     {
       "priority": 11,
@@ -2922,6 +2930,15 @@
     "paidCredits": 0,
     "productionWrites": 0,
     "outreach": 0,
-    "social": 0
+    "social": 0,
+    "publication": {
+      "status": "LIVE VERIFIED",
+      "PR": 601,
+      "squash": "cea7e6a82f2201bf00172d76b13123b6ff0bd9f7",
+      "T0": "2026-12-07T16:11:30.922Z",
+      "publishedGuides": 16,
+      "hubGuideLinks": 16,
+      "guideAndHubSitemapEntries": 17
+    }
   }
 }
