@@ -5,6 +5,41 @@ research and one focused Draft PR, with up to three articles only when justified
 No merge, deployment, Google submission, production business-data write, paid
 credit, outreach, social activity or automatic publication/retry is authorised.
 
+## PR601 final pre-release preparation — 7 December 2026
+
+The owner authorised the existing Draft at reviewed HEAD
+`b733e0db2d4c7b26ba27975ec5d676f8ab4d9e9b` to prepare indexing only.
+The sole runtime change is planned to launch_approved for
+`/guides/protein-flavour-price-differences`. Prepared clean HTML is index/follow;
+arbitrary parameters stay noindex/follow with the base canonical. Shared sitemap
+emission includes this route exactly once. No other lifecycle state changes.
+The article, all source snapshots, all 15 published guides, the index's 16 links,
+prices, flavours, retailer grouping and timestamps are preserved. No new page,
+component, dependency, query, JavaScript or content infrastructure is introduced.
+This does not authorise merge, deployment, Google submission or live_verified.
+The PR remains Draft and branch deployment remains disabled.
+
+Fresh focused tests: 67 PASS; verify:quick 1636 PASS; verify:full 4664 PASS,
+zero failures and three existing skips. TypeScript, ESLint (five existing
+warnings), production build, migration baseline and Project Guardian PASS.
+Inventory remains 377 files and its manifest is unchanged. Production-write
+credentials are excluded from quality jobs; integration remains isolated.
+
+Actual local production-build HTTP verification passes the clean URL and four
+parameter forms. The clean URL is index/follow; all parameter forms are
+noindex/follow and retain the correct absolute base canonical. The emitted XML
+contains exactly one new route, 17 unique guide/hub entries and no duplicates.
+The unchanged index retains exactly 16 intended guide links. No production
+service or business-data write is used by the isolated sitemap fixture.
+
+Git comparison against the exact reviewed HEAD confirms the article, all 15
+published guides, the index, source snapshots, arithmetic sources, grouping,
+flavour identities, prices, timestamps, dependencies, client components and
+branch deployment control unchanged. Only this one lifecycle state changes.
+Exact final HEAD and CI/Guardian/GitGuardian receipts are recorded on PR601
+after push. The PR remains Draft; publication has not started. Earlier
+planned/noindex receipts below describe the original Draft.
+
 ## Research decision
 
 The existing [25-brief editorial backlog](../research/content-growth-sprint06-2026-12-06.json)

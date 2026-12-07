@@ -127,15 +127,19 @@ test("Sprint 07 equal within-storefront flavour prices cannot explain the cross-
   assert.equal(chocolate.deliveredPence - vanilla.deliveredPence, 0);
 });
 
-test("Sprint 07 Draft SSR is useful, source-backed, accessible and withheld from indexing without live data reads", async () => {
+test("Sprint 07 prepared launch is indexable once in sitemap, with base canonicals and noindex parameters without live data reads", async () => {
   const page = load(flavourFile), metadata = await page.generateMetadata();
   const route = "/guides/protein-flavour-price-differences";
-  assert.deepEqual(metadata.robots, {index:false,follow:true});
-  assert.deepEqual((await page.generateMetadata({searchParams:Promise.resolve({utm_source:"qa"})})).robots, {index:false,follow:true});
+  assert.deepEqual(metadata.robots, {index:true,follow:true});
+  for (const params of [{utm_source:"qa"}, {flavour:"vanilla"}, {sort:"price",page:"2"}]) {
+    const queryMetadata = await page.generateMetadata({searchParams:Promise.resolve(params)});
+    assert.deepEqual(queryMetadata.robots, {index:false,follow:true});
+    assert.equal(queryMetadata.alternates.canonical, route);
+  }
   assert.equal(metadata.alternates.canonical, route);
   const lifecycle = load("app/lib/indexabilityLifecycle.ts");
-  assert.equal(lifecycle.getLifecycleStatus(route), "planned");
-  assert.equal(lifecycle.isLifecycleSitemapEligible(route), false);
+  assert.equal(lifecycle.getLifecycleStatus(route), "launch_approved");
+  assert.equal(lifecycle.isLifecycleSitemapEligible(route), true);
   const html = renderToStaticMarkup(React.createElement(page.default));
   assert.equal((html.match(/<h1\b/g)||[]).length, 1);
   assert.equal((html.match(/<caption\b/g)||[]).length, 2);
@@ -152,6 +156,19 @@ test("Sprint 07 Draft SSR is useful, source-backed, accessible and withheld from
   assert.doesNotMatch(source, /use client|fetch\(|supabase|createLifecycleDataLoader|retailer_offer_click/);
   const hub = renderToStaticMarkup(React.createElement(load("app/guides/page.tsx").default));
   assert.equal((hub.match(/href="\/guides\/protein-flavour-price-differences"/g)||[]).length, 1);
+  let sitemapReads = 0;
+  const sitemap = load("app/sitemap.ts", {"./lib/supabase": {supabase: {from: (table) => {
+    assert.equal(table, "products");
+    const query = {select: () => query, eq: () => query, is: () => query, not: () => query, order: () => query,
+      range: async () => { sitemapReads++; return {data:[],error:null,count:0}; }};
+    return query;
+  }}}});
+  const emitted = await sitemap.default();
+  const urls = emitted.map(entry => entry.url);
+  assert.equal(urls.filter(url => url === "https://www.supplementscout.co.uk" + route).length, 1);
+  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 17);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.equal(sitemapReads, 1, "only the existing empty product-sitemap read is needed");
 });
 
 const now = new Date("2026-11-17T12:00:00Z");

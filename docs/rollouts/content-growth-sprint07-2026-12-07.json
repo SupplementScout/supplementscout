@@ -570,5 +570,193 @@
   "outreach": 0,
   "social": 0,
   "GoogleSubmissions": 0,
-  "privateExports": 0
+  "privateExports": 0,
+  "preReleasePreparation": {
+    "date": "2026-12-07",
+    "status": "CODE COMPLETE; Draft only",
+    "reviewedHead": "b733e0db2d4c7b26ba27975ec5d676f8ab4d9e9b",
+    "main": "41a0975030621b20ecc33ded565e076aa55fec30",
+    "pullRequest": "https://github.com/SupplementScout/supplementscout/pull/601",
+    "finalHead": "Recorded in PR601 after push; a commit cannot include its own SHA.",
+    "scope": "Only the existing new route lifecycle changes from planned to launch_approved, with existing tests and necessary status/evidence updates. Article and source arithmetic are not reopened.",
+    "route": "/guides/protein-flavour-price-differences",
+    "lifecycle": "launch_approved",
+    "cleanRobots": "index, follow",
+    "parameterRobots": "noindex, follow",
+    "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+    "emittedSitemapOccurrences": 1,
+    "publicationApproval": false,
+    "publicationT0": null,
+    "branchDeploymentDisabled": true,
+    "validation": {
+      "focused": {
+        "startedAt": "2026-12-07T15:29:16.511Z",
+        "completedAt": "2026-12-07T15:29:22.009Z",
+        "args": [
+          "--test",
+          "scripts/buying-guides.test.js",
+          "scripts/indexability-lifecycle.test.js",
+          "scripts/sitemap-freshness.test.js"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 67,
+          "pass": 67,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0
+        },
+        "lintWarnings": [],
+        "failures": []
+      },
+      "quick": {
+        "startedAt": "2026-12-07T15:30:59.247Z",
+        "completedAt": "2026-12-07T15:32:58.182Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "quick"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 1639,
+          "pass": 1636,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "lintWarnings": [
+          {
+            "problems": 5,
+            "errors": 0,
+            "warnings": 5
+          }
+        ],
+        "failures": []
+      },
+      "full": {
+        "startedAt": "2026-12-07T15:33:47.167Z",
+        "completedAt": "2026-12-07T15:37:43.146Z",
+        "args": [
+          "scripts/quality-gate.js",
+          "full"
+        ],
+        "status": 0,
+        "totals": {
+          "tests": 4667,
+          "pass": 4664,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 3
+        },
+        "lintWarnings": [
+          {
+            "problems": 5,
+            "errors": 0,
+            "warnings": 5
+          }
+        ],
+        "failures": []
+      },
+      "typescript": "PASS",
+      "eslint": "PASS;5 existing warnings",
+      "build": "PASS",
+      "guardian": "PASS",
+      "inventoryFiles": 377,
+      "inventoryManifest": "Reviewed and unchanged: no test file added/removed/renamed.",
+      "integration": "Existing isolated policy; no production credentials.",
+      "exactHeadCI": "Final Quality Gate, Guardian and GitGuardian receipts are recorded on PR601."
+    },
+    "http": {
+      "at": "2026-12-07T15:38:10.870Z",
+      "completedAt": "2026-12-07T15:38:11.228Z",
+      "PASS": true,
+      "actualIsolatedProductionBuild": true,
+      "productionCredentials": false,
+      "results": [
+        {
+          "path": "/guides/protein-flavour-price-differences",
+          "http": 200,
+          "robots": "index, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        },
+        {
+          "path": "/guides/protein-flavour-price-differences?utm_source=qa",
+          "http": 200,
+          "robots": "noindex, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        },
+        {
+          "path": "/guides/protein-flavour-price-differences?flavour=vanilla",
+          "http": 200,
+          "robots": "noindex, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        },
+        {
+          "path": "/guides/protein-flavour-price-differences?sort=price&page=2",
+          "http": 200,
+          "robots": "noindex, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        },
+        {
+          "path": "/guides/protein-flavour-price-differences?arbitrary=a&arbitrary=b",
+          "http": 200,
+          "robots": "noindex, follow",
+          "canonical": "https://www.supplementscout.co.uk/guides/protein-flavour-price-differences",
+          "title": "Do Protein Powder Flavours Have Different UK Prices? | SupplementScout"
+        }
+      ],
+      "newSitemapEntries": 1,
+      "guideAndHubSitemapEntries": 17,
+      "sitemapUnique": true,
+      "indexLinks": 16,
+      "all16IntendedGuideLinks": [
+        "/guides/protein-flavour-price-differences",
+        "/guides/protein-powder-monthly-cost-uk",
+        "/guides/clear-whey-vs-regular-whey-value",
+        "/guides/cost-per-25g-protein",
+        "/guides/protein-powder-pack-size-value",
+        "/guides/protein-powder-under-30",
+        "/guides/whey-isolate-vs-concentrate",
+        "/guides/mass-gainer-vs-whey-protein",
+        "/guides/mass-gainer-under-40",
+        "/guides/per4m-whey-vs-applied-nutrition-critical-whey",
+        "/guides/creatine-pack-size-value",
+        "/guides/caffeine-free-pre-workout",
+        "/guides/pre-workout-under-30",
+        "/guides/abe-vs-abe-pump",
+        "/guides/supplement-prices-including-delivery",
+        "/guides/uk-supplement-price-check-2026-12"
+      ],
+      "productionWrites": 0
+    },
+    "preservation": {
+      "at": "2026-12-07T15:32:05.550Z",
+      "PASS": true,
+      "reviewedHead": "b733e0db2d4c7b26ba27975ec5d676f8ab4d9e9b",
+      "publishedGuidesUnchanged": 15,
+      "newArticleUnchanged": true,
+      "indexSourceAnd16LinksUnchanged": true,
+      "allOtherLifecycleStatesUnchanged": true,
+      "unchangedSnapshotHashes": {
+        "app/lib/research/protein-flavour-prices-2026-12-07.json": "35a6b2d4078966f9803259b20dea82ce3f31f7d5f1e240e3c1e0197c61d1d830",
+        "app/lib/research/protein-buying-examples-2026-12-06.json": "4251e7ce3ab2052177c4805b2952ed62ef0b68e6051bf4a646e26e4038cde9c8",
+        "app/lib/research/uk-supplement-price-check-2026-12-05.json": "37d195bfe3eef590803d38b008c40aa8215e9474b3e2d4ab28c544f7876ccf6f",
+        "app/lib/research/uk-supplement-price-check-2026-12-05-commercial-groups.json": "9513c4d946099dcd904eaf5961124fab1c183c4858aaf5d3e6fcf239dc352f20"
+      },
+      "newPages": 0,
+      "newComponents": 0,
+      "newDependencies": 0,
+      "newRuntimeQueries": 0,
+      "newClientLogic": 0,
+      "branchDeploymentDisabled": true
+    },
+    "merge": 0,
+    "deployment": 0,
+    "GoogleSubmissions": 0,
+    "productionDataWrites": 0
+  }
 }
