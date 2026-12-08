@@ -1,9 +1,9 @@
 # H&B qualification consistency — 8 December 2026
 
-Status: IN PROGRESS. The owner authorizes a bounded qualification correction,
-standard release and one H&B production run after end-to-end preflight. PR603,
-PR604 and migration276 are completed and remain unchanged. No new migration is
-authorized; stop before preparing one if the remaining native contracts need it.
+Status: **MANUAL PRODUCTION RECOVERY VERIFIED — SCHEDULED RECOVERY PENDING**.
+The bounded owner-approved correction, standard release and one H&B production
+run are verified. PR603, PR604 and migration276 remain completed and unchanged.
+New migrations: ZERO. No new migration or further production run is authorized.
 
 ## Root cause and existing mechanism
 
@@ -67,11 +67,66 @@ One modified shared-SQL fixture was retested because qualification at exactly
 regression still covers the PR602 arithmetic. No migration audit was repeated.
 
 [Sanitized isolated preflight](evidence/HB-QUALIFICATION-PREFLIGHT-2026-12-08.json)
-records source/schema hashes, native stage outcomes and limitations. Final
-quality/CI gates and the authorized release/run remain pending.
+records source/schema hashes, native stage outcomes and limitations. The exact
+reviewed HEAD1bb5728d5e8f7f10428d6d0a665036288c3faeda also passed the complete
+native replay with no skipped testcase. Historical preflight evidence is intact.
 
 Boundary tests cover both directions, exact25%, above25%, pence, stock/shipping/
 identity and unchanged other-retailer behavior. Exactly24.99% with integer pennies
 requires a GBP100 base (or multiple), so its minimum GBP24.99 change also fails
 the existing GBP20 guard. Representable changes immediately below25% remain
 eligible only when every other policy and two-capture condition passes.
+
+## Released and independently verified
+
+PR605 was normally squash-merged at13:17:43UTC as
+d6e36cb2873c1947577871568b2d5bfc66c51ed9; reviewed/released tree parity PASS.
+Production dpl_CV6GwQXPPt9x67FPX42AHJvArGSq is READY for that commit/project
+at13:18:19.048UTC. Quality Gate and Guardian on PR/main, PR GitGuardian PASS.
+Local quick:1644 PASS; full:4673 PASS; zero failures, three existing archive
+skips in each gate. The separately supplied retained-source/native replay
+passed without skips. Focused71 and the changed existing H&B SQL testcase PASS;
+TypeScript, ESLint (zero errors/five existing warnings), build and inventory PASS.
+
+Pre-dispatch readback found no active workflow/control plan or natural H&B
+recovery. One existing manual apply was dispatched with retailer=holland-barrett,
+operation=apply, confirmations_only=false, validation_context=workflow_dispatch.
+Run48069566498 on the released commit PASS. Fit House, Gladiator,10Reps and
+control recovery skipped. Source4394/4732 (92.8571%), HTTP200, Last-Modified
+8 December10:05:37UTC; source85% and baseline4732 unchanged. Eight native batches,
+registration, parent/child approvals and apply PASS. Actual158 offers refreshed:
+118 confirmations and40 price updates. Price history+40; no catalogue/mapping
+creation, shipping, stock, URL or non-H&B offer changes. DB postflight PASS;
+fresh-source SQL idempotency:158 VERIFY_NO_CHANGE, zero changes/writes.
+
+All61 held offers remain byte-identical:16 missing source variants,6 canonical
+conflicts,30 hard price anomalies,8 shipping drift,1 source identity drift.
+Existing Review Queue publication PASS:28 new cards,33 refreshed, zero catalogue
+writes. No guard was weakened and no held record was forced through apply.
+
+Independent read-only snapshots at13:22:45.225 and13:28:43.072UTC confirm H&B
+commercial freshness0 to158. Observed all-retailer freshness1997/3675 (54.3401%)
+to1956/3675 (53.2245%) also includes199 unchanged6Pack commercial offers expiring
+past24h during this interval. This is ageing, not an H&B write/regression.
+At the same13:28:43 clock, the archived pre-state has1798 fresh offers and the
+post-state1956: the isolated H&B gain is+158. Products with fresh prices728 to743;
+products with multiple retailers172 to174. No6Pack action was taken.
+
+Fresh category offers, observed before/after (H&B contribution): whey368/340
+(+15), creatine88/91 (+6), pre-workout409/412 (+10), bars90/73 (+4), mass64/52
+(+3). The other H&B gains belong to existing categories. Ageing explains the
+negative observed category/net totals; no source observations were rewritten.
+
+Public homepage and five existing category routes returned200 after the run;
+whey page exposes H&B. Existing public caching remains unchanged; a DB freshness
+gain does not assert immediate exposure of every offer in every cached page.
+Native276 ledger, five captured SQL bodies/ACLs/security, products, variants,
+mappings, retailers and all non-H&B offers are unchanged. No open control plan.
+
+[Sanitized live recovery evidence](evidence/HB-QUALIFICATION-RECOVERY-2026-12-08.json)
+contains deployment/run/artifact IDs, native stages and the independently checked
+coverage deltas. H&B technical blockers: none;61 source/identity/price/shipping
+cases remain in existing review. Scheduled recovery is still pending: manual
+success does not prove GitHub Scheduler delivery. Phase A,10Reps, cron, SEO,
+all other retailer policies and earlier completed repairs remain untouched.
+OpenSEO credits and manual SQL business writes: ZERO. No additional run started.

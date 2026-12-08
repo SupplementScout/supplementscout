@@ -1,13 +1,19 @@
 # Retailer Automation Consolidation Execution Plan
 
-**8 December 2026 final H&B qualification consistency — IN PROGRESS:**
-The owner authorizes correction of existing shared qualification so H&B's
-preserved native25% bound is respected before registration, full isolated
-source-to-execution preflight, standard PR/release and one subsequent H&B run.
-Reuse the existing profile limits and common selector/partial isolation; no
-policy changes for other retailers, source/baseline changes, SQL276 rewrite,
-new migration, cron, Phase A,10Reps or SEO. A genuinely necessary migration
-requires a separate decision before preparation. PR603/604 remain completed.
+**8 December 2026 final H&B qualification consistency — MANUAL PRODUCTION RECOVERY VERIFIED / SCHEDULED RECOVERY PENDING:**
+PR605 squashd6e36cb2873c1947577871568b2d5bfc66c51ed9 is Production READY
+(dpl_CV6GwQXPPt9x67FPX42AHJvArGSq). Existing common qualification now intersects
+the referenced H&B registration price policy; no duplicated limit or retailer-ID
+branch. Native276/pending0, H&B85%/baseline4732, fingerprints, all other retailer
+policies and security gates remain unchanged; ZERO new migrations. Full native
+retained-source replay and local/PR/main gates PASS. One owner-authorized H&B
+run48069566498 PASS:158 refreshed commercial offers (118 unchanged,40 prices),
+61 held unchanged and published (28 new/33 refreshed review cards), DB postflight
+and fresh-source idempotency PASS. Observed fresh total1997 to1956 includes199
+unchanged6Pack offers ageing past24h; at a single clock the H&B gain is1798 to1956
+(+158). That ageing is outside this task. This supersedes the earlier blocked
+checkpoint below; historical evidence and PR603/604 remain intact. Scheduled
+delivery, Phase A,10Reps and SEO remain outside scope; no further run dispatched.
 Evidence: [qualification consistency](HB-QUALIFICATION-CONSISTENCY-2026-12-08.md).
 
 **8 December 2026 owner-approved H&B source reliability — DEPLOYMENT VERIFIED / RECOVERY BLOCKED:**
