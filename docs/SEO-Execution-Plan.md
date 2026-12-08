@@ -1,5 +1,21 @@
 # SupplementScout SEO Execution Plan
 
+**8 December 2026 Sprint09 — protein-budget CODE COMPLETE, RELEASE PENDING:**
+One existing guide, `/guides/protein-powder-under-30`, gets approved cheap-protein
+metadata/SSR copy,6 existing non-prefetching sort links before its cards and
+presentation of existing verified £/kg. Variants949/1623/1318, £30-inclusive
+eligibility, prices, nutrition gates, readers/cache and lifecycle stay unchanged.
+Focused33 and paired retained-source render PASS: same2 reads,3 original cards
+apart from the added £/kg paragraph and6 exact product links. Quick1644/full4673,
+TypeScript/ESLint/build/Guardian PASS; three existing skips/five lint warnings.
+All63 JS/CSS assets are byte-identical; local four-width/keyboard checks and
+independent scope review PASS. Exact-head CI and normal PR/squash/Production remain
+pending; no new URL or system. Sprint08 pages/T0/windows, SEO20 freeze,
+SEO21–35 decisions, Experiment01 through29December and all15 other guides stay
+protected. Migration276, PhaseA PAUSED, retailers and backlog/gummies HOLD stay
+unchanged. Separate Sprint09 T0 only after actual publication; attribution
+unknowns are not zeros. [Release evidence](rollouts/organic-growth-sprint09-2026-12-08.md).
+
 **8 December 2026 Sprint08 — owner-approved two-page change LIVE VERIFIED:**
 One bounded implementation changes existing `/protein-bars` metadata/SSR buying
 copy and adds a non-prefetching link to its existing delivered-total sort.
