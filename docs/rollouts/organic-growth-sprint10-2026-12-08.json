@@ -1,35 +1,243 @@
 {
   "schema_version": 1,
-  "status": "IMPLEMENTATION_IN_PROGRESS",
+  "status": "LIVE_VERIFIED",
   "base": "5cf83c804687e92dd7af4377c327cf234bef4fb7",
-  "product_ids": ["342", "17"],
+  "product_ids": [
+    "342",
+    "17"
+  ],
   "routes": [
     "/product/optimum-nutrition-opti-men-90-tablets",
     "/product/optimum-nutrition-gold-standard-pre-workout-330g"
   ],
-  "focused_tests": {"pass": 119, "fail": 0, "skip": 0},
+  "focused_tests": {
+    "pass": 119,
+    "fail": 0,
+    "skip": 0
+  },
   "paired_ssr": {
     "source_at": "2026-12-08T19:24:46.011Z",
     "read_only": true,
     "only_approved_text_changed": true,
-    "canonical17_reads_before_after": [5, 5],
-    "variant715_reads_before_after": [6, 6],
-    "canonical342_reads_before_after": [5, 5],
+    "canonical17_reads_before_after": [
+      5,
+      5
+    ],
+    "variant715_reads_before_after": [
+      6,
+      6
+    ],
+    "canonical342_reads_before_after": [
+      5,
+      5
+    ],
     "unrelated_product_helper_outputs_unchanged": 236
   },
   "gsc_baseline28d": {
-    "start": "2026-11-08", "end": "2026-12-05", "country": "gbr", "type": "web", "data_state": "final",
-    "342": {"impressions": 27, "clicks": 0, "ctr": 0, "position": 23.7},
-    "17": {"reported_page_rows": 0, "impressions": 0, "clicks": 0, "ctr": null, "position": null}
+    "17": {
+      "reported_page_rows": 0,
+      "impressions": 0,
+      "clicks": 0,
+      "ctr": null,
+      "position": null
+    },
+    "342": {
+      "impressions": 27,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 23.7
+    },
+    "start": "2026-11-08",
+    "end": "2026-12-05",
+    "country": "gbr",
+    "type": "web",
+    "data_state": "final"
   },
   "outbound30d": {
+    "17": {
+      "raw": 39,
+      "likely_human": 0,
+      "unknown": 39
+    },
+    "342": {
+      "raw": 9,
+      "likely_human": 3,
+      "unknown": 6
+    },
     "at": "2026-12-08T19:00:21.172Z",
-    "342": {"raw": 9, "likely_human": 3, "unknown": 6},
-    "17": {"raw": 39, "likely_human": 0, "unknown": 39},
     "organic_landing_attribution": "UNKNOWN",
     "confirmed_commissions": "UNKNOWN"
   },
-  "t0": null,
+  "t0": "2026-12-08T19:43:05.670Z",
   "production_business_data_writes": 0,
-  "paid_credits": 0
+  "paid_credits": 0,
+  "quick": {
+    "pass": 1644,
+    "fail": 0,
+    "skipped": 3,
+    "result": "PASS",
+    "typescript": "PASS",
+    "eslint": "PASS",
+    "build": "NOT_RUN"
+  },
+  "full": {
+    "pass": 4677,
+    "fail": 0,
+    "skipped": 3,
+    "result": "PASS",
+    "typescript": "PASS",
+    "eslint": "PASS",
+    "build": "PASS"
+  },
+  "independent_presentation_tests_pass": 67,
+  "client_assets": {
+    "compiled_files": 66,
+    "compiled_bytes_before": 1060498,
+    "compiled_bytes_after": 1060498,
+    "compiled_hashes_identical_with_standard_build_id_paths": true,
+    "public_files": 10,
+    "public_bytes_before": 764667,
+    "public_bytes_after": 764667,
+    "public_javascript_files": 9,
+    "public_raw_identical_javascript_files": 8,
+    "runtime_css_differences_only_exact_deployment_id": true
+  },
+  "release": {
+    "implementation_pr": 611,
+    "approved_head": "ebc580ff235d887bd2bb30d8050690938aa7c008",
+    "squash": "755a782fa41238b2fc69d18b93efef304f2560ac",
+    "identical_tree": "563e9940741e1330ec5ff5c482fdd92e89097f11",
+    "project": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c",
+    "deployment": "dpl_6a8Eif3CccWyPcHz6DezyFUDtD2D",
+    "production_ready_at": "2026-12-08T19:43:05.670Z",
+    "primary_public_pass_at": "2026-12-08T19:45:06.130Z",
+    "independent_public_pass_at": "2026-12-08T19:50:34.949Z",
+    "independent_hydrated_pass_at": "2026-12-08T20:01:04.046Z",
+    "pr_quality_run": 48143245007,
+    "pr_guardian_run": 48143245014,
+    "pr_gitguardian": "SUCCESS",
+    "main_quality": {
+      "run": 48145240515,
+      "result": "SUCCESS",
+      "sha": "755a782fa41238b2fc69d18b93efef304f2560ac"
+    },
+    "main_guardian": {
+      "run": 48145240119,
+      "result": "SUCCESS",
+      "sha": "755a782fa41238b2fc69d18b93efef304f2560ac"
+    },
+    "final_evidence_receipt": "Final documentation-only PR/main/Production receipts attached to its normal closeout PR; no further application change"
+  },
+  "live_validation": {
+    "result": "PASS",
+    "http": [
+      {
+        "product": "342",
+        "status": 200
+      },
+      {
+        "product": "17",
+        "status": 200
+      }
+    ],
+    "exact_copy": true,
+    "title_h1_canonical_robots_preserved": true,
+    "schema_only_approved_description_changed": true,
+    "variant_and_tracked_links_preserved": true,
+    "protected_main_texts_identical": 10,
+    "viewports": [
+      1440,
+      768,
+      390,
+      320
+    ],
+    "hydrated_view_checks": 12,
+    "keyboard": "PASS_NATIVE_LINK_AND_RETAILER_FLAVOUR_BUTTON",
+    "runtime_exceptions": 0,
+    "retailer_redirect_requests": 0,
+    "sitemap": {
+      "targets_each_once": true,
+      "parameter_entries": 0,
+      "guides": 16,
+      "guide_hub": 1
+    }
+  },
+  "commercial_coverage": [
+    {
+      "product": "342",
+      "at": "2026-12-08T19:50:08.379Z",
+      "fresh_offers": 2,
+      "named_retailers": 2,
+      "default_unpriced": false,
+      "prices_are_observations_not_hardcoded": true
+    },
+    {
+      "product": "17",
+      "at": "2026-12-08T19:50:08.841Z",
+      "fresh_offers": 12,
+      "named_retailers": 4,
+      "default_unpriced": true,
+      "prices_are_observations_not_hardcoded": true
+    }
+  ],
+  "http_lab": [
+    {
+      "id": "342",
+      "baseline_median_ms": 1069.2967000000008,
+      "median_ms": 732.5018,
+      "comparison_guard_ms": 1703.9450500000012,
+      "guard_pass": true
+    },
+    {
+      "id": "17",
+      "baseline_median_ms": 1683.6419999999998,
+      "median_ms": 1746.6857999999993,
+      "comparison_guard_ms": 2625.4629999999997,
+      "guard_pass": true
+    }
+  ],
+  "measurement_windows": {
+    "gsc_date_timezone": "America/Los_Angeles",
+    "seven_days": {
+      "start": "2026-12-09",
+      "end": "2026-12-15",
+      "read_no_earlier_than": "2026-12-19"
+    },
+    "twenty_eight_days": {
+      "start": "2026-12-09",
+      "end": "2027-01-05",
+      "read_no_earlier_than": "2027-01-09"
+    },
+    "require_final_data_through_end": true,
+    "require_post_t0_recrawl": true,
+    "separate_product_reports": true,
+    "new_dashboard_or_schedule": false
+  },
+  "google_index_readback": {
+    "at": "2026-12-08T19:45:30.541Z",
+    "credits": 0,
+    "post_t0_recrawl_confirmed": false,
+    "results": [
+      {
+        "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-opti-men-90-tablets",
+        "coverage": "Submitted and indexed",
+        "google_canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-opti-men-90-tablets",
+        "last_crawl": "2026-10-13T17:39:01Z",
+        "indexing": "INDEXING_ALLOWED"
+      },
+      {
+        "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g",
+        "coverage": "Submitted and indexed",
+        "google_canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g",
+        "last_crawl": "2026-09-24T03:25:16Z",
+        "indexing": "INDEXING_ALLOWED"
+      }
+    ]
+  },
+  "remaining_limits": [
+    "Product17 canonical default remains without a qualifying selected offer; existing exact flavour links remain available.",
+    "Coverage is2offers/2retailers for342 and12offers/4retailers for17 at captured readback; observations are dynamic.",
+    "HTTP lab and exact asset comparisons do not establish field CWV/INP or global database telemetry.",
+    "Attribution, confirmed commissions and post-release Google recrawl are not established by this verification."
+  ]
 }
