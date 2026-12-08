@@ -46,11 +46,29 @@ the disposable database; business/security/approval/execution SQL is unchanged.
 All original source files remain byte-identical. Replay capture times are local
 test metadata, not a claim of another real feed observation.
 
-Initial full native replay PASS:158 rows applied,61 held, registration/parent
+Full native replay PASS:158 rows applied,61 held, registration/parent
 approval/child approval/executor/postflight PASS; fresh-source idempotency proposes
-zero price/stock changes. These are local results, not assumed live counts.
-Review Queue binding/publication, replay protection, final regression gates and
-the authorized release/run are still being completed.
+zero price/stock changes. Reusing a consumed native approval returns
+RSBI_REPLAY_BLOCKED/NOOP with zero writes. Real source binding/reconciliation
+and native Review Queue RPC PASS:61 cards, zero catalogue writes. A negative
+control restores the old qualification in memory and reproduces the existing
+registration rejection with zero partial control/business writes. These are
+local results, not assumed live counts. No business/security SQL function is
+stubbed or changed. Local identity-attestation rows and external transports are
+explicitly test fixtures; the disposable database has network=none.
+
+The existing integration file contains the artifact-bound regression. It requires
+HB_NATIVE_REPLAY_FIXTURE (native-schema.sql/native-context.json) and
+HB_NATIVE_REPLAY_ARCHIVE (the retained failed-run material), skips explicitly
+when those archives are absent, and never reads production credentials. The
+test inventory stays377 files:313 safe,60 integration,4 artifact-bound,73 quick.
+One modified shared-SQL fixture was retested because qualification at exactly
+25% now correctly holds the old H&B example; the existing Gladiator exact-pence
+regression still covers the PR602 arithmetic. No migration audit was repeated.
+
+[Sanitized isolated preflight](evidence/HB-QUALIFICATION-PREFLIGHT-2026-12-08.json)
+records source/schema hashes, native stage outcomes and limitations. Final
+quality/CI gates and the authorized release/run remain pending.
 
 Boundary tests cover both directions, exact25%, above25%, pence, stock/shipping/
 identity and unchanged other-retailer behavior. Exactly24.99% with integer pennies

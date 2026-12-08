@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "holland-barrett-qualification-isolated-preflight",
+  "recorded_at": "2026-12-08T13:03:55.923Z",
+  "status": "PASS_ISOLATED_NOT_PRODUCTION",
+  "input_run_id": "48042793993",
+  "runtime_commit": "6e674b95cd29d8ad9158dce18836cd09265bb2f9",
+  "migration_count": 276,
+  "new_migrations": 0,
+  "production_credentials": false,
+  "network": "none",
+  "sql_business_functions": "native captured276; unchanged",
+  "local_attestation": "local database system identifier/OID; no SQL identity function override",
+  "source_snapshot_sha256": "cde49ed3f60cbd3b2d25004b40c62814f9d827c6c0d1e3f11aa39f7cad51d2b9",
+  "archived_db_sha256": "0e2efaef1becf09ce51fb1da1302b801f6b8bca3fb63827a97e10361d2bc8e00",
+  "native_schema_sha256": "66bba6a06fd4b2a2e4429d8b399193476e0480a12a69ae0b233e5df8f5bead9d",
+  "classifier_sha256": "39baabec725f6aa0de80b49a9f6323674b9417bd2795310de7ab19c3d813804d",
+  "global_rules_fingerprint": "e7d39e8887b418f9f2e2b19fa14876f1cd591f6ab051907577f3aa9da6a63422",
+  "registration_limits": {
+    "existing_identity_only": true,
+    "catalogue_creates": false,
+    "mapping_creates": false,
+    "allowed_fields": [
+      "price",
+      "in_stock",
+      "last_checked_at"
+    ],
+    "maximum_price_change_ratio": 0.25,
+    "maximum_price_change_absolute_gbp": "20.00"
+  },
+  "summary": {
+    "result": "PASS",
+    "negativeControl": "REGISTRATION_BLOCKED_ZERO_WRITES",
+    "preflight": "PASS_WITH_REVIEW",
+    "refreshed": 158,
+    "quarantined": 61,
+    "registration": "REGISTERED",
+    "parentApproval": "PASS",
+    "approval": "PASS",
+    "apply": "PASS",
+    "postflight": "PASS",
+    "idempotency": "PASS",
+    "replay": "PASS_NOOP",
+    "queueBinding": "PASS",
+    "queuePublication": "APPLIED",
+    "queueCreated": 61,
+    "code": "6e674b95cd29d8ad9158dce18836cd09265bb2f9",
+    "productionWrites": 0
+  },
+  "actions": {
+    "VERIFY_NO_CHANGE": 118,
+    "UPDATE_PRICE": 40
+  },
+  "business_deltas": {
+    "products_delta": 0,
+    "variants_delta": 0,
+    "mappings_delta": 0,
+    "offers_delta": 0,
+    "price_history_delta": 40,
+    "offers_refreshed": 158
+  },
+  "quarantine_reasons": {
+    "SOURCE_VARIANT_MISSING": 16,
+    "CANONICAL_IDENTITY_CONFLICT": 6,
+    "HARD_PRICE_ANOMALY": 30,
+    "SHIPPING_POLICY_DRIFT": 8,
+    "SOURCE_IDENTITY_DRIFT": 1
+  },
+  "queue": {
+    "status": "APPLIED",
+    "created": 61,
+    "catalogue_writes": 0
+  },
+  "regression_boundaries": [
+    "both directions below25percent",
+    "exact25percent held",
+    "above25percent held",
+    "exact24.99percent still subject to GBP20",
+    "pence",
+    "two matching captures",
+    "compound price/stock excludes price-only proof",
+    "missing SKU",
+    "shipping drift",
+    "identity drift",
+    "aggregate risk",
+    "other retailers unchanged"
+  ],
+  "production_writes": 0,
+  "limitations": [
+    "Retained archived source; replay clock metadata only is retimed in a copy",
+    "PostgREST/GitHub/database transports are local test fixtures",
+    "Counts158/61 describe this retained snapshot and are not live-run targets"
+  ]
+}
