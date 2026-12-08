@@ -1,6 +1,6 @@
 # SupplementScout SEO Execution Plan
 
-**8 December 2026 Sprint09 — protein-budget CODE COMPLETE, RELEASE PENDING:**
+**8 December 2026 Sprint09 — protein-budget LIVE VERIFIED:**
 One existing guide, `/guides/protein-powder-under-30`, gets approved cheap-protein
 metadata/SSR copy,6 existing non-prefetching sort links before its cards and
 presentation of existing verified £/kg. Variants949/1623/1318, £30-inclusive
@@ -9,8 +9,14 @@ Focused33 and paired retained-source render PASS: same2 reads,3 original cards
 apart from the added £/kg paragraph and6 exact product links. Quick1644/full4673,
 TypeScript/ESLint/build/Guardian PASS; three existing skips/five lint warnings.
 All63 JS/CSS assets are byte-identical; local four-width/keyboard checks and
-independent scope review PASS. Exact-head CI and normal PR/squash/Production remain
-pending; no new URL or system. Sprint08 pages/T0/windows, SEO20 freeze,
+independent scope review PASS. PR609 exact-head squash `2b64a55a` shares the
+reviewed tree; PR Quality Gate/Guardian/GitGuardian and squash main gates PASS.
+Correct Production `dpl_6ShVwAHjV5oQY5ediv8nAW5Y5HpB` READY/T0 at17:59:06.601UTC;
+independent public readback18:02:16.838UTC passes metadata/schema,6 sorting
+destinations, prices/kg, canonical/robots/sitemap and actual four-width keyboard
+QA with zero sort prefetch. Public warm GET223.64-to-225.80ms passes; no new URL
+or system. Final docs-only closeout receipts are on its normal PR.
+Sprint08 pages/T0/windows, SEO20 freeze,
 SEO21–35 decisions, Experiment01 through29December and all15 other guides stay
 protected. Migration276, PhaseA PAUSED, retailers and backlog/gummies HOLD stay
 unchanged. Separate Sprint09 T0 only after actual publication; attribution

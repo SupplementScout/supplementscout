@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "CODE_COMPLETE_RELEASE_PENDING",
+  "status": "LIVE_VERIFIED",
   "base": "5de4a0548b2f728ff8548c6a60d5dfaf8d1b01b3",
   "route": "/guides/protein-powder-under-30",
   "preserved_variant_ids": [
@@ -69,8 +69,51 @@
     "runtime_exceptions": 0,
     "scope": "Static actual SSR/compiled CSS; hydrated interaction pending public deployment"
   },
-  "release": null,
-  "publication_t0": null,
+  "release": {
+    "pr": 609,
+    "reviewed_head": "3fd8451e37bd955f4e6c50f1e2ee860532f1d54d",
+    "squash": "2b64a55a9248e5d5fcd109c65237081cd58c5d72",
+    "identical_tree": "db8c76adfc0c6904ab828181623e5b6b9efc5c02",
+    "merged_at": "2026-12-08T17:58:31Z",
+    "pr_quality_gate": {
+      "run": 48123634995,
+      "result": "SUCCESS"
+    },
+    "pr_guardian": {
+      "run": 48123635259,
+      "result": "SUCCESS"
+    },
+    "gitguardian": "SUCCESS",
+    "main_quality_gate": {
+      "run": 48124649422,
+      "result": "SUCCESS"
+    },
+    "main_guardian": {
+      "run": 48124649405,
+      "result": "SUCCESS"
+    },
+    "production": {
+      "id": "dpl_6ShVwAHjV5oQY5ediv8nAW5Y5HpB",
+      "project": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c",
+      "ready_state": "READY",
+      "target": "production",
+      "sha": "2b64a55a9248e5d5fcd109c65237081cd58c5d72",
+      "aliases": [
+        "www.supplementscout.co.uk",
+        "supplementscout.vercel.app",
+        "supplementscout.co.uk"
+      ],
+      "created_at": "2026-12-08T17:58:33.830Z",
+      "ready_at": "2026-12-08T17:59:06.601Z"
+    },
+    "first_public_readback": "2026-12-08T17:59:47.790Z",
+    "independent_verifier": {
+      "result": "PASS_LIVE_VERIFIED",
+      "public_readback_at": "2026-12-08T18:02:16.838Z"
+    },
+    "final_closeout": "Exact final documentation-only CI/main/Production receipt attached to its normal PR; no further application change"
+  },
+  "publication_t0": "2026-12-08T17:59:06.601Z",
   "baseline": {
     "country": "gbr",
     "state": "final",
@@ -104,7 +147,40 @@
     "windows": "7/28 full days after actual publication T0; final GSC and post-T0 recrawl required",
     "ga4_landing_attribution": "UNKNOWN_EXISTING_WEEKLY_REPORT_SITEWIDE",
     "affiliate_commissions": "UNKNOWN_NO_REPORT_AVAILABLE",
-    "new_dashboard_or_schedule": false
+    "new_dashboard_or_schedule": false,
+    "seven_day_window": [
+      "2026-12-09",
+      "2026-12-15"
+    ],
+    "twenty_eight_day_window": [
+      "2026-12-09",
+      "2027-01-05"
+    ],
+    "earliest_collection": [
+      "2026-12-19",
+      "2027-01-09"
+    ],
+    "require_final_data": true,
+    "require_post_t0_recrawl": true,
+    "initial_google_index": [
+      {
+        "url": "https://www.supplementscout.co.uk/guides/protein-powder-under-30",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed",
+        "robotsTxtState": "ALLOWED",
+        "indexingState": "INDEXING_ALLOWED",
+        "lastCrawlTime": "2026-11-17T19:41:35Z",
+        "pageFetchState": "SUCCESSFUL",
+        "googleCanonical": "https://www.supplementscout.co.uk/guides/protein-powder-under-30",
+        "userCanonical": "https://www.supplementscout.co.uk/guides/protein-powder-under-30",
+        "referringUrls": [
+          "https://www.supplementscout.co.uk/whey-protein?brand=cnp"
+        ],
+        "crawledAs": "MOBILE"
+      }
+    ],
+    "post_t0_recrawl_confirmed": false,
+    "impact": "NOT_YET_MEASURABLE"
   },
   "sprint08_t0_unchanged": "2026-12-08T16:35:25.101Z",
   "migration_baseline_unchanged": 276,
@@ -153,5 +229,135 @@
     },
     "query_noindex_basecanonical": true
   },
-  "independent_local_scope": "PASS"
+  "independent_local_scope": "PASS",
+  "public_verification": {
+    "result": "PASS",
+    "http": 200,
+    "metadata_exact": true,
+    "canonical": "https://www.supplementscout.co.uk/guides/protein-powder-under-30",
+    "robots": "index, follow",
+    "schema_types": [
+      "WebPage",
+      "BreadcrumbList"
+    ],
+    "six_sort_destinations": [
+      {
+        "route": "/whey-protein?sort=delivered_total",
+        "http": 200,
+        "robots": "noindex, follow",
+        "canonical": "https://www.supplementscout.co.uk/whey-protein"
+      },
+      {
+        "route": "/whey-protein?sort=verified_value",
+        "http": 200,
+        "robots": "noindex, follow",
+        "canonical": "https://www.supplementscout.co.uk/whey-protein"
+      },
+      {
+        "route": "/whey-isolate?sort=delivered_total",
+        "http": 200,
+        "robots": "noindex, follow",
+        "canonical": "https://www.supplementscout.co.uk/whey-isolate"
+      },
+      {
+        "route": "/whey-isolate?sort=verified_value",
+        "http": 200,
+        "robots": "noindex, follow",
+        "canonical": "https://www.supplementscout.co.uk/whey-isolate"
+      },
+      {
+        "route": "/vegan-protein?sort=delivered_total",
+        "http": 200,
+        "robots": "noindex, follow",
+        "canonical": "https://www.supplementscout.co.uk/vegan-protein"
+      },
+      {
+        "route": "/vegan-protein?sort=verified_value",
+        "http": 200,
+        "robots": "noindex, follow",
+        "canonical": "https://www.supplementscout.co.uk/vegan-protein"
+      }
+    ],
+    "sitemap": "PASS_GUIDE_AND_16_DESTINATIONS_ONCE_NO_SORT_QUERIES",
+    "guide_destinations": 16,
+    "protected_metadata_unchanged": true,
+    "variants": [
+      {
+        "product_url": "/product/biotech-usa-100-pure-whey-454g?variant=949",
+        "product_price": 15.99,
+        "shipping": 3.99,
+        "delivered": 19.98,
+        "per_kg": 44.01,
+        "checked_at": "2026-12-08T13:44:02.754+00:00"
+      },
+      {
+        "product_url": "/product/optimum-nutrition-100-plant-protein-684g?variant=1623",
+        "product_price": 21.95,
+        "shipping": 3.95,
+        "delivered": 25.9,
+        "per_kg": 37.87,
+        "checked_at": "2026-12-08T16:58:46.219+00:00"
+      },
+      {
+        "product_url": "/product/cnp-premium-whey-900g?variant=1318",
+        "product_price": 25.99,
+        "shipping": 3.99,
+        "delivered": 29.98,
+        "per_kg": 33.31,
+        "checked_at": "2026-12-08T16:01:24.97+00:00"
+      }
+    ],
+    "unsupported_per_25g": "WITHHELD_FOR_ALL_THREE",
+    "public_css": {
+      "bytes": 82734,
+      "normalised_sha256_unchanged": true
+    }
+  },
+  "hydrated_browser": {
+    "at": "2026-12-08T18:01:53.191Z",
+    "result": "PASS",
+    "viewports": [
+      {
+        "width": 1440,
+        "scroll_width": 1425
+      },
+      {
+        "width": 768,
+        "scroll_width": 753
+      },
+      {
+        "width": 390,
+        "scroll_width": 390
+      },
+      {
+        "width": 320,
+        "scroll_width": 320
+      }
+    ],
+    "keyboard_order": [
+      "/whey-protein?sort=delivered_total",
+      "/whey-protein?sort=verified_value",
+      "/whey-isolate?sort=delivered_total",
+      "/whey-isolate?sort=verified_value",
+      "/vegan-protein?sort=delivered_total",
+      "/vegan-protein?sort=verified_value"
+    ],
+    "sort_prefetch_requests": 0,
+    "keyboard_navigation": {
+      "url": "https://www.supplementscout.co.uk/vegan-protein?sort=verified_value",
+      "robots": "noindex, follow",
+      "canonical": "https://www.supplementscout.co.uk/vegan-protein"
+    },
+    "runtime_exceptions": 0,
+    "retailer_outbound_requests": 0
+  },
+  "public_latency": {
+    "at": "2026-12-08T17:59:49.584Z",
+    "phase": "after",
+    "scope": "Same-client sequential public GET lab observations, first request excluded; not field CWV or global DB telemetry",
+    "warm_median_ms": 225.7966,
+    "baseline_median_ms": 223.63900000000012,
+    "guard_ms": 435.4585000000002,
+    "guard_pass": true
+  }
 }
