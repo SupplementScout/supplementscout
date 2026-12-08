@@ -7,6 +7,7 @@ const ts = require("typescript");
 const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 const root = path.resolve(__dirname, "..");
+const renderedLinks = [];
 
 function load(file, overrides = {}) {
   const modules = new Map();
@@ -18,7 +19,10 @@ function load(file, overrides = {}) {
     mod.require = (name) => {
       if (Object.hasOwn(overrides, name)) return overrides[name];
       if (name === "server-only") return {};
-      if (name === "next/link") return { __esModule: true, default: ({ children, href, ...props }) => React.createElement("a", { href, ...props }, children) };
+      if (name === "next/link") return { __esModule: true, default: ({ children, href, prefetch, ...props }) => {
+        renderedLinks.push({ href, prefetch });
+        return React.createElement("a", { href, ...props }, children);
+      } };
       if (name === "next/cache") return { unstable_cache: (read) => read };
       if (name.endsWith("/supabase")) return { supabase: { from: () => { throw new Error("Unexpected live read in test"); } } };
       if (name.endsWith("/supabaseAdmin")) return { supabaseAdmin: { from: () => { throw new Error("Unexpected privileged read in test"); } } };
@@ -76,9 +80,12 @@ test("the £30 boundary includes delivery, exactly £30 and distinct pinned prod
   const rows = budget.PROTEIN_BUDGET_PRODUCTS.map((target) => product(target, { price: 26.01 }));
   const examples = budget.proteinBudgetExamples(rows, now);
   assert.equal(examples.length, 3); assert.equal(new Set(examples.map(e => e.row.id)).size, 3);
+  assert.deepEqual(examples.map(e => String(e.variant.id)), ["949", "1623", "1318"]);
   assert.ok(examples.every(e => e.offer.deliveredPrice.totalPrice === 30));
+  assert.equal((html(budgetFile, { rows, error: false }).match(/£30\.00/g) || []).length, 3);
   rows[0].offers[0].price = 26.02;
   assert.equal(budget.proteinBudgetExamples(rows, now).length, 2);
+  assert.doesNotMatch(html(budgetFile, { rows, error: false }), /href="\/product\/biotech-usa-100-pure-whey-454g\?variant=949"/);
 });
 test("unknown shipping is excluded and a recorded zero is allowed", () => {
   const row = product(budget.PROTEIN_BUDGET_PRODUCTS[0], { price: 30, shipping: null });
@@ -123,6 +130,11 @@ test("verified protein unit cost uses the existing denominator; missing exact-fl
   assert.equal(budget.proteinBudgetExamples([row], now)[0].row.costPer25gProtein, null);
   const rendered = html(budgetFile, { rows: [row], error: false });
   assert.match(rendered, /not yet verified for this exact flavour/); assert.match(rendered, /£24\.00/);
+  assert.match(rendered, /Delivered cost per kg of powder: <\/strong>£52\.86 per kg/);
+  row.unit_pricing_verified = false;
+  const missingWeightEvidence = html(budgetFile, { rows: [row], error: false });
+  assert.match(missingWeightEvidence, /Delivered cost per kg of powder is not verified for this exact pack/);
+  assert.doesNotMatch(missingWeightEvidence, /£52\.86|NaN|Infinity/);
 });
 test("caffeine examples require approved-applied DTO identity, confirmed absence and source kind", () => {
   const result = caffeineResult(); assert.equal(caffeine.caffeineFreeExamples(result, now).length, 2);
@@ -187,9 +199,23 @@ test("the shared applied-fact reader preserves its existing default and supports
   try { assert.equal((await reader.loadAppliedPreWorkoutFacts(variants)).size, 0); } finally { console.error = original; }
 });
 test("SSR exposes prices, exact links, check times, evidence and honest empty states", () => {
+  renderedLinks.length = 0;
   const a = html(budgetFile, { rows: budget.PROTEIN_BUDGET_PRODUCTS.map(t => product(t)), error: false });
   assert.equal((a.match(/<h1\b/g) || []).length, 1); assert.match(a, /£23\.99/); assert.match(a, /variant=949/);
-  assert.match(a, /dateTime="2026-11-17T15:00:00Z"/); assert.match(a, /Low upfront cost/);
+  assert.match(a, /dateTime="2026-11-17T15:00:00Z"/); assert.match(a, /Four prices answer four different questions/);
+  assert.match(a, /<h1[^>]*>Cheap protein powder in the UK: compare packs under £30 delivered<\/h1>/);
+  assert.match(a, /Looking for cheap protein powder in the UK\? Compare the full cost of the exact pack, including delivery\. Browse current offers by protein type below, or check our small selection against a £30 delivered budget\./);
+  const sortLinks = renderedLinks.filter(link => link.href.includes("?sort="));
+  assert.deepEqual(sortLinks.map(link => link.href), [
+    "/whey-protein?sort=delivered_total", "/whey-protein?sort=verified_value",
+    "/whey-isolate?sort=delivered_total", "/whey-isolate?sort=verified_value",
+    "/vegan-protein?sort=delivered_total", "/vegan-protein?sort=verified_value",
+  ]);
+  assert.ok(sortLinks.every(link => link.prefetch === false));
+  for (const link of sortLinks) assert.ok(a.indexOf('href="' + link.href + '"') < a.indexOf('id="budget-options"'));
+  assert.match(a, /selected budget examples are not a complete ranking of current UK offers/);
+  assert.match(a, /Optimum Nutrition 100% Plant Protein 684g is the plant option/);
+  for (const target of budget.PROTEIN_BUDGET_PRODUCTS) assert.ok(a.includes(`/product/${target.slug}?variant=${target.variantId}`));
   const b = html(caffeineFile, caffeineResult()); assert.equal((b.match(/<h1\b/g) || []).length, 1);
   assert.match(b, /Caffeine: confirmed absent/); assert.match(b, /variant=763/); assert.match(b, /Missing caffeine information/);
   assert.match(html(budgetFile, { rows: [], error: false }), /No current selected variant meets all checks/);
@@ -203,6 +229,16 @@ test("launched metadata is database-free, indexable, self-canonical and factual 
     assert.equal(metadata.alternates.canonical, route); assert.deepEqual(metadata.robots, { index: true, follow: true });
     assert.deepEqual((await page.generateMetadata({ searchParams: Promise.resolve({ sort: "price", page: "2" }) })).robots, { index: false, follow: true });
     const schema = JSON.parse(html(file, result).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    if (file === budgetFile) {
+      const title = "Cheap Protein Powder UK: Options Under £30 Delivered";
+      const description = "Compare selected cheap protein powders under £30 delivered. Check exact packs, flavours and cost per kg, then explore current offers by protein type.";
+      assert.equal(metadata.title, title); assert.equal(metadata.description, description);
+      for (const social of [metadata.openGraph, metadata.twitter]) {
+        assert.equal(social.title, title); assert.equal(social.description, description);
+      }
+      assert.equal(schema["@graph"][0].name, "Cheap protein powder in the UK: compare packs under £30 delivered");
+      assert.equal(schema["@graph"][0].description, description);
+    }
     assert.deepEqual(schema["@graph"].map(n => n["@type"]), ["WebPage", "BreadcrumbList"]);
     assert.equal(schema["@graph"][0].url, "https://www.supplementscout.co.uk" + route);
     assert.doesNotMatch(JSON.stringify(schema), /Article|FAQPage|ratingValue|datePublished|author/);
