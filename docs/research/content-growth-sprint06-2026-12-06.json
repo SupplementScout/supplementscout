@@ -2408,8 +2408,8 @@
       "existingUrl": null,
       "intendedUrl": "/guides/creatine-gummies-vs-powder-cost",
       "decision": "HOLD",
-      "evidence": "Need approved exact gummy quantity/form and count; catalogue name is not proof",
-      "evidenceClass": "Editorial hypothesis from public topic coverage; exact-query demand NOT MEASURED",
+      "evidence": "Sprint11 checked all16 named exact variants in8 gummy families:2 eligible offers at2026-12-08T20:28:40.455Z;6 exact-variant weight/serving-count/declared-monohydrate candidates prepared, not approved. Two legacy product-level Applied facts are not exact-variant approval. Publication HOLD pending private archive/readback and existing authenticated nutrition approval/apply.",
+      "evidenceClass": "Reused Google Keyword Planner UK/English demand: creatine gummies vs powder1k-10k, owner-supplied existing research; exact cost-UK query and supporting-query volumes remain UNKNOWN",
       "competitorPages": [
         {
           "url": "https://www.wheywise.co.uk/blog/what-is-creatine-monohydrate",
@@ -2428,10 +2428,11 @@
       "keywordDifficulty": "UNKNOWN",
       "sprint06Decision": "BACKLOG",
       "latestReview": {
-        "date": "2026-12-07",
-        "sprint": "07",
-        "coverage": "NOT_COVERED",
-        "reason": "Own approved gummy form/quantity/count missing; no quantity inferred from catalogue title."
+        "date": "2026-12-08",
+        "sprint": "11",
+        "coverage": "BOUNDED_REVIEW_PACKAGE_PREPARED_NOT_APPROVED",
+        "reason": "Six pending candidates for Applied Blue Raspberry1798 and EHP Berry Bliss3608; two approved powder source sets reused. Read-only comparison/manuscript prepared; no route, PR, store, review, apply or publication. Named creatine-monohydrate mass only; no pure-creatine conversion.",
+        "evidence": "docs/research/creatine-gummies-vs-powder-sprint11-2026-12-08.md"
       }
     },
     {

@@ -6648,3 +6648,31 @@ This completes this exact liquid variant; it does not close NUT-03 or the full
 catalogue. One next step is a fresh read-only current-offer coverage
 reconciliation followed by selection of the next unresolved family with
 retained evidence. Variant `3185` must not be processed again.
+
+### 8 December 2026 Sprint11 exact gummy preparation
+
+The owner's bounded Sprint11 request authorises source research, pending candidates
+and article preparation, with a stop before unapproved nutrition execution. Current
+read-only reconciliation at20:28:40.455UTC covers16 named active gummy variants in
+8 families (legacy unspecified452 excluded). Only1798 and3608 have qualifying mapped
+offers at that snapshot. Two legacy product-level Applied approvals567/572 exist;
+no exact gummy variant has an approved fact set or nutrition override. Historical
+Cola Blast evidence is preserved and is not relabelled as Blue Raspberry.
+
+Official exact-flavour fronts support6 pending facts: weight400g/450g, declared
+serving count20/30, and3000mg creatine monohydrate per declared serving for
+Applied Blue Raspberry506/1798 and EHP Berry Bliss1186/3608 respectively. Serving
+mass, pure-creatine equivalent, per-gummy inference and other-recipe tables are
+excluded. The planned private archive references do not yet identify uploaded or
+read-back objects. One local sealed artifact uses the existing candidate schema,
+seal/export and store dry-run; all6 rows remain PENDING and no storage, candidate,
+review, plan or apply write occurred. Product-level flags/legacy nutrient fields
+are unchanged. This does not complete NUT-03 or grant autonomous write authority.
+
+The single review package, source hashes, arithmetic preview, British-English
+manuscript and exact next approval scope are recorded in
+[Sprint11 preparation](research/creatine-gummies-vs-powder-sprint11-2026-12-08.md).
+After one explicit owner decision, reuse private byte-identical archive/readback,
+controlled store, authenticated review, explicit-ID planning and guarded variant-only
+apply; recheck current offers and facts before any article implementation. Stop at
+this preparation; no publication or T0 is claimed.
