@@ -109,4 +109,82 @@ begin
   end if;
 end $change$;
 
+do $change$
+declare v_before pg_proc%rowtype; v_after pg_proc%rowtype; v_definition text; v_changed text;
+begin
+  select * into strict v_before from pg_proc where oid='public.retailer_catalogue_production_approve_fixture_internal(jsonb)'::regprocedure;
+  if encode(sha256(convert_to(v_before.prosrc,'UTF8')),'hex') is distinct from 'ac9da256e3b7f5b2f1508cfaa062b78e7dc244379bca6e2ee474f8a3400169f9'
+    or pg_get_userbyid(v_before.proowner)<>'postgres'
+    or v_before.proacl::text is distinct from '{postgres=X/postgres}'
+    or not v_before.prosecdef or v_before.provolatile<>'v'
+    or v_before.proconfig is distinct from array['search_path=pg_catalog, public, pg_temp']::text[] then
+    raise exception 'HB_SOURCE_POLICY_FUNCTION_LINEAGE_MISMATCH: retailer_catalogue_production_approve_fixture_internal(jsonb)';
+  end if;
+  v_definition:=pg_get_functiondef(v_before.oid);
+  v_changed:=replace(v_definition,$old$v_actual_ledger,p_approval->'expected_migration_identifiers'$old$,$new$p_approval->>'expected_migration_ledger_fingerprint',p_approval->'expected_migration_identifiers'$new$);
+  if v_changed=v_definition then raise exception 'HB_SOURCE_POLICY_ANCHOR_MISSING'; end if;
+  execute v_changed;
+  select * into strict v_after from pg_proc where oid=v_before.oid;
+  if encode(sha256(convert_to(v_after.prosrc,'UTF8')),'hex') is distinct from '644cd7ad0103f31551ecbf066716c8d86dc462acae886f223bd87d30ac7ac96f'
+    or v_after.proowner is distinct from v_before.proowner or v_after.proacl is distinct from v_before.proacl
+    or v_after.prosecdef is distinct from v_before.prosecdef or v_after.provolatile is distinct from v_before.provolatile
+    or v_after.proconfig is distinct from v_before.proconfig then
+    raise exception 'HB_SOURCE_POLICY_POSTFLIGHT_MISMATCH';
+  end if;
+end $change$;
+
+do $change$
+declare v_before pg_proc%rowtype; v_after pg_proc%rowtype; v_definition text; v_changed text;
+begin
+  select * into strict v_before from pg_proc where oid='public.retailer_offer_sync_approve_batch_unreviewed_internal(jsonb)'::regprocedure;
+  if encode(sha256(convert_to(v_before.prosrc,'UTF8')),'hex') is distinct from 'e7565baea276b3cb5681841735e8b36c36d851c872d31101ee5165014b327be2'
+    or pg_get_userbyid(v_before.proowner)<>'postgres'
+    or v_before.proacl::text is distinct from '{postgres=X/postgres,retailer_catalogue_production_approver=X/postgres}'
+    or not v_before.prosecdef or v_before.provolatile<>'v'
+    or v_before.proconfig is distinct from array['search_path=pg_catalog, public, pg_temp']::text[] then
+    raise exception 'HB_SOURCE_POLICY_FUNCTION_LINEAGE_MISMATCH: retailer_offer_sync_approve_batch_unreviewed_internal(jsonb)';
+  end if;
+  v_definition:=pg_get_functiondef(v_before.oid);
+  v_changed:=replace(v_definition,$old$values(v_child.id,v_manifest->>'artifact_fingerprint',p_request->>'execution_fingerprint','PRODUCTION',p_request->>'production_project_ref',p_request->>'production_database_identity',v_manifest->'expected_migration_versions',v_actual_migration,$old$,$new$values(v_child.id,v_manifest->>'artifact_fingerprint',p_request->>'execution_fingerprint','PRODUCTION',p_request->>'production_project_ref',p_request->>'production_database_identity',v_manifest->'expected_migration_versions',v_manifest->>'expected_migration_fingerprint',$new$);
+  if v_changed=v_definition then raise exception 'HB_SOURCE_POLICY_ANCHOR_MISSING'; end if;
+  execute v_changed;
+  select * into strict v_after from pg_proc where oid=v_before.oid;
+  if encode(sha256(convert_to(v_after.prosrc,'UTF8')),'hex') is distinct from 'ff414f7c342270b06d456a10f2bbe729998c266d35e7e92d72a616715831c84e'
+    or v_after.proowner is distinct from v_before.proowner or v_after.proacl is distinct from v_before.proacl
+    or v_after.prosecdef is distinct from v_before.prosecdef or v_after.provolatile is distinct from v_before.provolatile
+    or v_after.proconfig is distinct from v_before.proconfig then
+    raise exception 'HB_SOURCE_POLICY_POSTFLIGHT_MISMATCH';
+  end if;
+end $change$;
+
+do $change$
+declare v_before pg_proc%rowtype; v_after pg_proc%rowtype; v_definition text; v_changed text;
+begin
+  select * into strict v_before from pg_proc where oid='public.retailer_catalogue_assert_migration_ledger_for_child(jsonb,text,uuid)'::regprocedure;
+  if encode(sha256(convert_to(v_before.prosrc,'UTF8')),'hex') is distinct from '11af0d25f8a3e24badfcab1f62c8b96a57f9692179ae7772aad1f9a3fcaddc21'
+    or pg_get_userbyid(v_before.proowner)<>'postgres'
+    or v_before.proacl::text is distinct from '{postgres=X/postgres}'
+    or not v_before.prosecdef or v_before.provolatile<>'s'
+    or v_before.proconfig is distinct from array['search_path=pg_catalog, public, pg_temp']::text[] then
+    raise exception 'HB_SOURCE_POLICY_FUNCTION_LINEAGE_MISMATCH: retailer_catalogue_assert_migration_ledger_for_child(jsonb,text,uuid)';
+  end if;
+  v_definition:=pg_get_functiondef(v_before.oid);
+  v_changed:=replace(v_definition,$old$  perform public.retailer_catalogue_raise(
+    'RSBI_SOURCE_HASH_MISMATCH',
+    'Actual migration ledger does not match the approved child package',
+    jsonb_build_object('actual_fingerprint',v_actual_fingerprint,'actual_identifiers',v_actual_identifiers,'child_plan_id',p_child_plan_id)
+  );
+  return null;$old$,$new$  -- Reuse the central exact contract (including its reviewed transition pair).
+  return public.retailer_catalogue_assert_migration_ledger(p_expected_identifiers,p_expected_fingerprint);$new$);
+  if v_changed=v_definition then raise exception 'HB_SOURCE_POLICY_ANCHOR_MISSING'; end if;
+  execute v_changed;
+  select * into strict v_after from pg_proc where oid=v_before.oid;
+  if encode(sha256(convert_to(v_after.prosrc,'UTF8')),'hex') is distinct from 'ceddb89f6a4be31121f9c0cca078724e25dfa2eeac3c361346277235c8151588'
+    or v_after.proowner is distinct from v_before.proowner or v_after.proacl is distinct from v_before.proacl
+    or v_after.prosecdef is distinct from v_before.prosecdef or v_after.provolatile is distinct from v_before.provolatile
+    or v_after.proconfig is distinct from v_before.proconfig then
+    raise exception 'HB_SOURCE_POLICY_POSTFLIGHT_MISMATCH';
+  end if;
+end $change$;
+
 commit;

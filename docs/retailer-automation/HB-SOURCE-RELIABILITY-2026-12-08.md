@@ -19,6 +19,7 @@ Review Queue executions. This must be rechecked immediately before apply.
 | Central migration binding/selector | Exact ordered identifiers and canonical environment fingerprint | PRODUCTION275 ->276 | Existing pending selection and receipt-derived central closeout only | Native before/after readback; selector/derivation tests |
 | STAGING | Its separate exclusions and three pending entries | Production-only H&B policy is not installed there | Exclude this production-only migration through existing mechanism | Native STAGING preflight remains120; isolated PostgreSQL exercises production contract |
 | SQL ledger assertion | Strict actual/expected equality | Old275 packages would otherwise fail after276 | Existing assertion may recognize only the exact reviewed275/276 compatibility pair; no general prefix allowance | Old/new sealed requests against276; every other mismatch rejected |
+| Child ledger and approval storage | Child guard has its own exact check; approval stores the asserted fingerprint | A central-only allowance would still break old approvals/execution | Reuse the central guard after the existing exact staging exception; preserve the package's expected fingerprint in existing approval fields | Captured real child/approval functions and unchanged executor replay against276 |
 | Shared mixed validator | Installed private common ordinary/confirmed-price implementation | Approved H&B source minimum85%; all others retain90% or stricter | Guarded in-place update, trusted registry/retailer identity and exact approved policy pin | Isolated real SQL; forged scope/policy, thresholds, price/stock and rollback negatives |
 | Policy fingerprints | Deterministic per-profile configuration/effective guardrails | Only H&B's two source-minimum values change | Pin new H&B policy only; preserve other profiles and common price-proof rules | All14 profile contracts; native H&B validator readback |
 | Runtime source hashes | Concrete producer/classifier source bytes | Shared runtime JS stays unchanged | No unrelated runtime hash reseal | Existing source-pin and execution-contract tests |
@@ -73,7 +74,7 @@ fixture uses the existing canonical timestamp helper, matching the real reader.
 No production runtime JavaScript or historical artifact was changed.
 
 Reviewed migration SHA256:
-`d5ee60a7051461202c54da49044cbef9b2106dd4de853344b3c9a26ca10070a4`.
+`787f147c7bacfbcfc0ca6aed69b7d5771dffdd88d958d7f856028a01f7d0b9c9`.
 Approved H&B policy fingerprint:
 `fb28e4c4f053031d27aca2ac98a377f5c2c3dafea66b20fde8589854d65545d5`.
 Expected276 ledger fingerprint:
@@ -109,3 +110,30 @@ Native PRODUCTION preflight and the existing applicator's rollback-only
 rehearsal PASS for exactly the reviewed migration. Rehearsal commits nothing;
 catalogue counts remain1494 products,4228 variants,4665 mappings/offers and
 71476 history rows. No active parent/Review Queue execution blocked preflight.
+
+The final contract review also identified two real transition dependencies:
+the child-ledger guard did not delegate the central assertion, and both existing
+approval implementations stored actual ledger fingerprint in the expected-binding
+field. The same migration therefore changes five existing functions in place:
+shared validator, central assertion, child assertion and two approval stores.
+The child assertion retains its existing exact staging exception then delegates
+to the central guard. Approvals store the immutable producer expectation and
+continue reporting the actual database fingerprint separately. Under exact
+ledger equality this leaves behavior unchanged; during the reviewed transition
+it preserves correct execution/replay bindings. No new function or table.
+
+The additional captured SQL test fixture exercises real approval functions and
+the unchanged executor's replay path. Nested parent/child approvals remain
+explicit test doubles here and are covered by the existing isolated registration/
+sequential suites. Runtime executor, registration, approval permissions, sealed
+artifacts and historical evidence are unchanged. Final applicator rehearsal is
+required again for this completed five-function package before production apply.
+
+Completed package verification: isolated PostgreSQL3/3 PASS, including real
+child-ledger delegation, both real approval stores, immutable expected binding,
+actual276 reporting, unchanged executor replay/forgery rejection and exact
+five-function rollback. Focused selector/policy/H&B113/113 PASS. Local quick/full,
+TypeScript, ESLint, build and Guardian PASS; first PR CI also PASS. The final
+five-function rollback-only native rehearsal PASS and commits nothing. Final
+exact-head CI is required before apply; production migration and live run remain
+pending at this checkpoint.

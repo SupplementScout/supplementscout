@@ -285,7 +285,7 @@ const PENDING_MIGRATIONS = Object.freeze({
   PRODUCTION: Object.freeze([
     Object.freeze({
       filename: "20261208090000_allow_holland_barrett_partial_source_refresh.sql",
-      sha256: "d5ee60a7051461202c54da49044cbef9b2106dd4de853344b3c9a26ca10070a4",
+      sha256: "787f147c7bacfbcfc0ca6aed69b7d5771dffdd88d958d7f856028a01f7d0b9c9",
       preflight_required: true,
     }),
   ]),
