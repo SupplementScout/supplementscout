@@ -529,8 +529,8 @@ test("manual Gladiator APPLY runs the existing write/postflight stages only for 
       }
   const hbContext=pauseContext("workflow_dispatch","","holland-barrett","apply");
   hbContext.env={...hb.env};hbContext.vars.HOLLAND_BARRETT_REFRESH_ENABLED="true";
-  assert.equal(pauseEligible("holland-barrett-offer-refresh",hbContext),false);
-  for(const stage of stages)assert.equal(pauseEvaluate(stage.if.slice(3,-2),hbContext),false,"shared steps grant no H&B manual write");
+  assert.equal(pauseEligible("holland-barrett-offer-refresh",hbContext),true);
+  for(const stage of stages)assert.equal(pauseEvaluate(stage.if.slice(3,-2),hbContext),true,"H&B uses the same explicitly authorized guarded stages");
   for(const job of [gladiator,hb]){
     const ctx=pauseContext("schedule","17 8 * * *");ctx.env={...job.env};ctx.vars.HOLLAND_BARRETT_REFRESH_ENABLED="true";
     for(const stage of stages)assert.equal(pauseEvaluate(stage.if.slice(3,-2),ctx),true,"existing scheduled stages remain enabled");
@@ -618,7 +618,7 @@ test("shared scheduled queue publication cannot publish missing Fit outputs whil
   assert.ok(fitStep);assert.equal(pauseEvaluate(fitStep[1],ctx),false);
 });
 test("the reviewed Gladiator manual workflow retains the separately pinned Fit House and 10 Reps runtimes",()=>{
-  assert.equal(crypto.createHash("sha256").update(pauseWorkflow).digest("hex"),"0c7b34b851994e741ff50d75b8f54eb1ce860f5a4321b35ff8be4330fc8b2e58");
+  assert.equal(crypto.createHash("sha256").update(pauseWorkflow).digest("hex"),"0b47ed788b87c6c7252c26146112f642129393d011cad6fbac2391db684f99b7");
 });
 
 test("existing independent queue worker performs zero writes with an empty QUEUED inventory, a separate rollout precondition",async()=>{

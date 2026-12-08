@@ -155,7 +155,7 @@ test("production price-policy closeout matches the actual one-migration receipt 
   assert.deepEqual(receipt.consumed_pending.ordered_filenames, ["20261205120000_add_common_confirmed_price_policy.sql"]);
   assert.equal(sha256File(path.join(ROOT, "supabase/migrations", receipt.consumed_pending.ordered_filenames[0])), receipt.consumed_pending.ordered_sha256[0]);
   assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, receipt.post_state.ledger_fingerprint);
-  assert.deepEqual(CONTRACTS.PRODUCTION.pending, []);
+  assert(!CONTRACTS.PRODUCTION.pending.some(row=>receipt.consumed_pending.ordered_filenames.includes(row.filename)),"the historical price-policy migration remains applied");
   assert.equal(migrationBinding("PRODUCTION").fingerprint, receipt.post_state.ledger_fingerprint);
   assert.equal(migrationBinding("STAGING").versions.length, 120);
   assert.equal(CONTRACTS.STAGING.pending.length, 3);

@@ -15,6 +15,8 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    // H&B partial-source policy changes an existing production-only validator.
+    "20261208090000_allow_holland_barrett_partial_source_refresh",
     // Common confirmed-price policy is production-only.
     "20261205120000_add_common_confirmed_price_policy",
     // Review Queue expiry is a production-only contract change.
@@ -280,7 +282,13 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([]),
+  PRODUCTION: Object.freeze([
+    Object.freeze({
+      filename: "20261208090000_allow_holland_barrett_partial_source_refresh.sql",
+      sha256: "d5ee60a7051461202c54da49044cbef9b2106dd4de853344b3c9a26ca10070a4",
+      preflight_required: true,
+    }),
+  ]),
 });
 
 function migrationIdentifier(filename) {
