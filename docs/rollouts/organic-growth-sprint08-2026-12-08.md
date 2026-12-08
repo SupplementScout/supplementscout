@@ -1,6 +1,6 @@
 # Sprint08: existing category search intent
 
-Status: CODE COMPLETE, RELEASE PENDING. Owner-approved8December2026, based on
+Status: LIVE VERIFIED. Owner-approved8December2026, based on
 main83b5cc53d11560e95f07fef94dcd2cf88e86e910 and the completed read-only brief.
 One coherent implementation PR; no repeat keyword/competitor research.
 
@@ -51,7 +51,7 @@ ESLint (zero errors/five existing warnings), build, inventory and Guardian PASS.
 All63 production-build JS/CSS chunks retain the same filenames, sizes and hashes
 (1059885bytes combined). Static SSR/browser layout checks pass both routes at
 1440,768,390,320px without horizontal overflow or runtime exceptions. Hydrated
-production interaction and final release receipts remain pending.
+production interaction and independent public readback also PASS below.
 
 ## Existing measurement contract
 
@@ -70,8 +70,9 @@ baseline is29November–5December. These are pre-publication observations.
 The owner's wider three-month named-query evidence remains research context,
 not this28-day page-total baseline. No volumes or paid SERPs were fetched again.
 
-Actual publication T0: pending verified Production READY/public readback.
-If published8DecemberUTC, first full-day windows are9–15December2026 (7days)
+Actual publication T0: 2026-12-08T16:35:25.101Z (correct Production READY);
+first complete public verification: 2026-12-08T16:36:05.801Z.
+First full-day windows are9–15December2026 (7days)
 and9December2026–5January2027 (28days), labelled as UK calendar dates.
 GSC uses America/Los_Angeles calendar dates; its boundary differs from UK dates
 by8hours in winter. GA4 uses its existing property timezone, which the retained
@@ -103,7 +104,41 @@ attributing a movement solely to this release. No future outcome is claimed.
 
 ## Release and live verification
 
-Pending successful local/CI gates, normal exact-head squash, correct automatic
-Production and independent readback. The companion JSON and implementation PR
-record the exact head, squash/deployment/timestamps and verification receipts.
+Implementation PR [607](https://github.com/SupplementScout/supplementscout/pull/607)
+normally squash-merged at2026-12-08T16:34:52Z. Reviewed head
+`f061d773f2d1157fbd3839c8327f83298e6a47a5` and squash
+`e7b8bd37659e164275cba404ae1aae1621173c9c` share tree
+`cceb21f396a64d95a027d283d5587197fea5302b`. PR Quality Gate48106692126,
+Guardian48106692415 and GitGuardian SUCCESS; squash main Quality Gate48107707249
+and Guardian48107707095 SUCCESS. Integration is correctly skipped for this
+non-SQL scope. No force/admin/protection bypass or direct main push.
+
+Automatic Git/main Production `dpl_9fvGNRctWbahGmTDgk1ZX6FrQoww` is READY for
+that squash and project `prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c`, with the www/apex
+aliases. Independent public verification at2026-12-08T16:39:40.696Z confirms the
+same deployment marker, HTTP200, exact approved metadata/H1, base index/follow
+and self-canonicals. The ordinary sort link and keyboard Enter reach the
+existing delivered-total order with noindex/follow and the base canonical.
+JSON-LD contracts, robots and one sitemap entry per base route PASS; sorted
+queries remain absent. All16 guide destinations and their sitemap entries stay
+unchanged. Actual hydrated browser checks pass1440/768/390/320px on both routes:
+no horizontal overflow or runtime exceptions; mobile filters open and Escape
+closes them. Non-essential analytics consent was rejected locally; no retailer
+outbound request or production business-data write was made.
+
+Live bars retains all11 article fragments and exact product links byte-for-byte
+against15:11 readback. Whey retains all107 product/decision-card variant links
+and displayed prices. Its live offer count324-to-326, latest check14:26-to-16:01
+and two ItemList positions changed with ordinary source freshness between
+captures; these are not the frozen-snapshot code comparison. Schema structure
+and static fields stay intact. The paired frozen-snapshot proof above confirms
+the complete whey body is unchanged by this release.
+
+Free post-release GSC inspection reports both base URLs submitted/indexed with
+matching Google canonicals. Last crawls are2December23:38UTC (bars) and
+26November01:13:59UTC (whey), both before T0. A crawl of the revised metadata
+and its impact are not yet confirmed. No Google indexing request was sent.
+Companion JSON records the bounded receipts. Final documentation-only closeout
+CI/deployment consistency receipts are attached to its normal PR; runtime files
+remain identical to the independently verified implementation.
 No Google submission, data write, outreach, paid credits or next research task.

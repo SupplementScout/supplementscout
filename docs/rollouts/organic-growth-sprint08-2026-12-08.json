@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "CODE_COMPLETE_RELEASE_PENDING",
+  "status": "LIVE_VERIFIED",
   "base": "83b5cc53d11560e95f07fef94dcd2cf88e86e910",
   "scope": [
     "/protein-bars",
@@ -184,7 +184,7 @@
         ]
       }
     ],
-    "publication_t0": null,
+    "publication_t0": "2026-12-08T16:35:25.101Z",
     "seven_day_window": [
       "2026-12-09",
       "2026-12-15"
@@ -210,9 +210,72 @@
       "sitewide_organic_sessions": 58,
       "sitewide_organic_retailer_clicks": 0,
       "not_attributed_to_these_pages": true
-    }
+    },
+    "google_index_at_release": [
+      {
+        "url": "https://www.supplementscout.co.uk/protein-bars",
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "last_crawl": "2026-12-02T23:38:00Z",
+        "google_canonical": "https://www.supplementscout.co.uk/protein-bars",
+        "user_canonical": "https://www.supplementscout.co.uk/protein-bars"
+      },
+      {
+        "url": "https://www.supplementscout.co.uk/whey-protein",
+        "verdict": "PASS",
+        "coverage": "Submitted and indexed",
+        "last_crawl": "2026-11-26T01:13:59Z",
+        "google_canonical": "https://www.supplementscout.co.uk/whey-protein",
+        "user_canonical": "https://www.supplementscout.co.uk/whey-protein"
+      }
+    ],
+    "post_t0_recrawl_confirmed": false,
+    "impact": "NOT_YET_MEASURABLE"
   },
-  "release": null,
+  "release": {
+    "implementation_pr": 607,
+    "reviewed_head": "f061d773f2d1157fbd3839c8327f83298e6a47a5",
+    "squash": "e7b8bd37659e164275cba404ae1aae1621173c9c",
+    "identical_tree": "cceb21f396a64d95a027d283d5587197fea5302b",
+    "merged_at": "2026-12-08T16:34:52Z",
+    "pr_quality_gate": {
+      "run": 48106692126,
+      "result": "SUCCESS"
+    },
+    "pr_guardian": {
+      "run": 48106692415,
+      "result": "SUCCESS"
+    },
+    "gitguardian": "SUCCESS",
+    "main_quality_gate": {
+      "run": 48107707249,
+      "result": "SUCCESS"
+    },
+    "main_guardian": {
+      "run": 48107707095,
+      "result": "SUCCESS"
+    },
+    "production": {
+      "id": "dpl_9fvGNRctWbahGmTDgk1ZX6FrQoww",
+      "project": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c",
+      "ready_state": "READY",
+      "target": "production",
+      "sha": "e7b8bd37659e164275cba404ae1aae1621173c9c",
+      "aliases": [
+        "www.supplementscout.co.uk",
+        "supplementscout.vercel.app",
+        "supplementscout.co.uk"
+      ],
+      "created_at": "2026-12-08T16:34:55.265Z",
+      "ready_at": "2026-12-08T16:35:25.101Z"
+    },
+    "first_complete_public_readback": "2026-12-08T16:36:05.801Z",
+    "independent_verifier": {
+      "result": "PASS_LIVE_VERIFIED",
+      "public_readback_at": "2026-12-08T16:39:40.696Z"
+    },
+    "closeout": "Minimal documentation-only normal PR; exact final CI/deployment receipt is attached to that PR, with runtime tree unchanged."
+  },
   "new_openseo_credits": 0,
   "tests": {
     "focused": 29,
@@ -280,5 +343,158 @@
     "runtime_exceptions": 0,
     "scope": "actual SSR and production CSS; hydrated behavior checked after deployment"
   },
-  "production_business_data_writes": 0
+  "production_business_data_writes": 0,
+  "public_verification": {
+    "result": "PASS",
+    "routes": [
+      {
+        "route": "/protein-bars",
+        "at": "2026-12-08T16:36:02.258Z",
+        "http": 200,
+        "title": "Cheap Protein Bars UK: Compare Pack Prices | SupplementScout",
+        "description": "Compare cheap protein bars from tracked UK retailers. Check exact singles and multipacks, recorded delivery costs, stock and when each offer was checked.",
+        "robots": "index, follow",
+        "canonical": "https://www.supplementscout.co.uk/protein-bars",
+        "h1": [
+          "Compare Protein Bar Prices UK"
+        ],
+        "main_bytes": 36720,
+        "articles": 11,
+        "product_links": 32,
+        "schema_types": [
+          "CollectionPage",
+          "ItemList",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/protein-bars?sort=delivered_total",
+        "at": "2026-12-08T16:36:01.443Z",
+        "http": 200,
+        "title": "Cheap Protein Bars UK: Compare Pack Prices | SupplementScout",
+        "description": "Compare cheap protein bars from tracked UK retailers. Check exact singles and multipacks, recorded delivery costs, stock and when each offer was checked.",
+        "robots": "noindex, follow",
+        "canonical": "https://www.supplementscout.co.uk/protein-bars",
+        "h1": [
+          "Compare Protein Bar Prices UK"
+        ],
+        "main_bytes": 37095,
+        "articles": 11,
+        "product_links": 32,
+        "schema_types": [
+          "CollectionPage",
+          "ItemList",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/whey-protein",
+        "at": "2026-12-08T16:36:01.632Z",
+        "http": 200,
+        "title": "Compare Whey Protein Prices UK | SupplementScout",
+        "description": "Compare UK whey protein prices including known delivery. Check exact packs and flavours, with cost per kg and per 25g protein where verified.",
+        "robots": "index, follow",
+        "canonical": "https://www.supplementscout.co.uk/whey-protein",
+        "h1": [
+          "Compare Whey Protein Prices UK"
+        ],
+        "main_bytes": 259054,
+        "articles": 107,
+        "product_links": 318,
+        "schema_types": [
+          "CollectionPage",
+          "ItemList",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides",
+        "at": "2026-12-08T16:36:02.100Z",
+        "http": 200,
+        "title": "UK Supplement Buying Guides | SupplementScout",
+        "description": "Make sense of supplement pack prices, protein value, delivery and exact product choices. Browse SupplementScout's UK buying guides and original price research.",
+        "robots": "index, follow",
+        "canonical": "https://www.supplementscout.co.uk/guides",
+        "h1": [
+          "UK Supplement Buying Guides"
+        ],
+        "main_bytes": 9462,
+        "articles": 1,
+        "product_links": 0,
+        "schema_types": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      }
+    ],
+    "sitemap": "PASS_BASE_ONCE_QUERIES_ABSENT_16_GUIDES_UNCHANGED",
+    "robots": "PASS",
+    "guide_destinations_unchanged": 16,
+    "bars_articles_identical": true,
+    "bars_product_links_identical": true,
+    "whey_variant_links_identical": true,
+    "whey_displayed_prices_identical": true,
+    "whey_live_source_differences": "Between15:11 and16:36, coverage324to326/latestcheck14:26to16:01 and two ItemList positions swapped. Static schema fields/structure intact; frozen-snapshot code proof remains byte-identical."
+  },
+  "hydrated_browser": {
+    "at": "2026-12-08T16:39:05.526Z",
+    "result": "PASS",
+    "viewports": [
+      {
+        "route": "protein-bars",
+        "width": 1440,
+        "scroll_width": 1425
+      },
+      {
+        "route": "protein-bars",
+        "width": 768,
+        "scroll_width": 753
+      },
+      {
+        "route": "protein-bars",
+        "width": 390,
+        "scroll_width": 390
+      },
+      {
+        "route": "protein-bars",
+        "width": 320,
+        "scroll_width": 320
+      },
+      {
+        "route": "whey-protein",
+        "width": 1440,
+        "scroll_width": 1425
+      },
+      {
+        "route": "whey-protein",
+        "width": 768,
+        "scroll_width": 753
+      },
+      {
+        "route": "whey-protein",
+        "width": 390,
+        "scroll_width": 390
+      },
+      {
+        "route": "whey-protein",
+        "width": 320,
+        "scroll_width": 320
+      }
+    ],
+    "interaction": {
+      "phase": "actual hydrated production",
+      "keyboardSort": {
+        "url": "https://www.supplementscout.co.uk/protein-bars?sort=delivered_total",
+        "robots": "noindex, follow",
+        "canonical": "https://www.supplementscout.co.uk/protein-bars"
+      },
+      "mobileFilterExpanded": true,
+      "escapeClosesFilter": true,
+      "filterToggleFound": true
+    },
+    "runtime_exceptions": 0,
+    "nonessential_consent": "rejected in local browser only",
+    "retailer_outbound_requests": 0,
+    "production_business_data_writes": 0
+  }
 }
