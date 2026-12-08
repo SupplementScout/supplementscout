@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "feat/seo-sprint10-product-buying-20261208": false,
       "fix/retailer-reliability-20261207": false,
       "content/uk-buying-guides-sprint07-20261207": false,
       "content/uk-buying-guides-sprint06-20261206": false,

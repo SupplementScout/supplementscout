@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "IMPLEMENTATION_IN_PROGRESS",
+  "base": "5cf83c804687e92dd7af4377c327cf234bef4fb7",
+  "product_ids": ["342", "17"],
+  "routes": [
+    "/product/optimum-nutrition-opti-men-90-tablets",
+    "/product/optimum-nutrition-gold-standard-pre-workout-330g"
+  ],
+  "focused_tests": {"pass": 119, "fail": 0, "skip": 0},
+  "paired_ssr": {
+    "source_at": "2026-12-08T19:24:46.011Z",
+    "read_only": true,
+    "only_approved_text_changed": true,
+    "canonical17_reads_before_after": [5, 5],
+    "variant715_reads_before_after": [6, 6],
+    "canonical342_reads_before_after": [5, 5],
+    "unrelated_product_helper_outputs_unchanged": 236
+  },
+  "gsc_baseline28d": {
+    "start": "2026-11-08", "end": "2026-12-05", "country": "gbr", "type": "web", "data_state": "final",
+    "342": {"impressions": 27, "clicks": 0, "ctr": 0, "position": 23.7},
+    "17": {"reported_page_rows": 0, "impressions": 0, "clicks": 0, "ctr": null, "position": null}
+  },
+  "outbound30d": {
+    "at": "2026-12-08T19:00:21.172Z",
+    "342": {"raw": 9, "likely_human": 3, "unknown": 6},
+    "17": {"raw": 39, "likely_human": 0, "unknown": 39},
+    "organic_landing_attribution": "UNKNOWN",
+    "confirmed_commissions": "UNKNOWN"
+  },
+  "t0": null,
+  "production_business_data_writes": 0,
+  "paid_credits": 0
+}

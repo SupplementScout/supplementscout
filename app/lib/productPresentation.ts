@@ -312,6 +312,16 @@ export function buildProductSummary(
     };
   } = {}
 ) {
+  if (String(product.id) === "342" &&
+      product.name === "Optimum Nutrition Opti-Men 90 Tablets" &&
+      product.brand === "Optimum Nutrition" && product.category === "Health Supplements") {
+    return "Compare the 90-tablet pack using the product price and recorded delivery charge together. A lower item price can have a higher delivered total. Check the pack and current total at the retailer before ordering.";
+  }
+  if (String(product.id) === "17" &&
+      product.name === "Optimum Nutrition Gold Standard Pre-Workout 330g" &&
+      product.brand === "Optimum Nutrition" && product.category === "Pre Workout") {
+    return "Choose the flavour of the 330g powder before comparing offers. Compare the same flavour and pack, including recorded delivery, and check when each price was checked. Other Gold Standard pre-workout packs or formulations should not be treated as equivalent.";
+  }
   if (
     options.allowCuratedSummary !== false &&
     String(product.id) === GYM_HIGH_WHEY_ID &&
@@ -378,6 +388,16 @@ function truncateMetadataDescription(value: string, maxLength = 160) {
 export function buildProductMetadataDescription(
   product: ProductPresentationInput & { slug?: string | null }
 ) {
+  if (String(product.id) === "342" &&
+      product.name === "Optimum Nutrition Opti-Men 90 Tablets" &&
+      product.brand === "Optimum Nutrition" && product.category === "Health Supplements") {
+    return "Compare Optimum Nutrition Opti-Men 90 Tablets prices in the UK. Check current retailer offers, recorded delivery costs and the total before you buy.";
+  }
+  if (String(product.id) === "17" &&
+      product.name === "Optimum Nutrition Gold Standard Pre-Workout 330g" &&
+      product.brand === "Optimum Nutrition" && product.category === "Pre Workout") {
+    return "Compare Optimum Nutrition Gold Standard Pre-Workout 330g prices in the UK. Choose a flavour and check retailer offers, recorded delivery costs and totals.";
+  }
   if (isAbePumpProduct({ ...product, slug: product.slug ?? null })) {
     return "Compare Applied Nutrition ABE Pump 500g prices in the UK. Check flavours, retailer offers, known delivery costs and reviewed caffeine facts where available.";
   }
