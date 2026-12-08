@@ -1,5 +1,21 @@
 # SupplementScout SEO Execution Plan
 
+**8 December 2026 Sprint10 — owner-approved two-product implementation:**
+One bounded release changes only existing product342 Opti-Men90Tablets and
+product17 GoldStandardPre-Workout330g descriptions and Product summary copy.
+The completed read-only research and review are reused; no third product.
+Existing productPresentation entry points use exact ID/name/brand/category
+guards. Title/H1, canonical, robots, variant selection, offers, units, tracking
+and schema structure stay unchanged; approved summary flows into existing
+Product description where eligible. No new query, client code, dependency or URL.
+Owner approval covers one PR, required gates, normal squash and automatic
+Production, then independent public verification and minimum evidence closeout.
+Publication/T0 remain pending until that evidence passes. SEO20 stays frozen;
+SEO21–35 decisions, Experiment01 through29December, Sprint08/09 pages/T0,
+other products/guides and all retailer/nutrition/security systems are protected.
+No business-data write, Google submission, paid credit or new monitoring.
+See [Sprint10 evidence](rollouts/organic-growth-sprint10-2026-12-08.md).
+
 **8 December 2026 Sprint09 — protein-budget LIVE VERIFIED:**
 One existing guide, `/guides/protein-powder-under-30`, gets approved cheap-protein
 metadata/SSR copy,6 existing non-prefetching sort links before its cards and

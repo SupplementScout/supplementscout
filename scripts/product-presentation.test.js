@@ -1232,3 +1232,72 @@ test("all three experiment controls retain their existing summaries and metadata
     assert.doesNotMatch(result.html, /Prices for other flavours represent|That comparison value is unavailable|Verified serving value is unavailable/);
   }
 });
+
+const sprint10Identities = [
+  {
+    id: "342", slug: "optimum-nutrition-opti-men-90-tablets",
+    name: "Optimum Nutrition Opti-Men 90 Tablets", category: "Health Supplements",
+    product_format: null, variantId: "341",
+    description: "Compare Optimum Nutrition Opti-Men 90 Tablets prices in the UK. Check current retailer offers, recorded delivery costs and the total before you buy.",
+    summary: "Compare the 90-tablet pack using the product price and recorded delivery charge together. A lower item price can have a higher delivered total. Check the pack and current total at the retailer before ordering.",
+  },
+  {
+    id: "17", slug: "optimum-nutrition-gold-standard-pre-workout-330g",
+    name: "Optimum Nutrition Gold Standard Pre-Workout 330g", category: "Pre Workout",
+    product_format: "powder", variantId: "715",
+    description: "Compare Optimum Nutrition Gold Standard Pre-Workout 330g prices in the UK. Choose a flavour and check retailer offers, recorded delivery costs and totals.",
+    summary: "Choose the flavour of the 330g powder before comparing offers. Compare the same flavour and pack, including recorded delivery, and check when each price was checked. Other Gold Standard pre-workout packs or formulations should not be treated as equivalent.",
+  },
+];
+
+for (const identity of sprint10Identities) {
+  test(`Sprint10 ${identity.id} copy requires its exact approved identity`, () => {
+    const p = product({ ...identity, brand: "Optimum Nutrition" });
+    assert.equal(buildProductSummary(p), identity.summary);
+    assert.equal(buildProductMetadataDescription(p), identity.description);
+    assert.equal(buildProductSummary({ ...p, id: Number(p.id) }), identity.summary);
+    assert.equal(buildProductMetadataDescription({ ...p, id: Number(p.id) }), identity.description);
+    for (const change of [{ id: "999" }, { name: `${p.name} Other Pack` }, { brand: "Another brand" }, { category: "Another category" }]) {
+      const other = { ...p, ...change };
+      assert.notEqual(buildProductSummary(other), identity.summary, JSON.stringify(change));
+      assert.notEqual(buildProductMetadataDescription(other), identity.description, JSON.stringify(change));
+    }
+    assert.doesNotMatch(identity.description + identity.summary, /£|cheapest|caffeine|dosage|per tablet|per serving|independent/i);
+  });
+
+  test(`Sprint10 ${identity.id} SSR preserves title, canonical, exact offers, links and existing read paths`, async () => {
+    const optiMen = identity.id === "342";
+    const options = {
+      productOverrides: { ...identity, brand: "Optimum Nutrition", net_weight_g: null, serving_count_verified: null },
+      variantId: identity.variantId, facts: false,
+      variantOverrides: { id: identity.variantId, product_id: identity.id, display_name: optiMen ? "Default" : "Fruit Punch / 330g", flavour_label: optiMen ? null : "Fruit Punch", size_value: optiMen ? null : 330, product_format: identity.product_format },
+      offerOverrides: { product_variant_id: identity.variantId },
+    };
+    const result = await renderProductPage(options);
+    assert.equal(result.metadata.title, identity.name);
+    assert.equal(result.metadata.description, identity.description);
+    assert.equal(result.metadata.openGraph.description, identity.description);
+    assert.equal(result.metadata.twitter.description, identity.description);
+    assert.equal(result.metadata.alternates.canonical, `https://www.supplementscout.co.uk/product/${identity.slug}`);
+    assert.equal(result.metadata.robots, undefined);
+    assert.match(result.html, new RegExp(`<h1[^>]*>${identity.name}</h1>`));
+    assert(result.html.includes(identity.summary));
+    assert.match(result.html, /£21\.00/);
+    assert.match(result.html, /\/go\/11\?source=product_best_offer/);
+    const graphs = [...result.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+    assert(graphs.some(graph => graph["@graph"]?.some(node => node["@type"] === "Product" && node.description === identity.summary)));
+    const changed = await renderProductPage({ ...options, offerOverrides: { ...options.offerOverrides, price: 20, shipping_cost: 2 } });
+    assert.match(changed.html, /£22\.00/);
+    assert.deepEqual(changed.reads, result.reads);
+    assert.equal(changed.metadata.description, identity.description);
+    if (!optiMen) {
+      const landing = await renderProductPage({ ...options, variantId: null, extraVariants: [{ id: "1", product_id: "17", display_name: "Default", is_active: true, is_default: true, size_value: null, size_unit: null, product_format: null }] });
+      assert.match(landing.html, /Availability being rechecked/);
+      assert.match(landing.html, /Choose a variant/);
+      assert.match(landing.html, /href="\/product\/optimum-nutrition-gold-standard-pre-workout-330g\?variant=715"/);
+      assert(landing.html.includes(identity.summary));
+      assert.doesNotMatch(landing.html, /\/go\/11\?source=product_best_offer/);
+      assert.match(landing.html, /\/go\/11\?source=product_offer_list/);
+    }
+  });
+}
