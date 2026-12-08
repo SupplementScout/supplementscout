@@ -207,7 +207,11 @@ test("page metadata, SSR, schema and discovery use one Protein Bars canonical", 
   const products = [1, 2, 3].map((id) => rawProduct(id, `Example Protein Bar ${id}`, Array.from({ length: 7 }, (_, index) => rawOffer(id * 100 + index, index % 2 ? 1 : 2, 12))));
   const normalized = comparison.normalizeProteinBarsComparison(products, { now: FIXTURE_NOW });
   const result = { ...normalized, error: false };
-  const Link = ({ href, children, ...props }) => React.createElement("a", { href: typeof href === "string" ? href : "#", ...props }, children);
+  const links = [];
+  const Link = ({ href, children, prefetch, ...props }) => {
+    links.push({ href, prefetch });
+    return React.createElement("a", { href: typeof href === "string" ? href : "#", ...props }, children);
+  };
   const page = compileModule(path.join(process.cwd(), "app/protein-bars/page.tsx"), {
     next: {}, "next/link": { __esModule: true, default: Link },
     "../components/ComparisonProductVisuals": require("./test-helpers/comparison-product-visuals"),
@@ -219,15 +223,30 @@ test("page metadata, SSR, schema and discovery use one Protein Bars canonical", 
     "../lib/proteinBarsComparison": { ...comparison, getProteinBarsComparison: async () => result },
   });
   const metadata = await page.generateMetadata();
+  const expectedDescription = "Compare cheap protein bars from tracked UK retailers. Check exact singles and multipacks, recorded delivery costs, stock and when each offer was checked.";
+  assert.equal(metadata.title, "Cheap Protein Bars UK: Compare Pack Prices");
+  assert.equal(metadata.description, expectedDescription);
+  assert.equal(metadata.openGraph.title, "Cheap Protein Bars UK: Compare Pack Prices | SupplementScout");
+  assert.equal(metadata.openGraph.description, expectedDescription);
+  assert.equal(metadata.twitter.title, metadata.openGraph.title);
+  assert.equal(metadata.twitter.description, expectedDescription);
   assert.equal(metadata.alternates.canonical, "/protein-bars");
   assert.deepEqual(metadata.robots, { index: true, follow: true });
+  const sortedMetadata = await page.generateMetadata({ searchParams: Promise.resolve({ sort: "delivered_total" }) });
+  assert.deepEqual(sortedMetadata.robots, { index: false, follow: true });
+  assert.equal(sortedMetadata.alternates.canonical, "/protein-bars");
   const html = renderToStaticMarkup(React.createElement(page.ProteinBarsPageContent, { result }));
   assert.match(html, /Compare Protein Bar Prices UK/);
-  assert.match(html, /without mixing single bars and boxes/);
+  assert.match(html, /A lower pack total does not establish a lower price per bar/);
+  assert.match(html, /Buying single bars or multipacks/);
+  assert.match(html, /href="\/protein-bars\?sort=delivered_total"[^>]*>Lowest delivered pack total<\/a>/);
+  assert.equal(links.find((link) => link.href === "/protein-bars?sort=delivered_total").prefetch, false);
+  assert.doesNotMatch(html, /readiness gate removes it from the sitemap/);
   assert.match(html, /Exact pack: 12 bars/);
   assert.match(html, /checked within 24 hours/);
   assert.doesNotMatch(html, /Delivered price \/ bar|Cost \/ 25 g protein/);
   const schema = page.buildProteinBarsStructuredData(result.rows);
+  assert.equal(schema["@graph"][0].description, expectedDescription);
   assert.deepEqual(schema["@graph"].map((node) => node["@type"]), ["CollectionPage", "ItemList", "BreadcrumbList"]);
   const sitemap = fs.readFileSync(path.join(process.cwd(), "app/sitemap.ts"), "utf8");
   const home = fs.readFileSync(path.join(process.cwd(), "app/page.tsx"), "utf8");
