@@ -215,9 +215,9 @@ for (const profile of ["gladiator-nutrition", "jons-supplements", "whey-okay"]) 
   });
 }
 
-test("captured price-wave replay admits 554 price-only offers and keeps every other case held", () => {
+test("captured price-wave replay respects native registration limits and preserves other retailers", () => {
   const captured = require("./test-fixtures/confirmed-price-policy-captured-2026-12-04.json");
-  const expected = { "simply-supplements": 105, "gladiator-nutrition": 380, "holland-barrett": 69 };
+  const expected = { "simply-supplements": 105, "gladiator-nutrition": 380, "holland-barrett": 42 };
   const { classifier } = classifierFixture();
   const comparisonConfiguration = classifierFixture().configuration;
   comparisonConfiguration.rules.maximum_relative_change_basis_points = 2500;
@@ -244,9 +244,39 @@ test("captured price-wave replay admits 554 price-only offers and keeps every ot
     }));
     total += ids.length;
   }
-  assert.equal(total, 554);
+  assert.equal(total, 527);
   assert.equal(previousTotal, 516);
-  assert.equal(total - previousTotal, 38);
+  assert.equal(total - previousTotal, 11);
+});
+
+test("H&B qualification intersects the existing registration policy using exact pence in both directions", () => {
+  const { classifier } = classifierFixture();
+  const hb = classifier.confirmedPricePolicyFor({ id: 16, slug: "holland-barrett" });
+  const native = require("../config/retailers/holland-barrett-offer-sync.json").policy;
+  assert.equal(hb.registration_price_limits.maximum_relative_change_basis_points, native.maximum_price_change_ratio * 10000);
+  assert.equal(hb.registration_price_limits.maximum_absolute_change_pence, Number(native.maximum_price_change_absolute_gbp) * 100);
+  assert.equal(hb.policy_fingerprint, classifier.confirmedPricePolicyFor({ id: 15, slug: "gladiator-nutrition" }).policy_fingerprint, "the SQL common proof is unchanged");
+  const row = (before, after) => ({ offer_id: "1", action: "UPDATE_PRICE", changed_fields: { price: true, stock: false, url: false },
+    target: { external_product_id: "1", external_variant_id: "2", price: before, shipping_cost: "3.49", in_stock: true },
+    source: { external_product_id: "1", external_variant_id: "2", price: after, shipping_cost: "3.49", in_stock: true } });
+  for (const [before, after, accepted] of [
+    ["40.00", "49.99", true], ["40.00", "30.01", true],
+    ["40.00", "50.00", false], ["40.00", "30.00", false],
+    ["40.00", "50.01", false], ["40.00", "29.99", false],
+    // Exactly24.99% in integer pennies requires a GBP100 base (or multiple);
+    // its GBP24.99 difference must still fail the unchanged GBP20 boundary.
+    ["100.00", "124.99", false], ["100.00", "75.01", false],
+    ["6.40", "8.00", false], ["6.40", "7.99", true],
+  ]) assert.equal(classifier.ordinaryPriceOnlyOfferIds({ rows: [row(before, after)] }, hb).length, accepted ? 1 : 0, `${before} -> ${after}`);
+  const mixed = row("40.00", "44.00"); mixed.source.in_stock = false; mixed.changed_fields.stock = true;
+  const shipping = row("40.00", "44.00"); shipping.source.shipping_cost = "0.00";
+  const identity = row("40.00", "44.00"); identity.source.external_variant_id = "other";
+  for (const held of [mixed, shipping, identity]) assert.deepEqual(classifier.ordinaryPriceOnlyOfferIds({ rows: [held] }, hb), []);
+  for (const [id, entry] of Object.entries(config.retailers).filter(([, entry]) => entry.adapter === "mixed-batch")) {
+    const policy = classifier.confirmedPricePolicyFor({ id, slug: entry.slug });
+    assert.equal(Boolean(policy.registration_price_limits), id === "16", entry.slug);
+    if (id !== "16") assert.equal(classifier.ordinaryPriceOnlyOfferIds({ rows: [row("40.00", "50.00")] }, policy).length, 1, entry.slug);
+  }
 });
 
 for (const profileKey of ["simply-supplements", "jons-supplements", "whey-okay"]) {

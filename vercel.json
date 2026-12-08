@@ -31,7 +31,8 @@
       "feat/ebay-approved-membership-final-phase20": false,
       "fix/automation-reliability-recovery-20261127": false,
       "fix/simply-shared-review-publication-20261119": false,
-      "fix/hb-source-partial-20261208": false
+      "fix/hb-source-partial-20261208": false,
+      "fix/shared-price-qualification-20261208": false
     }
   }
 }

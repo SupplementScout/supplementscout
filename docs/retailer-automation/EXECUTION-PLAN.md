@@ -1,5 +1,15 @@
 # Retailer Automation Consolidation Execution Plan
 
+**8 December 2026 final H&B qualification consistency — IN PROGRESS:**
+The owner authorizes correction of existing shared qualification so H&B's
+preserved native25% bound is respected before registration, full isolated
+source-to-execution preflight, standard PR/release and one subsequent H&B run.
+Reuse the existing profile limits and common selector/partial isolation; no
+policy changes for other retailers, source/baseline changes, SQL276 rewrite,
+new migration, cron, Phase A,10Reps or SEO. A genuinely necessary migration
+requires a separate decision before preparation. PR603/604 remain completed.
+Evidence: [qualification consistency](HB-QUALIFICATION-CONSISTENCY-2026-12-08.md).
+
 **8 December 2026 owner-approved H&B source reliability — DEPLOYMENT VERIFIED / RECOVERY BLOCKED:**
 PR603 squash55fca543878e227ae85a71e02b6f3f1e5ce67484 is Production READY
 (dpl_756p37MgnFLuvHgiPf2tTHvKJSKd). Receipt-bound PRODUCTION276/pending0,
