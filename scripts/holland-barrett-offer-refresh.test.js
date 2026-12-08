@@ -310,3 +310,30 @@ test("H&B85policy is pinned by the existing SQL contract and leaves other profil
     if(profile.guardrails?.full_snapshot_minimum_source_count_ratio!==undefined)assert(profile.guardrails.full_snapshot_minimum_source_count_ratio>=.9,name);
   }
 });
+
+test("H&B keeps its registration price boundary held before two-capture confirmation and planning", async () => {
+  const source=snapshot();
+  for(const [index,price] of [[0,"12.49"],[1,"12.50"],[2,"7.50"],[3,"12.51"],[4,"7.49"]]){
+    source.source_variants[index].price=price;
+    source.source_variants[index].total_price=(Number(price)+3.49).toFixed(2);
+  }
+  const {engine,run}=await build(source);
+  assert.equal(engine.fixtureReaderCalls(),2,"eligible ordinary price changes still require two captures");
+  const ids=manifest.rows.slice(0,5).map(row=>String(row.offer_id));
+  assert(run.artifacts.some(child=>child.rows.some(row=>String(row.offer_id)===ids[0]&&row.action==="UPDATE_PRICE")));
+  for(const id of ids.slice(1)){
+    assert(run.classification.quarantined_rows.some(row=>String(row.offer_id)===id&&row.reason==="HARD_PRICE_ANOMALY"));
+    assert(!run.automaticPriceConfirmation.confirmed_offer_ids.includes(id));
+    assert(!run.artifacts.some(child=>child.rows.some(row=>String(row.offer_id)===id)));
+  }
+});
+
+test("H&B cannot use registration-compatible price limits to accept differing confirmation captures", async () => {
+  const first=snapshot(),second=structuredClone(first);
+  first.source_variants[0].price="11.00";first.source_variants[0].total_price="14.49";
+  second.source_variants[0].price="11.01";second.source_variants[0].total_price="14.50";
+  let reads=0;
+  const engine=loadEngine(first,{}, {"./lib/partnerize-product-feed-reader":{readPartnerizeProductFeed:async()=>++reads===1?first:second}});
+  await assert.rejects(()=>engine.buildRun("production",{records:records(),counts:{}},null,null,true),/mapped offers changed between confirmation captures/);
+  assert.equal(reads,2);
+});

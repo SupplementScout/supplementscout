@@ -281,14 +281,14 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   assert.equal(exec("select migration_ledger_fingerprint from public.retailer_catalogue_production_fixture_approvals"),oldFp,"fixture approval preserves its immutable expected contract too");
   const penceSource=structuredClone(source),penceState={records:hb.records(),counts:built.state.counts};
   penceState.records[0].offer.price="6.40";penceState.records[0].offer.total_price="9.89";
-  penceSource.source_variants[0].price="8.00";penceSource.source_variants[0].total_price="11.49";
+  penceSource.source_variants[0].price="7.99";penceSource.source_variants[0].total_price="11.48";
   const penceEngine=hb.loadEngine(penceSource),penceRun=await penceEngine.buildRun("production",penceState,null,null,true);
   const penceArtifact=penceRun.artifacts.find(x=>x.rows.some(row=>row.action==="UPDATE_PRICE"));
   const penceRequest=penceEngine.fixtureValidationRequest(penceRun,penceArtifact);
   assert.equal(penceRequest.retailer_price_confirmation.kind,"retailer-two-capture-price-confirmation-v3");
   const confirmedPence=invoke(penceRequest);
   assert.equal(confirmedPence.status,0,"confirmed-price H&B85: "+confirmedPence.stderr);
-  const wrongPence=structuredClone(penceRequest);wrongPence.guardrails.price_anomaly_count=0;reseal(wrongPence,canonicalHash);
+  const wrongPence=structuredClone(penceRequest);wrongPence.guardrails.price_anomaly_count=1;reseal(wrongPence,canonicalHash);
   const wrongMetrics=invoke(wrongPence);assert.notEqual(wrongMetrics.status,0);assert.match(wrongMetrics.stderr,/RSBI_EXPECTED_STATE_MISMATCH/);
   const ledgerCall=(versions,fp)=>sql("select public.retailer_catalogue_assert_migration_ledger("+quote(versions)+",'"+fp+"')");
   assert.equal(ledgerCall(current,oldFp).status,0);assert.equal(ledgerCall(next,newFp).status,0);
@@ -328,4 +328,27 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   load(hbRollback);assert.deepEqual(JSON.parse(exec(lineage)),original,"rollback preserves bodies, ACL, owner and security settings exactly");
   exec("update public.hb_policy_test_ledger set value="+quote(oldLedger));
   assert.notEqual(invoke(request).status,0,"rollback restores rejection of85percent");
+});
+
+test("H&B retained-source native276 replay covers registration approval execution postflight and idempotency", { timeout: 300000 }, async t => {
+  const fixture = process.env.HB_NATIVE_REPLAY_FIXTURE;
+  const archive = process.env.HB_NATIVE_REPLAY_ARCHIVE;
+  if (!fixture || !archive) return t.skip("Retained native-schema276 and failed-run source archives are required for this artifact-bound replay");
+  const { restoreNativeReplayFixture, runNativeReplay } = require("./test-fixtures/holland-barrett-native-replay");
+  const outputDirectory = path.join(ROOT, "tmp", "hb-native-replay-" + crypto.randomBytes(5).toString("hex"));
+  const local = await restoreNativeReplayFixture({
+    schemaFile: path.join(fixture, "native-schema.sql"),
+    contextFile: path.join(fixture, "native-context.json"),
+    onContainerCreated: name => t.after(() => run(["rm", "--force", name])),
+  });
+  const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory });
+  assert.equal(replay.summary.result, "PASS");
+  assert(replay.summary.refreshed > 0);
+  assert.equal(replay.summary.refreshed + replay.summary.quarantined, 219);
+  const held = require("../docs/retailer-automation/evidence/HB-RECOVERY-BLOCK-2026-12-08.json").classification.violations;
+  for (const row of held) {
+    assert(!replay.preflight.result.execution_offer_ids.includes(row.offer_id));
+    assert(replay.preflight.result.review_rows.some(review => review.offer_id === row.offer_id && review.reason === "HARD_PRICE_ANOMALY"));
+  }
+  t.diagnostic(JSON.stringify({ outputDirectory, ...replay.summary }));
 });

@@ -19,12 +19,26 @@ function confirmedPricePolicyFor(retailer, target = "production") {
     || rules.unchanged_stock !== true || rules.unchanged_shipping !== true) {
     throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
   }
-  return { ...rules, policy_fingerprint: fingerprint(rules) };
+  let registrationLimits;
+  if (profile.registration_price_policy !== undefined) {
+    if (!/^[a-z][a-z-]+-offer-sync$/.test(profile.registration_price_policy)) throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
+    const registration = require(`../../../config/retailers/${profile.registration_price_policy}.json`);
+    const relative = registration.policy?.maximum_price_change_ratio * 10000;
+    const absolute = money(registration.policy?.maximum_price_change_absolute_gbp);
+    if (String(registration.retailer_id) !== id || registration.retailer_slug !== slug
+      || !Number.isSafeInteger(relative) || relative <= 0
+      || !Number.isSafeInteger(absolute) || absolute <= 0) throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
+    registrationLimits = Object.freeze({ maximum_relative_change_basis_points: relative, maximum_absolute_change_pence: absolute });
+  }
+  // The SQL proof still binds the common rule. Registration limits only narrow
+  // qualification and come from the existing trusted retailer policy.
+  return { ...rules, policy_fingerprint: fingerprint(rules),
+    ...(registrationLimits ? { registration_price_limits: registrationLimits } : {}) };
 }
 
 function ordinaryPriceOnlyRow(row, policy) {
   if (!policy) return false;
-  const { policy_fingerprint, ...rules } = policy;
+  const { policy_fingerprint, registration_price_limits: registrationLimits, ...rules } = policy;
   if (policy_fingerprint !== fingerprint(confirmedPriceConfiguration.rules)
     || fingerprint(rules) !== policy_fingerprint) return false;
   if (row.reason && !["HARD_PRICE_ANOMALY", "MASS_PRICE", "MASS_CHANGE"].includes(row.reason)) return false;
@@ -40,9 +54,17 @@ function ordinaryPriceOnlyRow(row, policy) {
   if (![before.price, after.price, before.shipping_cost, after.shipping_cost].every(decimal)
     || money(before.price) <= 0 || money(after.price) <= 0
     || money(before.shipping_cost) !== money(after.shipping_cost)) return false;
+  if (registrationLimits && (!Number.isSafeInteger(registrationLimits.maximum_relative_change_basis_points)
+    || registrationLimits.maximum_relative_change_basis_points <= 0
+    || !Number.isSafeInteger(registrationLimits.maximum_absolute_change_pence)
+    || registrationLimits.maximum_absolute_change_pence <= 0)) return false;
+  const relative = Math.min(policy.maximum_relative_change_basis_points,
+    registrationLimits?.maximum_relative_change_basis_points ?? policy.maximum_relative_change_basis_points);
+  const absolute = Math.min(policy.maximum_absolute_change_pence,
+    registrationLimits?.maximum_absolute_change_pence ?? policy.maximum_absolute_change_pence);
   const difference = Math.abs(money(after.price) - money(before.price));
-  return difference > 0 && difference < policy.maximum_absolute_change_pence
-    && BigInt(difference) * 10000n < BigInt(money(before.price)) * BigInt(policy.maximum_relative_change_basis_points);
+  return difference > 0 && difference < absolute
+    && BigInt(difference) * 10000n < BigInt(money(before.price)) * BigInt(relative);
 }
 
 function ordinaryPriceOnlyOfferIds(classification, policy, records = []) {

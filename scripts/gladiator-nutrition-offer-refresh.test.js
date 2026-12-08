@@ -303,8 +303,9 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
   const immutable = {
     // Source identity and delivery quarantine are explicit policy capabilities;
     // existing Shopify profiles retain their behavior with the common policy off.
-    // 7 December: retain an already isolated identity risk without stopping safe rows.
-    "scripts/lib/retailer-offer-sync/classifier.js": "97dfd8d8c8742c0c187fe04c2c936f5e2baf640abf77d0e820905fdcfa478324",
+    // 8 December: intersect declared registration limits before confirmation;
+    // other profiles retain their existing common-price authority.
+    "scripts/lib/retailer-offer-sync/classifier.js": "3c9078631b52b1c85e9e20647becc15d0e103a672b44c119a305d3c617dfae7d",
     "scripts/lib/shopify-snapshot-reader.js": "06d93e363ee95e4bbd73a17bd2292d9d258efb677634fa148685c42277811fce",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "0fde4978ab74f479bb25ff2956d304ba2df4e0caabb7a5769e0afc558208db0f",

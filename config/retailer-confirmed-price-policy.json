@@ -23,6 +23,6 @@
     "12": { "slug": "ebay-uk", "adapter": "pending" },
     "14": { "slug": "10-reps", "adapter": "mixed-batch" },
     "15": { "slug": "gladiator-nutrition", "adapter": "mixed-batch" },
-    "16": { "slug": "holland-barrett", "adapter": "mixed-batch" }
+    "16": { "slug": "holland-barrett", "adapter": "mixed-batch", "registration_price_policy": "holland-barrett-offer-sync" }
   }
 }
