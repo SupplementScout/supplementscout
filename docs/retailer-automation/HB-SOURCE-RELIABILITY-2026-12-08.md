@@ -137,3 +137,21 @@ TypeScript, ESLint, build and Guardian PASS; first PR CI also PASS. The final
 five-function rollback-only native rehearsal PASS and commits nothing. Final
 exact-head CI is required before apply; production migration and live run remain
 pending at this checkpoint.
+
+## Production migration applied; code release pending
+
+PR603 HEAD9d4e3837ddc0b7466bb824bf92f81eb9c902005a passed Quality Gate,
+Project Guardian, migration baselines and GitGuardian with no blocking reviews.
+After a fresh no-concurrent-run readback, the existing applicator committed
+exactly the reviewed787f147c migration. Native postflight: CURRENT276,
+fingerprintf0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67,
+zero pending production migrations. Receipt-derived repository closeout:
+[actual applicator receipt](evidence/HB-PRODUCTION-276-CLOSEOUT-2026-12-08.json).
+
+Independent READ ONLY readback verifies all five exact reviewed function bodies
+and identical owner/ACL/security/volatility/search_path. Old275 assertion succeeds
+and reports actual276. Catalogue counts are unchanged:1494 products,4228 variants,
+4665 mappings/offers,71476 price-history rows. STAGING remains120 with its same
+three pending migrations. No H&B workflow dispatch or business-data apply has
+occurred at this checkpoint. Final matching-code checks/merge/deployment and the
+single authorized H&B recovery remain pending.

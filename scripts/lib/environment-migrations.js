@@ -282,13 +282,7 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([
-    Object.freeze({
-      filename: "20261208090000_allow_holland_barrett_partial_source_refresh.sql",
-      sha256: "787f147c7bacfbcfc0ca6aed69b7d5771dffdd88d958d7f856028a01f7d0b9c9",
-      preflight_required: true,
-    }),
-  ]),
+  PRODUCTION: Object.freeze([]),
 });
 
 function migrationIdentifier(filename) {

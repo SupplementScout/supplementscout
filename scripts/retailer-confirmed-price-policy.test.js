@@ -139,7 +139,7 @@ test("strict boundaries reject 50%, GBP20, zero, malformed prices and changed st
 
 test("approved production activation preserves staging, unsupported adapters and branch Preview isolation", () => {
   const bindings = require("./lib/environment-migrations");
-  assert.equal(bindings.migrationBinding("PRODUCTION").versions.length, 275);
+  assert.equal(bindings.migrationBinding("PRODUCTION").versions.length, require("./supabase-migration-selector").CONTRACTS.PRODUCTION.ledgerCount);
   assert.equal(config.enabled, true);
   assert(config.enabled_retailer_ids.every(id => config.retailers[id].adapter === "mixed-batch"));
   assert(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8").includes('"feat/confirmed-price-policy-20261205": false'));
@@ -154,9 +154,9 @@ test("production price-policy closeout matches the actual one-migration receipt 
   assert.equal(receipt.consumed_pending.count, 1);
   assert.deepEqual(receipt.consumed_pending.ordered_filenames, ["20261205120000_add_common_confirmed_price_policy.sql"]);
   assert.equal(sha256File(path.join(ROOT, "supabase/migrations", receipt.consumed_pending.ordered_filenames[0])), receipt.consumed_pending.ordered_sha256[0]);
-  assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, receipt.post_state.ledger_fingerprint);
+  assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, migrationBinding("PRODUCTION").fingerprint);
   assert(!CONTRACTS.PRODUCTION.pending.some(row=>receipt.consumed_pending.ordered_filenames.includes(row.filename)),"the historical price-policy migration remains applied");
-  assert.equal(migrationBinding("PRODUCTION").fingerprint, receipt.post_state.ledger_fingerprint);
+  assert.equal(require("./lib/retailer-snapshot/staging-execution-contract").migrationLedgerFingerprint(migrationBinding("PRODUCTION").versions.slice(0, receipt.post_state.ledger_count), "PRODUCTION"), receipt.post_state.ledger_fingerprint, "the historical applied prefix is preserved exactly");
   assert.equal(migrationBinding("STAGING").versions.length, 120);
   assert.equal(CONTRACTS.STAGING.pending.length, 3);
 });
