@@ -1,16 +1,21 @@
 # Retailer Automation Consolidation Execution Plan
 
-**8 December 2026 owner-approved H&B source reliability — IN PROGRESS:**
-Continue the completed preflight: baseline4732, H&B-only85% source minimum,
-existing safe partial refresh and genuine controlled manual apply. The owner
-also authorizes the necessary existing SQL/central migration-contract updates,
-isolated PostgreSQL/staging compatibility proof, standard PR/release and one
-H&B production run if natural recovery has not occurred. Do not reopen PR602
-or the completed Fit House/Gladiator fixes. No new system, scope/role expansion,
-other retailer-policy change, scheduler, Phase A,10Reps execution or SEO work.
-Global migration impact was assessed before writing SQL; PRODUCTION275 and
-STAGING120/native pending3 are verified read-only. Release requires compatible
-old/new ledger contracts and all14 profile checks. Evidence and release bounds:
+**8 December 2026 owner-approved H&B source reliability — DEPLOYMENT VERIFIED / RECOVERY BLOCKED:**
+PR603 squash55fca543878e227ae85a71e02b6f3f1e5ce67484 is Production READY
+(dpl_756p37MgnFLuvHgiPf2tTHvKJSKd). Receipt-bound PRODUCTION276/pending0,
+five exact SQL bodies/security, old275 compatibility and all14 profile contracts
+are verified; STAGING120/pending3 is unchanged. H&B-only85%, baseline4732 and
+the existing guarded partial/manual path are released. The sole authorized
+run48042793993 passed source health (4394 rows), classification and common SQL
+validation but registration correctly blocked28 price changes at or above the
+preserved H&B25% limit. Approval/apply/idempotency did not run. Independent DB
+readback: no business-data changes, ZERO recovered offers;33 existing-mechanism
+quarantine cards published. Do not repeat dispatch or weaken price guards.
+Next bounded decision: align existing H&B partial qualification with its stricter
+native25% bound, without a new pipeline; another production run needs separate
+authorization. Scheduled recovery remains pending. PR602, prior Fit/Gladiator
+repairs, all other retailer policies, schedules, Phase A,10Reps and SEO remain
+untouched. Evidence and the concrete remaining blocker:
 [H&B source reliability](HB-SOURCE-RELIABILITY-2026-12-08.md).
 
 **7 December 2026 P0 retailer reliability — owner-approved release verified:**
