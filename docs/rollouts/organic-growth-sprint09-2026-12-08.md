@@ -1,6 +1,6 @@
 # Sprint09: existing protein-budget guide
 
-Status: CODE COMPLETE, RELEASE PENDING. Owner approval8December2026 covers one
+Status: LIVE VERIFIED. Owner approval8December2026 covers one
 existing route, normal PR/squash and automatic Production after required gates.
 Base main: `5de4a0548b2f728ff8548c6a60d5dfaf8d1b01b3`. Completed Sprint09
 research and its bounded British-English brief are reused without new keyword,
@@ -56,7 +56,7 @@ After the successful full build, all63 JS/CSS chunks retain identical filenames,
 sizes and SHA256 hashes:1059885bytes before/after. Four-width static SSR layout
 and keyboard checks PASS at1440/768/390/320px, with no horizontal overflow,
 prefetched sort requests or browser exceptions. Independent local scope and33
-focused checks PASS. Exact-head CI and hydrated Production verification remain.
+focused checks PASS. Exact-head CI and hydrated Production verification also PASS.
 
 ## Existing measurement
 
@@ -68,8 +68,9 @@ Exact target-page date totals8November–5December:21impressions/0clicks/CTR0/
 are present, not a complete28-day live baseline. Last7 dates29November–5December:
 4impressions/0clicks/50.50. Query rows and page totals are distinct.
 
-Sprint09 publication T0: pending verified Production READY/public readback.
-If released8December, first7/28 full-day windows are9–15December2026 and
+Sprint09 publication T0:2026-12-08T17:59:06.601Z (correct Production READY);
+first complete public readback17:59:47.790UTC, independent readback18:02:16.838UTC.
+First7/28 full-day windows are9–15December2026 and
 9December2026–5January2027. Read no earlier than19December/9January and require
 FINAL GSC data through the window end plus a post-T0 crawl. GSC dates use PT;
 confirm existing GA4 property timezone for its own full-day series.
@@ -101,6 +102,48 @@ SEO20 stays frozen; SEO21–35 decisions, Product Usefulness01 through29December
 all15 other guides, historical snapshots and the25-topic backlog stay unchanged.
 Gummies stays HOLD. Retailer/Gladiator/nutrition/PhaseA systems are untouched;
 migration baseline276 and PhaseA PAUSED remain. Production business-data writes0,
-new paid credits0, Google submissions0 and outreach0. Required CI, independent
-verification and exact deployment receipts remain pending in the companion JSON
-and PR. Stop after the bounded LIVE VERIFIED closeout; no next research task.
+new paid credits0, Google submissions0 and outreach0.
+
+## Release and public verification
+
+PR [609](https://github.com/SupplementScout/supplementscout/pull/609) normally
+squash-merged at2026-12-08T17:58:31Z. Reviewed head
+`3fd8451e37bd955f4e6c50f1e2ee860532f1d54d` and squash
+`2b64a55a9248e5d5fcd109c65237081cd58c5d72` share tree
+`db8c76adfc0c6904ab828181623e5b6b9efc5c02`. PR Quality Gate48123634995,
+Guardian48123635259 and GitGuardian SUCCESS; squash main Quality Gate48124649422
+and Guardian48124649405 SUCCESS. Integration is correctly skipped for non-SQL
+scope. No direct main push, protection change or force/admin bypass.
+
+Automatic Git/main Production `dpl_6ShVwAHjV5oQY5ediv8nAW5Y5HpB` is READY for
+that squash and project `prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c`, with www/apex aliases.
+Independent public GETs confirm the exact deployment marker, approved metadata,
+H1/intro/OG/Twitter, WebPage/BreadcrumbList, base index/follow/self-canonical and
+arbitrary-query noindex/follow/base-canonical. All6 destinations return200 with
+the requested sort selected, noindex/follow and their clean base canonical.
+The guide and all16 guide destinations occur once in sitemap; sorted queries
+are absent. Protected whey/bars and two reference-guide metadata are unchanged.
+Git confirms all15 other guide sources, shared readers and protected systems
+remain unchanged.
+
+Live variants949/1623/1318 retain delivered totalsGBP19.98/25.90/29.98 and
+showGBP44.01/37.87/33.31 per kg. Independent checks reconcile item+delivery,
+the pinned pack weights and current check timestamps. All3 unsupported protein
+costs remain withheld. Prices are observations, never new hardcoded page copy.
+Actual hydrated Chrome passes1440/768/390/320px: no horizontal overflow/runtime
+exceptions, all6 tab stops in order, keyboard Enter reaches verified-value sort
+and no sorted route prefetch occurs before activation. Existing cookie consent
+is rejected locally; no analytics or retailer outbound request is sent.
+
+Public CSS remains82734bytes with identical normalised SHA256; only the normal
+deployment-ID query tags change. Same-client warm public GET median223.64-to-
+225.80ms passes the predeclared435.46ms guard. Together with identical compiled
+JS/CSS and2-to-2 read proof, no material release performance regression is found.
+These lab observations do not establish field CWV/INP or global DB telemetry.
+
+Free post-release GSC inspection still reports submitted/indexed, matching Google
+canonical and last crawl2026-11-17T19:41:35Z, before Sprint09 T0. A recrawl of the
+new copy and its traffic effect remain unconfirmed. No indexing request is made.
+Companion JSON records the implementation receipt; exact final documentation-only
+closeout CI/main/deployment receipts are attached to its standard PR. Stop after
+that bounded closeout; no next research task or additional implementation.
