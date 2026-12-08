@@ -1,6 +1,8 @@
 # H&B source reliability — 8 December 2026
 
-Status: IN PROGRESS; no SQL or production refresh applied by this task yet.
+Status: DEPLOYMENT VERIFIED; H&B RECOVERY BLOCKED by the existing25% price guard.
+SQL migration276 and PR603 are released. One authorized production run was
+performed; no offer, mapping, catalogue or price-history value changed.
 Owner authority: 8 December source-reliability task and its replacement global
 migration-compatibility instruction. Base main:716eb8a52ee3e0c968bc2db5c88d8e4f46b6ec10.
 PR602 and the completed Fit House/Gladiator repairs are not reopened.
@@ -97,7 +99,7 @@ Test inventory remains377:313 safe,60 isolated integration,4 artifact-bound;
 | Predators Gear | Existing frozen/read-only profile contracts | None; no activation |
 | 10 Reps | Existing shared profile/interrupted-refresh contracts | None; external403 remains |
 | Gladiator Nutrition | Existing shared refresh/approval and isolated SQL | Natural-run readback only; prior recovery stays closed |
-| Holland & Barrett | New85% and existing partial/approval/SQL contracts | Controlled live verification pending |
+| Holland & Barrett | New85% and existing partial/approval/SQL contracts PASS | Run48042793993 blocked by preserved price registration guard |
 
 Full Quality Gate covers the existing14 profile suites. Only H&B business
 configuration changes. SQL preserves existing roles and atomic RPCs; all native
@@ -138,7 +140,7 @@ five-function rollback-only native rehearsal PASS and commits nothing. Final
 exact-head CI is required before apply; production migration and live run remain
 pending at this checkpoint.
 
-## Production migration applied; code release pending
+## Production migration checkpoint (before code release)
 
 PR603 HEAD9d4e3837ddc0b7466bb824bf92f81eb9c902005a passed Quality Gate,
 Project Guardian, migration baselines and GitGuardian with no blocking reviews.
@@ -155,3 +157,63 @@ and reports actual276. Catalogue counts are unchanged:1494 products,4228 variant
 three pending migrations. No H&B workflow dispatch or business-data apply has
 occurred at this checkpoint. Final matching-code checks/merge/deployment and the
 single authorized H&B recovery remain pending.
+
+## Final release and controlled-run outcome
+
+PR603 was normally squash-merged at10:38:08UTC as
+`55fca543878e227ae85a71e02b6f3f1e5ce67484`, with exact reviewed-tree parity.
+PR/main Quality Gate, baseline and Guardian PASS; PR GitGuardian PASS. Final
+local quick1641/full4670 PASS with three existing archive skips; SQL3/3 and
+focused113/113 PASS after receipt-bound276. Shopping Production
+`dpl_756p37MgnFLuvHgiPf2tTHvKJSKd` is READY for that exact commit/project,
+aliased to www.supplementscout.co.uk at10:38:42.288UTC. Independent public
+homepage and five existing category routes return200. Application/runtime
+JavaScript, dependencies and the13 other retailer policies are unchanged.
+
+The sole authorized dispatch is
+[run48042793993](https://github.com/SupplementScout/supplementscout/actions/runs/48042793993),
+on main55fca543. Fit House, Gladiator,10Reps and control recovery jobs were
+SKIPPED. Current feed: HTTP200,4394 rows,92.8571% of unchanged baseline4732;
+Last-Modified8December10:05:37UTC. Source health85% and common SQL validation
+PASS. Classification proposed118 confirmations and68 price updates, with33
+quarantined rows:16 missing,6 canonical conflicts,2 hard-price anomalies,
+8 shipping drift and1 source-identity drift.
+
+Registration then rejected the package with `RSBI_GUARDRAIL_EXCEEDED`:
+`H&B delivery and hard-price guards require owner review`. Independent native
+READ ONLY confirms the unchanged registration guard requires a price change
+strictly below25%. Exactly28 proposed rows violate this preserved limit; none
+of those28 changes shipping or breaches GBP20. The common two-capture rule
+accepts changes below50%/GBP20, so these rows pass common validation but fail
+H&B's stricter existing registration boundary. Example: offer4504, Optimum
+Nutrition Creatine317g, GBP16.50 -> GBP22.00 (+33.33%). This is a price-policy
+qualification mismatch, not source degradation, SQL85% rejection or a276 ledger
+mismatch. No guard was weakened and no second dispatch was performed.
+
+Parent approval, approver and executor were NOT RUN. Workflow DB postflight and
+idempotency were SKIPPED. Independent repeatable-read DB postflight confirms
+every product, variant, mapping, offer and retailer is unchanged, no active
+control remains, and history stays71476 rows. Recovered fresh commercial offers:
+ZERO. Fresh candidates remain1998/3676 (54.35%), products with current prices729,
+products with multiple retailer storefronts172, exact variants with multiple
+retailers304. H&B remains0 fresh offers. No partial business-data writes.
+
+Existing Review Queue publication PASS:33 new cards,32 superseded,76 resolved
+by source, one publication seal,283 queue/control writes and ZERO catalogue
+writes. Do not confuse these publication writes with approved offer apply;
+the28 native price-limit rows were not added to the33-row quarantine count.
+
+Natural8December events for the target shared/Discount/KIOR workflows are still
+absent at the final readback. This remains an upstream schedule-delivery issue;
+this manual failure does not close it.10Reps remains the separate external403.
+
+Smallest next correction: apply the existing stricter H&B25% price bound in
+the existing partial qualification before registration, quarantine those28 rows
+and leave other eligible rows on the same pipeline. Do not raise the SQL price
+limit or create another executor. This correction and another production run
+were not performed; the one-run authorization is consumed. Recovery remains
+BLOCKED; do not label it MANUAL PRODUCTION RECOVERY VERIFIED.
+
+Durable sanitized evidence, exact violation rows, before/after coverage and
+14-profile contract/live distinctions:
+[production outcome](evidence/HB-RECOVERY-BLOCK-2026-12-08.json).

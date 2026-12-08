@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "kind": "holland-barrett-source-reliability-release-closeout",
+  "recorded_at": "2026-12-08T10:55:02.295Z",
+  "status": "DEPLOYMENT_VERIFIED_RECOVERY_BLOCKED",
+  "release": {
+    "pr": 603,
+    "url": "https://github.com/SupplementScout/supplementscout/pull/603",
+    "reviewed_head": "36ca2fd69a34bf5185d0ec4b34463c943bf238fb",
+    "squash": "55fca543878e227ae85a71e02b6f3f1e5ce67484",
+    "approved_tree_equals_squash": true,
+    "deployment": {
+      "id": "dpl_756p37MgnFLuvHgiPf2tTHvKJSKd",
+      "name": "supplementscout",
+      "readyState": "READY",
+      "target": "production",
+      "url": "supplementscout-owyl0a860-supplement-scout.vercel.app",
+      "alias": [
+        "www.supplementscout.co.uk",
+        "supplementscout.vercel.app",
+        "supplementscout.co.uk"
+      ],
+      "createdAt": 1796726291042,
+      "buildingAt": 1796726292139,
+      "ready": 1796726322288,
+      "sha": "55fca543878e227ae85a71e02b6f3f1e5ce67484",
+      "projectId": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c"
+    },
+    "production_ready_at": "2026-12-08T10:38:42.288Z",
+    "main_checks": [
+      {
+        "name": "refresh-review-queue",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48042793993/job/147397632150"
+      },
+      {
+        "name": "expired-control-plan-recovery",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48042793993/job/147396266742"
+      },
+      {
+        "name": "gladiator-nutrition-offer-refresh",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48042793993/job/147396258427"
+      },
+      {
+        "name": "fit-house-offer-refresh",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48042793993/job/147396252837"
+      },
+      {
+        "name": "ten-reps-offer-refresh",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48042793993/job/147396179436"
+      },
+      {
+        "name": "holland-barrett-offer-refresh",
+        "conclusion": "failure",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48042793993/job/147396177807"
+      },
+      {
+        "name": "integration",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48041733773/job/147392507574"
+      },
+      {
+        "name": "verify-project-control",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48041733963/job/147392505481"
+      },
+      {
+        "name": "verify-baseline",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48041733808/job/147392505427"
+      },
+      {
+        "name": "full",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48041733773/job/147392505420"
+      }
+    ]
+  },
+  "migration": {
+    "identifier": "20261208090000_allow_holland_barrett_partial_source_refresh",
+    "sha256": "787f147c7bacfbcfc0ca6aed69b7d5771dffdd88d958d7f856028a01f7d0b9c9",
+    "pre_count": 275,
+    "post_count": 276,
+    "pre_fingerprint": "4e8510bd1bb6b710a7e2ecfb3f14a8aa128b3614ea8fb4a2b315bb6abb8d9435",
+    "post_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67",
+    "pending_production": 0,
+    "policy_fingerprint": "fb28e4c4f053031d27aca2ac98a377f5c2c3dafea66b20fde8589854d65545d5",
+    "old275_binding_accepted_and_actual276_reported": true,
+    "native_functions": [
+      {
+        "signature": "retailer_catalogue_assert_migration_ledger(jsonb,text)",
+        "body_sha256": "582b704c5d428425ce98b4491485ce23342537a11634c5ab752bc97f6837e627",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "prosecdef": true,
+        "provolatile": "s",
+        "proconfig": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_catalogue_production_approve_fixture_internal(jsonb)",
+        "body_sha256": "644cd7ad0103f31551ecbf066716c8d86dc462acae886f223bd87d30ac7ac96f",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "prosecdef": true,
+        "provolatile": "v",
+        "proconfig": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_approve_batch_unreviewed_internal(jsonb)",
+        "body_sha256": "ff414f7c342270b06d456a10f2bbe729998c266d35e7e92d72a616715831c84e",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_approver=X/postgres}",
+        "prosecdef": true,
+        "provolatile": "v",
+        "proconfig": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_catalogue_assert_migration_ledger_for_child(jsonb,text,uuid)",
+        "body_sha256": "ceddb89f6a4be31121f9c0cca078724e25dfa2eeac3c361346277235c8151588",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "prosecdef": true,
+        "provolatile": "s",
+        "proconfig": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      },
+      {
+        "signature": "retailer_offer_sync_validate_batch_read_only_unreviewed_interna(jsonb,jsonb)",
+        "body_sha256": "9fb621ce97671d38521717f360786b7ee4eb30af04bc34b01c7a70ef11ae0e63",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "prosecdef": true,
+        "provolatile": "s",
+        "proconfig": [
+          "search_path=pg_catalog, public, pg_temp"
+        ]
+      }
+    ],
+    "unchanged_acl_owner_security": true,
+    "staging_count": 120,
+    "staging_pending_count": 3,
+    "receipt": "HB-PRODUCTION-276-CLOSEOUT-2026-12-08.json"
+  },
+  "tests": {
+    "quick_pass": 1641,
+    "full_pass": 4670,
+    "existing_archive_skips": 3,
+    "focused_pass": 113,
+    "isolated_common_hb_sql_pass": 3,
+    "existing_mixed_gladiator_suites_pass": 7,
+    "test_inventory": 377,
+    "safe_files": 313,
+    "integration_files": 60,
+    "artifact_files": 4,
+    "quick_files": 73,
+    "typescript": "PASS",
+    "eslint": "PASS",
+    "build": "PASS",
+    "guardian": "PASS",
+    "gitguardian_pr": "PASS"
+  },
+  "workflow": {
+    "id": 48042793993,
+    "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48042793993",
+    "sha": "55fca543878e227ae85a71e02b6f3f1e5ce67484",
+    "event": "workflow_dispatch",
+    "started_at": "2026-12-08T10:44:30Z",
+    "conclusion": "failure",
+    "dispatch_count": 1,
+    "inputs": {
+      "retailer": "holland-barrett",
+      "operation": "apply",
+      "confirmations_only": false,
+      "validation_context": "workflow_dispatch"
+    },
+    "jobs": [
+      {
+        "name": "holland-barrett-offer-refresh",
+        "conclusion": "failure",
+        "started_at": "2026-12-08T10:44:35Z",
+        "completed_at": "2026-12-08T10:47:03Z"
+      },
+      {
+        "name": "ten-reps-offer-refresh",
+        "conclusion": "skipped",
+        "started_at": "2026-12-08T10:44:32Z",
+        "completed_at": "2026-12-08T10:44:31Z"
+      },
+      {
+        "name": "fit-house-offer-refresh",
+        "conclusion": "skipped",
+        "started_at": "2026-12-08T10:44:40Z",
+        "completed_at": "2026-12-08T10:44:31Z"
+      },
+      {
+        "name": "gladiator-nutrition-offer-refresh",
+        "conclusion": "skipped",
+        "started_at": "2026-12-08T10:44:40Z",
+        "completed_at": "2026-12-08T10:44:31Z"
+      },
+      {
+        "name": "expired-control-plan-recovery",
+        "conclusion": "skipped",
+        "started_at": "2026-12-08T10:44:41Z",
+        "completed_at": "2026-12-08T10:44:31Z"
+      },
+      {
+        "name": "refresh-review-queue",
+        "conclusion": "success",
+        "started_at": "2026-12-08T10:47:06Z",
+        "completed_at": "2026-12-08T10:47:55Z"
+      }
+    ],
+    "stages": {
+      "source_fetch": "PASS",
+      "source_health": "PASS",
+      "classification": "PASS_WITH_REVIEW",
+      "sql_validation": "PASS_10_BATCHES",
+      "registration": "BLOCK_RSBI_GUARDRAIL_EXCEEDED",
+      "parent_approval": "NOT_RUN",
+      "approval": "NOT_RUN",
+      "apply": "NOT_RUN",
+      "workflow_db_postflight": "SKIPPED",
+      "independent_read_only_db_postflight": "PASS_UNCHANGED",
+      "workflow_idempotency": "SKIPPED_NO_APPLY",
+      "review_queue": "PASS"
+    },
+    "error": "{\"code\": \"RSBI_GUARDRAIL_EXCEEDED\", \"detail\": {}, \"summary\": \"H&B delivery and hard-price guards require owner review\", \"severity\": \"CRITICAL\"}",
+    "business_writes": 0,
+    "control_registration_writes": 0
+  },
+  "source": {
+    "captured_at": "2026-12-08T10:46:22.778Z",
+    "http_status": 200,
+    "http_last_modified": "2026-12-08T10:05:37.000Z",
+    "record_count": 4394,
+    "baseline": 4732,
+    "ratio": 0.9285714285714286,
+    "minimum_ratio": 0.85,
+    "semantic_fingerprint": "c7205919e1030700a15a2273f8b42c781d54485b70250b5e13545da55b7360ad",
+    "raw_fingerprint": "418e095c91c8d90118f1ea03a68a6301f6f9f4349c0a05a2542b05c59368a0f4",
+    "snapshot_file_sha256": "cde49ed3f60cbd3b2d25004b40c62814f9d827c6c0d1e3f11aa39f7cad51d2b9"
+  },
+  "classification": {
+    "planned": 186,
+    "actions": {
+      "VERIFY_NO_CHANGE": 118,
+      "UPDATE_PRICE": 68
+    },
+    "quarantined_count": 33,
+    "quarantine_reasons": {
+      "SOURCE_VARIANT_MISSING": 16,
+      "CANONICAL_IDENTITY_CONFLICT": 6,
+      "HARD_PRICE_ANOMALY": 2,
+      "SHIPPING_POLICY_DRIFT": 8,
+      "SOURCE_IDENTITY_DRIFT": 1
+    },
+    "additional_native_price_guard_violations": 28,
+    "existing_registration_guard_sha256": "b388ed2f7f4f7302ccd0655c96c410af6d3770b0950ba73ecf2eb439d6fde6e7",
+    "existing_relative_limit": "strictly less than25percent",
+    "all28_violations_are_relative_price_only": true,
+    "violations": [
+      {
+        "offer_id": "4503",
+        "external_variant_id": "043116",
+        "name": "Applied Nutrition Carb X Powder 1.2kg (48 Servings) - Unflavoured",
+        "old_price": "27",
+        "new_price": "20.25",
+        "delta_pence": "675",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4504",
+        "external_variant_id": "061869",
+        "name": "Optimum Nutrition Micronised Creatine Monohydrate 317g",
+        "old_price": "16.5",
+        "new_price": "22.00",
+        "delta_pence": "550",
+        "relative_percent": 33.333333333333336,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4519",
+        "external_variant_id": "077579",
+        "name": "Applied Nutrition Creatine Gummies Blue Raspberry 400g",
+        "old_price": "20",
+        "new_price": "15.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4520",
+        "external_variant_id": "084918",
+        "name": "Applied Nutrition Creatine Gummies Cola 400g",
+        "old_price": "20",
+        "new_price": "15.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4539",
+        "external_variant_id": "077580",
+        "name": "Applied Nutrition Creatine Gummies Millions¬Æ Blackcurrant 400g",
+        "old_price": "20",
+        "new_price": "15.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4616",
+        "external_variant_id": "078321",
+        "name": "Marine Collagen Strawberry Lemonade 10 Sachets",
+        "old_price": "20",
+        "new_price": "15.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4617",
+        "external_variant_id": "078322",
+        "name": "Marine Collagen Cherry & Apple 10 Sachets",
+        "old_price": "20",
+        "new_price": "15.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4618",
+        "external_variant_id": "078323",
+        "name": "Marine Collagen Strawberry Raspberry 10 Sachets",
+        "old_price": "20",
+        "new_price": "15.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4619",
+        "external_variant_id": "078324",
+        "name": "Applied Nutrition Marine Collagen 10 Sachets",
+        "old_price": "20",
+        "new_price": "15.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4620",
+        "external_variant_id": "079861",
+        "name": "Applied Nutrition TRT Testosterone Support Powder Orange 300g",
+        "old_price": "20",
+        "new_price": "25.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4621",
+        "external_variant_id": "079863",
+        "name": "Applied Nutrition Sleep Support Powder Mixed Berry 300g",
+        "old_price": "20",
+        "new_price": "25.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4622",
+        "external_variant_id": "079865",
+        "name": "Applied Nutrition Joint Complex Support Powder Mango Crush 300g",
+        "old_price": "20",
+        "new_price": "25.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4623",
+        "external_variant_id": "079867",
+        "name": "Applied Nutrition Organ Shield Support Powder Peach 300g",
+        "old_price": "20",
+        "new_price": "25.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4628",
+        "external_variant_id": "079325",
+        "name": "Applied Nutrition ABE Pre Workout Shot Cherry Cola 60ml",
+        "old_price": "2",
+        "new_price": "1.50",
+        "delta_pence": "50",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4632",
+        "external_variant_id": "072041",
+        "name": "Myprotein Impact Creatine Monohydrate 150g",
+        "old_price": "12",
+        "new_price": "9.00",
+        "delta_pence": "300",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4633",
+        "external_variant_id": "078579",
+        "name": "Myprotein Creatine Monohydrate Vimto 153g",
+        "old_price": "14",
+        "new_price": "10.50",
+        "delta_pence": "350",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4636",
+        "external_variant_id": "079862",
+        "name": "Applied Nutrition TRT Testosterone Support Powder Lemon & Lime 300g",
+        "old_price": "20",
+        "new_price": "25.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4637",
+        "external_variant_id": "079864",
+        "name": "Applied Nutrition Sleep Support Powder Black Grape 300g",
+        "old_price": "20",
+        "new_price": "25.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4638",
+        "external_variant_id": "079866",
+        "name": "Applied Nutrition Joint Complex Support Powder Orange Burst 300g",
+        "old_price": "20",
+        "new_price": "25.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4639",
+        "external_variant_id": "079868",
+        "name": "Applied Nutrition Organ Shield Support Powder Raspberry 300g",
+        "old_price": "20",
+        "new_price": "25.00",
+        "delta_pence": "500",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4643",
+        "external_variant_id": "079326",
+        "name": "Applied Nutrition ABE Pre Workout Shot Energy 60ml",
+        "old_price": "2",
+        "new_price": "1.50",
+        "delta_pence": "50",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4645",
+        "external_variant_id": "079872",
+        "name": "Applied Nutrition Clear Protein Isolate Millions Pineapple 150g",
+        "old_price": "6.4",
+        "new_price": "8.00",
+        "delta_pence": "160",
+        "relative_percent": 25,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4671",
+        "external_variant_id": "061748",
+        "name": "New Nordic Irish Sea Moss 30 Tablets",
+        "old_price": "16.47",
+        "new_price": "9.88",
+        "delta_pence": "659",
+        "relative_percent": 40.012143290831816,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4673",
+        "external_variant_id": "066203",
+        "name": "New Nordic Magic Magnesium Glycinate 600mg 60 Tablets",
+        "old_price": "15.44",
+        "new_price": "20.59",
+        "delta_pence": "515",
+        "relative_percent": 33.354922279792746,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4674",
+        "external_variant_id": "066204",
+        "name": "New Nordic Magic Magnesium Malate 800mg 60 Tablets",
+        "old_price": "15.44",
+        "new_price": "20.59",
+        "delta_pence": "515",
+        "relative_percent": 33.354922279792746,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4676",
+        "external_variant_id": "069956",
+        "name": "New Nordic Magic Magnesium Taurate 875mg 60 Tablets",
+        "old_price": "14.99",
+        "new_price": "19.99",
+        "delta_pence": "500",
+        "relative_percent": 33.3555703802535,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4684",
+        "external_variant_id": "086668",
+        "name": "New Nordic Longevity Life Energy Multivitamin 30 Tablets",
+        "old_price": "19.99",
+        "new_price": "13.39",
+        "delta_pence": "660",
+        "relative_percent": 33.01650825412706,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      },
+      {
+        "offer_id": "4687",
+        "external_variant_id": "011883",
+        "name": "Vitabiotics Perfectil Plus Hair 60 Tablets",
+        "old_price": "14.61",
+        "new_price": "19.49",
+        "delta_pence": "488",
+        "relative_percent": 33.40177960301163,
+        "reasons": [
+          "relative_change_at_least25percent"
+        ]
+      }
+    ]
+  },
+  "review_queue": {
+    "schema_version": 1,
+    "kind": "automation-review-queue-reconciliation-apply",
+    "result": "PASS",
+    "source_run_id": "48042793993",
+    "source_commit_sha": "55fca543878e227ae85a71e02b6f3f1e5ce67484",
+    "source_contract_sha256": "937e8eb2a463c8bb79f37677a233605f8efdb9f9d283f3a9d93bff0ccd31b05a",
+    "review_scope_fingerprint": "53c3186d6a23976c602c908934804a8edf8d9060019528da3fa23b1b95bf52eb",
+    "publication_mode": "AUTOMATIC",
+    "publication_status": "APPLIED",
+    "request_hash": "e06cd67397efc3cf53ef7329c53209a9220f4c3afb21297d33e57662a182d0ce",
+    "idempotency_key": "6711f182aafc806e02903dc624d1c2a93b9354d83c929f4698eb719bfddf353f",
+    "operation_count": 141,
+    "created_count": 33,
+    "refreshed_count": 0,
+    "superseded_count": 32,
+    "resolved_by_source_count": 76,
+    "expired_count": 0,
+    "expired_execution_request_count": 0,
+    "catalogue_writes": 0,
+    "database_writes": 283,
+    "already_applied": false,
+    "publication_seal_count": 1
+  },
+  "artifacts": [
+    {
+      "id": 16159042332,
+      "name": "holland-barrett-offer-refresh-48042793993-1",
+      "digest": "sha256:d111a7e86ae9f797f7f7598252ac0b06fb3411571ade4415d8d6db6962d2909d",
+      "size": 2430696
+    },
+    {
+      "id": 16157684668,
+      "name": "shared-retailer-automation-review-queue-refresh-48042793993-1",
+      "digest": "sha256:43f98fe08c3dc938dc02895aa17a345f6e9d92dd1372c3dceb0da616eb19fc66",
+      "size": 20946
+    }
+  ],
+  "business_readback": {
+    "before_at": "2026-12-08T10:43:44.985Z",
+    "after_at": "2026-12-08T10:47:57.525Z",
+    "catalogue_counts_before": {
+      "products": "1494",
+      "product_variants": "4228",
+      "retailer_products": "4665",
+      "offers": "4665",
+      "price_history": "71476"
+    },
+    "catalogue_counts_after": {
+      "products": "1494",
+      "product_variants": "4228",
+      "retailer_products": "4665",
+      "offers": "4665",
+      "price_history": "71476"
+    },
+    "all_products_variants_mappings_offers_retailers_unchanged": true,
+    "active_controls": [],
+    "before": {
+      "commercial_candidates": 3676,
+      "fresh_commercial": 1998,
+      "fresh_percent": 54.352557127312295,
+      "products_with_fresh_prices": 729,
+      "products_with_multiple_retailers": 172,
+      "exact_variants_with_multiple_retailers": 304,
+      "holland_barrett": {
+        "id": "16",
+        "name": "Holland & Barrett",
+        "offers": 219,
+        "freshCommercial": 0,
+        "freshAll": 0
+      },
+      "categories": [
+        {
+          "category": "whey protein",
+          "candidates": 748,
+          "fresh": 368,
+          "products": 46,
+          "multi": 23
+        },
+        {
+          "category": "creatine",
+          "candidates": 196,
+          "fresh": 89,
+          "products": 43,
+          "multi": 13
+        },
+        {
+          "category": "pre-workout",
+          "candidates": 671,
+          "fresh": 409,
+          "products": 93,
+          "multi": 27
+        },
+        {
+          "category": "protein bars",
+          "candidates": 150,
+          "fresh": 90,
+          "products": 23,
+          "multi": 9
+        },
+        {
+          "category": "mass gainer",
+          "candidates": 98,
+          "fresh": 64,
+          "products": 9,
+          "multi": 6
+        }
+      ]
+    },
+    "after": {
+      "commercial_candidates": 3676,
+      "fresh_commercial": 1998,
+      "fresh_percent": 54.352557127312295,
+      "products_with_fresh_prices": 729,
+      "products_with_multiple_retailers": 172,
+      "exact_variants_with_multiple_retailers": 304,
+      "holland_barrett": {
+        "id": "16",
+        "name": "Holland & Barrett",
+        "offers": 219,
+        "freshCommercial": 0,
+        "freshAll": 0
+      },
+      "categories": [
+        {
+          "category": "whey protein",
+          "candidates": 748,
+          "fresh": 368,
+          "products": 46,
+          "multi": 23
+        },
+        {
+          "category": "creatine",
+          "candidates": 196,
+          "fresh": 89,
+          "products": 43,
+          "multi": 13
+        },
+        {
+          "category": "pre-workout",
+          "candidates": 671,
+          "fresh": 409,
+          "products": 93,
+          "multi": 27
+        },
+        {
+          "category": "protein bars",
+          "candidates": 150,
+          "fresh": 90,
+          "products": 23,
+          "multi": 9
+        },
+        {
+          "category": "mass gainer",
+          "candidates": 98,
+          "fresh": 64,
+          "products": 9,
+          "multi": 6
+        }
+      ]
+    },
+    "recovered_fresh_commercial_offers": 0
+  },
+  "compatibility": [
+    {
+      "id": 1,
+      "name": "GYM HIGH",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 3,
+      "name": "Whey Okay",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 4,
+      "name": "Discount Supplements",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 5,
+      "name": "Dolphin Fitness",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 7,
+      "name": "Simply Supplements",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 8,
+      "name": "KIOR Health",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 9,
+      "name": "Fit House",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 10,
+      "name": "Jon's Supplements",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 11,
+      "name": "6 Pack Supplements",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 12,
+      "name": "eBay UK",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 13,
+      "name": "Predators Gear",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 14,
+      "name": "10 Reps",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 15,
+      "name": "Gladiator Nutrition",
+      "contract": "PASS",
+      "production_probe": "NOT_RUN",
+      "policy": "UNCHANGED"
+    },
+    {
+      "id": 16,
+      "name": "Holland & Barrett",
+      "contract": "PASS",
+      "production_probe": "BLOCKED_BY_EXISTING_PRICE_REGISTRATION_GUARD",
+      "policy": "H&B_ONLY85_PERCENT_BASELINE4732"
+    }
+  ],
+  "natural_8_december": {
+    "observed_at": "2026-12-08T10:53:41.333Z",
+    "workflows": [
+      {
+        "path": "fit-house-offer-refresh.yml",
+        "natural_runs_8_december": [],
+        "latest_scheduled": {
+          "id": 47928255004,
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "schedule",
+          "sha": "716eb8a52ee3e0c968bc2db5c88d8e4f46b6ec10",
+          "created_at": "2026-12-07T21:55:05Z",
+          "url": "https://github.com/SupplementScout/supplementscout/actions/runs/47928255004"
+        }
+      },
+      {
+        "path": "creatine-offer-refresh.yml",
+        "natural_runs_8_december": [],
+        "latest_scheduled": {
+          "id": 47909168301,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "sha": "716eb8a52ee3e0c968bc2db5c88d8e4f46b6ec10",
+          "created_at": "2026-12-07T20:15:04Z",
+          "url": "https://github.com/SupplementScout/supplementscout/actions/runs/47909168301"
+        }
+      },
+      {
+        "path": "kior-offer-refresh.yml",
+        "natural_runs_8_december": [],
+        "latest_scheduled": {
+          "id": 47917452664,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "sha": "716eb8a52ee3e0c968bc2db5c88d8e4f46b6ec10",
+          "created_at": "2026-12-07T20:58:08Z",
+          "url": "https://github.com/SupplementScout/supplementscout/actions/runs/47917452664"
+        }
+      }
+    ],
+    "scheduler_issue": "OPEN_NO_TARGET_EVENTS_OBSERVED"
+  },
+  "next_action": "Preserve the native H&B25percent price limit. Align existing partial classification with that stricter bound so these28 rows are quarantined before registration; use the same pipeline for remaining eligible rows. No implementation or rerun performed. Another production run needs separate authorization.",
+  "out_of_scope_preserved": [
+    "PR602",
+    "Fit House and Gladiator completed repairs",
+    "all other retailer policies",
+    "cron and Scheduler",
+    "Phase A",
+    "10 Reps external403",
+    "SEO/content",
+    "nutrition/catalogue identity"
+  ],
+  "openseo_credits_used": 0
+}
