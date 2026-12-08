@@ -1,5 +1,24 @@
 # SupplementScout SEO Execution Plan
 
+**8 December 2026 Sprint08 — owner-approved two-page change CODE COMPLETE:**
+One bounded implementation changes existing `/protein-bars` metadata/SSR buying
+copy and adds a non-prefetching link to its existing delivered-total sort.
+Its H1, default ranking, exact variant links, calculations and lifecycle remain
+unchanged. `/whey-protein` changes only meta description; OG/Twitter, schema,
+title, H1 and the complete rendered body stay unchanged. Local focused29 and
+independent scope review PASS; retained-data render parity confirms identical
+2-to-2 read shapes and all cards/variant links. Quick1644/full4673 PASS, zero
+failures/three existing skips; TypeScript/ESLint/build/Guardian PASS. All63
+clientJS/CSS chunks are byte-identical, and local1440/768/390/320 layouts pass.
+PR CI/release/live readback remain pending. Owner-approved normal PR/squash/Production,
+not new pages, pricing/nutrition/data/retailer changes or paid research.
+SEO20 stays frozen/binding; Experiment01 and its six URLs stay protected through
+29December. Sixteen guides and the existing25-topic backlog, including gummies
+HOLD, remain unchanged. Migration276 and paused Phase A remain unchanged.
+Use the existing measurement mechanism; record actual T0 after release and
+separate7/28-full-day UK outcomes, with recrawl and attribution limits.
+Evidence: [Sprint08 rollout](rollouts/organic-growth-sprint08-2026-12-08.md).
+
 **7 December 2026 PR601 — owner-approved publication LIVE VERIFIED:**
 Approved ce606dbcf17341b6f189c40b3883f8baf0137331 was normally squash merged as
 cea7e6a82f2201bf00172d76b13123b6ff0bd9f7, with identical tree

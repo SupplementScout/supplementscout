@@ -539,8 +539,14 @@ test("live-verified metadata is canonical and stable across live coverage", asyn
   assert.equal(readyMetadata.title, "Compare Whey Protein Prices UK");
   assert.equal(
     readyMetadata.description,
-    "Compare current Whey Protein prices from UK supplement retailers, including known delivery, retailer coverage and verified value metrics.",
+    "Compare UK whey protein prices including known delivery. Check exact packs and flavours, with cost per kg and per 25g protein where verified.",
   );
+  const unchangedDescription = "Compare current Whey Protein prices from UK supplement retailers, including known delivery, retailer coverage and verified value metrics.";
+  assert.equal(readyMetadata.openGraph.title, "Compare Whey Protein Prices UK | SupplementScout");
+  assert.equal(readyMetadata.openGraph.description, unchangedDescription);
+  assert.equal(readyMetadata.twitter.title, readyMetadata.openGraph.title);
+  assert.equal(readyMetadata.twitter.description, unchangedDescription);
+  assert.equal(readyPage.page.buildWheyStructuredData(readyResult.rows)["@graph"][0].description, unchangedDescription);
   assert.equal(readyMetadata.alternates.canonical, "/whey-protein");
   assert.deepEqual(readyMetadata.robots, { index: true, follow: true });
 

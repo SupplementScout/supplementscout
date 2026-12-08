@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "status": "CODE_COMPLETE_RELEASE_PENDING",
+  "base": "83b5cc53d11560e95f07fef94dcd2cf88e86e910",
+  "scope": [
+    "/protein-bars",
+    "/whey-protein"
+  ],
+  "render_parity": {
+    "at": "2026-12-08T16:10:06.169Z",
+    "base": "83b5cc53d11560e95f07fef94dcd2cf88e86e910",
+    "snapshot_at": "2026-12-08T15:27:02.846Z",
+    "clock": "frozen at retained read-only snapshot; observations unchanged",
+    "transport": "existing benchmark-public-render.js; isolated local OR transport understands current category.eq term; no network/DB credentials",
+    "results": [
+      {
+        "route": "protein-bars",
+        "result": "PASS",
+        "cold_query_count_before": 2,
+        "cold_query_count_after": 2,
+        "query_shapes_identical": true,
+        "client_boundary_props_identical": true,
+        "articles_identical": 11,
+        "exact_product_links_identical": 31,
+        "warm_median_before_ms": 12.65310000000045,
+        "warm_median_after_ms": 13.19419999999991,
+        "html_before_bytes": 34931,
+        "html_after_bytes": 35848,
+        "metadata_before": {
+          "title": "Compare Protein Bar Prices UK",
+          "description": "Compare current Protein Bar prices from UK supplement retailers using exact pack counts, recently checked offers and known delivery costs.",
+          "robots": {
+            "index": true,
+            "follow": true
+          },
+          "alternates": {
+            "canonical": "/protein-bars"
+          },
+          "openGraph": {
+            "title": "Compare Protein Bar Prices UK | SupplementScout",
+            "description": "Compare current Protein Bar prices from UK supplement retailers using exact pack counts, recently checked offers and known delivery costs.",
+            "url": "/protein-bars",
+            "type": "website"
+          },
+          "twitter": {
+            "card": "summary",
+            "title": "Compare Protein Bar Prices UK | SupplementScout",
+            "description": "Compare current Protein Bar prices from UK supplement retailers using exact pack counts, recently checked offers and known delivery costs."
+          }
+        },
+        "metadata_after": {
+          "title": "Cheap Protein Bars UK: Compare Pack Prices",
+          "description": "Compare cheap protein bars from tracked UK retailers. Check exact singles and multipacks, recorded delivery costs, stock and when each offer was checked.",
+          "robots": {
+            "index": true,
+            "follow": true
+          },
+          "alternates": {
+            "canonical": "/protein-bars"
+          },
+          "openGraph": {
+            "title": "Cheap Protein Bars UK: Compare Pack Prices | SupplementScout",
+            "description": "Compare cheap protein bars from tracked UK retailers. Check exact singles and multipacks, recorded delivery costs, stock and when each offer was checked.",
+            "url": "/protein-bars",
+            "type": "website"
+          },
+          "twitter": {
+            "card": "summary",
+            "title": "Cheap Protein Bars UK: Compare Pack Prices | SupplementScout",
+            "description": "Compare cheap protein bars from tracked UK retailers. Check exact singles and multipacks, recorded delivery costs, stock and when each offer was checked."
+          }
+        }
+      },
+      {
+        "route": "whey-protein",
+        "result": "PASS",
+        "cold_query_count_before": 2,
+        "cold_query_count_after": 2,
+        "query_shapes_identical": true,
+        "client_boundary_props_identical": true,
+        "articles_identical": 107,
+        "exact_product_links_identical": 315,
+        "whey_entire_body_identical": true,
+        "warm_median_before_ms": 13.968300000000454,
+        "warm_median_after_ms": 13.109799999999723,
+        "html_before_bytes": 253297,
+        "html_after_bytes": 253297,
+        "metadata_before": {
+          "title": "Compare Whey Protein Prices UK",
+          "description": "Compare current Whey Protein prices from UK supplement retailers, including known delivery, retailer coverage and verified value metrics.",
+          "robots": {
+            "index": true,
+            "follow": true
+          },
+          "alternates": {
+            "canonical": "/whey-protein"
+          },
+          "openGraph": {
+            "title": "Compare Whey Protein Prices UK | SupplementScout",
+            "description": "Compare current Whey Protein prices from UK supplement retailers, including known delivery, retailer coverage and verified value metrics.",
+            "url": "/whey-protein",
+            "type": "website"
+          },
+          "twitter": {
+            "card": "summary",
+            "title": "Compare Whey Protein Prices UK | SupplementScout",
+            "description": "Compare current Whey Protein prices from UK supplement retailers, including known delivery, retailer coverage and verified value metrics."
+          }
+        },
+        "metadata_after": {
+          "title": "Compare Whey Protein Prices UK",
+          "description": "Compare UK whey protein prices including known delivery. Check exact packs and flavours, with cost per kg and per 25g protein where verified.",
+          "robots": {
+            "index": true,
+            "follow": true
+          },
+          "alternates": {
+            "canonical": "/whey-protein"
+          },
+          "openGraph": {
+            "title": "Compare Whey Protein Prices UK | SupplementScout",
+            "description": "Compare current Whey Protein prices from UK supplement retailers, including known delivery, retailer coverage and verified value metrics.",
+            "url": "/whey-protein",
+            "type": "website"
+          },
+          "twitter": {
+            "card": "summary",
+            "title": "Compare Whey Protein Prices UK | SupplementScout",
+            "description": "Compare current Whey Protein prices from UK supplement retailers, including known delivery, retailer coverage and verified value metrics."
+          }
+        }
+      }
+    ],
+    "production_writes": 0
+  },
+  "focused_pass": 29,
+  "measurement": {
+    "source": "existing free GSC readers and existing GA4/outbound reports",
+    "baseline": [
+      {
+        "page": "/protein-bars",
+        "periods": [
+          {
+            "days": 7,
+            "start": "2026-11-29",
+            "end": "2026-12-05",
+            "impressions": 14,
+            "clicks": 0,
+            "ctr": 0,
+            "position": 52.142857142857146
+          },
+          {
+            "days": 28,
+            "start": "2026-11-08",
+            "end": "2026-12-05",
+            "impressions": 39,
+            "clicks": 0,
+            "ctr": 0,
+            "position": 24.587179487179487
+          }
+        ]
+      },
+      {
+        "page": "/whey-protein",
+        "periods": [
+          {
+            "days": 7,
+            "start": "2026-11-29",
+            "end": "2026-12-05",
+            "impressions": 33,
+            "clicks": 0,
+            "ctr": 0,
+            "position": 30.2969696969697
+          },
+          {
+            "days": 28,
+            "start": "2026-11-08",
+            "end": "2026-12-05",
+            "impressions": 177,
+            "clicks": 1,
+            "ctr": 0.005649717514124294,
+            "position": 29.84011299435027
+          }
+        ]
+      }
+    ],
+    "publication_t0": null,
+    "seven_day_window": [
+      "2026-12-09",
+      "2026-12-15"
+    ],
+    "twenty_eight_day_window": [
+      "2026-12-09",
+      "2027-01-05"
+    ],
+    "earliest_collection": [
+      "2026-12-19",
+      "2027-01-09"
+    ],
+    "require_final_data": true,
+    "require_recrawl_after_t0": true,
+    "ga4_page_attribution": "UNKNOWN_EXISTING_WEEKLY_REPORT_IS_SITEWIDE_WITHOUT_LANDING_DIMENSIONS",
+    "affiliate_revenue": "UNKNOWN_NOT_INFERRED_FROM_URLS",
+    "existing_ga4_report": {
+      "run": 47930331564,
+      "period": [
+        "2026-11-30",
+        "2026-12-06"
+      ],
+      "sitewide_organic_sessions": 58,
+      "sitewide_organic_retailer_clicks": 0,
+      "not_attributed_to_these_pages": true
+    }
+  },
+  "release": null,
+  "new_openseo_credits": 0,
+  "tests": {
+    "focused": 29,
+    "quick_pass": 1644,
+    "full_pass": 4673,
+    "fail": 0,
+    "existing_archive_skips": 3,
+    "typescript": "PASS",
+    "eslint": "PASS_0_ERRORS_5_EXISTING_WARNINGS",
+    "build": "PASS",
+    "project_guardian": "PASS",
+    "test_inventory": 377,
+    "independent_local_review": "PASS"
+  },
+  "client_assets": {
+    "identical": true,
+    "files": 63,
+    "bytes_before": 1059885,
+    "bytes_after": 1059885
+  },
+  "local_layout": {
+    "result": "PASS",
+    "viewports": [
+      {
+        "route": "protein-bars",
+        "width": 1440,
+        "scroll_width": 1425
+      },
+      {
+        "route": "protein-bars",
+        "width": 768,
+        "scroll_width": 753
+      },
+      {
+        "route": "protein-bars",
+        "width": 390,
+        "scroll_width": 390
+      },
+      {
+        "route": "protein-bars",
+        "width": 320,
+        "scroll_width": 320
+      },
+      {
+        "route": "whey-protein",
+        "width": 1440,
+        "scroll_width": 1425
+      },
+      {
+        "route": "whey-protein",
+        "width": 768,
+        "scroll_width": 753
+      },
+      {
+        "route": "whey-protein",
+        "width": 390,
+        "scroll_width": 390
+      },
+      {
+        "route": "whey-protein",
+        "width": 320,
+        "scroll_width": 320
+      }
+    ],
+    "runtime_exceptions": 0,
+    "scope": "actual SSR and production CSS; hydrated behavior checked after deployment"
+  },
+  "production_business_data_writes": 0
+}

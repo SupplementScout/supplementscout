@@ -56,7 +56,7 @@ export async function generateMetadata({ searchParams }: PageProps = {}): Promis
 
   return {
     title: "Compare Whey Protein Prices UK",
-    description,
+    description: "Compare UK whey protein prices including known delivery. Check exact packs and flavours, with cost per kg and per 25g protein where verified.",
     robots: getLifecycleRobots(pagePath, params),
     alternates: { canonical: pagePath },
     openGraph: {
