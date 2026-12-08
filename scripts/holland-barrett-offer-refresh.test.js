@@ -2,7 +2,6 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const { createRequire } = require("node:module");
 const test = require("node:test");
 const { digest } = require("./lib/partnerize-product-feed-projector");
 const config = require("../config/retailers/holland-barrett-offer-sync.json");
@@ -10,62 +9,7 @@ const manifest = require("../config/retailers/holland-barrett-existing-offer-man
 const ROOT = path.resolve(__dirname, "..");
 const identities = new Map(manifest.source_identity_baseline.map(row => [row.external_variant_id, row]));
 
-function records() {
-  return manifest.rows.map(row => {
-    const identity = identities.get(row.external_variant_id).identity;
-    return {
-      product: { id: row.canonical_product_id, name: `Fixture ${row.canonical_product_id}`, is_active: true, merged_into_product_id: null, product_format: "capsule" },
-      variant: { id: row.canonical_variant_id, product_id: row.canonical_product_id, variant_key: `fixture-${row.canonical_variant_id}`, display_name: "Fixture", flavour_code: null, flavour_label: null, size_value: "60", size_unit: "capsules", pack_count: null, product_format: "capsule", is_active: true, is_default: false },
-      retailer: { id: 16, name: config.retailer_name, slug: config.retailer_slug, website: config.store_url },
-      mapping: { id: row.mapping_id, retailer_id: 16, product_id: row.canonical_product_id, product_variant_id: row.canonical_variant_id, external_product_id: row.external_product_id, external_variant_id: row.external_variant_id, external_sku: identity.sku, external_options: null, external_name: identity.product_name, external_slug: null, external_gtin: identity.gtin, external_url: identity.merchant_url, match_method: "reviewed", match_confidence: "100", updated_at: "2026-11-16T01:00:00Z" },
-      offer: { id: row.offer_id, product_id: row.canonical_product_id, retailer_id: 16, product_variant_id: row.canonical_variant_id, retailer_product_id: row.mapping_id, price: "10.00", shipping_cost: "3.49", total_price: "13.49", in_stock: true, url: `https://prf.hn/click/camref:fixture/destination:${encodeURIComponent(identity.merchant_url)}`, last_checked_at: "2026-11-16T01:00:00Z" },
-    };
-  });
-}
-
-function snapshot() {
-  const rows = manifest.rows.map(row => {
-    const proof = identities.get(row.external_variant_id);
-    return { external_product_id: row.external_product_id, external_variant_id: row.external_variant_id,
-      external_sku: proof.identity.sku, external_gtin: proof.identity.gtin, source_identity: structuredClone(proof.identity),
-      product_handle: new URL(proof.identity.merchant_url).pathname.slice(1), url: proof.identity.merchant_url,
-      price: "10.00", shipping_cost: "3.49", total_price: "13.49", in_stock: true,
-      source_validation: { status: "VALID", errors: [], identity_status: "VERIFIED", expected_identity_sha256: proof.sha256,
-        observed_identity_sha256: proof.sha256, changed_identity_fields: [] } };
-  });
-  for (let index = rows.length; index < 4732; index += 1) rows.push({ external_product_id: `fixture-new-${index}`, external_variant_id: `fixture-new-${index}`, external_sku: `fixture-new-${index}`, price: "10.00", in_stock: true, source_validation: { status: "VALID", errors: [], identity_status: "UNREVIEWED" } });
-  return { schema_version: 1, captured_at: new Date().toISOString(), products: rows.map(row => ({ external_product_id: row.external_product_id, variants: [{ external_variant_id: row.external_variant_id }] })),
-    source_variants: rows, issues: [], raw_source_fingerprint: digest("synthetic fixture source"), semantic_source_fingerprint: digest(rows),
-    source_diagnostic: { pagination_completed: true, final_http_status: 200, row_count: rows.length, supplier_generated_at: null, http_last_modified: new Date(Date.now() - 3600000).toISOString() } };
-}
-
-// Substitute only the read-only connector, never an approval, validator or executor.
-function loadEngine(source, environment = {}, dependencies = {}) {
-  const filename = path.join(ROOT, "scripts/fit-house-offer-refresh.js");
-  const localRequire = createRequire(filename);
-  const fixtureModule = { exports: {} };
-  let readerCalls = 0;
-  let readerOptions;
-  const context = { module: fixtureModule, exports: fixtureModule.exports, __dirname: path.dirname(filename), __filename: filename,
-    require(name) { return dependencies[name] || (name === "./lib/partnerize-product-feed-reader" ? { async readPartnerizeProductFeed(options) {
-      readerCalls += 1;
-      readerOptions = options;
-      assert.equal(options.feedUrlSha256, config.source_url_sha256);
-      assert.equal(options.reviewedIdentities.length, 219);
-      assert.equal(options.maximumBytes, 12000000);
-      return source;
-    } } : localRequire(name)); },
-    process: { ...process, env: { ...process.env, RETAILER_REFRESH_PROFILE: "holland-barrett", HOLLAND_BARRETT_PARTNERIZE_FEED_URL: "https://feeds.performancehorizon.com/fixture", ...environment } },
-    URL, Date, Buffer, console, setTimeout, clearTimeout, AbortController };
-  vm.runInNewContext(fs.readFileSync(filename, "utf8"), context, { filename });
-  return { ...fixtureModule.exports, fixtureReaderCalls: () => readerCalls, fixtureReaderOptions: () => readerOptions };
-}
-
-async function build(source = snapshot()) {
-  const engine = loadEngine(source);
-  const state = { records: records(), counts: { products: 219, product_variants: 219, retailer_products: 219, offers: 219, price_history: 219 } };
-  return { engine, state, run: await engine.buildRun("production", state, null, null, true) };
-}
+const {records,snapshot,loadEngine,build}=require('./test-fixtures/holland-barrett');
 
 test("owner-approved H&B scope pins exactly219 existing mappings and identity seals", () => {
   const bytes = fs.readFileSync(path.join(ROOT, config.manifest_path), "utf8").replaceAll("\r\n", "\n");
@@ -250,13 +194,14 @@ test("approved H&B worker joins the existing registry with the exact stock-only 
   assert.equal(postflight.manifestPath, config.manifest_path);
 });
 
-test("H&B reuses the exact shared workflow steps, requires its enable variable and cannot expose manual apply", () => {
+test("H&B reuses shared steps and permits only explicitly selected guarded manual apply", () => {
   const workflow = require("js-yaml").load(fs.readFileSync(path.join(ROOT, ".github/workflows/fit-house-offer-refresh.yml"), "utf8"));
   const hb = workflow.jobs["holland-barrett-offer-refresh"], legacy = workflow.jobs["gladiator-nutrition-offer-refresh"];
   assert.equal(hb.steps, legacy.steps, "YAML alias must reuse one step sequence");
   assert.equal(hb.outputs, legacy.outputs);
   assert.deepEqual(hb.needs, ["gladiator-nutrition-offer-refresh"], "scheduled writers must be sequential");
   assert.equal(hb.env.RETAILER_REFRESH_PROFILE, "holland-barrett");
+  assert.equal(hb.env.RETAILER_REFRESH_MANUAL_APPLY, "true");
   assert.equal(hb.env.RETAILER_SOURCE_SECRET, "HOLLAND_BARRETT_PARTNERIZE_FEED_URL");
   assert.equal(hb.env.RETAILER_REFRESH_OUTPUT_DIRECTORY, "tmp/holland-barrett-offer-refresh");
   assert.deepEqual(workflow.concurrency, { group: "retailer-offer-production-write", "cancel-in-progress": false, queue: "max" });
@@ -265,13 +210,16 @@ test("H&B reuses the exact shared workflow steps, requires its enable variable a
     for (const operation of ["dry-run", "review-only", "apply", "control-recovery"]) for (const ref of ["refs/heads/main", "refs/heads/test"]) {
       const context = { always: () => true, vars: { HOLLAND_BARRETT_REFRESH_ENABLED: enabled }, github: { ref, event_name: event, event: { schedule: "17 8 * * *" } }, inputs: { retailer: "holland-barrett", operation } };
       const allowed = Boolean(vm.runInNewContext(expression, context));
-      assert.equal(allowed, enabled === "true" && ref === "refs/heads/main" && (event === "schedule" || event === "workflow_dispatch" && ["dry-run", "review-only"].includes(operation)));
+      assert.equal(allowed, enabled === "true" && ref === "refs/heads/main" && (event === "schedule" || event === "workflow_dispatch" && ["dry-run", "review-only", "apply"].includes(operation)));
     }
   }
   const scripts = hb.steps.filter(step => step.run);
   const apply = scripts.find(step => step.run.includes("--mode=apply"));
   assert.match(apply.if, /github.event_name == 'schedule'/);
   assert.match(apply.if, /env.RETAILER_REFRESH_CRON/);
+  assert.match(apply.if, /github.event_name == 'workflow_dispatch'/);
+  assert.match(apply.if, /inputs.retailer == env.RETAILER_REFRESH_PROFILE/);
+  assert.match(apply.if, /env.RETAILER_REFRESH_MANUAL_APPLY == 'true'/);
   for (const step of hb.steps.filter(step => /Install dependencies|Test .*contracts/.test(step.name || ""))) assert.equal(step.env, undefined, "dependency installation/tests receive no production credential");
   assert.ok(workflow.jobs["refresh-review-queue"].needs.includes("holland-barrett-offer-refresh"));
   const publish = workflow.jobs["refresh-review-queue"].steps.find(step => step.with?.profile === "holland-barrett");
@@ -306,5 +254,59 @@ test("shared workflow environment aliases retain profile-specific source and val
     } } });
     await assert.rejects(engine.readState("production"), /FIXTURE_STOP_BEFORE_NETWORK/);
     assert.equal(new URL(connection).username, preferred ? "profile" : "fixture");
+  }
+});
+
+
+test("approved H&B source minimum is85percent with unchanged4732 baseline and exact whole-record boundary", () => {
+  assert.equal(config.source_baseline.product_count,4732);
+  assert.equal(config.source_baseline.variant_count,4732);
+  assert.equal(config.source_baseline.minimum_count_ratio,.85);
+  assert.equal(config.guardrails.full_snapshot_minimum_source_count_ratio,.85);
+  assert.equal(config.source_baseline.maximum_file_age_hours,24);
+  for(const [count,expected] of [[4022,"BLOCK"],[4023,"PASS"],[4258,"PASS"]]){
+    const source=snapshot();source.products.length=count;source.source_variants.length=count;
+    const engine=loadEngine(source);
+    assert.equal(engine.sourceHealth(source,source.source_variants).result,expected);
+  }
+});
+
+test("H&B partial refresh isolates absent/changed identity and permits returned SKUs without false OOS", async () => {
+  const first=snapshot(),missing=first.source_variants.slice(0,24),held=first.source_variants[24];
+  const missingOffers=new Set(manifest.rows.slice(0,24).map(row=>String(row.offer_id)));
+  first.source_variants.splice(0,24);first.products.splice(0,24);
+  first.source_variants.length=4258;first.products.length=4258;
+  held.source_validation.identity_status="DRIFT";
+  held.source_validation.changed_identity_fields=["product_name","merchant_url"];
+  const before=JSON.stringify(records());
+  const {run,state}=await build(first);
+  const planned=run.artifacts.flatMap(child=>child.rows);
+  assert.equal(planned.length,194);
+  assert.equal(run.classification.quarantined_rows.filter(row=>row.reason==="SOURCE_VARIANT_MISSING").length,24);
+  assert.equal(run.classification.quarantined_rows.filter(row=>row.reason==="SOURCE_IDENTITY_DRIFT").length,1);
+  assert(planned.every(row=>!missingOffers.has(String(row.offer_id))&&row.action==="VERIFY_NO_CHANGE"));
+  assert.equal(JSON.stringify(state.records),before,"the input records are not changed by planning");
+  const returned=structuredClone(first);
+  returned.source_variants.push(...missing);
+  returned.products.push(...missing.map(row=>({external_product_id:row.external_product_id,variants:[{external_variant_id:row.external_variant_id}]})));
+  const next=await build(returned);
+  const nextRows=next.run.artifacts.flatMap(child=>child.rows);
+  assert.equal(nextRows.length,218);
+  for(const id of missingOffers)assert(nextRows.some(row=>String(row.offer_id)===id&&row.action==="VERIFY_NO_CHANGE"));
+  assert.equal(next.run.classification.quarantined_rows.length,1,"identity hold persists on the returning source");
+});
+
+test("H&B85policy is pinned by the existing SQL contract and leaves other profile thresholds unchanged", () => {
+  const engine=loadEngine(snapshot());
+  assert.equal(engine.runtimePolicyFingerprint(),"fb28e4c4f053031d27aca2ac98a377f5c2c3dafea66b20fde8589854d65545d5");
+  const sql=fs.readFileSync(path.join(ROOT,"supabase/migrations/20261208090000_allow_holland_barrett_partial_source_refresh.sql"),"utf8");
+  assert(sql.includes(engine.runtimePolicyFingerprint()));
+  assert(sql.includes(config.manifest_sha256));
+  assert.match(sql,/retailer_offer_sync_parent_profiles/);
+  assert.match(sql,/join public\.retailers/);
+  for(const name of fs.readdirSync(path.join(ROOT,"config/retailers")).filter(name=>name.endsWith("-offer-sync.json")&&!name.startsWith("holland-barrett"))){
+    const profile=JSON.parse(fs.readFileSync(path.join(ROOT,"config/retailers",name),"utf8"));
+    if(profile.source_baseline?.minimum_count_ratio!==undefined)assert(profile.source_baseline.minimum_count_ratio>=.9,name);
+    if(profile.guardrails?.full_snapshot_minimum_source_count_ratio!==undefined)assert(profile.guardrails.full_snapshot_minimum_source_count_ratio>=.9,name);
   }
 });

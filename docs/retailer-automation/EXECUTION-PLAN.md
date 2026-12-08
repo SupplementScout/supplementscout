@@ -1,5 +1,18 @@
 # Retailer Automation Consolidation Execution Plan
 
+**8 December 2026 owner-approved H&B source reliability — IN PROGRESS:**
+Continue the completed preflight: baseline4732, H&B-only85% source minimum,
+existing safe partial refresh and genuine controlled manual apply. The owner
+also authorizes the necessary existing SQL/central migration-contract updates,
+isolated PostgreSQL/staging compatibility proof, standard PR/release and one
+H&B production run if natural recovery has not occurred. Do not reopen PR602
+or the completed Fit House/Gladiator fixes. No new system, scope/role expansion,
+other retailer-policy change, scheduler, Phase A,10Reps execution or SEO work.
+Global migration impact was assessed before writing SQL; PRODUCTION275 and
+STAGING120/native pending3 are verified read-only. Release requires compatible
+old/new ledger contracts and all14 profile checks. Evidence and release bounds:
+[H&B source reliability](HB-SOURCE-RELIABILITY-2026-12-08.md).
+
 **7 December 2026 P0 retailer reliability — owner-approved release verified:**
 Status: **FIX VERIFIED — SCHEDULED RECOVERY PENDING**; incident remains OPEN.
 PR602's exact approved HEAD `9e3d1252d9b81211d5775cd974047f26d2431149`
