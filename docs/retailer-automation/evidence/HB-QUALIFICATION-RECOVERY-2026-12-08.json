@@ -1,0 +1,638 @@
+{
+  "schema_version": 1,
+  "kind": "holland-barrett-qualification-recovery-closeout",
+  "recorded_at": "2026-12-08T13:31:45.986Z",
+  "status": "MANUAL PRODUCTION RECOVERY VERIFIED — SCHEDULED RECOVERY PENDING",
+  "release": {
+    "pr": 605,
+    "url": "https://github.com/SupplementScout/supplementscout/pull/605",
+    "reviewed_head": "1bb5728d5e8f7f10428d6d0a665036288c3faeda",
+    "squash": "d6e36cb2873c1947577871568b2d5bfc66c51ed9",
+    "approved_tree_equals_released_tree": true,
+    "deployment": {
+      "deploymentId": "dpl_CV6GwQXPPt9x67FPX42AHJvArGSq",
+      "sha": "d6e36cb2873c1947577871568b2d5bfc66c51ed9",
+      "readyState": "READY",
+      "projectId": "prj_nvEdQJHTuwd1QA2KhLCshs7a9p7c",
+      "target": "production",
+      "alias": [
+        "www.supplementscout.co.uk",
+        "supplementscout.vercel.app",
+        "supplementscout.co.uk"
+      ],
+      "createdAt": "2026-12-08T13:17:45.349Z",
+      "readyAt": "2026-12-08T13:18:19.048Z"
+    },
+    "main_checks": [
+      {
+        "name": "refresh-review-queue",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48069566498/job/147490772654"
+      },
+      {
+        "name": "expired-control-plan-recovery",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48069566498/job/147488554729"
+      },
+      {
+        "name": "ten-reps-offer-refresh",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48069566498/job/147488552601"
+      },
+      {
+        "name": "fit-house-offer-refresh",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48069566498/job/147488551737"
+      },
+      {
+        "name": "gladiator-nutrition-offer-refresh",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48069566498/job/147488491263"
+      },
+      {
+        "name": "holland-barrett-offer-refresh",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48069566498/job/147488489549"
+      },
+      {
+        "name": "integration",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48068587895/job/147485064265"
+      },
+      {
+        "name": "verify-project-control",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48068587848/job/147485063452"
+      },
+      {
+        "name": "full",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48068587895/job/147485061512"
+      }
+    ],
+    "reviewed_head_checks": [
+      {
+        "name": "GitGuardian Security Checks",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/runs/147481881354"
+      },
+      {
+        "name": "integration",
+        "conclusion": "skipped",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48067671855/job/147481867570"
+      },
+      {
+        "name": "full",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48067671855/job/147481865387"
+      },
+      {
+        "name": "verify-project-control",
+        "conclusion": "success",
+        "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48067671836/job/147481864496"
+      }
+    ],
+    "public_readback": [
+      {
+        "route": "/",
+        "status": 200,
+        "url": "https://www.supplementscout.co.uk/",
+        "at": "2026-12-08T13:28:42.709Z",
+        "elapsedMs": 2968,
+        "cache": "MISS",
+        "age": "0",
+        "title": "SupplementScout | Compare UK Supplement Prices",
+        "hollandBarrettMentioned": false
+      },
+      {
+        "route": "/whey-protein",
+        "status": 200,
+        "url": "https://www.supplementscout.co.uk/whey-protein",
+        "at": "2026-12-08T13:28:41.804Z",
+        "elapsedMs": 2019,
+        "cache": "MISS",
+        "age": "0",
+        "title": "Compare Whey Protein Prices UK | SupplementScout",
+        "hollandBarrettMentioned": true
+      },
+      {
+        "route": "/creatine",
+        "status": 200,
+        "url": "https://www.supplementscout.co.uk/creatine",
+        "at": "2026-12-08T13:28:40.665Z",
+        "elapsedMs": 879,
+        "cache": "MISS",
+        "age": "0",
+        "title": "Compare Creatine Prices UK | SupplementScout",
+        "hollandBarrettMentioned": false
+      },
+      {
+        "route": "/pre-workout",
+        "status": 200,
+        "url": "https://www.supplementscout.co.uk/pre-workout",
+        "at": "2026-12-08T13:28:40.615Z",
+        "elapsedMs": 829,
+        "cache": "MISS",
+        "age": "0",
+        "title": "Compare Pre Workout Prices UK | SupplementScout",
+        "hollandBarrettMentioned": false
+      },
+      {
+        "route": "/protein-bars",
+        "status": 200,
+        "url": "https://www.supplementscout.co.uk/protein-bars",
+        "at": "2026-12-08T13:28:42.226Z",
+        "elapsedMs": 2439,
+        "cache": "MISS",
+        "age": "0",
+        "title": "Compare Protein Bar Prices UK | SupplementScout",
+        "hollandBarrettMentioned": false
+      },
+      {
+        "route": "/mass-gainer",
+        "status": 200,
+        "url": "https://www.supplementscout.co.uk/mass-gainer",
+        "at": "2026-12-08T13:28:41.315Z",
+        "elapsedMs": 1527,
+        "cache": "MISS",
+        "age": "0",
+        "title": "Compare Mass Gainer Prices UK | SupplementScout",
+        "hollandBarrettMentioned": false
+      }
+    ]
+  },
+  "contract": {
+    "new_migrations": 0,
+    "migration_count": 276,
+    "pending_production": 0,
+    "ledger_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67",
+    "native_functions_acl_owner_security_unchanged": true,
+    "global_rules_fingerprint": "e7d39e8887b418f9f2e2b19fa14876f1cd591f6ab051907577f3aa9da6a63422",
+    "hb_installed_policy_fingerprint": "fb28e4c4f053031d27aca2ac98a377f5c2c3dafea66b20fde8589854d65545d5",
+    "hb_profile_bytes_unchanged": true,
+    "source_minimum_ratio": 0.85,
+    "source_baseline": 4732,
+    "registration_relative_limit": "strictly less than25percent",
+    "registration_absolute_limit": "strictly less than GBP20",
+    "registration_price_limits": {
+      "maximum_relative_change_basis_points": 2500,
+      "maximum_absolute_change_pence": 2000
+    },
+    "classifier_git_blob_sha256": "3c9078631b52b1c85e9e20647becc15d0e103a672b44c119a305d3c617dfae7d",
+    "historical_artifacts_resealed": false,
+    "other_retailer_policies_unchanged": true
+  },
+  "tests": {
+    "project": "PASS_BEFORE_CLOSEOUT",
+    "quick": {
+      "pass": 1644,
+      "fail": 0,
+      "archive_skips": 3
+    },
+    "full": {
+      "pass": 4673,
+      "fail": 0,
+      "archive_skips": 3
+    },
+    "typescript": "PASS",
+    "eslint": "PASS_0_ERRORS_5_EXISTING_WARNINGS",
+    "build": "PASS",
+    "focused": 71,
+    "targeted_existing_hb_sql": 1,
+    "full_native_retained_source_replay": {
+      "result": "PASS",
+      "negativeControl": "REGISTRATION_BLOCKED_ZERO_WRITES",
+      "preflight": "PASS_WITH_REVIEW",
+      "refreshed": 158,
+      "quarantined": 61,
+      "registration": "REGISTERED",
+      "parentApproval": "PASS",
+      "approval": "PASS",
+      "apply": "PASS",
+      "postflight": "PASS",
+      "idempotency": "PASS",
+      "replay": "PASS_NOOP",
+      "queueBinding": "PASS",
+      "queuePublication": "APPLIED",
+      "queueCreated": 61,
+      "code": "1bb5728d5e8f7f10428d6d0a665036288c3faeda",
+      "productionWrites": 0
+    },
+    "test_inventory": {
+      "files": 377,
+      "safe": 313,
+      "integration": 60,
+      "artifact_bound": 4,
+      "quick": 73
+    },
+    "no_production_credentials_in_quality_gate": true
+  },
+  "workflow": {
+    "id": 48069566498,
+    "url": "https://github.com/SupplementScout/supplementscout/actions/runs/48069566498",
+    "sha": "d6e36cb2873c1947577871568b2d5bfc66c51ed9",
+    "event": "workflow_dispatch",
+    "created_at": "2026-12-08T13:23:10Z",
+    "started_at": "2026-12-08T13:23:10Z",
+    "updated_at": "2026-12-08T13:28:09Z",
+    "conclusion": "success",
+    "dispatch_count": 1,
+    "inputs": {
+      "retailer": "holland-barrett",
+      "operation": "apply",
+      "confirmations_only": false,
+      "validation_context": "workflow_dispatch"
+    },
+    "no_competing_run_or_natural_hb_recovery_at_dispatch": true,
+    "jobs": [
+      {
+        "name": "holland-barrett-offer-refresh",
+        "conclusion": "success",
+        "started_at": "2026-12-08T13:23:15Z",
+        "completed_at": "2026-12-08T13:26:47Z"
+      },
+      {
+        "name": "gladiator-nutrition-offer-refresh",
+        "conclusion": "skipped",
+        "started_at": "2026-12-08T13:23:12Z",
+        "completed_at": "2026-12-08T13:23:12Z"
+      },
+      {
+        "name": "fit-house-offer-refresh",
+        "conclusion": "skipped",
+        "started_at": "2026-12-08T13:23:18Z",
+        "completed_at": "2026-12-08T13:23:12Z"
+      },
+      {
+        "name": "ten-reps-offer-refresh",
+        "conclusion": "skipped",
+        "started_at": "2026-12-08T13:23:18Z",
+        "completed_at": "2026-12-08T13:23:12Z"
+      },
+      {
+        "name": "expired-control-plan-recovery",
+        "conclusion": "skipped",
+        "started_at": "2026-12-08T13:23:18Z",
+        "completed_at": "2026-12-08T13:23:12Z"
+      },
+      {
+        "name": "refresh-review-queue",
+        "conclusion": "success",
+        "started_at": "2026-12-08T13:26:51Z",
+        "completed_at": "2026-12-08T13:28:08Z"
+      }
+    ],
+    "stages": {
+      "source_health": "PASS",
+      "classification": "PASS_WITH_REVIEW",
+      "sql_validation": "PASS",
+      "registration": "REGISTERED",
+      "parent_approval": "PASS",
+      "approval": "PASS",
+      "apply": "PASS",
+      "db_postflight": "PASS",
+      "idempotency": "PASS",
+      "review_queue": "APPLIED"
+    },
+    "registration": {
+      "parent_plan_id": "ae118232-ef5a-4a1e-8b99-d50dcfa12410",
+      "child_count": 8,
+      "control_writes": 9,
+      "business_writes": 0
+    },
+    "executions": [
+      {
+        "child_plan_id": "8ec3992e-4fbb-45e2-8901-9b0d28550c1e",
+        "status": "APPLIED",
+        "row_approvals_created": 20,
+        "row_approvals_consumed": 20,
+        "business_writes": 20,
+        "price_history_delta": 20,
+        "actual_migration_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67"
+      },
+      {
+        "child_plan_id": "913d5e04-c043-4302-8994-f3ff7cbed95b",
+        "status": "APPLIED",
+        "row_approvals_created": 20,
+        "row_approvals_consumed": 20,
+        "business_writes": 20,
+        "price_history_delta": 20,
+        "actual_migration_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67"
+      },
+      {
+        "child_plan_id": "e8876284-ea29-4a34-b2cd-29d5d18a7f6a",
+        "status": "APPLIED",
+        "row_approvals_created": 20,
+        "row_approvals_consumed": 20,
+        "business_writes": 20,
+        "price_history_delta": 0,
+        "actual_migration_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67"
+      },
+      {
+        "child_plan_id": "ca75d645-e290-4827-98dc-4a2d63010390",
+        "status": "APPLIED",
+        "row_approvals_created": 20,
+        "row_approvals_consumed": 20,
+        "business_writes": 20,
+        "price_history_delta": 0,
+        "actual_migration_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67"
+      },
+      {
+        "child_plan_id": "69d51f90-16f7-48f6-8e60-cdf95fba8df5",
+        "status": "APPLIED",
+        "row_approvals_created": 20,
+        "row_approvals_consumed": 20,
+        "business_writes": 20,
+        "price_history_delta": 0,
+        "actual_migration_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67"
+      },
+      {
+        "child_plan_id": "fa72a61d-e0de-4fd4-9d5f-e6b6bea88d2e",
+        "status": "APPLIED",
+        "row_approvals_created": 20,
+        "row_approvals_consumed": 20,
+        "business_writes": 20,
+        "price_history_delta": 0,
+        "actual_migration_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67"
+      },
+      {
+        "child_plan_id": "bfaeb870-325d-40b1-9659-ef90b88bcb63",
+        "status": "APPLIED",
+        "row_approvals_created": 19,
+        "row_approvals_consumed": 19,
+        "business_writes": 19,
+        "price_history_delta": 0,
+        "actual_migration_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67"
+      },
+      {
+        "child_plan_id": "d6056748-7dba-47f9-8de6-ee53915f8604",
+        "status": "APPLIED",
+        "row_approvals_created": 19,
+        "row_approvals_consumed": 19,
+        "business_writes": 19,
+        "price_history_delta": 0,
+        "actual_migration_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67"
+      }
+    ]
+  },
+  "source": {
+    "http_status": 200,
+    "last_modified": "2026-12-08T10:05:37.000Z",
+    "product_count": 4394,
+    "normalised_count": 4394,
+    "ratio": 0.9285714285714286,
+    "minimum_ratio": 0.85,
+    "baseline": 4732,
+    "last_capture_at": "2026-12-08T13:26:24.857Z",
+    "last_capture_purpose": "fresh-source idempotency",
+    "semantic_fingerprint": "c7205919e1030700a15a2273f8b42c781d54485b70250b5e13545da55b7360ad",
+    "snapshot_file_sha256": "d5d6e20bc22cf0f21cdfb547a9afd5d0c2c8d1f03f1adb25e45344ab64198a94"
+  },
+  "classification": {
+    "actions": {
+      "VERIFY_NO_CHANGE": 118,
+      "UPDATE_PRICE": 40
+    },
+    "applied_rows": 158,
+    "quarantined": 61,
+    "quarantine_reasons": {
+      "SOURCE_VARIANT_MISSING": 16,
+      "CANONICAL_IDENTITY_CONFLICT": 6,
+      "HARD_PRICE_ANOMALY": 30,
+      "SHIPPING_POLICY_DRIFT": 8,
+      "SOURCE_IDENTITY_DRIFT": 1
+    },
+    "all_held_rows_unchanged": true
+  },
+  "business": {
+    "products_delta": 0,
+    "variants_delta": 0,
+    "mappings_delta": 0,
+    "offers_delta": 0,
+    "price_history_delta": 40,
+    "offers_refreshed": 158
+  },
+  "db_postflight": {
+    "schema_version": 1,
+    "kind": "retailer-offer-refresh-db-postflight",
+    "result": "PASS",
+    "profile": "holland-barrett",
+    "approved_mapping_count": 219,
+    "executable_plan_count": 158,
+    "executed_plan_count": 158,
+    "review_row_count": 61,
+    "blocked_row_count": 0,
+    "price_change_count": 40,
+    "stock_change_count": 0,
+    "shipping_change_count": 0,
+    "total_change_count": 40,
+    "offer_url_change_count": 0,
+    "mapping_url_change_count": 0,
+    "freshness_change_count": 158,
+    "price_history_delta": 40,
+    "daily_confirmation_delta": 0,
+    "raw_price_history_delta": 40,
+    "baseline_hash": "470562b35578618af3d6fcf258aeb015f7a1cbb88d8f190c0e54d6505943c648",
+    "postflight_hash": "eb0207e9267d9237a8005cdd6a6b9e19b263f613e63a89fd0bcd8f8f9a05fb0c",
+    "completed_at": "2026-12-08T13:26:20.351Z"
+  },
+  "idempotency": {
+    "result": "PASS",
+    "actions": {
+      "VERIFY_NO_CHANGE": 158
+    },
+    "changed_row_count": 0,
+    "business_writes": 0
+  },
+  "review_queue": {
+    "schema_version": 1,
+    "kind": "automation-review-queue-reconciliation-apply",
+    "result": "PASS",
+    "source_run_id": "48069566498",
+    "source_commit_sha": "d6e36cb2873c1947577871568b2d5bfc66c51ed9",
+    "source_contract_sha256": "70391830dbbac3d68a328a3ccccaec681488e57b187b5620014e33af785ad170",
+    "review_scope_fingerprint": "eca9bcb119febc8897ac6cc56a9ae94d50ce9fe4e7a984f9eb07a67ee18c552c",
+    "publication_mode": "AUTOMATIC",
+    "publication_status": "APPLIED",
+    "request_hash": "0e3c8c56d91b5b577ce61fa9daa0bffda6e01c8422697faa18b4ed63db6c53f7",
+    "idempotency_key": "bf5a79cbe3f4dfb014e8c0eae192614cbfd9980f97d5f6f386036e59cdd98c97",
+    "operation_count": 61,
+    "created_count": 28,
+    "refreshed_count": 33,
+    "superseded_count": 0,
+    "resolved_by_source_count": 0,
+    "expired_count": 0,
+    "expired_execution_request_count": 0,
+    "catalogue_writes": 0,
+    "database_writes": 123,
+    "already_applied": false,
+    "publication_seal_count": 1
+  },
+  "artifacts": [
+    {
+      "id": 16172391215,
+      "name": "shared-retailer-automation-review-queue-refresh-48069566498-1",
+      "digest": "sha256:3494ecf60f49576037190c7bd375678449e87a09e57c21898c8e7163cafa31a6",
+      "size": 21364
+    },
+    {
+      "id": 16171743474,
+      "name": "holland-barrett-offer-refresh-48069566498-1",
+      "digest": "sha256:30df13fe4acc0e01748d768700a3ee081d90547c9bb14002182e8024ec4cb584",
+      "size": 2459443
+    }
+  ],
+  "independent_readback": {
+    "result": "PASS",
+    "before_at": "2026-12-08T13:22:45.225Z",
+    "after_at": "2026-12-08T13:28:43.072Z",
+    "changed_fields": {
+      "last_checked_at": 158,
+      "price": 40,
+      "total_price": 40
+    },
+    "non_hb_offers_unchanged": true,
+    "products_variants_mappings_retailers_unchanged": true,
+    "before": {
+      "candidates": 3675,
+      "fresh": 1997,
+      "fresh_percent": 54.34013605442177,
+      "products_with_fresh_price": 728,
+      "products_with_multiple_retailers": 172,
+      "exact_variants_with_multiple_retailers": 304,
+      "holland_barrett": {
+        "id": "16",
+        "name": "Holland & Barrett",
+        "offers": 219,
+        "freshCommercial": 0,
+        "freshAll": 0
+      },
+      "categories": [
+        {
+          "category": "whey protein",
+          "candidates": 748,
+          "fresh": 368,
+          "products": 46,
+          "multi": 23
+        },
+        {
+          "category": "creatine",
+          "candidates": 195,
+          "fresh": 88,
+          "products": 42,
+          "multi": 13
+        },
+        {
+          "category": "pre-workout",
+          "candidates": 671,
+          "fresh": 409,
+          "products": 93,
+          "multi": 27
+        },
+        {
+          "category": "protein bars",
+          "candidates": 150,
+          "fresh": 90,
+          "products": 23,
+          "multi": 9
+        },
+        {
+          "category": "mass gainer",
+          "candidates": 98,
+          "fresh": 64,
+          "products": 9,
+          "multi": 6
+        }
+      ]
+    },
+    "after": {
+      "candidates": 3675,
+      "fresh": 1956,
+      "fresh_percent": 53.224489795918366,
+      "products_with_fresh_price": 743,
+      "products_with_multiple_retailers": 174,
+      "exact_variants_with_multiple_retailers": 300,
+      "holland_barrett": {
+        "id": "16",
+        "name": "Holland & Barrett",
+        "offers": 219,
+        "freshCommercial": 158,
+        "freshAll": 158
+      },
+      "categories": [
+        {
+          "category": "whey protein",
+          "candidates": 748,
+          "fresh": 340,
+          "products": 46,
+          "multi": 21
+        },
+        {
+          "category": "creatine",
+          "candidates": 195,
+          "fresh": 91,
+          "products": 41,
+          "multi": 13
+        },
+        {
+          "category": "pre-workout",
+          "candidates": 671,
+          "fresh": 412,
+          "products": 94,
+          "multi": 26
+        },
+        {
+          "category": "protein bars",
+          "candidates": 150,
+          "fresh": 73,
+          "products": 21,
+          "multi": 7
+        },
+        {
+          "category": "mass gainer",
+          "candidates": 98,
+          "fresh": 52,
+          "products": 7,
+          "multi": 5
+        }
+      ]
+    },
+    "recovered_fresh_commercial": 158,
+    "recovered_by_category": {
+      "Creatine": 6,
+      "Pre Workout": 10,
+      "Health Supplements": 95,
+      "Whey Protein": 15,
+      "Accessories": 1,
+      "Weight Management": 11,
+      "Amino Acids": 6,
+      "Mass Gainer": 3,
+      "Protein Bars": 4,
+      "Vitamins": 4,
+      "Electrolytes": 3
+    },
+    "time_expired_count": 199,
+    "time_expired_by_retailer": {
+      "11": 199
+    },
+    "same_clock_counterfactual": {
+      "cutoff": "2026-12-08T13:28:43.072Z",
+      "before": 1798,
+      "after": 1956,
+      "gain": 158,
+      "percent_before": 48.925170068027214,
+      "percent_after": 53.224489795918366
+    },
+    "explanation": "199 existing6Pack commercial offers aged beyond24h without any row mutation. Observed1997 to1956 is net minus41; H&B contributes plus158. At the single post-run clock, archived pre-state1798 to post-state1956 isolates the plus158 recovery. This does not claim6Pack recovery."
+  },
+  "remaining": {
+    "hb_technical_blockers": [],
+    "quarantine": "61 existing owner-review/source dependencies; no forced apply",
+    "scheduled_recovery": "PENDING_NOT_PROVEN_BY_MANUAL_RUN",
+    "other_retailer_freshness": "6Pack199 commercial offers aged beyond24h during this observation; outside current task; no rerun or change",
+    "observer_phase_a": "UNCHANGED_PAUSED",
+    "ten_reps": "UNCHANGED_EXTERNAL403"
+  },
+  "openseo_credits": 0,
+  "manual_sql_business_writes": 0
+}
