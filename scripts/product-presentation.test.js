@@ -67,6 +67,7 @@ const {
   isAbePumpProduct,
   isMyproteinClearWheyProduct,
   isStandardAbeProduct,
+  selectedVariantPack,
   selectedVariantPresentation,
 } = loadProductModule();
 
@@ -90,6 +91,57 @@ function product(overrides = {}) {
     ...overrides,
   };
 }
+
+test("selected physical dimensions determine the heading and pack facts", () => {
+  const cases = [
+    ["NOCCO BCAA Drink 330ml", 330, "ml", 12, "liquid", "NOCCO BCAA Drink 12 × 330ml"],
+    ["USN Muscle Fuel Anabolic 4kg", 2000, "g", 1, "powder", "USN Muscle Fuel Anabolic 2kg"],
+    ["Optimum Nutrition Gold Standard 100% Whey 2.27kg", 450, "g", 1, "powder", "Optimum Nutrition Gold Standard 100% Whey 450g"],
+    ["Optimum Nutrition Gold Standard 100% Whey 2.27kg", 480, "g", 1, "powder", "Optimum Nutrition Gold Standard 100% Whey 480g"],
+    ["PER4M Protein Bars Box of 12 x 62g", 62, "g", 12, "bar", "PER4M Protein Bars 12 × 62g"],
+    ["PER4M Protein Bar 12 x 62g", 62, "g", 1, "bar", "PER4M Protein Bar 62g"],
+    ["Example Energy Drink 12 x 500ml", 500, "ml", 1, "liquid", "Example Energy Drink 500ml"],
+    ["PER4M Creatine Sherbet Sticks 20 x 6.1g", 6.1, "g", 20, "powder", "PER4M Creatine Sherbet Sticks 20 × 6.1g"],
+    ["Naughty Boy Energy Pre-Workout 390g", 30, "servings", 1, "powder", "Naughty Boy Energy Pre-Workout 390g"],
+    ["Example Creatine 30 capsules", 60, "capsules", 1, "capsule", "Example Creatine 60 capsules"],
+    ["Example Minerals 30 tablets", 60, "tablets", 1, "tablet", "Example Minerals 60 tablets"],
+  ];
+  for (const [name, size_value, size_unit, pack_count, product_format, expected] of cases) {
+    const canonical = product({ name, product_format });
+    const variant = { size_value, size_unit, pack_count, product_format };
+    const selected = selectedVariantPresentation(canonical, canonical, variant);
+    assert.equal(selected.name, expected);
+    assert.equal(canonical.name, name);
+    if (product_format === "liquid") assert.equal(selected.net_volume_ml, size_value * pack_count);
+    if (pack_count > 1) {
+      assert.ok(buildProductKeyFacts(selected, variant).some((fact) => fact.label === "Pack size"));
+    }
+  }
+});
+
+test("incomplete pack dimensions never add a size or multiplier", () => {
+  const canonical = product({ name: "Example Whey 2.27kg" });
+  for (const variant of [
+    { size_value: 450, size_unit: "g", pack_count: null },
+    { size_value: 450, size_unit: null, pack_count: 1 },
+    { size_value: null, size_unit: "g", pack_count: 12 },
+    { size_value: 450, size_unit: "g", pack_count: 1.5 },
+  ]) {
+    assert.equal(selectedVariantPack(variant), null);
+    assert.equal(selectedVariantPresentation(canonical, canonical, variant).name, canonical.name);
+    assert.equal(buildProductKeyFacts(canonical, variant).some((fact) => fact.label === "Pack size"), false);
+  }
+});
+
+test("the product route shows the selected pack and compares only that variant", () => {
+  const route = fs.readFileSync(path.join(process.cwd(), "app/product/[id]/page.tsx"), "utf8");
+  assert.match(route, /<h1[^>]*>\s*\{selectedPresentation\.name\}/);
+  assert.match(route, /const retailerOfferGroups = groupProductOffers\(sortedOffers\.filter\(\(offer\) => selectedOfferIds\.has/);
+  assert.match(route, /Offers for other flavours and packs/);
+  assert.match(route, /product: \{ \.\.\.product, name: selectedPresentation\.name \}/);
+  assert.match(route, /canonical: productUrl/);
+  assert.match(route, /Choose a flavour and pack to compare its retailer offers/);
+});
 
 test("standard ABE buying context requires the exact owner-reviewed product identity", () => {
   const abe = product({ id: "215", slug: "applied-nutrition-abe-ultimate-pre-workout-315g", name: "Applied Nutrition ABE Ultimate Pre-Workout 315g", brand: "Applied Nutrition", category: "Pre Workout", product_format: "powder" });
@@ -709,7 +761,7 @@ test("PDP derives facts and scoped offers from the requested selected variant", 
   assert.match(source, /selectedOffers[\s\S]+getResolvedOfferVariantId\(offer\) === String\(selectedVariant\.id\)/);
   assert.match(source, /const selectedVariant = requestedVariantValue === undefined && packMismatch/);
   assert.match(source, /getEffectiveNutritionMetrics\(\s*product,\s*selectedVariant\s*\)/);
-  assert.match(source, /selectedVariantPresentation\(product, effectiveMetrics\)/);
+  assert.match(source, /selectedVariantPresentation\(product, effectiveMetrics, selectedVariant\)/);
   assert.match(source, /buildProductKeyFacts\(selectedPresentation, selectedVariant\)/);
   assert.match(source, /"Protein per serving"/);
   assert.doesNotMatch(source, /buildProductKeyFacts\(product\)/);
@@ -925,6 +977,33 @@ function onIntegrityFixture(overrides = {}) {
 function purchasePanel(html) {
   return html.split('data-product-purchase="true"')[1]?.split('data-product-details="true"')[0] || "";
 }
+
+test("NOCCO case SSR keeps the base canonical and shows the delivered price per item", async () => {
+  const result = await renderProductPage({
+    facts: false,
+    productOverrides: { id: "272", slug: "nocco-bcaa-drink-330ml", name: "NOCCO BCAA Drink 330ml",
+      brand: "NOCCO", product_format: "liquid", net_weight_g: null, net_volume_ml: 330 },
+    variantOverrides: { product_id: "272", size_value: 330, size_unit: "ml", pack_count: 12,
+      product_format: "liquid", display_name: "Caribbean", flavour_label: "Caribbean" },
+    offerOverrides: { price: 26.32, shipping_cost: 2.49 },
+  });
+  assert.match(result.html, /<h1[^>]*>NOCCO BCAA Drink 12 × 330ml<\/h1>/);
+  assert.match(result.html, /£2\.40 per item/);
+  assert.match(result.html, /"name":"NOCCO BCAA Drink 12 × 330ml"/);
+  assert.equal(result.metadata.alternates.canonical, "https://www.supplementscout.co.uk/product/nocco-bcaa-drink-330ml");
+  assert.deepEqual(result.reads, ["products", "products", "offers", "product_variants", "retailer_products", "price_history"]);
+});
+
+test("Optimum SSR keeps other sized offers in their own disclosure", async () => {
+  const result = await renderProductPage(onIntegrityFixture({ variantId: "4566" }));
+  assert.match(result.html, /<h1[^>]*>Optimum Nutrition Gold Standard 100% Whey 450g<\/h1>/);
+  const [selected, alternatives] = result.html.split("Offers for other flavours and packs");
+  assert.match(selected, /\/go\/11\?source=product_offer_list/);
+  assert.doesNotMatch(selected, /\/go\/12\?source=product_offer_list/);
+  assert.match(alternatives, /\/go\/12\?source=product_offer_list/);
+  assert.match(result.html, /href="\/product\/optimum-nutrition-gold-standard-whey-2-27kg\?variant=712"/);
+  assert.equal(result.metadata.alternates.canonical, "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg");
+});
 
 function deliveredRankingFixture() {
   return {

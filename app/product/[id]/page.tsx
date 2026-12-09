@@ -24,6 +24,7 @@ import {
   hasCompleteDeliveredPriceComparison,
   getVerifiedCostPer5gCreatine,
   getVerifiedCostPer25gProtein,
+  getVerifiedPricePerCount,
   getVerifiedPricePerKg,
   getVerifiedPricePerLitre,
   getVerifiedPricePerServing,
@@ -36,6 +37,7 @@ import {
   isAbePumpProduct,
   isMyproteinClearWheyProduct,
   isStandardAbeProduct,
+  selectedVariantPack,
   selectedVariantPresentation,
 } from "../../lib/productPresentation";
 import {
@@ -59,6 +61,7 @@ import {
   groupProductOffers,
   productOfferHref,
   type ProductOffer,
+  type ProductOfferGroup,
   type ProductOfferRetailer,
   type ProductOfferVariant,
 } from "../../lib/productOfferGroups";
@@ -379,13 +382,13 @@ export default async function ProductPage({
 
     return totalA - totalB || priceA - priceB || String(a.id).localeCompare(String(b.id));
   });
-  const retailerOfferGroups = groupProductOffers(sortedOffers);
+  const selectedOfferIds = new Set(selectedOffers.map((offer) => String(offer.id)));
+  const retailerOfferGroups = groupProductOffers(sortedOffers.filter((offer) => selectedOfferIds.has(String(offer.id))));
+  const alternativeOfferGroups = groupProductOffers(sortedOffers.filter((offer) => !selectedOfferIds.has(String(offer.id))));
+  const displayedDeliveryComparisonComplete = hasCompleteDeliveredPriceComparison(sortedOffers);
   const cheapestOffer = getBestProductOffer(selectedOffers);
   const deliveryComparisonComplete = hasCompleteDeliveredPriceComparison(
     selectedOffers
-  );
-  const displayedDeliveryComparisonComplete = hasCompleteDeliveredPriceComparison(
-    sortedOffers
   );
   const cheapestDeliveredPrice = cheapestOffer
     ? knownDeliveredPrice(cheapestOffer)
@@ -420,12 +423,21 @@ export default async function ProductPage({
     cheapestDeliveredPrice,
     effectiveMetrics.serving_count_verified
   );
-  const verifiedPricePerUnit = getVerifiedPricePerUnit(
-    cheapestDeliveredPrice,
-    product.unit_count,
-    product.unit_type,
-    effectiveMetrics.unit_pricing_verified
-  );
+  const saleablePack = selectedVariantPack(selectedVariant);
+  const packUnit = selectedVariant?.product_format === "bar" ? "bar" :
+    product.unit_pricing_verified === true && Number(product.unit_count) === saleablePack?.count &&
+      /^(can|bottle|sachet)$/.test(product.unit_type ?? "") ? product.unit_type : "item";
+  const pricePerPackItem = saleablePack && saleablePack.count > 1 && !/^servings?$/.test(saleablePack.unit)
+    ? getVerifiedPricePerCount(cheapestDeliveredPrice, saleablePack.count)
+    : null;
+  const verifiedPricePerUnit = pricePerPackItem !== null && packUnit
+    ? { price: pricePerPackItem, unitType: packUnit }
+    : getVerifiedPricePerUnit(
+      cheapestDeliveredPrice,
+      product.unit_count,
+      product.unit_type,
+      effectiveMetrics.unit_pricing_verified
+    );
   const verifiedPricePerKg = getVerifiedPricePerKg(
     cheapestDeliveredPrice,
     effectiveMetrics.net_weight_g,
@@ -434,7 +446,7 @@ export default async function ProductPage({
   );
   const verifiedPricePerLitre = getVerifiedPricePerLitre(
     cheapestDeliveredPrice,
-    product.net_volume_ml,
+    saleablePack?.totalVolumeMl ?? product.net_volume_ml,
     effectiveMetrics.product_format,
     effectiveMetrics.unit_pricing_verified
   );
@@ -459,7 +471,7 @@ export default async function ProductPage({
     effectiveMetrics.product_format
   );
   const selectedPresentation = selectedVariant
-    ? selectedVariantPresentation(product, effectiveMetrics)
+    ? selectedVariantPresentation(product, effectiveMetrics, selectedVariant)
     : product;
   const productSummary = myproteinClearWhey
     ? "Myprotein Clear Whey Protein Isolate is a whey isolate protein powder. Flavours can have different pack weights: compare the exact flavour and pack, rather than treating different sizes as the same variant."
@@ -480,7 +492,7 @@ export default async function ProductPage({
   const clearWheyVariantLabels = new Map<string, string>();
   const clearWheyRetailerIds = new Set<string>();
   if (myproteinClearWhey) {
-    for (const offer of requestedVariantValue === undefined ? sortedOffers : selectedOffers) {
+    for (const offer of requestedVariantValue === undefined ? productOffers : selectedOffers) {
       const variant = offer.product_variant;
       const label = getOfferVariantLabel(offer);
       if (!variant || variant.is_default === true || String(variant.id) !== String(offer.product_variant_id) ||
@@ -500,7 +512,7 @@ export default async function ProductPage({
       : null,
     description: productSummary,
     offers: packMismatch || !selectedVariant ? [] : requestedVariantValue === undefined ? productOffers : selectedOffers,
-    product,
+    product: { ...product, name: selectedPresentation.name },
   });
   const keyFacts = buildProductKeyFacts(selectedPresentation, selectedVariant);
   const productAnalytics: ProductAnalyticsContext = {
@@ -508,6 +520,17 @@ export default async function ProductPage({
     product_name: product.name,
     ...(product.category ? { category: product.category } : {}),
   };
+  const renderRetailerGroups = (groups: ProductOfferGroup[]) => groups.map((group, index) => (
+    <RetailerOfferCard
+      key={group.retailerKey}
+      group={group}
+      product={productAnalytics}
+      position={index + 1}
+      comparisons={Object.fromEntries(group.offers.flatMap((offer) =>
+        comparisons[String(offer.id)] ? [[String(offer.id), comparisons[String(offer.id)]]] : []
+      ))}
+    />
+  ));
   const selectedVariantId = selectedVariant ? String(selectedVariant.id) : null;
   const selectedVariantLabel = cheapestVariantLabel || (selectedVariant?.display_name?.toLowerCase() !== "default" ? selectedVariant?.display_name : "Standard variant");
   const selectedAppliedFacts = selectedVariantId
@@ -528,6 +551,7 @@ export default async function ProductPage({
       [
         "Net weight",
         "Net volume",
+        "Pack size",
         "Verified servings",
         "Unit count",
         "Protein per serving",
@@ -582,7 +606,7 @@ export default async function ProductPage({
               aria-current="page"
               className="min-w-0 truncate font-medium text-[#111827]"
             >
-              {product.name}
+              {selectedPresentation.name}
             </li>
           </ol>
         </nav>
@@ -595,7 +619,7 @@ export default async function ProductPage({
             {product.image ? (
               <Image
                 src={product.image}
-                alt={product.name}
+                alt={selectedPresentation.name}
                 fill
                 unoptimized
                 preload
@@ -642,7 +666,7 @@ export default async function ProductPage({
               )}
 
               <h1 className="mt-2 min-w-0 max-w-full break-words text-[34px] font-extrabold leading-[1.08] text-[#111827] [overflow-wrap:anywhere] sm:mt-3 sm:text-5xl lg:text-5xl">
-                {product.name}
+                {selectedPresentation.name}
               </h1>
 
               {standardAbe && (
@@ -664,7 +688,7 @@ export default async function ProductPage({
                 </p>
               )}
               {selectedVariant && packMismatch && (
-                <p className="mt-3 text-sm leading-6 text-zinc-600">The main price and facts apply to the selected flavour and pack. Other options below are priced separately.</p>
+                <p className="mt-3 text-sm leading-6 text-zinc-600">The main price and facts apply to the selected flavour and pack.</p>
               )}
 
               {heroFacts.length > 0 && (
@@ -815,6 +839,7 @@ export default async function ProductPage({
                     <h2 className="text-xl font-bold text-gray-900">
                       Choose a variant
                     </h2>
+                    <p className="mt-2 text-sm text-zinc-600">Choose a flavour and pack to compare its retailer offers.</p>
                     <div className="mt-4 flex flex-wrap gap-2" aria-label="Product variants">
                       {variantChoices.map((variant) => {
                         const variantId = String(variant.id);
@@ -861,14 +886,13 @@ export default async function ProductPage({
 
                 {sortedOffers.length > 0 && (
                   <p className="mt-2 text-sm leading-6 text-gray-600">
-                    {sortedOffers.length} fresh in-stock offer{sortedOffers.length === 1 ? "" : "s"} from{" "}
-                    {retailerOfferGroups.length} retailer{retailerOfferGroups.length === 1 ? "" : "s"}.{" "}
+                    {selectedOffers.length} fresh in-stock offer{selectedOffers.length === 1 ? "" : "s"} for the selected variant.{" "}
                     {displayedDeliveryComparisonComplete
                       ? "Every displayed offer has a known delivered total."
                       : "Offers with unknown delivery are marked and are not treated as confirmed cheapest delivered."}
                   </p>
                 )}
-                {retailerOfferGroups.some(
+                {[...retailerOfferGroups, ...alternativeOfferGroups].some(
                   (group) => String(group.retailer?.id) === "12"
                 ) && (
                   <p className="mt-2 text-sm text-gray-600">
@@ -878,25 +902,20 @@ export default async function ProductPage({
                   </p>
                 )}
                 <div className="mt-5 space-y-3">
-                  {retailerOfferGroups.length > 0 ? (
-                    retailerOfferGroups.map((group, index) => (
-                      <RetailerOfferCard
-                        key={group.retailerKey}
-                        group={group}
-                        product={productAnalytics}
-                        position={index + 1}
-                        comparisons={Object.fromEntries(group.offers.flatMap((offer) =>
-                          comparisons[String(offer.id)] ? [[String(offer.id), comparisons[String(offer.id)]]] : []
-                        ))}
-                      />
-                    ))
-                  ) : (
+                  {retailerOfferGroups.length > 0 ? renderRetailerGroups(retailerOfferGroups) : (
                     <p className="text-sm font-medium text-gray-700">
                       {OFFER_PRESENTATION_LABELS[offerPresentation.state]}
                       {latestVerificationDate ? `; latest verification ${latestVerificationDate}` : ""}.
                     </p>
                   )}
                 </div>
+                {alternativeOfferGroups.length > 0 && (
+                  <details className="mt-5 border-t border-zinc-200 pt-4">
+                    <summary className="cursor-pointer font-semibold text-zinc-900">Offers for other flavours and packs</summary>
+                    <p className="mt-2 text-sm text-zinc-600">These prices apply to the alternative shown on each offer.</p>
+                    <div className="mt-4 space-y-3">{renderRetailerGroups(alternativeOfferGroups)}</div>
+                  </details>
+                )}
               </section>
 
               <section
