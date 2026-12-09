@@ -1,0 +1,108 @@
+{
+  "status": "PENDING_EXACT_PUBLICATION_OWNER_APPROVAL",
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "write_authority": false,
+  "owner_identity_manifest_sha256": "95b128137120e855086bb4ab933f044b9e377867740e790d6e94e634ddf7e35d",
+  "identity_approved_at": "2026-12-09T20:11:10.973Z",
+  "source_capture_at": "2026-12-09T20:30:37.834Z",
+  "source_sha256": "c86bfda447ab99411eb36e501449f49ba9c7855d23c3698ae2ad2eec286de8d8",
+  "exact_deltas": {
+    "mappings": 10,
+    "offers": 10,
+    "initial_history": 10,
+    "products": 0,
+    "variants": 0
+  },
+  "batches": [
+    {
+      "source_file": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-59-publication/remaining-ten-exact-alias-v4-paid-1-source.json",
+      "source_sha256": "02418944ba7359716f020b35536a9e4398e70e826ccc08166cbb4bc937120749",
+      "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-59-publication/remaining-ten-exact-alias-v4-paid-1-dry-run.json",
+      "dry_run_sha256": "f0877312420000b429e1559fd19aaca38d8e07360dcaceaeaf2fce507523e10b",
+      "run_id": "f7b5b3fd-ccec-4413-b8a1-2c614e511c59",
+      "plans": [
+        {
+          "source_variant_id": "60729727779150",
+          "product_id": "778",
+          "variant_id": "4084",
+          "in_stock": true,
+          "plan_fingerprint": "ec8e9965e08ea6695826a43ef8abd108",
+          "source_row_fingerprint": "5cdd52d0bd4b3c12d617e1b9d39a9b2b561ab4bd33deec07e6a071cf237abdd0"
+        },
+        {
+          "source_variant_id": "60726491611470",
+          "product_id": "888",
+          "variant_id": "1451",
+          "in_stock": true,
+          "plan_fingerprint": "ae9a1a9826c66b120a98c1e8605abd3d",
+          "source_row_fingerprint": "5c689ab676c91c9725e1c35fb874a1325d4089b53aff56201c3d72ad53445acf"
+        },
+        {
+          "source_variant_id": "60726491644238",
+          "product_id": "888",
+          "variant_id": "1452",
+          "in_stock": true,
+          "plan_fingerprint": "4cb17fb20c8270efbb93cfac601a35cc",
+          "source_row_fingerprint": "6a2d4a70ab261a5b3bf6d0e79b6cbda89d7d1a33457b795e68d243e807526401"
+        },
+        {
+          "source_variant_id": "60726491677006",
+          "product_id": "888",
+          "variant_id": "1453",
+          "in_stock": true,
+          "plan_fingerprint": "5c7715be0c1fdaef4e0c931bb70c77c6",
+          "source_row_fingerprint": "06d251ce644f3beabcc55936a5873e59020362d8b276f04c9717d46f3e8c7eaf"
+        },
+        {
+          "source_variant_id": "60726491709774",
+          "product_id": "888",
+          "variant_id": "1454",
+          "in_stock": true,
+          "plan_fingerprint": "26142c946beb76e78a46e9746d35a877",
+          "source_row_fingerprint": "c0332ef4a339783f9cff7dde1ab94917ec9f5112f855b250b97223e3252206c7"
+        },
+        {
+          "source_variant_id": "60726491742542",
+          "product_id": "888",
+          "variant_id": "1455",
+          "in_stock": true,
+          "plan_fingerprint": "e33116848aa84c999acf82dbc2fa6783",
+          "source_row_fingerprint": "b588e72593a38bb422401c654cd83dfc52cd32f552603f1a6eed4c26fa083ca2"
+        },
+        {
+          "source_variant_id": "60726491775310",
+          "product_id": "888",
+          "variant_id": "1456",
+          "in_stock": true,
+          "plan_fingerprint": "8bbc2a8c6a0e6a64e8eb8d5ca873ae35",
+          "source_row_fingerprint": "3791e7c0eb01f77e43947f9e3f7b79c926f683a7dac03169678257a271e7f6a3"
+        },
+        {
+          "source_variant_id": "60726491808078",
+          "product_id": "888",
+          "variant_id": "1458",
+          "in_stock": true,
+          "plan_fingerprint": "e1b0737a0e7b09d97483cec2678a6033",
+          "source_row_fingerprint": "e42114d54c87fb5a068b4aa30836ad069557c1c051dfee45bcfe5dd01a3a23f1"
+        },
+        {
+          "source_variant_id": "60726491840846",
+          "product_id": "888",
+          "variant_id": "1459",
+          "in_stock": true,
+          "plan_fingerprint": "31e5a8af1285269c230e764af889efc8",
+          "source_row_fingerprint": "7e1a9265d8e0202d355ed957f318d61cfec818fd01bd4a49b11bb5c0fd40782b"
+        },
+        {
+          "source_variant_id": "60879738503502",
+          "product_id": "888",
+          "variant_id": "1457",
+          "in_stock": true,
+          "plan_fingerprint": "fcc704e0c7e18006601ce5c919e71ad8",
+          "source_row_fingerprint": "88de70900ae168465bbd8bc4d075958d53510b152224d3f211db73712d0b0a71"
+        }
+      ]
+    }
+  ]
+}
