@@ -1,5 +1,14 @@
 # SupplementScout Operating Plan
 
+**9 December 2026 PPLabs owner-authorised preparation — approval pending:**
+Configuration-first Shopify audit, complete catalogue matching and a 20-variant
+existing-canonical pilot are prepared through existing mechanisms. This is a
+bounded commercial onboarding preparation, not RA consolidation or reliability
+recovery. No production registration/publication, workflow dispatch, deployment
+or scheduling activation is authorised by the preparation artifact. Existing
+SEO priorities, retailer recovery, Phase A/B and approval controls are unchanged.
+See [PPLabs preparation](retailer-automation/PPLABS-ONBOARDING-2026-12-09.md).
+
 **9 December 2026 Sprint11 — production verified; minimal closeout:**
 PR613 reviewed85338abf was normally squash merged asbf1c9248 with exact-tree
 parity7c1e6f2a. Correct Git/main Productiondpl_FuHqkbSkk3YKNDdFw5U6fnXvTNqZ

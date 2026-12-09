@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "PREPARATION_ONLY",
+  "retailer": {
+    "name": "Precision Performance Labs",
+    "slug": "precision-performance-labs",
+    "website": "https://www.precisionperformancelabs.co.uk"
+  },
+  "source_platform": "SHOPIFY",
+  "reference_feed": "https://ppl-supplementscout-catalogue.onrender.com/feed.json",
+  "reference_feed_policy": "DOCUMENTATION_ONLY_NO_FALLBACK",
+  "source_fetch": {
+    "market_country": "GB",
+    "pagination_completion": "short-page",
+    "maximum_attempts": 3,
+    "retry_base_delay_ms": 500,
+    "timeout_ms": 30000,
+    "maximum_pages": 20
+  },
+  "source_baseline": { "product_count": 1075, "variant_count": 2679 },
+  "shipping_policy": { "mode": "threshold", "free_from_gbp": "75.00", "standard_gbp": "2.49" },
+  "affiliate_policy": { "network": "BixGrow", "parameter": "bg_ref", "identifier": "1MzLuFD8Vv" },
+  "commercial_terms": {
+    "confirmed_by": "owner-provided retailer confirmation, 8 December 2026",
+    "standard_commission_percent": "5",
+    "brand_commission_percent": { "Naughty Boy": "7.5" },
+    "lifetime_customer_commission": "RETAILER_CONFIRMED_NOT_INDEPENDENTLY_TESTED",
+    "click_registration": "MANUALLY_VERIFIED_2026_12_08",
+    "purchase_attribution": "NOT_INDEPENDENTLY_TESTED"
+  },
+  "guardrails": {
+    "preserve_existing_urls": true,
+    "allowed_existing_offer_hosts": ["www.precisionperformancelabs.co.uk"],
+    "source_freshness_hours": 24,
+    "future_clock_skew_minutes": 5
+  },
+  "policy": {
+    "catalogue_creates": false,
+    "new_variants": false,
+    "automatic_publication": false,
+    "scheduled_activation": false,
+    "maximum_pilot_variants": 20,
+    "missing_source_records": "BLOCK_OR_REVIEW_NEVER_INFER_OOS"
+  }
+}

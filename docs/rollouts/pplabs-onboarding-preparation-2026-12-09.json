@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_PRODUCTION_APPROVAL_PENDING",
+  "starting_commit": "35f7df4fec4ff596e9b4d03a980f625eec92a424",
+  "branch": "feat/pplabs-commercial-onboarding-20261209",
+  "production_writes": 0,
+  "deployments": 0,
+  "workflow_dispatches": 0,
+  "runtime_code_changes": 0,
+  "source": {
+    "status": "PREPARED_NOT_APPROVED",
+    "database_writes": 0,
+    "captured_at": "2026-12-09T10:16:38.355Z",
+    "raw_source_fingerprint": "3e2976999e9c0d9f7f5c2d46fdfe24341be84b23203457eefd44d662cf3e31ca",
+    "semantic_source_fingerprint": "44eb42684624160e12181037b807765bccfd45dfd8b974181cb3c6bef163dfa4",
+    "products": 1075,
+    "variants": 2679,
+    "in_stock": 2207,
+    "out_of_stock": 472,
+    "status_counts": {
+      "AMBIGUOUS_REVIEW": 1127,
+      "SAFE_EXISTING_VARIANT": 326,
+      "BRAND_REVIEW": 25,
+      "VARIANT_REVIEW": 116,
+      "NEW_PRODUCT_REVIEW": 1048,
+      "CANONICAL_TARGET_COLLISION": 2,
+      "HIGH_CONFIDENCE_REVIEW": 19,
+      "EXCLUDED": 16
+    },
+    "safe_candidates": 326,
+    "safe_in_stock": 265,
+    "safe_out_of_stock": 61,
+    "unmatched_families": 527,
+    "missing_variant_families": 52,
+    "brand_aliases": []
+  },
+  "existing_importer_preflight": {
+    "environment": "LOCAL_TEST_ONLY_UNREGISTERED_RETAILER",
+    "candidates": 326,
+    "planned": 321,
+    "in_stock": 260,
+    "out_of_stock": 61,
+    "held": [
+      {
+        "row": 7,
+        "reason": "invalid size evidence: 90 Tabs"
+      },
+      {
+        "row": 14,
+        "reason": "invalid size evidence: 90 Tabs"
+      },
+      {
+        "row": 44,
+        "reason": "invalid size evidence: 200 Tabs"
+      },
+      {
+        "row": 61,
+        "reason": "invalid size evidence: 44 Packs"
+      },
+      {
+        "row": 307,
+        "reason": "missing canonical product_variant"
+      }
+    ],
+    "production_executable": false
+  },
+  "pilot": {
+    "rows": 20,
+    "products": 8,
+    "planned": 20,
+    "blocked": 0,
+    "products_created": 0,
+    "variants_created": 0,
+    "naughty_boy_rows": 1,
+    "creatine_rows": 6,
+    "protein_rows": 13,
+    "live_readback": {
+      "captured_at": "2026-12-09T10:30:31.962Z",
+      "products": 8,
+      "variants": 20,
+      "pass": true
+    },
+    "local_replay": {
+      "environment": "LOCAL_TEST_ONLY_IN_MEMORY_AFTER_STATE",
+      "planned": 20,
+      "blocked": 0,
+      "all_noop": true
+    },
+    "production_executable": false
+  },
+  "production_validator_preflight": {
+    "identity": {
+      "current_user": "retailer_catalogue_production_validator",
+      "read_only": "on"
+    },
+    "functions": [
+      {
+        "proname": "apply_approved_retailer_identity_bootstrap",
+        "body_md5": "c8bcbc67b4a1258906a95dba91653392"
+      },
+      {
+        "proname": "apply_approved_reviewed_catalogue_v3_plan",
+        "body_md5": "5c571d1b11203e94a8f6b42dbef3e8e2"
+      },
+      {
+        "proname": "approve_retailer_identity_bootstrap",
+        "body_md5": "716355406700f5c4c47e93e4f16f4c37"
+      },
+      {
+        "proname": "approve_reviewed_catalogue_v3_plan",
+        "body_md5": "e9451b905758d85de1fe5d979842abe5"
+      },
+      {
+        "proname": "validate_retailer_identity_bootstrap_plan",
+        "body_md5": "334bf7b6393ea7a75492b3f96c9e6a84"
+      },
+      {
+        "proname": "validate_reviewed_catalogue_v3_plan_read_only",
+        "body_md5": "dbcaec59ef3941ac2c4d31d3f70160a7"
+      }
+    ]
+  },
+  "verification": {
+    "targeted_tests": {
+      "pass": 44,
+      "fail": 0
+    },
+    "quick": {
+      "status": "PASS",
+      "tests": 1651,
+      "pass": 1648,
+      "fail": 0,
+      "skipped": 3
+    },
+    "full": {
+      "status": "PASS",
+      "tests": 4685,
+      "pass": 4682,
+      "fail": 0,
+      "skipped": 3,
+      "typecheck": "PASS",
+      "eslint": {
+        "errors": 0,
+        "existing_warnings": 5
+      },
+      "baseline_migrations": "PASS",
+      "production_build": "PASS_ISOLATED_NO_PRODUCTION_CREDENTIALS"
+    },
+    "postgres_integration": {
+      "pass": 2,
+      "skipped": 2,
+      "reason": "Docker daemon unavailable"
+    },
+    "staging": "NOT_RUN: standard protected staging validator credential missing",
+    "live_postflight": "NOT_RUN: production registration and publication not approved",
+    "project_guardian": "PASS"
+  },
+  "approval": {
+    "retailer_registration": "PENDING",
+    "pilot_publication": "PENDING",
+    "refresh_activation": "NOT_AUTHORIZED",
+    "scheduling": "NOT_OPERATIONALLY_VERIFIED"
+  },
+  "artifacts": [
+    {
+      "name": "shopify-source.json",
+      "sha256": "9ef7ef2486a437d96b97997e2fe2d0507206b8fa4554728c5be162a058d92ec2",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "canonical.json",
+      "sha256": "d74ded70088fc3f2acef3a2e5ebd1b6d3332b82f594c5fbd46d70792b42d485b",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "prepared/assessment.json",
+      "sha256": "f490d2460fcf587debb74784217b5660f68c8463418bb80bf9ce158ce527a8d4",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "prepared/review-queue.json",
+      "sha256": "1f9810324945b3c6f4154572de9b003ff48300239bd5a2bdd693015d897f4c7e",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "prepared/safe-candidates.json",
+      "sha256": "98e0f8cd83f5d8662488d6bf1b3fd198ff473803d08b3c032f73b8a81e6e72af",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "scoped-canonical-full.json",
+      "sha256": "71b6c4f7e516bd7ae05d71cef42959a9a7e7b5ebaa26f86bdd2c29aae133f3b3",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "all-candidates-dry-run.json",
+      "sha256": "7b5d6f5157a8223681db9c869be53d5f49bb74028e98d384fa09f400b4167926",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "pilot.csv",
+      "sha256": "85dc6d807063619fc8dd50c2512f6f68670042a6911ba7aa61d3951ac0a1d3c9",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "pilot-local-dry-run.json",
+      "sha256": "91f7456fd6445bdad1b723f8a862fddbb645c4c2a85bdd3701136565102e12e4",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "pilot-live-readback.json",
+      "sha256": "1c8dfaf45df5b0a76a55194c049b420eec9aa0ac767a98a630f9be9cd46c7d6a",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "pilot-local-replay.json",
+      "sha256": "48111355762d43cb743e73c99d128a514dea22663b5299482ba7256a01b6828e",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "production-preflight.json",
+      "sha256": "219d5df3841f1daea3a0cf5582d363788a43997d53b6d9a184eade9f5e311675",
+      "storage": "private local preparation directory outside Git"
+    },
+    {
+      "name": "registration-readonly-validation.json",
+      "sha256": "9b0af0ee69f1b55964f89563202c8e7864cbc62224a986075200b5d61dad3c19",
+      "storage": "private local preparation directory outside Git"
+    }
+  ],
+  "registration_validation": {
+    "status": "VALIDATED_READ_ONLY_NOT_APPROVED",
+    "captured_at": "2026-12-09T10:36:25.961Z",
+    "plan_fingerprint": "f945526cbee57461db5ef44e28ac5546",
+    "source_fingerprint": "cc17eda4a2811c2e123d8454b5bf6e54007c3b8bf761950f07c4b4805b84c30f",
+    "artifact_sha256": "ccd6733e5ada21f8c7b00c4315b4d959b491db27a28b708c011b54107559c870",
+    "expires_at": "2026-12-09T12:36:25.227+00:00",
+    "expected_absent": {
+      "normalized_name_matches": 0,
+      "normalized_slug_matches": 0,
+      "canonical_website_origin_matches": 0
+    },
+    "expected_delta": {
+      "offers": 0,
+      "products": 0,
+      "retailers": 1,
+      "price_history": 0,
+      "product_variants": 0,
+      "retailer_products": 0
+    },
+    "owner_approval": false
+  },
+  "source_identifier_quality": {
+    "products": 1075,
+    "variants": 2679,
+    "brands": 121,
+    "sku_present": 2678,
+    "duplicate_sku_groups": 1,
+    "duplicate_sku_rows": 2,
+    "examples": [
+      [
+        "BLK002",
+        [
+          {
+            "product": "16080848257358",
+            "variant": "61509459509582"
+          },
+          {
+            "product": "16093574103374",
+            "variant": "60943859319118"
+          }
+        ]
+      ]
+    ]
+  }
+}

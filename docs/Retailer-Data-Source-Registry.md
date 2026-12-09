@@ -578,6 +578,23 @@ Products with at least 2 active retailers.
   readback and all 20 public product pages passed. Original rows 3 and 5 remain
   excluded.
 
+## Precision Performance Labs — 9 December 2026 preparation
+
+- Confirmed commercial partner; BixGrow `bg_ref=1MzLuFD8Vv`, 5% standard,
+  7.5% Naughty Boy; lifetime customer commission retailer-confirmed, purchase
+  attribution independently untested.
+- Primary source: existing Shopify reader against
+  `https://www.precisionperformancelabs.co.uk` in GB context. The supplied Render
+  feed is a documented reference, without a new parser or fallback.
+- Fresh source: 1,075 products / 2,679 variants. Existing matching plus strict
+  identity checks yields 326 candidates; existing offline importer accepts 321
+  (260 in stock / 61 out of stock), holding five. None is publication-approved.
+- Exact 20-variant existing-product pilot prepared and independently re-read;
+  production retailer registration and publication remain pending. No production
+  writes, deployment, workflow dispatch or schedule activation.
+- Configuration-first audit and guarded operations:
+  [PPLabs preparation](retailer-automation/PPLABS-ONBOARDING-2026-12-09.md).
+
 ## Initial registry template
 
 | Retailer | Platform | Source | Affiliate network | Feed | Overlap | Commercial score | Integration score | Status | Next action |
