@@ -1,0 +1,743 @@
+{
+  "schema_version": 1,
+  "kind": "PPLABS_596_PRODUCTION_PUBLICATION_AND_NEXT_APPROVAL",
+  "date": "2026-12-09",
+  "retailer_id": 17,
+  "execution_commit": "35f7df4fec4ff596e9b4d03a980f625eec92a424",
+  "authorised_at": "2026-12-09T18:24:45.541Z",
+  "source_snapshot_sha256": "e1559237ef250dbac8e852810bfe843919171c7eeb03d4f738e399c803c13b35",
+  "verified_at": "2026-12-09T18:43:40.563Z",
+  "final_source_capture": "2026-12-09T18:43:21.287Z",
+  "final_source_sha256": "e93e86a63432d4881129402bd8982f7197077c9efff62f80ab0704fb253bf101",
+  "source_products": 1080,
+  "source_variants": 2684,
+  "baseline_offers": 448,
+  "verified_offers": 596,
+  "coverage_pct": 22.21,
+  "unpublished_source_variants": 2088,
+  "stock": {
+    "in_stock": 489,
+    "out_of_stock": 107
+  },
+  "production_delta": {
+    "retailers": 0,
+    "canonical_products": 8,
+    "canonical_variants": 47,
+    "mappings": 148,
+    "offers": 148,
+    "initial_history_rows": 148,
+    "existing_canonical_metadata_changes": 0,
+    "unexpected_writes": 0
+  },
+  "packages": {
+    "A": {
+      "package_sha256": "2b92b67aca6a9a93c1b22b4bdecda9023dc828b25248cc960585869c9cea83fd",
+      "published": 6,
+      "batches": [
+        {
+          "profile": "six-production-bound-nxt-siblings-v2-paid-1",
+          "readback_at": "2026-12-09T18:30:34.090Z",
+          "rows": 6,
+          "in_stock": 4,
+          "out_of_stock": 2,
+          "independent_sha256": "5d27a51caab2a017229548e4ccc328826155c716b78240953b1385069633325b",
+          "public_sha256": "d456d07c71daf358057ebc1bc5b0ade3e171b81caf907fb44f926906fca30216"
+        }
+      ],
+      "in_stock": 4,
+      "out_of_stock": 2
+    },
+    "B": {
+      "package_sha256": "779b0909f63835962b6711a9751c33dd714a8061f77a41481a996a4e0725c72c",
+      "published": 1,
+      "batches": [
+        {
+          "profile": "per4m-cereal-milk-refreshed-v2-paid-1",
+          "readback_at": "2026-12-09T18:32:13.452Z",
+          "rows": 1,
+          "in_stock": 0,
+          "out_of_stock": 1,
+          "independent_sha256": "cd2a741be679b9f8da8102c8b7243f9b44b9c0642b61fd3d8dd348617a5066fa",
+          "public_sha256": "e2f9ca45f9c374e98290cca4bd85cd0a609b3b6b8591c764849eec7a976986b9"
+        }
+      ],
+      "in_stock": 0,
+      "out_of_stock": 1
+    },
+    "C": {
+      "package_sha256": "bc706f782d3f286c49133dd07f624d61e1a9709476bb5bba46d7df82609a4959",
+      "published": 2,
+      "batches": [
+        {
+          "profile": "additional-professional-and-vyomax-v2-anchors-paid-1",
+          "readback_at": "2026-12-09T18:33:01.882Z",
+          "rows": 2,
+          "in_stock": 2,
+          "out_of_stock": 0,
+          "independent_sha256": "cab1172c93f7873fb78e39e901bf6c2277604e939735628c054bdf5aefb63c54",
+          "public_sha256": "9c397b83d74ec8a8f7c0cbc517ba7530a06edfaa9ce2b72bff258f66a6e99ed5"
+        }
+      ],
+      "in_stock": 2,
+      "out_of_stock": 0
+    },
+    "D": {
+      "package_sha256": "333a0e15346398d85136861c85bbe4db7b54f0c40d969d47fd6d0727dda081bc",
+      "published": 51,
+      "batches": [
+        {
+          "profile": "next-bulk-existing-targets-v2-paid-1",
+          "readback_at": "2026-12-09T18:34:27.766Z",
+          "rows": 20,
+          "in_stock": 14,
+          "out_of_stock": 6,
+          "independent_sha256": "8b556cc8dbf2e6e0ee38c5d01b1cf6068a0af7d2611f59b350a873b63edf0adf",
+          "public_sha256": "38bf8d1538e2d66bf6085354ab3ca8fd4873a1bd1374dbb28c427bb11cf9e38a"
+        },
+        {
+          "profile": "next-bulk-existing-targets-v2-paid-2",
+          "readback_at": "2026-12-09T18:37:43.432Z",
+          "rows": 20,
+          "in_stock": 15,
+          "out_of_stock": 5,
+          "independent_sha256": "f131ff25c5dda68cbe71b86d2df655d9bf93c95a22a0159dc8d98afabdb06cf8",
+          "public_sha256": "e417de16164d03aea4b653953666345650a55d02c78147ee789cefc522c10d38"
+        },
+        {
+          "profile": "next-bulk-existing-targets-v2-paid-3",
+          "readback_at": "2026-12-09T18:39:19.382Z",
+          "rows": 11,
+          "in_stock": 11,
+          "out_of_stock": 0,
+          "independent_sha256": "b625bff765278729488a352eb5a14338b5f9921b0a343cdc7470a6b1a1c4c771",
+          "public_sha256": "9496b2e295dd8eb85d4566d23391227e44c6b4f3986f31e0b4aec31713aa78eb"
+        }
+      ],
+      "in_stock": 40,
+      "out_of_stock": 11
+    },
+    "E": {
+      "package_sha256": "2ad4d79eeee8f76f3d61f3db698998e6f0e8a30f84608cfb3de325036840af6d",
+      "published": 10,
+      "batches": [
+        {
+          "profile": "grouped-approved-exact-alias-v4-paid-1",
+          "readback_at": "2026-12-09T18:39:57.021Z",
+          "rows": 10,
+          "in_stock": 5,
+          "out_of_stock": 5,
+          "independent_sha256": "780f2f56e9c26d45e3f6dba486df63b223e1561190be73207562115e8da1cdc3",
+          "public_sha256": "2ad45d9e0c0bb5ed05b3cfe2a2b491010658eb3a87b136e66bb2dca8b3e3289c"
+        }
+      ],
+      "in_stock": 5,
+      "out_of_stock": 5
+    },
+    "F": {
+      "package_sha256": "00720dea076686a30dba9e1098e7b471200c8ff4af6b46d3343a1c2bbe571e66",
+      "published": 19,
+      "batches": [
+        {
+          "profile": "grouped-approved-missing-and-anchors-v2-paid-1",
+          "readback_at": "2026-12-09T18:40:33.694Z",
+          "rows": 19,
+          "in_stock": 17,
+          "out_of_stock": 2,
+          "independent_sha256": "3ca6dd95637eef1bd4dc9738b5406f852533a02486dd702c95c7fddf6240b9cc",
+          "public_sha256": "f456bc3281fefefaf421fc4df255b98f77e40a6093fb6b3848c1be4501627bb7"
+        }
+      ],
+      "in_stock": 17,
+      "out_of_stock": 2
+    },
+    "G": {
+      "package_sha256": "d793a7108a65d50b547af818c86fbc09b1cc22654bc4a46323191e01d6f6f068",
+      "published": 39,
+      "batches": [
+        {
+          "profile": "wider-exact-existing-v2-paid-1",
+          "readback_at": "2026-12-09T18:41:16.450Z",
+          "rows": 20,
+          "in_stock": 16,
+          "out_of_stock": 4,
+          "independent_sha256": "4c70ebbc145ce759499c6e681f5f98134c8ab8aa7a89b57156c18cae1839bebf",
+          "public_sha256": "e1b60a1f672e50a64b2f2ccbf8b96bb3be84e6b8d37e1de6251f6b65ab4c363c"
+        },
+        {
+          "profile": "wider-exact-existing-v2-paid-2",
+          "readback_at": "2026-12-09T18:41:57.297Z",
+          "rows": 19,
+          "in_stock": 19,
+          "out_of_stock": 0,
+          "independent_sha256": "9080b8c9ac8ec1824a2bde0ebbecc8e5e1777047c3755582b3effd21d1ea1b6a",
+          "public_sha256": "4b17eae1118ee1eb262682107adee2bb87e03163bcbd00daa2a5bb407c09c4a8"
+        }
+      ],
+      "in_stock": 35,
+      "out_of_stock": 4
+    },
+    "H": {
+      "package_sha256": "0152075f0d47f10038b7eab01c9b75e9d923cf4198a66133b2f9089bd7f028fc",
+      "published": 18,
+      "batches": [
+        {
+          "profile": "wider-missing-and-anchors-v2-paid-1",
+          "readback_at": "2026-12-09T18:42:38.955Z",
+          "rows": 18,
+          "in_stock": 17,
+          "out_of_stock": 1,
+          "independent_sha256": "3ebf71fcd84d095ae5034a01a1cc76a4615f7327b9819eb59ce3547bbbf86de4",
+          "public_sha256": "d54402c94468b5261ce306ec426ee91f4730b10f40599d652fbf8450074a834f"
+        }
+      ],
+      "in_stock": 17,
+      "out_of_stock": 1
+    },
+    "I": {
+      "package_sha256": "8bd4c269f50d87b163df2d85c08995e7ef7bc96fb778761e711070718c6db61f",
+      "published": 2,
+      "batches": [
+        {
+          "profile": "previously-held-cnp-missing-v2-paid-1",
+          "readback_at": "2026-12-09T18:43:07.703Z",
+          "rows": 2,
+          "in_stock": 0,
+          "out_of_stock": 2,
+          "independent_sha256": "0db84d6b67136424c4a8097dce82dea154406b5ada66eb4796c2a93917f1ef2e",
+          "public_sha256": "2b4ef8a6e34e14e7ba784f18e99eaacf8e32d3518021bd7ec81f6a954d5f13cd"
+        }
+      ],
+      "in_stock": 0,
+      "out_of_stock": 2
+    }
+  },
+  "safeguards": {
+    "public_purchasable": 120,
+    "public_purchase_link_suppressed": 28,
+    "replay_rejected_zero_writes": 148,
+    "baseline_commercial_drift": 0,
+    "unwanted_gtin_changes": 0,
+    "affiliate_outbound_requests": 0,
+    "active_approvals_remaining": 0,
+    "refresh_registration": 0,
+    "enabled_observation_producers": 0
+  },
+  "recovery": {
+    "scope": "next-bulk-existing-targets-v2-paid-2",
+    "issue": "Independent readback query timed out after the existing executor returned success.",
+    "resolution": "Fresh independent readback proved all twenty planned commits and consumed approvals. Replay and public checks passed. The apply command was not repeated."
+  },
+  "anchors": [
+    {
+      "shopify_variant_id": "60870226084174",
+      "product_id": "1535",
+      "variant_id": "4724",
+      "offer_id": "5249",
+      "canonical_family": "NXT Nutrition Beef Protein Isolate Professional 1.8kg"
+    },
+    {
+      "shopify_variant_id": "60943906570574",
+      "product_id": "1536",
+      "variant_id": "4725",
+      "offer_id": "5250",
+      "canonical_family": "Vyomax Nutrition Protein Flapjacks 12 × 100g"
+    },
+    {
+      "shopify_variant_id": "60729312313678",
+      "product_id": "1537",
+      "variant_id": "4741",
+      "offer_id": "5327",
+      "canonical_family": "PER4M Advanced Protein Blend 1.8kg"
+    },
+    {
+      "shopify_variant_id": "60870338183502",
+      "product_id": "1538",
+      "variant_id": "4742",
+      "offer_id": "5328",
+      "canonical_family": "Applied Nutrition Essential Protein 400g"
+    },
+    {
+      "shopify_variant_id": "60943637545294",
+      "product_id": "1539",
+      "variant_id": "4743",
+      "offer_id": "5329",
+      "canonical_family": "Applied Nutrition Essential Protein 800g"
+    },
+    {
+      "shopify_variant_id": "60943558508878",
+      "product_id": "1540",
+      "variant_id": "4744",
+      "offer_id": "5330",
+      "canonical_family": "Applied Nutrition Essential Protein 1.6kg"
+    },
+    {
+      "shopify_variant_id": "60726712566094",
+      "product_id": "1541",
+      "variant_id": "4747",
+      "offer_id": "5372",
+      "canonical_family": "Grenade Protein Bars 12 x 60g"
+    },
+    {
+      "shopify_variant_id": "60726500983118",
+      "product_id": "1542",
+      "variant_id": "4762",
+      "offer_id": "5387",
+      "canonical_family": "NXT Nutrition TNT Nuclear 420g"
+    }
+  ],
+  "hydration_gtin_review": {
+    "evidence_sha256": "cbf68573aa77b60c979f7b2c6f60b9f49ede5209dd1c0cfe40b988a4381e6f64",
+    "published_variants": [
+      {
+        "offer_id": "5146",
+        "source_variant_id": "60738309587278",
+        "canonical_variant_id": "4437",
+        "source_flavour": "Summer Fruits",
+        "retailer_sku": "NAU214",
+        "storefront_gtin": "734071264299",
+        "manufacturer_flavour_for_gtin": "Fizzy Peach Sweets",
+        "manufacturer_gtin_for_source_flavour": "703818981850",
+        "persisted_gtin": null
+      },
+      {
+        "offer_id": "5147",
+        "source_variant_id": "60738309620046",
+        "canonical_variant_id": "4476",
+        "source_flavour": "Strawberry Kiwi",
+        "retailer_sku": "NAU207",
+        "storefront_gtin": "640516989842",
+        "manufacturer_flavour_for_gtin": "Cherry Mango",
+        "manufacturer_gtin_for_source_flavour": "640516989859",
+        "persisted_gtin": null
+      },
+      {
+        "offer_id": "5150",
+        "source_variant_id": "60738309783886",
+        "canonical_variant_id": "4475",
+        "source_flavour": "Blueberry Pineapple",
+        "retailer_sku": "NAU213",
+        "storefront_gtin": "703818981850",
+        "manufacturer_flavour_for_gtin": "Summer Fruits",
+        "manufacturer_gtin_for_source_flavour": "703818981874",
+        "persisted_gtin": null
+      },
+      {
+        "offer_id": "5152",
+        "source_variant_id": "60738309849422",
+        "canonical_variant_id": "4471",
+        "source_flavour": "Candy Bubblegum",
+        "retailer_sku": "NAU211",
+        "storefront_gtin": "640516989835",
+        "manufacturer_flavour_for_gtin": "Pink Lemonade",
+        "manufacturer_gtin_for_source_flavour": null,
+        "persisted_gtin": null
+      },
+      {
+        "offer_id": "5153",
+        "source_variant_id": "60738309882190",
+        "canonical_variant_id": "4469",
+        "source_flavour": "Pink Lemonade",
+        "retailer_sku": "NAU212",
+        "storefront_gtin": "703818981874",
+        "manufacturer_flavour_for_gtin": "Blueberry Pineapple",
+        "manufacturer_gtin_for_source_flavour": "640516989835",
+        "persisted_gtin": null
+      },
+      {
+        "offer_id": "5154",
+        "source_variant_id": "60738309914958",
+        "canonical_variant_id": "4472",
+        "source_flavour": "Strawberry Mango",
+        "retailer_sku": "NAU209",
+        "storefront_gtin": "703818981751",
+        "manufacturer_flavour_for_gtin": "Ultra Energy",
+        "manufacturer_gtin_for_source_flavour": "703818981768",
+        "persisted_gtin": null
+      },
+      {
+        "offer_id": "5155",
+        "source_variant_id": "60738309947726",
+        "canonical_variant_id": "4477",
+        "source_flavour": "Pick N Mix",
+        "retailer_sku": "NAU216",
+        "storefront_gtin": "734071264305",
+        "manufacturer_flavour_for_gtin": "Mafiosa Twist",
+        "manufacturer_gtin_for_source_flavour": "703818981867",
+        "persisted_gtin": null
+      },
+      {
+        "offer_id": "5156",
+        "source_variant_id": "60738309980494",
+        "canonical_variant_id": "4470",
+        "source_flavour": "Cherry Mango",
+        "retailer_sku": "NAU208",
+        "storefront_gtin": "703818981768",
+        "manufacturer_flavour_for_gtin": "Strawberry Mango",
+        "manufacturer_gtin_for_source_flavour": "640516989842",
+        "persisted_gtin": null
+      }
+    ],
+    "approved_row_overlap": 0,
+    "independently_verified_new_strawberry_pineapple_variant": [
+      {
+        "id": "60738309718350",
+        "sku": "NAU220",
+        "flavour": "Strawberry Pineapple",
+        "gtin": "742978743038",
+        "independent_same_pack_gtin_evidence": "https://www.squareonegym.co.uk/shop/product/naughty-boy-hydration-255g-strawberry-pineapple"
+      }
+    ],
+    "source_evidence": [
+      "https://www.precisionperformancelabs.co.uk/products/naughty-boy-hydration-255g.js",
+      "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+    ],
+    "followup": "Verify exact SKU labels before any existing offer identity change."
+  },
+  "pending_approval": {
+    "consolidated_sha256": "938c4d157196437395c26ede9aa972a6fe26e94ccf04bb782eea3ce58da58192",
+    "existing_identity_publication": {
+      "expected_delta": {
+        "retailers": 0,
+        "canonical_products": 0,
+        "canonical_variants": 63,
+        "mappings": 65,
+        "offers": 65,
+        "initial_history": 65
+      },
+      "dependent_scope_sha256": "7653a4d5697e9fc0f3a1cf6b493d9bac7b01048f53509b9804569eb849d36990",
+      "dependent_packages": [
+        {
+          "scope": "nxt-professional-vyomax-production-bound-8-v2",
+          "sha256": "61d5a26789c9baa7db36f2c1af0291ca2ed547338d4a806ae7d050854056fba3",
+          "expected_delta": {
+            "source_rows": 8,
+            "in_stock": 6,
+            "out_of_stock": 2,
+            "canonical_products": 0,
+            "canonical_variants": 8,
+            "mappings": 8,
+            "offers": 8,
+            "initial_history": 8
+          },
+          "batches": [
+            {
+              "profile": "nxt-professional-vyomax-production-bound-8-v2-paid-1",
+              "dry_run_sha256": "038fbc91d2940e96c5be89fed4332b74e2daa7c8aa456998879e6fdf450532ab",
+              "manifest_sha256": "915ac74290fb77500a5fce18bb606111c435666901210e40b172aa4ce782b9b1"
+            }
+          ]
+        },
+        {
+          "scope": "per4m-applied-new-pack-production-bound-34-v2",
+          "sha256": "bbee4b55a9dda91c581c33e539c80d22f38353e7a63e73139bfa0b38e8c6bcaf",
+          "expected_delta": {
+            "source_rows": 34,
+            "in_stock": 32,
+            "out_of_stock": 2,
+            "canonical_products": 0,
+            "canonical_variants": 34,
+            "mappings": 34,
+            "offers": 34,
+            "initial_history": 34
+          },
+          "batches": [
+            {
+              "profile": "per4m-applied-new-pack-production-bound-34-v2-paid-1",
+              "dry_run_sha256": "2641571f1e403553eaf3bec94ab6a153209eb1fa8ef843cd4d776c8b0d5abee1",
+              "manifest_sha256": "0eda587c8fdfb1a226ed1e30341bf772ced3f246ee36348d8bacb2f5c3fcf799"
+            },
+            {
+              "profile": "per4m-applied-new-pack-production-bound-34-v2-paid-2",
+              "dry_run_sha256": "2e4d4cc005ffe5738005c70e3b218cd17763430cfe2142610dfdf7098c743290",
+              "manifest_sha256": "2aa6cfca2210e5425b3b5720a5d28c13e6335684b24a1f36504ddf177dd851fd"
+            }
+          ]
+        },
+        {
+          "scope": "grenade-box-production-bound-13-v2",
+          "sha256": "4190645526599c168a4104ca38a037f53b71accfb30c9a267db35d073ff3cc52",
+          "expected_delta": {
+            "source_rows": 13,
+            "in_stock": 13,
+            "out_of_stock": 0,
+            "canonical_products": 0,
+            "canonical_variants": 13,
+            "mappings": 13,
+            "offers": 13,
+            "initial_history": 13
+          },
+          "batches": [
+            {
+              "profile": "grenade-box-production-bound-13-v2-paid-1",
+              "dry_run_sha256": "825a69e0b9ff6ce19433023b47da4315095156a2d40e748108a91ddf6df271a7",
+              "manifest_sha256": "2a35ece4fc17f672617ebeab32e71df806828540bc2bc90d1c60547584cf8b14"
+            }
+          ]
+        },
+        {
+          "scope": "nxt-tnt-nuclear-production-bound-8-v2",
+          "sha256": "517a950f56512459db599e18b0cba8b0e050145df83db67a5692552fed75df6e",
+          "expected_delta": {
+            "source_rows": 8,
+            "in_stock": 8,
+            "out_of_stock": 0,
+            "canonical_products": 0,
+            "canonical_variants": 8,
+            "mappings": 8,
+            "offers": 8,
+            "initial_history": 8
+          },
+          "batches": [
+            {
+              "profile": "nxt-tnt-nuclear-production-bound-8-v2-paid-1",
+              "dry_run_sha256": "e466acefc3122d398e77d2fa9778cfb9c541ed16741e14242eccf7c76b43892e",
+              "manifest_sha256": "3ee550dc7fb89e088560735d9ce7a39191d6c055330b00e2f3dc4294f420a114"
+            }
+          ]
+        }
+      ],
+      "cnp_two_v4_sha256": "8909566c7e9afabb178cf5b3ea1ad78db8c49a2d508d6c2c97484440861155d3"
+    },
+    "frontier": {
+      "identity_sha256": "fa41a5ebeed0636f47a361ef0c48f28f8973c1f5b00ba07c04b9b598c4690121",
+      "existing": {
+        "sha256": "90183293d863c0b136d1a895a87a58fab0185d5398195d4627cdaa0aaa670891",
+        "expected_delta": {
+          "source_rows": 7,
+          "in_stock": 7,
+          "out_of_stock": 0,
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 7,
+          "offers": 7,
+          "initial_history": 7
+        },
+        "batches": [
+          {
+            "profile": "next-frontier-existing-v2-paid-1",
+            "dry_run_sha256": "c3ae31cbb7f3ef95e53bf818717330868013e0c48ba82d47e31efce2d660afbf",
+            "manifest_sha256": "dd2e9536445f7ab6cdf1adae77ea9b32eb140d4675e4fc8e3d138c337493e14f"
+          }
+        ]
+      },
+      "creations": {
+        "sha256": "03ae8163f83f2f1d1b41e0972cffaddd802b3341566de94165c554df9d0f74d8",
+        "expected_delta": {
+          "source_rows": 8,
+          "in_stock": 8,
+          "out_of_stock": 0,
+          "canonical_products": 5,
+          "canonical_variants": 8,
+          "mappings": 8,
+          "offers": 8,
+          "initial_history": 8
+        },
+        "batches": [
+          {
+            "profile": "next-frontier-missing-and-anchors-v2-paid-1",
+            "dry_run_sha256": "f1013a816a55b7143078e19d2e1966d906f840de0db28924878401808c55c9c1",
+            "manifest_sha256": "d8ba10f440e5a81e93d95dc89f6c6ff862901e7793d93acb27d87ceee20a12b1"
+          }
+        ]
+      },
+      "family_counts": [
+        [
+          "Naughty Boy ESCO Protein Bars 12 x 65g",
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          "Naughty Boy Creatine Monohydrate 450g",
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          "Naughty Boy Menace V2 210g",
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          "Naughty Boy Menace V2 210g Cherry Razz",
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          "Mutant Hardcore BCAA 390g",
+          8,
+          8,
+          1,
+          7,
+          0
+        ],
+        [
+          "Refined Nutrition Ultra EAA 300g",
+          13,
+          8,
+          1,
+          7,
+          5
+        ],
+        [
+          "Applied Nutrition ISO-XP 850g",
+          11,
+          8,
+          1,
+          10,
+          0
+        ],
+        [
+          "USN Muscle Fuel Anabolic 2kg",
+          7,
+          7,
+          3,
+          0,
+          4
+        ],
+        [
+          "USN BlueLab Whey 908g",
+          7,
+          7,
+          1,
+          0,
+          6
+        ],
+        [
+          "PER4M Meal Replacement 1.8kg",
+          11,
+          7,
+          0,
+          0,
+          11
+        ],
+        [
+          "PER4M Isolate Zero 900g",
+          20,
+          13,
+          0,
+          0,
+          15
+        ],
+        [
+          "Optimum Nutrition Gold Standard Whey 768-780g",
+          8,
+          7,
+          3,
+          0,
+          5
+        ],
+        [
+          "Optimum Nutrition Gold Standard Whey 450-480g",
+          6,
+          6,
+          1,
+          0,
+          5
+        ],
+        [
+          "GHOST BCAA V2 30 Servings",
+          7,
+          7,
+          1,
+          0,
+          6
+        ]
+      ],
+      "future_sibling_candidates": 25
+    },
+    "cnp_five": {
+      "identity_sha256": "f7988acd562c5d9a68000cf1fc2b3c798f7a1be9b16b2e41daeb1c4b86434609",
+      "expected_immediate_writes": 0,
+      "exact_rows": [
+        {
+          "source_variant_id": "60726496788814",
+          "canonical_variant_id": "2255",
+          "gtin": "5060547313693",
+          "manufacturer_sku": "CNP27004",
+          "source_flavour": "Grape",
+          "canonical_flavour": "Grape Gazillionz",
+          "in_stock": true,
+          "proof": [
+            "https://www.precisionperformancelabs.co.uk/products/cnp320.js",
+            "https://cnpprofessional.co.uk/products/loaded-eaa.js",
+            "https://6pack-supplements.co.uk/product/cnp-loaded-eaa-grape-gazillionz-300g/"
+          ]
+        },
+        {
+          "source_variant_id": "60726496821582",
+          "canonical_variant_id": "819",
+          "gtin": "5060547316946",
+          "manufacturer_sku": "CNP27008",
+          "source_flavour": "Lemon Drop",
+          "canonical_flavour": "Lemon",
+          "in_stock": true,
+          "proof": [
+            "https://www.precisionperformancelabs.co.uk/products/cnp320.js",
+            "https://cnpprofessional.co.uk/products/loaded-eaa.js",
+            "https://jonssupplements.co.uk/products/cnp-professional-loaded-eaa-300g?variant=50608174760274"
+          ]
+        },
+        {
+          "source_variant_id": "60726496985422",
+          "canonical_variant_id": "2253",
+          "gtin": "5060547315390",
+          "manufacturer_sku": "CNP27006",
+          "source_flavour": "Watermelon Candy",
+          "canonical_flavour": "Juicy Melons",
+          "in_stock": false,
+          "proof": [
+            "https://www.precisionperformancelabs.co.uk/products/cnp320.js",
+            "https://cnpprofessional.co.uk/products/loaded-eaa.js",
+            "https://6pack-supplements.co.uk/product/cnp-loaded-eaa-juicy-melons-300g/"
+          ]
+        },
+        {
+          "source_variant_id": "60943699181902",
+          "canonical_variant_id": "2779",
+          "gtin": "5060547318285",
+          "manufacturer_sku": "CNP60002",
+          "source_flavour": "Biscuit Spread",
+          "canonical_flavour": "Biscoff Spread",
+          "in_stock": false,
+          "proof": [
+            "https://www.precisionperformancelabs.co.uk/products/cnp-professional-cream-of-rice-2kg.js",
+            "https://cnpprofessional.co.uk/products/cream-of-rice.js",
+            "https://jonssupplements.co.uk/products/cnp-professional-cream-of-rice-2kg?variant=51000857723218"
+          ]
+        },
+        {
+          "source_variant_id": "60943699312974",
+          "canonical_variant_id": "1282",
+          "gtin": "5060547318360",
+          "manufacturer_sku": "CNP60004",
+          "source_flavour": "Chocolate Caramel",
+          "canonical_flavour": "Chocomel cups",
+          "in_stock": false,
+          "proof": [
+            "https://www.precisionperformancelabs.co.uk/products/cnp-professional-cream-of-rice-2kg.js",
+            "https://cnpprofessional.co.uk/products/cream-of-rice.js",
+            "https://jonssupplements.co.uk/products/cnp-professional-cream-of-rice-2kg?variant=54182107578706"
+          ]
+        }
+      ]
+    }
+  },
+  "validation": {
+    "independent_production_receipt_sha256": "f6469313c064b3d64ccb28c37f64443a2171bc750dd5accc2f57760348cc462e",
+    "all_protected_preflights_sha256": "81edd6909b7a084f0309cac5e1fd9bd451419edf6687cbf025e2a3616d5b763c",
+    "runtime_code_change": false,
+    "migrations_applied": 0,
+    "live_staging_changed": false
+  }
+}
