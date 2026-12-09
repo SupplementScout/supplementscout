@@ -382,9 +382,21 @@ export default async function ProductPage({
 
     return totalA - totalB || priceA - priceB || String(a.id).localeCompare(String(b.id));
   });
-  const selectedOfferIds = new Set(selectedOffers.map((offer) => String(offer.id)));
-  const retailerOfferGroups = groupProductOffers(sortedOffers.filter((offer) => selectedOfferIds.has(String(offer.id))));
-  const alternativeOfferGroups = groupProductOffers(sortedOffers.filter((offer) => !selectedOfferIds.has(String(offer.id))));
+  const samePackOffers: ProductOffer[] = [];
+  const otherPackOffers: ProductOffer[] = [];
+  for (const offer of sortedOffers) {
+    const variant = offer.product_variant;
+    const samePack = selectedVariant && variant &&
+      (String(variant.id) === String(selectedVariant.id) ||
+        (variant.size_value != null && selectedVariant.size_value != null &&
+          Number(variant.size_value) === Number(selectedVariant.size_value) &&
+          variant.size_unit === selectedVariant.size_unit &&
+          (variant.pack_count ?? null) === (selectedVariant.pack_count ?? null) &&
+          variant.product_format === selectedVariant.product_format));
+    (samePack ? samePackOffers : otherPackOffers).push(offer);
+  }
+  const retailerOfferGroups = groupProductOffers(samePackOffers);
+  const alternativeOfferGroups = groupProductOffers(otherPackOffers);
   const displayedDeliveryComparisonComplete = hasCompleteDeliveredPriceComparison(sortedOffers);
   const cheapestOffer = getBestProductOffer(selectedOffers);
   const deliveryComparisonComplete = hasCompleteDeliveredPriceComparison(

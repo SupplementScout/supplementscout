@@ -136,7 +136,8 @@ test("incomplete pack dimensions never add a size or multiplier", () => {
 test("the product route shows the selected pack and compares only that variant", () => {
   const route = fs.readFileSync(path.join(process.cwd(), "app/product/[id]/page.tsx"), "utf8");
   assert.match(route, /<h1[^>]*>\s*\{selectedPresentation\.name\}/);
-  assert.match(route, /const retailerOfferGroups = groupProductOffers\(sortedOffers\.filter\(\(offer\) => selectedOfferIds\.has/);
+  assert.match(route, /const retailerOfferGroups = groupProductOffers\(samePackOffers\)/);
+  assert.match(route, /getResolvedOfferVariantId\(offer\) === String\(selectedVariant.id\)/);
   assert.match(route, /Offers for other flavours and packs/);
   assert.match(route, /product: \{ \.\.\.product, name: selectedPresentation\.name \}/);
   assert.match(route, /canonical: productUrl/);
