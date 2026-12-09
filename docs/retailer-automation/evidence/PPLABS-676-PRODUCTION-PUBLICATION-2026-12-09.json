@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "kind": "PPLABS_676_PRODUCTION_PUBLICATION_AND_NEXT_APPROVAL",
+  "date": "2026-12-09",
+  "retailer_id": 17,
+  "execution_main": "35f7df4fec4ff596e9b4d03a980f625eec92a424",
+  "authorised_at": "2026-12-09T18:49:22.200Z",
+  "prepublication_source_sha256": "3ac89d2b4f61218d056b8b21ff0917922592bf48de3d303b725144e4d189535f",
+  "independent_readback_at": "2026-12-09T18:59:48.548Z",
+  "source_capture_at": "2026-12-09T18:58:50.812Z",
+  "source_sha256": "359bd6161a81cc7837e7eb017906bdb92738f1a9f0571bc40163f575e917ac27",
+  "source_products": 1080,
+  "source_variants": 2684,
+  "previous_offers": 596,
+  "production_offers": 676,
+  "in_stock": 565,
+  "out_of_stock": 111,
+  "coverage_pct": 25.19,
+  "unpublished_source_variants": 2008,
+  "exact_production_delta": {
+    "retailers": 0,
+    "canonical_products": 5,
+    "canonical_variants": 71,
+    "mappings": 80,
+    "offers": 80,
+    "initial_history_rows": 80,
+    "existing_canonical_metadata_changes": 0,
+    "unexpected_writes": 0
+  },
+  "package_results": {
+    "A": {
+      "package_sha256": "61d5a26789c9baa7db36f2c1af0291ca2ed547338d4a806ae7d050854056fba3",
+      "published": 8,
+      "batches": [
+        {
+          "profile": "nxt-professional-vyomax-production-bound-8-v2-paid-1",
+          "readback_at": "2026-12-09T18:53:18.532Z",
+          "rows": 8,
+          "in_stock": 6,
+          "out_of_stock": 2,
+          "independent_sha256": "c4e835daccfee87014f4bf5e4b481a164a55b500c22c9666895016959c1c478d",
+          "public_sha256": "45e9486bb62426b0e023e8cd4600b7f88847f04e7825626ab30f5d7a3c50f0b3"
+        }
+      ],
+      "in_stock": 6,
+      "out_of_stock": 2
+    },
+    "B": {
+      "package_sha256": "bbee4b55a9dda91c581c33e539c80d22f38353e7a63e73139bfa0b38e8c6bcaf",
+      "published": 34,
+      "batches": [
+        {
+          "profile": "per4m-applied-new-pack-production-bound-34-v2-paid-1",
+          "readback_at": "2026-12-09T18:54:38.761Z",
+          "rows": 20,
+          "in_stock": 18,
+          "out_of_stock": 2,
+          "independent_sha256": "a3ba3fa112427d0a4a54e131455355cfa1dd3b83acdad1b21d1ce7946ba7aa20",
+          "public_sha256": "ba513774a5f39d120b61a785c4c97894bb0a61b9a7ad001a393d7184087a645f"
+        },
+        {
+          "profile": "per4m-applied-new-pack-production-bound-34-v2-paid-2",
+          "readback_at": "2026-12-09T18:55:19.774Z",
+          "rows": 14,
+          "in_stock": 14,
+          "out_of_stock": 0,
+          "independent_sha256": "ca29594a4a8cf8d5930fb57cf98cd40fc3931d37e9d87036e6d5b34164e1d5ba",
+          "public_sha256": "dfe54a1402193cd2d5bc2eee2ad3de26efc9d281a00e8048d4086070f3bbec97"
+        }
+      ],
+      "in_stock": 32,
+      "out_of_stock": 2
+    },
+    "C": {
+      "package_sha256": "4190645526599c168a4104ca38a037f53b71accfb30c9a267db35d073ff3cc52",
+      "published": 13,
+      "batches": [
+        {
+          "profile": "grenade-box-production-bound-13-v2-paid-1",
+          "readback_at": "2026-12-09T18:55:56.810Z",
+          "rows": 13,
+          "in_stock": 13,
+          "out_of_stock": 0,
+          "independent_sha256": "b1a1df9570d0e3286e8bc6cffb590e307695f0df01d6f26c428cd256803c6fba",
+          "public_sha256": "614e7646a6a035d6690afbda0b2638aa956f32379998383a5d6a4972f434fe5c"
+        }
+      ],
+      "in_stock": 13,
+      "out_of_stock": 0
+    },
+    "D": {
+      "package_sha256": "517a950f56512459db599e18b0cba8b0e050145df83db67a5692552fed75df6e",
+      "published": 8,
+      "batches": [
+        {
+          "profile": "nxt-tnt-nuclear-production-bound-8-v2-paid-1",
+          "readback_at": "2026-12-09T18:56:28.702Z",
+          "rows": 8,
+          "in_stock": 8,
+          "out_of_stock": 0,
+          "independent_sha256": "d242bbab1a5adee2feda5fdee9196c61a0d7d9fcd0710a7666113979758e0665",
+          "public_sha256": "6f8f7be4e154be03a28df1cd83e3fb5da3c123db5df7ef5ad01cdf7d7fe9de0a"
+        }
+      ],
+      "in_stock": 8,
+      "out_of_stock": 0
+    },
+    "E": {
+      "package_sha256": "8909566c7e9afabb178cf5b3ea1ad78db8c49a2d508d6c2c97484440861155d3",
+      "published": 2,
+      "batches": [
+        {
+          "profile": "cnp-two-approved-conditional-alias-v4-paid-1",
+          "readback_at": "2026-12-09T18:57:11.339Z",
+          "rows": 2,
+          "in_stock": 2,
+          "out_of_stock": 0,
+          "independent_sha256": "1241ff1d80d13569c67dd26e3b5a499ad5d6d995e728b770f371775385532c44",
+          "public_sha256": "6159599b6d850690340afb22f526cd7cdb350e9627d695ff25edfa23b6fb2268"
+        }
+      ],
+      "in_stock": 2,
+      "out_of_stock": 0
+    },
+    "F": {
+      "package_sha256": "90183293d863c0b136d1a895a87a58fab0185d5398195d4627cdaa0aaa670891",
+      "published": 7,
+      "batches": [
+        {
+          "profile": "next-frontier-existing-v2-paid-1",
+          "readback_at": "2026-12-09T18:57:39.747Z",
+          "rows": 7,
+          "in_stock": 7,
+          "out_of_stock": 0,
+          "independent_sha256": "b5494eea855629c11c069f874af0048a520fbc0b5060db3a3fc2c854559be9b7",
+          "public_sha256": "a164929f14215088033df629350a2b43883e946840d39f997b6365ca27104be4"
+        }
+      ],
+      "in_stock": 7,
+      "out_of_stock": 0
+    },
+    "G": {
+      "package_sha256": "03ae8163f83f2f1d1b41e0972cffaddd802b3341566de94165c554df9d0f74d8",
+      "published": 8,
+      "batches": [
+        {
+          "profile": "next-frontier-missing-and-anchors-v2-paid-1",
+          "readback_at": "2026-12-09T18:58:08.605Z",
+          "rows": 8,
+          "in_stock": 8,
+          "out_of_stock": 0,
+          "independent_sha256": "7d21e06fd655b1b82cdfa79e6c4b3568a1cd9de6e35f9aab4f225f3ca9cc3c4d",
+          "public_sha256": "64f9d17c178f0cc00fc960b302414b7b395777240b277dbfecf05a14fa6072fb"
+        }
+      ],
+      "in_stock": 8,
+      "out_of_stock": 0
+    }
+  },
+  "independent_verification": {
+    "public_purchasable": 76,
+    "public_purchase_link_suppressed": 4,
+    "replays_rejected_zero_writes": 80,
+    "confirmed_source_commercial_drift": [],
+    "affiliate_outbound_requests": 0,
+    "temporary_locked_incidents": 0
+  },
+  "anchors": [
+    {
+      "shopify_variant_id": "60943674245454",
+      "canonical_product_id": "1543",
+      "canonical_variant_id": "4831",
+      "offer_id": "5465",
+      "product_name": "Naughty Boy ESCO Protein Bars 12 x 65g",
+      "anchor_flavour": "White Chocolate Cookies & Cream",
+      "physical_pack": {
+        "size": "65",
+        "unit": "g",
+        "count": 12,
+        "format": "bar"
+      }
+    },
+    {
+      "shopify_variant_id": "60726508388686",
+      "canonical_product_id": "1544",
+      "canonical_variant_id": "4832",
+      "offer_id": "5466",
+      "product_name": "Mutant Hardcore BCAA 390g",
+      "anchor_flavour": "Blue Raspberry",
+      "physical_pack": {
+        "size": "390",
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      }
+    },
+    {
+      "shopify_variant_id": "60729823854926",
+      "canonical_product_id": "1545",
+      "canonical_variant_id": "4833",
+      "offer_id": "5467",
+      "product_name": "Refined Nutrition Ultra EAA 300g",
+      "anchor_flavour": "Strawberry Kiwi",
+      "physical_pack": {
+        "size": "300",
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      }
+    },
+    {
+      "shopify_variant_id": "60794985906510",
+      "canonical_product_id": "1546",
+      "canonical_variant_id": "4834",
+      "offer_id": "5468",
+      "product_name": "Applied Nutrition ISO-XP 850g",
+      "anchor_flavour": "White Choc Pistachio",
+      "physical_pack": {
+        "size": "850",
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      }
+    },
+    {
+      "shopify_variant_id": "60870225264974",
+      "canonical_product_id": "1547",
+      "canonical_variant_id": "4835",
+      "offer_id": "5469",
+      "product_name": "USN BlueLab Whey 908g",
+      "anchor_flavour": "Wheytella",
+      "physical_pack": {
+        "size": "908",
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      }
+    }
+  ],
+  "active_barcode_review": {
+    "status": "ACTIVE_REVIEW",
+    "retailer_id": 17,
+    "reviewed_at": "2026-12-09T18:59:48.578Z",
+    "source_captured_at": "2026-12-09T18:58:50.812Z",
+    "source_sha256": "359bd6161a81cc7837e7eb017906bdb92738f1a9f0571bc40163f575e917ac27",
+    "approved_publication_scope_overlap": 0,
+    "rows": [
+      {
+        "offer_id": "5146",
+        "source_variant_id": "60738309587278",
+        "canonical_variant_id": "4437",
+        "supplier_sku": "NAU214",
+        "source_flavour": "Summer Fruits",
+        "historical_storefront_gtin": "734071264299",
+        "independent_gtin_for_named_255g_pack": "703818981850",
+        "corroboration": [
+          "https://mygymsupplements.shop/products/naughty-boy-hydration-255g",
+          "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+        ],
+        "current_product_label_options": "Stable",
+        "persistent_gtin": null,
+        "decision": "KEEP_EXISTING_OFFER_AND_GTIN_UNCHANGED_PENDING_PHYSICAL_LABEL_PROOF"
+      },
+      {
+        "offer_id": "5147",
+        "source_variant_id": "60738309620046",
+        "canonical_variant_id": "4476",
+        "supplier_sku": "NAU207",
+        "source_flavour": "Strawberry Kiwi",
+        "historical_storefront_gtin": "640516989842",
+        "independent_gtin_for_named_255g_pack": "640516989859",
+        "corroboration": [
+          "https://mygymsupplements.shop/products/naughty-boy-hydration-255g",
+          "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+        ],
+        "current_product_label_options": "Stable",
+        "persistent_gtin": null,
+        "decision": "KEEP_EXISTING_OFFER_AND_GTIN_UNCHANGED_PENDING_PHYSICAL_LABEL_PROOF"
+      },
+      {
+        "offer_id": "5150",
+        "source_variant_id": "60738309783886",
+        "canonical_variant_id": "4475",
+        "supplier_sku": "NAU213",
+        "source_flavour": "Blueberry Pineapple",
+        "historical_storefront_gtin": "703818981850",
+        "independent_gtin_for_named_255g_pack": "703818981874",
+        "corroboration": [
+          "https://mygymsupplements.shop/products/naughty-boy-hydration-255g",
+          "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+        ],
+        "current_product_label_options": "Stable",
+        "persistent_gtin": null,
+        "decision": "KEEP_EXISTING_OFFER_AND_GTIN_UNCHANGED_PENDING_PHYSICAL_LABEL_PROOF"
+      },
+      {
+        "offer_id": "5152",
+        "source_variant_id": "60738309849422",
+        "canonical_variant_id": "4471",
+        "supplier_sku": "NAU211",
+        "source_flavour": "Candy Bubblegum",
+        "historical_storefront_gtin": "640516989835",
+        "independent_gtin_for_named_255g_pack": "703818981713",
+        "corroboration": [
+          "https://mygymsupplements.shop/products/naughty-boy-hydration-255g",
+          "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+        ],
+        "current_product_label_options": "Stable",
+        "persistent_gtin": null,
+        "decision": "KEEP_EXISTING_OFFER_AND_GTIN_UNCHANGED_PENDING_PHYSICAL_LABEL_PROOF"
+      },
+      {
+        "offer_id": "5153",
+        "source_variant_id": "60738309882190",
+        "canonical_variant_id": "4469",
+        "supplier_sku": "NAU212",
+        "source_flavour": "Pink Lemonade",
+        "historical_storefront_gtin": "703818981874",
+        "independent_gtin_for_named_255g_pack": "640516989835",
+        "corroboration": [
+          "https://mygymsupplements.shop/products/naughty-boy-hydration-255g",
+          "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+        ],
+        "current_product_label_options": "Stable",
+        "persistent_gtin": null,
+        "decision": "KEEP_EXISTING_OFFER_AND_GTIN_UNCHANGED_PENDING_PHYSICAL_LABEL_PROOF"
+      },
+      {
+        "offer_id": "5154",
+        "source_variant_id": "60738309914958",
+        "canonical_variant_id": "4472",
+        "supplier_sku": "NAU209",
+        "source_flavour": "Strawberry Mango",
+        "historical_storefront_gtin": "703818981751",
+        "independent_gtin_for_named_255g_pack": "703818981768",
+        "corroboration": [
+          "https://mygymsupplements.shop/products/naughty-boy-hydration-255g",
+          "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+        ],
+        "current_product_label_options": "Stable",
+        "persistent_gtin": null,
+        "decision": "KEEP_EXISTING_OFFER_AND_GTIN_UNCHANGED_PENDING_PHYSICAL_LABEL_PROOF"
+      },
+      {
+        "offer_id": "5155",
+        "source_variant_id": "60738309947726",
+        "canonical_variant_id": "4477",
+        "supplier_sku": "NAU216",
+        "source_flavour": "Pick N Mix",
+        "historical_storefront_gtin": "734071264305",
+        "independent_gtin_for_named_255g_pack": "703818981867",
+        "corroboration": [
+          "https://mygymsupplements.shop/products/naughty-boy-hydration-255g",
+          "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+        ],
+        "current_product_label_options": "Stable",
+        "persistent_gtin": null,
+        "decision": "KEEP_EXISTING_OFFER_AND_GTIN_UNCHANGED_PENDING_PHYSICAL_LABEL_PROOF"
+      },
+      {
+        "offer_id": "5156",
+        "source_variant_id": "60738309980494",
+        "canonical_variant_id": "4470",
+        "supplier_sku": "NAU208",
+        "source_flavour": "Cherry Mango",
+        "historical_storefront_gtin": "703818981768",
+        "independent_gtin_for_named_255g_pack": "640516989842",
+        "corroboration": [
+          "https://mygymsupplements.shop/products/naughty-boy-hydration-255g",
+          "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+        ],
+        "current_product_label_options": "Stable",
+        "persistent_gtin": null,
+        "decision": "KEEP_EXISTING_OFFER_AND_GTIN_UNCHANGED_PENDING_PHYSICAL_LABEL_PROOF"
+      }
+    ],
+    "related_holds": [
+      "60738309652814",
+      "60738310013262",
+      "60726796157262",
+      "60793468191054",
+      "60793476874574"
+    ],
+    "additional_new_conflict": {
+      "source_variant_id": "60920645124430",
+      "source_sku": "OPT072",
+      "gtin": "5060245600507",
+      "retailer_weight_g": 450,
+      "existing_canonical_variant_id": "4567",
+      "existing_canonical_weight_g": 465,
+      "status": "HELD_PHYSICAL_SIZE_CONFLICT",
+      "evidence": [
+        "https://www.squareonegym.co.uk/shop/product/optimum-nutrition-gold-standard-100-whey-450g-double-rich-chocolate",
+        "https://www.hollandandbarrett.com/shop/product/optimum-nutrition-gold-standard-100-whey-powder-chocolate-60076739"
+      ]
+    },
+    "external_rate_limit_handling": "The existing captured retailer and manufacturer variant records were reused. New corroboration is from independent indexed product label and identifier listings."
+  },
+  "refresh_registered": 0,
+  "refresh_observation_producers": 0,
+  "next_owner_decisions": {
+    "consolidated_sha256": "59d46e2b4eb4f76bfa7259c0695beff44a81d6a0ba5b7ba2b5b2c6bae253eaf2",
+    "total_expected_delta": {
+      "offers": 96,
+      "mappings": 96,
+      "initial_history": 96,
+      "canonical_products": 3,
+      "canonical_variants": 82
+    },
+    "in_stock": 83,
+    "out_of_stock": 13,
+    "closed_pending_packages": [
+      {
+        "label": "Five CNP aliases",
+        "identity_status": "ALREADY_APPROVED",
+        "identity_sha256": "f7988acd562c5d9a68000cf1fc2b3c798f7a1be9b16b2e41daeb1c4b86434609",
+        "publication": [
+          {
+            "sha256": "abc7fe782e3b81ce37075460c7473a71cbd9285be53684c20c9d77c62a0e976d",
+            "expected_delta": {
+              "offers": 5,
+              "mappings": 5,
+              "initial_history": 5,
+              "canonical_products": 0,
+              "canonical_variants": 0
+            },
+            "source_variant_ids": [
+              "60726496788814",
+              "60726496821582",
+              "60726496985422",
+              "60943699181902",
+              "60943699312974"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Twenty-five live-anchor dependents",
+        "identity_status": "PENDING_EXACT_IDENTITY_APPROVAL",
+        "identity_sha256": "0fa81c2b135383cc9c539eb36fb057edb12158dd47e74315cd4d43a56002d096",
+        "publication": [
+          {
+            "sha256": "90d93c16b233211163f018c804e5ed128ebbadf4c4227001f52a6b07d4b1ae61",
+            "expected_delta": {
+              "source_rows": 25,
+              "in_stock": 20,
+              "out_of_stock": 5,
+              "canonical_products": 0,
+              "canonical_variants": 25,
+              "mappings": 25,
+              "offers": 25,
+              "initial_history": 25
+            },
+            "source_variant_ids": [
+              "60966997623118",
+              "60726508421454",
+              "60726508454222",
+              "60726508486990",
+              "60726508519758",
+              "60726508552526",
+              "60726508585294",
+              "60726508618062",
+              "60729823691086",
+              "60729823723854",
+              "60729823887694",
+              "60729823920462",
+              "60729823953230",
+              "60729823985998",
+              "60729824051534",
+              "60794985873742",
+              "60794985939278",
+              "60794985972046",
+              "60943576432974",
+              "60943576465742",
+              "60943576498510",
+              "60943576531278",
+              "60943576564046",
+              "60943576596814",
+              "60943576629582"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Broader commercial wave",
+        "identity_status": "PENDING_EXACT_IDENTITY_APPROVAL",
+        "identity_sha256": "2d7e4fd7e4f69cc327f79125f7aa84b8f3c7178784e72a584a32c8dee3c5c6f8",
+        "publication": [
+          {
+            "sha256": "37dbc28462085b1d917d688aef2498bf6f0c89ba91b6b63f9e27f797d834aa32",
+            "expected_delta": {
+              "source_rows": 9,
+              "in_stock": 8,
+              "out_of_stock": 1,
+              "canonical_products": 0,
+              "canonical_variants": 0,
+              "mappings": 9,
+              "offers": 9,
+              "initial_history": 9
+            },
+            "source_variant_ids": [
+              "60756443889998",
+              "60756444086606",
+              "60756444152142",
+              "60752644604238",
+              "60752644669774",
+              "60752644702542",
+              "60752644735310",
+              "60752644768078",
+              "60752644800846"
+            ]
+          },
+          {
+            "sha256": "97a0783f5113d85e1690d0e5ba62b364b8c5690c3b6ed9b9013c84971c536f9a",
+            "expected_delta": {
+              "source_rows": 47,
+              "in_stock": 43,
+              "out_of_stock": 4,
+              "canonical_products": 3,
+              "canonical_variants": 47,
+              "mappings": 47,
+              "offers": 47,
+              "initial_history": 47
+            },
+            "source_variant_ids": [
+              "60943616409934",
+              "60943616442702",
+              "60761308496206",
+              "60943672246606",
+              "60943672279374",
+              "60943591833934",
+              "60870227820878",
+              "60870227853646",
+              "60870227919182",
+              "60943581643086",
+              "60870227984718",
+              "60774974325070",
+              "60774974456142",
+              "60766313578830",
+              "60793911050574",
+              "60793911116110",
+              "60793911181646",
+              "60793911214414",
+              "60871759692110",
+              "60729814581582",
+              "60726810476878",
+              "60727025598798",
+              "60729807110478",
+              "60596931330382",
+              "60870225297742",
+              "60870225330510",
+              "60870225363278",
+              "60870225396046",
+              "60870225428814",
+              "60870225461582",
+              "60870225068366",
+              "60870225101134",
+              "60943638528334",
+              "60943638593870",
+              "60756452049230",
+              "60943563129166",
+              "60870322815310",
+              "60739629056334",
+              "60739629220174",
+              "60739629252942",
+              "60739629318478",
+              "60739629351246",
+              "60739629384014",
+              "60739629449550",
+              "60739629482318",
+              "60739629613390",
+              "60739629646158"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "GHOST and Optimum additional variants",
+        "identity_status": "PENDING_EXACT_IDENTITY_APPROVAL",
+        "identity_sha256": "6ba2b7103726830604e27b63ca7b057f919c9f5861b2876b273c7dadc4561341",
+        "publication": [
+          {
+            "sha256": "a573a1851bf7f117c857f1de3e56a313ba2c73d81fdad701bb860bfb16dba6cb",
+            "expected_delta": {
+              "source_rows": 10,
+              "in_stock": 10,
+              "out_of_stock": 0,
+              "canonical_products": 0,
+              "canonical_variants": 10,
+              "mappings": 10,
+              "offers": 10,
+              "initial_history": 10
+            },
+            "source_variant_ids": [
+              "60943626273102",
+              "60976051388750",
+              "61981274046798",
+              "61981274079566",
+              "61981274112334",
+              "61981274145102",
+              "60943561982286",
+              "60943562015054",
+              "61487827222862",
+              "61487827255630"
+            ]
+          }
+        ]
+      }
+    ],
+    "future_unbound_siblings": 19,
+    "pending_release_artifact": "PPLABS-676-NEXT-IDENTITY-DECISIONS-2026-12-09.md"
+  },
+  "scope_integrity": {
+    "runtime_code_changed": false,
+    "migrations_applied": 0,
+    "live_staging_modified": false,
+    "new_infrastructure": false,
+    "additional_dependencies": false
+  }
+}
