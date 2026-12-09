@@ -906,9 +906,11 @@ export default async function ProductPage({
                       : "Offers with unknown delivery are marked and are not treated as confirmed cheapest delivered."}
                   </p>
                 )}
-                {sortedOffers.some(
+                {(retailerOfferGroups.some(
+                  (group) => String(group.retailer?.id) === "12"
+                ) || otherPackOffers.some(
                   (offer) => String(offer.retailer?.id) === "12"
-                ) && (
+                )) && (
                   <p className="mt-2 text-sm text-gray-600">
                     <Link href="/retailers/ebay-uk" className="font-semibold underline underline-offset-4">
                       Compare tracked eBay UK offers with other retailers
