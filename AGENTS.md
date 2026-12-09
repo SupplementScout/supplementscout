@@ -4,13 +4,14 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-**9 December 2026 Sprint11 owner-approved completion:** the owner authorises
-the unchanged six-fact package for1798/3608 through existing private archive,
-review and guarded apply, one gummy/powder cost guide, existing strategy/docs,
-standard gates/PR/squash/automatic Production and verified minimal closeout.
-No other nutrition facts, retailer refresh, migrations or protected changes.
-Earlier Sprint11 preparation HOLD is historical for this approved scope only.
-No new T0 or LIVE VERIFIED claim before positive public readback.
+**9 December 2026 Sprint11 production verified:** owner-approved PR613 normally
+squash merged asbf1c92489edb309ac8e62b91112ec578a2b19597 with reviewed-tree parity.
+Productiondpl_FuHqkbSkk3YKNDdFw5U6fnXvTNqZ READY/T0=08:47:03.509UTC;
+independent public guide/hub four-width readback passes. The one new route now
+records live_verified;17 guides remain indexable. Six approved facts3859–3864
+are applied only to1798/3608; no other enrichment follows. Permanent strategy
+below is binding; it grants no next article, data write or outreach. Finish only
+the minimal verified release closeout, preserving all protected systems/T0s.
 
 **7 December 2026 PR601 — owner-approved publication LIVE VERIFIED:**
 Approved ce606dbcf17341b6f189c40b3883f8baf0137331 was normally squash merged as

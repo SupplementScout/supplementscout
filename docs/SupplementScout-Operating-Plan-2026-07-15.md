@@ -1,19 +1,24 @@
 # SupplementScout Operating Plan
 
-**9 December 2026 Sprint11 — owner-approved bounded completion:**
-The owner authorises the unchanged six nutrition facts for1798/3608 through
-existing archive/review/guarded apply, one dated gummy/powder guide, permanent
-Data-Led Growth documentation, standard release and verified closeout. Six
-facts were applied8December and independent readback/idempotency passed; current
-9December08:17UTC readback confirms those facts and4 eligible exact offers.
-The canonical permanent editorial strategy is in
+**9 December 2026 Sprint11 — production verified; minimal closeout:**
+PR613 reviewed85338abf was normally squash merged asbf1c9248 with exact-tree
+parity7c1e6f2a. Correct Git/main Productiondpl_FuHqkbSkk3YKNDdFw5U6fnXvTNqZ
+READY/T0=2026-12-09T08:47:03.509Z; public HTTP and independent hydrated four-
+width guide/hub readback pass.17 guides, exact4 product links, clean index/follow,
+query noindex/base canonical and unique sitemap entry are verified. PR/main gates,
+Guardian/GitGuardian and local quick/full/TS/ESLint/build/baseline276 pass, retaining
+3 prior archive skips/5 lint warnings. Six unchanged owner-approved nutrition
+facts3859–3864 were guardedly applied only to1798/3608; independent readback and
+idempotency pass. No other data writes. The canonical permanent strategy is in
 [SEO Execution Plan](SEO-Execution-Plan.md#permanent-data-led-growth-editorial-strategy);
-AGENTS.md makes it binding for future SEO/content/Digital PR/market research.
-No parallel backlog or data system. The guide is launch_approved, not yet live
-verified; no T0 before positive public release evidence. Existing16 guides,
-Sprint08/09/10 T0s, SEO20/SEO21–35, Experiment01 through29December, migration276
-and all retailer/Review Queue/PhaseA PAUSED/Scheduler controls remain protected.
-No other nutrition, retailer refresh, paid credits, Google submission or outreach.
+AGENTS.md makes it binding for future SEO/content/Digital PR/market research,
+without granting further work. Only the new route now becomes live_verified;
+no public indexability/content changes in closeout. Existing16 guides, protected
+SEO/Experiment01/Sprint08–10 T0s, retailer/Review Queue/PhaseA PAUSED/Scheduler
+controls remain unchanged. Separate GSC windows10–16December and10December–
+6January use final settled data. Indexing/traffic/revenue/citations are not
+established. No paid credits, extra refresh, Google submission or outreach.
+Complete minimal evidence closeout and STOP; no next sprint.
 
 **7 December 2026 PR601 — owner-approved publication LIVE VERIFIED:**
 Approved ce606dbcf17341b6f189c40b3883f8baf0137331 was normally squash merged as
