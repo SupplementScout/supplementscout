@@ -1,6 +1,6 @@
 {
   "sprint": "11",
-  "status": "CODE_COMPLETE_PENDING_BROWSER_AND_RELEASE",
+  "status": "LIVE_VERIFIED",
   "date": "2026-12-09",
   "base": "1734bf42e8da7676fe1c633479d72e529a689ec1",
   "preservedPreparationCommit": "7c07dbb2c814b2199adf4caca5283ef0598eecb1",
@@ -99,15 +99,85 @@
     "independentCodeSourceReview": "PASS",
     "localHttp": "PASS: base/hub200,index-follow; arbitrary-query200,noindex-follow,basecanonical",
     "localRuntime": "Existing isolated quality-gate environment; no production credentials. Initial missing-anon boot corrected without source changes.",
-    "browser": "PENDING",
-    "publicReadback": "PENDING"
+    "browser": "PASS:8 local and8 public hydrated views;1440/768/390/320,3 keyboard-scrollable tables,17 hub links,zero errors/API reads",
+    "publicReadback": "PASS: independent08:53:05.853UTC",
+    "protectedBaselineAndAssetParity": "PASS:16 prior guides and10 protected routes keep complete main text and metadata;17 hub links/sitemap18 and4 exact product200",
+    "prCi": {
+      "head": "85338abfb9a782bc904a76cf6786aac1047933d6",
+      "qualityGate": "SUCCESS",
+      "guardian": "SUCCESS",
+      "gitGuardian": "SUCCESS",
+      "run": 48262573328
+    },
+    "mainCi": {
+      "sha": "bf1c92489edb309ac8e62b91112ec578a2b19597",
+      "qualityGate": "SUCCESS",
+      "guardian": "SUCCESS",
+      "run": 48264074949
+    },
+    "closeoutGates": {
+      "focused": {
+        "tests": 91,
+        "passed": 91
+      },
+      "quick": "PASS",
+      "full": "PASS",
+      "typeScript": "PASS",
+      "eslint": "PASS_WITH_5_EXISTING_WARNINGS",
+      "build": "PASS",
+      "guardian": "PASS",
+      "existingArchiveSkips": 3
+    },
+    "assetParity": {
+      "beforeBytes": 764971,
+      "afterBytes": 765872,
+      "existingSharedAssetSizesUnchanged": true,
+      "deploymentNormalisedContentUnchanged": true,
+      "newRouteBytes": 901,
+      "newRoutePurpose": "Existing LifecycleHubError generated route entry; no new client business logic",
+      "oldPageBundleIncreaseBytes": 0,
+      "fieldCoreWebVitals": "NOT_MEASURED"
+    },
+    "closeoutFocusedTests": {
+      "tests": 91,
+      "passed": 91,
+      "failed": 0
+    },
+    "independentProductionVerdict": {
+      "result": "PASS_LIVE_VERIFIED",
+      "at": "2026-12-09T09:04:43.401Z",
+      "fullHttpAt": "2026-12-09T08:56:10.062Z",
+      "hydratedAt": "2026-12-09T08:53:05.853Z",
+      "oldGuideTextsIdentical": 16,
+      "protectedTextsIdentical": 10,
+      "receipt": "tmp/sprint11-creatine-20261208/verification/production-verdict.json"
+    },
+    "httpLabMediansMs": [
+      {
+        "route": "/guides",
+        "median": 180.2319
+      },
+      {
+        "route": "/guides/creatine-gummies-vs-powder-cost",
+        "median": 178.82380000000012
+      }
+    ],
+    "performanceLimits": "Warm samples are descriptive lab observations. The new route had no pre-release page; the retained hub baseline was a single initial GET, so no matched warm-latency improvement or field CWV/INP claim is made."
   },
   "publication": {
-    "pr": null,
-    "squashSha": null,
-    "deploymentId": null,
-    "t0": null,
-    "guidesExpectedAfterRelease": 17
+    "pr": 613,
+    "reviewedHead": "85338abfb9a782bc904a76cf6786aac1047933d6",
+    "squashSha": "bf1c92489edb309ac8e62b91112ec578a2b19597",
+    "reviewedAndSquashTree": "7c1e6f2a5135b66a8aaf82504847ecc1b5cad453",
+    "mergedAt": "2026-12-09T08:46:27Z",
+    "deploymentId": "dpl_FuHqkbSkk3YKNDdFw5U6fnXvTNqZ",
+    "production": "READY",
+    "t0": "2026-12-09T08:47:03.509Z",
+    "firstCompletePublicReadback": "2026-12-09T08:49:32.853Z",
+    "guideCount": 17,
+    "hubDestinations": 17,
+    "sitemapNewRouteEntries": 1,
+    "sitemapGuideAndHubEntries": 18
   },
   "protected": {
     "sprint08T0": "2026-12-08T16:35:25.101Z",
@@ -126,5 +196,72 @@
   "googleSubmissions": 0,
   "outreachSent": 0,
   "socialActivity": 0,
-  "businessImpact": "NOT_YET_MEASURED"
+  "businessImpact": "NOT_YET_MEASURED",
+  "measurement": {
+    "t0": "2026-12-09T08:47:03.509Z",
+    "gscDateTimezone": "America/Los_Angeles",
+    "sevenFullDays": {
+      "start": "2026-12-10",
+      "end": "2026-12-16"
+    },
+    "twentyEightFullDays": {
+      "start": "2026-12-10",
+      "end": "2027-01-06"
+    },
+    "dataState": "FINAL after settlement",
+    "analyticsTimezone": "Reconcile the existing reporting timezone with UTC T0; do not reset prior sprint windows",
+    "metrics": [
+      "UK impressions",
+      "UK clicks",
+      "CTR",
+      "average position",
+      "long-tail queries",
+      "organic landing sessions",
+      "product visits",
+      "retailer outbound clicks",
+      "confirmed commissions",
+      "natural backlinks",
+      "editorial citations",
+      "AI citations"
+    ],
+    "commissionAttribution": "Use existing confirmed network reports; guide-specific attribution not assumed",
+    "businessResults": "NOT_YET_MEASURED"
+  },
+  "google": {
+    "checkedDate": "2026-12-09",
+    "method": "Existing Search Console inspection via OpenSEO;no live crawl/submission",
+    "newGuide": "URL is unknown to Google",
+    "hub": "URL is unknown to Google",
+    "credits": 0
+  },
+  "digitalPr": {
+    "status": "PREPARED_NOT_SENT",
+    "pitch": "docs/research/creatine-gummies-vs-powder-sprint11-2026-12-08.md#digital-pr-preparation-after-publication",
+    "claim": "Approximately7.1x selected same-brand cost per5g declared monohydrate; four-pack selective sample,not laboratory/efficacy research"
+  },
+  "changedFiles": [
+    "AGENTS.md",
+    "app/guides/creatine-gummies-vs-powder-cost/error.tsx",
+    "app/guides/creatine-gummies-vs-powder-cost/page.tsx",
+    "app/guides/page.tsx",
+    "app/lib/indexabilityLifecycle.ts",
+    "app/lib/research/creatine-gummies-powder-2026-12-09.json",
+    "app/sitemap.ts",
+    "docs/Nutrition-Execution-Plan.md",
+    "docs/SEO-Execution-Plan.md",
+    "docs/SupplementScout-Operating-Plan-2026-07-15.md",
+    "docs/research/content-growth-sprint06-2026-12-06.json",
+    "docs/research/creatine-gummies-vs-powder-sprint11-2026-12-08.md",
+    "docs/rollouts/data-led-growth-sprint11-2026-12-09.json",
+    "scripts/buying-guides-sprint4.test.js",
+    "scripts/buying-guides.test.js",
+    "scripts/indexability-lifecycle.test.js",
+    "vercel.json"
+  ],
+  "closeout": {
+    "scope": "One lifecycle enum, necessary existing library-count assertion, branch preview opt-out and actual release evidence only; guide/hub/snapshot/strategy behaviour unchanged",
+    "exactHeadCiRequiredBeforeMerge": true,
+    "finalMainCiAndProductionReadbackRequired": true,
+    "receiptLocation": "Associated lifecycle/evidence closeout PR records exact-head CI and final commit/deployment readback; no additional release is authorised"
+  }
 }

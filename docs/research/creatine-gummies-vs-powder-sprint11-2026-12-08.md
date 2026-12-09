@@ -1,6 +1,6 @@
 # Sprint11 creatine gummies and powder preparation
 
-**Current checkpoint9December2026: SIX FACTS APPLIED/VERIFIED; GUIDE RELEASE IN PROGRESS.**
+**Current checkpoint9December2026: SIX FACTS APPLIED/VERIFIED; GUIDE PUBLICLY VERIFIED.**
 The owner subsequently approved the unchanged six-fact package, existing guarded
 execution and one guide/strategy release. The preparation HOLD below is historical.
 This advances existing Sprint06 backlog topic16 and creates no second backlog.
@@ -19,7 +19,20 @@ The permanent policy is in
 [SEO Execution Plan](../SEO-Execution-Plan.md#permanent-data-led-growth-editorial-strategy),
 with a concise binding AGENTS.md link. Release evidence is recorded in
 [Sprint11 rollout](../rollouts/data-led-growth-sprint11-2026-12-09.json).
-T0 remains null until actual public verification. The original preparation follows.
+PR613 was normally squash merged asbf1c92489edb309ac8e62b91112ec578a2b19597
+with reviewed-tree parity. Correct Productiondpl_FuHqkbSkk3YKNDdFw5U6fnXvTNqZ
+READY/T0 is2026-12-09T08:47:03.509Z. Public HTTP metadata/sitemap/hub readback
+and independent hydrated1440/768/390/320px guide/hub verification pass.17 guides
+are published; existing16 remain. Only lifecycle/evidence closeout follows.
+
+The separate first7/28 complete GSC reporting dates are10–16December2026 and
+10December2026–6January2027; use final settled UK data and reconcile existing
+analytics timezones. Organic sessions, product visits, retailer clicks and confirmed
+commissions use existing mechanisms; guide-specific commission attribution is not
+assumed. Natural backlinks/editorial and AI citations remain NOT MEASURED. The
+read-only Search Console inspection reports the new URL and hub unknown to Google;
+technical publication is not proof of indexing or business growth. Credits0,
+submissions0, outreach0. The original preparation follows as historical evidence.
 
 ## Current state and demand
 
@@ -203,3 +216,18 @@ reconcile analytics timezones separately. No indexing, traffic or revenue gain i
   retailer automations, Gladiator, Review Queue and PhaseA PAUSED remain untouched.
 
 Stop at this concrete package and approval boundary.
+
+
+## Digital PR preparation after publication
+
+Prepared9December2026 from the actually published, approved observations. Sent0.
+The same-brand result uses unrounded costs:7.081839... rounds to7.1x.
+The different packs, selected retailers and delivery charges are part of this
+buying comparison; it does not isolate the causal manufacturing cost of a format.
+
+> Subject: Selected UK creatine packs: a 7.1x same-brand monohydrate cost difference
+>
+> SupplementScout's 9 December buying comparison found that Applied Nutrition Blue Raspberry gummies (400g) cost about 7.1 times as much per 5g of declared creatine monohydrate as its Unflavoured 250g powder: £1.98 versus £0.28, including recorded delivery. The research covers two exact gummies and two powders, using reviewed manufacturer declarations and dated retailer observations. It is a selective four-pack example, not a UK-market estimate, laboratory test or effectiveness comparison. Full prices, sources and calculations: https://www.supplementscout.co.uk/guides/creatine-gummies-vs-powder-cost
+>
+> Prepared only; not sent.
+>

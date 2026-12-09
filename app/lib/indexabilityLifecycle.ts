@@ -57,8 +57,8 @@ export const PUBLIC_INDEXABILITY_LIFECYCLE = Object.freeze({
   "/guides/clear-whey-vs-regular-whey-value": "live_verified",
   // PR601: owner-approved production release independently verified 7 December 2026.
   "/guides/protein-flavour-price-differences": "live_verified",
-  // Sprint11: owner-approved release; mark live_verified only after public verification.
-  "/guides/creatine-gummies-vs-powder-cost": "launch_approved",
+  // Sprint11: correct Production and public four-width readback verified 9 December 2026.
+  "/guides/creatine-gummies-vs-powder-cost": "live_verified",
 } satisfies Readonly<Record<string, IndexabilityLifecycleStatus>>);
 
 /** Reserved decisions which deliberately do not create public routes. */
