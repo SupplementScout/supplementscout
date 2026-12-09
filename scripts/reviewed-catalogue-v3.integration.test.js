@@ -38,6 +38,8 @@ const CANONICAL_EVIDENCE_APPLY_PROJECTION_MIGRATION = "supabase/migrations/20261
 const CANONICAL_EVIDENCE_APPLY_PROJECTION_ROLLBACK = "supabase/rollbacks/20261026120000_fix_reviewed_v3_canonical_evidence_apply_projection_rollback.sql";
 const V3_1_CONSOLIDATION_MIGRATION = "supabase/migrations/20261027120000_consolidate_reviewed_catalogue_v3_owned_runtime.sql";
 const V3_1_CONSOLIDATION_ROLLBACK = "supabase/rollbacks/20261027120000_consolidate_reviewed_catalogue_v3_owned_runtime_rollback.sql";
+const EXISTING_PHYSICAL_SIZE_MIGRATION = "supabase/migrations/20261209120000_project_reviewed_v3_existing_physical_size.sql";
+const EXISTING_PHYSICAL_SIZE_ROLLBACK = "supabase/rollbacks/20261209120000_project_reviewed_v3_existing_physical_size_rollback.sql";
 const V3_1_FUNCTION_SHAS = Object.freeze({
   "public.atomic_import_reviewed_v3_physical_role_allowed(jsonb,jsonb)": "154d86c8abd1a0dc5aaa0bc71704be17c590af578dfffbea2adff82847068a49",
   "public.atomic_import_reviewed_v3_count_role_allowed(jsonb,jsonb)": "90afc70b4adfa0d2836d501d240e1e98c72fec0d8ce0df99227de86b7f548f5a",
@@ -61,6 +63,7 @@ const ENVIRONMENT_SAFE_FORWARD_CHAIN = Object.freeze([
   CANONICAL_EVIDENCE_MIGRATION,
   CANONICAL_EVIDENCE_APPLY_PROJECTION_MIGRATION,
   V3_1_CONSOLIDATION_MIGRATION,
+  EXISTING_PHYSICAL_SIZE_MIGRATION,
 ]);
 const ENVIRONMENT_SAFE_ROLLBACK_CHAIN = Object.freeze([
   ENVIRONMENT_SAFE_BOUNDED_STATE_ROLLBACK,
@@ -77,6 +80,7 @@ const ENVIRONMENT_SAFE_ROLLBACK_CHAIN = Object.freeze([
   CANONICAL_EVIDENCE_ROLLBACK,
   CANONICAL_EVIDENCE_APPLY_PROJECTION_ROLLBACK,
   V3_1_CONSOLIDATION_ROLLBACK,
+  EXISTING_PHYSICAL_SIZE_ROLLBACK,
 ]);
 const LEGACY_COMPATIBILITY_HELPER_SHA = "849df8441e8994daf1acb514705808fde17467e033185e30cc432ad165a13905";
 const POST_CREATE_COMPATIBILITY_HELPER_SHA = "906cb5abad08deb8452fa9ae4fed8be8669b760e6f2ef088ae8846f5536b27db";
@@ -381,7 +385,7 @@ create function public.atomic_import_10reps_v9_parent_variant_transport_allowed(
 create function public.atomic_import_10reps_v10_parent_variant_transport_allowed(jsonb,jsonb) returns boolean language sql immutable as $$select false$$;
 create function public.atomic_import_validate_variant_plan_core(p_plan jsonb) returns jsonb language sql stable as $$select jsonb_build_object('valid',true,'path','fixture-variant-core')$$;
 create function public.apply_verified_offer_no_change_plan(p_plan jsonb) returns jsonb language plpgsql volatile as $$begin raise exception 'fixture no-change path not expected'; end$$;
-create function public.retailer_catalogue_actual_database_target() returns jsonb language sql stable security definer as $$select '{"target_environment":"${environment}","project_ref":"${target.projectRef}"}'::jsonb$$;
+create function public.retailer_catalogue_actual_database_target() returns jsonb language sql stable security definer as $$select '{"target_environment":"${environment}","project_ref":"${target.projectRef}","database_identity":"supplementscout-${environment.toLowerCase()}:${target.projectRef}"}'::jsonb$$;
 ${target.hasV1 ? productionValidator : stagingValidator}
 revoke all on function public.validate_product_import_plan_read_only(jsonb) from public,anon,authenticated,service_role,${roles.validator},${roles.approver},${roles.executor};
 grant execute on function public.validate_product_import_plan_read_only(jsonb) to ${roleNames(environment).validator};
@@ -1415,6 +1419,155 @@ function exerciseSharedGtinIdentity(container, environment) {
   succeed(sql(container, beforeDefinition + ";\n"
     + "drop function public.validate_reviewed_catalogue_gtin_identity(jsonb);"
     + (hadChecksum ? "" : "drop function public.gtin_promotion_is_valid_gtin(text);")), "restore V3 fixture lineage for existing rollback proofs");
+}
+
+function exerciseReviewedExistingSizeProjection(container, environment) {
+  const signature = "public.atomic_import_reviewed_v3_legacy_validation_projection(jsonb,jsonb)";
+  const metadata = functionMetadata(container, signature, "existing size projection metadata");
+  const beforeSha = functionSha(container, signature, "existing size projection before SHA");
+  const before = counts(container, "existing size projection baseline");
+  if (environment !== "STAGING") {
+    fails(file(container, EXISTING_PHYSICAL_SIZE_MIGRATION), "production migration guard", /exact staging target/);
+    assert.equal(functionSha(container, signature, "production projection unchanged"), beforeSha);
+    assert.deepEqual(counts(container, "production baseline unchanged"), before);
+    return;
+  }
+
+  const fixture = actionFixture(environment, "map_existing_variant", 851);
+  const { plan, envelope } = fixture;
+  const options = { Flavour: "Cherry & Apple" };
+  plan.retailer_product.values.external_options = options;
+  plan.product_variant.evidence.external_options = options;
+  envelope.external_options = options;
+  envelope.option_roles.physical_size = null;
+  envelope.option_roles.count = null;
+  plan.offer.values.url = envelope.affiliate_url = envelope.direct_source_url + "&bg_ref=fixture";
+  const identity = {
+    brand: "Example Nutrition", product_identity: "Existing Protein", external_gtin: null, external_sku: null,
+  };
+  const evidence = {
+    contract_version: "1",
+    binding: {
+      ...identity, retailer_id: plan.retailer.id, external_product_id: envelope.external_product_id,
+      external_variant_id: envelope.external_variant_id, source_row_fingerprint: envelope.source_row_fingerprint,
+      package_authorized_at: "2026-10-18T12:00:00.000Z",
+    },
+    raw_source_facts: [],
+    external_evidence_facts: [{
+      fact_id: "manufacturer-size", role: "physical_size", normalized_value: "875", unit: "g",
+      evidence_source_type: "manufacturer_product_page", source_url: "https://manufacturer.example/875g",
+      captured_at: "2026-10-18T10:00:00.000Z", source_content_sha256: "a".repeat(64),
+      identity_binding: { ...identity, pack_configuration: "Cherry & Apple / 875g" },
+    }],
+    derived_facts: [],
+    canonical_selected_facts: [{
+      role: "physical_size", selected_fact_id: "manufacturer-size", normalized_value: "875", unit: "g",
+      evidence_review_decision: "ACCEPT_FOR_CANONICAL_IDENTITY",
+    }],
+    conflict_records: [],
+    evidence_review_decision: {
+      decision: "ACCEPT_EXACT_FACTS_FOR_CANONICAL_IDENTITY", reviewed_fact_ids: ["manufacturer-size"],
+      reviewed_by: "Local integration fixture", reviewed_at: "2026-10-18T11:00:00.000Z",
+      decision_evidence_sha256: null,
+    },
+  };
+  fixture.envelope.canonical_identity_evidence = fixture.plan.product_variant.evidence.canonical_identity_evidence = evidence;
+  const reseal = (candidate, label) => {
+    const bound = candidate.envelope.canonical_identity_evidence;
+    if (bound) {
+      bound.evidence_review_decision.decision_evidence_sha256 = null;
+      bound.evidence_review_decision.decision_evidence_sha256 = canonicalEvidenceSha256(bound);
+    }
+    return seal(container, candidate, label);
+  };
+  const check = (candidate) => asRole(environment, "validator",
+    `select public.validate_reviewed_catalogue_v3_plan_read_only(${literal(candidate.plan)},${literal(candidate.envelope)})`,
+    { readOnly: true });
+  const paired = (candidate) => `${literal(candidate.plan)},${literal(candidate.envelope)}`;
+  const exact = reseal(fixture, "existing size without raw options");
+  const raw = seal(container, actionFixture(environment, "map_existing_variant", 852), "raw size/count control");
+  const rawBefore = json(container, check(raw), "raw size/count control before");
+  fails(sql(container, check(exact)), "original title-only size rejection", /canonical size does not select exactly one proven role/);
+  const live = json(container, asRole(environment, "approver",
+    `select public.approve_reviewed_catalogue_v3_plan(${paired(raw)})`), "migration live-approval fixture");
+  fails(file(container, EXISTING_PHYSICAL_SIZE_MIGRATION), "live approval blocks migration", /blocked by a live approval/);
+  succeed(sql(container, `delete from approved_import_plans where id='${live.approval_id}'`), "remove disposable live approval");
+  succeedWithoutBusinessChange(container, EXISTING_PHYSICAL_SIZE_MIGRATION, "install existing-size projection");
+  assert.deepEqual(functionMetadata(container, signature, "existing size projection ACL after"), metadata);
+  assert.deepEqual(json(container, check(raw), "raw size/count control after"), rawBefore);
+  assert.equal(json(container, check(exact), "exact reviewed existing size").valid, true);
+  const guard = /V3_LEGACY_COMPATIBILITY_MISMATCH|V3_CANONICAL_EVIDENCE_BINDING_MISMATCH|V3_CANONICAL_EVIDENCE_SCHEMA_MISMATCH/;
+  for (const [label, mutate] of [
+    ["missing evidence", (x) => {
+      delete x.envelope.canonical_identity_evidence;
+      delete x.plan.product_variant.evidence.canonical_identity_evidence;
+    }],
+    ["wrong weight", (x, e) => {
+      x.plan.product_variant.evidence.size_value = e.external_evidence_facts[0].normalized_value = e.canonical_selected_facts[0].normalized_value = "880";
+    }],
+    ["wrong unit", (x, e) => {
+      x.plan.product_variant.evidence.size_unit = e.external_evidence_facts[0].unit = e.canonical_selected_facts[0].unit = "ml";
+    }],
+    ["conflicting raw size", (x) => {
+      x.envelope.external_options.Weight = "880g";
+      x.envelope.option_roles.physical_size = { source_key: "Weight", source_value: "880g", size_value: "880", size_unit: "g" };
+      x.envelope.canonical_identity_evidence.raw_source_facts = [{
+        fact_id: "raw-size", role: "physical_size", raw_value: "880g", source_key: "Weight",
+        source_row_fingerprint: x.envelope.source_row_fingerprint,
+      }];
+      x.envelope.canonical_identity_evidence.conflict_records = [{
+        raw_fact_id: "raw-size", canonical_fact_id: "manufacturer-size",
+        classification: "UNEXPLAINED_CONFLICTING_METADATA", disposition: "PRESERVE_RAW_DO_NOT_USE_FOR_CANONICAL_IDENTITY",
+      }];
+    }],
+    ["unresolved raw size key", (x) => { x.envelope.external_options.Size = "Varies"; }],
+    ["other Shopify variant", (_x, e) => { e.binding.external_variant_id = "41660010360999"; }],
+    ["wrong canonical product", (_x, e) => {
+      e.binding.product_identity = e.external_evidence_facts[0].identity_binding.product_identity = "Other Protein";
+    }],
+    ["ambiguous sizes", (_x, e) => { e.canonical_selected_facts.push(structuredClone(e.canonical_selected_facts[0])); }],
+    ["stale review predates evidence", (_x, e) => { e.evidence_review_decision.reviewed_at = "2026-10-18T09:00:00.000Z"; }],
+    ["missing review timestamp", (_x, e) => { e.evidence_review_decision.reviewed_at = null; }],
+  ]) {
+    const candidate = structuredClone(exact);
+    mutate(candidate, candidate.envelope.canonical_identity_evidence);
+    candidate.plan.retailer_product.values.external_options = candidate.plan.product_variant.evidence.external_options = candidate.envelope.external_options;
+    if (candidate.envelope.canonical_identity_evidence) {
+      candidate.plan.product_variant.evidence.canonical_identity_evidence = candidate.envelope.canonical_identity_evidence;
+    }
+    fails(sql(container, check(reseal(candidate, label))), label, guard);
+  }
+  const approvalSql = `select public.approve_reviewed_catalogue_v3_plan(${paired(exact)})`;
+  fails(sql(container, asRole(environment, "validator", approvalSql, { readOnly: true })), "validator cannot approve", /permission denied/);
+  const approval = json(container, asRole(environment, "approver", approvalSql), "existing size approval");
+  fails(file(container, EXISTING_PHYSICAL_SIZE_ROLLBACK), "live approval blocks rollback", /blocked by a live approval/);
+  const applySql = `select public.apply_approved_reviewed_catalogue_v3_plan('${approval.approval_id}',${paired(exact)})`;
+  fails(sql(container, asRole(environment, "validator", applySql, { readOnly: true })), "validator cannot apply", /permission denied/);
+  succeed(sql(container, `create function public.reject_existing_size_history() returns trigger language plpgsql as $$begin raise exception 'existing size history fault'; end$$;
+    create trigger existing_size_history_fault before insert on public.price_history for each row execute function public.reject_existing_size_history()`), "install disposable history fault");
+  fails(sql(container, asRole(environment, "executor", applySql)), "late history fault", /existing size history fault/);
+  assert.deepEqual(counts(container, "existing size rollback delta"), before);
+  succeed(sql(container, "drop trigger existing_size_history_fault on public.price_history"), "remove disposable history fault");
+  const applied = json(container, asRole(environment, "executor", applySql), "apply existing size");
+  assert.equal(applied.approval_status, "consumed");
+  assert.equal(String(applied.product_variant_id), plan.product_variant.id);
+  const after = { ...before, retailer_products: before.retailer_products + 1, offers: before.offers + 1, price_history: before.price_history + 1 };
+  assert.deepEqual(counts(container, "existing size apply delta"), after);
+  assert.deepEqual(json(container, `select jsonb_build_array(rp.external_options,rp.external_url,o.url)
+    from public.retailer_products rp join public.offers o on o.retailer_product_id=rp.id where rp.id=${applied.retailer_product_id}`, "raw source readback"),
+  [options, exact.envelope.direct_source_url, exact.envelope.affiliate_url]);
+  assert.deepEqual(json(container, `select jsonb_build_array(source_row_fingerprint,plan_json,authorization_envelope)
+    from approved_import_plans where id='${approval.approval_id}'`, "approval proof preserved"),
+  [exact.envelope.source_row_fingerprint, exact.plan, exact.envelope]);
+  const replay = json(container, asRole(environment, "executor", applySql), "consumed approval is a no-op");
+  assert.equal(replay.already_applied, true);
+  assert.equal(String(replay.offer_id), String(applied.offer_id));
+  assert.deepEqual(counts(container, "existing size replay delta"), after);
+  succeedWithoutBusinessChange(container, EXISTING_PHYSICAL_SIZE_ROLLBACK, "roll back existing-size projection");
+  assert.equal(functionSha(container, signature, "existing size restored SHA"), beforeSha);
+  assert.deepEqual(functionMetadata(container, signature, "existing size restored ACL"), metadata);
+  assert.deepEqual(json(container, check(raw), "raw size/count control after rollback"), rawBefore);
+  console.log("Reviewed V3 existing-size projection: exact proof, fail-closed identity, immutable raw options, rollback and replay passed");
 }
 
 function exerciseBaseline(environment) {
@@ -3041,6 +3194,7 @@ function exerciseBaseline(environment) {
     );
 
     exerciseSharedGtinIdentity(container, environment);
+    exerciseReviewedExistingSizeProjection(container, environment);
     succeed(sql(container, "delete from public.approved_import_plans where source like 'reviewed-catalogue-package-v3:%'"), `${environment} remove disposable V3 fixture approvals`);
     succeedWithoutBusinessChange(container, V3_1_CONSOLIDATION_ROLLBACK, `${environment} rollback V3.1 consolidation`);
     for (const [signature, expectedSha] of Object.entries(V3_1_FUNCTION_SHAS)) {

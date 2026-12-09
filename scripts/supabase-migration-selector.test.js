@@ -534,6 +534,8 @@ test("staging records ledger 120 and selects the three pending Review Queue migr
   assert.ok(result.selected_files.includes(PRODUCT_PACK_CORRECTION_MIGRATION));
   assert.ok(result.excluded_files.includes(PRODUCT_PACK_CORRECTION_REISSUE_MIGRATION));
   assert.ok(!result.selected_files.includes(PRODUCT_PACK_CORRECTION_REISSUE_MIGRATION));
+  assert.ok(result.excluded_files.includes("20261209120000_project_reviewed_v3_existing_physical_size.sql"));
+  assert.ok(!result.selected_files.includes("20261209120000_project_reviewed_v3_existing_physical_size.sql"));
   assert.equal(sha256File(path.join(SOURCE, TIMESTAMP_GUARD_MIGRATION)), TIMESTAMP_GUARD_SHA256);
   assert.equal(sha256File(path.join(SOURCE, TIMESTAMP_OPERATOR_MIGRATION)), TIMESTAMP_OPERATOR_SHA256);
   assert.equal(sha256File(path.join(SOURCE, REVIEW_QUEUE_PUBLICATION_MIGRATION)), REVIEW_QUEUE_PUBLICATION_SHA256);
@@ -993,6 +995,8 @@ test("current production ledger retains reviewed identity, URL, GTIN and publica
   assert.ok(result.selected_files.includes(PRODUCT_PACK_CORRECTION_REISSUE_MIGRATION));
   assert.ok(result.excluded_files.includes(PRODUCT_PACK_CORRECTION_MIGRATION));
   assert.ok(!result.selected_files.includes(PRODUCT_PACK_CORRECTION_MIGRATION));
+  assert.ok(result.excluded_files.includes("20261209120000_project_reviewed_v3_existing_physical_size.sql"));
+  assert.ok(!result.selected_files.includes("20261209120000_project_reviewed_v3_existing_physical_size.sql"));
   assert.ok(result.selected_files.includes(SEO15_INVENTORY_OPTIMIZATION_MIGRATION));
   assert.ok(result.selected_files.includes("20260929133000_extend_expired_sequential_plan_close.sql"));
   assert.ok(result.excluded_files.includes("20260929133000_extend_expired_sequential_plan_close.sql"));
@@ -1193,7 +1197,7 @@ test("runtime staging artifacts bind the same migration ledger as the staging se
 
 test("production exclusions are exact and the approved identity foundation is selected", () => {
   const contract = CONTRACTS.PRODUCTION;
-  assert.equal(Object.keys(contract.excluded).length, 31);
+  assert.equal(Object.keys(contract.excluded).length, 32);
   assert.deepEqual(contract.pending, PRODUCTION_PENDING);
   assert.equal(
     contract.excluded["20261031120000_add_verified_automation_review_stock_transition_reader.sql"],

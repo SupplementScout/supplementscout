@@ -15,6 +15,8 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    // Reviewed V3 existing-size projection awaits a separately approved staging release.
+    "20261209120000_project_reviewed_v3_existing_physical_size",
     // H&B partial-source policy changes an existing production-only validator.
     "20261208090000_allow_holland_barrett_partial_source_refresh",
     // Common confirmed-price policy is production-only.
@@ -207,6 +209,7 @@ const EXCLUSIONS = Object.freeze({
     "20261021190000_correct_ghost_lifestyle_energy_drink_metadata",
   ]),
   PRODUCTION: Object.freeze([
+    "20261209120000_project_reviewed_v3_existing_physical_size",
     // Superseded, never applied: preserve the merged SQL and its seal.
     "20261109100000_add_owner_catalogue_withdrawal_lifecycle",
     "20261031120000_add_verified_automation_review_stock_transition_reader",

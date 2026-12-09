@@ -90,7 +90,9 @@ not a live staged PPLabs pilot execution.
 
 [Staging identity proposal and deployed V3 findings](../rollouts/pplabs-staging-identity-proposal-2026-12-09.md) supersede the limited inventory probe above. The staging audit found a legacy NXT Beef Protein Isolate parent and identified a raw size or count requirement for the 15 proposed variant creations.
 
-**Current staging assessment:** the existing-variant canary avoids canonical fixtures. Its five initial candidates and two commercial coverage candidates fail the deployed V3 legacy size projection even with reviewed manufacturer evidence. See the [three-row staging proposal, evidence and approval sequence](../rollouts/pplabs-existing-staging-canary-2026-12-09.md). The owner ruled out retailer changes. Production retailer 17, the 20-row pilot and the 301-candidate expansion stay in scope.
+**9 December development and staging scope:** the owner accepted the three existing-variant rows. The shared correction is confined to the existing-variant V3 legacy projection. The [staging approval package](../rollouts/pplabs-v3-projection-2026-12-09.md) contains the exact migration, live ledger preflight and guarded retailer bootstrap. Live deployment, staging mutations and production publication remain gated.
+
+**Prior staging assessment:** the existing-variant canary avoids canonical fixtures. Its five initial candidates and two commercial coverage candidates fail the deployed V3 legacy size projection even with reviewed manufacturer evidence. See the [three-row staging proposal, evidence and approval sequence](../rollouts/pplabs-existing-staging-canary-2026-12-09.md). The owner ruled out retailer changes. Production retailer 17, the 20-row pilot and the 301-candidate expansion stay in scope.
 
 **Original approval boundary:** a controlled staging qualification scope for the same
 frozen 20 source identities, using existing supported staged interfaces and
