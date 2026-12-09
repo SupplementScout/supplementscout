@@ -1,0 +1,1619 @@
+{
+  "status": "PENDING_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-09T20:56:24.268Z",
+  "source_sha256": "110fc1adccb008d2f7aa4994e926de9ae29374b3d06f1d73ea41b2ee405566f6",
+  "source_families": [
+    {
+      "family": "PER4M Egg White Protein 900g",
+      "canonical_product_id": "1560",
+      "shopify_parent_id": "16067567092046",
+      "anchor_source_variant": "60793533661518",
+      "anchor_variant_id": "4976",
+      "anchor_offer_id": "5660",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/monthly-offers/Per4m-Egg-Protein-900g-Strawberry-Crme/"
+      ],
+      "size": 900,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60793533595982",
+          "canonical_product_id": "1560",
+          "source_sku": "PER250",
+          "flavour": "Strawberry Creme",
+          "native_options": {
+            "Flavour": "Strawberry Creme"
+          },
+          "source_parent": "16067567092046",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-egg-protein-900g-5-flavours?variant=60793533595982",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "29.19",
+          "delivered_gbp": "31.68",
+          "in_stock": false,
+          "plan_fingerprint": "8e49b3f0ec2a74fbeb63b96f0d208ff5",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60793533628750",
+          "canonical_product_id": "1560",
+          "source_sku": "PER251",
+          "flavour": "Cookies N Cream",
+          "native_options": {
+            "Flavour": "Cookies N Cream"
+          },
+          "source_parent": "16067567092046",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-egg-protein-900g-5-flavours?variant=60793533628750",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "29.19",
+          "delivered_gbp": "31.68",
+          "in_stock": true,
+          "plan_fingerprint": "516b6ca31fe8254b642703e1d3ed8ea4",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60793533694286",
+          "canonical_product_id": "1560",
+          "source_sku": "PER253",
+          "flavour": "Caramel Biscuit",
+          "native_options": {
+            "Flavour": "Caramel Biscuit"
+          },
+          "source_parent": "16067567092046",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-egg-protein-900g-5-flavours?variant=60793533694286",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "29.19",
+          "delivered_gbp": "31.68",
+          "in_stock": true,
+          "plan_fingerprint": "fac0f80f0d11321d486d08cbadd3912a",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60793533727054",
+          "canonical_product_id": "1560",
+          "source_sku": "PER254",
+          "flavour": "White Chocolate Hazelnut",
+          "native_options": {
+            "Flavour": "White Chocolate Hazelnut"
+          },
+          "source_parent": "16067567092046",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-egg-protein-900g-5-flavours?variant=60793533727054",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "29.19",
+          "delivered_gbp": "31.68",
+          "in_stock": true,
+          "plan_fingerprint": "f93ed04b9a35e11c256b2772f358f2ee",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Chaos Crew Juicy Protein 680g",
+      "canonical_product_id": "1561",
+      "shopify_parent_id": "16093481566542",
+      "anchor_source_variant": "60973689700686",
+      "anchor_variant_id": "4977",
+      "anchor_offer_id": "5661",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Chaos-Crew/Chaos-Crew-Juicy-Protein-0-68kg/"
+      ],
+      "size": 680,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943582658894",
+          "canonical_product_id": "1561",
+          "source_sku": "CHA145",
+          "flavour": "Mixed Slushie",
+          "native_options": {
+            "Flavour": "Mixed Slushie"
+          },
+          "source_parent": "16093481566542",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/chaos-crew-juicy-protein-680g-1?variant=60943582658894",
+          "physical_dimensions": {
+            "size": 680,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "26.99",
+          "delivered_gbp": "29.48",
+          "in_stock": true,
+          "plan_fingerprint": "e7907b06385c7763a293c5969fb58466",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943582691662",
+          "canonical_product_id": "1561",
+          "source_sku": "CHA143",
+          "flavour": "Pineapple",
+          "native_options": {
+            "Flavour": "Pineapple"
+          },
+          "source_parent": "16093481566542",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/chaos-crew-juicy-protein-680g-1?variant=60943582691662",
+          "physical_dimensions": {
+            "size": 680,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "26.99",
+          "delivered_gbp": "29.48",
+          "in_stock": true,
+          "plan_fingerprint": "8b0432b86e84d02555c20b7b1b7b7516",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60973689733454",
+          "canonical_product_id": "1561",
+          "source_sku": "CHA147",
+          "flavour": "Cola Bottles",
+          "native_options": {
+            "Flavour": "Cola Bottles"
+          },
+          "source_parent": "16093481566542",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/chaos-crew-juicy-protein-680g-1?variant=60973689733454",
+          "physical_dimensions": {
+            "size": 680,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "26.99",
+          "delivered_gbp": "29.48",
+          "in_stock": true,
+          "plan_fingerprint": "e869a4450f85fd1634267fbb1dc79afb",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Cream of Rice 1kg",
+      "canonical_product_id": "1562",
+      "shopify_parent_id": "16093556048206",
+      "anchor_source_variant": "60943826354510",
+      "anchor_variant_id": "4978",
+      "anchor_offer_id": "5662",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Cream-Of-Rice-1kg/"
+      ],
+      "size": 1000,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943826256206",
+          "canonical_product_id": "1562",
+          "source_sku": "APP429",
+          "flavour": "Unflavoured",
+          "native_options": {
+            "Flavour": "Unflavoured"
+          },
+          "source_parent": "16093556048206",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-cream-of-rice-1kg?variant=60943826256206",
+          "physical_dimensions": {
+            "size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "15.44",
+          "delivered_gbp": "17.93",
+          "in_stock": true,
+          "plan_fingerprint": "b0ba31db6626423d5cebaab46502d605",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943826288974",
+          "canonical_product_id": "1562",
+          "source_sku": "APP427",
+          "flavour": "Raspberry Ripple",
+          "native_options": {
+            "Flavour": "Raspberry Ripple"
+          },
+          "source_parent": "16093556048206",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-cream-of-rice-1kg?variant=60943826288974",
+          "physical_dimensions": {
+            "size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "15.44",
+          "delivered_gbp": "17.93",
+          "in_stock": true,
+          "plan_fingerprint": "bfe6ef20694a4f8ead0875350cad544d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943826321742",
+          "canonical_product_id": "1562",
+          "source_sku": "APP428",
+          "flavour": "Toffee Biscuit",
+          "native_options": {
+            "Flavour": "Toffee Biscuit"
+          },
+          "source_parent": "16093556048206",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-cream-of-rice-1kg?variant=60943826321742",
+          "physical_dimensions": {
+            "size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "15.44",
+          "delivered_gbp": "17.93",
+          "in_stock": true,
+          "plan_fingerprint": "da52802cbadcd8fac09535a68b619831",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition High Protein Shake 8 x 330ml",
+      "canonical_product_id": "1563",
+      "shopify_parent_id": "16093551624526",
+      "anchor_source_variant": "60943808889166",
+      "anchor_variant_id": "4979",
+      "anchor_offer_id": "5663",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-High-Protein-Shake-8x330ml/"
+      ],
+      "size": 330,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 8,
+      "rows": [
+        {
+          "source_variant_id": "60943808921934",
+          "canonical_product_id": "1563",
+          "source_sku": "APP360",
+          "flavour": "Vanilla Ice Cream",
+          "native_options": {
+            "Flavour": "Vanilla Ice Cream"
+          },
+          "source_parent": "16093551624526",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-high-protein-shake-8x330ml?variant=60943808921934",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "price_gbp": "22.28",
+          "delivered_gbp": "24.77",
+          "in_stock": true,
+          "plan_fingerprint": "ef8c098735ed8e17d7c45fbafce16899",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943808954702",
+          "canonical_product_id": "1563",
+          "source_sku": "APP358",
+          "flavour": "Fudge Brownie",
+          "native_options": {
+            "Flavour": "Fudge Brownie"
+          },
+          "source_parent": "16093551624526",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-high-protein-shake-8x330ml?variant=60943808954702",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "price_gbp": "22.28",
+          "delivered_gbp": "24.77",
+          "in_stock": true,
+          "plan_fingerprint": "3786522caab9605728ab9adc81a576ce",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943808987470",
+          "canonical_product_id": "1563",
+          "source_sku": "APP361",
+          "flavour": "White Chocolate",
+          "native_options": {
+            "Flavour": "White Chocolate"
+          },
+          "source_parent": "16093551624526",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-high-protein-shake-8x330ml?variant=60943808987470",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "price_gbp": "22.28",
+          "delivered_gbp": "24.77",
+          "in_stock": true,
+          "plan_fingerprint": "f27d005ea6e955b85d87e767cabfe2ff",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "NICK'S Protein Bar 12 x 50g",
+      "canonical_product_id": "1564",
+      "shopify_parent_id": "16080853401934",
+      "anchor_source_variant": "60870327238990",
+      "anchor_variant_id": "4980",
+      "anchor_offer_id": "5664",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Bars/NICK-S-Protein-Bar-12x50g/"
+      ],
+      "size": 50,
+      "unit": "g",
+      "format": "bar",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60870327271758",
+          "canonical_product_id": "1564",
+          "source_sku": "NIC002",
+          "flavour": "Caramel Chocolate",
+          "native_options": {
+            "Flavour": "Caramel Chocolate"
+          },
+          "source_parent": "16080853401934",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nicks-protein-bar-12x50g?variant=60870327271758",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "25.38",
+          "delivered_gbp": "27.87",
+          "in_stock": true,
+          "plan_fingerprint": "c5e58816f81ed1f25a3e114325d75883",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870327304526",
+          "canonical_product_id": "1564",
+          "source_sku": "NIC004",
+          "flavour": "Salty Peanut",
+          "native_options": {
+            "Flavour": "Salty Peanut"
+          },
+          "source_parent": "16080853401934",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nicks-protein-bar-12x50g?variant=60870327304526",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "25.38",
+          "delivered_gbp": "27.87",
+          "in_stock": true,
+          "plan_fingerprint": "f453c711884fc7d35dc5ba58323d318e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943643214158",
+          "canonical_product_id": "1564",
+          "source_sku": "NIC014",
+          "flavour": "Dulce De Leche",
+          "native_options": {
+            "Flavour": "Dulce De Leche"
+          },
+          "source_parent": "16080853401934",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nicks-protein-bar-12x50g?variant=60943643214158",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "25.38",
+          "delivered_gbp": "27.87",
+          "in_stock": true,
+          "plan_fingerprint": "a8ec7909b072b840372d893dfa0da4b3",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943643246926",
+          "canonical_product_id": "1564",
+          "source_sku": "NIC013",
+          "flavour": "Choco Crush",
+          "native_options": {
+            "Flavour": "Choco Crush"
+          },
+          "source_parent": "16080853401934",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nicks-protein-bar-12x50g?variant=60943643246926",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "25.38",
+          "delivered_gbp": "27.87",
+          "in_stock": true,
+          "plan_fingerprint": "b29522d455e73db2429fa17199ef40cd",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "MaxiNutrition Creamy Core Protein Bars 12 x 45g",
+      "canonical_product_id": "1565",
+      "shopify_parent_id": "16093509353806",
+      "anchor_source_variant": "60943644426574",
+      "anchor_variant_id": "4981",
+      "anchor_offer_id": "5665",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Bars/MaxiNutrition-Creamy-Core-Protein-Bar-12x45g/"
+      ],
+      "size": 45,
+      "unit": "g",
+      "format": "bar",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60943644328270",
+          "canonical_product_id": "1565",
+          "source_sku": "MAX020",
+          "flavour": "Chocolate Cookie & Milk",
+          "native_options": {
+            "Flavour": "Chocolate Cookie & Milk"
+          },
+          "source_parent": "16093509353806",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/maxinutrition-creamy-core-protein-bar-12x45g?variant=60943644328270",
+          "physical_dimensions": {
+            "size": 45,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "24.98",
+          "delivered_gbp": "27.47",
+          "in_stock": true,
+          "plan_fingerprint": "6fefc0d70e63084010b8aa0aaf54f537",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943644361038",
+          "canonical_product_id": "1565",
+          "source_sku": "MAX023",
+          "flavour": "Hazelnut Nougat",
+          "native_options": {
+            "Flavour": "Hazelnut Nougat"
+          },
+          "source_parent": "16093509353806",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/maxinutrition-creamy-core-protein-bar-12x45g?variant=60943644361038",
+          "physical_dimensions": {
+            "size": 45,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "24.98",
+          "delivered_gbp": "27.47",
+          "in_stock": false,
+          "plan_fingerprint": "b5c430fda49c4debda2918f169c76d95",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943644393806",
+          "canonical_product_id": "1565",
+          "source_sku": "MAX074",
+          "flavour": "White Chocolate Coconut",
+          "native_options": {
+            "Flavour": "White Chocolate Coconut"
+          },
+          "source_parent": "16093509353806",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/maxinutrition-creamy-core-protein-bar-12x45g?variant=60943644393806",
+          "physical_dimensions": {
+            "size": 45,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "24.98",
+          "delivered_gbp": "27.47",
+          "in_stock": true,
+          "plan_fingerprint": "6f797dd0e34d4d81b5cc1216c2334ed1",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943644459342",
+          "canonical_product_id": "1565",
+          "source_sku": "MAX024",
+          "flavour": "Peanut Caramel",
+          "native_options": {
+            "Flavour": "Peanut Caramel"
+          },
+          "source_parent": "16093509353806",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/maxinutrition-creamy-core-protein-bar-12x45g?variant=60943644459342",
+          "physical_dimensions": {
+            "size": 45,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "24.98",
+          "delivered_gbp": "27.47",
+          "in_stock": false,
+          "plan_fingerprint": "eb01950a417fbd0c61af240c94299b59",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943644492110",
+          "canonical_product_id": "1565",
+          "source_sku": "MAX025",
+          "flavour": "Strawberry Yoghurt",
+          "native_options": {
+            "Flavour": "Strawberry Yoghurt"
+          },
+          "source_parent": "16093509353806",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/maxinutrition-creamy-core-protein-bar-12x45g?variant=60943644492110",
+          "physical_dimensions": {
+            "size": 45,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "24.98",
+          "delivered_gbp": "27.47",
+          "in_stock": true,
+          "plan_fingerprint": "f27d6d84b66191c683a31d586890b7a9",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "PER4M Energy Pre Workout Shots 12 x 100ml",
+      "canonical_product_id": "1566",
+      "shopify_parent_id": "16059565441358",
+      "anchor_source_variant": "60752644211022",
+      "anchor_variant_id": "4982",
+      "anchor_offer_id": "5666",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/search-results/?searchterm=shots"
+      ],
+      "size": 100,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60752644112718",
+          "canonical_product_id": "1566",
+          "source_sku": "PER359",
+          "flavour": "Rainbow Candy",
+          "native_options": {
+            "Flavour": "Rainbow Candy"
+          },
+          "source_parent": "16059565441358",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-shot-12x100ml?variant=60752644112718",
+          "physical_dimensions": {
+            "size": 100,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "22.55",
+          "delivered_gbp": "25.04",
+          "in_stock": true,
+          "plan_fingerprint": "dcd4985da6f0412374e187af063d05cd",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60752644145486",
+          "canonical_product_id": "1566",
+          "source_sku": "PER360",
+          "flavour": "Gummy Worms",
+          "native_options": {
+            "Flavour": "Gummy Worms"
+          },
+          "validation_reason": "conflicting variant evidence: product format"
+        },
+        {
+          "source_variant_id": "60752644178254",
+          "canonical_product_id": "1566",
+          "source_sku": "PER358",
+          "flavour": "Fizzy Bubblegum Bottles",
+          "native_options": {
+            "Flavour": "Fizzy Bubblegum Bottles"
+          },
+          "source_parent": "16059565441358",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-shot-12x100ml?variant=60752644178254",
+          "physical_dimensions": {
+            "size": 100,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "22.55",
+          "delivered_gbp": "25.04",
+          "in_stock": true,
+          "plan_fingerprint": "6fa5cf48a06b6a8e2100ecca5b408e4f",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition ABE Stim Free Pump Shots 12 x 100ml",
+      "canonical_product_id": "1567",
+      "shopify_parent_id": "16080849076558",
+      "anchor_source_variant": "60870315016526",
+      "anchor_variant_id": "4983",
+      "anchor_offer_id": "5667",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Pre-Workout/Applied-Nutrition-ABE-Pump-Shots-12x100ml/"
+      ],
+      "size": 100,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60870315049294",
+          "canonical_product_id": "1567",
+          "source_sku": "APP625",
+          "flavour": "Citrus Twist",
+          "native_options": {
+            "Flavour": "Citrus Twist"
+          },
+          "source_parent": "16080849076558",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-stim-free-pump-shots-12x100ml?variant=60870315049294",
+          "physical_dimensions": {
+            "size": 100,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "23.96",
+          "delivered_gbp": "26.45",
+          "in_stock": true,
+          "plan_fingerprint": "49e93d37fefd99bb24b5a3564cac6050",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870315082062",
+          "canonical_product_id": "1567",
+          "source_sku": "APP626",
+          "flavour": "Strawberry-Lime",
+          "native_options": {
+            "Flavour": "Strawberry-Lime"
+          },
+          "source_parent": "16080849076558",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-stim-free-pump-shots-12x100ml?variant=60870315082062",
+          "physical_dimensions": {
+            "size": 100,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "23.96",
+          "delivered_gbp": "26.45",
+          "in_stock": true,
+          "plan_fingerprint": "136431fe502b0f41709016e800c86713",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "USN Trust Protein 50 6 x 500ml",
+      "canonical_product_id": "1568",
+      "shopify_parent_id": "16080852255054",
+      "anchor_source_variant": "60870324715854",
+      "anchor_variant_id": "4990",
+      "anchor_offer_id": "5674",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-RTDs/?interaction=1&listing_page=3"
+      ],
+      "size": 500,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 6,
+      "rows": [
+        {
+          "source_variant_id": "60870324748622",
+          "canonical_product_id": "1568",
+          "source_sku": "USN126",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_parent": "16080852255054",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-trust-protein-50-6x500ml?variant=60870324748622",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 6
+          },
+          "price_gbp": "24.21",
+          "delivered_gbp": "26.7",
+          "in_stock": true,
+          "plan_fingerprint": "5eb3a67a4eff79bc4a4dd52a180027f4",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943565619534",
+          "canonical_product_id": "1568",
+          "source_sku": "USN121",
+          "flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "source_parent": "16080852255054",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-trust-protein-50-6x500ml?variant=60943565619534",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 6
+          },
+          "price_gbp": "24.21",
+          "delivered_gbp": "26.7",
+          "in_stock": true,
+          "plan_fingerprint": "bfe9d332f1a02d12db53263e98b8affd",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "VOW Nutrition Sparklean Protein Drink 12 x 330ml",
+      "canonical_product_id": "1569",
+      "shopify_parent_id": "16080692445518",
+      "anchor_source_variant": "60869754323278",
+      "anchor_variant_id": "4991",
+      "anchor_offer_id": "5675",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-RTDs/?interaction=1&listing_page=3"
+      ],
+      "size": 330,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60869754356046",
+          "canonical_product_id": "1569",
+          "source_sku": "VOW017",
+          "flavour": "Strawberry & Lime",
+          "native_options": {
+            "Flavour": "Strawberry & Lime"
+          },
+          "source_parent": "16080692445518",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/vow-nutrition-sparklean-protein-drink-12x330ml?variant=60869754356046",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "30.51",
+          "delivered_gbp": "33",
+          "in_stock": true,
+          "plan_fingerprint": "5fa76d0ff2d395037c4188aaf54835cc",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60869754388814",
+          "canonical_product_id": "1569",
+          "source_sku": "VOW018",
+          "flavour": "Tropical",
+          "native_options": {
+            "Flavour": "Tropical"
+          },
+          "source_parent": "16080692445518",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/vow-nutrition-sparklean-protein-drink-12x330ml?variant=60869754388814",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "30.51",
+          "delivered_gbp": "33",
+          "in_stock": true,
+          "plan_fingerprint": "f07111a9a42671112248353fa2acf0d3",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Optimum Nutrition Protein Shake 12 x 500ml",
+      "canonical_product_id": "1570",
+      "shopify_parent_id": "16080851992910",
+      "anchor_source_variant": "60870323732814",
+      "anchor_variant_id": "4992",
+      "anchor_offer_id": "5676",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-RTDs/Optimum-Nutrition-Protein-Shake-12x500ml/"
+      ],
+      "size": 500,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60870323765582",
+          "canonical_product_id": "1570",
+          "source_sku": "OPT243",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_parent": "16080851992910",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-protein-shake-12x500ml?variant=60870323765582",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "39.99",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "plan_fingerprint": "439eb1ff7dc4213bb5b1e4b6cd58bb54",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870323798350",
+          "canonical_product_id": "1570",
+          "source_sku": "OPT241",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_parent": "16080851992910",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-protein-shake-12x500ml?variant=60870323798350",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "39.99",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "plan_fingerprint": "70fbae847c0d35311c60284882ea5de6",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Optimum Nutrition Protein Shake 12 x 330ml",
+      "canonical_product_id": "1571",
+      "shopify_parent_id": "16093565124942",
+      "anchor_source_variant": "60943841657166",
+      "anchor_variant_id": "4993",
+      "anchor_offer_id": "5677",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-RTDs/"
+      ],
+      "size": 330,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60943841689934",
+          "canonical_product_id": "1571",
+          "source_sku": "OPT246",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_parent": "16093565124942",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-protein-shake-12x330ml?variant=60943841689934",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "33.76",
+          "delivered_gbp": "36.25",
+          "in_stock": true,
+          "plan_fingerprint": "47601bdc0621bb249f9443712e254797",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943841722702",
+          "canonical_product_id": "1571",
+          "source_sku": "OPT244",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_parent": "16093565124942",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-protein-shake-12x330ml?variant=60943841722702",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "33.76",
+          "delivered_gbp": "36.25",
+          "in_stock": true,
+          "plan_fingerprint": "0f4794e51f7ae1b5043580c246a6c4e9",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Critical Oats 3kg",
+      "canonical_product_id": "1572",
+      "shopify_parent_id": "16093572497742",
+      "anchor_source_variant": "60943856763214",
+      "anchor_variant_id": "4994",
+      "anchor_offer_id": "5678",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Functional-Foods/Applied-Nutrition-Critical-Oats-3kg/"
+      ],
+      "size": 3000,
+      "unit": "g",
+      "format": "food",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943856795982",
+          "canonical_product_id": "1572",
+          "source_sku": "APP311",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_parent": "16093572497742",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-critical-oats-3kg?variant=60943856795982",
+          "physical_dimensions": {
+            "size": 3000,
+            "unit": "g",
+            "format": "food",
+            "pack": 1
+          },
+          "price_gbp": "44.67",
+          "delivered_gbp": "47.16",
+          "in_stock": true,
+          "plan_fingerprint": "06a1613b302e92aaebd6624817c653c5",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943856828750",
+          "canonical_product_id": "1572",
+          "source_sku": "APP309",
+          "flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "source_parent": "16093572497742",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-critical-oats-3kg?variant=60943856828750",
+          "physical_dimensions": {
+            "size": 3000,
+            "unit": "g",
+            "format": "food",
+            "pack": 1
+          },
+          "price_gbp": "44.67",
+          "delivered_gbp": "47.16",
+          "in_stock": true,
+          "plan_fingerprint": "778961610e62a67676cd872264218eaf",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "DY Nutrition Game Changer Mass Gainer 3kg",
+      "canonical_product_id": "1573",
+      "shopify_parent_id": "16093497622862",
+      "anchor_source_variant": "60943621685582",
+      "anchor_variant_id": "4995",
+      "anchor_offer_id": "5679",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Powders/DY-Nutrition-Game-Changer-Mass-Gainer-3kg/"
+      ],
+      "size": 3000,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943621718350",
+          "canonical_product_id": "1573",
+          "source_sku": "DYN038",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_parent": "16093497622862",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-game-changer-mass-gainer-3kg?variant=60943621718350",
+          "physical_dimensions": {
+            "size": 3000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "46.58",
+          "delivered_gbp": "49.07",
+          "in_stock": false,
+          "plan_fingerprint": "39f1bcfad9345f52efa8686eae476eb1",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943621751118",
+          "canonical_product_id": "1573",
+          "source_sku": "DYN037",
+          "flavour": "Cookies Cream",
+          "native_options": {
+            "Flavour": "Cookies Cream"
+          },
+          "source_parent": "16093497622862",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-game-changer-mass-gainer-3kg?variant=60943621751118",
+          "physical_dimensions": {
+            "size": 3000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "46.58",
+          "delivered_gbp": "49.07",
+          "in_stock": true,
+          "plan_fingerprint": "4e3e7944ee53490325a1b33017904373",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943621783886",
+          "canonical_product_id": "1573",
+          "source_sku": "DYN039",
+          "flavour": "Strawberry Banana",
+          "native_options": {
+            "Flavour": "Strawberry Banana"
+          },
+          "source_parent": "16093497622862",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-game-changer-mass-gainer-3kg?variant=60943621783886",
+          "physical_dimensions": {
+            "size": 3000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "46.58",
+          "delivered_gbp": "49.07",
+          "in_stock": false,
+          "plan_fingerprint": "5cfca3875bd7a362513cb7f078f06d65",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943621816654",
+          "canonical_product_id": "1573",
+          "source_sku": "DYN036",
+          "flavour": "Chocolate Nuts",
+          "native_options": {
+            "Flavour": "Chocolate Nuts"
+          },
+          "source_parent": "16093497622862",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-game-changer-mass-gainer-3kg?variant=60943621816654",
+          "physical_dimensions": {
+            "size": 3000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "46.58",
+          "delivered_gbp": "49.07",
+          "in_stock": true,
+          "plan_fingerprint": "7300bea6d61d9267ac9358c3d3deb9d4",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943621849422",
+          "canonical_product_id": "1573",
+          "source_sku": "DYN040",
+          "flavour": "Pistachio",
+          "native_options": {
+            "Flavour": "Pistachio"
+          },
+          "source_parent": "16093497622862",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-game-changer-mass-gainer-3kg?variant=60943621849422",
+          "physical_dimensions": {
+            "size": 3000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "46.58",
+          "delivered_gbp": "49.07",
+          "in_stock": true,
+          "plan_fingerprint": "06de646c19fa5abf5d03979f18dc4625",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943621882190",
+          "canonical_product_id": "1573",
+          "source_sku": "DYN034",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_parent": "16093497622862",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-game-changer-mass-gainer-3kg?variant=60943621882190",
+          "physical_dimensions": {
+            "size": 3000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "46.58",
+          "delivered_gbp": "49.07",
+          "in_stock": false,
+          "plan_fingerprint": "f626fd2ea3d30d6abfe5629b092b85fe",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943621914958",
+          "canonical_product_id": "1573",
+          "source_sku": "DYN035",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_parent": "16093497622862",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-game-changer-mass-gainer-3kg?variant=60943621914958",
+          "physical_dimensions": {
+            "size": 3000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "46.58",
+          "delivered_gbp": "49.07",
+          "in_stock": true,
+          "plan_fingerprint": "30cef4e48db4f2d09621622cd80347f4",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Trained By JP Vegan Protein 2kg",
+      "canonical_product_id": "1574",
+      "shopify_parent_id": "16093505028430",
+      "anchor_source_variant": "60943636267342",
+      "anchor_variant_id": "4996",
+      "anchor_offer_id": "5680",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Trained-By-JP/Trained-By-JP-Vegan-Protein-2kg/"
+      ],
+      "size": 2000,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943636300110",
+          "canonical_product_id": "1574",
+          "source_sku": "TBJ061",
+          "flavour": "Blueberry Muffin",
+          "native_options": {
+            "Flavour": "Blueberry Muffin"
+          },
+          "source_parent": "16093505028430",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-vegan-protein-2kg?variant=60943636300110",
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "40.49",
+          "delivered_gbp": "42.98",
+          "in_stock": true,
+          "plan_fingerprint": "5ae52a0afddcd61eb922ecb98c1c109c",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943636332878",
+          "canonical_product_id": "1574",
+          "source_sku": "TBJ059",
+          "flavour": "Chocolate Caramel Nut",
+          "native_options": {
+            "Flavour": "Chocolate Caramel Nut"
+          },
+          "source_parent": "16093505028430",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-vegan-protein-2kg?variant=60943636332878",
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "40.49",
+          "delivered_gbp": "42.98",
+          "in_stock": true,
+          "plan_fingerprint": "ddf8d5a8bfe1a4040af2c564d058f382",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943636365646",
+          "canonical_product_id": "1574",
+          "source_sku": "TBJ060",
+          "flavour": "Vanilla Almond Chai",
+          "native_options": {
+            "Flavour": "Vanilla Almond Chai"
+          },
+          "source_parent": "16093505028430",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-vegan-protein-2kg?variant=60943636365646",
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "40.49",
+          "delivered_gbp": "42.98",
+          "in_stock": true,
+          "plan_fingerprint": "fcf45535bcf7b2ca84fd414286832a60",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "SCI-MX X-PLODE Pre-Workout 300g",
+      "canonical_product_id": "1575",
+      "shopify_parent_id": "16093567582542",
+      "anchor_source_variant": "60943846211918",
+      "anchor_variant_id": "4997",
+      "anchor_offer_id": "5681",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Sci-MX/Sci-MX-X-PLODE-Pre-Workout-300g/"
+      ],
+      "size": 300,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943846244686",
+          "canonical_product_id": "1575",
+          "source_sku": "SMX038",
+          "flavour": "Blackcurrant",
+          "native_options": {
+            "Flavour": "Blackcurrant"
+          },
+          "source_parent": "16093567582542",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/sci-mx-x-plode-pre-workout-300g?variant=60943846244686",
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "17.63",
+          "delivered_gbp": "20.12",
+          "in_stock": true,
+          "plan_fingerprint": "8b934808fbbf2d199e62297924631218",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943846277454",
+          "canonical_product_id": "1575",
+          "source_sku": "SMX048",
+          "flavour": "Watermelon",
+          "native_options": {
+            "Flavour": "Watermelon"
+          },
+          "source_parent": "16093567582542",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/sci-mx-x-plode-pre-workout-300g?variant=60943846277454",
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "18.41",
+          "delivered_gbp": "20.9",
+          "in_stock": true,
+          "plan_fingerprint": "5b816ef2902a9700ae48b5c7eed58f00",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Complete Breakfast 490g",
+      "canonical_product_id": "1576",
+      "shopify_parent_id": "16093508567374",
+      "anchor_source_variant": "60943643115854",
+      "anchor_variant_id": "4998",
+      "anchor_offer_id": "5682",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/?interaction=1&listing_page=4"
+      ],
+      "size": 490,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943643148622",
+          "canonical_product_id": "1576",
+          "source_sku": "APP684",
+          "flavour": "Coconut & Mango",
+          "native_options": {
+            "Flavour": "Coconut & Mango"
+          },
+          "source_parent": "16093508567374",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-complete-breakfast-490g?variant=60943643148622",
+          "physical_dimensions": {
+            "size": 490,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "22.79",
+          "delivered_gbp": "25.28",
+          "in_stock": true,
+          "plan_fingerprint": "5043af69a347c18ee4768136b98b8756",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943643181390",
+          "canonical_product_id": "1576",
+          "source_sku": "APP683",
+          "flavour": "Banana & Berries",
+          "native_options": {
+            "Flavour": "Banana & Berries"
+          },
+          "source_parent": "16093508567374",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-complete-breakfast-490g?variant=60943643181390",
+          "physical_dimensions": {
+            "size": 490,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "price_gbp": "22.79",
+          "delivered_gbp": "25.28",
+          "in_stock": true,
+          "plan_fingerprint": "dd2cd3cd297dadd42384befe4bb4fff1",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition ABE Pre-Workout Shots 12 x 60ml",
+      "canonical_product_id": "1577",
+      "shopify_parent_id": "16080848093518",
+      "anchor_source_variant": "60870308593998",
+      "anchor_variant_id": "4999",
+      "anchor_offer_id": "5683",
+      "source_evidence": [
+        "https://www.evolutionsupplements.co.uk/collections/muscle-pumps/products/applied-nutrition-abe-shot-60ml-box-of-12-or-singles-in-choice-of-flavours"
+      ],
+      "size": 60,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60870308626766",
+          "canonical_product_id": "1577",
+          "source_sku": "APP256",
+          "flavour": "Blue Lagoon",
+          "native_options": {
+            "Flavour": "Blue Lagoon"
+          },
+          "source_parent": "16080848093518",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-all-black-everything-shots-12x60ml?variant=60870308626766",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "22.94",
+          "delivered_gbp": "25.43",
+          "in_stock": true,
+          "plan_fingerprint": "fa6a1cba7efbcb1fff5baa844596f811",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870308659534",
+          "canonical_product_id": "1577",
+          "source_sku": "APP257",
+          "flavour": "Fruit Candy",
+          "native_options": {
+            "Flavour": "Fruit Candy"
+          },
+          "source_parent": "16080848093518",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-all-black-everything-shots-12x60ml?variant=60870308659534",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "22.94",
+          "delivered_gbp": "25.43",
+          "in_stock": true,
+          "plan_fingerprint": "9f6b5c994ca3a3d752cac3d1110ba087",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870308692302",
+          "canonical_product_id": "1577",
+          "source_sku": "APP369",
+          "flavour": "Energy",
+          "native_options": {
+            "Flavour": "Energy"
+          },
+          "source_parent": "16080848093518",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-all-black-everything-shots-12x60ml?variant=60870308692302",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "price_gbp": "22.94",
+          "delivered_gbp": "25.43",
+          "in_stock": true,
+          "plan_fingerprint": "cccc63068e43ee4509bb0396510c2313",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Creatime Creatine Protein Bars 12 x 50g",
+      "canonical_product_id": "1578",
+      "shopify_parent_id": "16093519020366",
+      "anchor_source_variant": "60943682404686",
+      "anchor_variant_id": "5000",
+      "anchor_offer_id": "5684",
+      "source_evidence": [
+        "https://www.evolutionsupplements.co.uk/collections/flavoured-creatine/products/creatine-protein-bar"
+      ],
+      "size": 50,
+      "unit": "g",
+      "format": "bar",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60943682437454",
+          "canonical_product_id": "1578",
+          "source_sku": "TIM002",
+          "flavour": "Salted Caramel",
+          "native_options": {
+            "Flavour": "Salted Caramel"
+          },
+          "source_parent": "16093519020366",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/creatime-creatine-protein-bar-12x50g?variant=60943682437454",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "34.49",
+          "delivered_gbp": "36.98",
+          "in_stock": true,
+          "plan_fingerprint": "f3fd63899840d00dabb8adaf1ef1b966",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943682470222",
+          "canonical_product_id": "1578",
+          "source_sku": "TIM005",
+          "flavour": "Nutty Caramel",
+          "native_options": {
+            "Flavour": "Nutty Caramel"
+          },
+          "source_parent": "16093519020366",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/creatime-creatine-protein-bar-12x50g?variant=60943682470222",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "price_gbp": "34.49",
+          "delivered_gbp": "36.98",
+          "in_stock": true,
+          "plan_fingerprint": "4ad657f1a66f83015bcc504746082794",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": [
+    {
+      "source_variant_id": "60752644145486",
+      "canonical_product_id": "1566",
+      "source_sku": "PER360",
+      "flavour": "Gummy Worms",
+      "native_options": {
+        "Flavour": "Gummy Worms"
+      },
+      "validation_reason": "conflicting variant evidence: product format"
+    }
+  ]
+}
