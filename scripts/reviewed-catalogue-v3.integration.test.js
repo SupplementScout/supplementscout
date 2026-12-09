@@ -1547,7 +1547,8 @@ function exerciseReviewedExistingSizeProjection(container, environment) {
     create trigger existing_size_history_fault before insert on public.price_history for each row execute function public.reject_existing_size_history()`), "install disposable history fault");
   fails(sql(container, asRole(environment, "executor", applySql)), "late history fault", /existing size history fault/);
   assert.deepEqual(counts(container, "existing size rollback delta"), before);
-  succeed(sql(container, "drop trigger existing_size_history_fault on public.price_history"), "remove disposable history fault");
+  succeed(sql(container, "drop trigger existing_size_history_fault on public.price_history; drop function public.reject_existing_size_history()"),
+    "remove disposable history fault and helper");
   const applied = json(container, asRole(environment, "executor", applySql), "apply existing size");
   assert.equal(applied.approval_status, "consumed");
   assert.equal(String(applied.product_variant_id), plan.product_variant.id);
