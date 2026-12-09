@@ -30,6 +30,7 @@ const groups = [
     ["per4m-whey-vs-applied-nutrition-critical-whey", "PER4M Whey versus Applied Nutrition Critical Whey", "Follow the exact Salted Caramel packs and their evidence limits."],
   ] },
   { title: "Creatine and pre-workout buying decisions", links: [
+    ["creatine-gummies-vs-powder-cost", "Creatine gummies versus powder: UK cost comparison", "Four exact packs compared by delivered price and declared monohydrate cost."],
     ["creatine-pack-size-value", "Creatine pack-size value", "Compare powder cost across matched sizes, without inferring a dose cost."],
     ["caffeine-free-pre-workout", "Finding a pre-workout without caffeine", "Confirmed caffeine absence is different from missing information."],
     ["pre-workout-under-30", "Pre-workout under £30 delivered", "Keep shipping inside your purchase budget."],

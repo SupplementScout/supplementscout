@@ -6676,3 +6676,28 @@ After one explicit owner decision, reuse private byte-identical archive/readback
 controlled store, authenticated review, explicit-ID planning and guarded variant-only
 apply; recheck current offers and facts before any article implementation. Stop at
 this preparation; no publication or T0 is claimed.
+
+### Sprint11 exact-six execution on8December and resume verification on9December
+
+The owner subsequently approved exactly the unchanged prepared six-fact artifact
+SHA25649eec458a64e141e5c1f6f7821e9051a94e88b4c1b24e76f24085f18b21c82fa.
+Two exact official image objects plus retained Applied context and source review
+were stored in the existing private nutrition-sources bucket and byte-identically
+read back. Existing candidate store created3859–3864, all six were authenticated-
+admin reviewed with unchanged fingerprints, and the existing explicit-ID planner
+produced no blockers, zero product updates and two exact variant updates.
+
+Existing guarded apply completed2026-12-08T21:05:38.452Z, changing only
+1798/3608 nutrition_override.net_weight_g, serving_count_verified and structured
+creatine (3000mg declared monohydrate per declared serving). No serving mass,
+pure-creatine conversion, legacy nutrient or verification-flag changes occurred.
+Independent21:06UTC production readback matches both complete after objects and
+all six approved facts/provenance. Exact replay safely rejected the changed
+before-state before additional writes. Resume readback9December08:17:04.495UTC
+again confirms all six facts and review metadata; no apply was repeated.
+
+Plan fingerprint:e8ac501c43c990420b63003e398220581eabf1e5a60d1a66c4769275a90d4a62.
+Private execution receipts remain under tmp/sprint11-creatine-20261208/execution/;
+publishable observations reuse only the reviewed declarations and public sources.
+This closes this exact-six enrichment scope, not NUT-03 or catalogue coverage.
+No further enrichment or production-write authority follows.

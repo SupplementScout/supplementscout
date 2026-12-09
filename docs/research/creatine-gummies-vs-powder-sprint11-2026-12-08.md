@@ -1,8 +1,25 @@
 # Sprint11 creatine gummies and powder preparation
 
-8 December 2026. **REVIEW PACKAGE PREPARED; NUTRITION APPROVAL AND PUBLICATION HOLD.**
-This advances existing Sprint06 backlog topic16; it does not create a second backlog,
-route or production approval. No PR or deployment is started.
+**Current checkpoint9December2026: SIX FACTS APPLIED/VERIFIED; GUIDE RELEASE IN PROGRESS.**
+The owner subsequently approved the unchanged six-fact package, existing guarded
+execution and one guide/strategy release. The preparation HOLD below is historical.
+This advances existing Sprint06 backlog topic16 and creates no second backlog.
+
+Six candidates3859–3864 were privately archived/read back, authenticated-reviewed
+and applied8December21:05:38.452UTC only to1798/3608 nutrition_override. Independent
+after-state/provenance verification and stale-plan rejection PASS. Resume readback
+9December08:17:04.495UTC confirms all6 facts and4 qualifying offers. Current prices
+match the previous preview, but EHP's actual check timestamp is now8December
+20:31:58.510UTC; that source observation is retained without forcing an old time.
+The prepared guide uses the9December snapshot and labels all observations historical.
+No further apply occurred after resume. Legacy fields/flags and protected data remain
+unchanged. Existing British-English draft, architecture and approved facts are reused.
+
+The permanent policy is in
+[SEO Execution Plan](../SEO-Execution-Plan.md#permanent-data-led-growth-editorial-strategy),
+with a concise binding AGENTS.md link. Release evidence is recorded in
+[Sprint11 rollout](../rollouts/data-led-growth-sprint11-2026-12-09.json).
+T0 remains null until actual public verification. The original preparation follows.
 
 ## Current state and demand
 

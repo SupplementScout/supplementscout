@@ -4,6 +4,14 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+**9 December 2026 Sprint11 owner-approved completion:** the owner authorises
+the unchanged six-fact package for1798/3608 through existing private archive,
+review and guarded apply, one gummy/powder cost guide, existing strategy/docs,
+standard gates/PR/squash/automatic Production and verified minimal closeout.
+No other nutrition facts, retailer refresh, migrations or protected changes.
+Earlier Sprint11 preparation HOLD is historical for this approved scope only.
+No new T0 or LIVE VERIFIED claim before positive public readback.
+
 **7 December 2026 PR601 — owner-approved publication LIVE VERIFIED:**
 Approved ce606dbcf17341b6f189c40b3883f8baf0137331 was normally squash merged as
 cea7e6a82f2201bf00172d76b13123b6ff0bd9f7, with identical tree
@@ -104,6 +112,14 @@ are retired. No merge, Preview/Production deployment, data/automation/
 credentials change, migration, Google submission or SEO-35 is authorized.
 
 ## SupplementScout project control
+
+**Binding Data-Led Growth policy:** become the source of original data that other
+websites cite. All SEO, content, Digital PR and market research must follow
+[the permanent editorial strategy](docs/SEO-Execution-Plan.md#permanent-data-led-growth-editorial-strategy):
+data first, keyword demand first, original research, customer first and commercial
+value. Reuse the existing backlog; verify sources, dates, exact identities and
+readiness before producing content. AI never replaces evidence. Future topics
+and outreach still need their existing approvals; this policy grants none.
 
 **18 November 2026 SEO-26 LIVE VERIFIED closeout:** owner-approved PR #546
 released head `339c5472367c8377e49d84fc0a11cccd8a9a43bf` as squash
