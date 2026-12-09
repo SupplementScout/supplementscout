@@ -1,0 +1,1055 @@
+{
+  "status": "PENDING_OWNER_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_sha256": "d0d810c0a2731d6a435f2cdd299bbced50c48a90cde51cf5855f696b817d9d9d",
+  "source_captured_at": "2026-12-09T19:36:30.917Z",
+  "canonical_readback_at": "2026-12-09T19:46:34.880Z",
+  "families": [
+    {
+      "source_parent": "16055856431438",
+      "raw_source_family": "Naughty Boy Energy 390g",
+      "canonical_family": "Naughty Boy Energy Pre-Workout 30 servings",
+      "canonical_product_id": "778",
+      "physical_pack": "390g / 30 x 13g servings",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Naughty-Boy/Naughty-Boy-Energy-390g/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60729727844686",
+          "source_sku": "NAU195",
+          "source_flavour": "Blue Raspberry Bon Bon",
+          "native_options": {
+            "Flavour": "Blue Raspberry Bon Bon"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau194?variant=60729727844686",
+          "source_price": "27.10",
+          "in_stock": true,
+          "canonical_variant_id": "4081",
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "965218cdd5be619d41ba3ad5d6fad8bb",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729727975758",
+          "source_sku": "NAU196",
+          "source_flavour": "Candy Bubblegum",
+          "native_options": {
+            "Flavour": "Candy Bubblegum"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau194?variant=60729727975758",
+          "source_price": "27.10",
+          "in_stock": true,
+          "canonical_variant_id": "4082",
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "828996d26a14f9b39220df8caab13de3",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729800851790",
+          "source_sku": "NAU197",
+          "source_flavour": "Fizzy Peach Sweets",
+          "native_options": {
+            "Flavour": "Fizzy Peach Sweets"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau194?variant=60729800851790",
+          "source_price": "27.10",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "HELD",
+          "reason": "Existing mapping, approved reservation or explicit identity hold"
+        },
+        {
+          "source_variant_id": "60729727811918",
+          "source_sku": "NAU198",
+          "source_flavour": "Pineapple Crush",
+          "native_options": {
+            "Flavour": "Pineapple Crush"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau194?variant=60729727811918",
+          "source_price": "27.10",
+          "in_stock": true,
+          "canonical_variant_id": "972",
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "8a30b6ee4b6acfb306f5a565a4156552",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729728106830",
+          "source_sku": "NAU199",
+          "source_flavour": "Tropical Punch",
+          "native_options": {
+            "Flavour": "Tropical Punch"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau194?variant=60729728106830",
+          "source_price": "27.10",
+          "in_stock": true,
+          "canonical_variant_id": "4088",
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "5496733ff134c4970ac6761996aeb857",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729727779150",
+          "source_sku": "NAU200",
+          "source_flavour": "Orange & Passionfruit",
+          "native_options": {
+            "Flavour": "Orange & Passionfruit"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau194?variant=60729727779150",
+          "source_price": "27.10",
+          "in_stock": true,
+          "canonical_variant_id": "4084",
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "c4bf8fc362955888f23202dc7e96affc",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729728074062",
+          "source_sku": "NAU201",
+          "source_flavour": "Pick N Mix",
+          "native_options": {
+            "Flavour": "Pick N Mix"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau194?variant=60729728074062",
+          "source_price": "27.10",
+          "in_stock": true,
+          "canonical_variant_id": "4085",
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "d0408619f20c71cb9233e345a63995bf",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729728008526",
+          "source_sku": "NAU203",
+          "source_flavour": "Strawberry Mango",
+          "native_options": {
+            "Flavour": "Strawberry Mango"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau194?variant=60729728008526",
+          "source_price": "27.10",
+          "in_stock": true,
+          "canonical_variant_id": "1978",
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "8e87b100f8e1fb02dcd03b414a8c3a3a",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729727942990",
+          "source_sku": "NAU205",
+          "source_flavour": "Pink Lemonade",
+          "native_options": {
+            "Flavour": "Pink Lemonade"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau194?variant=60729727942990",
+          "source_price": "27.10",
+          "in_stock": true,
+          "canonical_variant_id": "4086",
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "6fc595f15eef8ce367e9596da28b4b6d",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16056414404942",
+      "raw_source_family": "Naughty Boy Menace V2 420g",
+      "canonical_family": "Naughty Boy Menace V2 60 servings",
+      "canonical_product_id": "763",
+      "physical_pack": "420g / 60 x 7g servings",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Naughty-Boy/Naughty-Boy-Menace-420g/",
+        "https://unclegym.co.uk/products/naughty-boy-menace-v2-420g"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60943611789646",
+          "source_sku": "NAU176",
+          "source_flavour": "Strawberry Mango",
+          "native_options": {
+            "Flavour": "Strawberry Mango"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau174?variant=60943611789646",
+          "source_price": "32.35",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "cf23f8d51d3623edd894df7c24e2ecab",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60966343934286",
+          "source_sku": "NAU188",
+          "source_flavour": "Sour Apple",
+          "native_options": {
+            "Flavour": "Sour Apple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau174?variant=60966343934286",
+          "source_price": "31.32",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "26078cbe5a6a7f9837fb9a2c58a2d9aa",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60966343967054",
+          "source_sku": "NAU189",
+          "source_flavour": "Gotti Grape",
+          "native_options": {
+            "Flavour": "Gotti Grape"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau174?variant=60966343967054",
+          "source_price": "31.32",
+          "in_stock": true,
+          "canonical_variant_id": "920",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "e42c98ffddcec087037b93909aed93d6",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60966343999822",
+          "source_sku": "NAU187",
+          "source_flavour": "Pina Colada",
+          "native_options": {
+            "Flavour": "Pina Colada"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau174?variant=60966343999822",
+          "source_price": "31.32",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "809eaaace1784869b4c24cbdf5146115",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60966344032590",
+          "source_sku": "NAU186",
+          "source_flavour": "Sour Gummy",
+          "native_options": {
+            "Flavour": "Sour Gummy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nau174?variant=60966344032590",
+          "source_price": "27.66",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "HELD",
+          "reason": "Existing mapping, approved reservation or explicit identity hold"
+        }
+      ]
+    },
+    {
+      "source_parent": "16055496933710",
+      "raw_source_family": "Per4m Protein Bar 12x62g",
+      "canonical_family": "PER4M Protein Bars Box of 12 x 62g",
+      "canonical_product_id": "888",
+      "physical_pack": "12 x 62g bars",
+      "proof": [
+        "https://www.tropicanawholesale.com/new-products/Per4m-Protein-Bar-12x62g/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60726491611470",
+          "source_sku": "PER245",
+          "source_flavour": "Caramel Biscuit",
+          "native_options": {
+            "Flavour": "Caramel Biscuit"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491611470",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": "1451",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "691159c566e6339f84c722837921c7ac",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726491644238",
+          "source_sku": "PER246",
+          "source_flavour": "Chocolate Brownie",
+          "native_options": {
+            "Flavour": "Chocolate Brownie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491644238",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": "1452",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "5c75bb454335c3113985b020fd3c9232",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726491677006",
+          "source_sku": "PER373",
+          "source_flavour": "Chocolate Caramel",
+          "native_options": {
+            "Flavour": "Chocolate Caramel"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491677006",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": "1453",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "d25989a1720fc608bdd8899ffde62d34",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726491709774",
+          "source_sku": "PER244",
+          "source_flavour": "Chocolate Peanut Butter",
+          "native_options": {
+            "Flavour": "Chocolate Peanut Butter"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491709774",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": "1454",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "c897d4251066c692941983193027d967",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726491742542",
+          "source_sku": "PER249",
+          "source_flavour": "Chocotella",
+          "native_options": {
+            "Flavour": "Chocotella"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491742542",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": "1455",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "03a61110825e49dea7269056a60b6dea",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726491775310",
+          "source_sku": "PER248",
+          "source_flavour": "Cookie Dough",
+          "native_options": {
+            "Flavour": "Cookie Dough"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491775310",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": "1456",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "7271b93997b1ec849d3897c43a15875c",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726491808078",
+          "source_sku": "PER278",
+          "source_flavour": "Dubai Chocolate",
+          "native_options": {
+            "Flavour": "Dubai Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491808078",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": "1458",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "93ba25e901e90b97d1586336d4f48ebf",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726491840846",
+          "source_sku": "PER247",
+          "source_flavour": "Salted Caramel",
+          "native_options": {
+            "Flavour": "Salted Caramel"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491840846",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": "1459",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "6c5370fdab2a0590948b155e4ae1d597",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726491873614",
+          "source_sku": "PER405",
+          "source_flavour": "Sticky Toffee",
+          "native_options": {
+            "Flavour": "Sticky Toffee"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491873614",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "9ba926a470fcd8a28460f9b19c192947",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726491906382",
+          "source_sku": "PER374",
+          "source_flavour": "White Chocolate Hazelnut",
+          "native_options": {
+            "Flavour": "White Chocolate Hazelnut"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60726491906382",
+          "source_price": "28.19",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "853bb12384078adf0d62127119f45cc0",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60879738503502",
+          "source_sku": "PER243",
+          "source_flavour": "Cookies N Creme",
+          "native_options": {
+            "Flavour": "Cookies N Creme"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per245?variant=60879738503502",
+          "source_price": "27.59",
+          "in_stock": true,
+          "canonical_variant_id": "1457",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "ef19f712f1aacaa3f82ff7718e7d8c1a",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16054942564686",
+      "raw_source_family": "GHOST Energy Drink – 12 × 500ml",
+      "canonical_family": "Ghost Energy Drink 12 x 500ml",
+      "canonical_product_id": "1297",
+      "physical_pack": "12 x 500ml UK caffeinated cans",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-category/Energy-Drinks/Ghost-GHOST-ENERGY-12x500ml-pink-lemonade/",
+        "https://www.hancocks.co.uk/brands/ghost-energy"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60726134014286",
+          "source_sku": "GH0056",
+          "source_flavour": "OG' Original",
+          "native_options": {
+            "Flavour": "OG' Original"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gh0056?variant=60726134014286",
+          "source_price": "27.48",
+          "in_stock": true,
+          "canonical_variant_id": "3880",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "d0b9be85ea866d53a229c7cb2fdb0ed6",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726134047054",
+          "source_sku": "GH0057",
+          "source_flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gh0056?variant=60726134047054",
+          "source_price": "27.48",
+          "in_stock": true,
+          "canonical_variant_id": "3777",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "e1865b681b11216980351fa7a28f6613",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726134079822",
+          "source_sku": "GH0058",
+          "source_flavour": "Cherry Limeade",
+          "native_options": {
+            "Flavour": "Cherry Limeade"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gh0056?variant=60726134079822",
+          "source_price": "27.48",
+          "in_stock": true,
+          "canonical_variant_id": "3879",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "fbc9971f735e00f996cacd07cd959287",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726134112590",
+          "source_sku": "GH0059",
+          "source_flavour": "Warheads Sour Watermelon",
+          "native_options": {
+            "Flavour": "Warheads Sour Watermelon"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gh0056?variant=60726134112590",
+          "source_price": "27.48",
+          "in_stock": true,
+          "canonical_variant_id": "3882",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "2e07f8356f5e25bcfd69f79ed70a59c5",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726134145358",
+          "source_sku": "GH0098",
+          "source_flavour": "Sour Pink Lemonade",
+          "native_options": {
+            "Flavour": "Sour Pink Lemonade"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gh0056?variant=60726134145358",
+          "source_price": "27.48",
+          "in_stock": true,
+          "canonical_variant_id": "3881",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "85c476eeb0ee1af8a9ad42228ca4f34c",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60726134178126",
+          "source_sku": "GH0110",
+          "source_flavour": "Raspberry Cream",
+          "native_options": {
+            "Flavour": "Raspberry Cream"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gh0056?variant=60726134178126",
+          "source_price": "27.48",
+          "in_stock": true,
+          "canonical_variant_id": "3878",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "98144f811b8946efddd5528550dc8189",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16068549902670",
+      "raw_source_family": "Per4m Creatine Sherbet 93g",
+      "canonical_family": "PER4M Creatine Sherbet 93g",
+      "canonical_product_id": null,
+      "physical_pack": "93g retail tub; distinct from 310g and box of sticks",
+      "proof": [
+        "https://www.tropicanawholesale.com/monthly-offers/Per4m-Creatine-Sherbet-93g-Rainbow-Candy/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60795152335182",
+          "source_sku": "PER415",
+          "source_flavour": "Original",
+          "native_options": {
+            "Flavour": "Original"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-93g?variant=60795152335182",
+          "source_price": "11.15",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 93,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "94f8b98c2f39eb089ef4b062b6e989af",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60795152367950",
+          "source_sku": "PER416",
+          "source_flavour": "Cherry Fizz",
+          "native_options": {
+            "Flavour": "Cherry Fizz"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-93g?variant=60795152367950",
+          "source_price": "11.15",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 93,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60795152400718",
+          "source_sku": "PER417",
+          "source_flavour": "Fizzy Bubblegum Bottles",
+          "native_options": {
+            "Flavour": "Fizzy Bubblegum Bottles"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-93g?variant=60795152400718",
+          "source_price": "11.15",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 93,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60795152433486",
+          "source_sku": "PER418",
+          "source_flavour": "Peach Sweets",
+          "native_options": {
+            "Flavour": "Peach Sweets"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-93g?variant=60795152433486",
+          "source_price": "11.15",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 93,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60795152466254",
+          "source_sku": "PER419",
+          "source_flavour": "Rainbow Candy",
+          "native_options": {
+            "Flavour": "Rainbow Candy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-93g?variant=60795152466254",
+          "source_price": "11.15",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 93,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16080853795150",
+      "raw_source_family": "USN Trust Crunch Bars 12x60g",
+      "canonical_family": "USN Trust Crunch Protein Bars 12 x 60g",
+      "canonical_product_id": null,
+      "physical_pack": "12 x 60g bars; canonical 1075 is a single",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/USN/USN-Trust-Crunch-Bars-12x60g/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60870328123726",
+          "source_sku": "USN112",
+          "source_flavour": "White Chocolate Cookie Dough",
+          "native_options": {
+            "Flavour": "White Chocolate Cookie Dough"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-trust-crunch-bars-12x60g?variant=60870328123726",
+          "source_price": "30.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60870328156494",
+          "source_sku": "USN150",
+          "source_flavour": "Cookies & Cream",
+          "native_options": {
+            "Flavour": "Cookies & Cream"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-trust-crunch-bars-12x60g?variant=60870328156494",
+          "source_price": "30.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943628927310",
+          "source_sku": "USN169",
+          "source_flavour": "Triple Chocolate",
+          "native_options": {
+            "Flavour": "Triple Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-trust-crunch-bars-12x60g?variant=60943628927310",
+          "source_price": "30.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943628960078",
+          "source_sku": "USN110",
+          "source_flavour": "Chocolate Brownie",
+          "native_options": {
+            "Flavour": "Chocolate Brownie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-trust-crunch-bars-12x60g?variant=60943628960078",
+          "source_price": "30.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "9fe96b3657a5480714ef80bfc52f177c",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943628992846",
+          "source_sku": "USN318",
+          "source_flavour": "Salted Caramel",
+          "native_options": {
+            "Flavour": "Salted Caramel"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-trust-crunch-bars-12x60g?variant=60943628992846",
+          "source_price": "30.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16054826533198",
+      "raw_source_family": "Chaos Crew Juicy Protein 2kg",
+      "canonical_family": "Chaos Crew Juicy Protein 2kg",
+      "canonical_product_id": null,
+      "physical_pack": "2kg clear whey protein tub",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Powders/Chaos-Crew-Juicy-Protein-2kg/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60720907878734",
+          "source_sku": "CHA139",
+          "source_flavour": "Berry Blast",
+          "native_options": {
+            "Flavour": "Berry Blast"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cha139?variant=60720907878734",
+          "source_price": "51.05",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60881497358670",
+          "source_sku": "CHA136",
+          "source_flavour": "Pineapple",
+          "native_options": {
+            "Flavour": "Pineapple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cha139?variant=60881497358670",
+          "source_price": "54.45",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60881535041870",
+          "source_sku": "CHA138",
+          "source_flavour": "Mixed Slushie",
+          "native_options": {
+            "Flavour": "Mixed Slushie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cha139?variant=60881535041870",
+          "source_price": "54.45",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943556051278",
+          "source_sku": "CHA141",
+          "source_flavour": "Strawberry Watermelon",
+          "native_options": {
+            "Flavour": "Strawberry Watermelon"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cha139?variant=60943556051278",
+          "source_price": "49.94",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943562113358",
+          "source_sku": "CHA137",
+          "source_flavour": "Strawberry lime",
+          "native_options": {
+            "Flavour": "Strawberry lime"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cha139?variant=60943562113358",
+          "source_price": "49.94",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943562146126",
+          "source_sku": "CHA135",
+          "source_flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cha139?variant=60943562146126",
+          "source_price": "49.94",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "8b3c2d9832f61597c8081ccde6212485",
+          "protected_readonly_pass": true
+        }
+      ]
+    }
+  ]
+}

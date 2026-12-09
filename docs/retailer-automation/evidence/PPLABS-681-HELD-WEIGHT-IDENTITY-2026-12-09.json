@@ -1,0 +1,524 @@
+{
+  "status": "NO_WRITE_AUTHORITY_EXPLICITLY_EXCLUDED_FROM_ORIGINAL_PUBLICATION",
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-09T19:36:30.917Z",
+  "source_sha256": "d0d810c0a2731d6a435f2cdd299bbced50c48a90cde51cf5855f696b817d9d9d",
+  "source_column_correction": "The previous generated Source family column used the canonical product name. Verify raw Shopify title and proposed physical saleable dimensions independently.",
+  "scopes": [
+    {
+      "name": "usn-2kg",
+      "shopify_parent": "16080835641678",
+      "shopify_title": "USN Muscle Fuel Anabolic 2kg",
+      "canonical_id": "296",
+      "canonical_title": "USN Muscle Fuel Anabolic 4kg",
+      "evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/USN/USN-Muscle-Fuel-Anabolic-2kg/",
+        "https://uk.usn.global/products/muscle-fuel-anabolic"
+      ],
+      "existing_sizes": [
+        [
+          "790",
+          "Banana",
+          "4000",
+          "g",
+          1
+        ],
+        [
+          "791",
+          "Chocolate",
+          "4000",
+          "g",
+          1
+        ],
+        [
+          "792",
+          "Cookies & Cream",
+          "4000",
+          "g",
+          1
+        ],
+        [
+          "793",
+          "Strawberry",
+          "4000",
+          "g",
+          1
+        ],
+        [
+          "794",
+          "Vanilla",
+          "4000",
+          "g",
+          1
+        ],
+        [
+          "1822",
+          "Chocolate Caramel",
+          "4000",
+          "g",
+          1
+        ],
+        [
+          "1823",
+          "Variety (Choc, Straw, Peanut & Caramel, Banana)",
+          "4000",
+          "g",
+          1
+        ],
+        [
+          "1824",
+          "Variety (Choc, Straw, Van, Cookies)",
+          "4000",
+          "g",
+          1
+        ],
+        [
+          "4561",
+          "Strawberry",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "4562",
+          "Chocolate",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "4563",
+          "Banana",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "4564",
+          "Caramel Peanut",
+          "4000",
+          "g",
+          1
+        ]
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60870225068366",
+          "sku": "USN083",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-muscle-fuel-anabolic-2kg?variant=60870225068366",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "flavour": "Vanilla",
+          "saleable_size": 2000,
+          "size_unit": "g",
+          "format": "powder",
+          "pack_count": 1,
+          "price": "36.86",
+          "shipping": "2.49",
+          "delivered_price": "39.35",
+          "in_stock": true,
+          "plan_fingerprint": "9e437a0829c508d02db0b94f1ad77fb6",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870225101134",
+          "sku": "USN081",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-muscle-fuel-anabolic-2kg?variant=60870225101134",
+          "native_options": {
+            "Flavour": "Cookies & Cream"
+          },
+          "flavour": "Cookies & Cream",
+          "saleable_size": 2000,
+          "size_unit": "g",
+          "format": "powder",
+          "pack_count": 1,
+          "price": "36.86",
+          "shipping": "2.49",
+          "delivered_price": "39.35",
+          "in_stock": true,
+          "plan_fingerprint": "8bdc1d7e503ef30ef0bfe2035a34fc9d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943638528334",
+          "sku": "USN141",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-muscle-fuel-anabolic-2kg?variant=60943638528334",
+          "native_options": {
+            "Flavour": "Caramel Peanut Butter"
+          },
+          "flavour": "Caramel Peanut Butter",
+          "saleable_size": 2000,
+          "size_unit": "g",
+          "format": "powder",
+          "pack_count": 1,
+          "price": "36.86",
+          "shipping": "2.49",
+          "delivered_price": "39.35",
+          "in_stock": true,
+          "plan_fingerprint": "7787e086398892e3439f25d5e14d0336",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943638593870",
+          "sku": "USN317",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-muscle-fuel-anabolic-2kg?variant=60943638593870",
+          "native_options": {
+            "Flavour": "Chocolate Caramel"
+          },
+          "flavour": "Chocolate Caramel",
+          "saleable_size": 2000,
+          "size_unit": "g",
+          "format": "powder",
+          "pack_count": 1,
+          "price": "36.86",
+          "shipping": "2.49",
+          "delivered_price": "39.35",
+          "in_stock": true,
+          "plan_fingerprint": "5cfb2fab111ebed9e0f34207cf26b5ec",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "name": "optimum-450-480g",
+      "shopify_parent": "16088924127566",
+      "shopify_title": "Optimum Nutrition Gold Standard 100% Whey 450–480g",
+      "canonical_id": "7",
+      "canonical_title": "Optimum Nutrition Gold Standard 100% Whey 2.27kg",
+      "evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/Optimum-Nutrition-Gold-Standard-100-Whey-450g/"
+      ],
+      "existing_sizes": [
+        [
+          "712",
+          "Chocolate",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "713",
+          "Vanilla",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "1570",
+          "Double Rich Chocolate",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "1571",
+          "Extreme Milk Chocolate",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "1572",
+          "Strawberry",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "1573",
+          "Vanilla Ice Cream",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "1574",
+          "Cookies & Cream",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "1575",
+          "Chocolate Mint",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "1576",
+          "White Chocolate Raspberry",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "1577",
+          "Chocolate Peanut Butter",
+          "2000",
+          "g",
+          1
+        ],
+        [
+          "4565",
+          "Chocolate Hazelnut",
+          "2270",
+          "g",
+          1
+        ],
+        [
+          "4566",
+          "Delicious Strawberry",
+          "450",
+          "g",
+          1
+        ],
+        [
+          "4567",
+          "Double Rich Chocolate",
+          "465",
+          "g",
+          1
+        ],
+        [
+          "4568",
+          "French Vanilla Crème",
+          "2280",
+          "g",
+          1
+        ]
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60943561982286",
+          "sku": "OPT073",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-450-480g?variant=60943561982286",
+          "native_options": {
+            "Flavour": "Vanilla Ice Cream"
+          },
+          "flavour": "Vanilla Ice Cream",
+          "saleable_size": 450,
+          "size_unit": "g",
+          "format": "powder",
+          "pack_count": 1,
+          "price": "33.66",
+          "shipping": "2.49",
+          "delivered_price": "36.15",
+          "in_stock": true,
+          "plan_fingerprint": "1333f6a3a26b99559e5f66c22b751e5a",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943562015054",
+          "sku": "OPT254",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-450-480g?variant=60943562015054",
+          "native_options": {
+            "Flavour": "Banana Cream"
+          },
+          "flavour": "Banana Cream",
+          "saleable_size": 450,
+          "size_unit": "g",
+          "format": "powder",
+          "pack_count": 1,
+          "price": "33.66",
+          "shipping": "2.49",
+          "delivered_price": "36.15",
+          "in_stock": true,
+          "plan_fingerprint": "30690d64e335691e70cdbfb2fc0a9434",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "61487827222862",
+          "sku": "OPT255",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-450-480g?variant=61487827222862",
+          "native_options": {
+            "Flavour": "Chocolate Peanut Butter"
+          },
+          "flavour": "Chocolate Peanut Butter",
+          "saleable_size": 480,
+          "size_unit": "g",
+          "format": "powder",
+          "pack_count": 1,
+          "price": "33.66",
+          "shipping": "2.49",
+          "delivered_price": "36.15",
+          "in_stock": true,
+          "plan_fingerprint": "8dc20c9169eb4a3c9f1c37c354948baa",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "61487827255630",
+          "sku": "OPT256",
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-450-480g?variant=61487827255630",
+          "native_options": {
+            "Flavour": "Cookies & Cream"
+          },
+          "flavour": "Cookies & Cream",
+          "saleable_size": 480,
+          "size_unit": "g",
+          "format": "powder",
+          "pack_count": 1,
+          "price": "33.66",
+          "shipping": "2.49",
+          "delivered_price": "36.15",
+          "in_stock": true,
+          "plan_fingerprint": "4b9c5d592ff628d339ca4b33363be625",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "public": [
+    {
+      "url": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg?variant=4562",
+      "status": 200,
+      "heading": [
+        "USN Muscle Fuel Anabolic 4kg"
+      ],
+      "selection_expected": "2000g",
+      "selection_visible": true,
+      "selection_text": [
+        "Variant: Chocolate / 2000g Net weight 2 kg Lowest delivered price "
+      ],
+      "exact_offer_id": "5455",
+      "exact_offer_visible": true,
+      "excluded_cross_size_id": "4872",
+      "cross_size_link_visible": false,
+      "primary_section_present": true,
+      "exact_offer_in_comparison": false,
+      "cross_size_in_comparison": false,
+      "cross_context": null,
+      "rendered_price_samples": [
+        "£39.35",
+        "£36.86",
+        "£2.49",
+        "£5.65",
+        "£64.60",
+        "£67.09",
+        "£40.50",
+        "£0.00"
+      ]
+    },
+    {
+      "url": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg?variant=791",
+      "status": 200,
+      "heading": [
+        "USN Muscle Fuel Anabolic 4kg"
+      ],
+      "selection_expected": "4kg",
+      "selection_visible": true,
+      "selection_text": [
+        "Variant: Chocolate / 4kg Net weight 4 kg Lowest delivered price "
+      ],
+      "exact_offer_id": "4872",
+      "exact_offer_visible": true,
+      "excluded_cross_size_id": "5455",
+      "cross_size_link_visible": false,
+      "primary_section_present": true,
+      "exact_offer_in_comparison": false,
+      "cross_size_in_comparison": false,
+      "cross_context": null,
+      "rendered_price_samples": [
+        "£67.09",
+        "£64.60",
+        "£2.49",
+        "£5.65",
+        "£36.86",
+        "£39.35",
+        "£40.50",
+        "£0.00"
+      ]
+    },
+    {
+      "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=4566",
+      "status": 200,
+      "heading": [
+        "Optimum Nutrition Gold Standard 100% Whey 2.27kg"
+      ],
+      "selection_expected": "450g",
+      "selection_visible": true,
+      "selection_text": [
+        "Variant: Delicious Strawberry / 450g The main price and facts apply to the selected flavour and pack. Other opt",
+        "Selected flavour and pack: Delicious Strawberry / 450g. The main price and verified facts apply only to this selection. Key facts"
+      ],
+      "exact_offer_id": "5461",
+      "exact_offer_visible": true,
+      "excluded_cross_size_id": null,
+      "cross_size_link_visible": false,
+      "primary_section_present": true,
+      "exact_offer_in_comparison": true,
+      "cross_size_in_comparison": false,
+      "cross_context": null,
+      "rendered_price_samples": [
+        "£32.00",
+        "£4.15",
+        "£0.00",
+        "£98.00",
+        "£33.66",
+        "£2.49",
+        "£36.15",
+        "£93.87"
+      ]
+    },
+    {
+      "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=4565",
+      "status": 200,
+      "heading": [
+        "Optimum Nutrition Gold Standard 100% Whey 2.27kg"
+      ],
+      "selection_expected": "2270g",
+      "selection_visible": true,
+      "selection_text": [
+        "Variant: Chocolate Hazelnut / 2270g Net weight 2.27 kg Verified servings 71 servings Protein per serving 24 g p"
+      ],
+      "exact_offer_id": null,
+      "exact_offer_visible": false,
+      "excluded_cross_size_id": "5461",
+      "cross_size_link_visible": true,
+      "primary_section_present": true,
+      "exact_offer_in_comparison": false,
+      "cross_size_in_comparison": true,
+      "cross_context": "oke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"> Delivery £2.49 Total £36.15 Selected product price: £33.66 Selected delivered total: £36.15 Price checked: 9 December 2026 <a href=\"/go/5461?source=product_offer_list\" target=\"_blank\" rel=\"sponsored nofollow noopener noreferrer\" class=\"flex min-h-12 w-full min-w-0 max-w-full shrink-0 items-center justify-center rounded-xl gap-2 bg-[var(--ss-ink)] px",
+      "rendered_price_samples": [
+        "£98.00",
+        "£4.15",
+        "£32.00",
+        "£0.00",
+        "£33.66",
+        "£2.49",
+        "£36.15",
+        "£93.87"
+      ]
+    }
+  ],
+  "public_conclusion": "Selected variant hero and comparison ranking are variant-specific. The retailer section may surface other pack sizes with their own variant labels and delivered totals. Family H1 still shows the legacy nominal weight.",
+  "unresolved": [
+    {
+      "source_variant_id": "60793911214414",
+      "canonical_product_id": "1533",
+      "shopify_title": "NXT Nutrition Amino Fuel 300g – 8 Flavours",
+      "sku": "NXT146",
+      "native_options": {
+        "Flavour": "Cola"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-amino-fuel-300g-blue-raspberry?variant=60793911214414",
+      "wholesale_or_manufacturer_evidence": "https://nxtnutrition.com/products/nxt-nutrition-amino-fuel",
+      "reason": "Manufacturer explicitly lists Cola 330g and retailer family says 300g. Exact variant-level net weight for the item sold by PPLabs remains unresolved."
+    },
+    {
+      "canonical_variant_id": "4567",
+      "canonical_product_id": "7",
+      "gtin": "5060245600507",
+      "reason": "Source 450g and canonical 465g conflict; retained separately outside all new scopes."
+    }
+  ]
+}
