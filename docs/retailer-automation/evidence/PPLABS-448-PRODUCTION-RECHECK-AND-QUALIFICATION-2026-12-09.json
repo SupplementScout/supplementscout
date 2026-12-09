@@ -1,0 +1,1039 @@
+{
+  "schema_version": 1,
+  "kind": "PPLABS_PRODUCTION_448_RECHECK_AND_NEXT_WAVE_QUALIFICATION",
+  "date": "2026-12-09",
+  "retailer_id": 17,
+  "clean_main": "35f7df4fec4ff596e9b4d03a980f625eec92a424",
+  "production_readback": {
+    "status": "UNCHANGED",
+    "checked_at": "2026-12-09T18:11:54.664Z",
+    "retailer_id": 17,
+    "rows": 448,
+    "mappings": 448,
+    "initial_history": 448,
+    "in_stock": 369,
+    "out_of_stock": 79,
+    "created_or_consumed_approvals": 0,
+    "freeze": {
+      "registered": 0,
+      "enabled": 0
+    }
+  },
+  "baseline_before_check": 448,
+  "new_production_offers": 0,
+  "expected_requested_delta": {
+    "canonical_products": 2,
+    "canonical_variants": 8,
+    "retailer_mappings": 60,
+    "offers": 60,
+    "initial_price_history": 60
+  },
+  "observed_delta": {
+    "canonical_products": 0,
+    "canonical_variants": 0,
+    "retailers": 0,
+    "retailer_mappings": 0,
+    "offers": 0,
+    "initial_price_history": 0
+  },
+  "requested_owner_packages": {
+    "A": "2b92b67aca6a9a93c1b22b4bdecda9023dc828b25248cc960585869c9cea83fd",
+    "B": "779b0909f63835962b6711a9751c33dd714a8061f77a41481a996a4e0725c72c",
+    "C": "bc706f782d3f286c49133dd07f624d61e1a9709476bb5bba46d7df82609a4959",
+    "D": "333a0e15346398d85136861c85bbe4db7b54f0c40d969d47fd6d0727dda081bc"
+  },
+  "request_attachment_sha256": "c3f9175412822e584c033b3d907afdfce0cbd832050e8adba52d9e7437e827d7",
+  "role_separated_protected_preflight": [
+    {
+      "profile": "six-production-bound-nxt-siblings-v2-paid-1",
+      "rows": 6,
+      "hash": "52938ae519e97b3adc50b8f2bccb2b6970fb65b1e4483b3bfbe8ec9bed2cd42b",
+      "result": "PASS",
+      "database_writes": 0
+    },
+    {
+      "profile": "per4m-cereal-milk-refreshed-v2-paid-1",
+      "rows": 1,
+      "hash": "ebc431d2e89ad8b3e62b73947156d2554056d73963d28ad4cfb104996b153e53",
+      "result": "PASS",
+      "database_writes": 0
+    },
+    {
+      "profile": "additional-professional-and-vyomax-v2-anchors-paid-1",
+      "rows": 2,
+      "hash": "223a890c3f8d73127b04bb2155c93d613b2ccf97fff402e568fbce721c35d0be",
+      "result": "PASS",
+      "database_writes": 0
+    },
+    {
+      "profile": "next-bulk-existing-targets-v2-paid-1",
+      "rows": 20,
+      "hash": "7c77b46e1691aa696d715ee9c01dcd3d30f5f0571c0ce07c75cbc0373e5e5e9a",
+      "result": "PASS",
+      "database_writes": 0
+    },
+    {
+      "profile": "next-bulk-existing-targets-v2-paid-2",
+      "rows": 20,
+      "hash": "b2ed03352ce29a266e53a1f21b663f1f83817154c3b952d2b3ee37e0847f9bbb",
+      "result": "PASS",
+      "database_writes": 0
+    },
+    {
+      "profile": "next-bulk-existing-targets-v2-paid-3",
+      "rows": 11,
+      "hash": "34867da6a63462f24d3c3a335447fb163ba4647cfdccb0259f5f3e0486507c7e",
+      "result": "PASS",
+      "database_writes": 0
+    }
+  ],
+  "execution_blocker": "Automatic approval review rejected production execution because it could not verify the exact authorisation carried in the pasted attachment. Independent production readback confirmed zero mutations and zero approval consumption.",
+  "verified_source": {
+    "at": "2026-12-09T17:56:35.232Z",
+    "sha256": "bfb197dac6ad000c45180a7171e4d94e000595eb2d8d380781f7c31c5a466e9a",
+    "products": 1080,
+    "variants": 2684,
+    "published_variant_coverage_pct": 16.69,
+    "unpublished_variants": 2236,
+    "matched_previous_offer_commercial_facts": 448,
+    "confirmed_drift": []
+  },
+  "previous_identity_approvals": {
+    "bound_six_cereal_anchors_and_51": {
+      "status": "PREFLIGHT_PASS_EXECUTION_BLOCKED",
+      "readonly_scopes": 6
+    },
+    "grouped_aliases": {
+      "scope": 10,
+      "package_sha256": "2ad4d79eeee8f76f3d61f3db698998e6f0e8a30f84608cfb3de325036840af6d",
+      "readonly_pass": 10
+    },
+    "grouped_v2": {
+      "scope": {
+        "source_rows": 19,
+        "in_stock": 17,
+        "out_of_stock": 2,
+        "canonical_products": 4,
+        "canonical_variants": 19,
+        "mappings": 19,
+        "offers": 19,
+        "initial_history": 19
+      },
+      "package_sha256": "00720dea076686a30dba9e1098e7b471200c8ff4af6b46d3343a1c2bbe571e66",
+      "dry_run_bindings": [
+        {
+          "profile": "grouped-approved-missing-and-anchors-v2-paid-1",
+          "dry_run_sha256": "3798c87d2bced4b4159f1eefe4cf5ab1b167635c626cd32e0042953a3e9188bb",
+          "manifest_sha256": "e47ba28f23e3476132b976c7dbb8025e471084807d7e34453d54612e60cba3d2"
+        }
+      ]
+    },
+    "packs": {
+      "scope_sha256": "ae69a345daf808d654c70513e879ac31b9de58a58ed54317e0099082df50df9b",
+      "items": [
+        {
+          "family": "PER4M Advanced Protein Blend 1.8kg",
+          "brand": "Per4m",
+          "format": "powder",
+          "unit_g": 1800,
+          "pack_count": 1,
+          "qualified_anchor": "60729312313678",
+          "manufacturer_evidence": "https://per4mbetter.com/products/advanced-protein-blend.js",
+          "variants": [
+            {
+              "source_variant_id": "60729312313678",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Carrot Cake",
+              "manufacturer_variant_title": "Carrot Cake / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER438",
+              "source_options": {
+                "Flavour": "Carrot Cake"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "anchor"
+            },
+            {
+              "source_variant_id": "60729312346446",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Chocolate Brownie Batter",
+              "manufacturer_variant_title": "Chocolate Brownie Batter / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": false,
+              "source_sku": "PER435",
+              "source_options": {
+                "Flavour": "Chocolate Brownie Batter"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312379214",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Cinnamon Donut",
+              "manufacturer_variant_title": "Cinnamon Donut / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER439",
+              "source_options": {
+                "Flavour": "Cinnamon Donut"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312411982",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Vanilla Crme",
+              "manufacturer_variant_title": "Vanilla Creme / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": false,
+              "source_sku": "PER434",
+              "source_options": {
+                "Flavour": "Vanilla Crme"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312444750",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Vanilla Cola Float",
+              "manufacturer_variant_title": "Vanilla Cola Float / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER445",
+              "source_options": {
+                "Flavour": "Vanilla Cola Float"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312477518",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Sticky Toffee Pudding",
+              "manufacturer_variant_title": "Sticky Toffee Pudding / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER441",
+              "source_options": {
+                "Flavour": "Sticky Toffee Pudding"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312510286",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Cookies & Cream",
+              "manufacturer_variant_title": "Cookies N Creme / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER442",
+              "source_options": {
+                "Flavour": "Cookies & Cream"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312543054",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Caramel Biscuit",
+              "manufacturer_variant_title": "Caramel Biscuit / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER437",
+              "source_options": {
+                "Flavour": "Caramel Biscuit"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312575822",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "White Chocolate Hazelnut",
+              "manufacturer_variant_title": "White Chocolate Hazelnut / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER443",
+              "source_options": {
+                "Flavour": "White Chocolate Hazelnut"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312608590",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Cookie Dough",
+              "manufacturer_variant_title": "Cookie Dough / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER436",
+              "source_options": {
+                "Flavour": "Cookie Dough"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312641358",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Cherry Cola Float",
+              "manufacturer_variant_title": "Cherry Cola Float / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER444",
+              "source_options": {
+                "Flavour": "Cherry Cola Float"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60729312674126",
+              "source_parent_id": "16055786340686",
+              "raw_flavour": "Strawberry Crme",
+              "manufacturer_variant_title": "Strawberry Creme / 1.8KG",
+              "price_gbp": "49.99",
+              "in_stock": true,
+              "source_sku": "PER440",
+              "source_options": {
+                "Flavour": "Strawberry Crme"
+              },
+              "formula": "PER4M Advanced Protein Blend five-source formulation",
+              "role": "after_live_parent"
+            }
+          ]
+        },
+        {
+          "family": "Applied Nutrition Essential Protein 400g",
+          "brand": "Applied Nutrition",
+          "format": "powder",
+          "unit_g": 400,
+          "pack_count": 1,
+          "qualified_anchor": "60870338183502",
+          "manufacturer_evidence": "https://appliednutrition.uk/products/essential-protein.js",
+          "variants": [
+            {
+              "source_variant_id": "60870338183502",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Chocolate Hazelnut",
+              "manufacturer_variant_title": "Choco Hazelnut / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP718",
+              "source_options": {
+                "Flavour": "Chocolate Hazelnut"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "anchor"
+            },
+            {
+              "source_variant_id": "60870338216270",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Caramel Biscuit",
+              "manufacturer_variant_title": "Caramel Biscuit / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP717",
+              "source_options": {
+                "Flavour": "Caramel Biscuit"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60870338249038",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Ibiza Sunset",
+              "manufacturer_variant_title": "Ibiza Sunset - Limited Edition / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP721",
+              "source_options": {
+                "Flavour": "Ibiza Sunset"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60870338281806",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Cookies N Cream",
+              "manufacturer_variant_title": "Cookies n Cream / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP719",
+              "source_options": {
+                "Flavour": "Cookies N Cream"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60870338314574",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Salted Caramel",
+              "manufacturer_variant_title": "Salted Caramel / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP723",
+              "source_options": {
+                "Flavour": "Salted Caramel"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60870338347342",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "White Choco Coconut",
+              "manufacturer_variant_title": "White Choco Coconut / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP726",
+              "source_options": {
+                "Flavour": "White Choco Coconut"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60870338380110",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Banana Milkshake",
+              "manufacturer_variant_title": "Banana Milkshake / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP716",
+              "source_options": {
+                "Flavour": "Banana Milkshake"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60931531211086",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Double Chocolate",
+              "manufacturer_variant_title": "Double Chocolate / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP720",
+              "source_options": {
+                "Flavour": "Double Chocolate"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60931531243854",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Vanilla Ice Cream",
+              "manufacturer_variant_title": "Vanilla Ice Cream / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP725",
+              "source_options": {
+                "Flavour": "Vanilla Ice Cream"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60931531276622",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Peaches & Cream",
+              "manufacturer_variant_title": "Peaches & Cream - Limited Edition / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP722",
+              "source_options": {
+                "Flavour": "Peaches & Cream"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60931531309390",
+              "source_parent_id": "16080859201870",
+              "raw_flavour": "Strawberry Milkshake",
+              "manufacturer_variant_title": "Strawberry Milkshake / 400g",
+              "price_gbp": "18.68",
+              "in_stock": true,
+              "source_sku": "APP724",
+              "source_options": {
+                "Flavour": "Strawberry Milkshake"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            }
+          ]
+        },
+        {
+          "family": "Applied Nutrition Essential Protein 800g",
+          "brand": "Applied Nutrition",
+          "format": "powder",
+          "unit_g": 800,
+          "pack_count": 1,
+          "qualified_anchor": "60943637545294",
+          "manufacturer_evidence": "https://appliednutrition.uk/products/essential-protein.js",
+          "variants": [
+            {
+              "source_variant_id": "60943637545294",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "White Choco Coconut",
+              "manufacturer_variant_title": "White Choco Coconut / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP715",
+              "source_options": {
+                "Flavour": "White Choco Coconut"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "anchor"
+            },
+            {
+              "source_variant_id": "60943637578062",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "Double Chocolate",
+              "manufacturer_variant_title": "Double Chocolate / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP709",
+              "source_options": {
+                "Flavour": "Double Chocolate"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60943637610830",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "Peaches & Cream",
+              "manufacturer_variant_title": "Peaches & Cream - Limited Edition / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP711",
+              "source_options": {
+                "Flavour": "Peaches & Cream"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60943637643598",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "Strawberry Milkshake",
+              "manufacturer_variant_title": "Strawberry Milkshake / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP713",
+              "source_options": {
+                "Flavour": "Strawberry Milkshake"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60943637676366",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "Choco Hazelnut",
+              "manufacturer_variant_title": "Choco Hazelnut / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP707",
+              "source_options": {
+                "Flavour": "Choco Hazelnut"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60963707126094",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "Vanilla Ice Cream",
+              "manufacturer_variant_title": "Vanilla Ice Cream / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP714",
+              "source_options": {
+                "Flavour": "Vanilla Ice Cream"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60963707158862",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "Ibiza Sunset",
+              "manufacturer_variant_title": "Ibiza Sunset - Limited Edition / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP710",
+              "source_options": {
+                "Flavour": "Ibiza Sunset"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60963707191630",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "Salted Caramel",
+              "manufacturer_variant_title": "Salted Caramel / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP712",
+              "source_options": {
+                "Flavour": "Salted Caramel"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60963707224398",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "Banana Milkshake",
+              "manufacturer_variant_title": "Banana Milkshake / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP705",
+              "source_options": {
+                "Flavour": "Banana Milkshake"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60963707257166",
+              "source_parent_id": "16093505913166",
+              "raw_flavour": "Cookies N Cream",
+              "manufacturer_variant_title": "Cookies n Cream / 800g",
+              "price_gbp": "25.58",
+              "in_stock": true,
+              "source_sku": "APP708",
+              "source_options": {
+                "Flavour": "Cookies N Cream"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            }
+          ]
+        },
+        {
+          "family": "Applied Nutrition Essential Protein 1.6kg",
+          "brand": "Applied Nutrition",
+          "format": "powder",
+          "unit_g": 1600,
+          "pack_count": 1,
+          "qualified_anchor": "60943558508878",
+          "manufacturer_evidence": "https://appliednutrition.uk/products/essential-protein.js",
+          "variants": [
+            {
+              "source_variant_id": "60943558508878",
+              "source_parent_id": "16093474455886",
+              "raw_flavour": "Strawberry Milkshake",
+              "manufacturer_variant_title": "Strawberry Milkshake / 1.6kg",
+              "price_gbp": "34.99",
+              "in_stock": true,
+              "source_sku": "APP702",
+              "source_options": {
+                "Flavour": "Strawberry Milkshake"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "anchor"
+            },
+            {
+              "source_variant_id": "60943558541646",
+              "source_parent_id": "16093474455886",
+              "raw_flavour": "Ibiza Sunset",
+              "manufacturer_variant_title": "Ibiza Sunset - Limited Edition / 1.6kg",
+              "price_gbp": "34.99",
+              "in_stock": true,
+              "source_sku": "APP699",
+              "source_options": {
+                "Flavour": "Ibiza Sunset"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60943558574414",
+              "source_parent_id": "16093474455886",
+              "raw_flavour": "Salted Caramel",
+              "manufacturer_variant_title": "Salted Caramel / 1.6kg",
+              "price_gbp": "34.99",
+              "in_stock": true,
+              "source_sku": "APP701",
+              "source_options": {
+                "Flavour": "Salted Caramel"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60943558607182",
+              "source_parent_id": "16093474455886",
+              "raw_flavour": "Caramel Biscuit",
+              "manufacturer_variant_title": "Caramel Biscuit / 1.6kg",
+              "price_gbp": "34.99",
+              "in_stock": true,
+              "source_sku": "APP695",
+              "source_options": {
+                "Flavour": "Caramel Biscuit"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            },
+            {
+              "source_variant_id": "60963737960782",
+              "source_parent_id": "16093474455886",
+              "raw_flavour": "Peaches & Cream",
+              "manufacturer_variant_title": "Peaches & Cream - Limited Edition / 1.6kg",
+              "price_gbp": "34.99",
+              "in_stock": true,
+              "source_sku": "APP700",
+              "source_options": {
+                "Flavour": "Peaches & Cream"
+              },
+              "formula": "Applied Nutrition Essential Protein five-source formulation",
+              "role": "after_live_parent"
+            }
+          ]
+        }
+      ]
+    },
+    "bound_eight": {
+      "scope_sha256": "a4900b1cb21940acbf1413feb529aa12bcf41c3ce4ed63475c6aa3f850004cc2",
+      "verified_fresh_source": 8,
+      "production_anchor_count": 0,
+      "publication_seal": null
+    }
+  },
+  "pending_new_identity_decisions": {
+    "conditional": {
+      "scope_sha256": "e674a155b606423ba1422598f4066f51976257a52911ac6a078fa572043c39bd",
+      "proposed": 2,
+      "holds": [
+        {
+          "source_variant_id": "60738309652814",
+          "status": "HELD_EXACT_GTIN_CONFLICT",
+          "facts": "PPL Fizzy Peach Sweets barcode 703818981867 belongs to manufacturer Pick N Mix. Manufacturer Fizzy Peach Sweets carries 734071264299, assigned by PPL to Summer Fruits."
+        },
+        {
+          "source_variant_id": "60793468191054",
+          "status": "HELD_EXACT_PACK_CONFLICT",
+          "facts": "PER282 and prior retailer label bind the historical nominal 2.01kg record. PPL GTIN 5060660088706 currently identifies the manufacturer 1.8kg seasonal release. Pack equivalence is unresolved."
+        },
+        {
+          "source_variant_id": "60793476874574",
+          "status": "HELD_EXACT_PACK_CONFLICT",
+          "facts": "PER281 and prior retailer label bind the historical nominal 900g record. PPL GTIN 5060660088782 identifies the manufacturer 810g seasonal release. Pack equivalence is unresolved."
+        }
+      ],
+      "others": [
+        {
+          "source_variant_id": "60738309718350",
+          "status": "CORROBORATED_PREVIOUSLY_APPROVED_MISSING_VARIANT",
+          "facts": "Independent SKU/GTIN listing confirms the exact 255g Strawberry Pineapple pack for PPL barcode 742978743038. Manufacturer active 30-serving Strawberry Pineapple carries a different code, 5061071620554. These are supported exact-size Strawberry Pineapple listings; no barcode is copied into the reviewed plan."
+        },
+        {
+          "source_variant_id": "60738310013262",
+          "status": "HELD_CANONICAL_PARENT_AND_GTIN_CONFLICT",
+          "facts": "SKU binds historical Cocomelon to canonical 1285/3765 while native PPL parent is already mapped to active family 1425. PPL barcode maps to Strawberry Pineapple on manufacturer. Manufacturer Cocomelon lists 5061071620547."
+        },
+        {
+          "source_variant_id": "60726796157262",
+          "status": "HELD_CONFLICTING_PHYSICAL_WEIGHT_FOR_EXACT_SKU_GTIN",
+          "facts": "PPL and the distributor identify Chocolate Mochaccino 2.01kg with barcode 5060660085644; historical retailer uses exact PER200 for canonical Chocolate Macchiato 2.01kg. Another live seller identifies the same GTIN as 1.8kg. Exact physical pack remains unresolved."
+        }
+      ]
+    },
+    "wider": {
+      "scope_sha256": "cbcd8ad9040c2a9dea8e5d1256cdcfde32d9c96328bdac9651ef5f677768431c",
+      "existing_package_sha256": "d793a7108a65d50b547af818c86fbc09b1cc22654bc4a46323191e01d6f6f068",
+      "existing": {
+        "source_rows": 39,
+        "in_stock": 35,
+        "out_of_stock": 4,
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 39,
+        "offers": 39,
+        "initial_history": 39
+      },
+      "proposed_creation_package_sha256": "0152075f0d47f10038b7eab01c9b75e9d923cf4198a66133b2f9089bd7f028fc",
+      "proposed_creation": {
+        "source_rows": 18,
+        "in_stock": 17,
+        "out_of_stock": 1,
+        "canonical_products": 2,
+        "canonical_variants": 18,
+        "mappings": 18,
+        "offers": 18,
+        "initial_history": 18
+      },
+      "families": [
+        {
+          "family": "TWP Endure 510g",
+          "evidence": [
+            "https://gladiatornutrition.co.uk/products/twp-endure-bcaa-eaa.js",
+            "https://www.tropicanawholesale.com/shop-by-brand/TWP/TWP-Endure-510g/"
+          ],
+          "nearby": null,
+          "total": 23,
+          "in_stock": 19,
+          "breakdown": {
+            "exact-existing": {
+              "source_rows": 17,
+              "in_stock": 14,
+              "protected_pass": 17
+            },
+            "alias-proposal": {
+              "source_rows": 4,
+              "in_stock": 3,
+              "protected_pass": 0
+            },
+            "held": {
+              "source_rows": 2,
+              "in_stock": 2,
+              "protected_pass": 0
+            }
+          }
+        },
+        {
+          "family": "Applied Nutrition ABE Ultimate Pre-Workout 375g",
+          "evidence": [
+            "https://appliednutrition.uk/products/abe-all-black-everything-375g.js"
+          ],
+          "nearby": null,
+          "total": 15,
+          "in_stock": 14,
+          "breakdown": {
+            "exact-existing": {
+              "source_rows": 10,
+              "in_stock": 9,
+              "protected_pass": 10
+            },
+            "alias-proposal": {
+              "source_rows": 2,
+              "in_stock": 2,
+              "protected_pass": 0
+            },
+            "missing-variant": {
+              "source_rows": 2,
+              "in_stock": 2,
+              "protected_pass": 2
+            },
+            "held": {
+              "source_rows": 1,
+              "in_stock": 1,
+              "protected_pass": 0
+            }
+          }
+        },
+        {
+          "family": "Naughty Boy Menace V2 420g",
+          "evidence": [
+            "https://unclegym.co.uk/products/naughty-boy-menace-v2-420g.js",
+            "https://www.10reps.co.uk/product/naughty-boy-menace-v2-420g/"
+          ],
+          "nearby": null,
+          "total": 14,
+          "in_stock": 14,
+          "breakdown": {
+            "exact-existing": {
+              "source_rows": 9,
+              "in_stock": 9,
+              "protected_pass": 9
+            },
+            "held": {
+              "source_rows": 5,
+              "in_stock": 5,
+              "protected_pass": 0
+            }
+          }
+        },
+        {
+          "family": "Grenade Protein Bars 12 x 60g",
+          "evidence": [
+            "https://www.grenade.com/products/protein-bar-birthday-cake.js",
+            "https://www.grenade.com/products/oreo-white-protein-bar.js",
+            "https://www.grenade.com/products/protein-bar-caramel-chaos",
+            "https://www.hollandandbarrett.com/shop/sports-nutrition/bars-drinks-snacks/protein-bars/?t=brand%3Agrenade"
+          ],
+          "nearby": [
+            "106 default undimensioned listing only",
+            "271 60g singles with single-unit barcodes",
+            "1312 12x50g Soft Core range"
+          ],
+          "total": 14,
+          "in_stock": 14,
+          "breakdown": {
+            "new-family-anchor": {
+              "source_rows": 1,
+              "in_stock": 1,
+              "protected_pass": 1
+            },
+            "new-family-candidate": {
+              "source_rows": 13,
+              "in_stock": 13,
+              "protected_pass": 0
+            }
+          }
+        },
+        {
+          "family": "Applied Nutrition Critical Whey 825g",
+          "evidence": [
+            "https://appliednutrition.uk/products/critical-whey.js"
+          ],
+          "nearby": null,
+          "total": 13,
+          "in_stock": 13,
+          "breakdown": {
+            "missing-variant": {
+              "source_rows": 12,
+              "in_stock": 12,
+              "protected_pass": 12
+            },
+            "alias-proposal": {
+              "source_rows": 1,
+              "in_stock": 1,
+              "protected_pass": 0
+            }
+          }
+        },
+        {
+          "family": "Naughty Boy Energy 390g",
+          "evidence": [
+            "https://www.t-nutrition.com/products/naughty-boy-energy-pre-workout.js",
+            "https://www.10reps.co.uk/product/naughty-boy-pre-workout/",
+            "https://www.tropicanawholesale.com/shop-by-brand/Naughty-Boy/Naughty-Boy-Energy-390g/"
+          ],
+          "nearby": null,
+          "total": 12,
+          "in_stock": 12,
+          "breakdown": {
+            "exact-existing": {
+              "source_rows": 3,
+              "in_stock": 3,
+              "protected_pass": 3
+            },
+            "held": {
+              "source_rows": 9,
+              "in_stock": 9,
+              "protected_pass": 0
+            }
+          }
+        },
+        {
+          "family": "PER4M Protein Bars Box of 12 x 62g",
+          "evidence": [
+            "https://per4mbetter.com/products/baklava-protein-bar.js",
+            "https://per4mbetter.com/products/protein-bars-white-chocolate-raspberry.js",
+            "https://per4mbetter.com/collections/protein-bars"
+          ],
+          "nearby": null,
+          "total": 13,
+          "in_stock": 12,
+          "breakdown": {
+            "alias-proposal": {
+              "source_rows": 9,
+              "in_stock": 9,
+              "protected_pass": 0
+            },
+            "held": {
+              "source_rows": 2,
+              "in_stock": 2,
+              "protected_pass": 0
+            },
+            "missing-variant": {
+              "source_rows": 2,
+              "in_stock": 1,
+              "protected_pass": 2
+            }
+          }
+        },
+        {
+          "family": "NXT Nutrition TNT Nuclear 420g",
+          "evidence": [
+            "https://nxtnutrition.com/products/tnt-nuclear-420g.js"
+          ],
+          "nearby": [
+            "1245 stimulant powder 240g",
+            "1178 stim-free pump 500g"
+          ],
+          "total": 9,
+          "in_stock": 9,
+          "breakdown": {
+            "new-family-anchor": {
+              "source_rows": 1,
+              "in_stock": 1,
+              "protected_pass": 1
+            },
+            "new-family-candidate": {
+              "source_rows": 8,
+              "in_stock": 8,
+              "protected_pass": 0
+            }
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "family": "Grenade Protein Bars 12 x 60g",
+          "anchor_source_variant_id": "60726712566094",
+          "proposed_rows": [
+            "60726712598862",
+            "60726712631630",
+            "60726712664398",
+            "60726712697166",
+            "60726712729934",
+            "60726712762702",
+            "60726712795470",
+            "60726712828238",
+            "60726712861006",
+            "60726712893774",
+            "60726712926542",
+            "60726712959310",
+            "60726712992078"
+          ]
+        },
+        {
+          "family": "NXT Nutrition TNT Nuclear 420g",
+          "anchor_source_variant_id": "60726500983118",
+          "proposed_rows": [
+            "60726501015886",
+            "60726501048654",
+            "60726501081422",
+            "60726501114190",
+            "60726501146958",
+            "60726501179726",
+            "60726501212494",
+            "60726501245262"
+          ]
+        }
+      ]
+    },
+    "held_cnp": {
+      "scope_sha256": "bb38e380c8b4be4025d898e073c76d2bf355b03302b20986f65fc485f9c6382f",
+      "proposed_missing_v2_package_sha256": "8bd4c269f50d87b163df2d85c08995e7ef7bc96fb778761e711070718c6db61f",
+      "protected_missing_out_of_stock": 2,
+      "proposed_aliases": 5
+    }
+  },
+  "controls": {
+    "live_staging_modified": false,
+    "production_execution_modified": false,
+    "runtime_code_changed": false,
+    "database_migrations_applied": 0,
+    "scheduled_refresh_profile_count": 0,
+    "enabled_observation_producers": 0
+  }
+}
