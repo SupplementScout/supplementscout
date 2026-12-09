@@ -88,7 +88,9 @@ containers were stopped by the existing harness. No dependencies or
 infrastructure were provisioned. This completes isolated mechanism verification,
 not a live staged PPLabs pilot execution.
 
-**Next approval boundary:** a controlled staging qualification scope for the same
+[Staging identity proposal and deployed V3 findings](../rollouts/pplabs-staging-identity-proposal-2026-12-09.md) supersede the limited inventory probe above. The staging audit found a legacy NXT Beef Protein Isolate parent and identified a raw size or count requirement for the 15 proposed variant creations.
+
+**Original approval boundary:** a controlled staging qualification scope for the same
 frozen 20 source identities, using existing supported staged interfaces and
 independently matched stage IDs/fixtures, with zero production offer writes and
 no modification of unrelated staged rows. The six unmatched source families
