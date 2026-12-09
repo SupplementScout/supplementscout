@@ -762,7 +762,7 @@ test("PDP derives facts and scoped offers from the requested selected variant", 
   assert.match(source, /selectedOffers[\s\S]+getResolvedOfferVariantId\(offer\) === String\(selectedVariant\.id\)/);
   assert.match(source, /const selectedVariant = requestedVariantValue === undefined && packMismatch/);
   assert.match(source, /getEffectiveNutritionMetrics\(\s*product,\s*selectedVariant\s*\)/);
-  assert.match(source, /selectedVariantPresentation\(product, effectiveMetrics, selectedVariant\)/);
+  assert.match(source, /selectedVariantPresentation\(product, \{ \.\.\.effectiveMetrics, serving_count_verified: servingCount \}, selectedVariant\)/);
   assert.match(source, /buildProductKeyFacts\(selectedPresentation, selectedVariant\)/);
   assert.match(source, /"Protein per serving"/);
   assert.doesNotMatch(source, /buildProductKeyFacts\(product\)/);
@@ -1444,4 +1444,9 @@ test("selected pack facts and unit prices use total saleable quantity", async ()
     if (metric) assert.match(html, metric, name);
     if (count > 1 && unit === "g") assert.doesNotMatch(html, new RegExp("Net weight</dt><dd[^>]*>" + String(size).replace(".", "\\.") + " g<"), name);
   }
+  const changedServings = await renderProductPage({ facts: false,
+    productOverrides: { name: "Fixture 30 servings", serving_count_verified: 30 },
+    variantOverrides: { display_name: "15 servings", size_value: 15, size_unit: "servings" } });
+  assert.match(changedServings.html, /15 servings/);
+  assert.doesNotMatch(changedServings.html, /\u00a30\.70 per serving|Verified servings<\/dt>/);
 });

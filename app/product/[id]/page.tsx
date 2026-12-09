@@ -341,9 +341,10 @@ export default async function ProductPage({
     : null;
   const resolvedVariant = candidateVariant || reviewedFamilyVariant;
   const candidateMetrics = getEffectiveNutritionMetrics(product, resolvedVariant);
+  const candidateWeight = selectedVariantPack(resolvedVariant)?.totalWeightG ?? candidateMetrics.net_weight_g;
   const packMismatch = resolvedVariant !== null && !myproteinClearWhey &&
-    Number(product.net_weight_g) > 0 && Number(candidateMetrics.net_weight_g) > 0 &&
-    Number(product.net_weight_g) !== Number(candidateMetrics.net_weight_g);
+    Number(product.net_weight_g) > 0 && Number(candidateWeight) > 0 &&
+    Number(product.net_weight_g) !== Number(candidateWeight);
   // Canonical IDs, not name/weight matching, select variants. A verified
   // canonical pack must never silently become a different pack.
   const selectedVariant = requestedVariantValue === undefined && packMismatch ? null : resolvedVariant;
@@ -418,7 +419,9 @@ export default async function ProductPage({
   const totalWeight = saleablePack?.totalWeightG ?? effectiveMetrics.net_weight_g;
   const servingCount = hasPackDimensions &&
     (saleablePack?.totalWeightG == null || Number(effectiveMetrics.net_weight_g) === totalWeight) &&
-    (saleablePack?.totalVolumeMl == null || Number(product.net_volume_ml) === saleablePack.totalVolumeMl)
+    (saleablePack?.totalVolumeMl == null || Number(product.net_volume_ml) === saleablePack.totalVolumeMl) &&
+    (!saleablePack || !/^servings?$/.test(saleablePack.unit) ||
+      Number(effectiveMetrics.serving_count_verified) === saleablePack.size * saleablePack.count)
     ? effectiveMetrics.serving_count_verified : null;
   const verifiedPricePerServing = getVerifiedPricePerServing(cheapestDeliveredPrice, servingCount);
   const packUnit = selectedVariant?.product_format === "bar" ? "bar" :
@@ -470,7 +473,7 @@ export default async function ProductPage({
     effectiveMetrics.product_format
   );
   const selectedPresentation = selectedVariant
-    ? selectedVariantPresentation(product, effectiveMetrics, selectedVariant)
+    ? selectedVariantPresentation(product, { ...effectiveMetrics, serving_count_verified: servingCount }, selectedVariant)
     : product;
   const productSummary = myproteinClearWhey
     ? "Myprotein Clear Whey Protein Isolate is a whey isolate protein powder. Flavours can have different pack weights: compare the exact flavour and pack, rather than treating different sizes as the same variant."
