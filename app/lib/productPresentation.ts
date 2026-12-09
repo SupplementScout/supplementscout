@@ -423,7 +423,8 @@ export function selectedVariantPack(variant?: VariantNutritionMetrics) {
   if (!label) return null;
 
   const totalVolumeMl = unit === "ml" ? size * count : unit === "l" ? size * count * 1000 : null;
-  return { size, count, unit, label: count === 1 ? label : [count, label].join(" × "), totalVolumeMl };
+  const totalWeightG = unit === "g" ? size * count : unit === "kg" ? size * count * 1000 : null;
+  return { size, count, unit, label: count === 1 ? label : [count, label].join(" × "), totalVolumeMl, totalWeightG };
 }
 
 // Strip a trailing pack expression before inserting the verified dimensions.
@@ -433,7 +434,7 @@ const PHYSICAL_SUFFIX = /\d\s*(?:kg|g|ml|l)$/i;
 export function selectedVariantPresentation(
   product: ProductPresentationInput,
   metrics: SelectedVariantPresentationMetrics,
-  variant: VariantNutritionMetrics = null
+  variant: (NonNullable<VariantNutritionMetrics> & { is_default?: boolean | null }) | null = null
 ): ProductPresentationInput {
   const pack = selectedVariantPack(variant);
   const name = product.name.trim();
@@ -449,7 +450,7 @@ export function selectedVariantPresentation(
     ...product,
     name: displayName,
     product_format: metrics.product_format,
-    net_weight_g: metrics.net_weight_g,
+    net_weight_g: pack?.totalWeightG ?? (variant && variant.is_default !== true && !pack ? null : metrics.net_weight_g),
     net_volume_ml: pack?.totalVolumeMl ?? null,
     serving_count_verified: metrics.serving_count_verified,
     unit_count: null,

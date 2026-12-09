@@ -136,7 +136,7 @@ test("incomplete pack dimensions never add a size or multiplier", () => {
 test("the product route shows the selected pack and compares only that variant", () => {
   const route = fs.readFileSync(path.join(process.cwd(), "app/product/[id]/page.tsx"), "utf8");
   assert.match(route, /<h1[^>]*>\s*\{selectedPresentation\.name\}/);
-  assert.match(route, /const retailerOfferGroups = groupProductOffers\(samePackOffers\)/);
+  assert.match(route, /const retailerOfferGroups = groupProductOffers\(selectedOffers\)/);
   assert.match(route, /getResolvedOfferVariantId\(offer\) === String\(selectedVariant.id\)/);
   assert.match(route, /Offers for other flavours and packs/);
   assert.match(route, /product: \{ \.\.\.product, name: selectedPresentation\.name \}/);
@@ -1382,3 +1382,66 @@ for (const identity of sprint10Identities) {
     }
   });
 }
+
+test("equal physical packs keep other flavours out of the primary comparison", async () => {
+  const chocolate = { display_name: "Chocolate / 2kg", flavour_label: "Chocolate", size_value: 2000 };
+  const vanilla = { id: "1673", product_id: "215", ...chocolate, display_name: "Vanilla / 2kg",
+    flavour_label: "Vanilla", size_unit: "g", pack_count: 1, product_format: "powder", is_active: true };
+  const options = { facts: false, productOverrides: { net_weight_g: 2000, name: "Fixture Whey 2kg" },
+    variantOverrides: chocolate, extraVariants: [vanilla],
+    extraOffers: [{ id: "12", retailer_product_id: "102", product_variant_id: "1673", retailer_id: "11",
+      price: 8, shipping_cost: 2, in_stock: true, last_checked_at: new Date().toISOString(),
+      url: "https://retailer.example/vanilla", retailer: { id: "11", name: "Vanilla retailer" } }] };
+  const { html, metadata } = await renderProductPage(options);
+  assert.match(html, /1 fresh in-stock offer for the selected variant/);
+  assert.match(html, /\/go\/11\?source=product_best_offer/);
+  assert.doesNotMatch(html, /\/go\/12\?|Vanilla retailer|£10\.00/);
+  assert.match(html, /Offers for other flavours and packs[\s\S]*variant=1673[^>]*>Vanilla \/ 2kg/);
+  assert.match(html, /"@type":"Product"[\s\S]*"lowPrice":17/);
+  assert.equal(metadata.alternates.canonical, "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g");
+
+  const larger = { ...vanilla, display_name: "Vanilla / 4kg", size_value: 4000 };
+  const noSelectedPrice = { ...options, extraVariants: [larger], offerOverrides: { in_stock: false } };
+  for (const variantId of ["1672", null]) {
+    const result = await renderProductPage({ ...noSelectedPrice, variantId,
+      variantOverrides: { ...chocolate, is_default: true } });
+    assert.match(result.html, /No current available offers for the selected variant/);
+    assert.match(result.html, /Offers for other flavours and packs[\s\S]*Vanilla \/ 4kg/);
+    assert.doesNotMatch(result.html, /\/go\/12\?|£10\.00|"@type":"Product"|per serving<\/p>|per kg<\/p>|Every displayed offer/);
+  }
+
+  const incomplete = await renderProductPage({ ...options,
+    variantOverrides: { ...chocolate, pack_count: null }, extraVariants: [{ ...vanilla, pack_count: null }] });
+  assert.match(incomplete.html, /1 fresh in-stock offer for the selected variant/);
+  assert.doesNotMatch(incomplete.html, /\/go\/12\?|Pack size|per kg<\/p>/);
+});
+
+test("selected pack facts and unit prices use total saleable quantity", async () => {
+  const cases = [
+    ["NOCCO 12 x 330ml", "liquid", 330, "ml", 12, /3,960 ml/, /£5\.30\/litre/],
+    ["NOCCO 330ml", "liquid", 330, "ml", 1, /330 ml/, /£63\.64\/litre/],
+    ["UFIT 10 x 330ml", "liquid", 330, "ml", 10, /3,300 ml/, /£6\.36\/litre/],
+    ["PER4M 12 x 62g", "bar", 62, "g", 12, /744 g/, /£1\.75 per bar/],
+    ["PER4M 62g", "bar", 62, "g", 1, /62 g/, null],
+    ["PER4M Sticks 20 x 6.1g", "powder", 6.1, "g", 20, /122 g/, /£172\.13 per kg/],
+    ["USN 2kg", "powder", 2000, "g", 1, /2 kg/, /£10\.50 per kg/],
+    ["USN 4kg", "powder", 4000, "g", 1, /4 kg/, /£5\.25 per kg/],
+    ["Optimum 450g", "powder", 450, "g", 1, /450 g/, /£46\.67 per kg/],
+    ["Optimum 480g", "powder", 480, "g", 1, /480 g/, /£43\.75 per kg/],
+    ["Optimum 2.27kg", "powder", 2270, "g", 1, /2\.27 kg/, /£9\.25 per kg/],
+    ["Fixture 90 capsules", "capsule", 90, "capsules", 1, /90 capsules/, /per capsule/],
+    ["Fixture 60 tablets", "tablet", 60, "tablets", 1, /60 tablets/, /per tablet/],
+    ["Fixture 30 servings", "powder", 30, "servings", 1, /30 servings/, /£0\.70 per serving/],
+  ];
+  for (const [name, format, size, unit, count, quantity, metric] of cases) {
+    const unitType = /^(capsule|tablet)$/.test(format) ? format : null;
+    const { html } = await renderProductPage({ facts: false,
+      productOverrides: { name, brand: "Fixture", category: "Health Supplements", product_format: format,
+        net_weight_g: null, net_volume_ml: null, serving_count_verified: unit === "servings" ? size : null,
+        unit_pricing_verified: true, unit_count: unitType ? size : null, unit_type: unitType },
+      variantOverrides: { display_name: name, product_format: format, size_value: size, size_unit: unit, pack_count: count } });
+    assert.match(html, quantity, name);
+    if (metric) assert.match(html, metric, name);
+    if (count > 1 && unit === "g") assert.doesNotMatch(html, new RegExp("Net weight</dt><dd[^>]*>" + String(size).replace(".", "\\.") + " g<"), name);
+  }
+});
