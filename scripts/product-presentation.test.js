@@ -1001,8 +1001,8 @@ test("Optimum SSR keeps other sized offers in their own disclosure", async () =>
   const [selected, alternatives] = result.html.split("Offers for other flavours and packs");
   assert.match(selected, /\/go\/11\?source=product_offer_list/);
   assert.doesNotMatch(selected, /\/go\/12\?source=product_offer_list/);
-  assert.match(alternatives, /\/go\/12\?source=product_offer_list/);
-  assert.match(result.html, /href="\/product\/optimum-nutrition-gold-standard-whey-2-27kg\?variant=712"/);
+  assert.doesNotMatch(alternatives, /\/go\/12\?source=product_offer_list/);
+  assert.match(alternatives, /href="\/product\/optimum-nutrition-gold-standard-whey-2-27kg\?variant=712"/);
   assert.equal(result.metadata.alternates.canonical, "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg");
 });
 
@@ -1053,7 +1053,7 @@ test("rendered PDP metrics preserve unknown delivery, verified nutrition and a s
   assert.doesNotMatch(unverified.html, /Verified cost per 25 g protein|Verified cost per 5 g creatine/);
 });
 
-test("rendered delivery completeness describes all displayed variants without hiding exact savings", async () => {
+test("rendered delivery completeness covers displayed offers and isolates the other pack", async () => {
   const input = deliveredRankingFixture();
   input.offerOverrides = { price: 35, shipping_cost: 0 };
   input.extraVariants = [{ id: "999", product_id: "215", display_name: "Chocolate / 1kg", flavour_label: "Chocolate",
@@ -1066,8 +1066,9 @@ test("rendered delivery completeness describes all displayed variants without hi
   assert.match(purchasePanel(result.html), /Lowest delivered price/);
   assert.match(result.html, /Save £3\.00/);
   assert.match(result.html, /Chocolate \/ 1kg/);
-  assert.doesNotMatch(result.html, /Every displayed offer has a known delivered total/);
-  assert.match(result.html, /Offers with unknown delivery are marked/);
+  assert.match(result.html, /Every displayed offer has a known delivered total/);
+  assert.doesNotMatch(result.html, /Offers with unknown delivery are marked|\/go\/13\?source=product_offer_list/);
+  assert.match(result.html, /href="[^"]*\?variant=999"/);
   input.extraOffers[1].shipping_cost = 0;
   assert.match((await renderProductPage(input)).html, /Every displayed offer has a known delivered total/);
 });

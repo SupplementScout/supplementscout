@@ -396,8 +396,10 @@ export default async function ProductPage({
     (samePack ? samePackOffers : otherPackOffers).push(offer);
   }
   const retailerOfferGroups = groupProductOffers(samePackOffers);
-  const alternativeOfferGroups = groupProductOffers(otherPackOffers);
-  const displayedDeliveryComparisonComplete = hasCompleteDeliveredPriceComparison(sortedOffers);
+  const alternativeOfferGroups = samePackOffers.length === 0 ? groupProductOffers(otherPackOffers) : [];
+  const otherPackVariantIds = new Set(otherPackOffers.map((offer) => String(offer.product_variant_id)));
+  const displayedOffers = samePackOffers.length > 0 ? samePackOffers : otherPackOffers;
+  const displayedDeliveryComparisonComplete = hasCompleteDeliveredPriceComparison(displayedOffers);
   const cheapestOffer = getBestProductOffer(selectedOffers);
   const deliveryComparisonComplete = hasCompleteDeliveredPriceComparison(
     selectedOffers
@@ -904,8 +906,8 @@ export default async function ProductPage({
                       : "Offers with unknown delivery are marked and are not treated as confirmed cheapest delivered."}
                   </p>
                 )}
-                {[...retailerOfferGroups, ...alternativeOfferGroups].some(
-                  (group) => String(group.retailer?.id) === "12"
+                {sortedOffers.some(
+                  (offer) => String(offer.retailer?.id) === "12"
                 ) && (
                   <p className="mt-2 text-sm text-gray-600">
                     <Link href="/retailers/ebay-uk" className="font-semibold underline underline-offset-4">
@@ -921,11 +923,23 @@ export default async function ProductPage({
                     </p>
                   )}
                 </div>
-                {alternativeOfferGroups.length > 0 && (
+                {otherPackVariantIds.size > 0 && (
                   <details className="mt-5 border-t border-zinc-200 pt-4">
                     <summary className="cursor-pointer font-semibold text-zinc-900">Offers for other flavours and packs</summary>
-                    <p className="mt-2 text-sm text-zinc-600">These prices apply to the alternative shown on each offer.</p>
-                    <div className="mt-4 space-y-3">{renderRetailerGroups(alternativeOfferGroups)}</div>
+                    {alternativeOfferGroups.length > 0 ? (
+                      <div className="mt-4 space-y-3">{renderRetailerGroups(alternativeOfferGroups)}</div>
+                    ) : (
+                      <ul className="mt-3 space-y-2 text-sm">
+                        {variantChoices.filter((variant) => otherPackVariantIds.has(String(variant.id))).map((variant) => (
+                          <li key={variant.id}>
+                            <Link className="font-semibold underline" prefetch={false}
+                              href={`/product/${product.slug || product.id}?variant=${encodeURIComponent(String(variant.id))}`}>
+                              {variant.display_name || variant.flavour_label || "View variant"}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </details>
                 )}
               </section>
