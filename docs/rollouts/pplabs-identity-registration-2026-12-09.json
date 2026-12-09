@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "status": "IDENTITY_LIVE_VERIFIED_PILOT_STAGING_QUALIFICATION_BLOCKED",
+  "owner_authority": {
+    "scope": "Explicit user approval for identity-only production registration, 9 December 2026",
+    "approved_commit": "5a45da259afba708fa46136111178744603fef11",
+    "approved_plan_fingerprint": "f945526cbee57461db5ef44e28ac5546",
+    "approved_expiry": "2026-12-09T12:36:25.227Z"
+  },
+  "registration": {
+    "applied_at": "2026-12-09T10:51:17.759Z",
+    "retailer_id": 17,
+    "receipt": {
+      "status": "consumed",
+      "approval_id": "3831bf60-42be-4117-9055-e3268d4f6972",
+      "retailer_id": "17",
+      "after_counts": {
+        "offers": 4665,
+        "products": 1494,
+        "retailers": 15,
+        "price_history": 72276,
+        "product_variants": 4228,
+        "retailer_products": 4665
+      },
+      "before_counts": {
+        "offers": 4665,
+        "products": 1494,
+        "retailers": 14,
+        "price_history": 72276,
+        "product_variants": 4228,
+        "retailer_products": 4665
+      },
+      "expected_delta": {
+        "offers": 0,
+        "products": 0,
+        "retailers": 1,
+        "price_history": 0,
+        "product_variants": 0,
+        "retailer_products": 0
+      },
+      "artifact_sha256": "ccd6733e5ada21f8c7b00c4315b4d959b491db27a28b708c011b54107559c870",
+      "authorization_id": "cdb76a12-fb22-4470-a898-a94d813e0962",
+      "plan_fingerprint": "f945526cbee57461db5ef44e28ac5546",
+      "source_fingerprint": "cc17eda4a2811c2e123d8454b5bf6e54007c3b8bf761950f07c4b4805b84c30f"
+    },
+    "independent_readback_at": "2026-12-09T10:52:23.695Z",
+    "actual_business_delta": {
+      "retailers": 1,
+      "products": 0,
+      "product_variants": 0,
+      "retailer_products": 0,
+      "offers": 0,
+      "price_history": 0
+    },
+    "unchanged_digests": {
+      "products": true,
+      "product_variants": true,
+      "retailer_products": true,
+      "offers": true,
+      "price_history": true,
+      "existing_retailers": true
+    },
+    "idempotency": {
+      "captured_at": "2026-12-09T10:53:34.102Z",
+      "status": "IDEMPOTENCY_PASS",
+      "exact_consumed_approval_replay_rejected": true,
+      "duplicate_identity_validation_rejected": "retailer identity expected-absent mismatch: slug 1, name 1, website 1",
+      "additional_business_writes": 0,
+      "counts": {
+        "offers": 4665,
+        "products": 1494,
+        "retailers": 15,
+        "price_history": 72276,
+        "product_variants": 4228,
+        "retailer_products": 4665
+      },
+      "unchanged": {
+        "offers": true,
+        "products": true,
+        "price_history": true,
+        "product_variants": true,
+        "retailer_products": true,
+        "existing_retailers": true
+      },
+      "retailer": {
+        "id": "17",
+        "name": "Precision Performance Labs",
+        "slug": "precision-performance-labs",
+        "website": "https://www.precisionperformancelabs.co.uk"
+      }
+    },
+    "existing_retailer_rows_modified": 0
+  },
+  "pilot": {
+    "retailer_id": 17,
+    "source_captured_at": "2026-12-09T10:59:41.327Z",
+    "source_semantic_fingerprint": "44eb42684624160e12181037b807765bccfd45dfd8b974181cb3c6bef163dfa4",
+    "original_source_variants": 20,
+    "production_readonly_sql_pass": 20,
+    "offer_approvals_created": 0,
+    "offers_published": 0,
+    "packages": [
+      {
+        "path": "config/retailers/pplabs-pilot-paid-v2.json",
+        "sha256": "03d48d3db7313eae87c742426454ee197c53a0c654d380fefd0b8603165d56ec",
+        "profile": "pilot-paid-16",
+        "rows": 16,
+        "shipping_cost": "2.49",
+        "csv_path": "tmp/retailer-feeds/pplabs/pilot-paid-16.csv",
+        "csv_sha256": "25919a7cdf0878ac1bcdf5759092eb7ef8a4ada32d1af55bab5ae7b9c335e823",
+        "artifact_path": "tmp/retailer-feeds/pplabs/pilot-paid-16-dry-run.json",
+        "artifact_sha256": "8cbee6c6502ea073fbbb8625d9a72c1350f1deb61ab52389d0819f292050f11b",
+        "owner_gate": "Reviewed manifest is not owner approved"
+      },
+      {
+        "path": "config/retailers/pplabs-pilot-free-v2.json",
+        "sha256": "06baf290b50e002af4a42e165b6b5e977412d5ca59ce82e2444b53380508156b",
+        "profile": "pilot-free-4",
+        "rows": 4,
+        "shipping_cost": "0.00",
+        "csv_path": "tmp/retailer-feeds/pplabs/pilot-free-4.csv",
+        "csv_sha256": "694e2dbc04f53e8e97e79854b3f73a8c808d1f2d0dad5fe4cb6326fdc72fcb6c",
+        "artifact_path": "tmp/retailer-feeds/pplabs/pilot-free-4-dry-run.json",
+        "artifact_sha256": "9e48610e21914ab680003dff484ace70fec1f635e6c6d901eecda172fbd74042",
+        "owner_gate": "Reviewed manifest is not owner approved"
+      }
+    ],
+    "staging_qualified": false,
+    "owner_publication_approved": false,
+    "exact_package_plan_hashes_match_sql_validated_plans": true
+  },
+  "expansion": {
+    "original_remainder": 301,
+    "fresh_readonly_sql_pass": 301,
+    "held": [],
+    "in_stock": 240,
+    "out_of_stock": 61,
+    "price_changes": 0,
+    "batches_of_at_most_20": 17,
+    "proposal_sha256": "b5e8d7d796c1167d2c8e300de2f83ac5e16f7671d3ddfaa90fd3356042fbc3ca",
+    "policy": "Existing manifest only after pilot postflight/idempotency; separate bounded owner approvals; no canonical creates or automatic publication"
+  },
+  "staging": {
+    "access": "RESOLVED_EXISTING_CREDENTIAL_FILES_AND_BOUNDED_RPC",
+    "identity": {
+      "current_user": "retailer_catalogue_staging_validator",
+      "session_user": "supplementscout_staging_validator_login",
+      "read_only": "on"
+    },
+    "business_writes": 0,
+    "existing_scope_probe": {
+      "retailer_id": 12,
+      "slug": "gladiator-nutrition",
+      "requested_rows": 1,
+      "returned_products": 1,
+      "returned_variants": 11
+    },
+    "qualification": "STAGING_INVENTORY_AND_INTERFACE_QUALIFICATION_BLOCKED",
+    "read_interfaces": [
+      {
+        "proname": "apply_approved_reviewed_catalogue_v3_plan",
+        "executable": false
+      },
+      {
+        "proname": "approve_reviewed_catalogue_v3_plan",
+        "executable": false
+      },
+      {
+        "proname": "validate_reviewed_catalogue_v3_plan_read_only",
+        "executable": true
+      }
+    ],
+    "inventory_matching": {
+      "SAFE_EXISTING_VARIANT": 5,
+      "NEW_PRODUCT_REVIEW": 15
+    },
+    "scope": "Bounded existing retailer used only as read context; no unrelated retailer mutation",
+    "constraints": "Current V2 validator/approval interfaces absent; V3 installed. Fifteen of twenty pilot source variants do not safely match the bounded staged inventory. Several production IDs denote unrelated staged products. No ID forcing, credential/ACL change or migration was performed.",
+    "pilot_identity_outcomes": [
+      {
+        "source_variant_id": "60943620276558",
+        "name": "Per4m Creatine Sherbet 310g",
+        "flavour": "Cherry Fizz",
+        "status": "SAFE_EXISTING_VARIANT",
+        "stage_product_id": 790,
+        "stage_variant_id": 1094
+      },
+      {
+        "source_variant_id": "60943620309326",
+        "name": "Per4m Creatine Sherbet 310g",
+        "flavour": "Peach Sweets",
+        "status": "SAFE_EXISTING_VARIANT",
+        "stage_product_id": 790,
+        "stage_variant_id": 1097
+      },
+      {
+        "source_variant_id": "60975756050766",
+        "name": "Per4m Creatine Sherbet 310g",
+        "flavour": "Rainbow Candy",
+        "status": "SAFE_EXISTING_VARIANT",
+        "stage_product_id": 790,
+        "stage_variant_id": 1098
+      },
+      {
+        "source_variant_id": "60943713829198",
+        "name": "Muscle Moose Creatine Monohydrate (Flavoured) 200g",
+        "flavour": "Blue Raspberry",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60943627944270",
+        "name": "Applied Nutrition Creatine Monohydrate 250g",
+        "flavour": "Cherry & Apple",
+        "status": "SAFE_EXISTING_VARIANT",
+        "stage_product_id": 742,
+        "stage_variant_id": 795
+      },
+      {
+        "source_variant_id": "60943628009806",
+        "name": "Applied Nutrition Creatine Monohydrate 250g",
+        "flavour": "Unflavoured",
+        "status": "SAFE_EXISTING_VARIANT",
+        "stage_product_id": 742,
+        "stage_variant_id": 799
+      },
+      {
+        "source_variant_id": "60943554478414",
+        "name": "Naughty Boy Menace 210g",
+        "flavour": "Pina Colada",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60727025566030",
+        "name": "NXT Nutrition Beef Protein Isolate 1.8kg",
+        "flavour": "Pear Drops",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60737604157774",
+        "name": "NXT Nutrition Pure Whey Deluxe 2.1kg",
+        "flavour": "Karak Chai",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60737604190542",
+        "name": "NXT Nutrition Pure Whey Deluxe 2.1kg",
+        "flavour": "White Chocolate Bellissimo",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60737604223310",
+        "name": "NXT Nutrition Pure Whey Deluxe 2.1kg",
+        "flavour": "Coconut Cream",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60737604288846",
+        "name": "NXT Nutrition Pure Whey Deluxe 2.1kg",
+        "flavour": "Chocolate Orange",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60774801637710",
+        "name": "NXT Nutrition Pure Whey ISO Juice 900g",
+        "flavour": "Blue Raspberry Smoothie",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60720005415246",
+        "name": "NXT Nutrition Pure Whey ISO Juice 900g",
+        "flavour": "Orange Juice",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60774801670478",
+        "name": "NXT Nutrition Pure Whey ISO Juice 900g",
+        "flavour": "Pineapple Juice",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60774801703246",
+        "name": "NXT Nutrition Pure Whey ISO Juice 900g",
+        "flavour": "Strawberry & Banana",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60734774280526",
+        "name": "Per4m Isolate Zero 2kg",
+        "flavour": "Chocolate Creme",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60734774313294",
+        "name": "Per4m Isolate Zero 2kg",
+        "flavour": "Cereal Milk",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60734774346062",
+        "name": "Per4m Isolate Zero 2kg",
+        "flavour": "Cookie Dough",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      },
+      {
+        "source_variant_id": "60734774411598",
+        "name": "Per4m Isolate Zero 2kg",
+        "flavour": "Tiramisu",
+        "status": "NEW_PRODUCT_REVIEW",
+        "stage_product_id": null,
+        "stage_variant_id": null
+      }
+    ],
+    "current_bounded_products": [
+      {
+        "id": 742,
+        "name": "Applied Nutrition Creatine Monohydrate 250g",
+        "brand": "Applied Nutrition"
+      },
+      {
+        "id": 790,
+        "name": "Per4m Creatine Sherbet 310g",
+        "brand": "Per4m"
+      },
+      {
+        "id": 1168,
+        "name": "NMP Nutraceuticals Presidential Pre 50/25 Servings",
+        "brand": "NMP Nutraceuticals"
+      },
+      {
+        "id": 1170,
+        "name": "Nordic Labs Long Jack Tongkat Ali 60 Capsules",
+        "brand": "Nordic Labs"
+      },
+      {
+        "id": 1176,
+        "name": "Osavi Cod Liver Oil + D3 250 ml Lemon Flavour (Omega 3)",
+        "brand": "Osavi"
+      }
+    ]
+  },
+  "verification": {
+    "isolated_postgresql17": {
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "suites": [
+        "atomic-product-import-integration",
+        "retailer-identity-bootstrap.integration",
+        "retailer-url-identity-migration.integration",
+        "reviewed-catalogue-state.integration"
+      ],
+      "atomic_apply_and_approval": true,
+      "rollback_fault_injection": true,
+      "replay_protection": true
+    },
+    "quick": {
+      "status": "PASS",
+      "tests": 1651,
+      "pass": 1648,
+      "fail": 0,
+      "skipped": 3
+    },
+    "full": {
+      "status": "PASS",
+      "tests": 4685,
+      "pass": 4682,
+      "fail": 0,
+      "skipped": 3
+    },
+    "project_guardian": "PASS_BEFORE_AND_AFTER",
+    "production_source_and_plan_validation": "READ_ONLY_PASS_321",
+    "shared_staging_pilot": "BLOCKED_NOT_BYPASSED",
+    "targeted": {
+      "pass": 44,
+      "fail": 0
+    },
+    "package_contracts": {
+      "status": "PACKAGE_CONTRACTS_PASS_WITH_ACTUAL_OWNER_GATES_CLOSED",
+      "results": [
+        {
+          "file": "config/retailers/pplabs-pilot-paid-v2.json",
+          "contract_validation": "PASS_TEST_ONLY_IN_MEMORY_CONTEXT",
+          "rows": 16,
+          "actual_status": "PENDING_OWNER_APPROVAL",
+          "actual_owner_gate": "Reviewed manifest is not owner approved",
+          "persisted_bytes_unchanged": true,
+          "database_calls": 0
+        },
+        {
+          "file": "config/retailers/pplabs-pilot-free-v2.json",
+          "contract_validation": "PASS_TEST_ONLY_IN_MEMORY_CONTEXT",
+          "rows": 4,
+          "actual_status": "PENDING_OWNER_APPROVAL",
+          "actual_owner_gate": "Reviewed manifest is not owner approved",
+          "persisted_bytes_unchanged": true,
+          "database_calls": 0
+        }
+      ]
+    }
+  },
+  "protected_actions": {
+    "production_offer_mutations": 0,
+    "staging_mutations": 0,
+    "new_dependencies": 0,
+    "new_infrastructure": 0,
+    "new_adapters": 0,
+    "deployments": 0,
+    "workflow_dispatches": 0,
+    "pr_merged": false,
+    "scheduling_activated": false
+  },
+  "next_required_approval": "Controlled staging qualification for the same frozen 20 source identities using current staged IDs and existing guarded mechanisms; no production offer approval. Exact pilot publication approval follows successful staging qualification.",
+  "artifacts": [
+    {
+      "name": "before.json",
+      "sha256": "c07348db84d137bac8532158c98650b425e5daa9b9da303bcba3425699e17a5e",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "approval.json",
+      "sha256": "e16b34a1f96198979dc162c1baff06817cdbfafdfbb365accabaf8a290b769b6",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "apply.json",
+      "sha256": "6c9cbbb3290d8ddd2341f9deb1c56042cfe45375a39eb920da3304f166ab5e3c",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "after.json",
+      "sha256": "738916a20a7101f048f8890c9a161900a7e8a4b7520dd0e64a5c4887c85ad507",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "idempotency.json",
+      "sha256": "ba800c5584da28a9312a3ea28601c54092cc72c3c5947f2771da14ab45f7c76e",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "staging-readonly-preflight.json",
+      "sha256": "297d3471e3a4a86c0c407d0fa791874bccf93a5067f848ac9b1feff690b2ce72",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "staging-pilot-qualification.json",
+      "sha256": "d354f5dc9b9e1e31ceabdc0bd4548fa5c48451decabe04aa73f2eee9c668b6a2",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "fresh-shopify-source.json",
+      "sha256": "57608ff9a5d70d1f50e827ce6a74920cbe3514c1cc37a3690563f0649945b60c",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "production-candidate-state.json",
+      "sha256": "22e65ba8c0ac8f3ac9e7602d0412fbc9ea4515279f281af9c2ddb48fd9864041",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "fresh-candidate-validation.json",
+      "sha256": "bf25e57d61ff2516ac3121d4da57997b758f96675dfbc54c111f12ab88cc7ccd",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "pilot-package-preparation.json",
+      "sha256": "eddc5d046aa3ec64d4bef6980f26c4ecbc0a020b025d16df8670a7e1e018e989",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "integration.log",
+      "sha256": "e49488c6c1fb6083a171e69aad39cb646ad8d15afb1fbd6c93149450f99e3987",
+      "storage": "private local execution evidence outside Git"
+    },
+    {
+      "name": "package-contract-validation.json",
+      "sha256": "cfeab0428f7a5fd24bdfd4fc2c8b703743d8d08f8fcfd471a281cd8a24dd87dd",
+      "storage": "private local execution evidence outside Git"
+    }
+  ]
+}

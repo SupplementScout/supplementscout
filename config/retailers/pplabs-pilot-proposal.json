@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "status": "PENDING_OWNER_REVIEW_NOT_EXECUTABLE",
-  "retailer_id": null,
-  "source_captured_at": "2026-12-09T10:16:38.355Z",
+  "status": "BOUND_TO_RETAILER_17_PENDING_STAGING_AND_OWNER_APPROVAL",
+  "retailer_id": 17,
+  "source_captured_at": "2026-12-09T10:59:41.327Z",
   "source_semantic_fingerprint": "44eb42684624160e12181037b807765bccfd45dfd8b974181cb3c6bef163dfa4",
-  "canonical_snapshot_sha256": "71b6c4f7e516bd7ae05d71cef42959a9a7e7b5ebaa26f86bdd2c29aae133f3b3",
-  "registration_required": true,
+  "canonical_snapshot_sha256": "22e65ba8c0ac8f3ac9e7602d0412fbc9ea4515279f281af9c2ddb48fd9864041",
+  "registration_required": false,
   "product_creates": 0,
   "variant_creates": 0,
   "pilot_count": 20,
@@ -39,8 +39,8 @@
       "flavour": "pina colada",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:41.000Z",
-      "source_row_fingerprint": "b8f6e77efd3be7cd582196ab99892a272d98292de463f03f945a8ac6592a5b6e"
+      "source_updated_at": "2026-12-09T10:59:44.000Z",
+      "source_row_fingerprint": "a33b7bd60ab39bc1d7374622d862c4fdef7d5c2856e77ca219d2e6feeae00d5d"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -71,8 +71,8 @@
       "flavour": "cherry fizz",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:39.000Z",
-      "source_row_fingerprint": "a604f166bed7d3d9eaebf50b2b199e3f0efe4d120655b58b5477bd7c8e70a89c"
+      "source_updated_at": "2026-12-09T10:59:42.000Z",
+      "source_row_fingerprint": "6d12d2365c9fec4a87391c4877e790f8256cf7345487f53a690718d428ae90e0"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -103,8 +103,8 @@
       "flavour": "peach sweets",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:39.000Z",
-      "source_row_fingerprint": "6c3580b77ea6e7b75a230ec02749954211225474fdc6a64b424cd9002343dcc3"
+      "source_updated_at": "2026-12-09T10:59:42.000Z",
+      "source_row_fingerprint": "ce2845e06afd9599e151aa18ced18f5992184236e2ebfe2635730b6433eb7107"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -135,8 +135,8 @@
       "flavour": "rainbow candy",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:39.000Z",
-      "source_row_fingerprint": "06ca3132664114383968eee3b80f74375dcb26bbe0f7a6660250503646e7f47b"
+      "source_updated_at": "2026-12-09T10:59:42.000Z",
+      "source_row_fingerprint": "4d665a68ab5d5d5e1a105ff4c04e5e4367236a9343d81bde17e98864982c0164"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -167,8 +167,8 @@
       "flavour": "cherry and apple",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:41.000Z",
-      "source_row_fingerprint": "0e3bd2d97e2851519f403a9bd1ddfaf11a2fe8f625ec5aa2000d1f51ab4edaa7"
+      "source_updated_at": "2026-12-09T10:59:44.000Z",
+      "source_row_fingerprint": "b438dd631e9f6d05021dd644c66d12b154166a0a63271d8f0c78564b5c5710ac"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -199,8 +199,8 @@
       "flavour": "unflavoured",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:41.000Z",
-      "source_row_fingerprint": "136bc5cac2baf1eed5824a1f5f95ad1598336346dd8a5e0657c8de676d45cca7"
+      "source_updated_at": "2026-12-09T10:59:44.000Z",
+      "source_row_fingerprint": "454d91304dd7c4a21636e97eb0b1db6187a669536694e117f3aa6833c31cedc5"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -231,8 +231,8 @@
       "flavour": "blue raspberry",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:40.000Z",
-      "source_row_fingerprint": "a94917123e0389adeaef7b76899304f1361b138318cd22ca2b94a95b45769b66"
+      "source_updated_at": "2026-12-09T10:59:43.000Z",
+      "source_row_fingerprint": "73a87cd591b7d0ad72331e53d997695599e1cc86aa34b70f76979b41545b89da"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -263,8 +263,8 @@
       "flavour": "chocolate creme",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "4e41821b612e7832c868963a078d11850772c2dfc8d7bc32eb82cfc6e7d0bfe2"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "594f32a7a67aabfdf4519f4ba3cbe024a558313e9dd5e988f1a8f004333c718f"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -295,8 +295,8 @@
       "flavour": "cereal milk",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "58d7d870a5ea60c69880d453bb8249cb5558305e8957d01df04bf45528a646c3"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "7235dfe3d07ecdb83275b2d0d9e69b6d4978619cd2e98afe3ea7223a005e6ec2"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -327,8 +327,8 @@
       "flavour": "cookie dough",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "ed12ce2511a9062ebebc41c933de50474e27f26d276e64e9f6a568d63b8b3b4a"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "ca7bb32f1bafe3964652434f2d2355da1327da1ff911ecf3707a0ed2220c9e82"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -359,8 +359,8 @@
       "flavour": "tiramisu",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "24d17e9ebe16a5083fd145c8e6b5def627ceb5e24672bff98737dc2dd914b88d"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "807704c1acf11cdc18929bb5c15f0dd6bd8be910f7fb77f7330935cc23a61d04"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -391,8 +391,8 @@
       "flavour": "orange juice",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "e15c15861a38b88f6b76037143dbfdc15a2265ac054ed09685910a09dfee6857"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "62495ee0359d75c196d764ec85f920aeaf138f6d896be6ac04effaeda44c7cf1"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -423,8 +423,8 @@
       "flavour": "blue raspberry smoothie",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "c0e019aa13ed2be36339feb674ca4fe3cbc3a08965ec421d2f6056e51929cd4f"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "d7ab8b641ad856b4e1d20b4f95c0fbbe3a0dcebb573e1cd05066408bf5cb1206"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -455,8 +455,8 @@
       "flavour": "pineapple juice",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "98b6a2f800386dd63398814f35f3e4f0e20427bab0772d559386567a8ebb4b74"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "d9abc5c23317b05e902c55fbba0cf6776262eb290ae9f14c81dfb55f2c2f4335"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -487,8 +487,8 @@
       "flavour": "strawberry and banana",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "f499545b0170ac9f203d859a3da6810cb436011ee466d0ecad75d8b3dc746367"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "2f726505df8926696d356126747dc47ab38d5d43030187a7126bfce381549412"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -519,8 +519,8 @@
       "flavour": "karak chai",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "b1f35a36a3074addcc74627b5d439713dbbc5fd8f9cbe449003850a322ad1240"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "bd5662c3ad878456d39813658cccf9c068f2171310f62759511b0166183c92aa"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -551,8 +551,8 @@
       "flavour": "white chocolate bellissimo",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "32789ffa0b633776f0035635bd1e9045ea0bbb125130ef1c2e4f4687d8201666"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "1246d7d5781eff7d4150035265a004d6d34c0ddfb09ff3ddba8e5f9027c764a0"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -583,8 +583,8 @@
       "flavour": "coconut cream",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "3334e793004013b9bd09c055ef96106cd7a41864e36533b87d9ae1e51a508774"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "ec26c2b531405e698a98e50b0735760e85139e0c555948f3e75b5b00602d7eb9"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -615,8 +615,8 @@
       "flavour": "chocolate orange",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "94518f0da5ffc39024f0a0b4e0ef9330592b74ff1eb5836a7b95fe7f97efe13f"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "4f94019bb9d9c79620ce41fe9e820db15b79a743f9da69bba3485986fdcf7869"
     },
     {
       "retailer_name": "Precision Performance Labs",
@@ -647,14 +647,40 @@
       "flavour": "pear drops",
       "product_format": "powder",
       "pack_count": "",
-      "source_updated_at": "2026-12-09T10:16:44.000Z",
-      "source_row_fingerprint": "df5b4a003bd5138a19713ab84e8660e83df0b7959458d112c2616fe1a103afb6"
+      "source_updated_at": "2026-12-09T10:59:46.000Z",
+      "source_row_fingerprint": "a1412eedcb869bca6c42290e8ef1343acbdd6b4c0c4d4baa03e604d18335ea30"
     }
   ],
-  "local_simulation": {
-    "production_executable": false,
-    "approved_rows": 20,
-    "blocked_rows": 0,
-    "retailer_identity": "TEST_ONLY_NOT_PRODUCTION"
-  }
+  "production_readonly_validation": {
+    "passed": 20,
+    "failed": 0,
+    "retailer_id": 17,
+    "offer_approvals_created": 0
+  },
+  "reviewed_packages": [
+    {
+      "path": "config/retailers/pplabs-pilot-paid-v2.json",
+      "sha256": "03d48d3db7313eae87c742426454ee197c53a0c654d380fefd0b8603165d56ec",
+      "profile": "pilot-paid-16",
+      "rows": 16,
+      "shipping_cost": "2.49",
+      "csv_path": "tmp/retailer-feeds/pplabs/pilot-paid-16.csv",
+      "csv_sha256": "25919a7cdf0878ac1bcdf5759092eb7ef8a4ada32d1af55bab5ae7b9c335e823",
+      "artifact_path": "tmp/retailer-feeds/pplabs/pilot-paid-16-dry-run.json",
+      "artifact_sha256": "8cbee6c6502ea073fbbb8625d9a72c1350f1deb61ab52389d0819f292050f11b",
+      "owner_gate": "Reviewed manifest is not owner approved"
+    },
+    {
+      "path": "config/retailers/pplabs-pilot-free-v2.json",
+      "sha256": "06baf290b50e002af4a42e165b6b5e977412d5ca59ce82e2444b53380508156b",
+      "profile": "pilot-free-4",
+      "rows": 4,
+      "shipping_cost": "0.00",
+      "csv_path": "tmp/retailer-feeds/pplabs/pilot-free-4.csv",
+      "csv_sha256": "694e2dbc04f53e8e97e79854b3f73a8c808d1f2d0dad5fe4cb6326fdc72fcb6c",
+      "artifact_path": "tmp/retailer-feeds/pplabs/pilot-free-4-dry-run.json",
+      "artifact_sha256": "9e48610e21914ab680003dff484ace70fec1f635e6c6d901eecda172fbd74042",
+      "owner_gate": "Reviewed manifest is not owner approved"
+    }
+  ]
 }

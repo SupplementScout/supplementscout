@@ -1,12 +1,102 @@
 # Precision Performance Labs: configuration and controlled pilot
 
-Status: **PREPARED — PRODUCTION APPROVAL PENDING**. Starting main:
+Status: **IDENTITY LIVE VERIFIED — PILOT STAGING QUALIFICATION BLOCKED**.
+Starting main:
 `35f7df4fec4ff596e9b4d03a980f625eec92a424`. The owner authorised preparation,
 full matching, tests and one focused PR on 9 December 2026, then required a
-configuration-first audit of every Shopify integration. No production mutation,
-workflow dispatch, deployment, automatic publication or scheduling activation
-is part of this preparation. Existing reliability recovery and SEO priorities
-remain unchanged.
+configuration-first audit of every Shopify integration. A later explicit owner
+approval authorised only production retailer identity registration. That step
+is complete; do not repeat it. Pilot offer approval/publication, staged fixture
+changes, merge, deployment and scheduling remain gated. Existing reliability
+recovery and SEO priorities remain unchanged.
+
+## Identity registration outcome and current next boundary
+
+The unchanged approved plan `f945526cbee57461db5ef44e28ac5546` was revalidated
+before its 12:36:25 UTC expiry, with the same source hash, deployed function
+digests and exact zero-name/slug/origin-match state. Existing role-separated
+approval and apply created retailer **17**, Precision Performance Labs, at
+10:51 UTC. No plan regeneration or renewed approval was needed.
+
+The guarded receipt reports retailers **14 -> 15**, products **1494 -> 1494**,
+variants **4228 -> 4228**, mappings/offers **4665 -> 4665** and history
+**72276 -> 72276**. A fresh read-only connection confirmed the exact new row,
+one identity match and unchanged digests for every existing retailer and all
+five other tables. Exact consumed-approval replay was rejected; the original
+absence validator now rejects slug/name/origin counts of one. Another fresh
+read confirms no additional business writes. Approval-ledger creation and
+consumption are the existing required control writes, not offer approval.
+
+Fresh source capture at **10:59:41.327 UTC** retains semantic fingerprint
+`44eb42684624160e12181037b807765bccfd45dfd8b974181cb3c6bef163dfa4`.
+All **321/321** frozen candidates, including **20/20** original pilot variants,
+pass current identity guards, the existing planner and the installed production
+read-only reviewed-plan validator against actual retailer 17. Prices are
+unchanged. This validation creates no approval or offer.
+
+The exact pending pilot now uses the existing V2 executor with two input
+manifests: `pplabs-pilot-paid-v2.json` (16 rows at GBP 2.49 shipping) and
+`pplabs-pilot-free-v2.json` (four rows at GBP 0 shipping). V2 binds one shipping
+cost at the manifest retailer level, so splitting data is necessary; changing
+the shared validator or delivery policy is unnecessary. Every row passes the
+existing `validatePlan` contract. Both loaders intentionally reject
+`PENDING_OWNER_APPROVAL`; no owner decision has been manufactured. Canonical
+CSVs/dry-run artifacts are retained at their checksummed existing
+`tmp/retailer-feeds/pplabs/` paths, outside Git. The proposal is bound to 17,
+not an assumed future ID.
+
+The remaining **301** candidates also pass production read-only SQL validation:
+**240 in stock / 61 out of stock**, zero new canonical products or variants.
+The private, checksummed expansion proposal groups them into **17 batches of at
+most 20**, partitioned by stock and shipping tier. Expansion follows successful
+pilot postflight/idempotency and separate owner approvals, using the same
+reviewed packages and eventual single approved refresh manifest.
+
+Current execution receipts and artifact hashes:
+`docs/rollouts/pplabs-identity-registration-2026-12-09.json`. The earlier
+preparation evidence below is historical and is not a claim that registration
+is still outstanding.
+
+## Staging and database verification
+
+The access blocker is resolved without creating credentials or changing ACLs.
+The existing root `.env.staging.validator.local`, approver and executor files
+pass the current credential parser; supported
+`SUPPLEMENTSCOUT_REVIEWED_STAGING_*_CREDENTIAL_FILE` overrides select them.
+Verified TLS and the exact staging validator login/role attest READ ONLY.
+Direct table access is correctly denied, so qualification uses the existing
+`read_reviewed_catalogue_import_state` bounded RPC. One existing staged mapping
+was read successfully; it was not modified.
+
+This exposed a separate qualification boundary. Staging has V3 validation and
+approval/apply functions but lacks the V2 reviewed read-validator/approval
+interfaces used by the prepared production packages. Its bounded catalogue
+matches only five of these 20 source variants (Per4m Sherbet and Applied
+Creatine); fifteen need staged identity/fixture qualification. Production IDs
+1168, 1170 and 1176 currently denote unrelated staged products, so copying or
+forcing production IDs would be unsafe. No existing staged row, schema,
+credential or permission was changed. Do not install a production-only migration
+unchanged or silently replace a staging requirement with production reads.
+
+The already installed Docker engine and existing PostgreSQL 17 image were
+started. The existing atomic import, retailer identity bootstrap, reviewed
+bounded-state and URL-identity integration suites now pass **5/5, zero skips**.
+They exercise real SQL approval, atomic execution, rollback fault injection,
+consumed/expired approvals, replay and migration rollback under separated roles.
+Production credentials were removed from the test environment. Disposable test
+containers were stopped by the existing harness. No dependencies or
+infrastructure were provisioned. This completes isolated mechanism verification,
+not a live staged PPLabs pilot execution.
+
+**Next approval boundary:** a controlled staging qualification scope for the same
+frozen 20 source identities, using existing supported staged interfaces and
+independently matched stage IDs/fixtures, with zero production offer writes and
+no modification of unrelated staged rows. The six unmatched source families
+and exact 15 source variant IDs are retained in the staging qualification
+receipt. Owner identity/fixture and any schema-selection decisions must follow
+the existing guarded paths; this task does not authorise them automatically.
+Only after that qualification may the two exact pilot packages be promoted
+through owner review for publication. No stage/approval guard is bypassed.
 
 ## Configuration-first architecture audit
 
@@ -127,14 +217,16 @@ offers. Production-publishable/approved offers remain **zero**.
 variants across eight existing canonical families**: one Naughty Boy Menace,
 six flavoured creatines and thirteen protein variants. It includes multi-flavour
 families, both shipping tiers, direct/tracked URLs, source capture/fingerprint
-and canonical IDs. It explicitly forbids execution and has no retailer ID.
+and canonical IDs. It now explicitly forbids execution pending staging/owner
+approval and is bound to actual production retailer **17**.
 
 The initial proposal excludes new canonical products, new canonical variants,
 default/count ambiguities and every held row. Existing importer dry-run over
 these 20 gives 20 planned / zero blocked, with only mapping/offer/initial history
-creates. This uses a clearly synthetic, local-only retailer identity because
-production PPLabs does not yet exist. The resulting artifact cannot be reused
-for production. A simulated typed after-state returns **20 mapping/offer/history
+creates. The initial preparation used a clearly synthetic, local-only retailer
+identity because PPLabs did not then exist. That historical artifact cannot be
+reused for production and has been superseded by the current real-ID packages.
+A simulated typed after-state returns **20 mapping/offer/history
 no-ops**, zero blockers and zero database writes on repeat. This proves planner
 replay, not database atomicity or live idempotency.
 
@@ -142,12 +234,13 @@ Independent GET-only readback of eight direct Shopify `.js` endpoints at
 **2026-12-09T10:30:31.962Z** confirms **20/20** product relationships, variant
 labels, prices and stock states. No GTIN or nutrition enrichment was performed.
 
-## Guarded activation operations, prepared but not executed
+## Guarded activation operations
 
-1. Obtain explicit owner approval for identity-only registration of
+1. **COMPLETED — do not repeat.** The owner approved identity-only registration of
    `Precision Performance Labs`, slug `precision-performance-labs`, origin
    `https://www.precisionperformancelabs.co.uk`. Expected delta is one retailer
-   and zero products, variants, mappings, offers or history. Bind a fresh source
+   and zero products, variants, mappings, offers or history. The registered ID
+   is **17**. The completed operation bound the source
    artifact hash, authorization correlation ID, expiry and production identity
    using `buildRetailerIdentityBootstrapPlan`.
    The exact prepared plan is
@@ -156,20 +249,21 @@ labels, prices and stock states. No GTIN or nutrition enrichment was performed.
    it in a READ ONLY transaction at 10:36:25 UTC, proving zero slug/name/origin
    matches and the identity-only delta. It expires at 12:36:25 UTC; regenerate
    and revalidate if expired. Its authorization UUID is a correlation binding,
-   not an owner approval, and no approval receipt has been created.
-2. Use existing role-separated functions:
+   not itself an owner approval. The later explicit owner approval created and
+   consumed receipt `3831bf60-42be-4117-9055-e3268d4f6972` exactly once.
+2. **COMPLETED.** Existing role-separated functions were used:
    `validate_retailer_identity_bootstrap_plan(jsonb,text,uuid,timestamptz)` under
    the validator; after owner approval,
    `approve_retailer_identity_bootstrap(jsonb,text,uuid,timestamptz)` under the
    approver and `apply_approved_retailer_identity_bootstrap(uuid,text,text,text,uuid,text,text,text)`
-   under the executor. Re-read the returned real retailer ID and exact delta.
-   Never allocate or guess the production ID during preparation.
-3. Re-capture/revalidate this exact pilot, bind the real ID and current before
-   state, and seal the existing Reviewed Catalogue V2 package for
+   under the executor. Independent real-ID/delta readback and idempotency pass.
+3. **PREPARED, NOT APPROVED.** Fresh source/current before-state is bound to the
+   real ID in two existing Reviewed Catalogue V2 packages for
    `map_existing_variant` only. V2 already supports separate affiliate URLs and
    these existing explicit variants. Do not add V3 evidence mechanisms or new
    canonical facts just for onboarding. Obtain the required exact package owner
-   review; do not turn this proposal into `OWNER_APPROVED` automatically.
+   review after staging qualification; do not turn this proposal into
+   `OWNER_APPROVED` automatically.
 4. Use `scripts/import-products.js --mode=feed --dry-run` with its existing
    `--target`, `--csv`, `--reviewed-manifest`, `--reviewed-manifest-sha256` and
    `--reviewed-profile` bindings. Use existing
@@ -193,18 +287,17 @@ labels, prices and stock states. No GTIN or nutrition enrichment was performed.
 Project Guardian passed before and after preparation. Quick/full gates and 44
 focused tests pass, including TypeScript, ESLint (five existing warnings), sealed
 test inventory, baseline migration validation and the isolated production build.
-Exact test totals are recorded in the companion evidence. Two existing
-PostgreSQL static checks pass; two database integration checks skip because the
-Docker daemon is unavailable. No isolated atomicity/rollback result is claimed.
+Exact test totals are recorded in the companion evidence. The initial two
+database integration skips are historical; current isolated PostgreSQL
+verification passes five tests without skips, as recorded above.
 
-The standard protected staging validator credential is absent. Production
-validator preflight used verified TLS, the existing protected login/role and a
-READ ONLY transaction; all six identity-bootstrap/V3 validation/approval/apply
-functions are installed. No approval or apply function was called. Function
-digests and artifact hashes are in
+The initial preparation used only READ ONLY production validation; its missing
+staging credential/default-path and Docker skips have been superseded by the
+current access resolution and five passing database tests above. The historical
+preparation function digests and artifact hashes are in
 `docs/rollouts/pplabs-onboarding-preparation-2026-12-09.json`.
 
-Production registration approval, staging/atomicity verification, real-ID-bound
-pilot validation/publication, live postflight/idempotency, purchase attribution
-and scheduling evidence remain outstanding. No unrelated retailer reliability
-status is changed or represented as recovered.
+Identity registration and isolated atomicity/rollback verification are complete.
+Live staging qualification, pilot approval/publication, live offer postflight/
+idempotency, purchase attribution and scheduling evidence remain outstanding.
+No unrelated retailer reliability status is changed or represented as recovered.

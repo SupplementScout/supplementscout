@@ -1,12 +1,19 @@
 # SupplementScout Operating Plan
 
-**9 December 2026 PPLabs owner-authorised preparation — approval pending:**
-Configuration-first Shopify audit, complete catalogue matching and a 20-variant
-existing-canonical pilot are prepared through existing mechanisms. This is a
-bounded commercial onboarding preparation, not RA consolidation or reliability
-recovery. No production registration/publication, workflow dispatch, deployment
-or scheduling activation is authorised by the preparation artifact. Existing
-SEO priorities, retailer recovery, Phase A/B and approval controls are unchanged.
+**9 December 2026 PPLabs identity registration — LIVE VERIFIED, pilot held:**
+The owner's exact identity-only approval was executed through existing separated
+approver/executor RPCs while plan `f945526cbee57461db5ef44e28ac5546` was valid.
+Production retailer `17` is independently verified: retailers +1, the other five
+business-table deltas zero, all existing retailer/catalogue/offer/history digests
+unchanged, consumed-approval replay and duplicate identity rejected. All 321
+frozen candidates pass fresh production read-only SQL validation; the original
+20 are bound to retailer 17 in two pending V2 shipping-tier packages. Existing
+PostgreSQL atomicity/rollback suites pass 5/5 without skips. Staging access is
+resolved through existing credential files and bounded reads, but its V2
+interface and catalogue differ; only 5/20 match the bounded staged inventory.
+Staging qualification, pilot publication and scheduling remain gated. No offer,
+staging, migration, deployment, merge or workflow-dispatch write occurred.
+Existing SEO priorities, retailer recovery, Phase A/B and controls are unchanged.
 See [PPLabs preparation](retailer-automation/PPLABS-ONBOARDING-2026-12-09.md).
 
 **9 December 2026 Sprint11 — production verified; minimal closeout:**
