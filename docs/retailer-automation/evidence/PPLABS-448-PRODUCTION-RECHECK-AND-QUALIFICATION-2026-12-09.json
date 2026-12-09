@@ -96,7 +96,99 @@
     "published_variant_coverage_pct": 16.69,
     "unpublished_variants": 2236,
     "matched_previous_offer_commercial_facts": 448,
-    "confirmed_drift": []
+    "confirmed_drift": [],
+    "supplementary_hydration_storefront_gtin_discrepancies": {
+      "retailer_id": 17,
+      "status": "SUPPLEMENTARY_STOREFRONT_GTIN_CONFLICT",
+      "price_stock_changes": 0,
+      "note": "Variant IDs and source flavour options have no commercial drift. The observed auxiliary storefront barcode is not stored on these published mappings. Check exact package labels before using this barcode for matching or proposing a correction.",
+      "evidence": [
+        "https://www.precisionperformancelabs.co.uk/products/naughty-boy-hydration-255g.js",
+        "https://naughtyboylifestyle.com/products/naughty-boy-hydration.js"
+      ],
+      "affected_offers": [
+        {
+          "offer_id": "5146",
+          "source_variant_id": "60738309587278",
+          "source_sku": "NAU214",
+          "source_flavour": "Summer Fruits",
+          "canon_variant_id": "4437",
+          "storefront_barcode": "734071264299",
+          "manufacturer_flavour_for_barcode": "Fizzy Peach Sweets",
+          "published_external_gtin": null
+        },
+        {
+          "offer_id": "5147",
+          "source_variant_id": "60738309620046",
+          "source_sku": "NAU207",
+          "source_flavour": "Strawberry Kiwi",
+          "canon_variant_id": "4476",
+          "storefront_barcode": "640516989842",
+          "manufacturer_flavour_for_barcode": "Cherry Mango",
+          "published_external_gtin": null
+        },
+        {
+          "offer_id": "5150",
+          "source_variant_id": "60738309783886",
+          "source_sku": "NAU213",
+          "source_flavour": "Blueberry Pineapple",
+          "canon_variant_id": "4475",
+          "storefront_barcode": "703818981850",
+          "manufacturer_flavour_for_barcode": "Summer Fruits",
+          "published_external_gtin": null
+        },
+        {
+          "offer_id": "5152",
+          "source_variant_id": "60738309849422",
+          "source_sku": "NAU211",
+          "source_flavour": "Candy Bubblegum",
+          "canon_variant_id": "4471",
+          "storefront_barcode": "640516989835",
+          "manufacturer_flavour_for_barcode": "Pink Lemonade",
+          "published_external_gtin": null
+        },
+        {
+          "offer_id": "5153",
+          "source_variant_id": "60738309882190",
+          "source_sku": "NAU212",
+          "source_flavour": "Pink Lemonade",
+          "canon_variant_id": "4469",
+          "storefront_barcode": "703818981874",
+          "manufacturer_flavour_for_barcode": "Blueberry Pineapple",
+          "published_external_gtin": null
+        },
+        {
+          "offer_id": "5154",
+          "source_variant_id": "60738309914958",
+          "source_sku": "NAU209",
+          "source_flavour": "Strawberry Mango",
+          "canon_variant_id": "4472",
+          "storefront_barcode": "703818981751",
+          "manufacturer_flavour_for_barcode": "Ultra Energy",
+          "published_external_gtin": null
+        },
+        {
+          "offer_id": "5155",
+          "source_variant_id": "60738309947726",
+          "source_sku": "NAU216",
+          "source_flavour": "Pick N Mix",
+          "canon_variant_id": "4477",
+          "storefront_barcode": "734071264305",
+          "manufacturer_flavour_for_barcode": "Mafiosa Twist",
+          "published_external_gtin": null
+        },
+        {
+          "offer_id": "5156",
+          "source_variant_id": "60738309980494",
+          "source_sku": "NAU208",
+          "source_flavour": "Cherry Mango",
+          "canon_variant_id": "4470",
+          "storefront_barcode": "703818981768",
+          "manufacturer_flavour_for_barcode": "Strawberry Mango",
+          "published_external_gtin": null
+        }
+      ]
+    }
   },
   "previous_identity_approvals": {
     "bound_six_cereal_anchors_and_51": {
