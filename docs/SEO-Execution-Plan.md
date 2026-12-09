@@ -1,5 +1,107 @@
 # SupplementScout SEO Execution Plan
 
+**9 December 2026 Sprint11 — owner-approved completion in progress:**
+The unchanged six-fact artifact was privately archived/read back, stored and
+approved as3859–3864 through the authenticated existing review endpoint, then
+guardedly applied only to1798/3608 on8December21:05:38.452UTC. Independent
+production readback and stale-plan rejection pass; no legacy nutrient/flag or
+product changes. Resume readback9December08:17:04.495UTC confirms all6 facts
+and4 qualifying offers. One dated four-pack guide and the permanent strategy
+below are the sole implementation. Route is launch_approved; no live claim/T0
+until verified release. SEO20/SEO21–35, Experiment01,16 prior guides, migration276,
+Sprint08/09/10 T0s and all protected systems stay unchanged. Owner authorises
+standard gates/one PR/squash/automatic Production and minimal closeout; no
+paid credits, extra enrichment, retailer refresh, Google submission or outreach.
+
+## Permanent Data-Led Growth editorial strategy
+
+**Binding owner decision, 8 December 2026; canonical strategy for all future SEO,
+content, Digital PR and supplement-market research.** The Operating Plan remains
+the overall project authority. This section owns the editorial policy; AGENTS.md
+links here rather than duplicating it. Use the existing Sprint06 backlog for topic
+selection, the lifecycle registry for routes and the existing nutrition/source/
+approval and research-method contracts for evidence. No second backlog or CMS.
+
+SupplementScout must become a trusted source of original supplement market data,
+not another website publishing generic supplement content. Its ambition is to be
+referenced by journalists, publishers, researchers, consumers and AI search engines
+discussing UK supplements, prices and purchasing decisions. Become the source of
+original data that other websites cite, rather than repeating existing information.
+
+Five permanent principles govern commissioning and publication:
+
+1. **Data first.** Establish reliable, verified evidence before writing. Retain
+   exact identities, sources, observation dates, reproducible methods and honest
+   limits. Clearly distinguish approved facts, manufacturer declarations, observed
+   prices, editorial judgements and hypotheses. AI supports analysis and editing;
+   it never substitutes for evidence or laboratory verification.
+2. **Keyword demand first.** Check real demand, intent, organic competition and
+   existing content before selecting a topic. Reuse completed research unless new
+   evidence warrants revisiting it. Do not invent volumes/difficulty, add overlapping
+   ranges or publish to increase article counts. Original Digital PR research may
+   instead justify demand through evidenced media or user interest; record that
+   rationale without fabricating keyword volume.
+3. **Original research.** Prefer SupplementScout's own exact-product/variant
+   analyses: delivered prices, preserved history, approved nutrients, serving/kg/
+   ingredient-unit costs, retailer coverage and dated market observations. Publish
+   useful findings that cannot be reproduced responsibly by generating generic
+   prose without the underlying data. Do not copy competitor content or structures.
+4. **Customer first.** Every paragraph must answer a concrete question, explain a
+   meaningful uncertainty or help a purchase decision. Separate upfront whole-pack
+   cash from consumption cost, price gaps from realised savings, and declared
+   compound mass from actual ingredient equivalents. No unsupported health claims,
+   market-wide generalisations or unverified retailer-independence claims.
+5. **Commercial value.** State the plausible business purpose: qualified organic
+   traffic, exact-product visits, retailer outbound clicks, potential affiliate
+   revenue, natural backlinks, editorial/AI citations or domain credibility. Selection
+   must remain fair to brands/retailers and independent of commission rates. Keep
+   existing affiliate disclosure. An outbound click is not confirmed revenue.
+
+Use this proportionate process within existing mechanisms:
+**Keyword demand → Search intent → Organic competition → Existing-content check →
+Original-data availability → Data verification → Customer value → Commercial value →
+Editorial production → Quality assurance → Publication → Measurement.**
+Completed checks are reused, not converted into repeated broad audits or bureaucracy.
+One active implementation, existing owner approvals and guarded writes still apply.
+
+Assess usefulness to journalists, editors, specialist publishers, buying-guide
+authors, trainers, consumer organisations and AI search engines. Prefer original
+statistics with clear tables, dated observations, verifiable sources, stable
+canonical URLs, explicit methodology and sample limits. Do not buy backlinks,
+exchange products for links, fabricate findings or present a selective sample as
+the full market. Research findings do not authorise sending outreach.
+
+Future research may examine delivered price gaps, protein-unit value, pack-size
+economics, creatine formats, delivery thresholds, real promotional value or dated
+monthly/quarterly price changes. These are directions, not a new backlog or standing
+permission to commission articles. Every topic still passes existing selection,
+evidence/readiness and publication controls. Sprint11 is the first concrete example:
+two exact gummies/two powders, six explicitly reviewed facts, a reproducible named-
+monohydrate denominator and a dated same-brand result with selective-sample limits.
+
+After actual publication record its own UTC T0 and complete7/28-day reporting windows.
+Use settled final UK GSC impressions/clicks/CTR/position, existing organic sessions,
+product visits, retailer events and confirmed commissions. Record natural backlinks,
+editorial and AI citations only with observable sources and dates; otherwise report
+NOT MEASURED. Reconcile Pacific GSC days with the analytics reporting timezone.
+No new dashboard/tracker/scheduler, paid query or automatic submission is implied.
+Indexing, article/PR counts and passed tests are not business-growth results.
+
+**8 December 2026 Sprint11 — exact gummy evidence prepared; publication HOLD:**
+Existing Sprint06 backlog topic16 remains HOLD. All16 named exact variants in
+8 gummy families were checked against current catalogue/mapped offers;2 qualify
+at20:28:40.455UTC. Official exact-flavour pack images support6 pending weight,
+serving-count and declared-monohydrate candidates for1798/3608. Two older Applied
+product-level approvals remain distinct from exact-variant approval. Two approved
+powder source sets are reused. One sealed local review package and British-English
+manuscript are prepared through existing nutrition contracts; private archive URIs
+are planned only, and no candidate store/review/plan/apply occurred. No route,
+lifecycle, hub, sitemap, app code, PR or deployment change. No new T0; Sprint08/09/10
+windows, all16 live guides, SEO20/SEO21–35, Experiment01, migration276 and protected
+systems remain unchanged. Paid credits0; production writes0. One owner decision
+on the concrete six-fact package is required before controlled nutrition execution.
+Evidence: [Sprint11 preparation](research/creatine-gummies-vs-powder-sprint11-2026-12-08.md).
+
 **8 December 2026 Sprint10 — two existing product pages LIVE VERIFIED:**
 Owner-approved descriptions and Product summaries change only canonical
 Opti-Men342 and GoldStandardPre-Workout17 through existing exact-identity

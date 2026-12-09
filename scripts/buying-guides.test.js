@@ -80,7 +80,7 @@ test("Sprint 06 pages render historical prices, exact variant links and accessib
       assert.match(html, /tabindex="0"/);
     } else {
       const guideHrefs = [...html.matchAll(/href="(\/guides\/[^"?]+)"/g)].map(match => match[1]);
-      assert.equal(guideHrefs.length, 16);
+      assert.equal(guideHrefs.length, 17);
       assert.deepEqual(guideHrefs.sort(), fs.readdirSync(path.join(root,"app/guides")).filter(s => fs.existsSync(path.join(root,"app/guides",s,"page.tsx"))).map(slug => `/guides/${slug}`).sort());
     }
   }
@@ -166,12 +166,67 @@ test("Sprint 07 verified release is indexable once in sitemap, with base canonic
   const emitted = await sitemap.default();
   const urls = emitted.map(entry => entry.url);
   assert.equal(urls.filter(url => url === "https://www.supplementscout.co.uk" + route).length, 1);
-  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 17);
+  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 18);
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(sitemapReads, 1, "only the existing empty product-sitemap read is needed");
 });
 
 const now = new Date("2026-11-17T12:00:00Z");
+
+const gummyFile = "app/guides/creatine-gummies-vs-powder-cost/page.tsx";
+const gummySnapshot = require("../app/lib/research/creatine-gummies-powder-2026-12-09.json");
+test("Sprint11 retained observations bind two approved exact gummies and two powders to fresh delivered offers", () => {
+  assert.deepEqual(gummySnapshot.rows.map(r => [r.productId,r.variantId,r.weightG,r.servingCount,r.declaredMonohydrateG]), [[506,1798,400,20,3],[1186,3608,450,30,3],[742,799,250,50,5],[793,2919,1000,200,5]]);
+  assert.deepEqual(gummySnapshot.rows.slice(0,2).flatMap(r => r.approvedCandidateIds), ["3859","3860","3861","3862","3863","3864"]);
+  for (const row of gummySnapshot.rows) {
+    assert.equal(row.nutritionStatus,"approved"); assert.equal(row.ingredientForm,"creatine_monohydrate");
+    assert.equal(row.packCount,1); assert.ok(row.mappingId && row.offerId && row.retailerId);
+    assert.equal(row.deliveredPence,row.productPence+row.shippingPence);
+    assert.ok(Number.isInteger(row.shippingPence) && row.shippingPence>=0);
+    const age=Date.parse(gummySnapshot.retrievedAt)-Date.parse(row.checkedAt);
+    assert.ok(age>=0 && age<=86400000);
+  }
+  assert.equal(gummySnapshot.sources[0].sha256,"f0ec3fe486c33fc6c56ed393faa54d94c4279f3e0ed6b5a331c4ad15853d6ef0");
+  assert.equal(gummySnapshot.sources[0].contextCapturedAt,"2026-08-11T15:47:33.652Z");
+  assert.equal(gummySnapshot.sources[1].sha256,"4ae37e5e93055a5ec0cd7557a95ff33ce4c4b70b8f6915921a226ee38000eba8");
+  const costs=gummySnapshot.rows.map(r=>r.deliveredPence/(r.servingCount*r.declaredMonohydrateG)*5/100);
+  assert.deepEqual(costs.map(n=>n.toFixed(2)),["1.98","1.78","0.28","0.14"]);
+  assert.equal((costs[0]/costs[2]).toFixed(1),"7.1");
+  assert.notEqual(Number((1.98/0.28).toFixed(3)),Number((costs[0]/costs[2]).toFixed(3)),"ratio must use unrounded costs");
+  assert.deepEqual(gummySnapshot.rows.map(r=>Math.ceil(30/r.servingCount)*r.deliveredPence),[4742,3198,1395,2798]);
+  assert.deepEqual(gummySnapshot.rows.map(r=>Math.ceil(30/r.servingCount)*r.servingCount-30),[10,0,20,170]);
+});
+
+test("Sprint11 guide preserves historical/form/serving limits, exact links and indexability without runtime reads", async () => {
+  const page=load(gummyFile), route="/guides/creatine-gummies-vs-powder-cost", metadata=await page.generateMetadata();
+  assert.equal(metadata.title,"Creatine Gummies vs Powder: UK Prices and Cost Compared");
+  assert.equal(metadata.alternates.canonical,route); assert.deepEqual(metadata.robots,{index:true,follow:true});
+  for (const params of [{utm_source:"qa"},{variant:"1798"},{sort:"price",page:"2"}]) {
+    const query=await page.generateMetadata({searchParams:Promise.resolve(params)});
+    assert.deepEqual(query.robots,{index:false,follow:true}); assert.equal(query.alternates.canonical,route);
+  }
+  const html=renderToStaticMarkup(React.createElement(page.default));
+  assert.equal((html.match(/<h1\b/g)||[]).length,1); assert.equal((html.match(/<caption\b/g)||[]).length,3);
+  assert.equal((html.match(/role="region"/g)||[]).length,3); assert.equal((html.match(/tabindex="0"/g)||[]).length,3);
+  for (const row of gummySnapshot.rows) assert.ok(html.includes(`/product/${row.slug}?variant=${row.variantId}`));
+  for (const phrase of ["Historical observations","9 December 2026","7.1","£1.98","£0.28","£35.57","£47.42","90g","150g","not a daily recommendation","August 2026","not an observed multi-pack basket","not representative","not evidence of actual shopper savings"]) assert.ok(html.includes(phrase),phrase);
+  for (const href of ["/creatine","/guides/creatine-pack-size-value","/how-we-compare","/data-freshness","/affiliate-disclosure"]) assert.ok(html.includes(`href="${href}"`));
+  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.deepEqual(schema['@graph'].map(n=>n['@type']),['WebPage','BreadcrumbList']);
+  assert.equal(schema['@graph'][0].url,'https://www.supplementscout.co.uk'+route);
+  assert.doesNotMatch(html,/supabase-storage:|source_archive_uri|reviewed_by|FAQPage|AggregateRating|href="(?:undefined|#)"/);
+  const source=fs.readFileSync(path.join(root,gummyFile),'utf8');
+  assert.doesNotMatch(source,/use client|fetch\(|supabase|createLifecycleDataLoader|getVerifiedCostPer5gCreatine|7\.1/);
+  const hub=renderToStaticMarkup(React.createElement(load('app/guides/page.tsx').default));
+  assert.equal((hub.match(/href="\/guides\/creatine-gummies-vs-powder-cost"/g)||[]).length,1);
+});
+
+test("Sprint11 same-brand result recalculates when the retained observations change", () => {
+  const changed={...gummySnapshot,rows:gummySnapshot.rows.map(row=>row.variantId===1798?{...row,productPence:1000,deliveredPence:1399}:row)};
+  const page=load(gummyFile,{"../../lib/research/creatine-gummies-powder-2026-12-09.json":changed});
+  const html=renderToStaticMarkup(React.createElement(page.default));
+  assert.match(html,/4\.2 times the cost/); assert.doesNotMatch(html,/7\.1 times the cost/);
+});
 const deliveryFile = "app/guides/supplement-prices-including-delivery/page.tsx";
 const proteinFile = "app/guides/cost-per-25g-protein/page.tsx";
 const researchFile = "app/guides/uk-supplement-price-check-2026-12/page.tsx";

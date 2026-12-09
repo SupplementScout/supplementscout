@@ -1,0 +1,146 @@
+{
+  "retrievedAt": "2026-12-09T08:17:04.495Z",
+  "nutritionAppliedAt": "2026-12-08T21:05:38.452Z",
+  "method": "Selected existing exact variants; in-stock exact-mapped offers <=24h at retrieval with known shipping; fixed dated observations, not live quotes.",
+  "rows": [
+    {
+      "productId": 506,
+      "variantId": 1798,
+      "slug": "creatine-gummies-400g-80-gummies--applied-nutrition",
+      "name": "Applied Nutrition gummies",
+      "flavour": "Blue Raspberry",
+      "weightG": 400,
+      "packCount": 1,
+      "format": "gummy",
+      "offerId": 1804,
+      "mappingId": 1990,
+      "retailerId": 3,
+      "retailer": "Whey Okay",
+      "productPence": 1972,
+      "shippingPence": 399,
+      "deliveredPence": 2371,
+      "checkedAt": "2026-12-08T13:16:41.638Z",
+      "sourceUrl": "https://wheyokay.com/creatine-gummies-400g-80-gummies--applied-nutrition-3952-p.asp",
+      "servingCount": 20,
+      "declaredMonohydrateG": 3,
+      "ingredientForm": "creatine_monohydrate",
+      "approvedCandidateIds": [
+        "3859",
+        "3860",
+        "3861"
+      ],
+      "nutritionStatus": "approved"
+    },
+    {
+      "productId": 1186,
+      "variantId": 3608,
+      "slug": "ehp-labs-oxyshred-creatine-gummies-450g",
+      "name": "EHP Labs OXYSHRED gummies",
+      "flavour": "Berry Bliss",
+      "weightG": 450,
+      "packCount": 1,
+      "format": "gummy",
+      "offerId": 4257,
+      "mappingId": 4444,
+      "retailerId": 15,
+      "retailer": "Gladiator Nutrition",
+      "productPence": 2499,
+      "shippingPence": 699,
+      "deliveredPence": 3198,
+      "checkedAt": "2026-12-08T20:31:58.510Z",
+      "sourceUrl": "https://gladiatornutrition.co.uk/products/ehp-oxyshred-creatine-gummies?variant=57767556350326&sca_ref=11968733.U3nlV04VwN4S",
+      "servingCount": 30,
+      "declaredMonohydrateG": 3,
+      "ingredientForm": "creatine_monohydrate",
+      "approvedCandidateIds": [
+        "3862",
+        "3863",
+        "3864"
+      ],
+      "nutritionStatus": "approved"
+    },
+    {
+      "productId": 742,
+      "variantId": 799,
+      "slug": "applied-nutrition-creatine-monohydrate-250g",
+      "name": "Applied Nutrition monohydrate powder",
+      "flavour": "Unflavoured",
+      "weightG": 250,
+      "packCount": 1,
+      "format": "powder",
+      "offerId": 4773,
+      "mappingId": 4960,
+      "retailerId": 12,
+      "retailer": "eBay UK",
+      "productPence": 1395,
+      "shippingPence": 0,
+      "deliveredPence": 1395,
+      "checkedAt": "2026-12-08T17:14:56.821Z",
+      "sourceUrl": "https://www.ebay.co.uk/itm/134322363904?var=434130464980&mkevt=1&mkcid=1&mkrid=710-53481-19255-0&campid=5339189922&customid=&toolid=10050&amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde%2BBcl7oCefz6uKJO0kJhvIede%2FmQZo16N9vswzRwWdMN%2BcWFp1MCXdBK4WiUssXtUxKppKwHd3IL2R4PhPMY0nf%2FeyDQKQhqpXG%2Ba3DbOBPGW21FV20Nr1MXMOoCUvW2molGwkzbC4uw5oAZqDh%2BPlu1Oec7XsgSFUBbMd4yX26wfAD14avyr4kHSQLu4IrN9g%3D",
+      "servingCount": 50,
+      "declaredMonohydrateG": 5,
+      "ingredientForm": "creatine_monohydrate",
+      "approvedCandidateIds": [
+        "10",
+        "15",
+        "17",
+        "18"
+      ],
+      "nutritionStatus": "approved"
+    },
+    {
+      "productId": 793,
+      "variantId": 2919,
+      "slug": "conteh-sports-creatine-monohydrate-1kg",
+      "name": "Conteh Sports monohydrate powder",
+      "flavour": "Unflavoured formula",
+      "weightG": 1000,
+      "packCount": 1,
+      "format": "powder",
+      "offerId": 1068,
+      "mappingId": 1254,
+      "retailerId": 10,
+      "retailer": "Jon's Supplements",
+      "productPence": 2399,
+      "shippingPence": 399,
+      "deliveredPence": 2798,
+      "checkedAt": "2026-12-08T16:01:24.970Z",
+      "sourceUrl": "https://jonssupplements.co.uk/products/conteh-sports-creatine-monohydrate-1kg?variant=53951719768402",
+      "servingCount": 200,
+      "declaredMonohydrateG": 5,
+      "ingredientForm": "creatine_monohydrate",
+      "approvedCandidateIds": [
+        "528",
+        "530",
+        "533",
+        "549"
+      ],
+      "nutritionStatus": "approved"
+    }
+  ],
+  "sources": [
+    {
+      "variantId": 1798,
+      "url": "https://appliednutrition.uk/cdn/shop/files/BlueRas-Creatine.webp",
+      "sha256": "f0ec3fe486c33fc6c56ed393faa54d94c4279f3e0ed6b5a331c4ad15853d6ef0",
+      "contextUrl": "https://appliednutrition.uk/products/pure-creatine-gummies",
+      "contextCapturedAt": "2026-08-11T15:47:33.652Z",
+      "contextSha256": "fe49f2a545dc67635705fafdb76446a44ec5666df77703cdabe7bbdef678cddc"
+    },
+    {
+      "variantId": 3608,
+      "url": "https://ehplabs.co.uk/cdn/shop/files/ProductIcon_UK_CreatineGummies_BerryBliss.png?v=1774910961&width=1946",
+      "sha256": "4ae37e5e93055a5ec0cd7557a95ff33ce4c4b70b8f6915921a226ee38000eba8"
+    },
+    {
+      "variantId": 799,
+      "url": "https://appliednutrition.uk/products/creatine-monohydrate",
+      "sha256": "e7cb36ea7b589b032ed6e7d0b73117fca5c3b6cab52f64a80ee7277fa787a38b"
+    },
+    {
+      "variantId": 2919,
+      "url": "https://contehsports.com/products/creatine-monohydrate-1kg",
+      "sha256": "d165b3541c638c2be27f1981ee46ecdca4e73a9ce4ebacc847643e4cc59dbb6f"
+    }
+  ]
+}

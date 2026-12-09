@@ -6648,3 +6648,56 @@ This completes this exact liquid variant; it does not close NUT-03 or the full
 catalogue. One next step is a fresh read-only current-offer coverage
 reconciliation followed by selection of the next unresolved family with
 retained evidence. Variant `3185` must not be processed again.
+
+### 8 December 2026 Sprint11 exact gummy preparation
+
+The owner's bounded Sprint11 request authorises source research, pending candidates
+and article preparation, with a stop before unapproved nutrition execution. Current
+read-only reconciliation at20:28:40.455UTC covers16 named active gummy variants in
+8 families (legacy unspecified452 excluded). Only1798 and3608 have qualifying mapped
+offers at that snapshot. Two legacy product-level Applied approvals567/572 exist;
+no exact gummy variant has an approved fact set or nutrition override. Historical
+Cola Blast evidence is preserved and is not relabelled as Blue Raspberry.
+
+Official exact-flavour fronts support6 pending facts: weight400g/450g, declared
+serving count20/30, and3000mg creatine monohydrate per declared serving for
+Applied Blue Raspberry506/1798 and EHP Berry Bliss1186/3608 respectively. Serving
+mass, pure-creatine equivalent, per-gummy inference and other-recipe tables are
+excluded. The planned private archive references do not yet identify uploaded or
+read-back objects. One local sealed artifact uses the existing candidate schema,
+seal/export and store dry-run; all6 rows remain PENDING and no storage, candidate,
+review, plan or apply write occurred. Product-level flags/legacy nutrient fields
+are unchanged. This does not complete NUT-03 or grant autonomous write authority.
+
+The single review package, source hashes, arithmetic preview, British-English
+manuscript and exact next approval scope are recorded in
+[Sprint11 preparation](research/creatine-gummies-vs-powder-sprint11-2026-12-08.md).
+After one explicit owner decision, reuse private byte-identical archive/readback,
+controlled store, authenticated review, explicit-ID planning and guarded variant-only
+apply; recheck current offers and facts before any article implementation. Stop at
+this preparation; no publication or T0 is claimed.
+
+### Sprint11 exact-six execution on8December and resume verification on9December
+
+The owner subsequently approved exactly the unchanged prepared six-fact artifact
+SHA25649eec458a64e141e5c1f6f7821e9051a94e88b4c1b24e76f24085f18b21c82fa.
+Two exact official image objects plus retained Applied context and source review
+were stored in the existing private nutrition-sources bucket and byte-identically
+read back. Existing candidate store created3859–3864, all six were authenticated-
+admin reviewed with unchanged fingerprints, and the existing explicit-ID planner
+produced no blockers, zero product updates and two exact variant updates.
+
+Existing guarded apply completed2026-12-08T21:05:38.452Z, changing only
+1798/3608 nutrition_override.net_weight_g, serving_count_verified and structured
+creatine (3000mg declared monohydrate per declared serving). No serving mass,
+pure-creatine conversion, legacy nutrient or verification-flag changes occurred.
+Independent21:06UTC production readback matches both complete after objects and
+all six approved facts/provenance. Exact replay safely rejected the changed
+before-state before additional writes. Resume readback9December08:17:04.495UTC
+again confirms all six facts and review metadata; no apply was repeated.
+
+Plan fingerprint:e8ac501c43c990420b63003e398220581eabf1e5a60d1a66c4769275a90d4a62.
+Private execution receipts remain under tmp/sprint11-creatine-20261208/execution/;
+publishable observations reuse only the reviewed declarations and public sources.
+This closes this exact-six enrichment scope, not NUT-03 or catalogue coverage.
+No further enrichment or production-write authority follows.

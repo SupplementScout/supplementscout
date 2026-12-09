@@ -1,5 +1,20 @@
 # SupplementScout Operating Plan
 
+**9 December 2026 Sprint11 — owner-approved bounded completion:**
+The owner authorises the unchanged six nutrition facts for1798/3608 through
+existing archive/review/guarded apply, one dated gummy/powder guide, permanent
+Data-Led Growth documentation, standard release and verified closeout. Six
+facts were applied8December and independent readback/idempotency passed; current
+9December08:17UTC readback confirms those facts and4 eligible exact offers.
+The canonical permanent editorial strategy is in
+[SEO Execution Plan](SEO-Execution-Plan.md#permanent-data-led-growth-editorial-strategy);
+AGENTS.md makes it binding for future SEO/content/Digital PR/market research.
+No parallel backlog or data system. The guide is launch_approved, not yet live
+verified; no T0 before positive public release evidence. Existing16 guides,
+Sprint08/09/10 T0s, SEO20/SEO21–35, Experiment01 through29December, migration276
+and all retailer/Review Queue/PhaseA PAUSED/Scheduler controls remain protected.
+No other nutrition, retailer refresh, paid credits, Google submission or outreach.
+
 **7 December 2026 PR601 — owner-approved publication LIVE VERIFIED:**
 Approved ce606dbcf17341b6f189c40b3883f8baf0137331 was normally squash merged as
 cea7e6a82f2201bf00172d76b13123b6ff0bd9f7, with identical tree

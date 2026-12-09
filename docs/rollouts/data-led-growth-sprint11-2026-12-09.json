@@ -1,0 +1,130 @@
+{
+  "sprint": "11",
+  "status": "CODE_COMPLETE_PENDING_BROWSER_AND_RELEASE",
+  "date": "2026-12-09",
+  "base": "1734bf42e8da7676fe1c633479d72e529a689ec1",
+  "preservedPreparationCommit": "7c07dbb2c814b2199adf4caca5283ef0598eecb1",
+  "route": "/guides/creatine-gummies-vs-powder-cost",
+  "nutrition": {
+    "status": "APPLIED_AND_INDEPENDENTLY_VERIFIED",
+    "artifactSha256": "49eec458a64e141e5c1f6f7821e9051a94e88b4c1b24e76f24085f18b21c82fa",
+    "artifactFingerprint": "e85988e7bbfc92cc137a645fc1ec0b979722edccd4c9f985f9dbc9393c23f304",
+    "candidateIds": [
+      3859,
+      3860,
+      3861,
+      3862,
+      3863,
+      3864
+    ],
+    "variantIds": [
+      1798,
+      3608
+    ],
+    "facts": [
+      {
+        "variantId": 1798,
+        "netWeightG": 400,
+        "servings": 20,
+        "declaredMonohydrateMgPerServing": 3000
+      },
+      {
+        "variantId": 3608,
+        "netWeightG": 450,
+        "servings": 30,
+        "declaredMonohydrateMgPerServing": 3000
+      }
+    ],
+    "privateArchiveObjects": 4,
+    "byteIdenticalReadback": true,
+    "review": "existing authenticated admin review endpoint; all six approved unchanged",
+    "planSha256": "edc3f0978aa116b7f2f86c843874a12e276790632049efadfb67b034a37363e1",
+    "planFingerprint": "e8ac501c43c990420b63003e398220581eabf1e5a60d1a66c4769275a90d4a62",
+    "appliedAt": "2026-12-08T21:05:38.452Z",
+    "independentReadbackAt": "2026-12-08T21:06:11.662Z",
+    "resumeReadbackAt": "2026-12-09T08:17:04.495Z",
+    "legacyFieldsAndFlagsUnchanged": true,
+    "productUpdates": 0,
+    "exactVariantUpdates": 2,
+    "idempotency": "PASS_SAFE_REJECTION: Variant1798 nutrition override changed after plan generation; zero additional writes",
+    "privateReceipts": "tmp/sprint11-creatine-20261208/execution/"
+  },
+  "research": {
+    "snapshot": "app/lib/research/creatine-gummies-powder-2026-12-09.json",
+    "retrievedAt": "2026-12-09T08:17:04.495Z",
+    "basis": "Manufacturer-declared creatine monohydrate mass; no pure-creatine conversion",
+    "qualifiedGummies": 2,
+    "qualifiedPowders": 2,
+    "deliveredPence": [
+      2371,
+      3198,
+      1395,
+      2798
+    ],
+    "displayCostPer5g": [
+      1.98,
+      1.78,
+      0.28,
+      0.14
+    ],
+    "sameBrandRatio": "Computed from unrounded values at render, approximately7.1x for the selected Applied packs",
+    "sampling": "Four selected exact packs; not representative of the UK market; historical fixed observations, not live quotes",
+    "thirtyServingModel": "Explicit different90g/150g named-form quantities; allocated consumption cost versus separate single-pack-order cash, not an observed multi-pack basket"
+  },
+  "strategy": {
+    "canonical": "docs/SEO-Execution-Plan.md#permanent-data-led-growth-editorial-strategy",
+    "agentsBindingLink": true,
+    "newBacklog": false,
+    "existingBacklogChangedTopic": 16
+  },
+  "validation": {
+    "focusedTests": 62,
+    "focusedResult": "PASS",
+    "quick": {
+      "status": "PASS",
+      "tests": 1650,
+      "passed": 1647,
+      "existingArchiveSkips": 3
+    },
+    "fullGate": "PASS",
+    "full": {
+      "tests": 4683,
+      "passed": 4680,
+      "existingArchiveSkips": 3
+    },
+    "typeScript": "PASS",
+    "eslint": "PASS_WITH_5_EXISTING_WARNINGS",
+    "build": "PASS",
+    "guardian": "PASS",
+    "independentCodeSourceReview": "PASS",
+    "localHttp": "PASS: base/hub200,index-follow; arbitrary-query200,noindex-follow,basecanonical",
+    "localRuntime": "Existing isolated quality-gate environment; no production credentials. Initial missing-anon boot corrected without source changes.",
+    "browser": "PENDING",
+    "publicReadback": "PENDING"
+  },
+  "publication": {
+    "pr": null,
+    "squashSha": null,
+    "deploymentId": null,
+    "t0": null,
+    "guidesExpectedAfterRelease": 17
+  },
+  "protected": {
+    "sprint08T0": "2026-12-08T16:35:25.101Z",
+    "sprint09T0": "2026-12-08T17:59:06.601Z",
+    "sprint10T0": "2026-12-08T19:43:05.670Z",
+    "seo20": "FROZEN",
+    "seo21to35": "UNCHANGED",
+    "experiment01": "PROTECTED_THROUGH_2026-12-29",
+    "migrationBaseline": 276,
+    "retailerAutomations": "UNCHANGED",
+    "phaseA": "PAUSED",
+    "scheduler": "UNCHANGED"
+  },
+  "paidCredits": 0,
+  "retailerRefreshes": 0,
+  "googleSubmissions": 0,
+  "outreachSent": 0,
+  "socialActivity": 0,
+  "businessImpact": "NOT_YET_MEASURED"
+}
