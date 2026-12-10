@@ -1,0 +1,72 @@
+{
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "status": "PENDING_OWNER_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "source_captured_at": "2026-12-10T11:03:08.540Z",
+  "source_sha256": "1d816130f0dde22b2bba0a1bfab8a774031cfb0174e7abaf71b50500d70304d9",
+  "exact_identity_review_sha256": "b3ce51bf935dfa6377a9d086bacf90f2fc02ff7ccf1db8e3b8450c45b757bec8",
+  "requires_explicit_new_identity_approval": false,
+  "separate_exact_publication_required": true,
+  "derived_from_sealed_publication_sha256": "716a2eaad3ff8525cb75014666c8b9d8209a3b456b895b266b044e9349d8b4b8",
+  "original_source_row_fingerprint": "77c5b1d2d0faff21078930c6ca29b76585706641f0ccf5f6343b9190c1bae39e",
+  "original_plan_fingerprint": "98b48818b98aea5f3b8bf91b1106f125",
+  "packaging_reason": "One reviewed V2 package allows only one anchor per native Shopify product family. The distinct formulation and source facts are unchanged.",
+  "expected_delta": {
+    "source_rows": 1,
+    "in_stock": 1,
+    "out_of_stock": 0,
+    "canonical_products": 1,
+    "canonical_variants": 1,
+    "mappings": 1,
+    "offers": 1,
+    "initial_history": 1
+  },
+  "batches": [
+    {
+      "id": "fighter-shots-fig004-single-formulation-v2-paid-1",
+      "csv_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-fig004-single-formulation-v2-paid-1.csv",
+      "csv_sha256": "b9dccf95d2909b50d14500774ea19d7b93bdaef53929457cfce88f5e3f88d011",
+      "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-fig004-single-formulation-v2-paid-1-dry-run.json",
+      "dry_run_sha256": "bb9e52102d00430e3daba66bf802d6a85a731ae42bbeb1af02d49d2fba438b79",
+      "manifest_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-fig004-single-formulation-v2-paid-1-pending-manifest.json",
+      "manifest_sha256": "5283a13230679171d5b18003229905dad19c1eb5b7ec148a0a7802cd0c10ed17",
+      "run_id": "b181b7a1-44af-48c7-be18-a97dea830cd5",
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "16080837181774",
+          "external_variant_id": "60870228869454",
+          "external_sku": "FIG004",
+          "external_gtin": null,
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228869454",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228869454&bg_ref=1MzLuFD8Vv",
+          "product_id": null,
+          "product_variant_id": null,
+          "action": "create_product_with_variant",
+          "brand": "Fighter Shots",
+          "category": "Health Supplements",
+          "product_name": "Fighter Shots Ginger + Turmeric 12 x 60ml",
+          "variant_name": "Ginger Turmeric / 60ml / Box of 12",
+          "flavour": "ginger turmeric",
+          "size_value": "60",
+          "size_unit": "ml",
+          "pack_count": "12",
+          "product_format": "liquid",
+          "price": 29.69,
+          "in_stock": true,
+          "source_row_fingerprint": "77c5b1d2d0faff21078930c6ca29b76585706641f0ccf5f6343b9190c1bae39e",
+          "plan_fingerprint": "98b48818b98aea5f3b8bf91b1106f125"
+        }
+      ],
+      "deltas": {
+        "retailers_create": 0,
+        "products_create": 1,
+        "product_variants_create": 1,
+        "retailer_products_create": 1,
+        "offers_create": 1,
+        "price_history_create": 1
+      }
+    }
+  ]
+}

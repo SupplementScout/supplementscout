@@ -1,0 +1,189 @@
+{
+  "status": "PENDING_EXACT_OWNER_APPROVAL_FOR_NEW_PACKAGE_HASHES",
+  "write_authority": false,
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "old_sealed_hash": "716a2eaad3ff8525cb75014666c8b9d8209a3b456b895b266b044e9349d8b4b8",
+  "owner_reviewed_identity_hash": "b3ce51bf935dfa6377a9d086bacf90f2fc02ff7ccf1db8e3b8450c45b757bec8",
+  "protected_preflight": "INDIVIDUAL_PLANS_READ_ONLY_PASS",
+  "preserve_live_ginger_beetroot_canonical_product": 1582,
+  "expected_delta": {
+    "products": 6,
+    "variants": 6,
+    "offers": 6,
+    "mappings": 6,
+    "initial_history": 6
+  },
+  "original_plans_and_source_fingerprints_preserved": true,
+  "plans": [
+    {
+      "sku": "FIG003",
+      "variant_id": "60870228705614",
+      "product": "Fighter Shots Ginger + Marine Collagen 12 x 60ml",
+      "package": {
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-fig003-single-formulation-v2-owner-package.json",
+        "sha256": "1a229aa96a7434295e2ecfc04c28e4e9a46a355c563f88151187f0ca55be908b",
+        "expected_delta": {
+          "source_rows": 1,
+          "in_stock": 1,
+          "out_of_stock": 0,
+          "canonical_products": 1,
+          "canonical_variants": 1,
+          "mappings": 1,
+          "offers": 1,
+          "initial_history": 1
+        },
+        "batches": [
+          {
+            "profile": "fighter-shots-fig003-single-formulation-v2-paid-1",
+            "dry_run_sha256": "d267da7d8c6e240c2f8d98d0de76bf27b9ac7a30720c6b314149b792389d0fe0",
+            "manifest_sha256": "f27871df2321126488d9605c0bff0164565ee15ed1ba97e2cee56036e1edc19e"
+          }
+        ]
+      },
+      "source_parent": "16080837181774",
+      "current_source_in_stock": true
+    },
+    {
+      "sku": "FIG001",
+      "variant_id": "60870228738382",
+      "product": "Fighter Shots Carrot + Ginger + Turmeric 12 x 60ml",
+      "package": {
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-fig001-single-formulation-v2-owner-package.json",
+        "sha256": "a05d3b07ff62ef5deaba9d98ca04949fd70f0b626ec3ebf352d2176eeb3ecfc3",
+        "expected_delta": {
+          "source_rows": 1,
+          "in_stock": 1,
+          "out_of_stock": 0,
+          "canonical_products": 1,
+          "canonical_variants": 1,
+          "mappings": 1,
+          "offers": 1,
+          "initial_history": 1
+        },
+        "batches": [
+          {
+            "profile": "fighter-shots-fig001-single-formulation-v2-paid-1",
+            "dry_run_sha256": "de4e88350fea66c0f011a464da6279225efc4dec72a9de655d78ca6a9b206942",
+            "manifest_sha256": "0533d0a6de442975144f78da0fa0654e1ea7ec1384148f751f28a81ea92d4699"
+          }
+        ]
+      },
+      "source_parent": "16080837181774",
+      "current_source_in_stock": true
+    },
+    {
+      "sku": "FIG002",
+      "variant_id": "60870228771150",
+      "product": "Fighter Shots Original Ginger 12 x 60ml",
+      "package": {
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-fig002-single-formulation-v2-owner-package.json",
+        "sha256": "c57e258c16abadf36b7279efed5fea12d3abec96d2d180f2f79d6cb2b8e5b706",
+        "expected_delta": {
+          "source_rows": 1,
+          "in_stock": 1,
+          "out_of_stock": 0,
+          "canonical_products": 1,
+          "canonical_variants": 1,
+          "mappings": 1,
+          "offers": 1,
+          "initial_history": 1
+        },
+        "batches": [
+          {
+            "profile": "fighter-shots-fig002-single-formulation-v2-paid-1",
+            "dry_run_sha256": "d79848fed604db0cb79df9222095be1ea1089bbe5f99db99c9fb25e08989ce25",
+            "manifest_sha256": "14ed07fa9d3aea4eee176e3622442282f5aad885aa4b6b2ffca90c6e01345fae"
+          }
+        ]
+      },
+      "source_parent": "16080837181774",
+      "current_source_in_stock": true
+    },
+    {
+      "sku": "FIG005",
+      "variant_id": "60870228803918",
+      "product": "Fighter Shots Ginger + Manuka Honey 12 x 60ml",
+      "package": {
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-fig005-single-formulation-v2-owner-package.json",
+        "sha256": "daacc4fe9ca6429c38925a476b43723b63835d08ba8ebddb5f558620f93b87d7",
+        "expected_delta": {
+          "source_rows": 1,
+          "in_stock": 1,
+          "out_of_stock": 0,
+          "canonical_products": 1,
+          "canonical_variants": 1,
+          "mappings": 1,
+          "offers": 1,
+          "initial_history": 1
+        },
+        "batches": [
+          {
+            "profile": "fighter-shots-fig005-single-formulation-v2-paid-1",
+            "dry_run_sha256": "e4ea04e48a07cc04f340383cfc9ad3dfb431894608dcde50048fddb3f66f071c",
+            "manifest_sha256": "f373ddd52bd970cf3fee4e74c72345294ba1aaf5f85e51a8c9836b24714d124f"
+          }
+        ]
+      },
+      "source_parent": "16080837181774",
+      "current_source_in_stock": true
+    },
+    {
+      "sku": "FIG007",
+      "variant_id": "60870228836686",
+      "product": "Fighter Shots Ginger + Pomegranate + Vitamin D3 12 x 60ml",
+      "package": {
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-fig007-single-formulation-v2-owner-package.json",
+        "sha256": "2dce125bac1732027b6e01dc4270525db1bd5e6bb1ad8dcde49c6a7c7bfbbbdc",
+        "expected_delta": {
+          "source_rows": 1,
+          "in_stock": 0,
+          "out_of_stock": 1,
+          "canonical_products": 1,
+          "canonical_variants": 1,
+          "mappings": 1,
+          "offers": 1,
+          "initial_history": 1
+        },
+        "batches": [
+          {
+            "profile": "fighter-shots-fig007-single-formulation-v2-paid-1",
+            "dry_run_sha256": "086dd1a1f4aa1c474305d1447e158c4da0b0a290a39a8ea22332da95b6460ba3",
+            "manifest_sha256": "99244f4f7fca9b62a7f6268260941ee01a9ce3ea65806525e183949a8bbd58bd"
+          }
+        ]
+      },
+      "source_parent": "16080837181774",
+      "current_source_in_stock": false
+    },
+    {
+      "sku": "FIG004",
+      "variant_id": "60870228869454",
+      "product": "Fighter Shots Ginger + Turmeric 12 x 60ml",
+      "package": {
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-fig004-single-formulation-v2-owner-package.json",
+        "sha256": "fac0a4999df0eb2d848b6c5f3de8db656a73c4f85aaa8be8c1fcaf033e053a87",
+        "expected_delta": {
+          "source_rows": 1,
+          "in_stock": 1,
+          "out_of_stock": 0,
+          "canonical_products": 1,
+          "canonical_variants": 1,
+          "mappings": 1,
+          "offers": 1,
+          "initial_history": 1
+        },
+        "batches": [
+          {
+            "profile": "fighter-shots-fig004-single-formulation-v2-paid-1",
+            "dry_run_sha256": "bb9e52102d00430e3daba66bf802d6a85a731ae42bbeb1af02d49d2fba438b79",
+            "manifest_sha256": "5283a13230679171d5b18003229905dad19c1eb5b7ec148a0a7802cd0c10ed17"
+          }
+        ]
+      },
+      "source_parent": "16080837181774",
+      "current_source_in_stock": true
+    }
+  ],
+  "failed": []
+}
