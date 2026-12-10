@@ -44,3 +44,6 @@ Production and staging ledgers independently read **278** and **121**. Productio
 ### Independent bounded mapping and variant check
 
 A separate production read-only pass matched every projected value for **1,567 variants and 1,345 retailer mappings**. A missing mapping and a contradictory Shopify variant each failed closed. This complements the independent 243-product and 1,345-offer comparisons and the historical-accounting gap described above. Exact local readback SHA-256 `4d2a5cb711b1e801944a4adafb0d0361cb00e4dfd15321b3a2232450f43c8bfb`.
+## Executed production follow-up
+
+See the [bounded execution receipt](PPLABS-1345-IMAGE-RECOVERY-AND-STOCK-EXECUTION-2026-12-10.md) for the #624 release, 103 recovered canonical images, 20 stock corrections, public verification and remaining exact approval boundaries. The numbers above describe the earlier read-only checkpoint.
