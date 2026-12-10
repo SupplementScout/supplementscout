@@ -1,0 +1,102 @@
+{
+  "status": "PENDING_OWNER_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "baseline": {
+    "offers": 1270,
+    "in_stock": 1062,
+    "out_of_stock": 208
+  },
+  "source": {
+    "captured_at": "2026-12-10T12:30:33.282Z",
+    "sha256": "6d1285215d6f4cc8a76a6e78bfdad6b4ae481853b0852fa36f4d66305ce28214"
+  },
+  "qualified_offers": 13,
+  "available_qualified_offers": 9,
+  "identity": {
+    "replacement": {
+      "file": "PPLABS-1270-ABE-REPLACEMENT-IDENTITY-2026-12-10.json",
+      "sha256": "4222aa09f78b98ba0c2aec63a2a904920b6ab6ba2aebb5d695efa9837816cdd3"
+    },
+    "dependent": {
+      "file": "PPLABS-1270-DEPENDENT-IDENTITY-2026-12-10.json",
+      "sha256": "31c85c97cf39e27fd92f4588388eb31349f1166bdc3d7310ca874a210bdc5e54"
+    },
+    "ranked": {
+      "file": "PPLABS-1270-RANKED-IDENTITY-2026-12-10.json",
+      "sha256": "5ea65b8682f7a78301fa1ea9757eef12836db5a6f68ffc4ade6f3f492e8363c3"
+    }
+  },
+  "publication": {
+    "replacement": {
+      "file": "PPLABS-1270-ABE-REPLACEMENT-APPROVAL-2026-12-10.json",
+      "sha256": "4b769dfeec15fc4cc7523ca0e70730a0a79c031eb5d7fadbc8ef2a14566bd5f4",
+      "expected_delta": {
+        "source_rows": 1,
+        "in_stock": 1,
+        "out_of_stock": 0,
+        "canonical_products": 0,
+        "canonical_variants": 1,
+        "mappings": 1,
+        "offers": 1,
+        "initial_history": 1
+      }
+    },
+    "dependent": {
+      "file": "PPLABS-1270-DEPENDENT-APPROVAL-2026-12-10.json",
+      "sha256": "eac764e3c0a833838121f52cba33306379564e4e50421d2649d4fefc2935463d",
+      "expected_delta": {
+        "source_rows": 5,
+        "in_stock": 1,
+        "out_of_stock": 4,
+        "canonical_products": 0,
+        "canonical_variants": 5,
+        "mappings": 5,
+        "offers": 5,
+        "initial_history": 5
+      }
+    },
+    "ranked_existing": {
+      "file": "PPLABS-1270-RANKED-EXISTING-APPROVAL-2026-12-10.json",
+      "sha256": "0d7021425de756f3b7d110636770fa77b1fb464068ade7b2ec5ed45ea97a3bf0",
+      "expected_delta": {
+        "source_rows": 4,
+        "in_stock": 4,
+        "out_of_stock": 0,
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 4,
+        "offers": 4,
+        "initial_history": 4
+      }
+    },
+    "ranked_anchors": {
+      "file": "PPLABS-1270-RANKED-ANCHORS-APPROVAL-2026-12-10.json",
+      "sha256": "d506278f952d5de26624b2078a29f78e9f694be90f82142324e4580b31f43ef2",
+      "expected_delta": {
+        "source_rows": 3,
+        "in_stock": 3,
+        "out_of_stock": 0,
+        "canonical_products": 3,
+        "canonical_variants": 3,
+        "mappings": 3,
+        "offers": 3,
+        "initial_history": 3
+      }
+    }
+  },
+  "independent_stock_only": {
+    "file": "PPLABS-1270-STOCK-CORRECTION-APPROVAL-2026-12-10.json",
+    "sha256": "14938a293d716fc15be810ce6bd97b619a46179f1b3f0c8a01699a3cbba17c09"
+  },
+  "conditional_combined_publication_delta": {
+    "canonical_products": 3,
+    "canonical_variants": 9,
+    "retailer_mappings": 13,
+    "offers": 13,
+    "initial_history": 13,
+    "in_stock": 9,
+    "out_of_stock": 4
+  },
+  "approval_contract": "Separate exact identity and publication authority, refresh mandatory source and before-state evidence, validate and apply each original batch independently with its own single-use approval, then perform independent public and production postflight. Stock correction is separately approved and executed."
+}

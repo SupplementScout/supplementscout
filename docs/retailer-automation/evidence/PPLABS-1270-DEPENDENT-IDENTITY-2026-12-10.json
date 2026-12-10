@@ -1,0 +1,159 @@
+{
+  "status": "PENDING_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-10T12:30:33.282Z",
+  "source_sha256": "6d1285215d6f4cc8a76a6e78bfdad6b4ae481853b0852fa36f4d66305ce28214",
+  "source_families": [
+    {
+      "family": "Applied Nutrition Protein Cookie Dough 400g",
+      "canonical_product_id": "1627",
+      "shopify_parent_id": "16093579968846",
+      "anchor_source_variant": "60943875899726",
+      "anchor_variant_id": "5296",
+      "anchor_offer_id": "6062",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Protein-Cookie-Dough-400g/"
+      ],
+      "size": 400,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943875932494",
+          "canonical_product_id": "1627",
+          "source_sku": "APP666",
+          "flavour": "Choco Hazelnut",
+          "native_options": {
+            "Flavour": "Choco Hazelnut"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-400g?variant=60943875932494",
+          "physical_dimensions": {
+            "size": 400,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093579968846",
+          "price_gbp": "22.77",
+          "delivered_gbp": "25.26",
+          "in_stock": true,
+          "plan_fingerprint": "bfe4794a5022b5d5e4ac2ac605949d04",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "NutriSport 90+ Protein 4 Phase Blend 5kg",
+      "canonical_product_id": "1628",
+      "shopify_parent_id": "16093510173006",
+      "anchor_source_variant": "60943656747342",
+      "anchor_variant_id": "5297",
+      "anchor_offer_id": "6063",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Powders/NutriSport-90-Protein-5kg/"
+      ],
+      "size": 5000,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943656649038",
+          "canonical_product_id": "1628",
+          "source_sku": "NSP010",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656649038",
+          "physical_dimensions": {
+            "size": 5000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093510173006",
+          "price_gbp": "59.45",
+          "delivered_gbp": "61.94",
+          "in_stock": false,
+          "plan_fingerprint": "19bc7c1351d5c2f60bb63426f4ee2921",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943656681806",
+          "canonical_product_id": "1628",
+          "source_sku": "NSP011",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656681806",
+          "physical_dimensions": {
+            "size": 5000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093510173006",
+          "price_gbp": "59.45",
+          "delivered_gbp": "61.94",
+          "in_stock": false,
+          "plan_fingerprint": "d339822c83bcb011462a28b3fee9eb62",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943656714574",
+          "canonical_product_id": "1628",
+          "source_sku": "NSP007",
+          "flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656714574",
+          "physical_dimensions": {
+            "size": 5000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093510173006",
+          "price_gbp": "59.45",
+          "delivered_gbp": "61.94",
+          "in_stock": false,
+          "plan_fingerprint": "7e6cd16db215322fef9619cebb0de248",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943656780110",
+          "canonical_product_id": "1628",
+          "source_sku": "NSP009",
+          "flavour": "Raspberry",
+          "native_options": {
+            "Flavour": "Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656780110",
+          "physical_dimensions": {
+            "size": 5000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093510173006",
+          "price_gbp": "59.45",
+          "delivered_gbp": "61.94",
+          "in_stock": false,
+          "plan_fingerprint": "0a6bc1d9ceb3c75348692668fcaa3a7f",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": []
+}
