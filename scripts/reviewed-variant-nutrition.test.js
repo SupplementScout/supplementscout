@@ -147,3 +147,46 @@ test("CLI is closed and requires every immutable binding", () => {
     "--authorization-id=x",
   ]));
 });
+
+test("physical-count nutrition extension preserves unrelated override fields and exact peer evidence", () => {
+  const asManifest = after => {
+    const result = manifest();
+    const row = result.changes[0];
+    row.before_nutrition_override = { curated_marker: true };
+    row.after_nutrition_override = {
+      ...row.before_nutrition_override, unit_count: 120, unit_type: "capsule", serving_count_verified: 60, units_per_serving: 2,
+      reviewed_physical_count: { source_url: row.source_url, evidence: row.evidence, evidence_sha256: "c".repeat(64),
+        retailer_bindings: [{ mapping_id: "2", identity_sha256: "d".repeat(64), evidence_sha256: "e".repeat(64) }] },
+      ...after,
+    };
+    result.reviewed_scope_hash = fingerprint(result.changes);
+    return result;
+  };
+  assert.equal(validateReviewedManifest(asManifest()).status, "REVIEWED");
+  assert.throws(() => validateReviewedManifest(asManifest({ unit_count: 60 })), /counts disagree/);
+  assert.throws(() => validateReviewedManifest(asManifest({ unit_count: null })), /invalid physical count/);
+  assert.throws(() => validateReviewedManifest(asManifest({ curated_marker: false })), /overwrite/);
+  assert.throws(() => validateReviewedManifest(asManifest({ net_weight_g: 120 })), /overwrite/);
+  const duplicate = asManifest();
+  const peers = duplicate.changes[0].after_nutrition_override.reviewed_physical_count.retailer_bindings;
+  peers.push(peers[0]);
+  duplicate.reviewed_scope_hash = fingerprint(duplicate.changes);
+  assert.throws(() => validateReviewedManifest(duplicate), /duplicate retailer binding/);
+});
+
+test("V2 and V4 preserve native Shopify physical count separately from structural size", () => {
+  const { collectCanonicalVariantEvidence } = require("./import-products");
+  for (const contractVersion of ["2", "4"]) {
+    const row = { size: "60", size_unit: "servings", product_format: "capsule", external_options: '{"Size":"120 Caps"}', unit_count: "120", unit_type: "capsule" };
+    const evidence = collectCanonicalVariantEvidence(row, { contractVersion });
+    assert.deepEqual([evidence.size.value, evidence.size.unit, evidence.unitCount, evidence.unitType], ["60","servings","120","capsules"]);
+    assert.equal(row.external_options, '{"Size":"120 Caps"}');
+    assert.throws(() => collectCanonicalVariantEvidence({ ...row, unit_count: "60" }, { contractVersion }), /physical unit count/);
+    assert.throws(() => collectCanonicalVariantEvidence({ ...row, unit_count: "" }, { contractVersion }), /invalid physical unit count/);
+    assert.throws(() => collectCanonicalVariantEvidence({ ...row, unit_count: "", unit_type: "" }, { contractVersion }), /invalid size evidence/);
+    const powder = collectCanonicalVariantEvidence({ size: "1200", size_unit: "g", product_format: "powder",
+      external_options: '{"Size":"1.2kg"}' }, { contractVersion });
+    assert.equal(String(powder.size.value), "1200");
+    assert.equal(powder.unitCount, undefined);
+  }
+});

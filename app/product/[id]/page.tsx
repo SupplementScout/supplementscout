@@ -430,15 +430,16 @@ export default async function ProductPage({
   const pricePerPackItem = saleablePack && saleablePack.count > 1 && !/^servings?$/.test(saleablePack.unit)
     ? getVerifiedPricePerCount(cheapestDeliveredPrice, saleablePack.count)
     : null;
+  const reviewedUnitCount = effectiveMetrics.unit_count ?? null;
   const verifiedPricePerUnit = pricePerPackItem !== null && packUnit
     ? { price: pricePerPackItem, unitType: packUnit }
     : getVerifiedPricePerUnit(
       cheapestDeliveredPrice,
-      product.unit_count,
-      product.unit_type,
-      effectiveMetrics.unit_pricing_verified && (legacyDefaultPack ||
+      reviewedUnitCount ?? product.unit_count,
+      effectiveMetrics.unit_type ?? product.unit_type,
+      reviewedUnitCount !== null || (effectiveMetrics.unit_pricing_verified && (legacyDefaultPack ||
         (saleablePack?.count === 1 && Number(product.unit_count) === saleablePack.size &&
-          saleablePack.unit.replace(/s$/, "") === product.unit_type))
+          saleablePack.unit.replace(/s$/, "") === product.unit_type)))
     );
   const verifiedPricePerKg = getVerifiedPricePerKg(
     cheapestDeliveredPrice,
@@ -557,6 +558,7 @@ export default async function ProductPage({
         "Pack size",
         "Verified servings",
         "Unit count",
+        "Units per serving",
         "Protein per serving",
         "Creatine per serving",
       ].includes(

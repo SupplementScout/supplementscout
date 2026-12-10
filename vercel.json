@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "fix/shared-physical-count-20261210": false,
       "fix/shared-catalogue-policy-20261210": false,
       "fix/fingerprinted-catalogue-policy-20261210": false,
       "fix/shared-product-pack-presentation-20261209": false,

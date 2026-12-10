@@ -796,3 +796,36 @@ test("applied creatine components require exact approvals and remain separate de
     creatine: components[0], creatine_components: components,
   }, candidates).facts.length, 0);
 });
+
+test("reviewed physical count stays independent from verified servings and declared format", () => {
+  const { getVerifiedPricePerUnit } = loadModule("app/lib/pricing.ts");
+  const { selectedVariantPresentation, buildProductKeyFacts } = loadModule("app/lib/productPresentation.ts");
+  const base = product({ net_weight_g: null, serving_count_verified: 20, serving_size_g: null, product_format: "capsule" });
+  for (const [count, unit, servings, units] of [[120,"capsule",60,2],[60,"capsule",60,1],[90,"capsule",30,3],
+    [90,"softgel",90,1],[180,"tablet",60,3],[90,"capsule",null,3],[120,"capsule",60,null]]) {
+    const selected = { size_value: servings ?? 10, size_unit: "servings", pack_count: 1, product_format: unit, is_default: false,
+      nutrition_override: { unit_count: count, unit_type: unit,
+        ...(servings === null ? {} : { serving_count_verified: servings }),
+        ...(units === null ? {} : { units_per_serving: units }),
+        reviewed_physical_count: { evidence_sha256: "a".repeat(64) },
+      },
+    };
+    const metrics = getEffectiveNutritionMetrics(base, selected);
+    assert.equal(metrics.unit_count, count);
+    assert.equal(metrics.serving_count_verified, servings);
+    assert.equal(metrics.units_per_serving, units);
+    assert.equal(metrics.product_format, unit);
+    const presentation = selectedVariantPresentation({ id: "1", name: "Exact supplement", category: null, brand: null, net_volume_ml: null,
+      unit_count: null, unit_type: null, ...base }, metrics, selected);
+    const facts = new Map(buildProductKeyFacts(presentation, selected).map(row => [row.label, row.value]));
+    assert.equal(facts.get("Unit count"), count + " " + unit + "s");
+    assert.equal(facts.get("Verified servings"), servings === null ? undefined : servings + " servings");
+    assert.equal(facts.get("Units per serving"), units === null ? undefined : units + " " + unit + (units === 1 ? "" : "s"));
+    assert.deepEqual(getVerifiedPricePerUnit({ totalPrice: 18 }, metrics.unit_count, metrics.unit_type, true),
+      { price: 18 / count, unitType: unit });
+    const unavailable = { ...selected, nutrition_override: { ...selected.nutrition_override, unit_count: null } };
+    assert.equal(getEffectiveNutritionMetrics(base, unavailable).unit_count, undefined);
+    const unreviewed = { ...selected, nutrition_override: { ...selected.nutrition_override, reviewed_physical_count: null } };
+    assert.equal(getEffectiveNutritionMetrics(base, unreviewed).unit_count, undefined);
+  }
+});

@@ -311,8 +311,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
     // Phase 14B preserves numeric source options in explicit identity-only v5.
-    // Default v2 and reviewed V2 NEW rejection retain their regression coverage.
-    "scripts/import-products.js": "97739d873a4055417ee00ef9826ab9ec4718c8d4fa364b84ff7803c41f187c7c",
+    // Reviewed physical counts preserve native selectors and separate serving dimensions.
+    "scripts/import-products.js": "35629b5815618f3759490c27f186da8dd6d610a5cea4b174a8782a0ca1313171",
     "supabase/migrations/20260718170000_add_read_only_mixed_batch_validator.sql": "09ece7d68328ee7e383375f6d13f55933e7c18be88137fa0108046d69f121510",
   };
   for (const [relative, expected] of Object.entries(immutable)) assert.equal(sha256Text(path.join(ROOT, relative)), expected, relative);

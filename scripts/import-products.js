@@ -3602,12 +3602,31 @@ function collectCanonicalVariantEvidence(row, contractOptions = {}) {
       supplied: true,
     };
   }
+  const version = String(contractOptions.contractVersion);
+  const hasPhysicalFacts = [row.unit_count, row.unit_type].some(value => String(value ?? "").trim());
+  let physicalCount = null;
+  if (["2", "4"].includes(version) && hasPhysicalFacts) {
+    physicalCount = parseCount(`${String(row.unit_count ?? "").trim()} ${String(row.unit_type ?? "").trim()}`);
+    if (!physicalCount || physicalCount.count_unit === "servings" ||
+        !/^[1-9][0-9]*$/.test(physicalCount.count_value) ||
+        !Number.isSafeInteger(Number(physicalCount.count_value))) {
+      throw new Error("invalid physical unit count evidence");
+    }
+  }
+  const nativeSizeOptions = externalOptionValues(options, ["size"]);
+  const reviewedPhysicalSize = value => physicalCount &&
+    reviewedCountIdentity(value, physicalCount.count_value, physicalCount.count_unit, true);
+  const structuralSizeOptions = nativeSizeOptions.filter(value => !reviewedPhysicalSize(value));
+  if (physicalCount && nativeSizeOptions.some(value =>
+      !reviewedPhysicalSize(value) && parseCount(value)?.count_unit !== "servings" && parseCount(value))) {
+    throw new Error("conflicting variant evidence: physical unit count");
+  }
   const csvSize = row.size && row.size_unit && !parseExplicitSize(row.size)
     ? `${row.size} ${row.size_unit}`
     : row.size;
   const explicitSizeValues = [
     csvSize,
-    ...externalOptionValues(options, ["size"]),
+    ...structuralSizeOptions,
   ].filter((value) => String(value ?? "").trim());
   for (const value of explicitSizeValues) {
     if (!parseExplicitSize(value)) {
@@ -3639,7 +3658,7 @@ function collectCanonicalVariantEvidence(row, contractOptions = {}) {
     [
       csvSize,
       ...variantText,
-      ...externalOptionValues(options, ["size"]),
+      ...structuralSizeOptions,
     ],
     parseSize,
     sizeKey
@@ -3672,15 +3691,7 @@ function collectCanonicalVariantEvidence(row, contractOptions = {}) {
     throw new Error("reviewed format evidence mismatch");
   }
   const conflicts = [];
-  let physicalCount = null;
-  if (String(contractOptions.contractVersion) === "4" &&
-      (row.unit_count != null && String(row.unit_count).trim() || row.unit_type != null && String(row.unit_type).trim())) {
-    physicalCount = parseCount(`${String(row.unit_count ?? "").trim()} ${String(row.unit_type ?? "").trim()}`);
-    if (!physicalCount || physicalCount.count_unit === "servings" ||
-        !/^[1-9][0-9]*$/.test(physicalCount.count_value) ||
-        !Number.isSafeInteger(Number(physicalCount.count_value))) {
-      throw new Error("invalid physical unit count evidence");
-    }
+  if (physicalCount) {
     if (variantText.some(value => /\b(?:[0-9]+\s*[x×]|packs?\b)/i.test(String(value)))) {
       throw new Error("ambiguous physical unit count: compound pack evidence");
     }
@@ -3688,7 +3699,7 @@ function collectCanonicalVariantEvidence(row, contractOptions = {}) {
       ...variantText.map(value => parseCount(value, { canonicalDisplay: true })),
       ...externalOptionValues(options, ["unit_count", "physical_unit_count"])
         .map(value => parseCount(`${value} ${row.unit_type}`)),
-    ].filter(Boolean);
+    ].filter(count => count && count.count_unit !== "servings");
     if (sourceCounts.some(count => count.count_value !== physicalCount.count_value || count.count_unit !== physicalCount.count_unit)) {
       conflicts.push("physical unit count");
     }
@@ -3714,8 +3725,19 @@ function collectCanonicalVariantEvidence(row, contractOptions = {}) {
       sizes.length > 0 ||
       externalOptionValues(options, ["flavour", "flavor", "size"]).length > 0,
     supplied:
-      flavours.length + sizes.length + packCounts.length + formats.length > 0,
+      Boolean(physicalCount) || flavours.length + sizes.length + packCounts.length + formats.length > 0,
   };
+}
+
+function matchesCanonicalPhysicalCount(variant, evidence, version) {
+  const override = variant?.nutrition_override;
+  if (override?.reviewed_physical_count) {
+    return evidence.unitCount != null && Number(override.unit_count) === Number(evidence.unitCount) &&
+      `${override.unit_type}s` === evidence.unitType;
+  }
+  return [
+    variant?.display_name, variant?.variant_key,
+  ].some(label => reviewedCountIdentity(label, evidence.unitCount, evidence.unitType, String(version) === "4"));
 }
 
 async function resolveCanonicalProductVariant(
@@ -3729,7 +3751,7 @@ async function resolveCanonicalProductVariant(
   const { data, error } = await supabase
     .from("product_variants")
     .select(
-      "id, product_id, variant_key, display_name, flavour_code, flavour_label, size_value, size_unit, pack_count, product_format, is_active, is_default"
+      "id, product_id, variant_key, display_name, flavour_code, flavour_label, size_value, size_unit, pack_count, product_format, is_active, is_default, nutrition_override"
     )
     .eq("product_id", productId)
     .eq("is_active", true);
@@ -3856,9 +3878,7 @@ async function resolveCanonicalProductVariant(
     const mappedFormat = parseProductFormat(mappedVariant.product_format);
     const mappingConflicts =
       !mappedFlavourMatches ||
-      (evidence.unitCount != null &&
-        !reviewedCountIdentity(mappedVariant.display_name, evidence.unitCount, evidence.unitType, String(options.contractVersion) === "4") &&
-        !reviewedCountIdentity(mappedVariant.variant_key, evidence.unitCount, evidence.unitType, String(options.contractVersion) === "4")) ||
+      (evidence.unitCount != null && !matchesCanonicalPhysicalCount(mappedVariant, evidence, options.contractVersion)) ||
       (evidence.size && sizeKey(evidence.size) !== sizeKey(mappedSize)) ||
       (Number(evidence.packCount) > 1 &&
         Number(evidence.packCount) !== Number(mappedVariant.pack_count)) ||
@@ -3917,9 +3937,7 @@ async function resolveCanonicalProductVariant(
       const evidenceMatches =
         flavourMatches &&
         (!evidence.size || sizeKey(evidence.size) === sizeKey(variantSize)) &&
-        (evidence.unitCount == null ||
-          reviewedCountIdentity(variant.display_name, evidence.unitCount, evidence.unitType, String(options.contractVersion) === "4") ||
-          reviewedCountIdentity(variant.variant_key, evidence.unitCount, evidence.unitType, String(options.contractVersion) === "4")) &&
+        (evidence.unitCount == null || matchesCanonicalPhysicalCount(variant, evidence, options.contractVersion)) &&
         (evidence.packCount === null ||
           Number(evidence.packCount) === Number(variant.pack_count)) &&
         (!evidence.productFormat ||
@@ -4987,7 +5005,11 @@ function buildVariantEvidence(row, mapping, productVariant = null, contractOptio
     approved_mapping_id: mapping?.id ?? null,
   };
   const reviewedCountIdentity = row.__reviewed_catalogue_identity;
-  if (String(contractOptions.contractVersion) === "4" && evidence.unitCount != null) {
+  if (!mapping && productVariant?.nutrition_override?.reviewed_physical_count &&
+      !matchesCanonicalPhysicalCount(productVariant, evidence, contractOptions.contractVersion)) {
+    throw new Error("reviewed canonical physical count mismatch");
+  }
+  if (["2", "4"].includes(String(contractOptions.contractVersion)) && evidence.unitCount != null) {
     variantEvidence.unit_count = evidence.unitCount;
     variantEvidence.unit_type = evidence.unitType;
   }

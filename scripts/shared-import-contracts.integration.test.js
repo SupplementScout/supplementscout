@@ -102,7 +102,7 @@ test("new shared import helper contracts on isolated local PostgreSQL", {
     return result.stdout.trim();
   }
   const started = docker(["run", "--pull", "never", "--detach", "--rm", "--network", "none", "--name", container,
-    "--label", "supplementscout.test=shared-import-contracts", "--user", "postgres", "--entrypoint", "bash", IMAGE, "-c",
+    "--label", "supplementscout.test=shared-import-contracts", "--tmpfs", "/var/lib/postgresql/data", "--user", "postgres", "--entrypoint", "bash", IMAGE, "-c",
     "initdb -D /tmp/shared-import-pgdata -U postgres --locale=en_US.UTF-8 --encoding=UTF8 --auth=trust && exec postgres -D /tmp/shared-import-pgdata -c listen_addresses='' -c unix_socket_directories=/tmp"], { timeout: 30000 });
   assert.equal(started.status, 0, started.stderr);
   try {
@@ -112,7 +112,7 @@ test("new shared import helper contracts on isolated local PostgreSQL", {
     assert.equal(instance.Id, started.stdout.trim());
     assert.equal(instance.Config.Labels["supplementscout.test"], "shared-import-contracts");
     assert.equal(instance.HostConfig.NetworkMode, "none");
-    assert.deepEqual(instance.Mounts, []);
+    assert.ok(instance.Mounts.every(mount => mount.Type === "tmpfs" && mount.Destination === "/var/lib/postgresql/data"));
     assert.deepEqual(instance.NetworkSettings.Ports, {});
     waitForStablePostgres(() => docker(["exec", container, "psql", "-h", "/tmp", "-X", "--no-psqlrc", "-U", "postgres", "-Atc", "select 1"]));
     assert.equal(sql("select current_setting('server_version_num');"), "170006");
@@ -153,6 +153,67 @@ test("new shared import helper contracts on isolated local PostgreSQL", {
       assert.ok(proposal.includes("-- Guarded consumer changes"));
       sql(proposal.split("-- Guarded consumer changes")[0] + "\ncommit;");
     }
+    await t.test("reviewed physical-count facts match only exact source packs and peer identities", () => {
+      const proposal = fs.readFileSync(path.join(ROOT, "supabase/proposals/20261210163000_reviewed_variant_physical_count.sql"), "utf8");
+      assert.ok(proposal.includes("-- Replace exactly the verified installed definitions"));
+      sql(`alter table public.product_variants add column nutrition_override jsonb not null default '{}';
+        create function public.retailer_catalogue_sha256_json(jsonb) returns text language sql immutable as
+          $$select encode(sha256(convert_to(atomic_import_private.canonical_json($1),'UTF8')),'hex')$$;`);
+      sql(proposal.split("-- Replace exactly the verified installed definitions")[0] + "\ncommit;");
+      function source(rawCount, unit, count, name, version = "2") {
+        return literal(JSON.stringify({ meta: { version }, product_variant: { evidence: { unit_count: count, unit_type: unit } },
+          retailer_product: { action: "create", values: { external_options: { Size: rawCount }, external_name: name } } })) + "::jsonb";
+      }
+      const bind = (count, unit, servings, unitsPerServing) => {
+        const sourceUrl = "https://manufacturer.example/physical-pack";
+        const evidence = "Exact manufacturer and attached retailer physical pack reviewed.";
+        return {
+          source_url: sourceUrl, evidence, before_nutrition_override: {}, after_nutrition_override: {
+            unit_count: count, unit_type: unit,
+            ...(servings === null ? {} : { serving_count_verified: servings }),
+            ...(unitsPerServing === null ? {} : { units_per_serving: unitsPerServing }),
+            reviewed_physical_count: { source_url: sourceUrl, evidence, evidence_sha256: "a".repeat(64), retailer_bindings: [] },
+          },
+        };
+      };
+      const sq = value => literal(JSON.stringify(value)) + "::jsonb";
+      for (const [count, unit, servings, perServing] of [[120,"capsule",60,2],[60,"capsule",60,1],[90,"capsule",30,3],
+        [90,"softgel",90,1],[180,"tablet",60,3],[90,"capsule",null,3],[120,"capsule",60,null]]) {
+        const proof = bind(count, unit, servings, perServing);
+        sql(`select atomic_import_private.assert_reviewed_physical_count_change(${sq(proof)});`);
+      }
+      sql(`select atomic_import_private.assert_reviewed_physical_count_change(${sq(bind(120,"capsule",60,1))});`, false, /PVN_PHYSICAL_COUNT_INVALID/);
+      sql(`select atomic_import_private.assert_reviewed_physical_count_change(${sq(bind(null,"capsule",60,null))});`, false, /PVN_PHYSICAL_COUNT_INVALID/);
+      const pack = bind(120,"capsule",60,2).after_nutrition_override;
+      sql(`insert into product_variants (id,product_id,variant_key,display_name,size_unit,size_value,pack_count,is_default,nutrition_override)
+        values (99000,99000,'60-servings','60 servings','servings',60,1,false,${sq(pack)});`);
+      for (const version of ["2", "4"]) {
+        sql(`select atomic_import_private.assert_reviewed_standard_physical_count(${source("120 Caps","capsules","120","ZMA 120 capsules",version)},v)
+          from product_variants v where id=99000;`);
+        for (const invalid of [
+          source("60 Caps","capsules","60","ZMA 60 capsules",version),
+          source("120 Caps","capsules","120","ZMA 60 capsules",version),
+          source("60 servings","capsules","120","ZMA",version),
+        ]) {
+          sql(`select atomic_import_private.assert_reviewed_standard_physical_count(${invalid},v)
+            from product_variants v where id=99000;`, false, /IMPORT_REVIEWED_PHYSICAL_COUNT_MISMATCH/);
+        }
+      }
+      sql(`select atomic_import_private.assert_reviewed_physical_count_peers(v,${sq(pack)},true)
+        from product_variants v where id=99000;`);
+      sql(`insert into retailer_products (id,retailer_id,product_id,product_variant_id,external_name,external_options)
+        values (99000,17,99000,99000,'ZMA 60 Caps','{"Size":"60 Caps"}');`);
+      sql(`select atomic_import_private.assert_reviewed_physical_count_peers(v,${sq(pack)},true)
+        from product_variants v where id=99000;`, false, /PVN_PHYSICAL_COUNT_PEER_STATE_CHANGED/);
+      const peer = { id: "99000", retailer_id: "17", external_product_id: null, external_variant_id: null, external_sku: null,
+        external_name: "ZMA 60 Caps", external_gtin: null, external_options: { Size: "60 Caps" } };
+      const digest = sql(`select public.retailer_catalogue_sha256_json(${sq(peer)});`);
+      pack.reviewed_physical_count.retailer_bindings = [{ mapping_id: "99000", identity_sha256: digest, evidence_sha256: "b".repeat(64) }];
+      sql(`select atomic_import_private.assert_reviewed_physical_count_peers(v,${sq(pack)},true)
+        from product_variants v where id=99000;`, false, /PVN_PHYSICAL_COUNT_CONFLICTING_RETAILER/);
+      sql(`set role service_role; select atomic_import_private.reviewed_source_physical_count('{}');`, false, /permission denied/);
+      sql("delete from retailer_products where id=99000; delete from product_variants where id=99000;");
+    });
     await t.test("JS and PostgreSQL canonical bytes and hashes, including native numeric metadata", () => {
       for (const value of [
         { "2": 2, "10": 10, A: "Carb-X", a: "carb-x", é: "é", "😀": true, "\ue000": null },
