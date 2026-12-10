@@ -173,10 +173,10 @@
   },
   "physical_count": {
     "pr": 621,
-    "head": "b83a26c8c6a522076e52317370af0ffdfe21af73",
+    "head": "554ea7cfcc32c57dd9d918cdb32c0595fa7f9e48",
     "broad_held_head": "f69a7058fdb989bef2bb1ad15d1cce68fd5e3f71",
-    "forward_sha256": "643c5b815a8f53cae1dcc8f4268b2d26a154305b32ff8762f235e268e6555c55",
-    "rollback_sha256": "2d0b31c8a379bc67d8bd680552f127e808e3a592820195fa74b06c0f34af0110",
+    "forward_sha256": "e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e",
+    "rollback_sha256": "cc1d4ca4f93ba79e003d6cb3dfe7c2c6664c0d4eeceb27407d1f36b4dc59c3dd",
     "previous_product_data_commits": [
       "25dd99e8",
       "ab4794e0",
@@ -351,6 +351,7 @@
         "same-serving different pack",
         "bound default",
         "conflicting attached retailer pack",
+        "conflicting split count options",
         "missing verified physical and serving facts",
         "unverified unit-pricing flag",
         "independent nutrition flag",
@@ -366,11 +367,16 @@
       "constraints": [
         "CHECK (((unit_count IS NULL) OR (unit_count > 0)))"
       ]
-    }
+    },
+    "existing_indexes": [
+      "product_variants_product_key_unique",
+      "retailer_products_product_variant_id_idx",
+      "retailer_products_product_id_idx"
+    ]
   },
   "refresh": {
     "pr": 620,
-    "head": "65e3c5f9687a963c0be3be34a0dd8f15ade2b296",
+    "head": "f69e4377102ae95f7ace555c77721db9cc8895ae",
     "profiles": [
       "fit-house",
       "10reps",
