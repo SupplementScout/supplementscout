@@ -26,11 +26,12 @@ const stockIdentity=require("./lib/fit-house-stock-identity");
 const {createSequentialExecutionProgress,applyRefreshChild,summariseCommittedRefresh}=require("./lib/retailer-offer-sync/sequential-execution-progress");
 const {enforceExactConfirmationScope,loadExactConfirmationScope,stateFingerprint}=require("./lib/retailer-offer-sync/exact-confirmation-scope");
 const PROFILE=process.env.RETAILER_REFRESH_PROFILE||"fit-house";
-const PROFILE_CONFIGS={"holland-barrett":"../config/retailers/holland-barrett-offer-sync.json","fit-house":"../config/retailers/fit-house-offer-sync.json","simply-supplements":"../config/retailers/simply-supplements-offer-sync.json","dolphin-vegan-protein":"../config/retailers/dolphin-vegan-protein-offer-sync.json","discount-supplements":"../config/retailers/discount-supplements-offer-sync.json","kior-health":"../config/retailers/kior-offer-sync.json","predators-gear":"../config/retailers/predators-gear-offer-sync.json","10reps":"../config/retailers/10reps-offer-sync.json","gladiator-nutrition":"../config/retailers/gladiator-nutrition-offer-sync.json","gladiator-nutrition-staging":"../config/retailers/gladiator-nutrition-staging-offer-sync.json"};
+const { sharedRunnerProfile } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
 const MAXIMUM_SEQUENTIAL_CHILDREN=50;
 const MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD=20;
-invariantProfile(PROFILE_CONFIGS[PROFILE],`unsupported retailer refresh profile ${PROFILE}`);
-const config=require(PROFILE_CONFIGS[PROFILE]);
+const config = sharedRunnerProfile(PROFILE);
+invariantProfile(config,`unsupported retailer refresh profile ${PROFILE}`);
+
 config.output_directory||="fit-house-offer-refresh";
 config.environment_prefix||="FIT_HOUSE_SYNC";
 config.phase_prefix||="FIT_HOUSE_REFRESH";

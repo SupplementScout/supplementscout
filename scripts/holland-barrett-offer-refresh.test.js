@@ -160,7 +160,7 @@ test("H&B preparation blocks control writes before credentials and still require
   const bytes = JSON.stringify(fixtureManifest, null, 2) + "\n";
   const fixtureConfig = { ...config, preparation_only: true, manifest_sha256: digest(bytes) };
   const engine = loadEngine(snapshot(), {}, {
-    "../config/retailers/holland-barrett-offer-sync.json": fixtureConfig,
+    "./lib/retailer-offer-sync/mixed-refresh-profiles": { sharedRunnerProfile: () => fixtureConfig },
     "node:fs": { ...fs, readFileSync(file, encoding) {
       if (path.resolve(file) === path.join(ROOT, config.manifest_path)) return encoding ? bytes : Buffer.from(bytes);
       if (String(file).includes("credentials")) throw new Error("UNEXPECTED_CREDENTIAL_ACCESS");

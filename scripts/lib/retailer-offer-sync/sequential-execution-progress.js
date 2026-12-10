@@ -134,10 +134,13 @@ async function applyRefreshChild(client, child, request) {
 
 function summariseCommittedRefresh(children, executions, expected) {
   invariant(children.length === executions.length, "Missing committed refresh receipt");
+  const retailerId = String(children[0]?.artifact.retailer_id ?? "");
+  invariant(retailerId.length > 0, "Missing committed refresh retailer");
   const uniqueRuns = new Set();
   const byOffer = new Map();
   let history = 0;
   for (const [index, child] of children.entries()) {
+    invariant(String(child.artifact.retailer_id) === retailerId, "Committed refresh crosses retailers");
     const result = executions[index].result;
     invariant(result.child_plan_id === child.child_plan_id && !uniqueRuns.has(result.run_id), "Duplicate or mismatched committed refresh receipt");
     uniqueRuns.add(result.run_id);
@@ -153,7 +156,7 @@ function summariseCommittedRefresh(children, executions, expected) {
     }
   }
   invariant(history === expected.row_count_deltas.price_history, "Committed refresh history differs from plan");
-  return { kind: "mixed-refresh-transaction-receipts-v1", price_history_delta: history, offers: [...byOffer.values()] };
+  return { kind: "mixed-refresh-transaction-receipts-v1", retailer_id: retailerId, price_history_delta: history, offers: [...byOffer.values()] };
 }
 
 module.exports = { createSequentialExecutionProgress, applyRefreshChild, summariseCommittedRefresh };

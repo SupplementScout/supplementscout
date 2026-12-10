@@ -7,6 +7,7 @@ const { canonicalJson, normalizeDecimalString } = require("./lib/canonical-json"
 const { canonicalizeTimestamps, timestampEpochNanoseconds } = require("./lib/canonical-timestamp");
 const { reconcileApprovedCatalogueScope } = require("./lib/feed-variant-guards");
 const { normalizeConnectionString, withPostgresRoleSession } = require("./lib/retailer-offer-sync/production-role-session");
+const { mixedRefreshContract } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
 const sourceProfile = require("../config/retailers/holland-barrett-offer-sync.json");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -232,6 +233,7 @@ function verifyPostflight(baseline, after, execution) {
   invariant(execution.result === "PASS" || execution.result === "PASS_WITH_REVIEW", "Apply result did not pass");
   invariant(execution.approved_mapping_count === baseline.snapshot.row_count, "Approved mapping count drift");
   invariant(execution.blocked_row_count === 0, "Apply contains blocked rows");
+  invariant(Number.isSafeInteger(execution.executed_plan_count) && execution.executed_plan_count >= 0, "Invalid executed plan count");
   invariant(execution.executed_plan_count === execution.executable_plan_count, "Executed plan count differs from executable plan count");
   invariant(after.row_count === baseline.snapshot.row_count, "Retailer mapping or offer row-count drift");
   if (baseline.snapshot.historical_rows) {
@@ -243,11 +245,35 @@ function verifyPostflight(baseline, after, execution) {
   const afterByOffer = new Map(after.rows.map((row) => [row.offer_id, row]));
   const reviewIds = new Set((execution.review_rows || []).map((row) => String(row.offer_id)));
   const transactions = execution.transaction_scoped_verification;
-  const expectsTransactions = ["jons-supplements", "simply-supplements", "fit-house", "six-pack-supplements"].includes(baseline.profile)
-    && execution.executed_plan_count > 0 && Array.isArray(execution.executions);
-  if (expectsTransactions || transactions) {
+  const contract = mixedRefreshContract(baseline.profile);
+  if ((contract && execution.executed_plan_count > 0) || transactions !== undefined) {
     invariant(transactions?.kind === "mixed-refresh-transaction-receipts-v1" && Array.isArray(transactions.offers), "Missing transaction-scoped refresh evidence");
+    invariant(contract && transactions.retailer_id === contract.retailerId &&
+      baseline.snapshot.rows.every(row => String(row.retailer_id) === contract.retailerId),
+    "Transaction evidence retailer differs from the independent baseline");
     invariant(transactions.price_history_delta === execution.expected_deltas?.row_count_deltas?.price_history, "Transaction history evidence differs from plan");
+    invariant(Array.isArray(execution.executions) && execution.executions.length > 0, "Missing guarded child execution receipts");
+    let receiptsRows = 0;
+    let receiptsHistory = 0;
+    const childIds = new Set();
+    const runIds = new Set();
+    for (const receipt of execution.executions) {
+      invariant(receipt?.status === "APPLIED" && receipt.noop !== true && !receipt.code &&
+        typeof receipt.child_plan_id === "string" && receipt.child_plan_id.length > 0 &&
+        typeof receipt.run_id === "string" && receipt.run_id.length > 0 &&
+        !childIds.has(receipt.child_plan_id) && !runIds.has(receipt.run_id),
+      "Invalid or duplicate committed child receipt");
+      invariant(Number.isSafeInteger(receipt.business_writes) && receipt.business_writes > 0 &&
+        receipt.business_writes === receipt.row_approvals_created && receipt.business_writes === receipt.row_approvals_consumed &&
+        Number.isSafeInteger(receipt.price_history_delta) && receipt.price_history_delta >= 0,
+      "Invalid committed child receipt deltas");
+      childIds.add(receipt.child_plan_id);
+      runIds.add(receipt.run_id);
+      receiptsRows += receipt.business_writes;
+      receiptsHistory += receipt.price_history_delta;
+    }
+    invariant(receiptsRows === execution.executed_plan_count && receiptsHistory === transactions.price_history_delta,
+      "Committed child receipts do not account for the executed scope");
   }
   const planned = new Map((transactions?.offers ?? []).map(row => [String(row.offer_id), row]));
   if (transactions) invariant(planned.size === transactions.offers.length && planned.size === execution.executed_plan_count, "Duplicate or missing transaction offer evidence");

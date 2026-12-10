@@ -86,10 +86,11 @@ test("automation reuses one registered expiry across every sequential child",()=
 });
 
 const { applyRefreshChild, summariseCommittedRefresh } = require("./lib/retailer-offer-sync/sequential-execution-progress");
+const { SHARED_RUNNER_CONFIGS, mixedRefreshContract } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
 const { baselineHash, verifyPostflight } = require("./retailer-offer-refresh-postflight");
 
 function refreshEvidence(profile) {
-  const retailerId = profile === "jons-supplements" ? "10" : "7";
+  const retailerId = mixedRefreshContract(profile)?.retailerId ?? "5";
   const now = "2026-12-10T12:00:00.000Z";
   const before = { offer_id: "42", mapping_id: "7", retailer_id: retailerId, mapping_product_id: "100", mapping_variant_id: "101", external_product_id: "shop-parent", external_variant_id: "shop-variant", external_sku: null, external_gtin: null, external_options: {}, offer_product_id: "100", offer_variant_id: "101", price: "10", shipping_cost: "2", total_price: "12",
     in_stock: true, url: "https://shop.example/a", external_url: "https://shop.example/a", last_checked_at: "2026-12-10T11:00:00.000Z" };
@@ -141,6 +142,9 @@ test("refresh rejects forbidden scope, rollback, replay, missing and inconsisten
     f => { f.receipt.price_history_delta = 1; },
     f => { f.receipt.row_approvals_consumed = 0; },
     f => { f.receipt.actual_migration_fingerprint = "other-ledger"; },
+    f => { f.receipt.execution_fingerprint = "other-child-plan"; },
+    f => { f.receipt.expected_deltas.logical_field_deltas.offer_stock_updates = 0; },
+    f => { f.client.query = async () => { throw new Error("ambiguous commit timeout"); }; },
     f => { f.client.query = async () => ({ rows: [] }); },
     f => { f.client.query = async () => { throw new Error("serialization failure"); }; },
   ]) {
@@ -151,6 +155,41 @@ test("refresh rejects forbidden scope, rollback, replay, missing and inconsisten
   const f = refreshEvidence("simply-supplements");
   await assert.rejects(async () => summariseCommittedRefresh([f.child, f.child], [{ result: f.receipt }, { result: f.receipt }], f.deltas), /Duplicate/);
   await assert.rejects(async () => summariseCommittedRefresh([f.child], [], f.deltas), /Missing/);
+});
+
+test("all mixed writers and postflight aliases require guarded child receipts", async t => {
+  const profiles = [...Object.keys(SHARED_RUNNER_CONFIGS), "jons-supplements", "10-reps", "dolphin-fitness"];
+  for (const profile of profiles) {
+    await t.test(profile, async () => {
+      const f = refreshEvidence(profile);
+      delete f.report.executions;
+      assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /Missing transaction/);
+      f.report.transaction_scoped_verification = { kind: "invalid", offers: [] };
+      assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /Missing transaction/);
+      const receipt = await applyRefreshChild(f.client, f.child, f.request);
+      f.report.transaction_scoped_verification = summariseCommittedRefresh([f.child], [{ result: receipt }], f.deltas);
+      assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /Missing guarded child/);
+      f.report.executions = [receipt];
+      assert.doesNotThrow(() => verifyPostflight(f.baseline, f.snapshot, f.report));
+      f.report.transaction_scoped_verification.retailer_id = "17";
+      assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /retailer differs/);
+      f.report.transaction_scoped_verification.retailer_id = mixedRefreshContract(profile).retailerId;
+      receipt.business_writes = 2;
+      assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /child receipt deltas/);
+    });
+  }
+});
+
+test("mixed no-op and Six Pack legacy execution retain independent postflight", () => {
+  const skipped = refreshEvidence("fit-house");
+  Object.assign(skipped.report, { execution_offer_ids: [], executable_plan_count: 0, executed_plan_count: 0 });
+  delete skipped.report.executions;
+  delete skipped.report.expected_deltas;
+  assert.doesNotThrow(() => verifyPostflight(skipped.baseline, skipped.baseline.snapshot, skipped.report));
+  const legacy = refreshEvidence("six-pack-supplements");
+  delete legacy.report.executions;
+  assert.equal(mixedRefreshContract("six-pack-supplements"), null);
+  assert.doesNotThrow(() => verifyPostflight(legacy.baseline, legacy.snapshot, legacy.report));
 });
 
 test("independent postflight demands exact after-state and fails closed on missing evidence or readback timeout", async () => {

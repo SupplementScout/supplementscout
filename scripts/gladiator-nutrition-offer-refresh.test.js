@@ -195,8 +195,9 @@ test("Gladiator adopts the shared row-manifest profile with exactly 603 existing
 });
 
 test("Gladiator registry keeps exact and isolated STAGING 12 and PRODUCTION 15 profiles", () => {
-  const runtime = fs.readFileSync(path.join(ROOT, "scripts/fit-house-offer-refresh.js"), "utf8");
-  assert.match(runtime, /"gladiator-nutrition-staging":"\.\.\/config\/retailers\/gladiator-nutrition-staging-offer-sync\.json"/);
+  const { sharedRunnerProfile } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
+  assert.deepEqual(sharedRunnerProfile("gladiator-nutrition-staging"), stagingConfig);
+  assert.deepEqual(sharedRunnerProfile("gladiator-nutrition"), config);
   assert.equal(stagingConfig.retailer_id, 12);
   assert.equal(stagingConfig.retailer_slug, "gladiator-nutrition");
   assert.equal(stagingConfig.approved_mapping_count, 46);
@@ -424,14 +425,14 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
     .replaceAll("${{ env.RETAILER_REFRESH_PROFILE }}", parsedJob.env.RETAILER_REFRESH_PROFILE)
     .replaceAll("$RETAILER_REFRESH_PROFILE", parsedJob.env.RETAILER_REFRESH_PROFILE)
     .replaceAll("env.RETAILER_REFRESH_CRON", `'${parsedJob.env.RETAILER_REFRESH_CRON}'`);
-  assert.equal((runtime.match(/gladiator-nutrition/g) || []).length, 4);
+  assert.doesNotMatch(runtime, /gladiator-nutrition/);
   // Reviewed reseal: generic Default/sibling quarantine, exact partition accounting and safe SQL diagnostics.
   // Other profiles keep the shared pre-source owner-policy gate and generic path.
   // The source-kind adapter and preparation guard add no retailer condition to core.
   // Generic environment aliases retain precedence of every existing profile value.
   // 7 December: complete mixed-stock reporting and pence-based validator metrics.
   // Preserve approval and threshold bindings while verifying mixed-refresh receipts in a repeatable-read transaction.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "162c52537c3024e8da1793858371080394c95f5422361e6821d8fa779fc33869");
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "ea5c5aad0d6842207e08aa2300aa6116144bfae777965a564c6be85f77ac9553");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
