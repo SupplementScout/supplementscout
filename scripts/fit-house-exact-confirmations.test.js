@@ -140,7 +140,7 @@ test('actual ordinary apply control flow reaches no registration for drift, even
  const filename=path.join(ROOT,'scripts/fit-house-offer-refresh.js'),source=fs.readFileSync(filename,'utf8');
  async function exercise(f,profileConfig=config){
   const harness={run:f.run,validations:f.validations,registrations:0,validationsCalled:0},runtimeModule={exports:{}};
-  const nativeRequire=createRequire(filename),requireForTest=id=>id==='../config/retailers/fit-house-offer-sync.json'?profileConfig:nativeRequire(id);
+  const nativeRequire=createRequire(filename),requireForTest=id=>id==='./lib/retailer-offer-sync/mixed-refresh-profiles'?{sharedRunnerProfile:()=>profileConfig}:nativeRequire(id);
   const context={module:runtimeModule,exports:runtimeModule.exports,require:requireForTest,__dirname:path.dirname(filename),__filename:filename,
    process:{env:{GITHUB_ACTIONS:'true'}},Buffer,console,Date,setTimeout,clearTimeout,harness};
   // Stub external I/O only. The production executeRefresh and exact gate run unchanged.

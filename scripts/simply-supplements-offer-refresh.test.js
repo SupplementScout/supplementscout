@@ -635,8 +635,24 @@ test("Simply DB postflight proves executable freshness, review isolation and pla
   const snapshot = { row_count: 2, price_history_count: 4, rows: [row(1, true, "2026-08-29T00:00:00Z"), row(2, true, "2026-08-29T00:00:00Z")] };
   const baseline = { schema_version: 1, kind: "retailer-offer-refresh-db-baseline", result: "PASS", profile: "simply-supplements", snapshot };
   baseline.evidence_hash = baselineHash(baseline);
-  const execution = { result: "PASS_WITH_REVIEW", approved_mapping_count: 2, executable_plan_count: 1, executed_plan_count: 1, review_row_count: 1, blocked_row_count: 0, review_rows: [{ offer_id: "2" }], expected_deltas: { row_count_deltas: { price_history: 0 }, logical_field_deltas: { offer_price_updates: 0, offer_stock_updates: 1, last_checked_at_updates: 1 } } };
+  const report = { result: "PASS_WITH_REVIEW", approved_mapping_count: 2, executable_plan_count: 1, executed_plan_count: 1, review_row_count: 1, blocked_row_count: 0, review_rows: [{ offer_id: "2" }], expected_deltas: { row_count_deltas: { price_history: 0 }, logical_field_deltas: { offer_price_updates: 0, offer_stock_updates: 1, last_checked_at_updates: 1 } } };
   const after = { row_count: 2, price_history_count: 4, rows: [row(1, false, "2026-08-30T00:00:00Z"), row(2, true, "2026-08-29T00:00:00Z")] };
+  const { summariseCommittedRefresh } = require("./lib/retailer-offer-sync/sequential-execution-progress");
+  const withReceipt = (report, rows) => {
+    const count = rows.length;
+    const expected = { ...report.expected_deltas, row_count_deltas: {
+      products: 0, product_variants: 0, retailer_products: 0, offers: 0, price_history: 0,
+    } };
+    const receipt = { status: "APPLIED", child_plan_id: "child-1", run_id: "run-1",
+      recovery_manifest_id: "recovery-1", execution_fingerprint: "a".repeat(64), actual_migration_fingerprint: "b".repeat(64),
+      business_writes: count, row_approvals_created: count, row_approvals_consumed: count, price_history_delta: 0, expected_deltas: expected };
+    const child = { child_plan_id: "child-1", artifact: { retailer_id: rows[0].retailer_id, rows: rows.map(row => ({
+      offer_id: row.offer_id, atomic_plan: { offer: { values: row }, retailer_product: { values: { external_url: row.external_url } } },
+    })) } };
+    return { ...report, expected_deltas: expected, executions: [receipt],
+      transaction_scoped_verification: summariseCommittedRefresh([child], [{ result: receipt }], expected) };
+  };
+  const execution = withReceipt(report, [after.rows[0]]);
   const result = verifyPostflight(baseline, after, execution);
   assert.equal(result.result, "PASS");
   assert.equal(result.freshness_change_count, 1);
@@ -657,13 +673,13 @@ test("Simply DB postflight proves executable freshness, review isolation and pla
   const rowBoundExecution = { ...execution, review_rows: undefined, rows: [{ offer_id: "1" }] };
   assert.equal(verifyPostflight(baseline, after, rowBoundExecution).freshness_change_count, 1);
   assert.throws(
-    () => verifyPostflight(baseline, after, { ...rowBoundExecution, rows: [{ offer_id: "1" }, { offer_id: "2" }] }),
+    () => verifyPostflight(baseline, after, { ...rowBoundExecution, execution_offer_ids: ["1", "2"] }),
     /Execution offer scope differs from executed plan count/
   );
 
   const freshnessOnlyExecution = { result: "PASS", approved_mapping_count: 2, executable_plan_count: 2, executed_plan_count: 2, review_row_count: 0, blocked_row_count: 0, review_rows: [] };
   const freshnessOnlyAfter = { row_count: 2, price_history_count: 4, rows: [row(1, true, "2026-08-30T00:00:00Z"), row(2, true, "2026-08-30T00:00:00Z")] };
-  assert.equal(verifyPostflight(baseline, freshnessOnlyAfter, freshnessOnlyExecution).freshness_change_count, 2);
+  assert.equal(verifyPostflight(baseline, freshnessOnlyAfter, withReceipt(freshnessOnlyExecution, freshnessOnlyAfter.rows)).freshness_change_count, 2);
 });
 
 test("DB baseline evidence hash is stable across PostgreSQL Date serialization", () => {

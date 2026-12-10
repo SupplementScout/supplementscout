@@ -7,6 +7,7 @@ const { canonicalJson, normalizeDecimalString } = require("./lib/canonical-json"
 const { canonicalizeTimestamps, timestampEpochNanoseconds } = require("./lib/canonical-timestamp");
 const { reconcileApprovedCatalogueScope } = require("./lib/feed-variant-guards");
 const { normalizeConnectionString, withPostgresRoleSession } = require("./lib/retailer-offer-sync/production-role-session");
+const { mixedRefreshContract } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
 const sourceProfile = require("../config/retailers/holland-barrett-offer-sync.json");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -232,6 +233,7 @@ function verifyPostflight(baseline, after, execution) {
   invariant(execution.result === "PASS" || execution.result === "PASS_WITH_REVIEW", "Apply result did not pass");
   invariant(execution.approved_mapping_count === baseline.snapshot.row_count, "Approved mapping count drift");
   invariant(execution.blocked_row_count === 0, "Apply contains blocked rows");
+  invariant(Number.isSafeInteger(execution.executed_plan_count) && execution.executed_plan_count >= 0, "Invalid executed plan count");
   invariant(execution.executed_plan_count === execution.executable_plan_count, "Executed plan count differs from executable plan count");
   invariant(after.row_count === baseline.snapshot.row_count, "Retailer mapping or offer row-count drift");
   if (baseline.snapshot.historical_rows) {
@@ -242,8 +244,49 @@ function verifyPostflight(baseline, after, execution) {
   const beforeByOffer = new Map(baseline.snapshot.rows.map((row) => [row.offer_id, row]));
   const afterByOffer = new Map(after.rows.map((row) => [row.offer_id, row]));
   const reviewIds = new Set((execution.review_rows || []).map((row) => String(row.offer_id)));
+  const transactions = execution.transaction_scoped_verification;
+  const contract = mixedRefreshContract(baseline.profile);
+  if (contract && execution.executed_plan_count === 0 && execution.executions !== undefined) {
+    invariant(Array.isArray(execution.executions) && execution.executions.length === 0, "Guarded child receipts contradict a zero-execution report");
+  }
+  if ((contract && execution.executed_plan_count > 0) || transactions !== undefined) {
+    invariant(transactions?.kind === "mixed-refresh-transaction-receipts-v1" && Array.isArray(transactions.offers), "Missing transaction-scoped refresh evidence");
+    invariant(contract && transactions.retailer_id === contract.retailerId &&
+      baseline.snapshot.rows.every(row => String(row.retailer_id) === contract.retailerId),
+    "Transaction evidence retailer differs from the independent baseline");
+    invariant(transactions.price_history_delta === execution.expected_deltas?.row_count_deltas?.price_history, "Transaction history evidence differs from plan");
+    invariant(Array.isArray(execution.executions) && execution.executions.length > 0, "Missing guarded child execution receipts");
+    let receiptsRows = 0;
+    let receiptsHistory = 0;
+    const childIds = new Set();
+    const runIds = new Set();
+    for (const receipt of execution.executions) {
+      invariant(receipt?.status === "APPLIED" && receipt.noop !== true && !receipt.code &&
+        typeof receipt.child_plan_id === "string" && receipt.child_plan_id.length > 0 &&
+        typeof receipt.run_id === "string" && receipt.run_id.length > 0 &&
+        /^[0-9a-f]{64}$/i.test(receipt.execution_fingerprint ?? "") &&
+        /^[0-9a-f]{64}$/i.test(receipt.actual_migration_fingerprint ?? "") &&
+        typeof receipt.recovery_manifest_id === "string" && receipt.recovery_manifest_id.length > 0 &&
+        !childIds.has(receipt.child_plan_id) && !runIds.has(receipt.run_id),
+      "Invalid or duplicate committed child receipt");
+      invariant(Number.isSafeInteger(receipt.business_writes) && receipt.business_writes > 0 &&
+        receipt.business_writes === receipt.row_approvals_created && receipt.business_writes === receipt.row_approvals_consumed &&
+        Number.isSafeInteger(receipt.price_history_delta) && receipt.price_history_delta >= 0 &&
+        receipt.expected_deltas?.row_count_deltas?.price_history === receipt.price_history_delta &&
+        ["products", "product_variants", "retailer_products", "offers"].every(key => receipt.expected_deltas.row_count_deltas[key] === 0),
+      "Invalid committed child receipt deltas");
+      childIds.add(receipt.child_plan_id);
+      runIds.add(receipt.run_id);
+      receiptsRows += receipt.business_writes;
+      receiptsHistory += receipt.price_history_delta;
+    }
+    invariant(receiptsRows === execution.executed_plan_count && receiptsHistory === transactions.price_history_delta,
+      "Committed child receipts do not account for the executed scope");
+  }
+  const planned = new Map((transactions?.offers ?? []).map(row => [String(row.offer_id), row]));
+  if (transactions) invariant(planned.size === transactions.offers.length && planned.size === execution.executed_plan_count, "Duplicate or missing transaction offer evidence");
   const executedRows = Array.isArray(execution.rows) ? execution.rows : [];
-  const executionOfferIds = execution.execution_offer_ids ||
+  const executionOfferIds = execution.execution_offer_ids || (transactions ? [...planned.keys()] : null) ||
     (executedRows.length ? executedRows.map((row) => row.offer_id) : null) ||
     baseline.snapshot.rows.filter((row) => !reviewIds.has(row.offer_id)).map((row) => row.offer_id);
   invariant(executionOfferIds.every((offerId) => offerId !== undefined && offerId !== null), "Execution row lacks offer ID");
@@ -270,6 +313,17 @@ function verifyPostflight(baseline, after, execution) {
     if (current.url !== before.url) offerUrlChanges += 1;
     if (current.external_url !== before.external_url) mappingUrlChanges += 1;
     if (executionIds.has(offerId)) {
+      if (transactions) {
+        const exact = planned.get(offerId);
+        invariant(exact, `Missing transaction evidence for offer ${offerId}`);
+        for (const field of ["price", "shipping_cost", "total_price"]) {
+          invariant(decimalEqual(current[field], exact[field], field), `Unexpected ${field} for offer ${offerId}`);
+        }
+        for (const field of ["in_stock", "url", "external_url"]) {
+          invariant(current[field] === exact[field], `Unexpected ${field} for offer ${offerId}`);
+        }
+        invariant(epoch(current.last_checked_at) === epoch(exact.checked_at), `Unexpected freshness for offer ${offerId}`);
+      }
       invariant(epoch(current.last_checked_at) > epoch(before.last_checked_at), `Executable offer ${offerId} did not advance freshness`);
       freshnessChanges += 1;
     } else {
@@ -306,7 +360,7 @@ function verifyPostflight(baseline, after, execution) {
     invariant(rawHistoryDelta === historyDelta + confirmationDelta, "Price observation breakdown differs from raw history delta");
     invariant(confirmationDelta >= 0 && confirmationDelta <= execution.executed_plan_count, "Daily confirmation delta exceeds executed scope");
   }
-  return { ...(PROFILES[baseline.profile]?.membership ? bindMembership() : {}), schema_version: 1, kind: "retailer-offer-refresh-db-postflight", result: "PASS", profile: baseline.profile, approved_mapping_count: execution.approved_mapping_count, executable_plan_count: execution.executable_plan_count, executed_plan_count: execution.executed_plan_count, review_row_count: execution.review_row_count, blocked_row_count: execution.blocked_row_count, price_change_count: priceChanges, stock_change_count: stockChanges, shipping_change_count: shippingChanges, total_change_count: totalChanges, offer_url_change_count: offerUrlChanges, mapping_url_change_count: mappingUrlChanges, freshness_change_count: freshnessChanges, price_history_delta: historyDelta, daily_confirmation_delta: confirmationDelta, raw_price_history_delta: rawHistoryDelta, baseline_hash: baseline.evidence_hash, postflight_hash: hash(after), completed_at: new Date().toISOString() };
+  return { ...(PROFILES[baseline.profile]?.membership ? bindMembership() : {}), schema_version: 1, kind: "retailer-offer-refresh-db-postflight", result: "PASS", profile: baseline.profile, approved_mapping_count: execution.approved_mapping_count, executable_plan_count: execution.executable_plan_count, executed_plan_count: execution.executed_plan_count, review_row_count: execution.review_row_count, blocked_row_count: execution.blocked_row_count, price_change_count: priceChanges, stock_change_count: stockChanges, shipping_change_count: shippingChanges, total_change_count: totalChanges, offer_url_change_count: offerUrlChanges, mapping_url_change_count: mappingUrlChanges, freshness_change_count: freshnessChanges, price_history_delta: historyDelta, daily_confirmation_delta: confirmationDelta, raw_price_history_delta: rawHistoryDelta, baseline_hash: baseline.evidence_hash, postflight_hash: hash(after), ...(transactions ? { snapshot: after } : {}), completed_at: new Date().toISOString() };
 }
 
 async function run(options, dependencies = {}) {
@@ -326,12 +380,30 @@ async function run(options, dependencies = {}) {
   if (options.mode === "baseline") {
     evidence = { ...(profile.membership ? bindMembership() : {}), schema_version: 1, kind: "retailer-offer-refresh-db-baseline", result: "PASS", profile: options.profile, snapshot: session.result };
     evidence.evidence_hash = baselineHash(evidence);
-  } else evidence = verifyPostflight(read(options.baseline), session.result, read(options.execution));
+  } else {
+    const baseline = read(options.baseline);
+    const execution = read(options.execution);
+    try {
+      evidence = verifyPostflight(baseline, session.result, execution);
+    } catch (error) {
+      fs.mkdirSync(path.dirname(options.output), { recursive: true });
+      fs.writeFileSync(options.output, JSON.stringify({
+        kind: "retailer-offer-refresh-db-postflight", result: "FAIL", profile: options.profile,
+        reason: error.message, baseline_hash: baseline.evidence_hash,
+        postflight_hash: hash(session.result), snapshot: session.result,
+      }, null, 2) + "\n");
+      throw error;
+    }
+  }
   fs.mkdirSync(path.dirname(options.output), { recursive: true });
   fs.writeFileSync(options.output, `${JSON.stringify(evidence, null, 2)}\n`);
   return evidence;
 }
 
-if (require.main === module) run(parseArgs(process.argv.slice(2))).then((result) => console.log(JSON.stringify(result))).catch((error) => { console.error(error.message); process.exitCode = 1; });
+if (require.main === module) run(parseArgs(process.argv.slice(2))).then((result) => {
+  const summary = { ...result };
+  if (summary.kind === "retailer-offer-refresh-db-postflight") delete summary.snapshot;
+  console.log(JSON.stringify(summary));
+}).catch((error) => { console.error(error.message); process.exitCode = 1; });
 
 module.exports = { PROFILES, approvedOfferIds, baselineHash, capture, epoch, hash, parseArgs, run, verifyPostflight, VALIDATOR_LOGIN, VALIDATOR_ROLE };
