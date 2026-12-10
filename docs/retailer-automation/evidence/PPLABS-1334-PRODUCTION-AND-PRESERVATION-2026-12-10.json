@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "counts": {
+    "offers": 1334,
+    "in_stock": 1094,
+    "out_of_stock": 240
+  },
+  "readback_at": "2026-12-10T17:40:24.410Z",
+  "ledger": 277,
+  "rpc": {
+    "oid": 425638,
+    "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+  },
+  "freeze": {
+    "registered": 0,
+    "enabled": 0,
+    "active": 0
+  },
+  "gor": {
+    "products": 2,
+    "offers": 52,
+    "bindings": 25,
+    "held_published": 0
+  },
+  "rows": [
+    {
+      "sku": "PER262",
+      "product_id": "844",
+      "product_variant_id": "1227",
+      "retailer_product_id": "6314",
+      "offer_id": "6127",
+      "price_history_id": "81284",
+      "external_variant_id": "60870333661518",
+      "product_name": "PER4M Protein Pancakes 16 Servings",
+      "variant_name": "Cookies & Cream / 16servings",
+      "price": "26.21",
+      "shipping_cost": "2.49",
+      "total_price": "28.70",
+      "in_stock": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333661518&bg_ref=1MzLuFD8Vv",
+      "source_options": {
+        "Flavour": "Cookies N Cream"
+      },
+      "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333661518",
+      "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333661518&bg_ref=1MzLuFD8Vv",
+      "canonical_slug": "per4m-protein-pancakes-16-servings",
+      "replay": "REJECTED_ZERO_WRITES"
+    }
+  ],
+  "exact_scoped_delta": {
+    "mappings": 1,
+    "offers": 1,
+    "initial_history": 1,
+    "canonical_products": 0,
+    "canonical_variants": 0,
+    "canonical_metadata_fields": 0,
+    "retailers": 0
+  },
+  "replay_writes": 0,
+  "publication_sha256": "02a028e2a64a2c4cfcc0baee92ba834af90b4538ddaa615e96c8704aeaa52ba4",
+  "public": {
+    "status": "PASS",
+    "rows": [
+      {
+        "offer_id": "6127",
+        "external_variant_id": "60870333661518",
+        "canonical_variant_id": "1227",
+        "page": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=1227",
+        "http": 200,
+        "heading": "PER4M Protein Pancakes 16 servings",
+        "selected": "Cookies & Cream / 16servings Net weight 1.2 kg Verified servings 16 servings Protein per serving 20 g protein per serving Lowest delivered price £23.88 £19.89 p",
+        "flavour_visible": true,
+        "size": 16,
+        "unit": "servings",
+        "pack": 1,
+        "visible_unit_size": true,
+        "visible_pack": true,
+        "in_stock": true,
+        "exact_purchase_link_present": true,
+        "selected_retailer_card_values": {
+          "Product": "£26.21",
+          "Delivery": "£2.49",
+          "Total": "£28.70"
+        },
+        "exact_comparison_scope": true,
+        "delivered_gbp": 28.7,
+        "delivered_gbp_visible": true,
+        "affiliate_destination_verified": true,
+        "physical_grams_separately_visible": null,
+        "physical_and_serving_visible": true,
+        "pass": true
+      }
+    ]
+  },
+  "source": {
+    "captured_at": "2026-12-10T17:33:23.294Z",
+    "sha256": "0936f3f0efd95cd593d1284ea92d14fe6f6564dba6462735d840302b67cecf2a",
+    "parents": 1089,
+    "variants": 2691
+  }
+}
