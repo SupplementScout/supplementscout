@@ -214,9 +214,9 @@
       ],
       "production_writes": 0
     },
-    "hosted_business_writes": 0,
+    "hosted_business_writes": 42,
     "release_authority": true,
-    "publication_plan_status": "AWAITING_METADATA_AND_FRESH_LIVE_VALIDATION",
+    "publication_plan_status": "AWAITING_EXACT_OWNER_APPROVAL",
     "concurrency": {
       "production_fk_validated": true,
       "trigger_mode": "origin",
@@ -238,12 +238,212 @@
       "current_manufacturer_products": 11,
       "individual_shopify_endpoint": "RATE_LIMITED_AFTER_PARTIAL_READ"
     },
-    "released_main": null,
+    "released_main": "0a6b09e98704a0a7654b7a8a80c6523e64d9e1ae",
     "integration_head": "e368d0e941478b4531d81c45335ecc561aa1aee9",
     "approved_files_unchanged": true,
-    "production_release_status": "WAITING_FOR_VERCEL_RELEASE_CONFIRMATION",
-    "hosted_execution_status": "NOT_ATTEMPTED",
-    "future_package_reuse": "The existing sealed approval infrastructure could carry a fixed operation and exact reviewed byte hash after a separate review. The current command pins these two package hashes."
+    "production_release_status": "LIVE_VERIFIED",
+    "hosted_execution_status": "EXACT_PACKAGES_APPLIED_INDEPENDENTLY_VERIFIED",
+    "future_package_reuse": "The existing sealed approval infrastructure could carry a fixed operation and exact reviewed byte hash after a separate review. The current command pins these two package hashes.",
+    "production_deployment": {
+      "id": "dpl_72WfKEjHwFjHaXXw6r4mVdWNnZ3J",
+      "state": "READY"
+    },
+    "live_delta": {
+      "products_updated": 10,
+      "variants_updated": 1,
+      "fields": 42,
+      "retailer_mappings": 0,
+      "offers": 0,
+      "price_history": 0
+    },
+    "exact_audits": [
+      {
+        "package_sha256": "a01f7f8b18289ea18901da3c315ab0cd4b1f69cf810dc7db5d6bbe87b649c2aa",
+        "fields": 40,
+        "attempt_sha256": "5473af12fcd585a7300447b25ce5149724f52c6e3c45c8851194e84e17c1b41c",
+        "audit_sha256": "ba7245aab222ec024dc8465fa5efb5882ecf191e4a3789c9d32ae87ce3b87900",
+        "readback": "PASS",
+        "replay_rejected_before_database": true,
+        "zero_replay_writes": true
+      },
+      {
+        "package_sha256": "cb4079b3370d591c4a3838eecbd8dc89c6e4e38189bf5a3f43841a71d42f4ab4",
+        "fields": 2,
+        "attempt_sha256": "64dd6ccf506f21e6824c3ea2e97d8b3f6c6de1cac179acbd27ef572020759028",
+        "audit_sha256": "64b2f3d07060d4012a4e7b83b42d9442ff82cd51802a7d9a606520a054f8c941",
+        "readback": "PASS",
+        "replay_rejected_before_database": true,
+        "zero_replay_writes": true
+      }
+    ],
+    "public_selected_variants": [
+      {
+        "sku": "PER312",
+        "variant_id": 2812,
+        "url": "https://www.supplementscout.co.uk/product/per4m-zinc-and-magnesium-120-capsules?variant=2812",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER352",
+        "variant_id": 2811,
+        "url": "https://www.supplementscout.co.uk/product/per4m-vitamin-c-60-capsules?variant=2811",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER351",
+        "variant_id": 2794,
+        "url": "https://www.supplementscout.co.uk/product/per4m-high-strength-liver-support-90-capsules?variant=2794",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER331",
+        "variant_id": 2793,
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-magnesium-bisglycinate-120-capsules?variant=2793",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER333",
+        "variant_id": 2882,
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-curcumin-60-capsules?variant=2882",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER313",
+        "variant_id": 2880,
+        "url": "https://www.supplementscout.co.uk/product/per4m-mult-vita-min-30-capsules?variant=2880",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER334",
+        "variant_id": 2795,
+        "url": "https://www.supplementscout.co.uk/product/per4m-joint-120-capsules?variant=2795",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER392",
+        "variant_id": 2792,
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-gut-health-30-capsules?variant=2792",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER170",
+        "variant_id": 2893,
+        "url": "https://www.supplementscout.co.uk/product/per4m-d3-and-k2-120-tablets?variant=2893",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER169",
+        "variant_id": 2883,
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-omega-3-90-softgels?variant=2883",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": true,
+        "flavour_visible": null,
+        "per_piece_price_visible": false
+      },
+      {
+        "sku": "PER191",
+        "variant_id": 2927,
+        "url": "https://www.supplementscout.co.uk/product/per4m-relax-hot-chocolate-375g?variant=2927",
+        "status": 200,
+        "selected_variant_evidence": true,
+        "pack_visible": true,
+        "servings_visible": null,
+        "flavour_visible": true,
+        "per_piece_price_visible": false
+      }
+    ],
+    "preserved_attached_offers": 18,
+    "preserved_attached_history": 1036,
+    "publication_approval_index": {
+      "sha256": "46fdf93297114858afe0408223e1a1514440dba93df1f5549bd44cce6a77aef5",
+      "eligible": 11,
+      "target": "PRODUCTION",
+      "retailer_id": 17,
+      "identity_review": {
+        "filename": "identity-review.json",
+        "sha256": "38b68e9578f87656dc7ee8aed808b5e32b84976d6af8bb388f21c55680d30fb7"
+      },
+      "batches": [
+        {
+          "order": 1,
+          "scope": "physical-count-paid",
+          "rows": 10,
+          "filename": "physical-count-paid-publication-package.json",
+          "sha256": "5d439f0f3732e43e37839c2e1998e2b33ffddf6de2414f5faec5f422d7987c88"
+        },
+        {
+          "order": 2,
+          "scope": "per191-chocolate-paid",
+          "rows": 1,
+          "filename": "per191-chocolate-paid-publication-package.json",
+          "sha256": "1911c099541e768f7308dfcdde1257f789e144431a8f9a7e6ceff331148ae625"
+        }
+      ],
+      "expected": {
+        "retailers": 0,
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "existing_canonical_metadata_fields": 0,
+        "retailer_mappings": 11,
+        "offers": 11,
+        "initial_price_history": 11
+      },
+      "production_validator_receipt_sha256": "34a4e5279cdd08d2729aee06013013ef911fe549285561dfc73f9dc1182f0ae8",
+      "isolated_approve_apply_rollback_receipt_sha256": "b3b7079fbc7e8e6ca2983821032c855f76f78e9a389ba4f71666fbfeecf8a52d",
+      "conditional_per4m_coverage": {
+        "published_supplements": 335,
+        "supplements": 353,
+        "published_source_available_supplements": 250,
+        "source_available_supplements": 263
+      }
+    }
   },
   "additional_infrastructure_costs": 0
 }
