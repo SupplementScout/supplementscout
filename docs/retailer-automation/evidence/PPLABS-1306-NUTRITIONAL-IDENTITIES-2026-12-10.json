@@ -1,0 +1,98 @@
+{
+  "status": "PENDING_EXACT_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_captured_at": "2026-12-10T14:45:01.209Z",
+  "source_sha256": "5b2019a95b1e193bfb628d49b1687517a6332633cf88bbd7a7b4431a72e2daf2",
+  "decisions": [
+    {
+      "source_variant_id": "60721283105102",
+      "source_sku": "CNP281",
+      "source_parent": "16054941548878",
+      "flavour": "Chocolate",
+      "product_family": "CNP Professional Pro Peptide 900g",
+      "canonical_product_id": null,
+      "dimensions": {
+        "size": 900,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [
+        {
+          "id": "865",
+          "name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "active": true,
+          "merged_into": null
+        }
+      ],
+      "manufacturer_evidence": "https://cnpprofessional.co.uk/products/pro-peptide?variant=62037473788291",
+      "formulation_evidence": "Manufacturer describes this whey, micellar casein and milk/egg protein blend with food-derived peptide-bonded glutamine in 900 g and 2.27 kg packs. Retailer binds the exact pack and flavour.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp281?variant=60721283105102",
+      "default_option_evidence": "Native Default Title retained. Exact flavour is in the retailer title and corroborated formulation evidence.",
+      "plan_fingerprint": "8a660894854d5dec03c23ef425ce6604",
+      "canonical_variant_id": null,
+      "native_options": {},
+      "in_stock": true,
+      "price_gbp": 38.06,
+      "delivered_gbp": "40.55",
+      "action": "CREATE_DISTINCT_NUTRITIONAL_PACK",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_variant_id": "60943642001742",
+      "source_sku": "APP680",
+      "source_parent": "16093507977550",
+      "flavour": "Unflavoured",
+      "product_family": "Applied Nutrition Creatine Monohydrate + Peptide 222g",
+      "canonical_product_id": null,
+      "dimensions": {
+        "size": 222,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [],
+      "manufacturer_evidence": "https://appliednutrition.uk/products/creatine-monohydrate-peptide?_pos=2&_sid=a93fa6046&_ss=r",
+      "formulation_evidence": "The manufacturer identifies PeptiStrong as fava bean protein hydrolysate in the 222 g and 444 g unflavoured creatine product. The retailer describes the same ingredient and exact pack.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-peptides-222g?variant=60943642001742",
+      "plan_fingerprint": "921aa250920a99e9cc40908e49ce3b62",
+      "canonical_variant_id": null,
+      "native_options": {
+        "Flavour": "Unflavoured"
+      },
+      "in_stock": true,
+      "price_gbp": 23.63,
+      "delivered_gbp": "26.12",
+      "action": "CREATE_DISTINCT_NUTRITIONAL_PACK",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_variant_id": "60740663378254",
+      "source_sku": "APP513",
+      "source_parent": "16057314410830",
+      "flavour": "Unflavoured",
+      "product_family": "Applied Nutrition Creatine Monohydrate + Peptide 444g",
+      "canonical_product_id": null,
+      "dimensions": {
+        "size": 444,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [],
+      "manufacturer_evidence": "https://appliednutrition.uk/products/creatine-monohydrate-peptide?_pos=2&_sid=a93fa6046&_ss=r",
+      "formulation_evidence": "The manufacturer identifies PeptiStrong as fava bean protein hydrolysate in the 222 g and 444 g unflavoured creatine product. The retailer describes the same ingredient and exact pack.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-peptide-444g-unflavoured?variant=60740663378254",
+      "default_option_evidence": "Native Default Title retained. Exact flavour is in the retailer title and corroborated formulation evidence.",
+      "plan_fingerprint": "1cf12e7195e64f0e771f71d462db82df",
+      "canonical_variant_id": null,
+      "native_options": {},
+      "in_stock": true,
+      "price_gbp": 26.57,
+      "delivered_gbp": "29.06",
+      "action": "CREATE_DISTINCT_NUTRITIONAL_PACK",
+      "protected_readonly_pass": true
+    }
+  ]
+}

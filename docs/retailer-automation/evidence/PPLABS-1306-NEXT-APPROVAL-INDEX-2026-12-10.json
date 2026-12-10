@@ -1,0 +1,286 @@
+{
+  "status": "PENDING_SEPARATE_OWNER_APPROVAL",
+  "retailer_id": 17,
+  "production_write_authority": false,
+  "baseline": {
+    "offers": 1306,
+    "in_stock": 1085,
+    "out_of_stock": 221
+  },
+  "source": {
+    "captured_at": "2026-12-10T14:45:01.209Z",
+    "sha256": "5b2019a95b1e193bfb628d49b1687517a6332633cf88bbd7a7b4431a72e2daf2"
+  },
+  "dependents": {
+    "qualified": 19,
+    "qualified_in_stock": 3,
+    "anchors": [
+      [
+        "PER182",
+        "1633",
+        "5317",
+        "6093",
+        16
+      ],
+      [
+        "PER274",
+        "1634",
+        "5318",
+        "6094",
+        2
+      ],
+      [
+        "PER431",
+        "1635",
+        "5319",
+        "6095",
+        1
+      ]
+    ],
+    "identity": {
+      "file": "PPLABS-1306-DEPENDENT-IDENTITIES-2026-12-10.json",
+      "sha256": "77aa44b24d959cc543eadd1f3da6f2d30e12b4902faf0bca85efd6a648dfcea0"
+    },
+    "publication": {
+      "file": "PPLABS-1306-DEPENDENT-V2-APPROVAL-2026-12-10.json",
+      "sha256": "d31062fbee8ebfd83ea87fc74dd410f7acafd7d97bf07e3ee6c5703a5a72b46e",
+      "expected_delta": {
+        "source_rows": 19,
+        "in_stock": 3,
+        "out_of_stock": 16,
+        "canonical_products": 0,
+        "canonical_variants": 19,
+        "mappings": 19,
+        "offers": 19,
+        "initial_history": 19
+      }
+    }
+  },
+  "per264": {
+    "identity_sha256": "dfbc38cb6c181a3f415b9739beadf6b720e77964a30063216d6ca01e159900ff",
+    "qualified_alias": [
+      {
+        "sku": "PER264",
+        "source_variant_id": "60943581741390",
+        "canonical_product_id": "882",
+        "canonical_variant_id": "1400",
+        "source_flavour": "Peach Sweets",
+        "canonical_flavour": "Pech Sweets",
+        "in_stock": false,
+        "status": "PROTECTED_READ_ONLY_PASS",
+        "plan_fingerprint": "2bda523db6cada13ad27b9c5dd146859",
+        "source_row_fingerprint": "a73c2aa5dfe641a03a17f4a262961167e88a5f83fd5ebfb27893e2f007c2e4aa",
+        "envelope_sha256": "e018cc9cf71f33b6199dd7d8379c7ed4411e52bc230ea58b6e568e00a44e0d44"
+      }
+    ],
+    "approved_identity_only": true,
+    "publication": {
+      "file": "PPLABS-1306-PER264-V4-APPROVAL-2026-12-10.json",
+      "sha256": "854c8ea39b57456ce23dcb69c5f112921256a9a817a53f8e604b5ab37d13a515",
+      "expected_delta": {
+        "mappings": 1,
+        "offers": 1,
+        "initial_history": 1,
+        "products": 0,
+        "variants": 0,
+        "canonical_metadata_updates": 0,
+        "retailers": 0
+      }
+    }
+  },
+  "per064": {
+    "metadata_identity_approved": true,
+    "guarded_package": {
+      "operation": {
+        "table": "product_variants",
+        "product_id": "328",
+        "product_variant_id": "991",
+        "field": "product_format",
+        "expected_before": null,
+        "reviewed_after": "powder"
+      },
+      "prepared_sha256": "b6b78c1ae4c0141af4a6404c1e36d25a1ac41a5e4171b6b063f25827fc061bec",
+      "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per064-format-prepared-package.json",
+      "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per064-format-protected-preflight.json",
+      "expected_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_variant_rows": 1
+      },
+      "protected_preflight": "PASS",
+      "preflight_business_writes": 0,
+      "preflight_sha256": "879f63c39dcd519569a6f24eb555be3664a9cb7ae783f3096b08edd940d3a586"
+    },
+    "next": "Approve exact PREPARED variant-only format file SHA-256, refresh preflight and execute with separate roles. After independent readback, qualify the exact V4 alias for separate approval."
+  },
+  "legacy_formats": {
+    "review": {
+      "file": "PPLABS-1306-LEGACY-DIMENSION-REVIEW-2026-12-10.json",
+      "sha256": "7a260facc8180fe08e9904fc8561be7ae3c50a3c615b62b2eed7374199c76958"
+    },
+    "proposals": [
+      {
+        "sku": "PER312",
+        "operation": {
+          "table": "product_variants",
+          "product_id": "806",
+          "product_variant_id": "2812",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "capsule"
+        },
+        "prepared_sha256": "dab9874f21fead41d22e2b28917efa707c1a37953bde48a9607c23ed788ab5db",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per312-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per312-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "7886178adeee97106d8eaa51f06f9c9cc983627f59295739ad3042fbd7491afa"
+      },
+      {
+        "sku": "PER352",
+        "operation": {
+          "table": "product_variants",
+          "product_id": "805",
+          "product_variant_id": "2811",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "capsule"
+        },
+        "prepared_sha256": "f9a4f6d1426fca8949119c85e6d2964986aafe3f6a9d3d60da31777a3ead583c",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per352-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per352-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "7c6d941d09a6e885f215e2b9c7f8455988efff369005b9f2f4ce096b1d8a94c2"
+      },
+      {
+        "sku": "PER333",
+        "operation": {
+          "table": "product_variants",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "capsule"
+        },
+        "prepared_sha256": "b997abe0cbf7e48cf4422591fed1f1e7a395c6fe147064e07b67d290931ad20e",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per333-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per333-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "55b512d7d4c0bd880a9381a3a667d1db4322bae33e415f5fc404248ad54fcef6"
+      },
+      {
+        "sku": "PER313",
+        "operation": {
+          "table": "product_variants",
+          "product_id": "786",
+          "product_variant_id": "2880",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "capsule"
+        },
+        "prepared_sha256": "dfb49c33535c83f455a25bd3c7c293bb0b31224f993e1b2c651123234515e990",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per313-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per313-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "6d9dbf60550c817cd210747f51c30d4b6d0129c413779564866f8e7c335d82f2"
+      },
+      {
+        "sku": "PER191",
+        "operation": {
+          "table": "product_variants",
+          "product_id": "927",
+          "product_variant_id": "2927",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "powder"
+        },
+        "prepared_sha256": "294034f9b3c56d0ce25cb3636b3ec15bf80a7e472077a13c915be8308e5e88cb",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per191-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per191-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "fb6add5ad77225139b896fc35069e41c8444015cab4d4f7ce69a8c31fe6da489"
+      }
+    ]
+  },
+  "pancakes": {
+    "file": "PPLABS-1306-PANCAKE-ENRICHMENT-REVIEW-2026-12-10.json",
+    "sha256": "d13e92d4a447bbd3de4468fe49bfef53068973ec713b4936639ae58e4af33c54",
+    "expected_delta": {
+      "variant_override_updates": 4,
+      "products": 0,
+      "variants": 0,
+      "mappings": 0,
+      "offers": 0,
+      "price_history": 0
+    }
+  },
+  "nutrition": {
+    "qualified": 3,
+    "identity": {
+      "file": "PPLABS-1306-NUTRITIONAL-IDENTITIES-2026-12-10.json",
+      "sha256": "8576be5265cc0ec512351c2bdd35ed391ae3bb1a896b3007865bd4f428ffa92c"
+    },
+    "publication": {
+      "file": "PPLABS-1306-NUTRITIONAL-V2-APPROVAL-2026-12-10.json",
+      "sha256": "b15fc39511a1fd034c359e846e04666e1d37459c7a2f8b3e488db79fcf808145",
+      "expected_delta": {
+        "source_rows": 3,
+        "in_stock": 3,
+        "out_of_stock": 0,
+        "canonical_products": 3,
+        "canonical_variants": 3,
+        "mappings": 3,
+        "offers": 3,
+        "initial_history": 3
+      }
+    }
+  },
+  "next_guard": "Fresh exact source and production before-state. No active execution token. Independent public pack and replay verification after each separately approved scope."
+}

@@ -1,0 +1,450 @@
+{
+  "status": "PENDING_EXACT_OWNER_REVIEW",
+  "write_authority": false,
+  "protected_dry_run": "OWNER_REVIEWED_MANIFEST_REQUIRED_BEFORE_PROTECTED_DRY_RUN",
+  "readback_at": "2026-12-10T14:51:04.879Z",
+  "manufacturer_pages": [
+    "https://per4mbetter.com/products/protein-pancakes",
+    "https://per4mbetter.com/collections/protein-pancakes"
+  ],
+  "retained_product_and_variant_structure": true,
+  "reviewed_scope_hash": "3a662ec4c91442898c615cf79efff3b654ab0b27d2982bd9053959e886192646",
+  "current_public": [
+    {
+      "variant_id": "1225",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=1225",
+      "http": 200,
+      "flavour_visible": true,
+      "servings_visible": true,
+      "net_weight_fact_currently_present": false
+    },
+    {
+      "variant_id": "1226",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=1226",
+      "http": 200,
+      "flavour_visible": true,
+      "servings_visible": true,
+      "net_weight_fact_currently_present": false
+    },
+    {
+      "variant_id": "1227",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=1227",
+      "http": 200,
+      "flavour_visible": true,
+      "servings_visible": true,
+      "net_weight_fact_currently_present": false
+    },
+    {
+      "variant_id": "2771",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=2771",
+      "http": 200,
+      "flavour_visible": true,
+      "servings_visible": true,
+      "net_weight_fact_currently_present": false
+    }
+  ],
+  "proposals": [
+    {
+      "sku": "PER300",
+      "source_variant_id": "60870333628750",
+      "native": "Caramel Biscuit",
+      "canonical_flavour": "Caramel Biscuit",
+      "requires_separate_exact_flavour_review": false,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333628750",
+      "trade": {
+        "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+        "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+        "sku_excerpt": "ck to expand Tap to expand 1200g / Blueberry Muffin PER260 Best Before Date : 31/07/2028 Sign In To See Prices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / Chocolate Chip PER261 Sign In To See Prices 1200g / Cookies N Cream PER262 Best Bef"
+      },
+      "manufacturer_option": {
+        "id": "58240333644158",
+        "title": "1.2kg (16 servings) / Caramel Biscuit",
+        "sku": "PFPANC004"
+      },
+      "canonical_peers": [
+        {
+          "id": "1339",
+          "retailer_id": "10",
+          "product_id": "844",
+          "product_variant_id": "1225",
+          "external_product_id": "10571987353938",
+          "external_variant_id": "52637042082130",
+          "external_sku": "PFM29004",
+          "external_name": "PER4M Protein Pancakes 16 Servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "16 servings",
+            "Flavour": "Caramel Biscuit"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings?variant=52637042082130",
+          "offer_id": "1153",
+          "in_stock": true
+        }
+      ],
+      "modeled_selected_facts": [
+        {
+          "label": "Net weight",
+          "value": "1.2 kg"
+        },
+        {
+          "label": "Verified servings",
+          "value": "16 servings"
+        },
+        {
+          "label": "Protein per serving",
+          "value": "20 g protein per serving"
+        }
+      ],
+      "change": {
+        "product_id": "844",
+        "expected_product_name": "PER4M Protein Pancakes 16 Servings",
+        "variant_id": "1225",
+        "expected_variant_key": "caramel-biscuit-16servings",
+        "expected_display_name": "Caramel Biscuit / 16servings",
+        "before_nutrition_override": {},
+        "after_nutrition_override": {
+          "net_weight_g": 1200,
+          "serving_count_verified": 16,
+          "serving_size_g": 75,
+          "protein_per_serving_g": 20,
+          "creatine_per_serving_g": null,
+          "product_format": "powder",
+          "unit_pricing_verified": true,
+          "nutrition_verified": true,
+          "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333644158",
+          "source_type": "manufacturer_product_page",
+          "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Caramel Biscuit and wholesale SKU PER300 corroborate the retailer pack."
+        },
+        "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333644158",
+        "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Caramel Biscuit and wholesale SKU PER300 corroborate the retailer pack."
+      }
+    },
+    {
+      "sku": "PER261",
+      "source_variant_id": "60870333595982",
+      "native": "Chocolate Chip",
+      "canonical_flavour": "Chocolate Chip",
+      "requires_separate_exact_flavour_review": false,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333595982",
+      "trade": {
+        "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+        "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+        "sku_excerpt": "PER260 Best Before Date : 31/07/2028 Sign In To See Prices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / Chocolate Chip PER261 Sign In To See Prices 1200g / Cookies N Cream PER262 Best Before Date : 31/10/2028 Sign In To See Prices Product "
+      },
+      "manufacturer_option": {
+        "id": "58240333676926",
+        "title": "1.2kg (16 servings) / Chocolate Chip",
+        "sku": "PFPANC001"
+      },
+      "canonical_peers": [
+        {
+          "id": "1340",
+          "retailer_id": "10",
+          "product_id": "844",
+          "product_variant_id": "1226",
+          "external_product_id": "10571987353938",
+          "external_variant_id": "52637042114898",
+          "external_sku": "PFM29001",
+          "external_name": "PER4M Protein Pancakes 16 Servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "16 servings",
+            "Flavour": "Chocolate Chip"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings?variant=52637042114898",
+          "offer_id": "1154",
+          "in_stock": false
+        }
+      ],
+      "modeled_selected_facts": [
+        {
+          "label": "Net weight",
+          "value": "1.2 kg"
+        },
+        {
+          "label": "Verified servings",
+          "value": "16 servings"
+        },
+        {
+          "label": "Protein per serving",
+          "value": "20 g protein per serving"
+        }
+      ],
+      "change": {
+        "product_id": "844",
+        "expected_product_name": "PER4M Protein Pancakes 16 Servings",
+        "variant_id": "1226",
+        "expected_variant_key": "chocolate-chip-16servings",
+        "expected_display_name": "Chocolate Chip / 16servings",
+        "before_nutrition_override": {},
+        "after_nutrition_override": {
+          "net_weight_g": 1200,
+          "serving_count_verified": 16,
+          "serving_size_g": 75,
+          "protein_per_serving_g": 20,
+          "creatine_per_serving_g": null,
+          "product_format": "powder",
+          "unit_pricing_verified": true,
+          "nutrition_verified": true,
+          "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333676926",
+          "source_type": "manufacturer_product_page",
+          "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Chocolate Chip and wholesale SKU PER261 corroborate the retailer pack."
+        },
+        "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333676926",
+        "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Chocolate Chip and wholesale SKU PER261 corroborate the retailer pack."
+      }
+    },
+    {
+      "sku": "PER262",
+      "source_variant_id": "60870333661518",
+      "native": "Cookies N Cream",
+      "canonical_flavour": "Cookies & Cream",
+      "requires_separate_exact_flavour_review": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333661518",
+      "trade": {
+        "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+        "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+        "sku_excerpt": "rices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / Chocolate Chip PER261 Sign In To See Prices 1200g / Cookies N Cream PER262 Best Before Date : 31/10/2028 Sign In To See Prices Product Information Nutritional Information Barcodes Breakfas"
+      },
+      "manufacturer_option": {
+        "id": "58240333709694",
+        "title": "1.2kg (16 servings) / Cookies N Creme",
+        "sku": "PFPANC003"
+      },
+      "canonical_peers": [
+        {
+          "id": "1341",
+          "retailer_id": "10",
+          "product_id": "844",
+          "product_variant_id": "1227",
+          "external_product_id": "10571987353938",
+          "external_variant_id": "52637042147666",
+          "external_sku": "PFM29003",
+          "external_name": "PER4M Protein Pancakes 16 Servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "16 servings",
+            "Flavour": "Cookies & Cream"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings?variant=52637042147666",
+          "offer_id": "1155",
+          "in_stock": true
+        }
+      ],
+      "modeled_selected_facts": [
+        {
+          "label": "Net weight",
+          "value": "1.2 kg"
+        },
+        {
+          "label": "Verified servings",
+          "value": "16 servings"
+        },
+        {
+          "label": "Protein per serving",
+          "value": "20 g protein per serving"
+        }
+      ],
+      "change": {
+        "product_id": "844",
+        "expected_product_name": "PER4M Protein Pancakes 16 Servings",
+        "variant_id": "1227",
+        "expected_variant_key": "cookies-and-cream-16servings",
+        "expected_display_name": "Cookies & Cream / 16servings",
+        "before_nutrition_override": {},
+        "after_nutrition_override": {
+          "net_weight_g": 1200,
+          "serving_count_verified": 16,
+          "serving_size_g": 75,
+          "protein_per_serving_g": 20,
+          "creatine_per_serving_g": null,
+          "product_format": "powder",
+          "unit_pricing_verified": true,
+          "nutrition_verified": true,
+          "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333709694",
+          "source_type": "manufacturer_product_page",
+          "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Cookies N Creme and wholesale SKU PER262 corroborate the retailer pack."
+        },
+        "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333709694",
+        "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Cookies N Creme and wholesale SKU PER262 corroborate the retailer pack."
+      }
+    },
+    {
+      "sku": "PER260",
+      "source_variant_id": "60943700066638",
+      "native": "Blueberry Muffin",
+      "canonical_flavour": "Blueberry Muffin",
+      "requires_separate_exact_flavour_review": false,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60943700066638",
+      "trade": {
+        "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+        "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+        "sku_excerpt": "0g Country of origin: European Union + More Details Hover to zoom Tap to expand Click to expand Tap to expand 1200g / Blueberry Muffin PER260 Best Before Date : 31/07/2028 Sign In To See Prices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / "
+      },
+      "manufacturer_option": {
+        "id": "58240263881086",
+        "title": "1.2kg (16 servings) / Blueberry Muffin",
+        "sku": "PFPANC002"
+      },
+      "canonical_peers": [
+        {
+          "id": "1305",
+          "retailer_id": "10",
+          "product_id": "844",
+          "product_variant_id": "2771",
+          "external_product_id": "10571987353938",
+          "external_variant_id": "52637042049362",
+          "external_sku": "PFM29002",
+          "external_name": "PER4M Protein Pancakes 16 Servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "16servings",
+            "Flavour": "Blueberry Muffin"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings?variant=52637042049362",
+          "offer_id": "1119",
+          "in_stock": true
+        }
+      ],
+      "modeled_selected_facts": [
+        {
+          "label": "Net weight",
+          "value": "1.2 kg"
+        },
+        {
+          "label": "Verified servings",
+          "value": "16 servings"
+        },
+        {
+          "label": "Protein per serving",
+          "value": "20 g protein per serving"
+        }
+      ],
+      "change": {
+        "product_id": "844",
+        "expected_product_name": "PER4M Protein Pancakes 16 Servings",
+        "variant_id": "2771",
+        "expected_variant_key": "blueberry-muffin-16servings",
+        "expected_display_name": "Blueberry Muffin / 16servings",
+        "before_nutrition_override": {},
+        "after_nutrition_override": {
+          "net_weight_g": 1200,
+          "serving_count_verified": 16,
+          "serving_size_g": 75,
+          "protein_per_serving_g": 20,
+          "creatine_per_serving_g": null,
+          "product_format": "powder",
+          "unit_pricing_verified": true,
+          "nutrition_verified": true,
+          "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240263881086",
+          "source_type": "manufacturer_product_page",
+          "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Blueberry Muffin and wholesale SKU PER260 corroborate the retailer pack."
+        },
+        "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240263881086",
+        "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Blueberry Muffin and wholesale SKU PER260 corroborate the retailer pack."
+      }
+    }
+  ],
+  "changes": [
+    {
+      "product_id": "844",
+      "expected_product_name": "PER4M Protein Pancakes 16 Servings",
+      "variant_id": "1225",
+      "expected_variant_key": "caramel-biscuit-16servings",
+      "expected_display_name": "Caramel Biscuit / 16servings",
+      "before_nutrition_override": {},
+      "after_nutrition_override": {
+        "net_weight_g": 1200,
+        "serving_count_verified": 16,
+        "serving_size_g": 75,
+        "protein_per_serving_g": 20,
+        "creatine_per_serving_g": null,
+        "product_format": "powder",
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333644158",
+        "source_type": "manufacturer_product_page",
+        "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Caramel Biscuit and wholesale SKU PER300 corroborate the retailer pack."
+      },
+      "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333644158",
+      "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Caramel Biscuit and wholesale SKU PER300 corroborate the retailer pack."
+    },
+    {
+      "product_id": "844",
+      "expected_product_name": "PER4M Protein Pancakes 16 Servings",
+      "variant_id": "1226",
+      "expected_variant_key": "chocolate-chip-16servings",
+      "expected_display_name": "Chocolate Chip / 16servings",
+      "before_nutrition_override": {},
+      "after_nutrition_override": {
+        "net_weight_g": 1200,
+        "serving_count_verified": 16,
+        "serving_size_g": 75,
+        "protein_per_serving_g": 20,
+        "creatine_per_serving_g": null,
+        "product_format": "powder",
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333676926",
+        "source_type": "manufacturer_product_page",
+        "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Chocolate Chip and wholesale SKU PER261 corroborate the retailer pack."
+      },
+      "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333676926",
+      "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Chocolate Chip and wholesale SKU PER261 corroborate the retailer pack."
+    },
+    {
+      "product_id": "844",
+      "expected_product_name": "PER4M Protein Pancakes 16 Servings",
+      "variant_id": "1227",
+      "expected_variant_key": "cookies-and-cream-16servings",
+      "expected_display_name": "Cookies & Cream / 16servings",
+      "before_nutrition_override": {},
+      "after_nutrition_override": {
+        "net_weight_g": 1200,
+        "serving_count_verified": 16,
+        "serving_size_g": 75,
+        "protein_per_serving_g": 20,
+        "creatine_per_serving_g": null,
+        "product_format": "powder",
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333709694",
+        "source_type": "manufacturer_product_page",
+        "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Cookies N Creme and wholesale SKU PER262 corroborate the retailer pack."
+      },
+      "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240333709694",
+      "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Cookies N Creme and wholesale SKU PER262 corroborate the retailer pack."
+    },
+    {
+      "product_id": "844",
+      "expected_product_name": "PER4M Protein Pancakes 16 Servings",
+      "variant_id": "2771",
+      "expected_variant_key": "blueberry-muffin-16servings",
+      "expected_display_name": "Blueberry Muffin / 16servings",
+      "before_nutrition_override": {},
+      "after_nutrition_override": {
+        "net_weight_g": 1200,
+        "serving_count_verified": 16,
+        "serving_size_g": 75,
+        "protein_per_serving_g": 20,
+        "creatine_per_serving_g": null,
+        "product_format": "powder",
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240263881086",
+        "source_type": "manufacturer_product_page",
+        "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Blueberry Muffin and wholesale SKU PER260 corroborate the retailer pack."
+      },
+      "source_url": "https://per4mbetter.com/products/protein-pancakes?variant=58240263881086",
+      "evidence": "PER4M manufacturer range confirms 1.2 kg, 16 servings and 20 g protein per 75 g serving across the listed flavours. Exact manufacturer option 1.2kg (16 servings) / Blueberry Muffin and wholesale SKU PER260 corroborate the retailer pack."
+    }
+  ],
+  "expected_delta": {
+    "variant_override_updates": 4,
+    "products": 0,
+    "variants": 0,
+    "mappings": 0,
+    "offers": 0,
+    "price_history": 0
+  }
+}

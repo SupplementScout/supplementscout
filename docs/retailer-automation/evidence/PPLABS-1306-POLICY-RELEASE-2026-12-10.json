@@ -1,0 +1,35 @@
+{
+  "pr": 619,
+  "approved_head": "d2c0d237f994f8897abc0a609159bb2c7bed81dd",
+  "approved_tree": "65b3bb576840d173c701e94f086277f9bd424503",
+  "production_commit": "6c6b115982f9cfcf37cc6faae67214f5100af356",
+  "merged_at": "2026-12-10T14:46:14Z",
+  "deployment_id": "dpl_D1zbD9bQUfm6bGoRsn7WAJTgZeRV",
+  "deployment_status": "READY",
+  "public_alias_deployment_verified": "www.supplementscout.co.uk",
+  "approved_checks": {
+    "quality_gate": "PASS",
+    "gitguardian": "PASS",
+    "local_project_guardian": "PASS",
+    "focused_local": 136
+  },
+  "operational_code": "Clean tracked origin/main ran the exact guarded preflights, 13 publications and 23 protected read-only follow-ups. V2 and V4 verified live and V3 unchanged by exact patch and covered by focused checks.",
+  "evidence_fields": "Normalized parent, variant, product name, external name, evidence name, description, ingredients, category fields and freshness bind to fingerprints. Missing, stale, unsafe and cross-product evidence fails closed.",
+  "last_shared_natural_run": {
+    "id": 48430782821,
+    "started_at": "2026-12-09T23:28:25Z",
+    "result": "success",
+    "post_release": false
+  },
+  "watchdog": {
+    "id": 48566062875,
+    "generated_at": "2026-12-10T14:19:03.474Z",
+    "result": "FAILED_SYSTEM",
+    "global_failures": [
+      "REVIEW_QUEUE_WORKER_SCHEDULE_BROKEN"
+    ],
+    "failed_retailers": 8,
+    "database_writes": 0,
+    "release_scope": "After #618 and before #619. Prior watchdog also failed. Shared scheduled refresh after both releases remains unverified."
+  }
+}
