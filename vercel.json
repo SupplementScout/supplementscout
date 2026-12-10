@@ -1,7 +1,6 @@
 {
   "git": {
     "deploymentEnabled": {
-      "fix/reviewed-catalogue-product-image-recovery-20261210": false,
       "fix/typed-owner-metadata-20261210": false,
       "fix/shared-physical-count-20261210": false,
       "fix/shared-refresh-postflight-20261210": false,
@@ -42,6 +41,7 @@
       "feat/ebay-approved-membership-phase20": false,
       "feat/ebay-approved-membership-final-phase20": false,
       "fix/automation-reliability-recovery-20261127": false,
+      "fix/reviewed-catalogue-product-image-recovery-20261210": false,
       "fix/simply-shared-review-publication-20261119": false,
       "fix/hb-source-partial-20261208": false,
       "fix/shared-price-qualification-20261208": false,
