@@ -40,3 +40,7 @@ The installed protected profile and exact manifest admission need their own owne
 | Disabled shared profile qualification | `b2bce5c4ddac37ea935f7f26004e76644a534162a9b01ead92679b7842d02066` |
 
 Production and staging ledgers independently read **278** and **121**. Production PR #617 RPC remains OID **425638**, body MD5 `3398622942dd3149a49ae076d1e8d9fa`. Gorillalpha products 1276 and 1280, 52 offers, 25 approved bindings and four unpublished holds are retained. PER4M remains at 335/353 supplements and 250/263 available supplements. PER147, the seventeen other supplement holds and PER148 Liquid Chalk remain held. PRs #620–622, all six refresh holds and the automation freeze were preserved. No supplier contact, added infrastructure or recurring costs. PR #615 remains draft and deployment-disabled.
+
+### Independent bounded mapping and variant check
+
+A separate production read-only pass matched every projected value for **1,567 variants and 1,345 retailer mappings**. A missing mapping and a contradictory Shopify variant each failed closed. This complements the independent 243-product and 1,345-offer comparisons and the historical-accounting gap described above. Exact local readback SHA-256 `4d2a5cb711b1e801944a4adafb0d0361cb00e4dfd15321b3a2232450f43c8bfb`.
