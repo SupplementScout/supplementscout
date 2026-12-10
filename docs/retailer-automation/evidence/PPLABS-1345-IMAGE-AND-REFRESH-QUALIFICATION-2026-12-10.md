@@ -53,3 +53,7 @@ Ledger 278, PR #617 Review Queue RPC, released PRs #620–622, Gorillalpha produ
 | Bounded read-only qualification | `884ac8ba6ffc868cc9d3e7cfcbb7cb81da3ea5d0ff9595cefe220765593917cc` |
 
 The review files are retained locally. These seals carry no production execution authority.
+
+## Owner-confirmed image display permission and protected qualification
+
+The owner subsequently confirmed permission for the exact 103-image scope. The [updated guarded readiness checkpoint](PPLABS-1345-GUARDED-IMAGE-AND-REFRESH-READINESS-2026-12-10.md) records the permission seal, the two image drafts, all 1,339 live read-only validator passes and exact proposed approval files. The reviewed owner permissions and package hashes in that checkpoint supersede the earlier permission prerequisite.
