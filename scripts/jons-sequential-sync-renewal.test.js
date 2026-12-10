@@ -84,3 +84,99 @@ test("automation reuses one registered expiry across every sequential child",()=
   assert.match(sequence,/registered approval expiry is invalid/);
   assert.doesNotMatch(sequence,/for\([^)]*\)\{[^}]*expiresAt=new Date/s);
 });
+
+const { applyRefreshChild, summariseCommittedRefresh } = require("./lib/retailer-offer-sync/sequential-execution-progress");
+const { baselineHash, verifyPostflight } = require("./retailer-offer-refresh-postflight");
+
+function refreshEvidence(profile) {
+  const retailerId = profile === "jons-supplements" ? "10" : "7";
+  const now = "2026-12-10T12:00:00.000Z";
+  const before = { offer_id: "42", mapping_id: "7", retailer_id: retailerId, mapping_product_id: "100", mapping_variant_id: "101", external_product_id: "shop-parent", external_variant_id: "shop-variant", external_sku: null, external_gtin: null, external_options: {}, offer_product_id: "100", offer_variant_id: "101", price: "10", shipping_cost: "2", total_price: "12",
+    in_stock: true, url: "https://shop.example/a", external_url: "https://shop.example/a", last_checked_at: "2026-12-10T11:00:00.000Z" };
+  const after = { ...before, in_stock: false, last_checked_at: now };
+  const deltas = { row_count_deltas: { products: 0, product_variants: 0, retailer_products: 0, offers: 0, price_history: 0 },
+    logical_field_deltas: { offer_stock_updates: 1 } };
+  const child = { child_plan_id: "child-1", artifact: { retailer_id: retailerId, expected_deltas: deltas, rows: [{
+    offer_id: before.offer_id, retailer_product_id: before.mapping_id, atomic_plan: {
+      retailer: { id: retailerId }, product: { action: "existing" }, product_variant: { action: "existing" },
+      retailer_product: { action: "noop", id: before.mapping_id, values: { external_url: after.external_url } },
+      offer: { action: "update", id: before.offer_id, values: after }, price_history: { action: "noop" },
+    },
+  }] } };
+  const request = { execution_fingerprint: "exact-child", expected_migration_fingerprint: "exact-ledger" };
+  const receipt = { status: "APPLIED", child_plan_id: child.child_plan_id, run_id: "run-1", recovery_manifest_id: "restore-1",
+    execution_fingerprint: request.execution_fingerprint, actual_migration_fingerprint: request.expected_migration_fingerprint,
+    expected_deltas: structuredClone(deltas), row_approvals_created: 1, row_approvals_consumed: 1, business_writes: 1, price_history_delta: 0 };
+  const baseline = { profile, kind: "retailer-offer-refresh-db-baseline", result: "PASS",
+    snapshot: { price_history_count: 20, row_count: 1, rows: [before] } };
+  baseline.evidence_hash = baselineHash(baseline);
+  const snapshot = { price_history_count: 20, row_count: 1, rows: [after] };
+  const report = { result: "PASS", approved_mapping_count: 1, blocked_row_count: 0, executed_plan_count: 1,
+    executable_plan_count: 1, review_row_count: 0, expected_deltas: deltas, executions: [receipt] };
+  const client = { query: async () => ({ rows: [{ result: receipt }] }) };
+  return { child, request, receipt, client, deltas, baseline, snapshot, report };
+}
+
+test("mixed refresh uses the committed receipt while unrelated writes change global diagnostic counts", async t => {
+  for (const [profile, products, variants] of [["jons-supplements", 0, 0], ["jons-supplements", 2, 2], ["simply-supplements", 0, 28]]) {
+    await t.test(profile + " concurrent canonical changes " + products + "/" + variants, async () => {
+      const f = refreshEvidence(profile);
+      const result = await applyRefreshChild(f.client, f.child, f.request);
+      f.report.global_diagnostic = { product_delta: products, variant_delta: variants };
+      f.report.transaction_scoped_verification = summariseCommittedRefresh([f.child], [{ result }], f.deltas);
+      const proof = verifyPostflight(f.baseline, f.snapshot, f.report);
+      assert.deepEqual(proof.snapshot, f.snapshot);
+      assert.equal(proof.price_history_delta, 0);
+    });
+  }
+});
+
+test("refresh rejects forbidden scope, rollback, replay, missing and inconsistent receipts", async () => {
+  for (const mutate of [
+    f => { f.child.artifact.rows[0].atomic_plan.product_variant.action = "create_variant"; },
+    f => { f.child.artifact.rows[0].atomic_plan.retailer.id = "17"; },
+    f => { f.child.artifact.rows[0].atomic_plan.offer.id = "700"; },
+    f => { f.child.artifact.expected_deltas.row_count_deltas.products = 1; },
+    f => { f.receipt.business_writes = 0; f.receipt.noop = true; f.receipt.code = "RSBI_REPLAY_BLOCKED"; },
+    f => { f.receipt.price_history_delta = 1; },
+    f => { f.receipt.row_approvals_consumed = 0; },
+    f => { f.receipt.actual_migration_fingerprint = "other-ledger"; },
+    f => { f.client.query = async () => ({ rows: [] }); },
+    f => { f.client.query = async () => { throw new Error("serialization failure"); }; },
+  ]) {
+    const f = refreshEvidence("simply-supplements");
+    mutate(f);
+    await assert.rejects(applyRefreshChild(f.client, f.child, f.request));
+  }
+  const f = refreshEvidence("simply-supplements");
+  await assert.rejects(async () => summariseCommittedRefresh([f.child, f.child], [{ result: f.receipt }, { result: f.receipt }], f.deltas), /Duplicate/);
+  await assert.rejects(async () => summariseCommittedRefresh([f.child], [], f.deltas), /Missing/);
+});
+
+test("independent postflight demands exact after-state and fails closed on missing evidence or readback timeout", async () => {
+  const f = refreshEvidence("jons-supplements");
+  assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /Missing transaction/);
+  f.report.transaction_scoped_verification = summariseCommittedRefresh([f.child], [{ result: f.receipt }], f.deltas);
+  const changed = structuredClone(f.snapshot);
+  changed.rows[0].last_checked_at = "2026-12-10T12:01:00.000Z";
+  assert.throws(() => verifyPostflight(f.baseline, changed, f.report), /Unexpected freshness/);
+  changed.rows[0].price = "11";
+  assert.throws(() => verifyPostflight(f.baseline, changed, f.report), /Unexpected price/);
+  const { run, VALIDATOR_ROLE, VALIDATOR_LOGIN } = require("./retailer-offer-refresh-postflight");
+  const queries = [];
+  class TimedOutReadback {
+    async connect() {}
+    async end() {}
+    async query(sql) {
+      queries.push(sql);
+      if (sql.startsWith("select session_user,")) return { rows: [{ current_user: VALIDATOR_ROLE, session_user: VALIDATOR_LOGIN, transaction_read_only: "on" }] };
+      if (sql === "begin read only" || sql.startsWith("set local role") || sql === "rollback") return { rows: [] };
+      throw new Error("readback timeout after commit");
+    }
+  }
+  await assert.rejects(run({ profile: "jons-supplements", mode: "postflight" }, { Client: TimedOutReadback,
+    env: { JONS_SYNC_VALIDATOR_DATABASE_URL: "postgres://db.abcdefghijklmnopqrst.supabase.co/unused" } }), /readback timeout/);
+  assert.equal(queries.filter(q => q.startsWith("begin")).length, 1);
+  assert.equal(queries.at(-1), "rollback");
+  assert.ok(queries.every(q => !/execute_retailer_offer_sync_batch/.test(q)));
+});
