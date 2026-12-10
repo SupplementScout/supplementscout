@@ -261,11 +261,16 @@ function verifyPostflight(baseline, after, execution) {
       invariant(receipt?.status === "APPLIED" && receipt.noop !== true && !receipt.code &&
         typeof receipt.child_plan_id === "string" && receipt.child_plan_id.length > 0 &&
         typeof receipt.run_id === "string" && receipt.run_id.length > 0 &&
+        /^[0-9a-f]{64}$/i.test(receipt.execution_fingerprint ?? "") &&
+        /^[0-9a-f]{64}$/i.test(receipt.actual_migration_fingerprint ?? "") &&
+        typeof receipt.recovery_manifest_id === "string" && receipt.recovery_manifest_id.length > 0 &&
         !childIds.has(receipt.child_plan_id) && !runIds.has(receipt.run_id),
       "Invalid or duplicate committed child receipt");
       invariant(Number.isSafeInteger(receipt.business_writes) && receipt.business_writes > 0 &&
         receipt.business_writes === receipt.row_approvals_created && receipt.business_writes === receipt.row_approvals_consumed &&
-        Number.isSafeInteger(receipt.price_history_delta) && receipt.price_history_delta >= 0,
+        Number.isSafeInteger(receipt.price_history_delta) && receipt.price_history_delta >= 0 &&
+        receipt.expected_deltas?.row_count_deltas?.price_history === receipt.price_history_delta &&
+        ["products", "product_variants", "retailer_products", "offers"].every(key => receipt.expected_deltas.row_count_deltas[key] === 0),
       "Invalid committed child receipt deltas");
       childIds.add(receipt.child_plan_id);
       runIds.add(receipt.run_id);

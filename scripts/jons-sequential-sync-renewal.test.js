@@ -104,7 +104,7 @@ function refreshEvidence(profile) {
       offer: { action: "update", id: before.offer_id, values: after }, price_history: { action: "noop" },
     },
   }] } };
-  const request = { execution_fingerprint: "exact-child", expected_migration_fingerprint: "exact-ledger" };
+  const request = { execution_fingerprint: "a".repeat(64), expected_migration_fingerprint: "b".repeat(64) };
   const receipt = { status: "APPLIED", child_plan_id: child.child_plan_id, run_id: "run-1", recovery_manifest_id: "restore-1",
     execution_fingerprint: request.execution_fingerprint, actual_migration_fingerprint: request.expected_migration_fingerprint,
     expected_deltas: structuredClone(deltas), row_approvals_created: 1, row_approvals_consumed: 1, business_writes: 1, price_history_delta: 0 };
@@ -174,6 +174,10 @@ test("all mixed writers and postflight aliases require guarded child receipts", 
       f.report.transaction_scoped_verification.retailer_id = "17";
       assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /retailer differs/);
       f.report.transaction_scoped_verification.retailer_id = mixedRefreshContract(profile).retailerId;
+      const fingerprint = receipt.execution_fingerprint;
+      delete receipt.execution_fingerprint;
+      assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /Invalid or duplicate committed child/);
+      receipt.execution_fingerprint = fingerprint;
       receipt.business_writes = 2;
       assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /child receipt deltas/);
     });
