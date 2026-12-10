@@ -1,4 +1,4 @@
-﻿# PPLabs 1,334-offer production checkpoint
+# PPLabs 1,334-offer production checkpoint
 
 Production retailer **17** has **1,334 offers**, with **1,094 in stock** and **240 out of stock**. PER262 published as offer **6127** for canonical product 844 and variant 1227. Independent production readback verified one new mapping, one new offer and one initial history row. It also verified zero canonical, retailer, or existing metadata changes. Consumed replay rejected with zero writes.
 

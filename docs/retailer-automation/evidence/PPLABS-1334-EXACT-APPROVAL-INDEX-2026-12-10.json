@@ -319,5 +319,182 @@
         }
       ]
     }
+  },
+  "next_publication_scope": {
+    "status": "EXACT_DRAFTS_LOCAL_ONLY_PENDING_LIVE_DATA_AND_RELEASE",
+    "sha256": "20c6bd3eb963744efa7f6dfdb7f99cf0d342b3e7c7060317218a76d0b9c6ebac",
+    "fresh_source_at": "2026-12-10T17:33:23.294Z",
+    "rows": [
+      {
+        "sku": "PER312",
+        "canonical": [
+          "806",
+          "2812"
+        ],
+        "shopify_variant_id": "60943897493838",
+        "physical": [
+          "120",
+          "capsules"
+        ],
+        "price": "18.32",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "20.81",
+        "local_plan_fingerprint": "6fcce12b37d9146f8bb58b54fa8e4143"
+      },
+      {
+        "sku": "PER352",
+        "canonical": [
+          "805",
+          "2811"
+        ],
+        "shopify_variant_id": "60943722611022",
+        "physical": [
+          "60",
+          "capsules"
+        ],
+        "price": "14.09",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "16.58",
+        "local_plan_fingerprint": "47d412dda0e67134ef8912f0451ab8d0"
+      },
+      {
+        "sku": "PER169",
+        "canonical": [
+          "799",
+          "2883"
+        ],
+        "shopify_variant_id": "60943882781006",
+        "physical": [
+          "90",
+          "softgels"
+        ],
+        "price": "21.14",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "23.63",
+        "local_plan_fingerprint": "b59de0354a60d428059ce235e7d11f6d"
+      },
+      {
+        "sku": "PER351",
+        "canonical": [
+          "801",
+          "2794"
+        ],
+        "shopify_variant_id": "60943864201550",
+        "physical": [
+          "90",
+          "capsules"
+        ],
+        "price": "33.74",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "36.23",
+        "local_plan_fingerprint": "7fab48ca284de95edca9a614bbbeb2cf"
+      },
+      {
+        "sku": "PER331",
+        "canonical": [
+          "798",
+          "2793"
+        ],
+        "shopify_variant_id": "60720809869646",
+        "physical": [
+          "120",
+          "capsules"
+        ],
+        "price": "17.61",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "20.1",
+        "local_plan_fingerprint": "0e8c35ae008410fea90dcf946bdc8626"
+      },
+      {
+        "sku": "PER333",
+        "canonical": [
+          "796",
+          "2882"
+        ],
+        "shopify_variant_id": "60943854698830",
+        "physical": [
+          "60",
+          "capsules"
+        ],
+        "price": "22.94",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "25.43",
+        "local_plan_fingerprint": "5d6054c6ff494fc6080436e92ddbd2a4"
+      },
+      {
+        "sku": "PER313",
+        "canonical": [
+          "786",
+          "2880"
+        ],
+        "shopify_variant_id": "60943781364046",
+        "physical": [
+          "30",
+          "capsules"
+        ],
+        "price": "18.32",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "20.81",
+        "local_plan_fingerprint": "de2de0962245000f564bb7761ca33e5d"
+      },
+      {
+        "sku": "PER334",
+        "canonical": [
+          "802",
+          "2795"
+        ],
+        "shopify_variant_id": "60943754264910",
+        "physical": [
+          "120",
+          "capsules"
+        ],
+        "price": "24.29",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "26.78",
+        "local_plan_fingerprint": "d90ac5b01816f23e5142297831d896d1"
+      },
+      {
+        "sku": "PER392",
+        "canonical": [
+          "797",
+          "2792"
+        ],
+        "shopify_variant_id": "60943615820110",
+        "physical": [
+          "30",
+          "capsules"
+        ],
+        "price": "21.14",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "23.63",
+        "local_plan_fingerprint": "506cd2b447117ffb8bbbca70a02ca4a1"
+      },
+      {
+        "sku": "PER170",
+        "canonical": [
+          "800",
+          "2893"
+        ],
+        "shopify_variant_id": "60870227525966",
+        "physical": [
+          "120",
+          "tablets"
+        ],
+        "price": "18.32",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "20.81",
+        "local_plan_fingerprint": "aba7d4ed4e401b7327f6f6281ab15b3e"
+      }
+    ]
   }
 }

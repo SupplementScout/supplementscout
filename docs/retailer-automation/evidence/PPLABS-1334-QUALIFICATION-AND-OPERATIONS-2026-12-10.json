@@ -193,6 +193,7 @@
         {
           "sku": "PER312",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -200,13 +201,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "3a2e12dfde8cd0587817cfd897092b83",
+          "exact_plan_fingerprint": "6fcce12b37d9146f8bb58b54fa8e4143",
           "rollback": true,
           "status": "PASS"
         },
         {
           "sku": "PER352",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -214,13 +216,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "85baed1e6599cf33a428e55ee88bfe57",
+          "exact_plan_fingerprint": "47d412dda0e67134ef8912f0451ab8d0",
           "rollback": true,
           "status": "PASS"
         },
         {
           "sku": "PER169",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -228,13 +231,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "dfb82a5727c2a88a37dea376b8d144c7",
+          "exact_plan_fingerprint": "b59de0354a60d428059ce235e7d11f6d",
           "rollback": true,
           "status": "PASS"
         },
         {
           "sku": "PER351",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -242,13 +246,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "c6d9d4487f3676bc663f0543d423b716",
+          "exact_plan_fingerprint": "7fab48ca284de95edca9a614bbbeb2cf",
           "rollback": true,
           "status": "PASS"
         },
         {
           "sku": "PER331",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -256,13 +261,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "6e94a931623854ae0ba9c0fcbb93546d",
+          "exact_plan_fingerprint": "0e8c35ae008410fea90dcf946bdc8626",
           "rollback": true,
           "status": "PASS"
         },
         {
           "sku": "PER333",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -270,13 +276,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "5b16198d4766b44eacbd6205649903e5",
+          "exact_plan_fingerprint": "5d6054c6ff494fc6080436e92ddbd2a4",
           "rollback": true,
           "status": "PASS"
         },
         {
           "sku": "PER313",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -284,13 +291,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "a3572198ed6d0c9c95dcde849a72c242",
+          "exact_plan_fingerprint": "de2de0962245000f564bb7761ca33e5d",
           "rollback": true,
           "status": "PASS"
         },
         {
           "sku": "PER334",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -298,13 +306,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "2eedd7fe0abc3095c8331aa9aef63ad3",
+          "exact_plan_fingerprint": "d90ac5b01816f23e5142297831d896d1",
           "rollback": true,
           "status": "PASS"
         },
         {
           "sku": "PER392",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -312,13 +321,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "85f340e980bc54934606b99cb529571b",
+          "exact_plan_fingerprint": "506cd2b447117ffb8bbbca70a02ca4a1",
           "rollback": true,
           "status": "PASS"
         },
         {
           "sku": "PER170",
           "version": 4,
+          "plan_kind": "manual",
           "approval": "CONSUMED",
           "delta": [
             1,
@@ -326,10 +336,14 @@
             1,
             1
           ],
-          "exact_plan_fingerprint": "45e05942f9d576d7bbb2b0026d6da037",
+          "exact_plan_fingerprint": "aba7d4ed4e401b7327f6f6281ab15b3e",
           "rollback": true,
           "status": "PASS"
         }
+      ],
+      "metadata_review_sql_rolled_back": [
+        "nine",
+        "softgel"
       ],
       "guards": [
         "unused defaults",
@@ -356,7 +370,7 @@
   },
   "refresh": {
     "pr": 620,
-    "head": "0674c284d2e6104485a3e804b6e5103f369e9bd5",
+    "head": "65e3c5f9687a963c0be3be34a0dd8f15ade2b296",
     "profiles": [
       "fit-house",
       "10reps",
@@ -376,13 +390,14 @@
     ],
     "legacy": "Six Pack separate runner, supported legacy report and no-op",
     "original_historical_after_state": "Jon and Simply snapshots still missing",
-    "isolated_repeatable_read": "PASS"
+    "isolated_repeatable_read": "PASS",
+    "zero_execution_receipt_inconsistency": "REJECTED"
   },
   "natural": {
     "review_queue": {
       "id": 48502412713,
       "status": "success",
-      "at": "2026-12-10T08:12:00Z"
+      "at": "2026-12-10T08:12:19Z"
     },
     "shared_refresh": {
       "id": 48602451449,
