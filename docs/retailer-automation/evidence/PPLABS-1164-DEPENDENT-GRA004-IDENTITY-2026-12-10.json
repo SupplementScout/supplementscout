@@ -1,0 +1,50 @@
+{
+  "status": "PENDING_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-10T11:03:08.540Z",
+  "source_sha256": "1d816130f0dde22b2bba0a1bfab8a774031cfb0174e7abaf71b50500d70304d9",
+  "source_families": [
+    {
+      "family": "Pharma Grade PUMP 400g",
+      "canonical_product_id": "1613",
+      "shopify_parent_id": "16093562274126",
+      "anchor_source_variant": "60943836938574",
+      "anchor_variant_id": "5228",
+      "anchor_offer_id": "5956",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Pharma-Grade/Pharma-Grade-PUMP-400g/"
+      ],
+      "size": 400,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943837004110",
+          "canonical_product_id": "1613",
+          "source_sku": "GRA004",
+          "flavour": "Sour Gummy",
+          "native_options": {
+            "Flavour": "Sour Gummy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/pharma-grade-pump-400g?variant=60943837004110",
+          "physical_dimensions": {
+            "size": 400,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093562274126",
+          "price_gbp": "31.04",
+          "delivered_gbp": "33.53",
+          "in_stock": true,
+          "plan_fingerprint": "e89ee6e74d5d24fb6311f00819004373",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": []
+}

@@ -42,19 +42,20 @@ CNP Loaded EAA 300g Lemon, offer 5471, was updated to out of stock. The price re
 
 ## Next approval
 
-The pending V2 scope contains **58 offers**, **53 in stock**, with 12 proposed canonical products and 52 proposed variants. All 58 passed individual protected read-only plan validation. Exact approval must bind the [combined index](PPLABS-1164-NEXT-APPROVAL-INDEX-2026-12-10.json) with SHA-256 `5c55db9d9710b6d17896739559b9ddae3762b06099baf14744638bbdc86a8b50`.
+The pending V2 scope contains **59 offers**, **54 in stock**, with 12 proposed canonical products and 53 proposed variants. All 59 passed individual protected read-only plan validation. Exact approval must bind the [combined index](PPLABS-1164-NEXT-APPROVAL-INDEX-2026-12-10.json) with SHA-256 `dda51851948e54e0807414a25aba9dac0cb472d1edf10c4fd264ed8237248467`.
 
 | Scope | Offers | In stock | Identity SHA-256 | Publication SHA-256 |
 |---|---:|---:|---|---|
 | Fighter Shots split packages | 6 | 5 | `b3ce51bf935dfa6377a9d086bacf90f2fc02ff7ccf1db8e3b8450c45b757bec8` | [`d79bce9e2630549849c10dd7d813e09cfb08c856c8ba4f233d401cc5fc16695f`](PPLABS-1164-FIGHTER-SHOTS-SPLIT-APPROVAL-2026-12-10.json) |
 | Siblings on the 18 live anchors | 37 | 34 | [`c0d3229f083a493f7e48a31709c1d8508f5e045b594536854846916cb11f16fc`](PPLABS-1164-DEPENDENT-IDENTITY-2026-12-10.json) | [`e8977aaa1fc75898ba7af990eb541025578553d865fd9845e9bfea22e54ef498`](PPLABS-1164-DEPENDENT-APPROVAL-2026-12-10.json) |
+| Pharma Grade PUMP 400g Sour Gummy | 1 | 1 | [`dde22afafc491d180449534adf3e62f77c4ece128791d15213c2190a0f4b98ee`](PPLABS-1164-DEPENDENT-GRA004-IDENTITY-2026-12-10.json) | [`4f3d43f87da697b198e42b9f16fa018a43f55445be58dbfc02d03ee127bcc7c4`](PPLABS-1164-DEPENDENT-GRA004-APPROVAL-2026-12-10.json) |
 | existing targets | 6 | 5 | [`861167a80ffa668ebd121e68325b9fdf7fcfd381bf42f0eba05908f42afecf73`](PPLABS-1164-HIGH-VALUE-IDENTITY-2026-12-10.json) | [`eea3d572e6cb473ae20dbe2f8708148d887389f7007e1197b88be2562e04c4de`](PPLABS-1164-HIGH-VALUE-EXISTING-TARGETS-APPROVAL-2026-12-10.json) |
 | existing family variants | 3 | 3 | [`861167a80ffa668ebd121e68325b9fdf7fcfd381bf42f0eba05908f42afecf73`](PPLABS-1164-HIGH-VALUE-IDENTITY-2026-12-10.json) | [`7fc82bf6fb9c69ba97e40ea390871879ecefd54a95af4f5e9ff040d1ebffa74e`](PPLABS-1164-HIGH-VALUE-EXISTING-FAMILY-VARIANTS-APPROVAL-2026-12-10.json) |
 | new family anchors | 6 | 6 | [`861167a80ffa668ebd121e68325b9fdf7fcfd381bf42f0eba05908f42afecf73`](PPLABS-1164-HIGH-VALUE-IDENTITY-2026-12-10.json) | [`11ce3b56fd046a63541de9ac05304ad10d5aa0cd6c4d391d594147e6b76c24a4`](PPLABS-1164-HIGH-VALUE-NEW-FAMILY-ANCHORS-APPROVAL-2026-12-10.json) |
 
 Fighter Shots group B published zero offers. One reviewed package cannot open two new anchors for the same source parent. The split readiness packet preserves the six approved 12 ? 60ml formulations, exact prior row and plan fingerprints, and existing Ginger Beetroot product 1582. It requires approval of the six replacement package hashes. The trade evidence establishes the actual 12-unit case. The manufacturer formulation evidence and the six distinct recipes remain separate.
 
-The one held follow-on is Pharma Grade PUMP 400g Sour Gummy, GRA004, Shopify variant 60943837004110. The protected path identified conflicting product-format evidence. The other 37 of the 38 reviewed siblings passed.
+All 38 siblings passed. Pharma Grade PUMP 400g Sour Gummy, GRA004, Shopify variant 60943837004110, passed as a separate plan using the existing importer?s structured flavour, size and powder format fields. The import generated its usual display name. The initial synthetic display-name field had caused the format parser to classify a flavour word as a dosage form.
 
 The fresh high-value read reviewed 13 families and 40 rows. Fifteen cleared protected V2 qualification, including 14 in stock. Thirteen additional exact source rows depend on six reviewed new anchors. The 900g versus 908g PER4M Chocolate Orange conflict, Optimum flavoured creatine formulation scope, XTEND 30 versus 90 servings and the undimensioned Formula 500g canonical default remain held.
 
@@ -70,8 +71,7 @@ All 63 historical aliases were dispositioned across 48 source families. Twenty-e
 | Evidence-backed V4 aliases awaiting identity approval | 28 | 21 |
 | Qualified ranked missing variants | 3 | 3 |
 | Flavour alias review | 8 | 6 |
-| Qualified siblings on live anchors | 37 | 34 |
-| Held sibling with conflicting product format | 1 | 1 |
+| Qualified siblings on live anchors | 38 | 35 |
 | Separate or unresolved formulations | 7 | 7 |
 | Fighter Shots formulations awaiting revised publication approval | 6 | 5 |
 | Physical pack, count or barcode conflicts | 39 | 36 |

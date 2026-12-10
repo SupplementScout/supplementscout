@@ -37,14 +37,9 @@
       "source_parents": 5
     },
     "Qualified siblings on live anchors": {
-      "variants": 37,
-      "source_in_stock": 34,
+      "variants": 38,
+      "source_in_stock": 35,
       "source_parents": 18
-    },
-    "Held sibling with conflicting product format": {
-      "variants": 1,
-      "source_in_stock": 1,
-      "source_parents": 1
     },
     "Separate or unresolved formulations": {
       "variants": 7,
@@ -9964,6 +9959,14 @@
         "reason": "Exact live anchor and current source passed installed V2 validator"
       },
       {
+        "source_variant_id": "60943837004110",
+        "source_parent": "16093562274126",
+        "sku": "GRA004",
+        "product": "Pharma Grade PUMP 400g",
+        "stock": true,
+        "reason": "Exact live anchor and current source passed installed V2 validator"
+      },
+      {
         "source_variant_id": "61148354707790",
         "source_parent": "16134188761422",
         "sku": "MYP302",
@@ -10234,16 +10237,6 @@
         "product": "UFIT Protein RTD 8x500ml",
         "stock": true,
         "reason": "Exact live anchor and current source passed installed V2 validator"
-      }
-    ],
-    "Held sibling with conflicting product format": [
-      {
-        "source_variant_id": "60943837004110",
-        "source_parent": "16093562274126",
-        "sku": "GRA004",
-        "product": "Pharma Grade PUMP 400g",
-        "stock": true,
-        "reason": "conflicting variant evidence: product format"
       }
     ],
     "Separate or unresolved formulations": [
