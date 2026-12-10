@@ -1,0 +1,97 @@
+{
+  "source": {
+    "captured_at": "2026-12-10T10:12:31.824Z",
+    "sha256": "5dd074709a0d0f0531ca72816ba6d6081443d0e75bf641c7eb1e0dc9e878b48f",
+    "products": 1084,
+    "variants": 2689,
+    "published_coverage_percent": 41.39,
+    "source_in_stock": 2218
+  },
+  "published": 1113,
+  "unpublished": 1576,
+  "unpublished_in_stock": 1292,
+  "current_hard_policy_exclusions": 0,
+  "commercial_scope_and_defer_codes": {
+    "ACCESSORY_OR_GIFT_REVIEW_OUTSIDE_SUPPLEMENT_PRIORITY": 72,
+    "DEFER_PEPTIDE_REVIEW": 7
+  },
+  "groups": {
+    "Already published": {
+      "variants": 1113,
+      "source_in_stock": 926,
+      "source_parents": 184
+    },
+    "Exact existing canonical matches awaiting approval": {
+      "variants": 14,
+      "source_in_stock": 12,
+      "source_parents": 6
+    },
+    "Bounded brand or family alias review": {
+      "variants": 30,
+      "source_in_stock": 28,
+      "source_parents": 28
+    },
+    "Flavour alias review": {
+      "variants": 33,
+      "source_in_stock": 24,
+      "source_parents": 20
+    },
+    "Missing variants on existing families": {
+      "variants": 19,
+      "source_in_stock": 15,
+      "source_parents": 8
+    },
+    "Genuine missing canonical families": {
+      "variants": 56,
+      "source_in_stock": 53,
+      "source_parents": 18
+    },
+    "Separate or unresolved formulations": {
+      "variants": 13,
+      "source_in_stock": 12,
+      "source_parents": 4
+    },
+    "Physical pack, count or barcode conflicts": {
+      "variants": 39,
+      "source_in_stock": 36,
+      "source_parents": 16
+    },
+    "Duplicate source identities": {
+      "variants": 2,
+      "source_in_stock": 0,
+      "source_parents": 2
+    },
+    "Commercial scope holds or policy review": {
+      "variants": 80,
+      "source_in_stock": 74,
+      "source_parents": 39
+    },
+    "Insufficient evidence": {
+      "variants": 1290,
+      "source_in_stock": 1038,
+      "source_parents": 818
+    }
+  },
+  "shared_matcher_screened_native_parents": 948,
+  "shared_matcher_reviewed_rows": 1576,
+  "shared_matcher_statuses": {
+    "NEW_PRODUCT_REVIEW": 732,
+    "AMBIGUOUS_REVIEW": 620,
+    "VARIANT_REVIEW": 125,
+    "EXCLUDED": 79,
+    "CANONICAL_TARGET_COLLISION": 2,
+    "HIGH_CONFIDENCE_REVIEW": 11,
+    "SAFE_EXISTING_VARIANT": 7
+  },
+  "ranked_supplier_reviewed_families": 52,
+  "ranked_supplier_reviewed_variants": 144,
+  "ranked_qualified": 37,
+  "ranked_qualified_in_stock": 34,
+  "formulation_family_reviewed_source_parents": 1,
+  "formulations_reviewed": 6,
+  "live_parent_dependents_qualified": 14,
+  "pending_total": 57,
+  "pending_in_stock": 50,
+  "source_backed_follow_on": 38,
+  "source_backed_follow_on_in_stock": 35
+}

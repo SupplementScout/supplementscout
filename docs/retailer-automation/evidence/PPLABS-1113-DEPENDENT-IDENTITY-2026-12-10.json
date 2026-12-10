@@ -1,0 +1,403 @@
+{
+  "status": "PENDING_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-10T10:12:31.824Z",
+  "source_sha256": "5dd074709a0d0f0531ca72816ba6d6081443d0e75bf641c7eb1e0dc9e878b48f",
+  "source_families": [
+    {
+      "family": "Huel Complete Nutrition Bar 12 x 55g",
+      "canonical_product_id": "1593",
+      "shopify_parent_id": "16088923898190",
+      "anchor_source_variant": "60920644632910",
+      "anchor_variant_id": "5175",
+      "anchor_offer_id": "5889",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Huel/HUEL-Complete-Nutrition-Bar-12x55g/",
+        "https://rednevaltrading.com/product/huel-chocolate-caramel-complete-nutrition-bar-55g/"
+      ],
+      "size": 55,
+      "unit": "g",
+      "format": "bar",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60920644665678",
+          "canonical_product_id": "1593",
+          "source_sku": "HUE028",
+          "flavour": "Chocolate Fudge Brownie",
+          "native_options": {
+            "Flavour": "Chocolate Fudge Brownie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/huel-complete-nutrition-bar-12x55g?variant=60920644665678",
+          "physical_dimensions": {
+            "size": 55,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16088923898190",
+          "price_gbp": "28.84",
+          "delivered_gbp": "31.33",
+          "in_stock": true,
+          "plan_fingerprint": "abf8d18773ec9cf308446b4dc9752b51",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60920644698446",
+          "canonical_product_id": "1593",
+          "source_sku": "HUE029",
+          "flavour": "Dark Chocolate and Raspberry",
+          "native_options": {
+            "Flavour": "Dark Chocolate and Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/huel-complete-nutrition-bar-12x55g?variant=60920644698446",
+          "physical_dimensions": {
+            "size": 55,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16088923898190",
+          "price_gbp": "28.84",
+          "delivered_gbp": "31.33",
+          "in_stock": true,
+          "plan_fingerprint": "9808baed912f59739a661357796b3c44",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60920644731214",
+          "canonical_product_id": "1593",
+          "source_sku": "HUE030",
+          "flavour": "Chocolate Cookie Dough",
+          "native_options": {
+            "Flavour": "Chocolate Cookie Dough"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/huel-complete-nutrition-bar-12x55g?variant=60920644731214",
+          "physical_dimensions": {
+            "size": 55,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16088923898190",
+          "price_gbp": "28.84",
+          "delivered_gbp": "31.33",
+          "in_stock": true,
+          "plan_fingerprint": "a7aee33a1fcbaf0372fce0745b516c5d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "NutriSport H3avyweight Whey Protein Complex 6kg",
+      "canonical_product_id": "1594",
+      "shopify_parent_id": "16091838349646",
+      "anchor_source_variant": "60935490175310",
+      "anchor_variant_id": "5176",
+      "anchor_offer_id": "5890",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/NutriSport/NutriSport-H3avyweight-Whey-Protein-Complex-6kg/",
+        "https://nutrisport.co.uk/product/5-H3AVYWEIGHT-WHEY-PROTEIN-COMPLEX.html"
+      ],
+      "size": 6000,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60935490208078",
+          "canonical_product_id": "1594",
+          "source_sku": "NSP180",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-h3avyweight-whey-protein-complex-6kg?variant=60935490208078",
+          "physical_dimensions": {
+            "size": 6000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16091838349646",
+          "price_gbp": "74.79",
+          "delivered_gbp": "77.28",
+          "in_stock": true,
+          "plan_fingerprint": "c38c66975de7df3ecd2d3a885a67eac2",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60935490240846",
+          "canonical_product_id": "1594",
+          "source_sku": "NSP179",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-h3avyweight-whey-protein-complex-6kg?variant=60935490240846",
+          "physical_dimensions": {
+            "size": 6000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16091838349646",
+          "price_gbp": "74.79",
+          "delivered_gbp": "77.28",
+          "in_stock": true,
+          "plan_fingerprint": "9c86e930f1a5bca5541a8780944df2ce",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60935490273614",
+          "canonical_product_id": "1594",
+          "source_sku": "NSP177",
+          "flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-h3avyweight-whey-protein-complex-6kg?variant=60935490273614",
+          "physical_dimensions": {
+            "size": 6000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16091838349646",
+          "price_gbp": "74.79",
+          "delivered_gbp": "77.28",
+          "in_stock": true,
+          "plan_fingerprint": "e90dae97069a7869e230e97afa23c06e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Nutri Vegan Pure Plant Protein 1.2kg",
+      "canonical_product_id": "1595",
+      "shopify_parent_id": "16080853958990",
+      "anchor_source_variant": "60870328648014",
+      "anchor_variant_id": "5177",
+      "anchor_offer_id": "5891",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/NutriVegan/Nutri-Vegan-Pure-Plant-Protein-1-2Kg/"
+      ],
+      "size": 1200,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60870328549710",
+          "canonical_product_id": "1595",
+          "source_sku": "NSP205",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328549710",
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080853958990",
+          "price_gbp": "21.25",
+          "delivered_gbp": "23.74",
+          "in_stock": false,
+          "plan_fingerprint": "046b7b3463f3b8712b7f04c324555c46",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870328582478",
+          "canonical_product_id": "1595",
+          "source_sku": "NSP204",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328582478",
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080853958990",
+          "price_gbp": "21.25",
+          "delivered_gbp": "23.74",
+          "in_stock": false,
+          "plan_fingerprint": "dabdbcb70413d07ddf8f9a703ddf25d7",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870328615246",
+          "canonical_product_id": "1595",
+          "source_sku": "NSP203",
+          "flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328615246",
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080853958990",
+          "price_gbp": "21.25",
+          "delivered_gbp": "23.74",
+          "in_stock": false,
+          "plan_fingerprint": "c4761ce32c40f731a11ae5812323418b",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870328680782",
+          "canonical_product_id": "1595",
+          "source_sku": "NSP208",
+          "flavour": "Unflavoured",
+          "native_options": {
+            "Flavour": "Unflavoured"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328680782",
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080853958990",
+          "price_gbp": "21.25",
+          "delivered_gbp": "23.74",
+          "in_stock": true,
+          "plan_fingerprint": "5c7c48c26f67d42ad105e462c3dca4a5",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870328713550",
+          "canonical_product_id": "1595",
+          "source_sku": "NSP207",
+          "flavour": "Raspberry",
+          "native_options": {
+            "Flavour": "Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328713550",
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080853958990",
+          "price_gbp": "21.25",
+          "delivered_gbp": "23.74",
+          "in_stock": true,
+          "plan_fingerprint": "b0a4f0c111ae16e1791bc110fe031899",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Alpha Neon Pumped TF 380g",
+      "canonical_product_id": "1596",
+      "shopify_parent_id": "16080854417742",
+      "anchor_source_variant": "60870329532750",
+      "anchor_variant_id": "5178",
+      "anchor_offer_id": "5892",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Alpha-Neon/Alpha-Neon-Pumped-TF-380g/",
+        "https://proteinbargainwholesale.co.uk/products/alpha-neon-pumped-tf"
+      ],
+      "size": 380,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60870329565518",
+          "canonical_product_id": "1596",
+          "source_sku": "NEO021",
+          "flavour": "Energy",
+          "native_options": {
+            "Flavour": "Energy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/alpha-neon-pumped-tf-380g?variant=60870329565518",
+          "physical_dimensions": {
+            "size": 380,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080854417742",
+          "price_gbp": "34.76",
+          "delivered_gbp": "37.25",
+          "in_stock": true,
+          "plan_fingerprint": "3e634e69623dc1fa313f07899ca21f9b",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870329598286",
+          "canonical_product_id": "1596",
+          "source_sku": "NEO020",
+          "flavour": "Rainbow Candy",
+          "native_options": {
+            "Flavour": "Rainbow Candy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/alpha-neon-pumped-tf-380g?variant=60870329598286",
+          "physical_dimensions": {
+            "size": 380,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080854417742",
+          "price_gbp": "34.76",
+          "delivered_gbp": "37.25",
+          "in_stock": true,
+          "plan_fingerprint": "bb7ed363ca317aaa17b551c41cca634a",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870329631054",
+          "canonical_product_id": "1596",
+          "source_sku": "NEO022",
+          "flavour": "Raspberry Lemonade",
+          "native_options": {
+            "Flavour": "Raspberry Lemonade"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/alpha-neon-pumped-tf-380g?variant=60870329631054",
+          "physical_dimensions": {
+            "size": 380,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080854417742",
+          "price_gbp": "34.76",
+          "delivered_gbp": "37.25",
+          "in_stock": true,
+          "plan_fingerprint": "9e697ef6f340a3ef6aaa1fa870af1d26",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": []
+}

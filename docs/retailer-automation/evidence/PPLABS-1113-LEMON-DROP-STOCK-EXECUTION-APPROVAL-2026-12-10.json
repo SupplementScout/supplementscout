@@ -1,0 +1,51 @@
+{
+  "status": "PENDING_EXACT_STOCK_EXECUTION_APPROVAL",
+  "write_authority": false,
+  "protected_read_only": "PASS",
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "offer_id": 5471,
+  "product_id": 745,
+  "product_variant_id": 819,
+  "source_variant_id": "60726496821582",
+  "sku": "CNP318",
+  "source_flavour": "Lemon Drop",
+  "canonical_flavour": "Lemon",
+  "before": {
+    "in_stock": true,
+    "price_gbp": 21.43,
+    "shipping_gbp": 2.49,
+    "delivered_gbp": 23.92
+  },
+  "after": {
+    "in_stock": false,
+    "price_gbp": 21.43,
+    "shipping_gbp": 2.49,
+    "delivered_gbp": 23.92
+  },
+  "approved_identity_proposal_sha256": "791f9c4b910575b9132aab208d6d6dc8762c9beae2c572fc606d1e65f3c4085f",
+  "identity_envelope_sha256": "0c91b1523f175185ecfe0c9cc8fec2082c2874b8d30f6331ba28f6dce1fb02b9",
+  "expected_state_fingerprint": "407274d55c3a032ff316b8f299c509e5bf743b64720cf7c7153ba667859d0cd4",
+  "source_row_fingerprint": "39743f00f61a74fe421c57e25aa9e41868e284876b85658739e0dc292cd5d088",
+  "plan_fingerprint": "5e4d634ee8adcdb9acb30efed3bdcdb7",
+  "source_captured_at": "2026-12-10T10:12:31.824Z",
+  "source_sha256": "5dd074709a0d0f0531ca72816ba6d6081443d0e75bf641c7eb1e0dc9e878b48f",
+  "production_readback_at": "2026-12-10T10:12:32.306Z",
+  "source_file": {
+    "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/lemon-drop-v4-stock-execution-source.json",
+    "sha256": "d50102b1e6adf98d037822f622d08d0e8ec60b621b44dc0a797f09ecd73b95eb"
+  },
+  "dry_run": {
+    "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/lemon-drop-v4-stock-execution-dry-run.json",
+    "sha256": "db30dd5155d5545f04aef5085391ea09521ac404fc44c465f5bdbdfb9ba9045c"
+  },
+  "expected_delta": {
+    "existing_offer_stock_and_freshness": 1,
+    "retailers": 0,
+    "products": 0,
+    "variants": 0,
+    "mappings": 0,
+    "offers": 0,
+    "history": 0
+  }
+}

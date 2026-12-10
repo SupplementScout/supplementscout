@@ -1,0 +1,672 @@
+{
+  "status": "PENDING_OWNER_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_captured_at": "2026-12-10T10:12:31.824Z",
+  "source_sha256": "5dd074709a0d0f0531ca72816ba6d6081443d0e75bf641c7eb1e0dc9e878b48f",
+  "canonical_readback_at": "2026-12-10T10:17:54.594Z",
+  "families": [
+    {
+      "native_parent_id": "16093562274126",
+      "source_family": "Pharma Grade PUMP 400g",
+      "brand": "Pharma Grade",
+      "canonical_product_id": null,
+      "canonical_family": "Pharma Grade PUMP 400g",
+      "physical_dimensions": {
+        "size": 400,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Pharma-Grade/Pharma-Grade-PUMP-400g/",
+      "proof_http": 200,
+      "proof_hash": "7af7631765a5f42f1aa2ccae403bcace659885549e0ad877ce1eabb627649e8e",
+      "rows": [
+        {
+          "source_variant_id": "60943836938574",
+          "native_parent_id": "16093562274126",
+          "source_sku": "GRA006",
+          "flavour": "Blue Raz",
+          "native_options": {
+            "Flavour": "Blue Raz"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/pharma-grade-pump-400g?variant=60943836938574",
+          "source_price_gbp": 31.04,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "TRADE_VERIFIED_NEW_PACK",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "6782f4af71d8da79c37e2f949b9c5e4f",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943836971342",
+          "native_parent_id": "16093562274126",
+          "source_sku": "GRA005",
+          "flavour": "Cherry Lime",
+          "native_options": {
+            "Flavour": "Cherry Lime"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/pharma-grade-pump-400g?variant=60943836971342",
+          "source_price_gbp": 31.04,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        },
+        {
+          "source_variant_id": "60943837004110",
+          "native_parent_id": "16093562274126",
+          "source_sku": "GRA004",
+          "flavour": "Sour Gummy",
+          "native_options": {
+            "Flavour": "Sour Gummy"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/pharma-grade-pump-400g?variant=60943837004110",
+          "source_price_gbp": 31.04,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093554245966",
+      "source_family": "BSN N.O.Xplode 390g",
+      "brand": "BSN",
+      "canonical_product_id": "292",
+      "canonical_family": "BSN NO-Xplode 390g (New formula)",
+      "physical_dimensions": {
+        "size": 390,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "292",
+          "name": "BSN NO-Xplode 390g (New formula)",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/BSN/BSN-N-O-Xplode-390g/",
+      "proof_http": 200,
+      "proof_hash": "19831243c4344fa00138b3209d7e0e94593b9c0c1ecaa836d3ee2052b2002722",
+      "rows": [
+        {
+          "source_variant_id": "60943823274318",
+          "native_parent_id": "16093554245966",
+          "source_sku": "BSN061",
+          "flavour": "Green Burst",
+          "native_options": {
+            "Flavour": "Green Burst"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/bsn-n-o-xplode-390g?variant=60943823274318",
+          "source_price_gbp": 24.73,
+          "in_stock": true,
+          "canonical_variant_id": "787",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "6e8cc039966d8c3e6d24f7a27e486c45",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943823307086",
+          "native_parent_id": "16093554245966",
+          "source_sku": "BSN063",
+          "flavour": "Purple Power",
+          "native_options": {
+            "Flavour": "Purple Power"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/bsn-n-o-xplode-390g?variant=60943823307086",
+          "source_price_gbp": 24.73,
+          "in_stock": true,
+          "canonical_variant_id": "788",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "b55ec412aeb1ecc626291dbd05b5ff22",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943823339854",
+          "native_parent_id": "16093554245966",
+          "source_sku": "BSN062",
+          "flavour": "Red Rush",
+          "native_options": {
+            "Flavour": "Red Rush"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/bsn-n-o-xplode-390g?variant=60943823339854",
+          "source_price_gbp": 24.73,
+          "in_stock": true,
+          "canonical_variant_id": "789",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "ed19b6d201b11fe6e1df80c434de27c0",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16080855793998",
+      "source_family": "NXT Nutrition BCAA, Glutamine & Vitamin D 360g",
+      "brand": "NXT Nutrition",
+      "canonical_product_id": null,
+      "canonical_family": "NXT Nutrition BCAA, Glutamine & Vitamin D 360g",
+      "physical_dimensions": {
+        "size": 360,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-category/Amino-Acids/NXT-Nutrition-BCAA-Glutamine-VIt-D-360g/",
+      "proof_http": 200,
+      "proof_hash": "e25fd3d630428dbeedcf7b3deac90019f3659032aec61da6dcc151e0f4fb7f75",
+      "rows": [
+        {
+          "source_variant_id": "60870332055886",
+          "native_parent_id": "16080855793998",
+          "source_sku": "NXT154",
+          "flavour": "Cola",
+          "native_options": {
+            "Flavour": "Cola"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-bcaa-glutamine-vit-d-360g?variant=60870332055886",
+          "source_price_gbp": 22.55,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Native heading says 360g. Every exact trade SKU in this source parent is listed as 300g. No 360g product may be inferred."
+        },
+        {
+          "source_variant_id": "60870332088654",
+          "native_parent_id": "16080855793998",
+          "source_sku": "NXT151",
+          "flavour": "Apple",
+          "native_options": {
+            "Flavour": "Apple"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-bcaa-glutamine-vit-d-360g?variant=60870332088654",
+          "source_price_gbp": 22.55,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Native heading says 360g. Every exact trade SKU in this source parent is listed as 300g. No 360g product may be inferred."
+        },
+        {
+          "source_variant_id": "60870332121422",
+          "native_parent_id": "16080855793998",
+          "source_sku": "NXT153",
+          "flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-bcaa-glutamine-vit-d-360g?variant=60870332121422",
+          "source_price_gbp": 22.55,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Native heading says 360g. Every exact trade SKU in this source parent is listed as 300g. No 360g product may be inferred."
+        },
+        {
+          "source_variant_id": "60870332154190",
+          "native_parent_id": "16080855793998",
+          "source_sku": "NXT152",
+          "flavour": "Apple & Blackcurrant",
+          "native_options": {
+            "Flavour": "Apple & Blackcurrant"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-bcaa-glutamine-vit-d-360g?variant=60870332154190",
+          "source_price_gbp": 22.55,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Native heading says 360g. Every exact trade SKU in this source parent is listed as 300g. No 360g product may be inferred."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16104231436622",
+      "source_family": "QNT Protein Water 12x330ml",
+      "brand": "QNT",
+      "canonical_product_id": null,
+      "canonical_family": "QNT Protein Water 12 x 330ml",
+      "physical_dimensions": {
+        "size": 330,
+        "unit": "ml",
+        "format": "liquid",
+        "pack": 12
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-category/Ready-To-Drinks/QNT-Protein-Water-12x330ml-Blood-Orange-Ginseng/",
+      "proof_http": 200,
+      "proof_hash": "e3bf236d28aec269a551e726609f11373fee447d05305c15207ab5421f42a45f",
+      "rows": [
+        {
+          "source_variant_id": "60993578991950",
+          "native_parent_id": "16104231436622",
+          "source_sku": "QNT042",
+          "flavour": "Blood Orange Ginseng",
+          "native_options": {
+            "Flavour": "Blood Orange Ginseng"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/qnt-protein-water-12x330ml?variant=60993578991950",
+          "source_price_gbp": 27.65,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Blood Orange Ginseng and Lemon Ginger carry different named botanicals. Verify exact active ingredients before grouping as flavours."
+        },
+        {
+          "source_variant_id": "60993579024718",
+          "native_parent_id": "16104231436622",
+          "source_sku": "QNT043",
+          "flavour": "Lemon Ginger",
+          "native_options": {
+            "Flavour": "Lemon Ginger"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/qnt-protein-water-12x330ml?variant=60993579024718",
+          "source_price_gbp": 27.65,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Blood Orange Ginseng and Lemon Ginger carry different named botanicals. Verify exact active ingredients before grouping as flavours."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16053995110734",
+      "source_family": "UFIT Protein RTD 8x500ml",
+      "brand": "UFIT",
+      "canonical_product_id": null,
+      "canonical_family": "UFIT 50g High Protein Milkshake 8 x 500ml",
+      "physical_dimensions": {
+        "size": 500,
+        "unit": "ml",
+        "format": "liquid",
+        "pack": 8
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-category/Protein-RTDs/UFIT-Protein-RTD-8x500ml/",
+      "proof_http": 200,
+      "proof_hash": "50580af7273a3f97f0d7823a98369f8aaeb02639c5ff0aca9547f4207d975e6a",
+      "rows": [
+        {
+          "source_variant_id": "60714123886926",
+          "native_parent_id": "16053995110734",
+          "source_sku": "UFT041",
+          "flavour": "White Chocolate",
+          "native_options": {
+            "Flavour": "White Chocolate"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/uft041?variant=60714123886926",
+          "source_price_gbp": 26.78,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "TRADE_VERIFIED_NEW_PACK",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "0cce5b0e488f9af80930904556aa34dd",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60871778238798",
+          "native_parent_id": "16053995110734",
+          "source_sku": "UFT029",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/uft041?variant=60871778238798",
+          "source_price_gbp": 22.96,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        },
+        {
+          "source_variant_id": "60871778271566",
+          "native_parent_id": "16053995110734",
+          "source_sku": "UFT031",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/uft041?variant=60871778271566",
+          "source_price_gbp": 26.78,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16080835772750",
+      "source_family": "Applied Nutrition Pump 3G 375g",
+      "brand": "Applied Nutrition",
+      "canonical_product_id": "38",
+      "canonical_family": "Applied Nutrition Pump 3G Pre-Workout 375g",
+      "physical_dimensions": {
+        "size": 375,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "38",
+          "name": "Applied Nutrition Pump 3G Pre-Workout 375g",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "744",
+          "name": "Applied Nutrition Pump 3G Zero Stim 375g",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "1062",
+          "name": "Applied Nutrition Pump 3G Pre-Workout 375g",
+          "is_active": false,
+          "merged_into": "38"
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Pump-3G-375g/",
+      "proof_http": 200,
+      "proof_hash": "99ca07fcb7118d27dedde82dfdd1d5a5db64ed5858c65d805f05f67bac739373",
+      "rows": [
+        {
+          "source_variant_id": "60870225527118",
+          "native_parent_id": "16080835772750",
+          "source_sku": "APP222",
+          "flavour": "Icy Blue Raz",
+          "native_options": {
+            "Flavour": "Icy Blue Raz"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-pump-3g-375g?variant=60870225527118",
+          "source_price_gbp": 25.1,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Icy Blue Raz versus Icy Blue Razz requires exact V4 alias."
+        },
+        {
+          "source_variant_id": "60870225559886",
+          "native_parent_id": "16080835772750",
+          "source_sku": "APP291",
+          "flavour": "Rainbow Unicorn",
+          "native_options": {
+            "Flavour": "Rainbow Unicorn"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-pump-3g-375g?variant=60870225559886",
+          "source_price_gbp": 25.08,
+          "in_stock": true,
+          "canonical_variant_id": "728",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "451cc8510f78f58cb7d11f1451eec400",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870225592654",
+          "native_parent_id": "16080835772750",
+          "source_sku": "APP224",
+          "flavour": "Fruit Burst",
+          "native_options": {
+            "Flavour": "Fruit Burst"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-pump-3g-375g?variant=60870225592654",
+          "source_price_gbp": 25.1,
+          "in_stock": true,
+          "canonical_variant_id": "726",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "a8f3b28101306f1af85e856df9a07a56",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093513843022",
+      "source_family": "TWP Glutamine RAW 500g",
+      "brand": "TWP",
+      "canonical_product_id": "1405",
+      "canonical_family": "TWP Glutamine Raw 500g",
+      "physical_dimensions": {
+        "size": 500,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.squareonegym.co.uk/shop/product/twp-glutamine-raw-500g",
+      "proof_http": 200,
+      "proof_hash": "21ae087d86129bc8627d12b9adb6e56cd4685f5d78cdef080b06daea42f0ef40",
+      "rows": [
+        {
+          "source_variant_id": "60943670739278",
+          "native_parent_id": "16093513843022",
+          "source_sku": "TWP094",
+          "flavour": null,
+          "native_options": {
+            "Size": "500g"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/twp-glutamine-raw-500g?variant=60943670739278",
+          "source_price_gbp": 23.96,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The expression evaluated to a falsy value:\n\n  assert(vendor.http===200&&st.has_native_sku&&/500g/.test(vendor.h1)&&/500g tub supplies 100 servings/.test(native.body_html))\n"
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093481730382",
+      "source_family": "Optimum Nutrition Gold Standard 100% Whey 768–780g",
+      "brand": "Optimum Nutrition",
+      "canonical_product_id": "1371",
+      "canonical_family": "Optimum Nutrition Gold Standard 100% Whey Protein 780g",
+      "physical_dimensions": {
+        "size": 780,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "7",
+          "name": "Optimum Nutrition Gold Standard 100% Whey 2.27kg",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "33",
+          "name": "Optimum Nutrition 100% Gold Standard Whey 908g",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "252",
+          "name": "Optimum Nutrition 100% Gold Standard Whey 4.54kg",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "1371",
+          "name": "Optimum Nutrition Gold Standard 100% Whey Protein 780g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.hollandandbarrett.com/shop/product/optimum-nutrition-gsw-strawberry-780-g-6100028090",
+      "proof_http": 202,
+      "proof_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rows": [
+        {
+          "source_variant_id": "60943583281486",
+          "native_parent_id": "16093481730382",
+          "source_sku": "OPT302",
+          "flavour": "Banana Cream",
+          "native_options": {
+            "Flavour": "Banana Cream"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-768-780g?variant=60943583281486",
+          "source_price_gbp": 53.2,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "independent_proof": "https://api.hollandandbarrett.com/shop/product/optimum-nutrition-gold-standard-whey-protein-banana-cream-780g-6100028164",
+          "protect_distinct_768_and_780_packs": true,
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "8064606aad3b5e860f0a1756a0768eab",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943583314254",
+          "native_parent_id": "16093481730382",
+          "source_sku": "OPT297",
+          "flavour": "Delicious Strawberry",
+          "native_options": {
+            "Flavour": "Delicious Strawberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-768-780g?variant=60943583314254",
+          "source_price_gbp": 53.2,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "independent_proof": "https://www.boots.com/optimum-nutrition-100-gold-standard-whey-delicious-strawberry-780g-10384607",
+          "protect_distinct_768_and_780_packs": true,
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "0eaded5bb9b16777b7ef2642c743714f",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943583347022",
+          "native_parent_id": "16093481730382",
+          "source_sku": "OPT299",
+          "flavour": "French Vanilla Crème",
+          "native_options": {
+            "Flavour": "French Vanilla Crème"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-768-780g?variant=60943583347022",
+          "source_price_gbp": 53.2,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "PHYSICAL_PACK_OR_COUNT_CONFLICT",
+          "reason": "Exact UK flavour and weight pair needs corroboration. Native Chocolate Peanut Butter is 768g and current canonical is 780g."
+        },
+        {
+          "source_variant_id": "61487826174286",
+          "native_parent_id": "16093481730382",
+          "source_sku": "OPT298",
+          "flavour": "Extreme Milk Choc",
+          "native_options": {
+            "Flavour": "Extreme Milk Choc"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-768-780g?variant=61487826174286",
+          "source_price_gbp": 53.2,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "PHYSICAL_PACK_OR_COUNT_CONFLICT",
+          "reason": "Exact UK flavour and weight pair needs corroboration. Native Chocolate Peanut Butter is 768g and current canonical is 780g."
+        },
+        {
+          "source_variant_id": "61487826239822",
+          "native_parent_id": "16093481730382",
+          "source_sku": "OPT300",
+          "flavour": "Chocolate Peanut Butter",
+          "native_options": {
+            "Flavour": "Chocolate Peanut Butter"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-768-780g?variant=61487826239822",
+          "source_price_gbp": 53.2,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "PHYSICAL_PACK_OR_COUNT_CONFLICT",
+          "reason": "Exact UK flavour and weight pair needs corroboration. Native Chocolate Peanut Butter is 768g and current canonical is 780g."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093482320206",
+      "source_family": "10X Athletic Protein Bars 12x55g – Cherry, Brownie & Hazelnut",
+      "brand": "10X Athletic",
+      "canonical_product_id": null,
+      "canonical_family": "10X Athletic Protein Bars 12 x 55g",
+      "physical_dimensions": {
+        "size": 55,
+        "unit": "g",
+        "format": "bar",
+        "pack": 12
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://primesupplements.uk/products/10x-athletic-10x-protein-bar-12x55g?variant=59004665790838",
+      "proof_http": null,
+      "proof_hash": null,
+      "rows": [
+        {
+          "source_variant_id": "60943587180878",
+          "native_parent_id": "16093482320206",
+          "source_sku": "10X046",
+          "flavour": "Milk Chocolate Cherry",
+          "native_options": {
+            "Flavour": "Milk Chocolate Cherry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-10x-protein-bar-12x55g?variant=60943587180878",
+          "source_price_gbp": 29.69,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Exact trade SKU unavailable at accessible corroborating source"
+        },
+        {
+          "source_variant_id": "60943587213646",
+          "native_parent_id": "16093482320206",
+          "source_sku": "10X043",
+          "flavour": "Chocolate Brownie",
+          "native_options": {
+            "Flavour": "Chocolate Brownie"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-10x-protein-bar-12x55g?variant=60943587213646",
+          "source_price_gbp": 29.69,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Exact trade SKU unavailable at accessible corroborating source"
+        },
+        {
+          "source_variant_id": "60943587246414",
+          "native_parent_id": "16093482320206",
+          "source_sku": "10X049",
+          "flavour": "Chocolate Hazelnut",
+          "native_options": {
+            "Flavour": "Chocolate Hazelnut"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-10x-protein-bar-12x55g?variant=60943587246414",
+          "source_price_gbp": 29.69,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Exact trade SKU unavailable at accessible corroborating source"
+        }
+      ]
+    }
+  ]
+}

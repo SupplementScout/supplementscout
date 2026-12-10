@@ -1,0 +1,259 @@
+{
+  "status": "PENDING_EXACT_OWNER_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "production_before_offers": 1113,
+  "source": {
+    "captured_at": "2026-12-10T10:12:31.824Z",
+    "sha256": "5dd074709a0d0f0531ca72816ba6d6081443d0e75bf641c7eb1e0dc9e878b48f",
+    "products": 1084,
+    "variants": 2689,
+    "published_coverage_percent": 41.39,
+    "source_in_stock": 2218
+  },
+  "groups": [
+    {
+      "scope": "Live-anchor dependents",
+      "identity_artifact": {
+        "label": "DEPENDENT-IDENTITY",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/14-production-bound-dependent-identities.json",
+        "sha256": "a0ba4c75dd96f06979211384610e22bf153fc72ad71fb0fd748c55b877b527f9"
+      },
+      "publication_packages": [
+        {
+          "label": "DEPENDENT-APPROVAL",
+          "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/14-production-bound-dependent-siblings-v2-owner-package.json",
+          "sha256": "dc764839b3087b9aacf4acade06deed2a50ea06a525633d08b04241462fb5274",
+          "expected_delta": {
+            "source_rows": 14,
+            "in_stock": 11,
+            "out_of_stock": 3,
+            "canonical_products": 0,
+            "canonical_variants": 14,
+            "mappings": 14,
+            "offers": 14,
+            "initial_history": 14
+          },
+          "batches": [
+            {
+              "profile": "14-production-bound-dependent-siblings-v2-paid-1",
+              "manifest_sha256": "6a9bf0f002e62df20024c8854e81d1d795fe8c8807081d77ccadc43426576309",
+              "csv_sha256": "61bca6a766feb2a999395cef87fe2458f7e8ccb78af7fc1b6b8f69a8ccf2070a",
+              "dry_run_sha256": "b3369308e43d45b1ebd5dba12130350126f63f5ff5e582fe56e9aaa73b7d0edc",
+              "row_count": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "Fighter Shots distinct formulations",
+      "identity_artifact": {
+        "label": "FIGHTER-SHOTS-IDENTITY",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/fighter-shots-separate-formulation-identities.json",
+        "sha256": "b3ce51bf935dfa6377a9d086bacf90f2fc02ff7ccf1db8e3b8450c45b757bec8"
+      },
+      "publication_packages": [
+        {
+          "label": "FIGHTER-SHOTS-APPROVAL",
+          "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/fighter-shots-separate-formulations-v2-owner-package.json",
+          "sha256": "716a2eaad3ff8525cb75014666c8b9d8209a3b456b895b266b044e9349d8b4b8",
+          "expected_delta": {
+            "source_rows": 6,
+            "in_stock": 5,
+            "out_of_stock": 1,
+            "canonical_products": 6,
+            "canonical_variants": 6,
+            "mappings": 6,
+            "offers": 6,
+            "initial_history": 6
+          },
+          "batches": [
+            {
+              "profile": "fighter-shots-separate-formulations-v2-paid-1",
+              "manifest_sha256": "97b34ba09b3b68c4c53e0c532a35cb0b283781bf9f63ccef8bf4733bd484b6fd",
+              "csv_sha256": "010df4312def7816d4d7f2abe314ccce797a310b11ab9052cf95e8c1232cda7d",
+              "dry_run_sha256": "94ba7dd1b023037d302bf7b44a00ed91fb46cbf18f430bb2bad4031c750cc8eb",
+              "row_count": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "Ranked commercial families",
+      "identity_artifact": {
+        "label": "RANKED-FAMILIES-IDENTITY",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-identity.json",
+        "sha256": "8ca6fa63bcaa588b453afb7adc25adbf1a15d62c65ebec255b7c27a5efbb502b"
+      },
+      "publication_packages": [
+        {
+          "label": "RANKED-EXISTING-APPROVAL",
+          "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-existing-targets-v2-owner-package.json",
+          "sha256": "83fecbb58dbf61525d1bb2a60dc711a02871d54d8b81d0b7491baa31a4d35716",
+          "expected_delta": {
+            "source_rows": 9,
+            "in_stock": 7,
+            "out_of_stock": 2,
+            "canonical_products": 0,
+            "canonical_variants": 0,
+            "mappings": 9,
+            "offers": 9,
+            "initial_history": 9
+          },
+          "batches": [
+            {
+              "profile": "ranked-family-wave-1113-existing-targets-v2-paid-1",
+              "manifest_sha256": "b1b3714198117d4509ace536c129ca0b53ba55254f2b641d9a9990bc6c73c8e7",
+              "csv_sha256": "aae21be6c0e0dd49ff9a7276fc71fc888645756d8cbe6455219f0db97f136647",
+              "dry_run_sha256": "4e7e1edbc93f6b47b0d20155c674c32a95d8445be81c0e7713fc3b34e26e52fe",
+              "row_count": 9
+            }
+          ]
+        },
+        {
+          "label": "RANKED-MISSING-VARIANTS-APPROVAL",
+          "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-existing-family-variants-v2-owner-package.json",
+          "sha256": "1bf04ccb641eb85bc597db54e320938f071e348968ae6d42f78fb3728923b135",
+          "expected_delta": {
+            "source_rows": 3,
+            "in_stock": 2,
+            "out_of_stock": 1,
+            "canonical_products": 0,
+            "canonical_variants": 3,
+            "mappings": 3,
+            "offers": 3,
+            "initial_history": 3
+          },
+          "batches": [
+            {
+              "profile": "ranked-family-wave-1113-existing-family-variants-v2-paid-1",
+              "manifest_sha256": "ca99dd636395c6d09b1a4ddd3f7cb5ca8cc9208cb73d416bb70cad5adf007111",
+              "csv_sha256": "675ae89ac82a244d685e2043ca5e53bcd67678e6e2e3294290362f5e951e85f3",
+              "dry_run_sha256": "00c6f515084d267eaa3e88a5c673904f80b1a1ea47113e10a6e5da52632eb0ed",
+              "row_count": 3
+            }
+          ]
+        },
+        {
+          "label": "RANKED-ANCHORS-APPROVAL",
+          "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-new-family-anchors-v2-owner-package.json",
+          "sha256": "64ce7afa98a3ed4b9fce48035f46dd35992eeec0606996a3ab49fade5b94cda6",
+          "expected_delta": {
+            "source_rows": 16,
+            "in_stock": 16,
+            "out_of_stock": 0,
+            "canonical_products": 16,
+            "canonical_variants": 16,
+            "mappings": 16,
+            "offers": 16,
+            "initial_history": 16
+          },
+          "batches": [
+            {
+              "profile": "ranked-family-wave-1113-new-family-anchors-v2-paid-1",
+              "manifest_sha256": "12361a8d9bf94e64990f042e55dfbdcc79fb8ba644105072b79cac032b262fe4",
+              "csv_sha256": "cba51aa1d4bc0cc5a62777e8f19580841ce6f8de92d5cba03b0f9a5e5e9e1a44",
+              "dry_run_sha256": "18375589a2929c24fc1da702aff45fe2600062f63abf51bf0907a6c683ae86ce",
+              "row_count": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "Further ranked commercial families",
+      "identity_artifact": {
+        "label": "RANKED-FAMILIES-B-IDENTITY",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-b-identity.json",
+        "sha256": "5f8ce45ebd3c731cf11c877a2754b1fe6a7ec76895d261ff042f486dfdc7d3a6"
+      },
+      "publication_packages": [
+        {
+          "label": "RANKED-B-EXISTING-APPROVAL",
+          "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-b-existing-targets-v2-owner-package.json",
+          "sha256": "842ca2207ca9c449061778498951b0386fcdcd935d49803c888322472859b59a",
+          "expected_delta": {
+            "source_rows": 5,
+            "in_stock": 5,
+            "out_of_stock": 0,
+            "canonical_products": 0,
+            "canonical_variants": 0,
+            "mappings": 5,
+            "offers": 5,
+            "initial_history": 5
+          },
+          "batches": [
+            {
+              "profile": "ranked-family-wave-1113-b-existing-targets-v2-paid-1",
+              "manifest_sha256": "0477dc35b372d10ca193bd63c82534c84f900f157c1e592ce9abc86885413921",
+              "csv_sha256": "57d7e1a0003744a97aaf4d38a8efb380773fcbe6b4740cc7681acd356c17348b",
+              "dry_run_sha256": "c5a4bce15a90ddea21c661b666f58feca602b82f181b77d51da84603bd986467",
+              "row_count": 5
+            }
+          ]
+        },
+        {
+          "label": "RANKED-B-MISSING-VARIANTS-APPROVAL",
+          "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-b-existing-family-variants-v2-owner-package.json",
+          "sha256": "67ff465fca9b378ba448e754454c70a13a70006dd2726bd1da57b65086aefa67",
+          "expected_delta": {
+            "source_rows": 2,
+            "in_stock": 2,
+            "out_of_stock": 0,
+            "canonical_products": 0,
+            "canonical_variants": 2,
+            "mappings": 2,
+            "offers": 2,
+            "initial_history": 2
+          },
+          "batches": [
+            {
+              "profile": "ranked-family-wave-1113-b-existing-family-variants-v2-paid-1",
+              "manifest_sha256": "ecd692cad04fdad48b64704c4031f70659bf136b1cd8e7ac0fa457a0e6251562",
+              "csv_sha256": "bce84cf8b2a8473aca0331f36b3400db6e4497b2ab028a02eff2c1eaabdb9aa6",
+              "dry_run_sha256": "d6b9ff34ea4a8ec70657d8bb128af95a84c9c86091a69eaa149815d873728aa6",
+              "row_count": 2
+            }
+          ]
+        },
+        {
+          "label": "RANKED-B-ANCHORS-APPROVAL",
+          "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-b-new-family-anchors-v2-owner-package.json",
+          "sha256": "18e516c45b49405fba81f99a7fa27b8ead66e7064da9dd83d12c49aead019465",
+          "expected_delta": {
+            "source_rows": 2,
+            "in_stock": 2,
+            "out_of_stock": 0,
+            "canonical_products": 2,
+            "canonical_variants": 2,
+            "mappings": 2,
+            "offers": 2,
+            "initial_history": 2
+          },
+          "batches": [
+            {
+              "profile": "ranked-family-wave-1113-b-new-family-anchors-v2-paid-1",
+              "manifest_sha256": "3fab6902f492c791cdf052f1b7b346c093bdeaf370df50ca78249f9c59a00b6b",
+              "csv_sha256": "89680cdb182f27874a3c71374723539b1994daffc219f6e45f86b23b5b19dac9",
+              "dry_run_sha256": "ec062e785eb481804ae9bca70b153f257d067d2c89c6fe6ca6e026aa090f5af9",
+              "row_count": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "combined_expected_delta": {
+    "canonical_products": 24,
+    "canonical_variants": 43,
+    "mappings": 57,
+    "offers": 57,
+    "initial_history": 57,
+    "in_stock": 50,
+    "out_of_stock": 7
+  },
+  "expected_offers_if_all_execute": 1170,
+  "excluded_scopes": "Offer 5471 stock-only correction requires its separate exact hash. The 38 future-anchor siblings remain outside this scope. Preserve all per-batch guards, expiry, approvals and independent readbacks."
+}

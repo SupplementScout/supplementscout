@@ -1,0 +1,103 @@
+{
+  "retailer_id": 17,
+  "status": "DRAFT_LABEL_REQUEST_UNSENT",
+  "product": "Naughty Boy Hydration 255 g",
+  "required_evidence": "For each SKU, request front and back photos of the same current physical tub, showing variant name, declared net weight and readable barcode digits. Ask whether current stock mixes labels or formulations. No catalogue edits requested.",
+  "surfaced_GTINs_do_not_authorise_any_changes": true,
+  "rows": [
+    {
+      "shopify_variant": "60738309587278",
+      "sku": "NAU214",
+      "flavour": "Summer Fruits",
+      "offer_id": "5146",
+      "historic_catalogue_gtin": "734071264299",
+      "independent_gtin": "703818981850",
+      "production_mapping_gtin": null,
+      "status": "KEEP_EXISTING_OFFER_PENDING_EXACT_PHYSICAL_LABEL"
+    },
+    {
+      "shopify_variant": "60738309620046",
+      "sku": "NAU207",
+      "flavour": "Strawberry Kiwi",
+      "offer_id": "5147",
+      "historic_catalogue_gtin": "640516989842",
+      "independent_gtin": "640516989859",
+      "production_mapping_gtin": null,
+      "status": "KEEP_EXISTING_OFFER_PENDING_EXACT_PHYSICAL_LABEL"
+    },
+    {
+      "shopify_variant": "60738309783886",
+      "sku": "NAU213",
+      "flavour": "Blueberry Pineapple",
+      "offer_id": "5150",
+      "historic_catalogue_gtin": "703818981850",
+      "independent_gtin": "703818981874",
+      "production_mapping_gtin": null,
+      "status": "KEEP_EXISTING_OFFER_PENDING_EXACT_PHYSICAL_LABEL"
+    },
+    {
+      "shopify_variant": "60738309849422",
+      "sku": "NAU211",
+      "flavour": "Candy Bubblegum",
+      "offer_id": "5152",
+      "historic_catalogue_gtin": "640516989835",
+      "independent_gtin": "703818981713",
+      "production_mapping_gtin": null,
+      "status": "KEEP_EXISTING_OFFER_PENDING_EXACT_PHYSICAL_LABEL"
+    },
+    {
+      "shopify_variant": "60738309882190",
+      "sku": "NAU212",
+      "flavour": "Pink Lemonade",
+      "offer_id": "5153",
+      "historic_catalogue_gtin": "703818981874",
+      "independent_gtin": "640516989835",
+      "production_mapping_gtin": null,
+      "status": "KEEP_EXISTING_OFFER_PENDING_EXACT_PHYSICAL_LABEL"
+    },
+    {
+      "shopify_variant": "60738309914958",
+      "sku": "NAU209",
+      "flavour": "Strawberry Mango",
+      "offer_id": "5154",
+      "historic_catalogue_gtin": "703818981751",
+      "independent_gtin": "703818981768",
+      "production_mapping_gtin": null,
+      "status": "KEEP_EXISTING_OFFER_PENDING_EXACT_PHYSICAL_LABEL"
+    },
+    {
+      "shopify_variant": "60738309947726",
+      "sku": "NAU216",
+      "flavour": "Pick N Mix",
+      "offer_id": "5155",
+      "historic_catalogue_gtin": "734071264305",
+      "independent_gtin": "703818981867",
+      "production_mapping_gtin": null,
+      "status": "KEEP_EXISTING_OFFER_PENDING_EXACT_PHYSICAL_LABEL"
+    },
+    {
+      "shopify_variant": "60738309980494",
+      "sku": "NAU208",
+      "flavour": "Cherry Mango",
+      "offer_id": "5156",
+      "historic_catalogue_gtin": "703818981768",
+      "independent_gtin": "640516989842",
+      "production_mapping_gtin": null,
+      "status": "KEEP_EXISTING_OFFER_PENDING_EXACT_PHYSICAL_LABEL"
+    },
+    {
+      "shopify_variant": "60738309652814",
+      "sku": "NAU215",
+      "flavour": "Fizzy Peach Sweets",
+      "offer_id": null,
+      "status": "KEEP_HELD_PENDING_EXACT_PHYSICAL_LABEL"
+    },
+    {
+      "shopify_variant": "60738310013262",
+      "sku": "NAU219",
+      "flavour": "Cocomelon",
+      "offer_id": null,
+      "status": "KEEP_HELD_PENDING_EXACT_PHYSICAL_LABEL"
+    }
+  ]
+}
