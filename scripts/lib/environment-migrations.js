@@ -15,6 +15,8 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    // Disk I/O release is production-only; staging reader/schema remains unchanged.
+    '20261210055351_narrow_automation_review_queue_page',
     // H&B partial-source policy changes an existing production-only validator.
     "20261208090000_allow_holland_barrett_partial_source_refresh",
     // Common confirmed-price policy is production-only.

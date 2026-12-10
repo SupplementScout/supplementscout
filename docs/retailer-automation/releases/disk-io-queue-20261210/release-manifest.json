@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "preparation_only": true,
+  "kind": "queue",
+  "source_verified_commit": "63978fa125a2285a21fc3d29d3c9b93cfd7228ad",
+  "base_main": "35f7df4fec4ff596e9b4d03a980f625eec92a424",
+  "project_ref": "aftboxmrdgyhizicfsfu",
+  "migration": {
+    "filename": "20261210055351_narrow_automation_review_queue_page.sql",
+    "sha256_lf": "a62d8bcc2d310602108f3efe791fac9a8b9d7a2617d5c86b231226c745c0cd64"
+  },
+  "expected_pre": {
+    "ledger_count": 276,
+    "ledger_fingerprint": "f0ff415da8b40f941200b8fd7475b66415b07f25ec64acc2c742df81134fde67",
+    "reader_body_md5": "b1e47a6156c681beb001e3db7972d3dc",
+    "index_present": false
+  },
+  "planned_post_if_applied": {
+    "ledger_count": 277,
+    "ledger_fingerprint": "ac295e625ac231f733273f45301c91821bbe62a9288ef5a7a1678d065d9fe815",
+    "reader_body_md5": "3398622942dd3149a49ae076d1e8d9fa",
+    "index_present": false
+  },
+  "applicator_confirmation_after_owner_approval": "a3c024e6dc63c1a8",
+  "files": [
+    {
+      "path": "docs/retailer-automation/releases/disk-io-queue-20261210/rollback.sql",
+      "sha256_lf": "888506dbac43771d0e5d96cbafe4b2aafffa9a3e04d4a90bd09195c30906475d"
+    },
+    {
+      "path": "docs/retailer-automation/proposals/20261210101000_narrow_automation_review_queue_page.sql",
+      "sha256_lf": "88bceb5f798923fb6bb5fd49043d038ee303f2f15b0013c58edbaf79b5d56bbd"
+    },
+    {
+      "path": "docs/retailer-automation/releases/disk-io-observe.sql",
+      "sha256_lf": "e46155178aca68ba66bd37ae570a50a981766b6cffe44b9a0ecb6dc7b117b873"
+    }
+  ],
+  "observations": {
+    "owner_supplied_2026_12_10_0547_utc": {
+      "source": "owner message, not independently repeated",
+      "status": "ACTIVE_HEALTHY",
+      "connections": 16,
+      "other_active": 0,
+      "io_wait": 0,
+      "waiting_locks": 0,
+      "index_builds": 0,
+      "disk_io_balance": null
+    },
+    "independent_0550_utc": {
+      "ledger_count": 276,
+      "latest_version": "20261208090000",
+      "reader_body_md5": "b1e47a6156c681beb001e3db7972d3dc",
+      "index_present": false
+    }
+  },
+  "gate": "READY FOR OWNER APPROVAL - preparation only",
+  "safety": {
+    "production_writes": 0,
+    "production_ddl": 0,
+    "additional_infrastructure_cost": 0,
+    "push": 0,
+    "pr": 0,
+    "merge": 0
+  },
+  "reused_evidence": {
+    "source_commit": "63978fa125a2285a21fc3d29d3c9b93cfd7228ad",
+    "source": "docs/retailer-automation/evidence/SUPABASE-DISK-IO-LOCAL-2026-12-10.json",
+    "full_passed": 4680,
+    "original_suites_passed": 10,
+    "original_pg17_6_cases_passed": 4,
+    "benchmark_rerun": false,
+    "verified_proposal_identical": true
+  },
+  "verification": {
+    "quick": {
+      "status": "PASS",
+      "passed": 1647,
+      "log": {
+        "path": "tmp/disk-io-release/quick.log",
+        "sha256_raw": "b07a6a2d6a9916bacf90f7b96fe4bd19f313080d021414f3d9065781cd129639"
+      }
+    },
+    "full": {
+      "status": "PASS",
+      "passed": 4680,
+      "log": {
+        "path": "tmp/disk-io-release/full.log",
+        "sha256_raw": "51236d08c895a93528ce95b95fb4f3130d31a4544d5cf30ea9e12963513faaf4"
+      }
+    },
+    "focused": {
+      "passed": 3,
+      "postgres": "17.6",
+      "log": {
+        "path": "tmp/disk-io-release/focused.log",
+        "sha256_raw": "beb99432f4a4149fc50f3d5b8995d504474602085e46bf8a0be8a7273ee53345"
+      }
+    },
+    "selector": {
+      "passed": 72,
+      "log": {
+        "path": "tmp/disk-io-release/selector.log",
+        "sha256_raw": "36a3d3b737fbf20afbfda98149758f557261e8438db7668561f79f936d4b53cd"
+      }
+    },
+    "observation_sql": {
+      "status": "PASS",
+      "postgres": "17.6",
+      "stats_reset_unchanged": true,
+      "log": {
+        "path": "tmp/disk-io-release/observation-test.log",
+        "sha256_raw": "4993cff4ba28ab08b6fd930db45fccab9814d9521fd68501196eb913c03fad67"
+      }
+    },
+    "test_inventory": {
+      "files": 377,
+      "integration_files": 60,
+      "seal_unchanged": true
+    },
+    "reused_original_performance": true,
+    "scope_lint": {
+      "errors": 0,
+      "preexisting_warnings": 4
+    },
+    "branch_deployment_guard": {
+      "status": "PASS",
+      "passed": 65,
+      "only_change": "two release branch deploymentEnabled=false entries; all existing configuration unchanged",
+      "log": {
+        "path": "tmp/disk-io-release/branch-deployment-guard.log",
+        "sha256_raw": "ca41a3f00eed7346648aca7e421fad4a2afa64082cd3106bbbd739461332f944"
+      }
+    }
+  },
+  "final_source_files": [
+    {
+      "path": "scripts/automation-review-queue-pagination.integration.test.js",
+      "sha256_lf": "291df152879f062fef5d3edc8894e9a7b57d525f34da9fc81bee2bdcdfe624eb"
+    },
+    {
+      "path": "scripts/lib/environment-migrations.js",
+      "sha256_lf": "2283ea2159a6a348e32725c221ed5cdaa72afb23c761249f597c7d5bb2e73469"
+    },
+    {
+      "path": "scripts/supabase-migration-selector.js",
+      "sha256_lf": "15715b4672ffc4c63c19a54d2e1ba01398a040a6f18c599b6b42a0238277433e"
+    },
+    {
+      "path": "scripts/supabase-migration-selector.test.js",
+      "sha256_lf": "970972faeb2715a84299dc7d7a66468adc206c9c17c4759fb4497d601f5a5668"
+    },
+    {
+      "path": "vercel.json",
+      "sha256_lf": "c3edb4c045b9e498f16e627d9c9cea9d941781c717016467fae348f912a3dc2b"
+    }
+  ]
+}
