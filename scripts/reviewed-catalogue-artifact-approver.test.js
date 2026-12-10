@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
+const { sourceRowFingerprint: fingerprintSourceRow } = require("./import-products");
 const { loadReviewedPackage, loadReviewedPackageScope, normalizedManifestSha, planFingerprint, sha256, validateManifest } = require("./lib/reviewed-catalogue-package");
 const { buildV3Envelope, isV3SourceExcluded, resolveOptionRoles } = require("./lib/reviewed-catalogue-v3");
 const { APPROVAL_SQL, V3_APPROVAL_SQL, approveWithClient, parseArgs, parseCredential } = require("./reviewed-catalogue-artifact-approver");
@@ -43,7 +44,8 @@ function fixture() {
   fs.mkdirSync(path.join(root, "config/retailers"), { recursive: true });
   fs.mkdirSync(path.join(root, "tmp/retailer-feeds/shop"), { recursive: true });
   const csv = "retailer_name,external_product_id,external_variant_id,price\nExample Shop,p-7,v-short,10.00\n";
-  const sourceRowFingerprint = crypto.createHash("sha256").update("source-row").digest("hex");
+  const normalizedSource = { retailer_name: "Example Shop", external_product_id: "p-7", external_variant_id: "v-short", price: "10.00" };
+  const sourceRowFingerprint = fingerprintSourceRow(normalizedSource);
   const plan = {
     meta: { version: "1", plan_kind: "feed", operation_type: "standard_import", source_row_fingerprint: sourceRowFingerprint, plan_fingerprint: null, idempotency_key: "reviewed-test" },
     retailer: { action: "existing", id: "14", values: null },
@@ -58,7 +60,7 @@ function fixture() {
   plan.meta.plan_fingerprint = planFingerprint(plan);
   const csvPath = path.join(root, "tmp/retailer-feeds/shop/reviewed.csv");
   fs.writeFileSync(csvPath, csv);
-  const source = { row_number: "2", status: "planned", source_row_fingerprint: sourceRowFingerprint, plan_fingerprint: plan.meta.plan_fingerprint, normalized_source_row: { retailer_name: "Example Shop", external_product_id: "p-7", external_variant_id: "v-short", price: "10.00" } };
+  const source = { row_number: "2", status: "planned", source_row_fingerprint: sourceRowFingerprint, plan_fingerprint: plan.meta.plan_fingerprint, normalized_source_row: normalizedSource };
   const artifact = { artifact_version: "1", run_id: "reviewed-test-run", row_count: "1", source_file_sha256: sha256(Buffer.from(csv)), summary: { blocked_row_count: "0", plan_count: "1", skipped_row_count: "0" }, blocked_rows: [], source_rows: [source], plans: [{ row_number: "2", retailer_id: "14", plan_kind: "feed", source_row_fingerprint: sourceRowFingerprint, plan_fingerprint: plan.meta.plan_fingerprint, resolved_plan: plan }] };
   const artifactPath = path.join(root, "tmp/retailer-feeds/shop/reviewed-dry-run.json");
   fs.writeFileSync(artifactPath, `${JSON.stringify(artifact, null, 2)}\n`);
@@ -84,7 +86,9 @@ function v2Fixture({ target = "staging", directUrl = "https://shop.example/produ
   delete row.source_url;
   row.external_url = directUrl;
   row.affiliate_url = affiliateUrl;
-  const sourceRowFingerprint = crypto.createHash("sha256").update(JSON.stringify({ directUrl, affiliateUrl })).digest("hex");
+  const normalizedSource = value.artifact.source_rows[0].normalized_source_row;
+  Object.assign(normalizedSource, { external_url: directUrl, affiliate_url: affiliateUrl });
+  const sourceRowFingerprint = fingerprintSourceRow(normalizedSource);
   row.source_row_fingerprint = sourceRowFingerprint;
   value.plan.retailer_product.values.external_url = directUrl;
   value.plan.offer.values.url = affiliateUrl;
@@ -178,7 +182,9 @@ function v3Fixture({ target = "staging", rawOptions = { Flavours: "Berry", Size:
   row.option_roles = resolveOptionRoles(rawOptions);
   row.source_structure = { product_variant_count: 2, meaningful_variant_axes: ["flavour"] };
   value.plan.retailer_product.values.external_options = rawOptions;
-  const sourceRowFingerprint = crypto.createHash("sha256").update(JSON.stringify({ rawOptions, target })).digest("hex");
+  const normalizedSource = value.artifact.source_rows[0].normalized_source_row;
+  normalizedSource.external_options = rawOptions;
+  const sourceRowFingerprint = fingerprintSourceRow(normalizedSource);
   row.source_row_fingerprint = sourceRowFingerprint;
   value.plan.meta.source_row_fingerprint = sourceRowFingerprint;
   value.plan.meta.plan_fingerprint = planFingerprint(value.plan);
@@ -628,6 +634,52 @@ test("bounded reviewed state provider is read-only and validates every atomic pl
   assert.equal(queries.filter(query => query.sql.includes("validate_reviewed_catalogue_import_plan_read_only")).length, 1);
 });
 
+
+test("protected policy recheck accepts the three exact nutritional identities with fingerprint-bound evidence", async () => {
+  const examples = [
+    ["CNP281", "CNP Professional Pro Peptide 900g Chocolate",
+      "Ingredients: whey protein concentrate, whey protein isolate, micellar casein, milk protein concentrate, egg albumen and peptide-bonded glutamine."],
+    ["APP680", "Applied Nutrition Creatine Monohydrate + Peptide 222g",
+      "Ingredients: creatine monohydrate and PeptiStrong, a fava bean protein hydrolysate."],
+    ["APP513", "Applied Nutrition Creatine + Peptide 444g Unflavoured",
+      "Ingredients: creatine monohydrate and PeptiStrong, a fava bean protein hydrolysate."],
+  ];
+  for (const [sku, name, description] of examples) {
+    const source = { product_name: name, description, external_sku: sku, external_product_id: "verified-parent", external_variant_id: sku };
+    const plan = {
+      meta: { plan_kind: "feed", plan_fingerprint: "verified-plan", source_row_fingerprint: fingerprintSourceRow(source) },
+      product: { values: { name } }, retailer: { id: 17 },
+      retailer_product: { values: { external_name: name, external_product_id: source.external_product_id, external_variant_id: sku } },
+    };
+    const row = {
+      status: "planned", plan_fingerprint: plan.meta.plan_fingerprint,
+      source_row_fingerprint: plan.meta.source_row_fingerprint, normalized_source_row: source,
+    };
+    const database = { async query() { return { rows: [{ result: { plan_kind: "feed", retailer_id: 17 } }] }; } };
+    const rejected = { async query() { assert.fail("Unverified evidence must be blocked before the database read"); } };
+
+    await validatePlans(database, [{ importPlan: plan, row: source }]);
+    await validatePlans(database, [{ importPlan: plan }], { artifact: { source_rows: [row] } });
+    await assert.rejects(validatePlans(rejected, [{ importPlan: plan }]), /catalogue policy/);
+    await assert.rejects(validatePlans(rejected, [{ importPlan: plan }], { artifact: { source_rows: [] } }), /plan binding/);
+
+    const changed = { ...source, description: "Ingredients: collagen peptides" };
+    await assert.rejects(validatePlans(rejected, [{ importPlan: plan, row: changed }]), /fingerprint mismatch/);
+    const mismatched = { ...source, external_variant_id: "different-variant" };
+    const mismatchedPlan = { ...plan, meta: { ...plan.meta, source_row_fingerprint: fingerprintSourceRow(mismatched) } };
+    await assert.rejects(validatePlans(rejected, [{ importPlan: mismatchedPlan, row: mismatched }]), /source identity mismatch/);
+
+    for (const description of [
+      "Ingredients: collagen peptides and ostarine.", "Ingredients: whey protein and BPC-157.",
+      "Ingredients: creatine and an undisclosed peptide.", "Ingredients: collagen peptides and melatonin.",
+    ]) {
+      const unsupported = { ...source, description };
+      const unsupportedPlan = { ...plan, meta: { ...plan.meta, source_row_fingerprint: fingerprintSourceRow(unsupported) } };
+      await assert.rejects(validatePlans(rejected, [{ importPlan: unsupportedPlan, row: unsupported }]), /catalogue policy/);
+    }
+  }
+});
+
 test("reviewed V3 validation sends the exact plan and authorization envelope to its separate RPC", async () => {
   const value = v3Fixture();
   const loaded = load(value);
@@ -1019,7 +1071,13 @@ test("package preflight rejects the same SQL identity conflicts before any appro
       const loaded = originalScope();
       const second = structuredClone(loaded.entries[0]);
       second.resolved_plan.retailer_product.values.external_variant_id = "second-source";
-      second.resolved_plan.meta.plan_fingerprint = planFingerprint(second.resolved_plan);
+      const secondSource = structuredClone(loaded.artifact.source_rows[0]);
+      secondSource.normalized_source_row.external_variant_id = "second-source";
+      second.source_row_fingerprint = secondSource.source_row_fingerprint = fingerprintSourceRow(secondSource.normalized_source_row);
+      second.resolved_plan.meta.source_row_fingerprint = second.source_row_fingerprint;
+      second.plan_fingerprint = secondSource.plan_fingerprint = planFingerprint(second.resolved_plan);
+      second.resolved_plan.meta.plan_fingerprint = second.plan_fingerprint;
+      loaded.artifact.source_rows.push(secondSource);
       loaded.entries.push(second);
       return loaded;
     };
