@@ -285,7 +285,7 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([Object.freeze({"filename":"20261210175500_reviewed_v4_product_physical_count.sql","sha256":"e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e"})]),
+  PRODUCTION: Object.freeze([]),
 });
 
 function migrationIdentifier(filename) {

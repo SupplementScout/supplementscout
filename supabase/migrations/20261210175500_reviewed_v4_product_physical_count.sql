@@ -1,5 +1,5 @@
--- Production lineage proposal. Hosted execution requires a separate exact owner approval.
 begin;
+-- Production lineage proposal. Hosted execution requires a separate exact owner approval.
 set local lock_timeout='4s';
 set local statement_timeout='20s';
 do $guard$
