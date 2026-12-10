@@ -303,15 +303,16 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
   const immutable = {
     // Source identity and delivery quarantine are explicit policy capabilities;
     // existing Shopify profiles retain their behavior with the common policy off.
+    // The owner catalogue policy now gates approved observations and reviewed plans.
     // 8 December: intersect declared registration limits before confirmation;
     // other profiles retain their existing common-price authority.
-    "scripts/lib/retailer-offer-sync/classifier.js": "3c9078631b52b1c85e9e20647becc15d0e103a672b44c119a305d3c617dfae7d",
-    "scripts/lib/shopify-snapshot-reader.js": "06d93e363ee95e4bbd73a17bd2292d9d258efb677634fa148685c42277811fce",
+    "scripts/lib/retailer-offer-sync/classifier.js": "5030a35c79d6cb3fa9436b393814353b8808e671101c668856fea2578bd3cf1c",
+    "scripts/lib/shopify-snapshot-reader.js": "7db917859d8eb7cc8eedbf9a17518504ded715606ab748fec0a41374b3d734ec",
     // All sealed plans now pass read-only identity validation before any approval.
-    "scripts/reviewed-catalogue-package-executor.js": "0fde4978ab74f479bb25ff2956d304ba2df4e0caabb7a5769e0afc558208db0f",
+    "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
     // Phase 14B preserves numeric source options in explicit identity-only v5.
     // Default v2 and reviewed V2 NEW rejection retain their regression coverage.
-    "scripts/import-products.js": "389c99b77ae926aa538098e2020f8b282fd83badb2255c9973b152eafe198adb",
+    "scripts/import-products.js": "97739d873a4055417ee00ef9826ab9ec4718c8d4fa364b84ff7803c41f187c7c",
     "supabase/migrations/20260718170000_add_read_only_mixed_batch_validator.sql": "09ece7d68328ee7e383375f6d13f55933e7c18be88137fa0108046d69f121510",
   };
   for (const [relative, expected] of Object.entries(immutable)) assert.equal(sha256Text(path.join(ROOT, relative)), expected, relative);
