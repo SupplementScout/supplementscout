@@ -1,0 +1,326 @@
+{
+  "status": "PENDING_EXACT_IDENTITY_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "deployed_commit": "3292e333db6e017f15e66672ae9650081c876c57",
+  "source_capture_at": "2026-12-10T08:13:00.891Z",
+  "source_sha256": "c809781b9a85321e945ce780a0d5d8168dbbf519accc460aaeb98a9c6f25b71f",
+  "rows": [
+    {
+      "source_variant_id": "61291222958414",
+      "source_parent": "16174433108302",
+      "canonical_product_id": "1559",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-sticks-20x6-1g?variant=61291222958414",
+      "native_options": {
+        "Flavour": "Peach Sweets"
+      },
+      "sku": "PER476",
+      "flavour": "Peach Sweets",
+      "pack": {
+        "size": 6.1,
+        "unit": "g",
+        "count": 20,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g?variant=4941"
+      ],
+      "source_price": "21.14",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "7c457f62c1375490c2dd0ab5667739c9",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "61291222991182",
+      "source_parent": "16174433108302",
+      "canonical_product_id": "1559",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-sticks-20x6-1g?variant=61291222991182",
+      "native_options": {
+        "Flavour": "Cherry Fizz"
+      },
+      "sku": "PER474",
+      "flavour": "Cherry Fizz",
+      "pack": {
+        "size": 6.1,
+        "unit": "g",
+        "count": 20,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g?variant=4941"
+      ],
+      "source_price": "21.14",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "594def0410c662f3d7706d915c02c641",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "61291223056718",
+      "source_parent": "16174433108302",
+      "canonical_product_id": "1559",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-sticks-20x6-1g?variant=61291223056718",
+      "native_options": {
+        "Flavour": "Rainbow Candy"
+      },
+      "sku": "PER477",
+      "flavour": "Rainbow Candy",
+      "pack": {
+        "size": 6.1,
+        "unit": "g",
+        "count": 20,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g?variant=4941"
+      ],
+      "source_price": "21.14",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "eb582e64e6870c63ad51cfc965661453",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "61310225678670",
+      "source_parent": "16174433108302",
+      "canonical_product_id": "1559",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-sticks-20x6-1g?variant=61310225678670",
+      "native_options": {
+        "Flavour": "Fizzy Bubblegum Bottles"
+      },
+      "sku": "PER475",
+      "flavour": "Fizzy Bubblegum Bottles",
+      "pack": {
+        "size": 6.1,
+        "unit": "g",
+        "count": 20,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g?variant=4941"
+      ],
+      "source_price": "21.14",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "28b0d01948505b56e9dd5950d6302019",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "60870225068366",
+      "source_parent": "16080835641678",
+      "canonical_product_id": "296",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-muscle-fuel-anabolic-2kg?variant=60870225068366",
+      "native_options": {
+        "Flavour": "Vanilla"
+      },
+      "sku": "USN083",
+      "flavour": "Vanilla",
+      "pack": {
+        "size": 2000,
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/USN/USN-Muscle-Fuel-Anabolic-2kg/",
+        "https://uk.usn.global/products/muscle-fuel-anabolic"
+      ],
+      "source_price": "36.86",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "96a417d2a36e6b62f9a405480c5b05b8",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "60870225101134",
+      "source_parent": "16080835641678",
+      "canonical_product_id": "296",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-muscle-fuel-anabolic-2kg?variant=60870225101134",
+      "native_options": {
+        "Flavour": "Cookies & Cream"
+      },
+      "sku": "USN081",
+      "flavour": "Cookies & Cream",
+      "pack": {
+        "size": 2000,
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/USN/USN-Muscle-Fuel-Anabolic-2kg/",
+        "https://uk.usn.global/products/muscle-fuel-anabolic"
+      ],
+      "source_price": "36.86",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "99a47549de2c371d0bd1f634f8b0bcc8",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943638528334",
+      "source_parent": "16080835641678",
+      "canonical_product_id": "296",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-muscle-fuel-anabolic-2kg?variant=60943638528334",
+      "native_options": {
+        "Flavour": "Caramel Peanut Butter"
+      },
+      "sku": "USN141",
+      "flavour": "Caramel Peanut Butter",
+      "pack": {
+        "size": 2000,
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/USN/USN-Muscle-Fuel-Anabolic-2kg/",
+        "https://uk.usn.global/products/muscle-fuel-anabolic"
+      ],
+      "source_price": "36.86",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "555ce5b24fe47dcbfa1142aa8d00f4b6",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943638593870",
+      "source_parent": "16080835641678",
+      "canonical_product_id": "296",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-muscle-fuel-anabolic-2kg?variant=60943638593870",
+      "native_options": {
+        "Flavour": "Chocolate Caramel"
+      },
+      "sku": "USN317",
+      "flavour": "Chocolate Caramel",
+      "pack": {
+        "size": 2000,
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/USN/USN-Muscle-Fuel-Anabolic-2kg/",
+        "https://uk.usn.global/products/muscle-fuel-anabolic"
+      ],
+      "source_price": "36.86",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "0c20a446041afafe29032d841d9bc77f",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943561982286",
+      "source_parent": "16088924127566",
+      "canonical_product_id": "7",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-450-480g?variant=60943561982286",
+      "native_options": {
+        "Flavour": "Vanilla Ice Cream"
+      },
+      "sku": "OPT073",
+      "flavour": "Vanilla Ice Cream",
+      "pack": {
+        "size": 450,
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/Optimum-Nutrition-Gold-Standard-100-Whey-450g/"
+      ],
+      "source_price": "33.66",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "b5bae35df6a85ce568b1575b1a5785f8",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943562015054",
+      "source_parent": "16088924127566",
+      "canonical_product_id": "7",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-450-480g?variant=60943562015054",
+      "native_options": {
+        "Flavour": "Banana Cream"
+      },
+      "sku": "OPT254",
+      "flavour": "Banana Cream",
+      "pack": {
+        "size": 450,
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/Optimum-Nutrition-Gold-Standard-100-Whey-450g/"
+      ],
+      "source_price": "33.66",
+      "in_stock": true,
+      "presentation_evidence": "Representative exact physical pack verified live.",
+      "plan_fingerprint": "654d849c26fb5d10514abbc275b6eeb5",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "61487827222862",
+      "source_parent": "16088924127566",
+      "canonical_product_id": "7",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-450-480g?variant=61487827222862",
+      "native_options": {
+        "Flavour": "Chocolate Peanut Butter"
+      },
+      "sku": "OPT255",
+      "flavour": "Chocolate Peanut Butter",
+      "pack": {
+        "size": 480,
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/Optimum-Nutrition-Gold-Standard-100-Whey-450g/"
+      ],
+      "source_price": "33.66",
+      "in_stock": true,
+      "presentation_evidence": "Approved 480 g server-render regression at identical released runtime; production 450 g sibling confirms selected-size logic; exact new 480 g rows require public postflight.",
+      "plan_fingerprint": "0e2d976abfd88fdbf2fccce7b4a8e986",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    },
+    {
+      "source_variant_id": "61487827255630",
+      "source_parent": "16088924127566",
+      "canonical_product_id": "7",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-450-480g?variant=61487827255630",
+      "native_options": {
+        "Flavour": "Cookies & Cream"
+      },
+      "sku": "OPT256",
+      "flavour": "Cookies & Cream",
+      "pack": {
+        "size": 480,
+        "unit": "g",
+        "count": 1,
+        "format": "powder"
+      },
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/Optimum-Nutrition-Gold-Standard-100-Whey-450g/"
+      ],
+      "source_price": "33.66",
+      "in_stock": true,
+      "presentation_evidence": "Approved 480 g server-render regression at identical released runtime; production 450 g sibling confirms selected-size logic; exact new 480 g rows require public postflight.",
+      "plan_fingerprint": "ad5ed85cd9e9d7ef9cb83bb52ee16a37",
+      "decision": "QUALIFIED_PENDING_OWNER_APPROVAL",
+      "reason": null
+    }
+  ]
+}

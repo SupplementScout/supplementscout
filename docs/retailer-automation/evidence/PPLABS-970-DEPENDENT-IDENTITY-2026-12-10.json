@@ -1,0 +1,1621 @@
+{
+  "status": "PENDING_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-10T08:13:00.891Z",
+  "source_sha256": "c809781b9a85321e945ce780a0d5d8168dbbf519accc460aaeb98a9c6f25b71f",
+  "source_families": [
+    {
+      "family": "PER4M Meal Replacement 1.8kg",
+      "canonical_product_id": "1579",
+      "shopify_parent_id": "16093494870350",
+      "anchor_source_variant": "60943616803150",
+      "anchor_variant_id": "5056",
+      "anchor_offer_id": "5756",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Powders/Per4m-Meal-Replacement-1-8kg/"
+      ],
+      "size": 1800,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943616835918",
+          "canonical_product_id": "1579",
+          "source_sku": "PER227",
+          "flavour": "Carrot Cake",
+          "native_options": {
+            "Flavour": "Carrot Cake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60943616835918",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": true,
+          "plan_fingerprint": "a43e0b922226046a26882670ebdbec04",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943616868686",
+          "canonical_product_id": "1579",
+          "source_sku": "PER229",
+          "flavour": "Chocolate Banana",
+          "native_options": {
+            "Flavour": "Chocolate Banana"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60943616868686",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": true,
+          "plan_fingerprint": "cfe9597c90d96058fb70da48102ec5f8",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943616901454",
+          "canonical_product_id": "1579",
+          "source_sku": "PER226",
+          "flavour": "Cookies & Cream",
+          "native_options": {
+            "Flavour": "Cookies & Cream"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60943616901454",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": false,
+          "plan_fingerprint": "16c5c67dafa7b1fc649cf470b2dab4d0",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943616934222",
+          "canonical_product_id": "1579",
+          "source_sku": "PER232",
+          "flavour": "White Chocolate Hazelnut",
+          "native_options": {
+            "Flavour": "White Chocolate Hazelnut"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60943616934222",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": false,
+          "plan_fingerprint": "28d3d4dad856423d5925889f66403cfd",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943616966990",
+          "canonical_product_id": "1579",
+          "source_sku": "PER224",
+          "flavour": "Double Chocolate",
+          "native_options": {
+            "Flavour": "Double Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60943616966990",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": true,
+          "plan_fingerprint": "c1596b8610021438b2327ac5e494b9e8",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943616999758",
+          "canonical_product_id": "1579",
+          "source_sku": "PER234",
+          "flavour": "Salted Caramel",
+          "native_options": {
+            "Flavour": "Salted Caramel"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60943616999758",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": false,
+          "plan_fingerprint": "ed655b7d0f8afed9f918fa30fe3b46ff",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943617032526",
+          "canonical_product_id": "1579",
+          "source_sku": "PER230",
+          "flavour": "Chocolate Brownie Batter",
+          "native_options": {
+            "Flavour": "Chocolate Brownie Batter"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60943617032526",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": true,
+          "plan_fingerprint": "096ce5afd74e90276531d40a59b69aba",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943617065294",
+          "canonical_product_id": "1579",
+          "source_sku": "PER228",
+          "flavour": "Caramel Biscuit",
+          "native_options": {
+            "Flavour": "Caramel Biscuit"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60943617065294",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": false,
+          "plan_fingerprint": "bd0afa6a444389d4f40f5cfa6121fb7e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60973561839950",
+          "canonical_product_id": "1579",
+          "source_sku": "PER225",
+          "flavour": "Vanilla Crème",
+          "native_options": {
+            "Flavour": "Vanilla Crème"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60973561839950",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": true,
+          "plan_fingerprint": "1db73560616f1a9f9102a494b879b4e2",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60973561872718",
+          "canonical_product_id": "1579",
+          "source_sku": "PER233",
+          "flavour": "Strawberry Crème",
+          "native_options": {
+            "Flavour": "Strawberry Crème"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-meal-replacement-1-8kg?variant=60973561872718",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093494870350",
+          "price_gbp": "45.89",
+          "delivered_gbp": "48.38",
+          "in_stock": true,
+          "plan_fingerprint": "2a429026277b394714bfb312dc745351",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "TWP All The Whey Up 2.1kg",
+      "canonical_product_id": "1580",
+      "shopify_parent_id": "16054827581774",
+      "anchor_source_variant": "60729813696846",
+      "anchor_variant_id": "5057",
+      "anchor_offer_id": "5757",
+      "source_evidence": [
+        "https://www.wolfsupplements.co.uk/products/twp-nutrition-all-the-whey-up-premium-whey-protein-70-servings",
+        "https://twpnutrition.com/collections/protein-powders/products/all-the-whey-up"
+      ],
+      "size": 2100,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60729813533006",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP009",
+          "flavour": "Chocolate Bourbon",
+          "native_options": {
+            "Flavour": "Chocolate Bourbon"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813533006",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "5b117dd141c0e6edd3835c8b0f450bad",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729492734286",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP021",
+          "flavour": "Battenberg cake",
+          "native_options": {
+            "Flavour": "Battenberg cake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729492734286",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "5aae43f9324f5f9443de8ef994cb5d00",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729492767054",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP005",
+          "flavour": "Cinnamon Bun",
+          "native_options": {
+            "Flavour": "Cinnamon Bun"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729492767054",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "715b45edce5d9d68516376ef2011af53",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729813565774",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP001",
+          "flavour": "Carrot Cake",
+          "native_options": {
+            "Flavour": "Carrot Cake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813565774",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "1141878ac3851bad1ecccbd027fc6eb7",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729813598542",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP016",
+          "flavour": "White Choc Bueno Monkey",
+          "native_options": {
+            "Flavour": "White Choc Bueno Monkey"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813598542",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "c0b0b8746118e6c6389bb3a52d62d7eb",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729492799822",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP015",
+          "flavour": "Bistoffee",
+          "native_options": {
+            "Flavour": "Bistoffee"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729492799822",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "21f0b30058409cbe0c48ae250d833399",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729813631310",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP019",
+          "flavour": "Lemon Drizzle Cake",
+          "native_options": {
+            "Flavour": "Lemon Drizzle Cake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813631310",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "58e698de9df1d4eac2e1589783c7a657",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729813664078",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP006",
+          "flavour": "Strawberry Shortcake",
+          "native_options": {
+            "Flavour": "Strawberry Shortcake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813664078",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "890776edcb1361a544e0aeafa5a23361",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729492832590",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP013",
+          "flavour": "GOLD",
+          "native_options": {
+            "Flavour": "GOLD"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729492832590",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "19d7edd92857253f697993858af4dc59",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729492865358",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP010",
+          "flavour": "After Weights",
+          "native_options": {
+            "Flavour": "After Weights"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729492865358",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "29c10bb2c1703bed26a1feb0d342bc5a",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729813729614",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP002",
+          "flavour": "Vanilla Custard",
+          "native_options": {
+            "Flavour": "Vanilla Custard"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813729614",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "07e94bdcca8f3e6c8ece4de090ac46ef",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729813762382",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP004",
+          "flavour": "Caramel Apple Slice",
+          "native_options": {
+            "Flavour": "Caramel Apple Slice"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813762382",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "075bd4572b87e09252f84b5920a4ce26",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729492898126",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP017",
+          "flavour": "Exciting Crunch",
+          "native_options": {
+            "Flavour": "Exciting Crunch"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729492898126",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "e8fc4169f6ad0d5546963274bb3f499d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729492930894",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP020",
+          "flavour": "Nutta Butta Rocky Road",
+          "native_options": {
+            "Flavour": "Nutta Butta Rocky Road"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729492930894",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "94ddfdd30a3358e8b5cc489637ab503e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729813795150",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP012",
+          "flavour": "Cookie Dough Brownie",
+          "native_options": {
+            "Flavour": "Cookie Dough Brownie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813795150",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "3768f842f32dfd14fda18786c02959e7",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729492963662",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP014",
+          "flavour": "Dark Choc Peanut",
+          "native_options": {
+            "Flavour": "Dark Choc Peanut"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729492963662",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "ff03965b3e58e9005ae0c17964cb13b8",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729492996430",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP109",
+          "flavour": "Black Forest Gateau",
+          "native_options": {
+            "Flavour": "Black Forest Gateau"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729492996430",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "57.44",
+          "delivered_gbp": "59.93",
+          "in_stock": true,
+          "plan_fingerprint": "3f0e23393c838716cb3c8c486749026f",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729813827918",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP003",
+          "flavour": "Red Velvet Cake",
+          "native_options": {
+            "Flavour": "Red Velvet Cake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813827918",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": true,
+          "plan_fingerprint": "8f3a545b4bdc9f5db6b578985b0b04af",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729813860686",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP008",
+          "flavour": "Chocolate orange",
+          "native_options": {
+            "Flavour": "Chocolate orange"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729813860686",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "b5043de4d1505e666cfb91461752f38d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729493029198",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP011",
+          "flavour": "Coconut Pattie",
+          "native_options": {
+            "Flavour": "Coconut Pattie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729493029198",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": true,
+          "plan_fingerprint": "fc00c520544addcd941a77e706cbfd67",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729493061966",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP018",
+          "flavour": "Tella Churro",
+          "native_options": {
+            "Flavour": "Tella Churro"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729493061966",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": true,
+          "plan_fingerprint": "0e92153a771a26234577a2ec7786c00a",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60729493094734",
+          "canonical_product_id": "1580",
+          "source_sku": "TWP007",
+          "flavour": "Bannana Split",
+          "native_options": {
+            "Flavour": "Bannana Split"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp005?variant=60729493094734",
+          "physical_dimensions": {
+            "size": 2100,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16054827581774",
+          "price_gbp": "55.05",
+          "delivered_gbp": "57.54",
+          "in_stock": false,
+          "plan_fingerprint": "af1ef2092baf24876df04d893a4fab81",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "TWP All The Whey Up 900g",
+      "canonical_product_id": "1581",
+      "shopify_parent_id": "16056839930190",
+      "anchor_source_variant": "60737672839502",
+      "anchor_variant_id": "5058",
+      "anchor_offer_id": "5758",
+      "source_evidence": [
+        "https://www.evolutionsupplements.co.uk/collections/twp-nutrition/products/twp-all-the-whey-up-900g-gold",
+        "https://www.wolfsupplements.co.uk/products/twp-all-the-whey-up-900g"
+      ],
+      "size": 900,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60737672708430",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP024",
+          "flavour": "Strawberry Shortcake",
+          "native_options": {
+            "Flavour": "Strawberry Shortcake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737672708430",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "1e2a27a096dc5227595b4bed1d9a6f14",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737672741198",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP035",
+          "flavour": "Cookieo Cheesecake",
+          "native_options": {
+            "Flavour": "Cookieo Cheesecake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737672741198",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "474685e4a9360ed5fcac1bffb8442940",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737672773966",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP025",
+          "flavour": "Vanilla Custard",
+          "native_options": {
+            "Flavour": "Vanilla Custard"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737672773966",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "25d53c1ef23aaf43e61b25e73ac077da",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737672806734",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP031",
+          "flavour": "White Choc Bueno Monkey",
+          "native_options": {
+            "Flavour": "White Choc Bueno Monkey"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737672806734",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "89a2fb5c382107917e272bd86b3c2f00",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737672872270",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP110",
+          "flavour": "Kandy Korn",
+          "native_options": {
+            "Flavour": "Kandy Korn"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737672872270",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": true,
+          "plan_fingerprint": "2c2756b6ba072a2590b25a305e0f35bb",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737672905038",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP033",
+          "flavour": "Tella Churro",
+          "native_options": {
+            "Flavour": "Tella Churro"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737672905038",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "1e17b45ef3ec28d7ecb37242056295fe",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737672937806",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP028",
+          "flavour": "GOLD",
+          "native_options": {
+            "Flavour": "GOLD"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737672937806",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "ec5e261d208fd2c4cc33e375e1fd6fca",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737672970574",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP027",
+          "flavour": "Black Forrest Gateau",
+          "native_options": {
+            "Flavour": "Black Forrest Gateau"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737672970574",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": true,
+          "plan_fingerprint": "32b81d7b055bf75e2eb142c8c20fc46f",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737673003342",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP032",
+          "flavour": "Exciting Crunch",
+          "native_options": {
+            "Flavour": "Exciting Crunch"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737673003342",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "9cb60329c061a76c2cfa2c297f29e1fa",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737673036110",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP029",
+          "flavour": "Dark Choc Peanut",
+          "native_options": {
+            "Flavour": "Dark Choc Peanut"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737673036110",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": true,
+          "plan_fingerprint": "129920b6ec3e85fcf63840c6a12f563d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737673068878",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP030",
+          "flavour": "Bistoffee",
+          "native_options": {
+            "Flavour": "Bistoffee"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737673068878",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "b2bceb2ce0148fed463151f477dbcaa8",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737673101646",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP034",
+          "flavour": "Lemon Drizzle Cake",
+          "native_options": {
+            "Flavour": "Lemon Drizzle Cake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737673101646",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "c6995e5a716b786afd9cb539d530bdbd",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737673134414",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP023",
+          "flavour": "Chocolate Bourbon",
+          "native_options": {
+            "Flavour": "Chocolate Bourbon"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737673134414",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": false,
+          "plan_fingerprint": "e92ce850b729f6eb7e8c619315223a4a",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60737673167182",
+          "canonical_product_id": "1581",
+          "source_sku": "TWP111",
+          "flavour": "After Weights",
+          "native_options": {
+            "Flavour": "After Weights"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/twp024?variant=60737673167182",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16056839930190",
+          "price_gbp": "36.05",
+          "delivered_gbp": "38.54",
+          "in_stock": true,
+          "plan_fingerprint": "fa74d2c35353889332f68032cb677f63",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Fighter Shots 12 x 60ml",
+      "canonical_product_id": "1582",
+      "shopify_parent_id": "16080837181774",
+      "anchor_source_variant": "60870228672846",
+      "anchor_variant_id": "5059",
+      "anchor_offer_id": "5759",
+      "source_evidence": [
+        "https://fightershots.co.uk/en-it/pages/our-stockists",
+        "https://www.tropicanawholesale.com/shop-by-category/Immune-Support/Fighter-Shots-12x60ml/"
+      ],
+      "size": 60,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60870228705614",
+          "canonical_product_id": "1582",
+          "source_sku": "FIG003",
+          "flavour": "Ginger Collagen",
+          "native_options": {
+            "Flavour": "Ginger Collagen"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228705614",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16080837181774",
+          "price_gbp": "29.69",
+          "delivered_gbp": "32.18",
+          "in_stock": true,
+          "plan_fingerprint": "9a02a4c6d809eab4ba82e905041ed175",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870228738382",
+          "canonical_product_id": "1582",
+          "source_sku": "FIG001",
+          "flavour": "Ginger + Turmeric + Carrot",
+          "native_options": {
+            "Flavour": "Ginger + Turmeric + Carrot"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228738382",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16080837181774",
+          "price_gbp": "29.69",
+          "delivered_gbp": "32.18",
+          "in_stock": true,
+          "plan_fingerprint": "8e6c67fc16303aed19ceea84206de628",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870228771150",
+          "canonical_product_id": "1582",
+          "source_sku": "FIG002",
+          "flavour": "Ginger",
+          "native_options": {
+            "Flavour": "Ginger"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228771150",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16080837181774",
+          "price_gbp": "29.69",
+          "delivered_gbp": "32.18",
+          "in_stock": true,
+          "plan_fingerprint": "f37105dfba10d4f80e4ec82475c29a40",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870228803918",
+          "canonical_product_id": "1582",
+          "source_sku": "FIG005",
+          "flavour": "Ginger Manuka Honey",
+          "native_options": {
+            "Flavour": "Ginger Manuka Honey"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228803918",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16080837181774",
+          "price_gbp": "38.34",
+          "delivered_gbp": "40.83",
+          "in_stock": true,
+          "plan_fingerprint": "682a18e7f1a4ec243921e9074eca8cc1",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870228836686",
+          "canonical_product_id": "1582",
+          "source_sku": "FIG007",
+          "flavour": "Ginger Pomegranate",
+          "native_options": {
+            "Flavour": "Ginger Pomegranate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228836686",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16080837181774",
+          "price_gbp": "33.48",
+          "delivered_gbp": "35.97",
+          "in_stock": false,
+          "plan_fingerprint": "5ab9b61ca075ca899c0f32c34cd03971",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870228869454",
+          "canonical_product_id": "1582",
+          "source_sku": "FIG004",
+          "flavour": "Ginger Turmeric",
+          "native_options": {
+            "Flavour": "Ginger Turmeric"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228869454",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16080837181774",
+          "price_gbp": "29.69",
+          "delivered_gbp": "32.18",
+          "in_stock": true,
+          "plan_fingerprint": "c602cef45db1de9c8ff8159a2774b2b1",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Gorillalpha Hydration Juice 300g",
+      "canonical_product_id": "1583",
+      "shopify_parent_id": "16080846782798",
+      "anchor_source_variant": "60870301679950",
+      "anchor_variant_id": "5060",
+      "anchor_offer_id": "5760",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Gorillalpha/Gorillalpha-Hydration-Juice-300g/"
+      ],
+      "size": 300,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60870301712718",
+          "canonical_product_id": "1583",
+          "source_sku": "GOR056",
+          "flavour": "Ultimate Cherry",
+          "native_options": {
+            "Flavour": "Ultimate Cherry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gorillalpha-hydration-juice-300g?variant=60870301712718",
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080846782798",
+          "price_gbp": "24.46",
+          "delivered_gbp": "26.95",
+          "in_stock": true,
+          "plan_fingerprint": "821b9c6c381015e08cbabd422c544c79",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870301745486",
+          "canonical_product_id": "1583",
+          "source_sku": "GOR054",
+          "flavour": "Grape Strawberry Orange Slushy",
+          "native_options": {
+            "Flavour": "Grape Strawberry Orange Slushy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gorillalpha-hydration-juice-300g?variant=60870301745486",
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080846782798",
+          "price_gbp": "24.46",
+          "delivered_gbp": "26.95",
+          "in_stock": true,
+          "plan_fingerprint": "bc17ee09a763f6bc3f19f7303bc73a3e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870301778254",
+          "canonical_product_id": "1583",
+          "source_sku": "GOR053",
+          "flavour": "Ultimate Raspberry Lemonade",
+          "native_options": {
+            "Flavour": "Ultimate Raspberry Lemonade"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gorillalpha-hydration-juice-300g?variant=60870301778254",
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080846782798",
+          "price_gbp": "24.46",
+          "delivered_gbp": "26.95",
+          "in_stock": true,
+          "plan_fingerprint": "a6cc789847654e0c4f8d79e4603fa86e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Tri-Magnesium Powder 200g",
+      "canonical_product_id": "1584",
+      "shopify_parent_id": "16093534585166",
+      "anchor_source_variant": "60943711338830",
+      "anchor_variant_id": "5061",
+      "anchor_offer_id": "5761",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Tri-Magnesium-Powder/"
+      ],
+      "size": 200,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943711371598",
+          "canonical_product_id": "1584",
+          "source_sku": "APP483",
+          "flavour": "Strawberry & Raspberry",
+          "native_options": {
+            "Flavour": "Strawberry & Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-tri-magnesium-powder-200g?variant=60943711371598",
+          "physical_dimensions": {
+            "size": 200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093534585166",
+          "price_gbp": "22.49",
+          "delivered_gbp": "24.98",
+          "in_stock": true,
+          "plan_fingerprint": "1fa1fb46e93bceee8b11de724ef19dd2",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943711404366",
+          "canonical_product_id": "1584",
+          "source_sku": "APP480",
+          "flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-tri-magnesium-powder-200g?variant=60943711404366",
+          "physical_dimensions": {
+            "size": 200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093534585166",
+          "price_gbp": "22.49",
+          "delivered_gbp": "24.98",
+          "in_stock": true,
+          "plan_fingerprint": "dcd3bf40eca1125485d4758528bec380",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943711437134",
+          "canonical_product_id": "1584",
+          "source_sku": "APP481",
+          "flavour": "Lemon & Lime",
+          "native_options": {
+            "Flavour": "Lemon & Lime"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-tri-magnesium-powder-200g?variant=60943711437134",
+          "physical_dimensions": {
+            "size": 200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093534585166",
+          "price_gbp": "22.49",
+          "delivered_gbp": "24.98",
+          "in_stock": true,
+          "plan_fingerprint": "d3d86a6842efe22a414b6eecb2dcb740",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Trained By JP Clear ISO 900g",
+      "canonical_product_id": "1585",
+      "shopify_parent_id": "16093497000270",
+      "anchor_source_variant": "60943620637006",
+      "anchor_variant_id": "5062",
+      "anchor_offer_id": "5762",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Trained-By-JP/Trained-By-JP-Clear-ISO-900g/"
+      ],
+      "size": 900,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943620669774",
+          "canonical_product_id": "1585",
+          "source_sku": "TBJ104",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-clear-iso-900g?variant=60943620669774",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093497000270",
+          "price_gbp": "43.20",
+          "delivered_gbp": "45.69",
+          "in_stock": true,
+          "plan_fingerprint": "ed3cf5c0a34bee9289f8d3c6470498fe",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943620702542",
+          "canonical_product_id": "1585",
+          "source_sku": "TBJ103",
+          "flavour": "Peach",
+          "native_options": {
+            "Flavour": "Peach"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-clear-iso-900g?variant=60943620702542",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093497000270",
+          "price_gbp": "43.20",
+          "delivered_gbp": "45.69",
+          "in_stock": true,
+          "plan_fingerprint": "3dabbe5410136781b7018d64eb0e2d78",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943620735310",
+          "canonical_product_id": "1585",
+          "source_sku": "TBJ102",
+          "flavour": "Lemonade",
+          "native_options": {
+            "Flavour": "Lemonade"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-clear-iso-900g?variant=60943620735310",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093497000270",
+          "price_gbp": "43.20",
+          "delivered_gbp": "45.69",
+          "in_stock": true,
+          "plan_fingerprint": "5804e3934baabb4eb702cf52cec63207",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "NXT Nutrition EAAs 360g",
+      "canonical_product_id": "1586",
+      "shopify_parent_id": "16093471801678",
+      "anchor_source_variant": "60943553364302",
+      "anchor_variant_id": "5063",
+      "anchor_offer_id": "5763",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Amino-Acids/NXT-Nutrition-EAAs-360g/"
+      ],
+      "size": 360,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943553397070",
+          "canonical_product_id": "1586",
+          "source_sku": "NXT181",
+          "flavour": "Apple Drops",
+          "native_options": {
+            "Flavour": "Apple Drops"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-eaas-360g?variant=60943553397070",
+          "physical_dimensions": {
+            "size": 360,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093471801678",
+          "price_gbp": "25.64",
+          "delivered_gbp": "28.13",
+          "in_stock": true,
+          "plan_fingerprint": "50bd88e84407338e9e6260b8e24e9ca6",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943553429838",
+          "canonical_product_id": "1586",
+          "source_sku": "NXT183",
+          "flavour": "Pineapple",
+          "native_options": {
+            "Flavour": "Pineapple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-eaas-360g?variant=60943553429838",
+          "physical_dimensions": {
+            "size": 360,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093471801678",
+          "price_gbp": "25.64",
+          "delivered_gbp": "28.13",
+          "in_stock": true,
+          "plan_fingerprint": "38c742c997d64a65c00856ed00eac7bf",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943553462606",
+          "canonical_product_id": "1586",
+          "source_sku": "NXT182",
+          "flavour": "Icy Blue Razz",
+          "native_options": {
+            "Flavour": "Icy Blue Razz"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-eaas-360g?variant=60943553462606",
+          "physical_dimensions": {
+            "size": 360,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093471801678",
+          "price_gbp": "25.64",
+          "delivered_gbp": "28.13",
+          "in_stock": true,
+          "plan_fingerprint": "ffb529a88c044b903d22f35810014a51",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": []
+}
