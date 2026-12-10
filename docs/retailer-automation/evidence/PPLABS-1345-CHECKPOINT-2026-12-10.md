@@ -63,6 +63,8 @@ Coverage is **335/353 supplements (94.90%)** and **250/263 source-available supp
 |---|---|---|---|---|---|---|
 | PER148 | PER4M Liquid Chalk 250ml | 250 ml | No flavour option | 60943947137358 | In stock | Liquid Chalk is a grip accessory outside the supplement priority. Separate owner decision on accessory publication. No supplier evidence needed. |
 
-Advance only the bounded PER147 identity review using retained evidence. Leave the other seventeen supplement variants pending exact evidence. Keep Liquid Chalk on its separate accessory hold. The supplier request remains unsent. The latest natural worker is 48502412713 and the latest shared refresh is 48602451449. Neither provides post-#620 scheduled evidence. The existing 10 Reps HTTP 403 hold remains in force.
+The bounded PER147 identity review confirmed the source flavour. Existing Fit House binding evidence and the released metadata guards keep execution on hold. The other seventeen supplement variants remain pending exact evidence. Keep Liquid Chalk on its separate accessory hold. The supplier request remains unsent. The latest natural worker is 48502412713 and the latest shared refresh is 48602451449. Neither provides post-#620 scheduled evidence. The existing 10 Reps HTTP 403 hold remains in force.
 
 [Complete family reconciliation](PPLABS-1345-PER4M-FAMILY-RECONCILIATION-2026-12-10.json)
+
+[PER147 decision, commercial coverage and read-only refresh readiness](PPLABS-1345-PER147-COMMERCIAL-REFRESH-READINESS-2026-12-10.md)
