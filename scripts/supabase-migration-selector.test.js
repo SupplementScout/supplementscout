@@ -104,7 +104,7 @@ const QUEUE_READER_PENDING = Object.freeze({filename:"20261119150000_read_automa
 const STAGING_PENDING = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
 const CATALOG_HEALTH_COUNTS_PENDING = Object.freeze({filename:"20261120150000_add_catalog_health_review_counts.sql",sha256:"09d941a26ac97791dde4e5690f97b7cc97ea16630297b1637aa02373c3695072"});
 const CURRENT_PRODUCTION_LEDGER_COUNT = 276;
-const PRODUCTION_PENDING = Object.freeze([]);
+const PRODUCTION_PENDING = Object.freeze([{filename:'20261210055351_narrow_automation_review_queue_page.sql',sha256:'a62d8bcc2d310602108f3efe791fac9a8b9d7a2617d5c86b231226c745c0cd64'}]);
 const SHARED_RELEASE_RECEIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/retailer-automation/evidence/SHARED-IMPORT-CONTRACTS-PRODUCTION-273-CLOSEOUT-2026-11-27.json"), "utf8"));
 const SHARED_RELEASE_PENDING = SHARED_RELEASE_RECEIPT.consumed_pending.ordered_filenames.map((filename, index) => ({ filename, sha256: SHARED_RELEASE_RECEIPT.consumed_pending.ordered_sha256[index] }));
 function sharedReleaseInput(sourceDir = SOURCE) { const c = CONTRACTS.PRODUCTION; return { environment: "PRODUCTION", projectRef: c.projectRef, sourceDir, databaseTarget: { target_environment: "PRODUCTION", project_ref: c.projectRef, database_identity: c.databaseIdentity }, remoteLedger: migrationBinding("PRODUCTION").versions.map(id => ({ version: id.slice(0, 14), name: id.slice(15) })) }; }

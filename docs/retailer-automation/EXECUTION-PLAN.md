@@ -1,5 +1,16 @@
 # Retailer Automation Consolidation Execution Plan
 
+**10 December 2026 Disk I/O RPC release preparation - READY FOR OWNER APPROVAL / NOT EXECUTED:**
+Independent branch release/disk-io-queue-20261210 starts at main35f7df4f;
+verified63978fa1 remains untouched. Exactly one production-only pending migration
+20261210055351 preserves the verified RPC body and adds target/body/security
+guards; staging remains unchanged. Existing transactional applicator, receipt
+and closeout remain mandatory. Full4680/quick1647, selector72, focused17.6 cases3,
+read-only observation case1, Guardian and inventory PASS. Original performance
+evidence is reused. No production write/DDL, push/PR/merge or infrastructure cost.
+Index release is separate and BLOCKED pending measured headroom. No RA-002 or
+other retailer scope changes. [Release packet](releases/disk-io-queue-20261210/README.md).
+
 **8 December 2026 final H&B qualification consistency — MANUAL PRODUCTION RECOVERY VERIFIED / SCHEDULED RECOVERY PENDING:**
 PR605 squashd6e36cb2873c1947577871568b2d5bfc66c51ed9 is Production READY
 (dpl_CV6GwQXPPt9x67FPX42AHJvArGSq). Existing common qualification now intersects

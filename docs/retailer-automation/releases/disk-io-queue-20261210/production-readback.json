@@ -1,0 +1,44 @@
+{
+  "observed_at": "2026-12-10T05:50:46.796728+00:00",
+  "ledger_rows": 276,
+  "latest": [
+    {
+      "version": "20261208090000",
+      "name": "allow_holland_barrett_partial_source_refresh"
+    },
+    {
+      "version": "20261205120000",
+      "name": "add_common_confirmed_price_policy"
+    },
+    {
+      "version": "20261204180000",
+      "name": "expire_unstarted_review_execution_at_publication"
+    },
+    {
+      "version": "20261125102000",
+      "name": "existing_target_identity_rebind_v5"
+    },
+    {
+      "version": "20261125101000",
+      "name": "reviewed_format_correction_v2"
+    },
+    {
+      "version": "20261125100000",
+      "name": "shared_import_contract_v4"
+    }
+  ],
+  "reader": {
+    "body_md5": "b1e47a6156c681beb001e3db7972d3dc",
+    "owner": "postgres",
+    "acl": [
+      "postgres=X/postgres",
+      "service_role=X/postgres"
+    ],
+    "config": [
+      "search_path=pg_catalog, public, pg_temp"
+    ],
+    "volatility": "s",
+    "definer": false
+  },
+  "candidate_indexes": null
+}

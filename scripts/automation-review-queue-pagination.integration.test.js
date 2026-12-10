@@ -10,6 +10,8 @@ const PROPOSAL = "supabase/migrations/20261119150000_read_automation_review_queu
 const proposal = fs.readFileSync(path.join(ROOT, PROPOSAL), "utf8").replaceAll("\r\n", "\n");
 const COUNTERS = "supabase/migrations/20261120150000_add_catalog_health_review_counts.sql";
 const counters = fs.readFileSync(path.join(ROOT, COUNTERS), "utf8").replaceAll("\r\n", "\n");
+const IO_PROPOSALS = "docs/retailer-automation/proposals/";
+const narrow = fs.readFileSync(path.join(ROOT, IO_PROPOSALS, "20261210101000_narrow_automation_review_queue_page.sql"), "utf8").replaceAll("\r\n", "\n");
 const run = args => spawnSync("docker", args, { encoding:"utf8",timeout:120000,windowsHide:true });
 
 test("Catalog Health migration changes only the existing summary and keeps the real applicator wrapper", () => {
@@ -52,12 +54,12 @@ test("queue projection is SELECT-only, service-role-only, applied in production 
   }
 });
 
-function queueTestDatabase(t) {
+function queueTestDatabase(t, postgresArguments = [], image = "postgres:17-alpine") {
   if(run(["version","--format","{{.Server.Version}}"] ).status!==0)return t.skip("Docker unavailable; run existing integration CI");
   const container=`ss-queue-page-${crypto.randomBytes(5).toString("hex")}`;
   t.after(()=>run(["rm","--force",container]));
   const start=run(["run","--detach","--rm","--name",container,"-e","POSTGRES_PASSWORD=TEST_ONLY_QUEUE_PAGE",
-    "-v",`${ROOT.replaceAll("\\","/")}:/workspace:ro`,"postgres:17-alpine"]);
+    "--network","none","-v",`${ROOT.replaceAll("\\","/")}:/workspace:ro`,image,...postgresArguments]);
   assert.equal(start.status,0,start.stderr);
   const sql=statement=>run(["exec",container,"psql","-X","-v","ON_ERROR_STOP=1","-U","postgres","-d","postgres","-tA","-c",statement]);
   const exec=statement=>{const r=sql(statement);assert.equal(r.status,0,r.stderr);return r.stdout.trim();};
@@ -76,6 +78,143 @@ function queueTestDatabase(t) {
     grant select on public.product_match_review_queue,public.automation_review_execution_requests to service_role;`);
   return {sql,exec,container};
 }
+
+function explainSummary(exec, statement, role = "service_role") {
+  const result = JSON.parse(exec(`set role ${role}; set work_mem='4MB'; explain(analyze,buffers,format json) ${statement}`)
+    .split("\n").filter(line => !/^(SET|RESET)$/.test(line)).join("\n"))[0];
+  return { ms: result["Execution Time"], shared_read: result.Plan["Shared Read Blocks"],
+    shared_hit: result.Plan["Shared Hit Blocks"], temp_read: result.Plan["Temp Read Blocks"],
+    temp_written: result.Plan["Temp Written Blocks"], plan: result.Plan };
+}
+
+test("queue release preserves the verified body and has one production-only pending migration",()=>{
+  const {unwrapTransaction}=require('./apply-selected-migrations');
+  const {PENDING_MIGRATIONS,migrationBinding,sha256File}=require('./lib/environment-migrations');
+  const migration=fs.readFileSync(path.join(ROOT,'supabase/migrations/20261210055351_narrow_automation_review_queue_page.sql'),'utf8').replaceAll('\r\n','\n');
+  assert.equal(migration.slice(migration.indexOf('create or replace function'),migration.indexOf('end $$;')+7),narrow.slice(narrow.indexOf('create or replace function'),narrow.indexOf('end $$;')+7));
+  assert.doesNotThrow(()=>unwrapTransaction(migration,'queue.sql'));
+  assert.deepEqual(PENDING_MIGRATIONS.PRODUCTION.map(x=>x.filename),['20261210055351_narrow_automation_review_queue_page.sql']);
+  assert.equal(PENDING_MIGRATIONS.PRODUCTION[0].sha256,sha256File(path.join(ROOT,'supabase/migrations/20261210055351_narrow_automation_review_queue_page.sql')));
+  assert.ok(!migrationBinding('STAGING').versions.includes('20261210055351_narrow_automation_review_queue_page'));
+  assert.doesNotMatch(migration,/\b(?:grant|revoke|create index|insert into|update public|delete from)\b/i);
+});
+
+test("narrow queue returns identical complete JSON, errors, revisions and Catalog Health across current/history pages", {timeout:180000}, t=>{
+  const database=queueTestDatabase(t,[],"postgres:17.6");if(!database)return;
+  const {exec}=database;
+  exec(proposal);exec(counters);
+  const fingerprint=()=>exec("select md5(coalesce(string_agg(to_jsonb(q)::text,',' order by id),'')) from public.product_match_review_queue q");
+  const metadata=()=>exec("select json_build_array(oid,proowner,prolang,provolatile,prosecdef,prorettype,proargtypes::text,proconfig,proacl) from pg_proc where oid='public.read_automation_review_queue_page_v1(jsonb)'::regprocedure");
+  exec(`insert into public.product_match_review_queue(id,retailer,retailer_id,offer_id,product_title,variant_title,review_status,review_kind,
+    operation_type,reason_codes,source_row_fingerprint,plan_fingerprint,expires_at,updated_at,superseded_by_review_id,
+    before_state,proposed_state,impact_summary,source_evidence,execution_error_code,execution_error_message)
+    select i,'TEST ONLY '||(1+i%3),1+i%3,case when i%7=0 then null when i=31 then 1 else i end,
+      'TEST ONLY Product '||i,'TEST ONLY Variant',
+      (array['PENDING','APPROVED','EXECUTING','EXECUTED','REJECTED','IGNORED','FAILED','EXPIRED'])[1+i%8],
+      (array['SOURCE_FAILURE','MAPPING_DRIFT','POLICY_REVIEW','IDENTITY_CONFLICT','COMMERCIAL_CHANGE'])[1+i%5],
+      (array['UPDATE_PRICE','UPDATE_STOCK','VERIFY_OFFER_NO_CHANGE','MANUAL_REVIEW','MANUAL_REVIEW_IDENTITY',''])[1+i%6],
+      case when i%4=0 then 'SOURCE_MISSING' else 'STOCK_CHANGE' end,'source-'||i,case when i%11=0 then null else 'plan-'||i end,
+      case when i%4=0 then now()-interval '1 day' else now()+interval '1 day' end,
+      case when i%9=0 then null else now()-(i%3)*interval '1 second' end,case when i=1 then 31 else null end,
+      jsonb_build_object('test_only',i,'price',10),jsonb_build_object('test_only',i,'price',11),
+      jsonb_build_object('confidence',case when i%2=0 then 'HIGH' else '' end),
+      case when i%3=0 then null else jsonb_build_object('unique_search','needle-'||i,'identity_confidence','MEDIUM') end,
+      'TEST_ONLY_ERROR','TEST ONLY message' from generate_series(1,60) i;
+    insert into public.automation_review_execution_requests(id,review_id,review_fingerprint,plan_fingerprint,status,requested_at,error_message,database_writes)
+    select md5('execution-'||i)::uuid,i,case when i%3=0 then 'drift' else 'source-'||i end,'plan-'||i,
+      (array['QUEUED','DISPATCHED','EXECUTING','FAILED','EXECUTED'])[1+i%5],now(),'TEST ONLY execution message',0 from generate_series(1,30) i;
+    insert into public.automation_review_execution_requests(id,review_id,review_fingerprint,plan_fingerprint,status,requested_at)
+      values('ffffffff-ffff-ffff-ffff-ffffffffffff',2,'source-2','plan-2','QUEUED',now());`);
+  const request={schema_version:1,page:1,page_size:10,filters:{scope:"ALL",status:"ALL",bucket:"ALL",history:false},
+    capabilities:{1:{UPDATE_PRICE:"REVIEW_EXECUTABLE",UPDATE_STOCK:"AUTONOMOUS"},2:{UPDATE_STOCK:"REVIEW_EXECUTABLE"},3:{IDENTITY_PROMOTION:"REVIEW_ONLY"}}};
+  const requests=[];
+  for(const history of [false,true]){
+    for(const page of [1,2,6,1000000])for(const size of [1,10,50])requests.push({...request,page,page_size:size,filters:{...request.filters,history}});
+    for(const filters of [{scope:"DECISIONS"},{status:"PENDING"},{status:"EXPIRED"},{bucket:"TECHNICAL"},{bucket:"PROCESSING"},
+      {bucket:"DECIDE"},{retailer:"TEST ONLY 2"},{kind:"SOURCE_FAILURE"},{group:"Source problems"},{confidence:"HIGH"},
+      {confidence:"MEDIUM"},{confidence:"RECORDED"},{capability:"AUTONOMOUS"},{query:"needle-13"},{query:"Product 1"},
+      {reviewId:"31"},{reviewId:"7"},{query:"DOES NOT EXIST"}])requests.push({...request,filters:{...request.filters,history,...filters}});
+  }
+  requests.push({...request,capabilities:{}},{...request,revision:"0".repeat(32)});
+  const json=value=>`'${JSON.stringify(value).replaceAll("'","''")}'::jsonb`;
+  const beforeData=fingerprint(),beforeMetadata=metadata();
+  const {unwrapTransaction}=require("./apply-selected-migrations");
+  const pairs=exec(`begin;create temporary table expected_page(request jsonb,answer jsonb);
+    insert into expected_page(request) select value from jsonb_array_elements(${json(requests)});
+    grant all on expected_page to service_role;set local role service_role;
+    update expected_page set answer=public.read_automation_review_queue_page_v1(request);
+    reset role;${unwrapTransaction(narrow,"local-proposal.sql")}
+    set local role service_role;
+    select json_build_object('compared',count(*),'mismatches',count(*) filter(where answer is distinct from public.read_automation_review_queue_page_v1(request))) from expected_page;
+    rollback;`).split("\n").find(line=>line.startsWith("{"));
+  assert.deepEqual(JSON.parse(pairs),{compared:requests.length,mismatches:0});
+  assert.equal(metadata(),beforeMetadata);assert.equal(fingerprint(),beforeData);
+  // Match error SQLSTATE and message, including PostgreSQL cast errors, for every role.
+  const invalid=[null,[],{}, {...request,page:0},{...request,page:1000001},{...request,page:"bad"},{...request,page_size:51},
+    {...request,page_size:0},{...request,revision:"invalid"},{...request,capabilities:null},{...request,filters:null},
+    {...request,schema_version:2},{...request,filters:{history:"bad"}}];
+  // Use a local exception-capturing wrapper to compare actual function failures.
+  exec(`create function public.test_only_reader_error(p jsonb) returns jsonb language plpgsql security invoker as $$
+    begin return public.read_automation_review_queue_page_v1(p);exception when others then return jsonb_build_object('state',sqlstate,'message',sqlerrm);end $$;
+    grant execute on function public.test_only_reader_error(jsonb) to public;`);
+  const readErrors=definition=>{exec(definition);return ["postgres","service_role","anon","authenticated"].map(role=>
+    JSON.parse(exec(`set role ${role};select jsonb_agg(public.test_only_reader_error(value)) from jsonb_array_elements(${json(invalid)})`).split("\n").at(-1)));};
+  assert.deepEqual(readErrors(counters),readErrors(narrow));
+  assert.equal(metadata(),beforeMetadata);assert.equal(fingerprint(),beforeData);
+  // Same revision, then a genuine evidence or capability change: fail closed with no cards.
+  const read=changes=>JSON.parse(exec(`set role service_role;select public.read_automation_review_queue_page_v1(${json({...request,...changes})})`).split("\n").at(-1));
+  const current=read({});assert.equal(read({revision:current.revision,page:2}).revision_changed,false);
+  exec("update public.product_match_review_queue set updated_at=now()+interval '1 second' where id=31");
+  const drift=read({revision:current.revision});assert.equal(drift.revision_changed,true);assert.deepEqual(drift.rows,[]);
+  const fresh=read({}),capabilityDrift=read({revision:fresh.revision,capabilities:{}});
+  assert.equal(capabilityDrift.revision_changed,true);assert.deepEqual(capabilityDrift.rows,[]);
+  exec("truncate public.product_match_review_queue,public.automation_review_execution_requests");
+  const empty=read({});assert.equal(empty.total,0);assert.deepEqual(empty.rows,[]);assert.deepEqual(empty.summary.retailers,[]);
+  const emptyPair=exec(`begin;${require("./apply-selected-migrations").unwrapTransaction(counters,"baseline.sql")}
+    set local role service_role;select public.read_automation_review_queue_page_v1(${json(request)});reset role;
+    ${require("./apply-selected-migrations").unwrapTransaction(narrow,"proposal.sql")}
+    set local role service_role;select public.read_automation_review_queue_page_v1(${json(request)});rollback;`)
+    .split("\n").filter(line=>line.startsWith("{"));
+  assert.deepEqual(JSON.parse(emptyPair[0]),JSON.parse(emptyPair[1]));
+  t.diagnostic(`Exact full-JSON parity: ${requests.length} request combinations; errors matched for four roles.`);
+});
+
+test("narrow queue reduces measured temporary blocks on a realistic wide 20k-row queue", {timeout:180000}, t=>{
+  const database=queueTestDatabase(t,[],"postgres:17.6");if(!database)return;
+  const {exec}=database;exec(proposal);exec(counters);
+  exec(`insert into public.product_match_review_queue(id,retailer,retailer_id,offer_id,product_title,review_status,review_kind,operation_type,
+      reason_codes,source_row_fingerprint,plan_fingerprint,expires_at,updated_at,before_state,proposed_state,impact_summary,source_evidence)
+    select i,'TEST ONLY '||(1+i%3),1+i%3,i,'TEST ONLY Product '||i,'PENDING','COMMERCIAL_CHANGE','UPDATE_STOCK','STOCK_CHANGE',
+      'source-'||i,'plan-'||i,now()+interval '1 day',now()-i*interval '1 second',
+      jsonb_build_object('test_only',repeat(md5(i::text),12)),jsonb_build_object('test_only',repeat(md5((i+1)::text),12)),
+      jsonb_build_object('test_only',repeat(md5((i+2)::text),12),'confidence','HIGH'),
+      jsonb_build_object('test_only',repeat(md5((i+3)::text),40),'confidence','HIGH') from generate_series(1,20000) i;
+    analyze public.product_match_review_queue;`);
+  const request={schema_version:1,page:1,page_size:10,filters:{scope:"ALL",history:false},capabilities:{}};
+  const json=value=>`'${JSON.stringify(value).replaceAll("'","''")}'::jsonb`;
+  const cases=[request,{...request,page:2000},{...request,page:1000000},{...request,filters:{scope:"ALL",history:true}},{...request,filters:{scope:"ALL",query:"TEST ONLY Product 19999"}}];
+  const {unwrapTransaction}=require("./apply-selected-migrations");
+  const parity=exec(`begin;create temporary table expected_page(request jsonb,answer jsonb);
+    insert into expected_page(request) select value from jsonb_array_elements(${json(cases)});
+    grant all on expected_page to service_role;set local role service_role;
+    update expected_page set answer=public.read_automation_review_queue_page_v1(request);reset role;
+    ${unwrapTransaction(narrow,"local-proposal.sql")}set local role service_role;
+    select count(*) filter(where answer is distinct from public.read_automation_review_queue_page_v1(request)) from expected_page;rollback;`)
+    .split("\n").find(line=>/^\d+$/.test(line));
+  assert.equal(parity,"0","large current/history, last page, clamped page and search must return identical JSON");
+  const statement=definition=>definition.slice(definition.indexOf("  with queue"),definition.indexOf("  if (v_result"))
+    .replace("into v_result","").replaceAll("p_request",`'${JSON.stringify(request)}'::jsonb`).replaceAll(/\bv_size\b/g,"10").replaceAll(/\bv_page\b/g,"1");
+  const old=Array.from({length:3},()=>explainSummary(exec,statement(counters)));
+  const changed=Array.from({length:3},()=>explainSummary(exec,statement(narrow)));
+  const median=rows=>rows.map(row=>row.ms).sort((a,b)=>a-b)[1];
+  const report={test_only:true,postgres_version:exec("show server_version"),rows:20000,work_mem:"4MB",before:old,after:changed,median_before_ms:median(old),median_after_ms:median(changed)};
+  const output=path.join(ROOT,"tmp/disk-io-remediation/queue-benchmark.json");fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+"\n");
+  assert.ok(old.every(row=>row.temp_written>0),"baseline must reproduce an actual disk spill");
+  assert.ok(changed.every(row=>row.temp_written<old[0].temp_written*0.5),"temporary writes must fall by at least half");
+  assert.ok(changed.every(row=>row.temp_read<old[0].temp_read*0.5),"temporary reads must fall by at least half");
+  assert.ok(report.median_after_ms<report.median_before_ms,"execution median must improve");
+  t.diagnostic(JSON.stringify({before_temp:old.map(row=>row.temp_written),after_temp:changed.map(row=>row.temp_written),before_ms:report.median_before_ms,after_ms:report.median_after_ms}));
+});
 
 test("PostgreSQL paginates large queues, counts current work, joins latest execution and detects concurrent changes", {timeout:180000}, t=>{
   const database=queueTestDatabase(t);if(!database)return;
@@ -224,4 +363,41 @@ test("Catalog Health migration rehearses and applies without data or ACL changes
   }
   const output=path.join(ROOT,"tmp/catalog-health-counts/actual-function-benchmark.json");fs.mkdirSync(path.dirname(output),{recursive:true});
   fs.writeFileSync(output,JSON.stringify({database:"TEST ONLY disposable PostgreSQL17",migration:path.basename(COUNTERS),rehearsal:"PASS_ROLLBACK",apply:"PASS",acl_and_data_unchanged:true,old_client_new_sql:"PASS",new_client_old_sql:"FAIL_CLOSED",status_parity:"PASS",measurements},null,2)+"\n");
+});
+
+test('queue release deployment guards, transaction boundaries and rollback work independently on PostgreSQL17.6',{timeout:60000},t=>{
+ const database=queueTestDatabase(t,[],'postgres:17.6');if(!database)return;
+ const {sql,exec}=database;
+ const migration=fs.readFileSync(path.join(ROOT,'supabase/migrations/20261210055351_narrow_automation_review_queue_page.sql'),'utf8');
+ const packet='docs/retailer-automation/releases/disk-io-queue-20261210';
+ const target=project=>exec(`create or replace function public.retailer_catalogue_actual_database_target() returns jsonb language sql stable as $$$$ select jsonb_build_object('target_environment','PRODUCTION','project_ref','${project}','database_identity','supplementscout-production:aftboxmrdgyhizicfsfu') $$$$;`.replaceAll('$$',()=> '$'));
+ target('TEST ONLY WRONG TARGET');
+ assert.notEqual(sql(migration).status,0);
+ target('aftboxmrdgyhizicfsfu');
+
+ exec(proposal);exec(counters);
+ const metadata=()=>exec("select jsonb_build_object('oid',oid,'owner',proowner,'acl',proacl,'config',proconfig,'volatility',provolatile,'definer',prosecdef) from pg_proc where oid='public.read_automation_review_queue_page_v1(jsonb)'::regprocedure");
+ const hash=()=>exec("select md5(prosrc) from pg_proc where oid='public.read_automation_review_queue_page_v1(jsonb)'::regprocedure");
+ const before=metadata(),oldHash=hash();
+ assert.notEqual(sql('set role service_role;'+migration).status,0);
+ exec(counters.replace('ADMIN_REVIEW_READER_REQUEST_INVALID','TEST_ONLY_BODY_DRIFT'));
+ assert.notEqual(sql(migration).status,0);exec(counters);
+ const {unwrapTransaction}=require('./apply-selected-migrations');
+ exec('begin;'+unwrapTransaction(migration,'queue.sql')+'rollback;');assert.equal(hash(),oldHash);
+ exec(migration);assert.equal(hash(),'3398622942dd3149a49ae076d1e8d9fa');assert.equal(metadata(),before);
+ const rollback=fs.readFileSync(path.join(ROOT,packet,'rollback.sql'),'utf8');
+ exec(rollback);assert.equal(hash(),oldHash);assert.equal(metadata(),before);
+ assert.notEqual(sql(rollback).status,0,'rollback must not overwrite an unexpected body');
+});
+
+test('release observation SQL reads PostgreSQL17.6 counters without resetting them',{timeout:60000},t=>{
+ const database=queueTestDatabase(t,['-c','shared_preload_libraries=pg_stat_statements'],'postgres:17.6');if(!database)return;
+ const {exec}=database;exec('create extension pg_stat_statements');exec(proposal);exec(counters);
+ const reset=exec('select stats_reset from pg_stat_statements_info');
+ const sql=fs.readFileSync(path.join(ROOT,'docs/retailer-automation/releases/disk-io-observe.sql'),'utf8');
+ const output=JSON.parse(exec(sql).split('\n').find(line=>line.startsWith('{')));
+ assert.equal(output.server_version.startsWith('17.6'),true);assert.equal(output.index,null);
+ assert.equal(output.reader.body_md5,'b1e47a6156c681beb001e3db7972d3dc');assert.ok(Array.isArray(output.statements));
+ assert.equal(exec('select stats_reset from pg_stat_statements_info'),reset);
+ assert.doesNotMatch(sql,/\b(?:pg_stat_reset|pg_stat_statements_reset|explain analyze|insert into|update public|delete from)\s*\(/i);
 });

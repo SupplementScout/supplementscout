@@ -135,6 +135,7 @@ const CONTRACTS = Object.freeze({
       "31dc3e6e90dab56dd00843bef441cfba400e1d9480d2940f41b46cfff6e32277",
     appliedExcluded: APPLIED_EXCLUSIONS.STAGING,
     excluded: Object.freeze({
+      '20261210055351_narrow_automation_review_queue_page.sql': 'a62d8bcc2d310602108f3efe791fac9a8b9d7a2617d5c86b231226c745c0cd64',
       "20261208090000_allow_holland_barrett_partial_source_refresh.sql": "787f147c7bacfbcfc0ca6aed69b7d5771dffdd88d958d7f856028a01f7d0b9c9",
       "20261205120000_add_common_confirmed_price_policy.sql": "98877b87771baca076da0856faaca529adbb59f7284c3470f0cff8c0b2d3045e",
       "20261204180000_expire_unstarted_review_execution_at_publication.sql": "dcbb1892470a34f0dd2932a79572323dcba55df91824b2ffc552dc67a46e7da2",
