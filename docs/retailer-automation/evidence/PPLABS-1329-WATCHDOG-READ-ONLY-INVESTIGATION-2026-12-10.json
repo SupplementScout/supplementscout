@@ -2205,8 +2205,175 @@
     "required_recovery": "Restore an authorized reliable source response, then verify the next natural exact approved refresh and its postflight."
   },
   "jons_and_simply": {
-    "historical_failure": "Both runs passed validator, approver and executor. Post-apply guard reported forbidden catalogue row-count delta. Receipts report 471 and 114 business rows written respectively; failed runs lack the after snapshots needed to attribute the count change. The check compares global canonical table counts across separate reads, so unrelated concurrent canonical writes are a possible cause. Do not replay these attempts.",
-    "smallest_proposed_correction": "Preserve the guard. First retain actual before and after counts and exact scoped action deltas, and use existing guarded independent postflight to reconcile the recorded attempts. If cross-scope concurrency is proven, bind the invariant to the existing guarded scope/transaction instead of relaxing it or changing the Watchdog."
+    "historical_failure": "Both pre-release runs passed validator, approver and executor. Post-apply checks compared global products and variants across separate reads and rejected the expected changes caused by concurrent guarded PPLabs publication. The archived scoped refresh receipts report 471 and 114 business writes respectively. Both after snapshots are missing, so exact final write reconciliation remains outstanding and the failed attempts must not be replayed.",
+    "verified_concurrent_publication": [
+      {
+        "retailer": "jons",
+        "failed_run": "48374441229",
+        "refresh_window": {
+          "start": "2026-12-09T18:31:59.660Z",
+          "end": "2026-12-09T18:36:56.817Z"
+        },
+        "refresh_counts_before": {
+          "products": 1496,
+          "variants": 4241
+        },
+        "sanitised_prior_pplabs_checkpoint": "PPLABS-596-PRODUCTION-PUBLICATION-2026-12-09.json",
+        "catalogue_increase_from_overlapping_guarded_pplabs_writes": {
+          "products": 2,
+          "variants": 2
+        },
+        "batches": [
+          {
+            "profile": "additional-professional-and-vyomax-v2-anchors-paid-1",
+            "before": {
+              "products": 1496,
+              "variants": 4241
+            },
+            "after": {
+              "products": 1498,
+              "variants": 4243
+            },
+            "started_at": "2026-12-09T18:32:37.513Z",
+            "completed_at": "2026-12-09T18:32:41.106Z",
+            "guarded_package_receipts": 2,
+            "retailer": 17,
+            "canonical_variant_ids": [
+              "4724",
+              "4725"
+            ],
+            "offer_ids": [
+              "5249",
+              "5250"
+            ]
+          }
+        ],
+        "reported_refresh_business_writes": 471,
+        "after_snapshot_retained": false,
+        "observed_guard": "forbidden catalogue row-count delta"
+      },
+      {
+        "retailer": "simply",
+        "failed_run": "48378557378",
+        "refresh_window": {
+          "start": "2026-12-09T18:52:52.045Z",
+          "end": "2026-12-09T18:54:32.355Z"
+        },
+        "refresh_counts_before": {
+          "products": 1504,
+          "variants": 4282
+        },
+        "sanitised_prior_pplabs_checkpoint": "PPLABS-676-PRODUCTION-PUBLICATION-2026-12-09.json",
+        "catalogue_increase_from_overlapping_guarded_pplabs_writes": {
+          "products": 0,
+          "variants": 28
+        },
+        "batches": [
+          {
+            "profile": "nxt-professional-vyomax-production-bound-8-v2-paid-1",
+            "before": {
+              "products": 1504,
+              "variants": 4282
+            },
+            "after": {
+              "products": 1504,
+              "variants": 4290
+            },
+            "started_at": "2026-12-09T18:53:02.211Z",
+            "completed_at": "2026-12-09T18:53:07.574Z",
+            "guarded_package_receipts": 8,
+            "retailer": 17,
+            "canonical_variant_ids": [
+              "4765",
+              "4766",
+              "4767",
+              "4768",
+              "4769",
+              "4770",
+              "4771",
+              "4772"
+            ],
+            "offer_ids": [
+              "5390",
+              "5391",
+              "5392",
+              "5393",
+              "5394",
+              "5395",
+              "5396",
+              "5397"
+            ]
+          },
+          {
+            "profile": "per4m-applied-new-pack-production-bound-34-v2-paid-1",
+            "before": {
+              "products": 1504,
+              "variants": 4290
+            },
+            "after": {
+              "products": 1504,
+              "variants": 4310
+            },
+            "started_at": "2026-12-09T18:54:01.948Z",
+            "completed_at": "2026-12-09T18:54:24.804Z",
+            "guarded_package_receipts": 20,
+            "retailer": 17,
+            "canonical_variant_ids": [
+              "4773",
+              "4774",
+              "4775",
+              "4776",
+              "4777",
+              "4778",
+              "4779",
+              "4780",
+              "4781",
+              "4782",
+              "4783",
+              "4784",
+              "4785",
+              "4786",
+              "4787",
+              "4788",
+              "4789",
+              "4790",
+              "4791",
+              "4792"
+            ],
+            "offer_ids": [
+              "5398",
+              "5399",
+              "5400",
+              "5401",
+              "5402",
+              "5403",
+              "5404",
+              "5405",
+              "5406",
+              "5407",
+              "5408",
+              "5409",
+              "5410",
+              "5411",
+              "5412",
+              "5413",
+              "5414",
+              "5415",
+              "5416",
+              "5417"
+            ]
+          }
+        ],
+        "reported_refresh_business_writes": 114,
+        "after_snapshot_retained": false,
+        "observed_guard": "forbidden catalogue row-count delta"
+      }
+    ],
+    "compared_code": [
+      "scripts/jons-offer-refresh.js independently reads global products and variants in readState and compares the counts after executing",
+      "scripts/fit-house-offer-refresh.js is the shared path used by Simply Supplements and compares the same global counts in post-apply verification"
+    ],
+    "smallest_proposed_correction": "Keep protected row and write-scope guards. Reconcile the historical attempts with existing guarded postflight using exact approved mapping, offer, history and execution receipts. For a separately approved code change, bind no-canonical-write proof to each existing lock-protected transaction or its authoritative scoped receipt, and retain observed before and after diagnostics. Treat unrelated catalogue changes as separate evidence and preserve failure on scoped unexpected writes. Add a two-writer regression that publishes unrelated canonical rows between refresh reads, plus a regression that fails if the refresh itself attempts to change canonical rows. No Watchdog threshold or profile changes."
   },
   "commercial_coverage": "The remaining failures identify expired coverage and backlog despite successful execution for some retailers. Predators Gear has no ordinary run in this evidence. Discount Supplements had a successful latest attempt and still had old rates and growing backlog. No finding attributes these signal classes to the policy patch.",
   "activation": "Resolve observed scheduler, source and historical-closeout blockers and see healthy natural runs before considering automated PPLabs refresh. PPLabs remains disabled."

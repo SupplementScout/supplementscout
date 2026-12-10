@@ -18,7 +18,7 @@ Each Pancakes label confirms 20 g protein per 75 g serving. Exact manufacturer a
 
 ## Operating state
 
-No natural Shared Retailer Offer Refresh was visible after either policy release. The Watchdog correctly observed a GitHub schedule-creation gap despite the last worker run succeeding. The failures predate PRs #618 and #619. The investigation records the 10 Reps 403, Simply and Jon's post-apply count-guard failures and the distinct freshness and coverage gaps. Do not retry those attempts without existing guarded reconciliation.
+No natural Shared Retailer Offer Refresh was visible after either policy release. The Watchdog correctly observed a GitHub schedule-creation gap despite the last worker run succeeding. The failures predate PRs #618 and #619. The investigation records the 10 Reps 403, the distinct freshness and coverage gaps, and exact overlapping guarded PPLabs writes that triggered the global post-apply count guards for Jon's and Simply Supplements. Do not retry those attempts without existing guarded reconciliation.
 
 [Read-only Watchdog findings](PPLABS-1329-WATCHDOG-READ-ONLY-INVESTIGATION-2026-12-10.json)
 
