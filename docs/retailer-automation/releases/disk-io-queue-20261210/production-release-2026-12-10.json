@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "status": "RPC LIVE VERIFIED - database and production API; repository receipt closeout in PR617",
+  "approved_commit": "6f441b92c282969be3db4a2adeb4a2e8bc51279a",
+  "pr": "https://github.com/SupplementScout/supplementscout/pull/617",
+  "migration": {
+    "filename": "20261210055351_narrow_automation_review_queue_page.sql",
+    "sha256_lf": "a62d8bcc2d310602108f3efe791fac9a8b9d7a2617d5c86b231226c745c0cd64",
+    "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+  },
+  "micro_intervention": {
+    "actor": "owner",
+    "nano_to_micro_at": "2026-12-10T06:16:29Z",
+    "ram_gb_before": 0.5,
+    "ram_gb_after": 1,
+    "compute_usd_per_hour_before": 0.01344,
+    "compute_usd_per_hour_after": 0.01344,
+    "spend_cap": "enabled, owner attestation",
+    "initial_dashboard_io_balance_percent": 46,
+    "initial_disk_occupancy_percent": 32,
+    "current_dashboard_metrics": "unavailable via connected SQL; initial values are not fresh at capture",
+    "agent_compute_changes": 0
+  },
+  "readiness": {
+    "reader": {
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "oid": "425638",
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public, pg_temp"
+      ],
+      "definer": false,
+      "body_md5": "b1e47a6156c681beb001e3db7972d3dc",
+      "volatility": "s"
+    },
+    "activity": null,
+    "observed_at": "2026-12-10T06:23:21.287511+00:00",
+    "index_builds": [],
+    "ledger_count": 276,
+    "waiting_locks": 0,
+    "server_version": "17.6",
+    "latest_migrations": [
+      {
+        "name": "allow_holland_barrett_partial_source_refresh",
+        "version": "20261208090000"
+      },
+      {
+        "name": "add_common_confirmed_price_policy",
+        "version": "20261205120000"
+      },
+      {
+        "name": "expire_unstarted_review_execution_at_publication",
+        "version": "20261204180000"
+      },
+      {
+        "name": "existing_target_identity_rebind_v5",
+        "version": "20261125102000"
+      },
+      {
+        "name": "reviewed_format_correction_v2",
+        "version": "20261125101000"
+      }
+    ],
+    "postmaster_started": "2026-12-10T06:16:29.571946+00:00",
+    "proposed_index_exists": false
+  },
+  "baselines": {
+    "post_micro_pre_rpc": {
+      "wal": {
+        "wal_bytes": 2046339577,
+        "stats_reset": "2026-11-23T08:59:35.341497+00:00",
+        "wal_records": 2447551,
+        "wal_buffers_full": 7249427
+      },
+      "index": null,
+      "reader": {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definer": false,
+        "body_md5": "b1e47a6156c681beb001e3db7972d3dc",
+        "volatility": "s"
+      },
+      "tables": [
+        {
+          "relname": "approved_import_plans",
+          "idx_blks_hit": 3821293,
+          "heap_blks_hit": 5011625,
+          "idx_blks_read": 31662,
+          "heap_blks_read": 9824909,
+          "toast_blks_hit": 698304,
+          "toast_blks_read": 116159
+        },
+        {
+          "relname": "product_match_review_queue",
+          "idx_blks_hit": 578921,
+          "heap_blks_hit": 10207255,
+          "idx_blks_read": 3666,
+          "heap_blks_read": 23460,
+          "toast_blks_hit": 4017529,
+          "toast_blks_read": 6240
+        }
+      ],
+      "activity": {
+        "io_wait": 0,
+        "other_active": 0,
+        "old_transactions": 0
+      },
+      "database": {
+        "read_ms": 0,
+        "write_ms": 0,
+        "blocks_hit": 2514551331,
+        "temp_bytes": 6478239048,
+        "temp_files": 2170,
+        "blocks_read": 10267741,
+        "connections": 9,
+        "stats_reset": null
+      },
+      "block_size": 8192,
+      "statements": [
+        {
+          "dbid": "5",
+          "rows": 84036,
+          "calls": 138,
+          "userid": "16388",
+          "queryid": "-5618593397542410422",
+          "wal_bytes": 1515147,
+          "temp_blks_read": 0,
+          "shared_blks_hit": 1267068,
+          "total_exec_time": 934268.702853,
+          "shared_blks_read": 5760710,
+          "temp_blks_written": 0
+        },
+        {
+          "dbid": "5",
+          "rows": 364,
+          "calls": 364,
+          "userid": "16486",
+          "queryid": "1304884893573281302",
+          "wal_bytes": 6711085,
+          "temp_blks_read": 538290,
+          "shared_blks_hit": 4837580,
+          "total_exec_time": 237931.098651,
+          "shared_blks_read": 5356,
+          "temp_blks_written": 534134
+        },
+        {
+          "dbid": "5",
+          "rows": 7866,
+          "calls": 44,
+          "userid": "16388",
+          "queryid": "5279357640702285466",
+          "wal_bytes": 3281,
+          "temp_blks_read": 0,
+          "shared_blks_hit": 802400,
+          "total_exec_time": 620997.172652,
+          "shared_blks_read": 1437271,
+          "temp_blks_written": 0
+        }
+      ],
+      "observed_at": "2026-12-10T06:25:08.430437+00:00",
+      "index_builds": [],
+      "waiting_locks": 0,
+      "server_version": "17.6",
+      "statements_info": {
+        "dealloc": 0,
+        "stats_reset": "2026-11-23T08:59:35.154786+00:00"
+      },
+      "io_timing_enabled": "off",
+      "statement_tracking": "top"
+    },
+    "immediate_pre_apply": {
+      "wal": {
+        "wal_bytes": 2046441836,
+        "stats_reset": "2026-11-23T08:59:35.341497+00:00",
+        "wal_records": 2447629,
+        "wal_buffers_full": 7252610
+      },
+      "index": null,
+      "reader": {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definer": false,
+        "body_md5": "b1e47a6156c681beb001e3db7972d3dc",
+        "volatility": "s"
+      },
+      "tables": [
+        {
+          "relname": "approved_import_plans",
+          "idx_blks_hit": 3821293,
+          "heap_blks_hit": 5011625,
+          "idx_blks_read": 31662,
+          "heap_blks_read": 9824909,
+          "toast_blks_hit": 698304,
+          "toast_blks_read": 116159
+        },
+        {
+          "relname": "product_match_review_queue",
+          "idx_blks_hit": 579038,
+          "heap_blks_hit": 10212883,
+          "idx_blks_read": 3711,
+          "heap_blks_read": 27641,
+          "toast_blks_hit": 4055719,
+          "toast_blks_read": 7918
+        }
+      ],
+      "activity": {
+        "io_wait": 0,
+        "other_active": 0,
+        "old_transactions": 0
+      },
+      "database": {
+        "read_ms": 0,
+        "write_ms": 0,
+        "blocks_hit": 2520116235,
+        "temp_bytes": 6652895138,
+        "temp_files": 2196,
+        "blocks_read": 10273805,
+        "connections": 7,
+        "stats_reset": null
+      },
+      "block_size": 8192,
+      "statements": [
+        {
+          "dbid": "5",
+          "rows": 84036,
+          "calls": 138,
+          "userid": "16388",
+          "queryid": "-5618593397542410422",
+          "wal_bytes": 1515147,
+          "temp_blks_read": 0,
+          "shared_blks_hit": 1267068,
+          "total_exec_time": 934268.702853,
+          "shared_blks_read": 5760710,
+          "temp_blks_written": 0
+        },
+        {
+          "dbid": "5",
+          "rows": 365,
+          "calls": 365,
+          "userid": "16486",
+          "queryid": "1304884893573281302",
+          "wal_bytes": 6711085,
+          "temp_blks_read": 540117,
+          "shared_blks_hit": 4853418,
+          "total_exec_time": 238027.344028,
+          "shared_blks_read": 5356,
+          "temp_blks_written": 535949
+        },
+        {
+          "dbid": "5",
+          "rows": 7866,
+          "calls": 44,
+          "userid": "16388",
+          "queryid": "5279357640702285466",
+          "wal_bytes": 3281,
+          "temp_blks_read": 0,
+          "shared_blks_hit": 802400,
+          "total_exec_time": 620997.172652,
+          "shared_blks_read": 1437271,
+          "temp_blks_written": 0
+        }
+      ],
+      "observed_at": "2026-12-10T06:34:49.848801+00:00",
+      "index_builds": [],
+      "waiting_locks": 0,
+      "server_version": "17.6",
+      "statements_info": {
+        "dealloc": 0,
+        "stats_reset": "2026-11-23T08:59:35.154786+00:00"
+      },
+      "io_timing_enabled": "off",
+      "statement_tracking": "top"
+    }
+  },
+  "apply": {
+    "started": "2026-12-10T06:34:54.275Z",
+    "completed": "2026-12-10T06:34:55.328Z",
+    "exit_code": 0,
+    "error": null,
+    "result": {
+      "result": "PASS",
+      "mode": "apply",
+      "environment": "PRODUCTION",
+      "project_ref": "aftboxmrdgyhizicfsfu",
+      "pending": [
+        "20261210055351_narrow_automation_review_queue_page"
+      ],
+      "confirmation": "a3c024e6dc63c1a8",
+      "catalogue_counts_before": {
+        "products": "1540",
+        "product_variants": "4518",
+        "retailer_products": "5556",
+        "offers": "5556",
+        "price_history": "73953"
+      },
+      "catalogue_counts_expected": {
+        "products": "1540",
+        "product_variants": "4518",
+        "retailer_products": "5556",
+        "offers": "5556",
+        "price_history": "73953"
+      },
+      "catalogue_counts_after": {
+        "products": "1540",
+        "product_variants": "4518",
+        "retailer_products": "5556",
+        "offers": "5556",
+        "price_history": "73953"
+      },
+      "schema_checks": {
+        "queue_exists": true,
+        "duplicate_decision_exists": true,
+        "anon_cannot_read_queue": true,
+        "authenticated_cannot_read_queue": true
+      },
+      "committed": true,
+      "committed_state": {
+        "ledger_count": 277,
+        "ledger_fingerprint": "ac295e625ac231f733273f45301c91821bbe62a9288ef5a7a1678d065d9fe815",
+        "applied": [
+          "20261210055351_narrow_automation_review_queue_page"
+        ],
+        "catalogue_counts": {
+          "products": "1540",
+          "product_variants": "4518",
+          "retailer_products": "5556",
+          "offers": "5556",
+          "price_history": "73953"
+        }
+      },
+      "closeout_status": "CLOSEOUT_REQUIRED",
+      "closeout_evidence_path": "tmp/selected-migrations/production-ac295e625ac231f733273f45301c91821bbe62a9288ef5a7a1678d065d9fe815-repository-closeout.json",
+      "post_ledger_count": 277,
+      "post_ledger_fingerprint": "ac295e625ac231f733273f45301c91821bbe62a9288ef5a7a1678d065d9fe815",
+      "consumed_pending_count": 1
+    }
+  },
+  "independent_postflight": {
+    "reader": {
+      "acl": [
+        "postgres=X/postgres",
+        "service_role=X/postgres"
+      ],
+      "oid": "425638",
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public, pg_temp"
+      ],
+      "definer": false,
+      "body_md5": "3398622942dd3149a49ae076d1e8d9fa",
+      "language": "plpgsql",
+      "volatility": "s",
+      "anon_execute": false,
+      "service_role_execute": true,
+      "authenticated_execute": false
+    },
+    "migration": {
+      "name": "narrow_automation_review_queue_page",
+      "version": "20261210055351",
+      "sha256_lf": "a62d8bcc2d310602108f3efe791fac9a8b9d7a2617d5c86b231226c745c0cd64",
+      "statements_count": 1
+    },
+    "observed_at": "2026-12-10T06:35:25.714312+00:00",
+    "index_exists": false,
+    "ledger_count": 277,
+    "postmaster_started": "2026-12-10T06:16:29.571946+00:00"
+  },
+  "behaviour": {
+    "pre": {
+      "phase": "pre",
+      "captured_at": "2026-12-10T06:30:38.475Z",
+      "identity": {
+        "current_user": "postgres",
+        "started": "2026-12-10T06:16:29.571Z",
+        "read_only": "on"
+      },
+      "application_loader": "PASS",
+      "catalog_health_loader": "PASS",
+      "revision_drift": "PASS",
+      "pages": {
+        "current": {
+          "page": 1,
+          "total": 1921,
+          "total_pages": 193,
+          "rows": 10,
+          "revision": "8fe568f8ef4574623323621fb2650a6b",
+          "stable_sha256": "9656a6c0a62e0c34127ffaeacb4ac9b763561d6b696fd9accd402e40471ba860"
+        },
+        "next": {
+          "page": 2,
+          "total": 1921,
+          "total_pages": 193,
+          "rows": 10,
+          "revision": "8fe568f8ef4574623323621fb2650a6b",
+          "stable_sha256": "f98d4d09d514a626ce2efc019730e460dc738ee6bd9ce31e09d8cd0da22fff23"
+        },
+        "history": {
+          "page": 1,
+          "total": 15783,
+          "total_pages": 1579,
+          "rows": 10,
+          "revision": "34c9ba0fa5256a6db9c5f2fd019684fc",
+          "stable_sha256": "0f97d20b3f72a7771205bdbe48d7d7502d75878b875b4aa37fe7b0e36d144a31"
+        }
+      },
+      "parity": null
+    },
+    "post": {
+      "phase": "post",
+      "captured_at": "2026-12-10T06:35:29.080Z",
+      "identity": {
+        "current_user": "postgres",
+        "started": "2026-12-10T06:16:29.571Z",
+        "read_only": "on"
+      },
+      "application_loader": "PASS",
+      "catalog_health_loader": "PASS",
+      "revision_drift": "PASS",
+      "pages": {
+        "current": {
+          "page": 1,
+          "total": 1921,
+          "total_pages": 193,
+          "rows": 10,
+          "revision": "8fe568f8ef4574623323621fb2650a6b",
+          "stable_sha256": "9656a6c0a62e0c34127ffaeacb4ac9b763561d6b696fd9accd402e40471ba860"
+        },
+        "next": {
+          "page": 2,
+          "total": 1921,
+          "total_pages": 193,
+          "rows": 10,
+          "revision": "8fe568f8ef4574623323621fb2650a6b",
+          "stable_sha256": "f98d4d09d514a626ce2efc019730e460dc738ee6bd9ce31e09d8cd0da22fff23"
+        },
+        "history": {
+          "page": 1,
+          "total": 15783,
+          "total_pages": 1579,
+          "rows": 10,
+          "revision": "34c9ba0fa5256a6db9c5f2fd019684fc",
+          "stable_sha256": "0f97d20b3f72a7771205bdbe48d7d7502d75878b875b4aa37fe7b0e36d144a31"
+        }
+      },
+      "parity": {
+        "current": {
+          "revision_equal": true,
+          "full_json_equal": true
+        },
+        "next": {
+          "revision_equal": true,
+          "full_json_equal": true
+        },
+        "history": {
+          "revision_equal": true,
+          "full_json_equal": true
+        },
+        "drift": {
+          "revision_equal": true,
+          "full_json_equal": true
+        },
+        "catalog_health_equal": true
+      }
+    },
+    "page_sets_disjoint": true,
+    "api_pre": {
+      "phase": "api-pre",
+      "captured_at": "2026-12-10T06:33:45.191Z",
+      "data_api_status": 200,
+      "application_page_contract": "PASS",
+      "catalog_health_contract": "PASS",
+      "rows": 10,
+      "total": 1921,
+      "revision": "8fe568f8ef4574623323621fb2650a6b",
+      "stable_sha256": "9656a6c0a62e0c34127ffaeacb4ac9b763561d6b696fd9accd402e40471ba860",
+      "authenticated_admin_ssr": "NOT_TESTED: no local admin session credential; unchanged route guard tested below",
+      "http": [
+        {
+          "url": "https://www.supplementscout.co.uk/",
+          "status": 200,
+          "location": null
+        },
+        {
+          "url": "https://www.supplementscout.co.uk/product/38",
+          "status": 200,
+          "location": null
+        },
+        {
+          "url": "https://www.supplementscout.co.uk/admin/automation-review",
+          "status": 307,
+          "location": "/admin/login"
+        }
+      ]
+    },
+    "api_post": {
+      "phase": "api-post",
+      "captured_at": "2026-12-10T06:35:34.046Z",
+      "data_api_status": 200,
+      "application_page_contract": "PASS",
+      "catalog_health_contract": "PASS",
+      "rows": 10,
+      "total": 1921,
+      "revision": "8fe568f8ef4574623323621fb2650a6b",
+      "stable_sha256": "9656a6c0a62e0c34127ffaeacb4ac9b763561d6b696fd9accd402e40471ba860",
+      "authenticated_admin_ssr": "NOT_TESTED: no local admin session credential; unchanged route guard tested below",
+      "http": [
+        {
+          "url": "https://www.supplementscout.co.uk/",
+          "status": 200,
+          "location": null
+        },
+        {
+          "url": "https://www.supplementscout.co.uk/product/38",
+          "status": 200,
+          "location": null
+        },
+        {
+          "url": "https://www.supplementscout.co.uk/admin/automation-review",
+          "status": 307,
+          "location": "/admin/login"
+        }
+      ]
+    },
+    "all_stable_json_equal": true,
+    "as_of_excluded_from_equality": true,
+    "private_rows_published": false
+  },
+  "monitoring": {
+    "release_T0_completion_utc": "2026-12-10T06:34:55.328Z",
+    "commit_known_within": {
+      "start": "2026-12-10T06:34:54.275Z",
+      "end": "2026-12-10T06:34:55.328Z"
+    },
+    "counter_baseline_utc": "2026-12-10T06:38:28.74801+00:00",
+    "compare_24h_utc": "2026-12-11T06:38:28.748Z",
+    "compare_72h_utc": "2026-12-13T06:38:28.748Z",
+    "snapshot": {
+      "wal": {
+        "wal_bytes": 2046492859,
+        "stats_reset": "2026-11-23T08:59:35.341497+00:00",
+        "wal_records": 2447678,
+        "wal_buffers_full": 7253669
+      },
+      "index": null,
+      "reader": {
+        "acl": [
+          "postgres=X/postgres",
+          "service_role=X/postgres"
+        ],
+        "owner": "postgres",
+        "config": [
+          "search_path=pg_catalog, public, pg_temp"
+        ],
+        "definer": false,
+        "body_md5": "3398622942dd3149a49ae076d1e8d9fa",
+        "volatility": "s"
+      },
+      "tables": [
+        {
+          "relname": "approved_import_plans",
+          "idx_blks_hit": 3821293,
+          "heap_blks_hit": 5011625,
+          "idx_blks_read": 31662,
+          "heap_blks_read": 9824909,
+          "toast_blks_hit": 698304,
+          "toast_blks_read": 116159
+        },
+        {
+          "relname": "product_match_review_queue",
+          "idx_blks_hit": 579337,
+          "heap_blks_hit": 10222781,
+          "idx_blks_read": 3714,
+          "heap_blks_read": 27642,
+          "toast_blks_hit": 4098747,
+          "toast_blks_read": 7918
+        }
+      ],
+      "activity": {
+        "io_wait": 0,
+        "other_active": 0,
+        "old_transactions": 0
+      },
+      "database": {
+        "read_ms": 0,
+        "write_ms": 0,
+        "blocks_hit": 2523376142,
+        "temp_bytes": 6715770624,
+        "temp_files": 2201,
+        "blocks_read": 10274113,
+        "connections": 7,
+        "stats_reset": null
+      },
+      "block_size": 8192,
+      "statements": [
+        {
+          "dbid": "5",
+          "rows": 84036,
+          "calls": 138,
+          "userid": "16388",
+          "queryid": "-5618593397542410422",
+          "wal_bytes": 1515147,
+          "temp_blks_read": 0,
+          "shared_blks_hit": 1267068,
+          "total_exec_time": 934268.702853,
+          "shared_blks_read": 5760710,
+          "temp_blks_written": 0
+        },
+        {
+          "dbid": "5",
+          "rows": 366,
+          "calls": 366,
+          "userid": "16486",
+          "queryid": "1304884893573281302",
+          "wal_bytes": 6711085,
+          "temp_blks_read": 540117,
+          "shared_blks_hit": 4871337,
+          "total_exec_time": 238104.072325,
+          "shared_blks_read": 5356,
+          "temp_blks_written": 535949
+        },
+        {
+          "dbid": "5",
+          "rows": 7866,
+          "calls": 44,
+          "userid": "16388",
+          "queryid": "5279357640702285466",
+          "wal_bytes": 3281,
+          "temp_blks_read": 0,
+          "shared_blks_hit": 802400,
+          "total_exec_time": 620997.172652,
+          "shared_blks_read": 1437271,
+          "temp_blks_written": 0
+        }
+      ],
+      "observed_at": "2026-12-10T06:38:28.74801+00:00",
+      "index_builds": [],
+      "waiting_locks": 0,
+      "server_version": "17.6",
+      "statements_info": {
+        "dealloc": 0,
+        "stats_reset": "2026-11-23T08:59:35.154786+00:00"
+      },
+      "io_timing_enabled": "off",
+      "statement_tracking": "top"
+    },
+    "normalization": "delta counters per (dbid,userid,queryid), divided by delta calls; workload and both interventions recorded",
+    "stats_reset": false,
+    "causal_claim": "NONE: no representative Micro-only 24h baseline, cache recovery and operator probes confound initial timings",
+    "current_dashboard_io_balance": "UNAVAILABLE; owner initial observation46% is not current",
+    "new_schedule_created": false
+  },
+  "verification": {
+    "approved_head_ci": {
+      "quality_gate_run": 48487528419,
+      "guardian_run": 48487528360,
+      "baseline_run": 48487528391,
+      "gitguardian": "SUCCESS",
+      "all_required": "PASS"
+    },
+    "fresh_local_rehearsal": {
+      "postgres": "17.6",
+      "cases": 3,
+      "status": "PASS",
+      "artifact": {
+        "path": "tmp/disk-io-release/owner-authorized-local-rehearsal.log",
+        "sha256_raw": "054e9fc5c743fcef5ab6db7196caa8dd928d46cff0b818a52e9d57319d9bfce3"
+      }
+    },
+    "receipt_selector_unit": {
+      "cases": 99,
+      "status": "PASS",
+      "artifact": {
+        "path": "tmp/disk-io-release/receipt-closeout-tests.log",
+        "sha256_raw": "2f8ea48d65533fbd84d3e6c8fb3e3e99a09f54db6c15ea73e4231ad567c1c1a9"
+      }
+    },
+    "production_selector_after_closeout": "PASS:277/ac295e62 pending0; staging unchanged120/pending3",
+    "closeout_gates": "Receipt-derived binding validated locally99/99; final matching-code required checks and normal merge are recorded by PR617."
+  },
+  "limitations": {
+    "authenticated_admin_ssr": "NOT TESTED: no local session credential; real Data API, production-response application/health loaders and unchanged unauthenticated307/login guard verified",
+    "dashboard_metrics": "current Disk I/O Balance, occupancy, IOPS/throughput unavailable through SQL connector; initial owner observations recorded separately",
+    "performance": "24h/72h workload comparison pending; no production benchmark or claimed percentage"
+  },
+  "safety": {
+    "business_data_writes": 0,
+    "migrations_applied": 1,
+    "migration_history_rows_added": 1,
+    "proposed_index_exists": false,
+    "index_status": "BLOCKED - not authorized",
+    "index_commit_released": false,
+    "agent_compute_changes": 0,
+    "spend_cap_changes": 0,
+    "retailer_workflow_dispatches": 0,
+    "retailer_schedule_changes": 0,
+    "additional_infrastructure_cost": 0
+  },
+  "receipt": "docs/retailer-automation/evidence/REVIEW-QUEUE-RPC-PRODUCTION-277-CLOSEOUT-2026-12-10.json"
+}

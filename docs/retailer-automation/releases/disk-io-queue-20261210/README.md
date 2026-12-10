@@ -1,5 +1,29 @@
 # Wydanie RPC Review Queue — przygotowanie, 10 grudnia 2026
 
+**10 grudnia 2026 — RPC produkcyjnie LIVE VERIFIED, receipt-bound closeout w PR617.**
+Właściciel zatwierdził dokładny `6f441b92`. Istniejący applicator zastosował tylko
+`20261210055351` między 06:34:54.275 a 06:34:55.328 UTC. Niezależny READ ONLY
+potwierdził ledger277, dokładny SHA i nowy MD5, ten sam OID425638 i niezmienione
+ACL/owner/invoker/search_path. Bieżąca strona, druga strona, historia, drift oraz
+Catalog Health mają identyczny pełny JSON poza as_of. Rzeczywisty Data API200
+i loadery aplikacji przechodzą; publiczne strony200 i ochrona admina307/login
+pozostają poprawne. Render zalogowanego panelu nie był testowany — brak lokalnej
+sesji; nie zmieniono autoryzacji. Liczniki pięciu tabel katalogowych są niezmienne.
+Źródło i końcowe CI/merge: [PR617](https://github.com/SupplementScout/supplementscout/pull/617).
+Dowody: [release/readback/baseline](production-release-2026-12-10.json) oraz
+[oryginalny receipt applicatora](../../evidence/REVIEW-QUEUE-RPC-PRODUCTION-277-CLOSEOUT-2026-12-10.json).
+
+Właściciel niezależnie zmienił Nano→Micro o 06:16:29 UTC; restart potwierdzono
+06:16:29.571946. Właściciel zgłaszał 46% I/O Balance i 32% zajętości dysku
+w pierwszym odczycie. Aktualnych wartości Dashboard nie uzyskano przez SQL.
+Nie resetowano statystyk. Baseline liczników po Micro i przed RPC: 06:25:08,
+kontrola bezpośrednio przed apply: 06:34:49.848801. Baseline monitoringu po RPC:
+**10 grudnia 06:38:28.748010 UTC**; porównania **11 i 13 grudnia o tej godzinie**,
+per wywołanie i workload. Krótkie okno Micro-only i odczyty operatora nie pozwalają
+przypisać całej przyszłej poprawy RPC. Nie tworzono harmonogramu monitoringu.
+Indeks nadal BLOCKED, nie istnieje w produkcji; commit699be97a nie jest częścią PR.
+Poniższy pakiet przygotowania pozostaje historycznym, niezmiennym opisem zgody.
+
 **READY FOR OWNER APPROVAL.** Zgoda dotyczy wyłącznie
 przygotowania; nie wykonano apply, push, PR, merge ani deploymentu.
 Istniejący `vercel.json` blokuje automatyczne deploymenty obu nowych gałęzi

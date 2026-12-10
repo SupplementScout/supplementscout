@@ -87,14 +87,18 @@ function explainSummary(exec, statement, role = "service_role") {
     temp_written: result.Plan["Temp Written Blocks"], plan: result.Plan };
 }
 
-test("queue release preserves the verified body and has one production-only pending migration",()=>{
+test("queue release preserves the verified body and its receipt-bound production closeout",()=>{
   const {unwrapTransaction}=require('./apply-selected-migrations');
   const {PENDING_MIGRATIONS,migrationBinding,sha256File}=require('./lib/environment-migrations');
   const migration=fs.readFileSync(path.join(ROOT,'supabase/migrations/20261210055351_narrow_automation_review_queue_page.sql'),'utf8').replaceAll('\r\n','\n');
   assert.equal(migration.slice(migration.indexOf('create or replace function'),migration.indexOf('end $$;')+7),narrow.slice(narrow.indexOf('create or replace function'),narrow.indexOf('end $$;')+7));
   assert.doesNotThrow(()=>unwrapTransaction(migration,'queue.sql'));
-  assert.deepEqual(PENDING_MIGRATIONS.PRODUCTION.map(x=>x.filename),['20261210055351_narrow_automation_review_queue_page.sql']);
-  assert.equal(PENDING_MIGRATIONS.PRODUCTION[0].sha256,sha256File(path.join(ROOT,'supabase/migrations/20261210055351_narrow_automation_review_queue_page.sql')));
+  const receipt=JSON.parse(fs.readFileSync(path.join(ROOT,'docs/retailer-automation/evidence/REVIEW-QUEUE-RPC-PRODUCTION-277-CLOSEOUT-2026-12-10.json'),'utf8'));
+  assert.deepEqual(PENDING_MIGRATIONS.PRODUCTION,[]);
+  assert.deepEqual(receipt.consumed_pending.ordered_filenames,['20261210055351_narrow_automation_review_queue_page.sql']);
+  assert.equal(receipt.consumed_pending.ordered_sha256[0],sha256File(path.join(ROOT,'supabase/migrations/20261210055351_narrow_automation_review_queue_page.sql')));
+  assert.ok(migrationBinding('PRODUCTION').versions.includes('20261210055351_narrow_automation_review_queue_page'));
+  assert.equal(require('./lib/environment-migrations').derivePostApplyMigrationBinding('PRODUCTION').status,'ALREADY_CLOSED');
   assert.ok(!migrationBinding('STAGING').versions.includes('20261210055351_narrow_automation_review_queue_page'));
   assert.doesNotMatch(migration,/\b(?:grant|revoke|create index|insert into|update public|delete from)\b/i);
 });
