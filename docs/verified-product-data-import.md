@@ -69,6 +69,7 @@ Allowed `product_format` values:
 - `powder`
 - `capsule`
 - `tablet`
+- `softgel`
 - `gummy`
 - `liquid`
 - `food`

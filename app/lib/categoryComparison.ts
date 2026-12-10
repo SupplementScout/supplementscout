@@ -126,10 +126,7 @@ export type CategoryComparisonRow = {
   pricePerKg: number | null;
   pricePerLitre: number | null;
   pricePerServing: number | null;
-  pricePerUnit: {
-    price: number;
-    unitType: "capsule" | "tablet";
-  } | null;
+  pricePerUnit: ReturnType<typeof getVerifiedPricePerUnit>;
   costPer25gProtein: number | null;
   costPer5gCreatine: number | null;
 };

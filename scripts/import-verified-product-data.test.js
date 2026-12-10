@@ -244,6 +244,13 @@ test("invalid product_format is rejected", () => {
   assert.throws(() => parseUpdates({ product_format: "jar" }, 2), /unknown value/);
 });
 
+test("softgels retain their exact physical unit in the existing verified importer", () => {
+  const { results } = analyze("id,unit_count,unit_type,serving_count_verified,unit_pricing_verified\n337,90,softgel,90,true\n", [product()]);
+  assert.equal(results[0].valid, true);
+  assert.equal(results[0].updates.unit_type, "softgel");
+  assert.equal(results[0].updates.unit_count, 90);
+});
+
 test("invalid unit_type is rejected", () => {
   assert.throws(() => parseUpdates({ unit_type: "bottle" }, 2), /unknown value/);
 });

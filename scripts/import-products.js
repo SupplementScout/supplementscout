@@ -2740,7 +2740,7 @@ async function findProductById(productId) {
   const supabase = getSupabase();
   const { data, error } = await supabase
     .from("products")
-    .select("id, name, brand, category, gtin, slug, is_active, merged_into_product_id, product_format")
+    .select("id, name, brand, category, gtin, slug, is_active, merged_into_product_id, product_format, unit_count, unit_type, serving_count_verified, unit_pricing_verified")
     .eq("id", productId)
     .maybeSingle();
 
@@ -3602,12 +3602,28 @@ function collectCanonicalVariantEvidence(row, contractOptions = {}) {
       supplied: true,
     };
   }
+  let physicalCount = null;
+  if (String(contractOptions.contractVersion) === "4" &&
+      (row.unit_count != null && String(row.unit_count).trim() || row.unit_type != null && String(row.unit_type).trim())) {
+    physicalCount = parseCount(`${String(row.unit_count ?? "").trim()} ${String(row.unit_type ?? "").trim()}`);
+    if (!physicalCount || physicalCount.count_unit === "servings" ||
+        !/^[1-9][0-9]*$/.test(physicalCount.count_value) ||
+        !Number.isSafeInteger(Number(physicalCount.count_value))) {
+      throw new Error("invalid physical unit count evidence");
+    }
+  }
+  const nativeSizeOptions = externalOptionValues(options, ["size"]);
+  const physicalSizeOptions = physicalCount ? nativeSizeOptions.filter(value => {
+    const sourceCount = parseCount(value, { canonicalDisplay: true });
+    return sourceCount && sourceCount.count_unit !== "servings";
+  }) : [];
+  const structuralSizeOptions = nativeSizeOptions.filter(value => !physicalSizeOptions.includes(value));
   const csvSize = row.size && row.size_unit && !parseExplicitSize(row.size)
     ? `${row.size} ${row.size_unit}`
     : row.size;
   const explicitSizeValues = [
     csvSize,
-    ...externalOptionValues(options, ["size"]),
+    ...structuralSizeOptions,
   ].filter((value) => String(value ?? "").trim());
   for (const value of explicitSizeValues) {
     if (!parseExplicitSize(value)) {
@@ -3639,7 +3655,7 @@ function collectCanonicalVariantEvidence(row, contractOptions = {}) {
     [
       csvSize,
       ...variantText,
-      ...externalOptionValues(options, ["size"]),
+      ...structuralSizeOptions,
     ],
     parseSize,
     sizeKey
@@ -3672,23 +3688,15 @@ function collectCanonicalVariantEvidence(row, contractOptions = {}) {
     throw new Error("reviewed format evidence mismatch");
   }
   const conflicts = [];
-  let physicalCount = null;
-  if (String(contractOptions.contractVersion) === "4" &&
-      (row.unit_count != null && String(row.unit_count).trim() || row.unit_type != null && String(row.unit_type).trim())) {
-    physicalCount = parseCount(`${String(row.unit_count ?? "").trim()} ${String(row.unit_type ?? "").trim()}`);
-    if (!physicalCount || physicalCount.count_unit === "servings" ||
-        !/^[1-9][0-9]*$/.test(physicalCount.count_value) ||
-        !Number.isSafeInteger(Number(physicalCount.count_value))) {
-      throw new Error("invalid physical unit count evidence");
-    }
+  if (physicalCount) {
     if (variantText.some(value => /\b(?:[0-9]+\s*[x×]|packs?\b)/i.test(String(value)))) {
       throw new Error("ambiguous physical unit count: compound pack evidence");
     }
     const sourceCounts = [
-      ...variantText.map(value => parseCount(value, { canonicalDisplay: true })),
+      ...[...variantText, ...physicalSizeOptions].map(value => parseCount(value, { canonicalDisplay: true })),
       ...externalOptionValues(options, ["unit_count", "physical_unit_count"])
         .map(value => parseCount(`${value} ${row.unit_type}`)),
-    ].filter(Boolean);
+    ].filter(count => count && count.count_unit !== "servings");
     if (sourceCounts.some(count => count.count_value !== physicalCount.count_value || count.count_unit !== physicalCount.count_unit)) {
       conflicts.push("physical unit count");
     }
@@ -3739,6 +3747,15 @@ async function resolveCanonicalProductVariant(
   }
 
   const activeVariants = data || [];
+  const product = options.product;
+  const exactV4Target = String(options.contractVersion) === "4" && optionalIdentifier(row.product_variant_id);
+  const hasVerifiedProductCount = exactV4Target && product?.unit_pricing_verified === true &&
+    evidence.unitCount != null && String(product.unit_count) === evidence.unitCount &&
+    parseCount(product.unit_count + " " + product.unit_type)?.count_unit === evidence.unitType;
+  // The protected V4 validator checks sibling packs and attached bindings again at apply.
+  const matchesProductCount = variant => hasVerifiedProductCount && String(variant.id) === exactV4Target &&
+    !variant.is_default && variant.size_unit === "servings" && Number(variant.pack_count) === 1 &&
+    Number(variant.size_value) > 0 && Number(variant.size_value) === Number(product.serving_count_verified);
 
   if (activeVariants.length === 0) {
     throw new Error("missing canonical product_variant");
@@ -3856,7 +3873,7 @@ async function resolveCanonicalProductVariant(
     const mappedFormat = parseProductFormat(mappedVariant.product_format);
     const mappingConflicts =
       !mappedFlavourMatches ||
-      (evidence.unitCount != null &&
+      (evidence.unitCount != null && !matchesProductCount(mappedVariant) &&
         !reviewedCountIdentity(mappedVariant.display_name, evidence.unitCount, evidence.unitType, String(options.contractVersion) === "4") &&
         !reviewedCountIdentity(mappedVariant.variant_key, evidence.unitCount, evidence.unitType, String(options.contractVersion) === "4")) ||
       (evidence.size && sizeKey(evidence.size) !== sizeKey(mappedSize)) ||
@@ -3917,7 +3934,7 @@ async function resolveCanonicalProductVariant(
       const evidenceMatches =
         flavourMatches &&
         (!evidence.size || sizeKey(evidence.size) === sizeKey(variantSize)) &&
-        (evidence.unitCount == null ||
+        (evidence.unitCount == null || matchesProductCount(variant) ||
           reviewedCountIdentity(variant.display_name, evidence.unitCount, evidence.unitType, String(options.contractVersion) === "4") ||
           reviewedCountIdentity(variant.variant_key, evidence.unitCount, evidence.unitType, String(options.contractVersion) === "4")) &&
         (evidence.packCount === null ||
@@ -5958,7 +5975,7 @@ async function resolveManualImportPlan(row, rowNumber, options = {}) {
       `Row ${rowNumber}: manual import requires an existing canonical product; use approved safe-create or create the product manually`
     );
   }
-  const productVariant = await resolveCanonicalProductVariant(row, product.id, mapping, options);
+  const productVariant = await resolveCanonicalProductVariant(row, product.id, mapping, { ...options, product });
   if (
     !mapping &&
     retailer &&
