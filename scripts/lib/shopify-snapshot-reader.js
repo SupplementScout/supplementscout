@@ -1,3 +1,4 @@
+const { cataloguePolicyDecision } = require("./feed-variant-guards");
 const { canonical, sha256 } = require("./stable-json-hash");
 
 class ShopifySourceError extends Error {
@@ -160,14 +161,35 @@ function normalizeMarketCountry(marketCountry) {
   return value;
 }
 
+function shopifyCataloguePolicy(product) {
+  return cataloguePolicyDecision({
+    product_name: product.title,
+    raw_category: product.product_type,
+    description: product.body_html,
+  });
+}
+
+function strongestShopifyPolicy(parent, variant) {
+  if (parent?.state === "EXCLUDE") return parent;
+  const own = cataloguePolicyDecision({ evidence_name: variant.title });
+  return own?.state === "EXCLUDE" ? own : parent || own;
+}
+
 function projectShopifyVariants(snapshot, { shippingCost = null } = {}) {
   const rows = [];
-  for (const product of snapshot.products || []) for (const variant of product.variants || []) rows.push({
-    external_product_id: String(product.id), external_variant_id: String(variant.id), product_handle: String(product.handle || ""),
-    external_sku: variant.sku == null || String(variant.sku).trim() === "" ? null : String(variant.sku),
-    price: String(variant.price), shipping_cost: shippingCost, in_stock: Boolean(variant.available),
-    source_updated_at: product.updated_at || null,
-  });
+  for (const product of snapshot.products || []) {
+    const policy = shopifyCataloguePolicy(product);
+    for (const variant of product.variants || []) {
+      const decision = strongestShopifyPolicy(policy, variant);
+      rows.push({
+        external_product_id: String(product.id), external_variant_id: String(variant.id), product_handle: String(product.handle || ""),
+        external_sku: variant.sku == null || String(variant.sku).trim() === "" ? null : String(variant.sku),
+        price: String(variant.price), shipping_cost: shippingCost, in_stock: Boolean(variant.available),
+        source_updated_at: product.updated_at || null,
+        ...(decision ? { catalogue_policy_code: decision.code } : {}),
+      });
+    }
+  }
   return rows;
 }
 
@@ -178,6 +200,7 @@ function projectShopifyCanonicalRecords(snapshot, { classifyPolicy = () => null 
   const rows = [];
   for (const product of snapshot.products) {
     const variants = Array.isArray(product.variants) ? product.variants : [];
+    const policy = shopifyCataloguePolicy(product);
     const optionNames = new Map((product.options || []).map((option) => [Number(option.position), String(option.name || `Option ${option.position}`)]));
     for (const variant of variants) {
       const externalOptions = {};
@@ -202,8 +225,9 @@ function projectShopifyCanonicalRecords(snapshot, { classifyPolicy = () => null 
         in_stock: Boolean(variant.available),
         variant_url: origin && product.handle ? new URL(`/products/${encodeURIComponent(product.handle)}?variant=${encodeURIComponent(variant.id)}`, origin).href : null,
       };
-      const policyCode = classifyPolicy(record, product, variant);
-      rows.push({ ...record, policy_state: policyCode ? "EXCLUDED" : "ELIGIBLE", policy_code: policyCode || null });
+      const decision = strongestShopifyPolicy(policy, variant);
+      const policyCode = decision?.code || classifyPolicy(record, product, variant) || null;
+      rows.push({ ...record, policy_state: decision?.state === "DEFER" ? "DEFERRED" : policyCode ? "EXCLUDED" : "ELIGIBLE", policy_code: policyCode });
     }
   }
   return rows;

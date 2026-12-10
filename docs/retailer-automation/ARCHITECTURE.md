@@ -293,3 +293,15 @@ pack section 9.
    manual verification, tests, controlled cutover, postflight, observation,
    rollback and proof of no unique active consumer. It authorizes no removal.
    GYM HIGH and Predators Gear remain deferred.
+
+## Permanent owner catalogue policy
+
+Owner decision recorded 10 December 2026. SupplementScout covers nutritional supplements, sports nutrition and appropriate health supplements. Verified SARMs, research or pharmacological peptides, anabolic steroids, prohormones, ibutamoren, Cardarine, comparable pharmacological performance-enhancing compounds, research chemicals and pharmaceutical substances marketed as supplements are permanent exclusions. This is a catalogue decision. Legal and anti-doping classifications may differ by substance and jurisdiction.
+
+Verify the product identity or the active-ingredient evidence. Merchant category, brand wording and prior identity approval do not confer eligibility. Corroborated nutritional collagen peptides, hydrolysed food proteins, food-derived peptide ingredients and ordinary amino acids are eligible for normal identity and publication checks. Ambiguous peptide identity and unverified evidence of an excluded ingredient remain blocked. Explicit negatives, care instructions and comparisons are evaluated as context. Melatonin, named owner deferrals and expiry rules retain their existing boundaries.
+
+The shared decision lives in [feed-variant-guards.js](../../scripts/lib/feed-variant-guards.js). Shopify and WooCommerce projections and the common import planner use the decision. The reviewed package loaders, approval and apply checks, shared refresh scope and plan construction, and Review Queue decision and execution controls re-evaluate current rules without silently shrinking sealed scope. A blocked profile requires exact scope reconciliation and renewed approval for any replacement. The new checks consume evidence already held by those paths. Review Queue resolves the two canonical bindings within its existing bounded read.
+
+The database keeps its established identity, approval, expiry, terminal withdrawal and role guards. The application policy evaluates names and available supplier evidence before invoking them. Privileged database calls do not themselves acquire or classify missing supplier evidence. They remain restricted to the existing guarded contracts. A historic sealed plan or a historic ingredient panel cannot substitute for current lot evidence.
+
+Use the existing owner withdrawal lifecycle and approved-scope reconciliation for confirmed live violations. Keep mappings, offers and price history as audit records. Separate owner approval binds the exact visibility and refresh-scope transition. For reporting, record raw source coverage, validated permanent exclusions, and eligible coverage separately. Keep unresolved identities and commercially deprioritised products in the eligible-coverage denominator.

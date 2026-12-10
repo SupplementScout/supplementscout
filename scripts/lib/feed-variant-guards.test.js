@@ -639,3 +639,94 @@ test("variant row identity is retailer-scoped and uses external_variant_id", () 
   assert.match(fruitBurst, /external-variant\|discount supplements\|/);
   assert.match(fruitBurst, /\|variant-fruit-burst$/);
 });
+
+
+test("permanent catalogue rules distinguish active ingredients from food hydrolysates and incidental claims", () => {
+  const cases = [
+    [{ product_name: "RAD-140", category: "Protein Powder" }, "EXCLUDE_SARM"],
+    [{ product_name: "BPC\u2011157" }, "EXCLUDE_PEPTIDE"],
+    [{ product_name: "Capsules", description: "Check your doctor if taking prescription medication." }, null],
+    [{ product_name: "CNP Pro Peptide", description: "Peptide-bonded glutamine and micellar casein." }, null],
+    [{ product_name: "Research Peptide BPC\u2011157" }, "EXCLUDE_PEPTIDE"],
+    [{ product_name: "Semaglutide" }, "EXCLUDE_PEPTIDE"],
+    [{ product_name: "Trenbolone" }, "EXCLUDE_ANABOLIC_STEROID"],
+    [{ product_name: "4-Andro Prohormone" }, "EXCLUDE_PROHORMONE"],
+    [{ product_name: "MK-677", merchant_category: "Sports Nutrition" }, "EXCLUDE_PHARMACOLOGICAL"],
+    [{ product_name: "Cardarine" }, "EXCLUDE_PHARMACOLOGICAL"],
+    [{ product_name: "Research Chemicals" }, "EXCLUDE_RESEARCH_CHEMICAL"],
+    [{ product_name: "Whey Protein", ingredients: ["Whey protein", "BPC-157"] }, "EXCLUDE_PEPTIDE"],
+    [{ product_name: "Collagen Peptides", description: "<b>Ingredients:</b> collagen, ostarine." }, "EXCLUDE_SARM"],
+    [{ product_name: "Post-workout powder", description: "Unverified label may contain Cardarine." }, "DEFER_INGREDIENT_REVIEW"],
+    [{ product_name: "Creatine + Peptide" }, "DEFER_PEPTIDE_REVIEW"],
+    [{ product_name: "Creatine + Peptide", category: "Protein Powder" }, "DEFER_PEPTIDE_REVIEW"],
+    [{ product_name: "Collagen Peptides", ingredients: ["Hydrolysed bovine collagen"] }, null],
+    [{ product_name: "Whey Protein Hydrolysate", ingredients: ["Hydrolysed whey protein"] }, null],
+    [{ product_name: "Creatine + Peptide", ingredients: ["Creatine", "Fava-bean protein hydrolysate"] }, null],
+    [{ product_name: "CNP Pro Peptide", ingredients: ["Whey protein", "peptide-bonded amino acids"] }, null],
+    [{ product_name: "Dextrose", description: "This product does not contain BPC-157. Alternative to research peptides." }, null],
+    [{ product_name: "Cardarine-free recovery powder", description: "This product contains no added cardarine." }, null],
+    [{ product_name: "Melatonin 1mg" }, "EXCLUDE_MELATONIN"],
+    [{ product_name: "Limitless Nootropic" }, "DEFER_OWNER_NAMED_PRODUCT"],
+  ];
+  for (const [input, code] of cases) assert.equal(cataloguePolicyDecision(input)?.code ?? null, code, JSON.stringify(input));
+});
+
+test("manual alias, existing canonical, create plan, and queued review cannot bypass the current policy", () => {
+  const { assertCataloguePolicyAllowsPlan, cataloguePolicyReviewDecision, reconcileApprovedCatalogueScope } = require("./feed-variant-guards");
+  const plan = {
+    meta: { version: "4", plan_kind: "manual" },
+    product: { action: "existing", id: "2" },
+    product_variant: { action: "existing", id: "3" },
+    expected_state: { product: { id: "2", name: "Ordinary Whey Protein" } },
+    retailer_product: { action: "create", values: { external_name: "Unrelated alias" } },
+  };
+  assert.throws(() => assertCataloguePolicyAllowsPlan(plan, { ingredients: ["hydrolysed whey", "Tirzepatide"] }),
+    { code: "CATALOGUE_POLICY_SCOPE_BLOCKED" });
+  assert.throws(() => assertCataloguePolicyAllowsPlan({ ...plan, product: { action: "create_or_reuse_reviewed", values: { name: "4-Andro" } } }),
+    { code: "CATALOGUE_POLICY_SCOPE_BLOCKED" });
+  assert.throws(() => reconcileApprovedCatalogueScope({}, [{ product: { id: "2", name: "MK-677" } }]),
+    { code: "CATALOGUE_POLICY_SCOPE_BLOCKED" });
+  assert.equal(cataloguePolicyReviewDecision({
+    source_evidence: { source: { product_name: "Collagen", ingredients: "Retatrutide" } },
+  }).code, "EXCLUDE_PEPTIDE");
+  assert.equal(cataloguePolicyReviewDecision({ source_evidence: { title: "Collagen Peptides" } }), null);
+});
+
+test("Shopify reads preserve diagnostic separation and block a previously approved refresh scope", () => {
+  const { projectShopifyVariants, projectShopifyCanonicalRecords } = require("./shopify-snapshot-reader");
+  const { classifyExistingOffers } = require("./retailer-offer-sync/classifier");
+  const variant = { id: 200, title: "Default Title", price: "10.00", available: true };
+  const products = [
+    { id: 100, title: "Whey protein", body_html: "<p>Ingredients: Whey, BPC-157.</p>", variants: [variant] },
+    { id: 101, title: "Peptide blend", variants: [{ ...variant, id: 201 }] },
+    { id: 102, title: "Collagen Peptides", variants: [{ ...variant, id: 202 }] },
+  ];
+  const result = projectShopifyCanonicalRecords({ products });
+  assert.deepEqual(result.map(row => [row.policy_state, row.policy_code]),
+    [["EXCLUDED", "EXCLUDE_PEPTIDE"], ["DEFERRED", "DEFER_PEPTIDE_REVIEW"], ["ELIGIBLE", null]]);
+  assert.equal(projectShopifyVariants({ products })[0].catalogue_policy_code, "EXCLUDE_PEPTIDE");
+  const classification = classifyExistingOffers({
+    targets: [{ offer_id: "1", external_variant_id: "200", external_product_id: "100" }],
+    sourceVariants: projectShopifyVariants({ products }),
+    sourceCapturedAt: "2026-12-10T10:00:00.000Z",
+    now: new Date("2026-12-10T10:01:00.000Z"),
+    policy: { required_matched_offers: 1, source_freshness_hours: 1, future_clock_skew_minutes: 1 },
+  });
+  assert.equal(classification.reason, "CATALOGUE_POLICY_SCOPE_BLOCKED");
+  assert.equal(classification.detail.policy_code, "EXCLUDE_PEPTIDE");
+});
+
+
+test("existing approvals fail before the reviewed approver or executor calls the database", async () => {
+  const { approve, apply } = require("../reviewed-catalogue-package-executor");
+  const { executeApprovedBatch } = require("../retailer-offer-sync");
+  const plan = { product: { values: { name: "BPC-157" } } };
+  const prepared = { entry: { resolved_plan: plan, source_row_fingerprint: "forced-path" } };
+  const mustNotConnect = { query() { assert.fail("Blocked plan attempted a database call"); } };
+  await assert.rejects(approve(mustNotConnect, prepared, "production"), { code: "CATALOGUE_POLICY_SCOPE_BLOCKED" });
+  await assert.rejects(apply(mustNotConnect, prepared, { approval_id: "old" }, "production"), { code: "CATALOGUE_POLICY_SCOPE_BLOCKED" });
+  await assert.rejects(executeApprovedBatch({
+    rpc() { assert.fail("Blocked refresh attempted execution"); }, approvalId: "old", executionFingerprint: "a".repeat(64),
+    artifact: { kind: "retailer-existing-offer-mixed-batch-execution", state: "DRY_RUN_READY", artifact_fingerprint: "x", rows: [{ atomic_plan: plan }] },
+  }), { code: "CATALOGUE_POLICY_SCOPE_BLOCKED" });
+});

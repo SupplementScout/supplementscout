@@ -50,6 +50,7 @@ const {
 const {
   analyzeFeedRows,
   assertCataloguePolicyAllowsRecords,
+  assertCataloguePolicyAllowsPlan,
   assessVariantCompatibility,
   formatPreflightReport,
   getExternalGtin,
@@ -663,6 +664,9 @@ function loadDryRunArtifact(artifactPath) {
       }
     }
   }
+  const sourceByFingerprint = new Map(artifact.source_rows.filter(row => row.status === "planned")
+    .map(row => [row.source_row_fingerprint, row.normalized_source_row]));
+  for (const entry of artifact.plans) assertCataloguePolicyAllowsPlan(entry.resolved_plan, sourceByFingerprint.get(entry.source_row_fingerprint));
   return { artifact, artifactBytes: bytes, artifactPath: resolvedPath, artifactSha256 };
 }
 
@@ -6038,6 +6042,8 @@ async function approveArtifactPlan(options = {}) {
   const loaded = loadDryRunArtifact(options.artifactPath);
   verifyOptionalSourceFile(loaded, options.sourcePath);
   const entry = selectArtifactPlan(loaded, options.planFingerprint);
+  assertCataloguePolicyAllowsPlan(entry.resolved_plan, loaded.artifact.source_rows.find(row =>
+    row.source_row_fingerprint === entry.source_row_fingerprint)?.normalized_source_row);
   const approvalExpiresAt = entry.operation_type === "reviewed_variant_create_rebind_offer_update"
     ? entry.resolved_plan.meta.expires_at
     : options.approvalExpiresAt;
@@ -6076,6 +6082,8 @@ async function applyArtifactPlan(options = {}) {
   const loaded = loadDryRunArtifact(options.artifactPath);
   verifyOptionalSourceFile(loaded, options.sourcePath);
   const entry = selectArtifactPlan(loaded, options.planFingerprint);
+  assertCataloguePolicyAllowsPlan(entry.resolved_plan, loaded.artifact.source_rows.find(row =>
+    row.source_row_fingerprint === entry.source_row_fingerprint)?.normalized_source_row);
   const { data, error } = await guardLoadedPlanMutation(loaded, supabase, options, () => (
     supabase.rpc("apply_approved_product_import_plan", {
       p_approval_id: approvalId,

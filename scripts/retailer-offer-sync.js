@@ -1,3 +1,4 @@
+const { assertCataloguePolicyAllowsPlan } = require("./lib/feed-variant-guards");
 const fs = require("node:fs");
 const path = require("node:path");
 const { classifyExistingOffers } = require("./lib/retailer-offer-sync/classifier");
@@ -42,6 +43,7 @@ function buildExecutionArtifact(dryRun, atomicPlansByOfferId) {
     kind: "retailer-existing-offer-mixed-batch-execution",
     rows: dryRun.rows.map((row) => {
       const atomic_plan = atomicPlansByOfferId[String(row.offer_id)];
+      if (atomic_plan) assertCataloguePolicyAllowsPlan(atomic_plan, row.source);
       if (!atomic_plan) throw new Error(`Missing atomic plan for offer ${row.offer_id}`);
       return { offer_id: row.offer_id, retailer_product_id: row.retailer_product_id, external_product_id: row.external_product_id, external_variant_id: row.external_variant_id, action: row.action, changed_fields: row.changed_fields, source_captured_at: row.source_captured_at, expected_deltas: row.expected_deltas, atomic_plan };
     }),
@@ -51,6 +53,7 @@ function buildExecutionArtifact(dryRun, atomicPlansByOfferId) {
 async function executeApprovedBatch({ rpc, approvalId, executionFingerprint, artifact, requestedAt = new Date().toISOString() }) {
   if (typeof rpc !== "function") throw new Error("Approved apply requires an injected RPC transport");
   if (!approvalId || !/^[0-9a-f]{64}$/.test(String(executionFingerprint || "")) || artifact.kind !== "retailer-existing-offer-mixed-batch-execution" || artifact.state !== "DRY_RUN_READY" || !artifact.artifact_fingerprint || artifact.rows.some((row) => !row.atomic_plan)) throw new Error("Apply requires a sealed ready execution artifact, execution fingerprint and separate approval ID");
+  for (const row of artifact.rows) assertCataloguePolicyAllowsPlan(row.atomic_plan);
   return rpc("execute_retailer_offer_sync_batch", { p_request: { schema_version: 1, approval_id: approvalId, execution_fingerprint: executionFingerprint, staging_project_ref: artifact.target_project_ref, staging_database_identity: artifact.target_database_identity, expected_migration_versions: artifact.expected_migration_versions, expected_migration_fingerprint: artifact.expected_migration_fingerprint, migration_fingerprint_algorithm: artifact.migration_fingerprint_algorithm, migration_fingerprint_version: artifact.migration_fingerprint_version, requested_at: requestedAt, explicit_allow: true } });
 }
 
