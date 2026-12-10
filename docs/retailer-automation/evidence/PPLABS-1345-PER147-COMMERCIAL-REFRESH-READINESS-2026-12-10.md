@@ -66,3 +66,7 @@ GitHub showed no newer natural shared or worker run. Worker 48502412713 succeede
 Production ledger 278 and PR #617 OID 425638 with body MD5 3398622942dd3149a49ae076d1e8d9fa were independently verified. The two Gorillalpha products, 52 offers, 25 bindings and four unpublished holds were preserved. The PPLabs automation freeze remains in force. No infrastructure or recurring costs were added.
 
 [Shared retailer architecture](../ARCHITECTURE.md) ? [Original PPLabs preparation](../PPLABS-ONBOARDING-2026-12-09.md) ? [Gladiator refresh procedure](../GLADIATOR-REFRESH-RECOVERY-2026-11-22.md) ? [Existing Disk I/O baseline](../releases/disk-io-measurements.md)
+
+## Image and refresh qualification follow-up
+
+The [1,345-offer image and refresh checkpoint](PPLABS-1345-IMAGE-AND-REFRESH-QUALIFICATION-2026-12-10.md) records the independently reproduced image regression, exact owner review seals, three absent source rows, three policy holds and two disjoint refresh control scopes. It supersedes the capacity and natural-run evidence above. Production automation remains disabled.
