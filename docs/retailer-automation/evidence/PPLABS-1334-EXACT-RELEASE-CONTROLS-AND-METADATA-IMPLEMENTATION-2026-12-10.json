@@ -13,19 +13,13 @@
       "available_supplements": 263
     },
     "ledger": {
-      "count": 277,
-      "fingerprint": "ac295e625ac231f733273f45301c91821bbe62a9288ef5a7a1678d065d9fe815",
-      "last_version": "20261210055351"
+      "count": 278,
+      "fingerprint": "279f3ec02c79b3ae00e1540d2274da5af8dbfaf44fc40f5542c3654e6b6bfbeb",
+      "last_version": "20261210175500"
     },
     "pr617": {
       "oid": 425638,
       "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
-    },
-    "unchanged_definition_sha256": {
-      "v4_comparator": "2b49a5a836d1737f63dcc2b088390e60819f007d1a977eb72b1fb6d6ae1e916d",
-      "read_only_standard_validator": "82c52ed1b1ea61c209fc58f30ece725bf42c3909ffd8f95eae619843ac5ea097",
-      "standard_apply_core": "f919b9200d8fd29a3f9efda94b2e73d82e68bdffffb751862dea30953c1be15b",
-      "reviewed_variant_nutrition": "6394a7518bb7a854f646481de836d52b2f021fc9ca133e26ae552f3f709488cb"
     },
     "owner": "postgres",
     "standard_functions_acl": "{postgres=X/postgres}",
@@ -34,51 +28,90 @@
       "offers": 52,
       "ten_reps_bindings": 25,
       "held_unpublished": 4
+    },
+    "definition_sha256": {
+      "v4_comparator": "f2583ddf5c57c2faea298d437181522dea9dcf676eada7f722de8c24e7ec2074",
+      "read_only_standard_validator": "86b29b09fd5289914ff2a3bd931f13b583305b5fe4093e60128618f778a5ba2b",
+      "standard_apply_core": "f919b9200d8fd29a3f9efda94b2e73d82e68bdffffb751862dea30953c1be15b",
+      "reviewed_variant_nutrition": "6394a7518bb7a854f646481de836d52b2f021fc9ca133e26ae552f3f709488cb"
+    },
+    "per4m_fresh_readback": {
+      "source_at": "2026-12-10T20:13:45.312Z",
+      "observed_at": "2026-12-10T20:26:47.927Z",
+      "supplement_variants": 353,
+      "published_supplement_variants": 324,
+      "available_supplement_variants": 263,
+      "published_available_supplement_variants": 239,
+      "active_product_offers_by_retailer_already_verified": true
     }
   },
   "staging": {
     "ledger": 121,
-    "last_version": "20261209120000",
-    "v4_comparator": false,
+    "production_migration_missing": true,
+    "staging_projection_present": true,
     "migration_writes": 0
   },
   "migration": {
     "pr": 621,
     "remote_approved_head": "554ea7cfcc32c57dd9d918cdb32c0595fa7f9e48",
-    "local_registration_head": "f4664e792071bba9dd3ec7ba596fff94bc7f50a8",
-    "read_only_selector_result": "PASS",
-    "pending_files": [
-      "20261210175500_reviewed_v4_product_physical_count.sql"
-    ],
-    "pending_sha256": "e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e",
-    "approved_registration_sha256": "cccc624b0348a1ceca7d0b832cd0a6d1b2e7fcd854673e63f053b0535bcf9886",
-    "approved_rollback_sha256": "cc1d4ca4f93ba79e003d6cb3dfe7c2c6664c0d4eeceb27407d1f36b4dc59c3dd",
-    "applicator_rehearsal": "REJECTED_BEFORE_DATABASE_CONNECTION",
-    "applicator_error": "20261210175500_reviewed_v4_product_physical_count.sql must have one explicit begin/commit wrapper",
-    "production_execution": "HELD",
-    "closeout": "NOT_APPLIED",
-    "approved_closeout_sha256": "f7fee1644e237d1d6a48cc85fc6a379d3192c672c4638104ef660146030e28a7",
-    "wrapper_candidate": {
-      "status": "REVIEW_ONLY_REQUIRES_NEW_EXACT_APPROVAL",
-      "reason": "Approved forward file places a single comment before BEGIN, which the existing guarded applicator rejects.",
-      "new_sha256": "cded9b474089c5c9941a6e7a06d477bfac073844bbe79ed2cd3f171e46a04e9a",
-      "original_authorized_sha256": "e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e",
-      "rollback_sha256": "cc1d4ca4f93ba79e003d6cb3dfe7c2c6664c0d4eeceb27407d1f36b4dc59c3dd",
-      "identical_executable_body": true,
-      "guarded_applicator_parser": "PASS",
-      "only_file_change": "Move the leading review comment after the existing BEGIN line",
-      "new_control_candidate_sha256": {
-        "migration-registration-preview": {
-          "scripts/lib/environment-migrations.js": "a63da8c48255136e2d883470b48b5a624bc6b3bd64a25348bfba5af08cedeccf",
-          "scripts/supabase-migration-selector.js": "039da53e5d1301e8c979e96be2c4a548af049c02cafdfa734314ff7d07d23bd3"
-        },
-        "migration-closeout-preview": {
-          "scripts/lib/environment-migrations.js": "100c8cd8a5aabb03cd82d97aa7fc127399247a708e9035e1863770b2f6cac382",
-          "scripts/supabase-migration-selector.js": "61122274e352378198310ae95bf5656284877e5b84bc45324d8ac81d2a4a8359"
-        }
+    "original_wrapper_rejected_before_connection": true,
+    "revision_review_sha256": "7236bbfd5d50508183baec6be85e0ec7c5cfeb44ed610d4a92de559a495eeb8f",
+    "wrapper_revision": "Moved the existing comment below BEGIN. Executable SQL and rollback unchanged.",
+    "forward_sha256": "cded9b474089c5c9941a6e7a06d477bfac073844bbe79ed2cd3f171e46a04e9a",
+    "rollback_sha256": "cc1d4ca4f93ba79e003d6cb3dfe7c2c6664c0d4eeceb27407d1f36b4dc59c3dd",
+    "registration": {
+      "scripts/lib/environment-migrations.js": "a63da8c48255136e2d883470b48b5a624bc6b3bd64a25348bfba5af08cedeccf",
+      "scripts/supabase-migration-selector.js": "039da53e5d1301e8c979e96be2c4a548af049c02cafdfa734314ff7d07d23bd3"
+    },
+    "closeout_controls": {
+      "scripts/lib/environment-migrations.js": "100c8cd8a5aabb03cd82d97aa7fc127399247a708e9035e1863770b2f6cac382",
+      "scripts/supabase-migration-selector.js": "61122274e352378198310ae95bf5656284877e5b84bc45324d8ac81d2a4a8359"
+    },
+    "hosted_rehearsal": "PASS_ROLLED_BACK",
+    "production": "APPLIED_INDEPENDENTLY_VERIFIED",
+    "independent_readback_at": "2026-12-10T20:12:53.652Z",
+    "business_row_deltas": {
+      "products": 0,
+      "variants": 0,
+      "mappings": 0,
+      "offers": 0,
+      "price_history": 0
+    },
+    "changed_functions": {
+      "assert_standard_plan": {
+        "sha": "f2583ddf5c57c2faea298d437181522dea9dcf676eada7f722de8c24e7ec2074",
+        "changed": true,
+        "access": "owner only",
+        "acl": "{postgres=X/postgres}"
       },
-      "review_sha256": "7236bbfd5d50508183baec6be85e0ec7c5cfeb44ed610d4a92de559a495eeb8f"
-    }
+      "atomic_import_validate_standard_plan_core": {
+        "sha": "86b29b09fd5289914ff2a3bd931f13b583305b5fe4093e60128618f778a5ba2b",
+        "changed": true,
+        "access": "owner only",
+        "acl": "{postgres=X/postgres}"
+      },
+      "atomic_import_apply_standard_plan_core": {
+        "sha": "f919b9200d8fd29a3f9efda94b2e73d82e68bdffffb751862dea30953c1be15b",
+        "changed": false,
+        "access": "owner only",
+        "acl": "{postgres=X/postgres}"
+      },
+      "apply_reviewed_product_variant_nutrition": {
+        "sha": "6394a7518bb7a854f646481de836d52b2f021fc9ca133e26ae552f3f709488cb",
+        "changed": false,
+        "access": "owner only",
+        "acl": "{postgres=X/postgres}"
+      }
+    },
+    "production_pending": [],
+    "closeout": "PASS",
+    "released_main": "ee472b9ce3b484ed613b9ce86f884da6588c15ee",
+    "production_deployment": {
+      "id": "dpl_91hDoZqom7iTDr51J9yvieMAc5mB",
+      "state": "READY"
+    },
+    "repository_tree_exact": true,
+    "selector_tests": 100
   },
   "refresh": {
     "main": "c8d8e2614fe7d6aeafdbade469b2b3217021883b",
@@ -182,8 +215,35 @@
       "production_writes": 0
     },
     "hosted_business_writes": 0,
-    "release_authority": false,
-    "publication_plan_status": "AWAITING_METADATA_AND_FRESH_LIVE_VALIDATION"
+    "release_authority": true,
+    "publication_plan_status": "AWAITING_METADATA_AND_FRESH_LIVE_VALIDATION",
+    "concurrency": {
+      "production_fk_validated": true,
+      "trigger_mode": "origin",
+      "product_reference_not_nullable": true,
+      "immediate_fk_requires_key_share": true,
+      "normal_writer_cannot_bypass_fk": true,
+      "owner_role_cannot_change_replication_role": true,
+      "blocked_with_locks": [
+        "variant_insert",
+        "mapping_insert",
+        "variant_update",
+        "mapping_reparent"
+      ]
+    },
+    "source": {
+      "merchant_feed_sha256": "339b593ce8af3ce03441ef3d05b4dc999242b50e9bbb31f37b3d72e23aea9546",
+      "merchant_feed_at": "2026-12-10T20:13:45.312Z",
+      "exact_shopify_variants": 11,
+      "current_manufacturer_products": 11,
+      "individual_shopify_endpoint": "RATE_LIMITED_AFTER_PARTIAL_READ"
+    },
+    "released_main": null,
+    "integration_head": "e368d0e941478b4531d81c45335ecc561aa1aee9",
+    "approved_files_unchanged": true,
+    "production_release_status": "WAITING_FOR_VERCEL_RELEASE_CONFIRMATION",
+    "hosted_execution_status": "NOT_ATTEMPTED",
+    "future_package_reuse": "The existing sealed approval infrastructure could carry a fixed operation and exact reviewed byte hash after a separate review. The current command pins these two package hashes."
   },
   "additional_infrastructure_costs": 0
 }

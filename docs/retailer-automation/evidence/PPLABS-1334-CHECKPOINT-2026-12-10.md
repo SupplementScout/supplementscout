@@ -4,9 +4,7 @@
 
 PR #620 was merged at c8d8e2614fe7d6aeafdbade469b2b3217021883b with exact tree parity. Main Quality Gate passed and Vercel reports the exact production deployment ready. A scheduled run on that commit remains unobserved. Independent readback confirmed 1,334 production offers, 1,094 in stock, 240 out of stock and 324 current PER4M bindings.
 
-PR #621 reconciliation preserved the approved application and SQL artifacts. The production applicator admits zero pending files and rejects this SQL under the current policy. The prepared one-file registration and 278 closeout need release-control approval. Production ledger is 277 and staging is 121.
-
-Fresh identity readback verified the ten reviewed product records and the separate PER191 flavour pair. Isolated tests verified atomicity, rollback, role checks, binding-drift rejection and replay protection. The existing owner nutrition transaction supplies the execution pattern. Its field contract requires a narrow extension before it can apply these metadata facts. These review artifacts grant no production execution authority.
+The separately approved release record below supersedes the initial migration and metadata preparation. The earlier qualification record preserves the before-state and reviewed scope.
 
 [Release, migration registration and guarded metadata evidence](PPLABS-1334-RELEASE-AND-METADATA-QUALIFICATION-2026-12-10.json)
 
@@ -20,7 +18,7 @@ The exact public Cookies & Cream page returned HTTP 200 and displayed the 1.2 kg
 
 The fresh Shopify capture contained 2,691 variants across 1,089 parents. The 354 PER4M IDs and their stock states match the prior capture. Coverage is **324/354 overall (91.53%)**, **324/353 supplements (91.78%)** and **239/263 available supplements (90.87%)**. Thirty variants remain, including 25 available variants. PER148 Liquid Chalk remains an accessory hold. PER394, PER332, PER039, PER147 and the other formulation, barcode, flavour and physical-pack holds remain intact.
 
-The owner-approved PER191 correction is held at the installed execution contract. Production still has the two original Chocolate bindings on 927/2927, the corrected powder format and null flavour fields. Available metadata guards cover powder nutrition and format. The selected migration runner would add a ledger entry. The next prerequisite is a supported guarded field-only route for the exact owner-authorised Chocolate values. Prepare a fresh PER191 publication only after independently verifying that correction.
+PER191, the nine capsule and tablet products, and the PER169 softgel product use the exact reviewed metadata packages. See the current release and execution record below before preparing any publication approval.
 
 The existing product-data importer validated the exact nine capsule and tablet products against their current verified identities. The separate 90-softgel PER169 row also passed after the existing enumeration was extended. The grouped changes cover only physical count, unit type, serving count and unit-pricing verification. The exact approval index binds the reviewed CSVs and read-only before-state reports. The review SQL ends in rollback. Guarded metadata execution and fresh protected offer plans are separate.
 
@@ -38,10 +36,13 @@ Production ledger 277, the PR #617 Review Queue RPC fingerprint and Gorillalpha 
 
 [Qualification, lineage and operating evidence](PPLABS-1334-QUALIFICATION-AND-OPERATIONS-2026-12-10.json) · [Previous 1,333-offer checkpoint](PPLABS-1333-CHECKPOINT-2026-12-10.md)
 
-## Exact migration registration and typed metadata implementation
+## Verified V4 migration and reviewed metadata
 
-The approved physical-count migration registered locally at f4664e792071bba9dd3ec7ba596fff94bc7f50a8. The read-only production selector admitted exactly the one approved file. The unchanged applicator rejected its leading review comment before opening a database connection. Production remains at ledger 277. Staging remains at 121. The closeout remains gated on successful apply and independent readback. Draft PR #621 remains at its approved remote head.
+The guarded production rehearsal rolled back successfully. The guarded apply advanced production from ledger 277 to 278 with zero catalogue row changes. Independent readback confirmed the two exact function definitions, unchanged permissions, unchanged standard apply and variant nutrition operations and the preserved PR #617 RPC. The exact closeout restores zero pending production migrations. Staging remains at ledger 121.
 
-Separate draft PR #622 adds the typed product pack and exact variant flavour operations to the existing owner-only nutrition apply command. Both immutable packages passed through the actual CLI and executor in isolated PostgreSQL, including the durable audit and independent readback. Production execution requires a separately authorised release and matching owner approval. The eleven offers still require actual metadata and fresh protected live plans.
+PR #621 reached main at ee472b9ce3b484ed613b9ce86f884da6588c15ee. The release tree matches the checked branch, and Vercel Production deployment dpl_91hDoZqom7iTDr51J9yvieMAc5mB is ready. The selector regression suite passed all 100 tests.
+PR #622?s exact head passed CI and the production foreign-key contract and isolated concurrency checks. Its release awaits confirmation of the automatic Vercel Production deployment.
 
-[Exact selector, wrapper review, draft and metadata packages](PPLABS-1334-EXACT-RELEASE-CONTROLS-AND-METADATA-IMPLEMENTATION-2026-12-10.json)
+PPLabs remains at 1,334 offers. The refresh profile and observation producer remain disabled. Production publication of the eleven scoped PER4M offers requires its own exact approval.
+
+[Exact release and metadata evidence](PPLABS-1334-EXACT-RELEASE-CONTROLS-AND-METADATA-IMPLEMENTATION-2026-12-10.json)
