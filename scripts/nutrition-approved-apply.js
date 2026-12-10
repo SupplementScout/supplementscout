@@ -1,5 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { isDeepStrictEqual } = require("node:util");
 const { Client } = require("pg");
 const {
   AUDIT_KIND,
@@ -8,6 +9,14 @@ const {
 } = require("./lib/nutrition-approved-updates");
 const { loadEnvFile } = require("./apply-selected-migrations");
 const { CONTRACTS, validateDatabaseOwner } = require("./supabase-migration-selector");
+const { assertCleanMain } = require("./reviewed-catalogue-package-executor");
+const { postgresClientConfig } = require("./lib/secure-postgres");
+const {
+  KIND: REVIEWED_METADATA_KIND,
+  applyReviewedRows,
+  validatePackage: validateReviewedMetadataPackage,
+  verifyState: verifyReviewedMetadataState,
+} = require("./lib/nutrition-reviewed-catalogue-metadata");
 const {
   PREWORKOUT_TARGET_FIELDS,
   CITRULLINE_COMPONENT_CANDIDATE_FIELD,
@@ -42,6 +51,9 @@ function parseArgs(argv) {
   for (const argument of argv) {
     if (argument.startsWith("--plan=")) options.plan = argument.slice("--plan=".length);
     else if (["--confirm-reviewed-nutrition-update=true", "--confirm-reviewed-product-update=true"].includes(argument)) options.confirm = true;
+    else if (/^--approved-metadata-sha256=[0-9a-f]{64}$/.test(argument) && !options.metadataApproval) {
+      options.metadataApproval = argument.slice("--approved-metadata-sha256=".length);
+    }
     else fail(`Unknown option: ${argument}`);
   }
   if (!options.plan) fail("Required option: --plan=tmp/nutrition-approved-plan/<plan>.json");
@@ -158,9 +170,9 @@ function verifyProducts(plan, products) {
   }
 }
 
-function writeAudit(planPath, audit) {
+function writeAudit(planPath, audit, suffix = "-audit") {
   const directory = path.dirname(planPath);
-  const file = path.join(directory, `${path.basename(planPath, ".json")}-audit.json`);
+  const file = path.join(directory, `${path.basename(planPath, ".json")}${suffix}.json`);
   fs.writeFileSync(file, `${JSON.stringify(audit, null, 2)}\n`, { flag: "wx" });
   return file;
 }
@@ -252,7 +264,48 @@ async function creatineComponentsSchemaAvailable(client) {
   return Number(result.rows[0]?.matching_constraints) === 3;
 }
 
+async function verifyDatabase(client, reviewed = false, requireReadOnly = false) {
+  const identity = (await client.query(reviewed
+    ? "select current_user,session_user,current_setting('app.safe_update',true) safe_update,current_setting('transaction_read_only') read_only"
+    : "select current_user,current_setting('app.safe_update',true) safe_update")).rows[0];
+  validateDatabaseOwner(PRODUCTION, identity);
+  if (reviewed && identity.session_user !== PRODUCTION.requiredDatabaseUser) fail("Reviewed metadata requires the authenticated production owner");
+  if (reviewed && identity.read_only !== (requireReadOnly ? "on" : "off")) fail("Reviewed metadata transaction mode mismatch");
+  if (identity.safe_update) fail("Database SAFE_UPDATE must be unset");
+  const target = (await client.query("select public.retailer_catalogue_actual_database_target() target")).rows[0].target;
+  if (target.target_environment !== "PRODUCTION" || target.project_ref !== PRODUCTION.projectRef ||
+      target.database_identity !== PRODUCTION.databaseIdentity) fail("Production database identity mismatch");
+}
+
+async function readBackReviewedMetadata(plan, env, writeClient, suppliedClient) {
+  const client = suppliedClient || new Client(postgresClientConfig({
+    connectionString: env[PRODUCTION.databaseUrlEnvironmentKey],
+    applicationName: "supplementscout-reviewed-metadata-readback",
+    defaultReadOnly: true,
+    statementTimeoutMs: 20_000,
+  }));
+  if (client === writeClient) fail("Reviewed metadata requires an independent readback connection");
+  if (!suppliedClient) await client.connect();
+  try {
+    await client.query("begin isolation level repeatable read read only");
+    await verifyDatabase(client, true, true);
+    await verifyReviewedMetadataState(client, plan, { applied: true });
+  } finally {
+    try {
+      await client.query("rollback");
+    } finally {
+      if (!suppliedClient) await client.end();
+    }
+  }
+}
+
 async function applyTransaction(plan, dependencies = {}) {
+  const reviewed = plan.kind === REVIEWED_METADATA_KIND;
+  if (reviewed) {
+    const verified = validateReviewedMetadataPackage(dependencies.reviewedMetadataBytes ?? Buffer.alloc(0), dependencies.metadataApproval);
+    if (!isDeepStrictEqual(plan, verified)) fail("Supplied reviewed plan differs from the approved package bytes");
+    plan = verified;
+  }
   const envFile = dependencies.envFile || path.join(
     process.env.USERPROFILE || "",
     ".supplementscout",
@@ -263,26 +316,37 @@ async function applyTransaction(plan, dependencies = {}) {
   if (env[PRODUCTION.projectRefEnvironmentKey] !== PRODUCTION.projectRef || !env[PRODUCTION.databaseUrlEnvironmentKey]) {
     fail("Production owner environment or project reference is missing");
   }
-  const client = dependencies.client || new Client({
+  const client = dependencies.client || new Client(reviewed ? postgresClientConfig({
+    connectionString: env[PRODUCTION.databaseUrlEnvironmentKey],
+    applicationName: "supplementscout-approved-catalogue-metadata",
+  }) : {
     connectionString: env[PRODUCTION.databaseUrlEnvironmentKey],
     ssl: { rejectUnauthorized: false },
     application_name: "supplementscout-approved-nutrition-apply",
   });
   const ownsClient = !dependencies.client;
+  if (reviewed && dependencies.readbackClient && dependencies.readbackClient === client) {
+    fail("Reviewed metadata requires an independent readback connection");
+  }
   if (ownsClient) await client.connect();
   let open = false;
+  let reviewedCommitStarted = false;
   try {
     await client.query("begin");
     open = true;
-    await client.query("set local lock_timeout='10s'");
-    await client.query("set local statement_timeout='120s'");
+    await client.query(reviewed ? "set local lock_timeout='4s'" : "set local lock_timeout='10s'");
+    await client.query(reviewed ? "set local statement_timeout='20s'" : "set local statement_timeout='120s'");
     await client.query("select pg_advisory_xact_lock(hashtextextended('supplementscout:approved-nutrition-update',0))");
-    const identity = (await client.query("select current_user,current_setting('app.safe_update',true) safe_update")).rows[0];
-    validateDatabaseOwner(PRODUCTION, identity);
-    if (identity.safe_update) fail("Database SAFE_UPDATE must be unset");
-    const target = (await client.query("select public.retailer_catalogue_actual_database_target() target")).rows[0].target;
-    if (target.target_environment !== "PRODUCTION" || target.project_ref !== PRODUCTION.projectRef ||
-        target.database_identity !== PRODUCTION.databaseIdentity) fail("Production database identity mismatch");
+    await verifyDatabase(client, reviewed);
+    if (reviewed) {
+      await client.query("select pg_advisory_xact_lock(hashtextextended('retailer-offer-sync:global-execution',0))");
+      const changes = await applyReviewedRows(client, plan);
+      reviewedCommitStarted = true;
+      await client.query("commit");
+      open = false;
+      await readBackReviewedMetadata(plan, env, client, dependencies.readbackClient);
+      return { ...changes, independent_readback: "PASS" };
+    }
     const { variantProvenanceAvailable, preworkoutFactsAvailable } = await nutritionCandidateSchemaState(client);
     if (!variantProvenanceAvailable && plan.variant_updates.length) {
       fail("Nutrition variant provenance migration is required before variant updates can be applied");
@@ -379,6 +443,9 @@ async function applyTransaction(plan, dependencies = {}) {
     open = false;
     return { changed_products: changedProducts, changed_variants: changedVariants };
   } catch (error) {
+    if (reviewedCommitStarted) {
+      throw new Error("Reviewed metadata commit or readback is uncertain. Independently verify the exact database state before any retry.", { cause: error });
+    }
     if (open) await client.query("rollback");
     throw error;
   } finally {
@@ -390,26 +457,45 @@ async function runCli(argv = process.argv.slice(2), dependencies = {}) {
   const options = parseArgs(argv);
   const cwd = dependencies.cwd || process.cwd();
   const planPath = resolveTmpFile(options.plan, cwd);
+  const bytes = fs.readFileSync(planPath);
   let plan;
   try {
-    plan = validatePlan(JSON.parse(fs.readFileSync(planPath, "utf8")));
+    const parsed = JSON.parse(bytes.toString("utf8"));
+    if (parsed?.kind === REVIEWED_METADATA_KIND) plan = validateReviewedMetadataPackage(bytes, options.metadataApproval);
+    else {
+      if (options.metadataApproval) fail("Metadata approval only applies to an exact reviewed metadata plan");
+      plan = validatePlan(parsed);
+    }
   } catch (error) {
     if (error instanceof SyntaxError) fail("Approved product update plan is not valid JSON");
     throw error;
   }
+  const reviewed = plan.kind === REVIEWED_METADATA_KIND;
+  if (reviewed) {
+    const main = assertCleanMain();
+    // Record intent before connecting. A crash or lost commit reply leaves a reconciliation requirement.
+    writeAudit(planPath, {
+      schema_version: 2, kind: AUDIT_KIND, status: "REVIEWED_METADATA_EXECUTION_STARTED",
+      plan_fingerprint: options.metadataApproval, run_id: plan.run_id, release_commit: main,
+      started_at: new Date().toISOString(),
+    }, "-attempt");
+  }
   const changed = dependencies.applyTransaction
     ? await dependencies.applyTransaction(plan)
-    : await applyTransaction(plan, dependencies);
+    : await applyTransaction(plan, { ...dependencies, reviewedMetadataBytes: bytes, metadataApproval: options.metadataApproval });
   const audit = {
     schema_version: 2,
     kind: AUDIT_KIND,
-    status: "APPLIED_REVIEWED_NUTRITION_FIELDS",
-    plan_fingerprint: plan.plan_fingerprint,
+    status: reviewed ? "APPLIED_REVIEWED_CATALOGUE_METADATA" : "APPLIED_REVIEWED_NUTRITION_FIELDS",
+    plan_fingerprint: reviewed ? options.metadataApproval : plan.plan_fingerprint,
     run_id: plan.run_id,
     applied_at: new Date(dependencies.appliedAt || Date.now()).toISOString(),
     changed_products: changed.changed_products,
     changed_variants: changed.changed_variants,
-    source_evidence: planSourceEvidence(plan),
+    source_evidence: reviewed ? plan.fact_review_sha256s.map(factReviewSha => ({
+      review_sha256: plan.review_sha256, fact_review_sha256: factReviewSha,
+    })) : planSourceEvidence(plan),
+    ...(reviewed ? { independent_readback: changed.independent_readback } : {}),
     destination_tables: ["products", "product_variants"],
     allowed_fields_only: true,
   };
