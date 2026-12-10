@@ -1,0 +1,276 @@
+{
+  "status": "PENDING_EXACT_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_captured_at": "2026-12-10T13:32:13.790Z",
+  "source_sha256": "8824ddc1f12980a67360b3663a51ea4a2c60ad598b9668e993b6096709765be1",
+  "decisions": [
+    {
+      "source_variant_id": "60943646359886",
+      "source_sku": "CNP288",
+      "source_parent": "16093509452110",
+      "flavour": "Vanilla",
+      "product_family": "CNP Peptide Whey Protein Blend 2.27kg",
+      "canonical_product_id": 865,
+      "dimensions": {
+        "size": 2270,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [
+        {
+          "id": "865",
+          "name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "active": true,
+          "merged_into": null
+        }
+      ],
+      "manufacturer_evidence": "https://cnpprofessional.co.uk/products/pro-peptide?variant=62037473788291",
+      "formulation_evidence": "Manufacturer describes this whey, micellar casein and milk/egg protein blend with food-derived peptide-bonded glutamine in 900 g and 2.27 kg packs. Retailer binds the exact pack and flavour.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646359886",
+      "plan_fingerprint": "b8aebb556105cc8134b49dcddf5acde4",
+      "canonical_variant_id": "1308",
+      "native_options": {
+        "Flavour": "Vanilla"
+      },
+      "in_stock": false,
+      "price_gbp": 67.49,
+      "delivered_gbp": "69.98",
+      "action": "EXACT_EXISTING_CANONICAL",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_variant_id": "60943646392654",
+      "source_sku": "CNP285",
+      "source_parent": "16093509452110",
+      "flavour": "Banana",
+      "product_family": "CNP Peptide Whey Protein Blend 2.27kg",
+      "canonical_product_id": 865,
+      "dimensions": {
+        "size": 2270,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [
+        {
+          "id": "865",
+          "name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "active": true,
+          "merged_into": null
+        }
+      ],
+      "manufacturer_evidence": "https://cnpprofessional.co.uk/products/pro-peptide?variant=62037473788291",
+      "formulation_evidence": "Manufacturer describes this whey, micellar casein and milk/egg protein blend with food-derived peptide-bonded glutamine in 900 g and 2.27 kg packs. Retailer binds the exact pack and flavour.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646392654",
+      "plan_fingerprint": "a750918459a9637ef1303d28ec90b328",
+      "canonical_variant_id": null,
+      "native_options": {
+        "Flavour": "Banana"
+      },
+      "in_stock": true,
+      "price_gbp": 67.49,
+      "delivered_gbp": "69.98",
+      "action": "CREATE_VARIANT_ON_VERIFIED_FAMILY",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_variant_id": "60943646425422",
+      "source_sku": "CNP287",
+      "source_parent": "16093509452110",
+      "flavour": "Chocolate Caramel",
+      "product_family": "CNP Peptide Whey Protein Blend 2.27kg",
+      "canonical_product_id": 865,
+      "dimensions": {
+        "size": 2270,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [
+        {
+          "id": "865",
+          "name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "active": true,
+          "merged_into": null
+        }
+      ],
+      "manufacturer_evidence": "https://cnpprofessional.co.uk/products/pro-peptide?variant=62037473788291",
+      "formulation_evidence": "Manufacturer describes this whey, micellar casein and milk/egg protein blend with food-derived peptide-bonded glutamine in 900 g and 2.27 kg packs. Retailer binds the exact pack and flavour.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646425422",
+      "plan_fingerprint": "9df91ef985f5b95c9c2d138ab82845ca",
+      "canonical_variant_id": null,
+      "native_options": {
+        "Flavour": "Chocolate Caramel"
+      },
+      "in_stock": false,
+      "price_gbp": 67.49,
+      "delivered_gbp": "69.98",
+      "action": "CREATE_VARIANT_ON_VERIFIED_FAMILY",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_variant_id": "60943646458190",
+      "source_sku": "CNP286",
+      "source_parent": "16093509452110",
+      "flavour": "Chocolate",
+      "product_family": "CNP Peptide Whey Protein Blend 2.27kg",
+      "canonical_product_id": 865,
+      "dimensions": {
+        "size": 2270,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [
+        {
+          "id": "865",
+          "name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "active": true,
+          "merged_into": null
+        }
+      ],
+      "manufacturer_evidence": "https://cnpprofessional.co.uk/products/pro-peptide?variant=62037473788291",
+      "formulation_evidence": "Manufacturer describes this whey, micellar casein and milk/egg protein blend with food-derived peptide-bonded glutamine in 900 g and 2.27 kg packs. Retailer binds the exact pack and flavour.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646458190",
+      "plan_fingerprint": "931abad6563879ef14bff2567ce2d115",
+      "canonical_variant_id": "1307",
+      "native_options": {
+        "Flavour": "Chocolate"
+      },
+      "in_stock": true,
+      "price_gbp": 67.49,
+      "delivered_gbp": "69.98",
+      "action": "EXACT_EXISTING_CANONICAL",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_variant_id": "60943646490958",
+      "source_sku": "CNP284",
+      "source_parent": "16093509452110",
+      "flavour": "Strawberry",
+      "product_family": "CNP Peptide Whey Protein Blend 2.27kg",
+      "canonical_product_id": 865,
+      "dimensions": {
+        "size": 2270,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [
+        {
+          "id": "865",
+          "name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "active": true,
+          "merged_into": null
+        }
+      ],
+      "manufacturer_evidence": "https://cnpprofessional.co.uk/products/pro-peptide?variant=62037473788291",
+      "formulation_evidence": "Manufacturer describes this whey, micellar casein and milk/egg protein blend with food-derived peptide-bonded glutamine in 900 g and 2.27 kg packs. Retailer binds the exact pack and flavour.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646490958",
+      "plan_fingerprint": "69cd1b28eeb2d2f231a9c388f4e2ac94",
+      "canonical_variant_id": null,
+      "native_options": {
+        "Flavour": "Strawberry"
+      },
+      "in_stock": false,
+      "price_gbp": 67.49,
+      "delivered_gbp": "69.98",
+      "action": "CREATE_VARIANT_ON_VERIFIED_FAMILY",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_variant_id": "60721283105102",
+      "source_sku": "CNP281",
+      "source_parent": "16054941548878",
+      "flavour": "Chocolate",
+      "product_family": "CNP Professional Pro Peptide 900g",
+      "canonical_product_id": null,
+      "dimensions": {
+        "size": 900,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [
+        {
+          "id": "865",
+          "name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "active": true,
+          "merged_into": null
+        }
+      ],
+      "manufacturer_evidence": "https://cnpprofessional.co.uk/products/pro-peptide?variant=62037473788291",
+      "formulation_evidence": "Manufacturer describes this whey, micellar casein and milk/egg protein blend with food-derived peptide-bonded glutamine in 900 g and 2.27 kg packs. Retailer binds the exact pack and flavour.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp281?variant=60721283105102",
+      "default_option_evidence": "Native Default Title retained. Exact flavour is in the retailer title and corroborated formulation evidence.",
+      "plan_fingerprint": "893ca06c1b8dda04b0b2b43c996703ed",
+      "canonical_variant_id": null,
+      "native_options": {},
+      "in_stock": true,
+      "price_gbp": 38.06,
+      "delivered_gbp": "40.55",
+      "action": "CREATE_DISTINCT_NUTRITIONAL_PACK",
+      "protected_readonly_pass": false,
+      "reason": "Approved scope conflicts with current owner catalogue policy; controlled scope reconciliation required"
+    },
+    {
+      "source_variant_id": "60943642001742",
+      "source_sku": "APP680",
+      "source_parent": "16093507977550",
+      "flavour": "Unflavoured",
+      "product_family": "Applied Nutrition Creatine Monohydrate + Peptide 222g",
+      "canonical_product_id": null,
+      "dimensions": {
+        "size": 222,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [],
+      "manufacturer_evidence": "https://appliednutrition.uk/products/creatine-monohydrate-peptide?_pos=2&_sid=a93fa6046&_ss=r",
+      "formulation_evidence": "The manufacturer identifies PeptiStrong as fava bean protein hydrolysate in the 222 g and 444 g unflavoured creatine product. The retailer describes the same ingredient and exact pack.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-peptides-222g?variant=60943642001742",
+      "plan_fingerprint": "3925ae3d37a6f98565a0070bc91eaaf5",
+      "canonical_variant_id": null,
+      "native_options": {
+        "Flavour": "Unflavoured"
+      },
+      "in_stock": true,
+      "price_gbp": 23.63,
+      "delivered_gbp": "26.12",
+      "action": "CREATE_DISTINCT_NUTRITIONAL_PACK",
+      "protected_readonly_pass": false,
+      "reason": "Approved scope conflicts with current owner catalogue policy; controlled scope reconciliation required"
+    },
+    {
+      "source_variant_id": "60740663378254",
+      "source_sku": "APP513",
+      "source_parent": "16057314410830",
+      "flavour": "Unflavoured",
+      "product_family": "Applied Nutrition Creatine Monohydrate + Peptide 444g",
+      "canonical_product_id": null,
+      "dimensions": {
+        "size": 444,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "canonical_candidates": [],
+      "manufacturer_evidence": "https://appliednutrition.uk/products/creatine-monohydrate-peptide?_pos=2&_sid=a93fa6046&_ss=r",
+      "formulation_evidence": "The manufacturer identifies PeptiStrong as fava bean protein hydrolysate in the 222 g and 444 g unflavoured creatine product. The retailer describes the same ingredient and exact pack.",
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-peptide-444g-unflavoured?variant=60740663378254",
+      "default_option_evidence": "Native Default Title retained. Exact flavour is in the retailer title and corroborated formulation evidence.",
+      "plan_fingerprint": "197f78ff6269847c883ab2b7a5753c8f",
+      "canonical_variant_id": null,
+      "native_options": {},
+      "in_stock": true,
+      "price_gbp": 26.57,
+      "delivered_gbp": "29.06",
+      "action": "CREATE_DISTINCT_NUTRITIONAL_PACK",
+      "protected_readonly_pass": false,
+      "reason": "Approved scope conflicts with current owner catalogue policy; controlled scope reconciliation required"
+    }
+  ]
+}

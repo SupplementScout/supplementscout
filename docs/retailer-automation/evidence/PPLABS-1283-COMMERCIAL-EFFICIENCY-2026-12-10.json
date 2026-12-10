@@ -1,0 +1,49 @@
+{
+  "source_products": 1084,
+  "source_variants": 2684,
+  "published": 1283,
+  "raw_coverage_percent": 47.8,
+  "confirmed_permanent_source_exclusions": 0,
+  "eligible_denominator": 2684,
+  "eligible_coverage_percent": 47.8,
+  "unpublished": 1401,
+  "unpublished_source_in_stock": 1147,
+  "source_additions": [
+    "60943942746446"
+  ],
+  "source_removals": [
+    "60720788570446",
+    "60794229948750",
+    "60794229981518",
+    "60794230014286",
+    "60794230047054",
+    "60794230079822"
+  ],
+  "exact_next": 10,
+  "exact_next_in_stock": 6,
+  "exact_v4_identity_pending": [
+    "APP004",
+    "APP065"
+  ],
+  "blocked_new_peptide_packs": [
+    [
+      "CNP281",
+      "Approved scope conflicts with current owner catalogue policy; controlled scope reconciliation required"
+    ],
+    [
+      "APP680",
+      "Approved scope conflicts with current owner catalogue policy; controlled scope reconciliation required"
+    ],
+    [
+      "APP513",
+      "Approved scope conflicts with current owner catalogue policy; controlled scope reconciliation required"
+    ]
+  ],
+  "priority_holds": {
+    "accessories": 72,
+    "naughty_boy_label_request": "Unsent. Keep eight published GTINs empty and unresolved flavour and barcode holds in place."
+  },
+  "targeted_next": "Review the exact 10 V2 offers first. ABE Energy Flavour and Strawberry Mojito can add existing-page competition after exact V4 identity approval. Prioritise exact already-listed high-turnover proteins and creatine when the seller SKU and physical pack agree. Keep the licensed ABE flavour and conflicting isolate packs evidence-gated. For Naughty Boy and legacy format candidates seek exact label or GTIN evidence only where the likely competition justifies it.",
+  "diminishing_returns": "There are 1,401 unpublished variants, 1,147 available at capture. Exact family and pack matches have higher returns than additional family creation, accessories, or resolving isolated raw package differences. Gorillalpha current lots, Naughty Boy barcode/formulation conflicts and conflicting NXT, Optimum, PER4M and TWP weights need decisive retailer-label evidence.",
+  "recommendation": "The current 1,283 verified offers justify planning the existing refresh rollout. Focus remaining commercial mapping on the ten qualified rows, the two ABE V4 aliases and a short existing-page exact-match pass. Obtain owner scope closure and standard freshness, manifest, policy reconciliation, rollback and scheduling approvals before any activation."
+}

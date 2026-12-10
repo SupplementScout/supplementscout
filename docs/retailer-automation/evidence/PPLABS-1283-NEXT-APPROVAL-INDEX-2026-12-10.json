@@ -1,0 +1,118 @@
+{
+  "status": "PENDING_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "baseline": {
+    "offers": 1283,
+    "in_stock": 1070,
+    "out_of_stock": 213
+  },
+  "source": {
+    "captured_at": "2026-12-10T13:32:13.790Z",
+    "sha256": "8824ddc1f12980a67360b3663a51ea4a2c60ad598b9668e993b6096709765be1"
+  },
+  "ready_offers": 10,
+  "ready_in_stock": 6,
+  "identity": {
+    "dependent": {
+      "file": "PPLABS-1283-DEPENDENT-IDENTITY-2026-12-10.json",
+      "sha256": "1f80ab922b4daac12641d80619688e9176c8970775e8d65acf8fce2c3d74e336"
+    },
+    "nutritional": {
+      "file": "PPLABS-1283-NUTRITIONAL-PEPTIDE-IDENTITY-2026-12-10.json",
+      "sha256": "f2f1a7df749882c1229983b75efe080f1e4ad257da41c013817a7449263acd2a"
+    },
+    "abe_per4m": {
+      "file": "PPLABS-1283-ABE-PER4M-IDENTITY-2026-12-10.json",
+      "sha256": "fb2f868ddbdba182a23c3208da97afecfec98fb9ee1257249a8770f4c59a8f91"
+    }
+  },
+  "publication": {
+    "dependent": {
+      "file": "PPLABS-1283-DEPENDENT-APPROVAL-2026-12-10.json",
+      "sha256": "60a4d1ae94aeaa7862d7472726808ad5ff4fa04880f3823c7dde3b68ea58fc84",
+      "expected_delta": {
+        "source_rows": 4,
+        "in_stock": 3,
+        "out_of_stock": 1,
+        "canonical_products": 0,
+        "canonical_variants": 4,
+        "mappings": 4,
+        "offers": 4,
+        "initial_history": 4
+      }
+    },
+    "nutritional_existing": {
+      "file": "PPLABS-1283-NUTRITIONAL-EXISTING-APPROVAL-2026-12-10.json",
+      "sha256": "27c3106dee7e1d85ae07de06c86ff452a4c6b06671a99054ae2d614a3459c526",
+      "expected_delta": {
+        "source_rows": 2,
+        "in_stock": 1,
+        "out_of_stock": 1,
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 2,
+        "offers": 2,
+        "initial_history": 2
+      }
+    },
+    "nutritional_variants": {
+      "file": "PPLABS-1283-NUTRITIONAL-VARIANTS-APPROVAL-2026-12-10.json",
+      "sha256": "29087dc5a22fb270d607f6d6c599d74526410f06c29f3f5c03b41d8fad99393b",
+      "expected_delta": {
+        "source_rows": 3,
+        "in_stock": 1,
+        "out_of_stock": 2,
+        "canonical_products": 0,
+        "canonical_variants": 3,
+        "mappings": 3,
+        "offers": 3,
+        "initial_history": 3
+      }
+    },
+    "per4m": {
+      "file": "PPLABS-1283-PER4M-900G-APPROVAL-2026-12-10.json",
+      "sha256": "61746e8d6af33154b509c155a4979dd6048d9a126d45f1ea50d3ff03d8962afe",
+      "expected_delta": {
+        "source_rows": 1,
+        "in_stock": 1,
+        "out_of_stock": 0,
+        "canonical_products": 0,
+        "canonical_variants": 1,
+        "mappings": 1,
+        "offers": 1,
+        "initial_history": 1
+      }
+    }
+  },
+  "conditional_delta": {
+    "canonical_products": 0,
+    "canonical_variants": 8,
+    "mappings": 10,
+    "offers": 10,
+    "initial_price_history": 10,
+    "in_stock": 6,
+    "out_of_stock": 4
+  },
+  "maximum_qualified_total": 1293,
+  "separate_v4_identity_review": [
+    "APP004",
+    "APP065"
+  ],
+  "v4_publication_eligibility": "Exact V4 publication package follows separate owner identity approval and protected qualification.",
+  "peptide_guard_blockers": [
+    [
+      "CNP281",
+      "Approved scope conflicts with current owner catalogue policy; controlled scope reconciliation required"
+    ],
+    [
+      "APP680",
+      "Approved scope conflicts with current owner catalogue policy; controlled scope reconciliation required"
+    ],
+    [
+      "APP513",
+      "Approved scope conflicts with current owner catalogue policy; controlled scope reconciliation required"
+    ]
+  ],
+  "individual_execution": "Refresh source and target evidence. Bind exact identity and publication authority, run existing per-batch guards and independent postflight. No package supplies execution authority."
+}

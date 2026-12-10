@@ -1,0 +1,93 @@
+{
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "status": "PENDING_OWNER_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "source_captured_at": "2026-12-10T13:32:13.790Z",
+  "source_sha256": "8824ddc1f12980a67360b3663a51ea4a2c60ad598b9668e993b6096709765be1",
+  "exact_identity_review_sha256": "f2f1a7df749882c1229983b75efe080f1e4ad257da41c013817a7449263acd2a",
+  "requires_explicit_new_identity_approval": true,
+  "separate_exact_publication_required": true,
+  "expected_delta": {
+    "source_rows": 2,
+    "in_stock": 1,
+    "out_of_stock": 1,
+    "canonical_products": 0,
+    "canonical_variants": 0,
+    "mappings": 2,
+    "offers": 2,
+    "initial_history": 2
+  },
+  "batches": [
+    {
+      "id": "nutrition-peptide-existing-v2-paid-1",
+      "csv_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1270/nutrition-peptide-existing-v2-paid-1.csv",
+      "csv_sha256": "97cca9a67fbd097e6aafd65fd760a30f90d6c0a880ba695368a1d5848fafb4db",
+      "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1270/nutrition-peptide-existing-v2-paid-1-dry-run.json",
+      "dry_run_sha256": "6e221cfd119b367cd9c6265ce2df8c68e921e4fecf28687666deb2bf0d1fd644",
+      "manifest_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1270/nutrition-peptide-existing-v2-paid-1-pending-manifest.json",
+      "manifest_sha256": "bf822387feeec24d5778a63a517e510fb175b561cdaa58e06678ddf97e8bef12",
+      "run_id": "36d657f1-0bcc-46d7-bea9-f7d82b612208",
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "16093509452110",
+          "external_variant_id": "60943646359886",
+          "external_sku": "CNP288",
+          "external_gtin": null,
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646359886",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646359886&bg_ref=1MzLuFD8Vv",
+          "product_id": 865,
+          "product_variant_id": 1308,
+          "action": "map_existing_variant",
+          "brand": "CNP",
+          "category": "Whey Protein",
+          "product_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "variant_name": "Vanilla / 2270g",
+          "flavour": "vanilla",
+          "size_value": "2270",
+          "size_unit": "g",
+          "pack_count": "1",
+          "product_format": "powder",
+          "price": 67.49,
+          "in_stock": false,
+          "source_row_fingerprint": "b0b52bc2d0100dbbc51a6465825d28a4f3fd30aae8c62375920000d04d57d735",
+          "plan_fingerprint": "b8aebb556105cc8134b49dcddf5acde4"
+        },
+        {
+          "review_row": 3,
+          "external_product_id": "16093509452110",
+          "external_variant_id": "60943646458190",
+          "external_sku": "CNP286",
+          "external_gtin": null,
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646458190",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646458190&bg_ref=1MzLuFD8Vv",
+          "product_id": 865,
+          "product_variant_id": 1307,
+          "action": "map_existing_variant",
+          "brand": "CNP",
+          "category": "Whey Protein",
+          "product_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "variant_name": "Chocolate / 2270g",
+          "flavour": "chocolate",
+          "size_value": "2270",
+          "size_unit": "g",
+          "pack_count": "1",
+          "product_format": "powder",
+          "price": 67.49,
+          "in_stock": true,
+          "source_row_fingerprint": "c7295043bfb09e859ee89e0fa30637e997f25f7c4e27d5bfaeffb423b662833d",
+          "plan_fingerprint": "931abad6563879ef14bff2567ce2d115"
+        }
+      ],
+      "deltas": {
+        "retailers_create": 0,
+        "products_create": 0,
+        "product_variants_create": 0,
+        "retailer_products_create": 2,
+        "offers_create": 2,
+        "price_history_create": 2
+      }
+    }
+  ]
+}

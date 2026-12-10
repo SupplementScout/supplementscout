@@ -1,0 +1,636 @@
+{
+  "status": "PROPOSAL_REQUIRES_SEPARATE_OWNER_DECISION",
+  "execution_authority": false,
+  "observed_at": "2026-12-10T13:41:45.981Z",
+  "classification": "UNRESOLVED_CURRENT_LOT_AND_FORMULATION",
+  "historical": [
+    {
+      "family": "Yeti Juice Apple Candy",
+      "award": "https://www.tas-cas.org/generated/assets/lists/feb900ba-1137-4b78-a9ff-d68af7869087/11425%20-%2011544%20Award%20FINAL%20%28for%20publ.%29.pdf",
+      "lot": "B09246",
+      "expiry": "2025-09-13",
+      "evidence": "Seibersdorf confirmed 4-methylpentan-2-amine in the opened container. An unopened same-lot comparator was unavailable."
+    },
+    {
+      "family": "Ibiza Juice Remix",
+      "award": "https://www.tas-cas.org/generated/assets/lists/feb900ba-1137-4b78-a9ff-d68af7869087/Award%2011542%20%28FINAL%20for%20publ.%29.pdf",
+      "lot": "No printed lot identifier found in the published award",
+      "evidence": "The opened tub and two separately supplied sealed tubs tested positive for 5-methylhexan-2-amine. A separate sealed tub was negative."
+    }
+  ],
+  "commercial_action_for_owner": "Consider precautionary OWNER_DEFERRED withdrawal of the two exact canonical products until saleable-lot evidence is resolved. Current refresh reconciliation requires the exact physical records to be withdrawn first. The existing lifecycle is owner-only and terminal for ordinary executors. Treat restoration as a separate owner action. Existing offers, mappings and history would be retained. No refresh manifest or public state has been modified.",
+  "product_count": 2,
+  "variant_count": 31,
+  "mapping_count": 52,
+  "live_offer_count": 38,
+  "scope": [
+    {
+      "canonical_product_id": "1276",
+      "scope_variant_ids": [
+        "3756",
+        "3883",
+        "3884",
+        "3885",
+        "3992",
+        "3993",
+        "3994",
+        "3995",
+        "4879"
+      ],
+      "mapping_count": 17,
+      "stored_in_stock": 14,
+      "current_records_with_known_historical_lot": 0,
+      "current_records_with_explicit_lot": 0,
+      "rule_on_available_evidence": null,
+      "mappings": [
+        {
+          "variant_id": "3756",
+          "mapping_id": "3707",
+          "offer_id": "3520",
+          "retailer_id": "14",
+          "source_variant_id": "9805",
+          "source_sku": "GOR006",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3883",
+          "mapping_id": "3834",
+          "offer_id": "3647",
+          "retailer_id": "14",
+          "source_variant_id": "9809",
+          "source_sku": "GOR022",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3884",
+          "mapping_id": "3835",
+          "offer_id": "3648",
+          "retailer_id": "14",
+          "source_variant_id": "9812",
+          "source_sku": "GOR021",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3885",
+          "mapping_id": "3836",
+          "offer_id": "3649",
+          "retailer_id": "14",
+          "source_variant_id": "9814",
+          "source_sku": "GOR070",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3992",
+          "mapping_id": "3945",
+          "offer_id": "3758",
+          "retailer_id": "14",
+          "source_variant_id": "9806",
+          "source_sku": "GOR068",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3993",
+          "mapping_id": "3946",
+          "offer_id": "3759",
+          "retailer_id": "14",
+          "source_variant_id": "9807",
+          "source_sku": "GOR013",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3994",
+          "mapping_id": "3947",
+          "offer_id": "3760",
+          "retailer_id": "14",
+          "source_variant_id": "9808",
+          "source_sku": "GOR009",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3995",
+          "mapping_id": "3948",
+          "offer_id": "3761",
+          "retailer_id": "14",
+          "source_variant_id": "9813",
+          "source_sku": "GOR069",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3756",
+          "mapping_id": "5465",
+          "offer_id": "5278",
+          "retailer_id": "17",
+          "source_variant_id": "60729814548814",
+          "source_sku": "GOR006",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3994",
+          "mapping_id": "5466",
+          "offer_id": "5279",
+          "retailer_id": "17",
+          "source_variant_id": "60729814647118",
+          "source_sku": "GOR009",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3993",
+          "mapping_id": "5467",
+          "offer_id": "5280",
+          "retailer_id": "17",
+          "source_variant_id": "60729814679886",
+          "source_sku": "GOR013",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3884",
+          "mapping_id": "5468",
+          "offer_id": "5281",
+          "retailer_id": "17",
+          "source_variant_id": "60729814712654",
+          "source_sku": "GOR021",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3883",
+          "mapping_id": "5469",
+          "offer_id": "5282",
+          "retailer_id": "17",
+          "source_variant_id": "60729814745422",
+          "source_sku": "GOR022",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3992",
+          "mapping_id": "5470",
+          "offer_id": "5283",
+          "retailer_id": "17",
+          "source_variant_id": "60729814942030",
+          "source_sku": "GOR068",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3995",
+          "mapping_id": "5471",
+          "offer_id": "5284",
+          "retailer_id": "17",
+          "source_variant_id": "60729814974798",
+          "source_sku": "GOR069",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3885",
+          "mapping_id": "5472",
+          "offer_id": "5285",
+          "retailer_id": "17",
+          "source_variant_id": "60729815007566",
+          "source_sku": "GOR070",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "4879",
+          "mapping_id": "5714",
+          "offer_id": "5527",
+          "retailer_id": "17",
+          "source_variant_id": "60729814581582",
+          "source_sku": "GOR007",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        }
+      ]
+    },
+    {
+      "canonical_product_id": "1280",
+      "scope_variant_ids": [
+        "3760",
+        "3855",
+        "3856",
+        "3996",
+        "3997",
+        "3998",
+        "3999",
+        "4000",
+        "4001",
+        "4002",
+        "4003",
+        "4004",
+        "4005",
+        "4006",
+        "4007",
+        "4008",
+        "4009",
+        "4882",
+        "5148",
+        "5149",
+        "5150",
+        "5151"
+      ],
+      "mapping_count": 35,
+      "stored_in_stock": 24,
+      "current_records_with_known_historical_lot": 0,
+      "current_records_with_explicit_lot": 0,
+      "rule_on_available_evidence": null,
+      "mappings": [
+        {
+          "variant_id": "3760",
+          "mapping_id": "3711",
+          "offer_id": "3524",
+          "retailer_id": "14",
+          "source_variant_id": "7637",
+          "source_sku": "GOR072",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3855",
+          "mapping_id": "3806",
+          "offer_id": "3619",
+          "retailer_id": "14",
+          "source_variant_id": "10182",
+          "source_sku": "GOR076",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3856",
+          "mapping_id": "3807",
+          "offer_id": "3620",
+          "retailer_id": "14",
+          "source_variant_id": "10183",
+          "source_sku": "GOR075",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3996",
+          "mapping_id": "3949",
+          "offer_id": "3762",
+          "retailer_id": "14",
+          "source_variant_id": "5612",
+          "source_sku": "GOR028",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3997",
+          "mapping_id": "3950",
+          "offer_id": "3763",
+          "retailer_id": "14",
+          "source_variant_id": "7632",
+          "source_sku": "GOR025",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3998",
+          "mapping_id": "3951",
+          "offer_id": "3764",
+          "retailer_id": "14",
+          "source_variant_id": "10181",
+          "source_sku": "GOR019",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3999",
+          "mapping_id": "3952",
+          "offer_id": "3765",
+          "retailer_id": "14",
+          "source_variant_id": "7634",
+          "source_sku": "GOR046",
+          "in_stock": false,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4000",
+          "mapping_id": "3953",
+          "offer_id": "3766",
+          "retailer_id": "14",
+          "source_variant_id": "7635",
+          "source_sku": "GOR010",
+          "in_stock": false,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4001",
+          "mapping_id": "3954",
+          "offer_id": "3767",
+          "retailer_id": "14",
+          "source_variant_id": "7640",
+          "source_sku": "GOR003",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4002",
+          "mapping_id": "3955",
+          "offer_id": "3768",
+          "retailer_id": "14",
+          "source_variant_id": "7641",
+          "source_sku": "GOR045",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4003",
+          "mapping_id": "3956",
+          "offer_id": "3769",
+          "retailer_id": "14",
+          "source_variant_id": "7642",
+          "source_sku": "GOR047",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4004",
+          "mapping_id": "3957",
+          "offer_id": "3770",
+          "retailer_id": "14",
+          "source_variant_id": "7643",
+          "source_sku": "GOR005",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4005",
+          "mapping_id": "3958",
+          "offer_id": "3771",
+          "retailer_id": "14",
+          "source_variant_id": "7645",
+          "source_sku": "GOR044",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4006",
+          "mapping_id": "3959",
+          "offer_id": "3772",
+          "retailer_id": "14",
+          "source_variant_id": "7647",
+          "source_sku": "GOR065",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4007",
+          "mapping_id": "3960",
+          "offer_id": "3773",
+          "retailer_id": "14",
+          "source_variant_id": "7649",
+          "source_sku": "GOR024",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4008",
+          "mapping_id": "3961",
+          "offer_id": "3774",
+          "retailer_id": "14",
+          "source_variant_id": "7650",
+          "source_sku": "GOR020",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "4009",
+          "mapping_id": "3962",
+          "offer_id": "3775",
+          "retailer_id": "14",
+          "source_variant_id": "5614",
+          "source_sku": "GOR023",
+          "in_stock": true,
+          "in_10reps_approved_scope": true
+        },
+        {
+          "variant_id": "3997",
+          "mapping_id": "5452",
+          "offer_id": "5265",
+          "retailer_id": "17",
+          "source_variant_id": "60729159614798",
+          "source_sku": "GOR025",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "4006",
+          "mapping_id": "5453",
+          "offer_id": "5266",
+          "retailer_id": "17",
+          "source_variant_id": "60729159647566",
+          "source_sku": "GOR065",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "4001",
+          "mapping_id": "5454",
+          "offer_id": "5267",
+          "retailer_id": "17",
+          "source_variant_id": "60729159680334",
+          "source_sku": "GOR003",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3855",
+          "mapping_id": "5455",
+          "offer_id": "5268",
+          "retailer_id": "17",
+          "source_variant_id": "60729806815566",
+          "source_sku": "GOR076",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "4009",
+          "mapping_id": "5456",
+          "offer_id": "5269",
+          "retailer_id": "17",
+          "source_variant_id": "60729159713102",
+          "source_sku": "GOR023",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "4000",
+          "mapping_id": "5457",
+          "offer_id": "5270",
+          "retailer_id": "17",
+          "source_variant_id": "60729806979406",
+          "source_sku": "GOR010",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3760",
+          "mapping_id": "5458",
+          "offer_id": "5271",
+          "retailer_id": "17",
+          "source_variant_id": "60729159778638",
+          "source_sku": "GOR072",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3996",
+          "mapping_id": "5459",
+          "offer_id": "5272",
+          "retailer_id": "17",
+          "source_variant_id": "60729159844174",
+          "source_sku": "GOR028",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "4004",
+          "mapping_id": "5460",
+          "offer_id": "5273",
+          "retailer_id": "17",
+          "source_variant_id": "60729159876942",
+          "source_sku": "GOR005",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3999",
+          "mapping_id": "5461",
+          "offer_id": "5274",
+          "retailer_id": "17",
+          "source_variant_id": "60729807077710",
+          "source_sku": "GOR046",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "3856",
+          "mapping_id": "5462",
+          "offer_id": "5275",
+          "retailer_id": "17",
+          "source_variant_id": "60729159909710",
+          "source_sku": "GOR075",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "4007",
+          "mapping_id": "5463",
+          "offer_id": "5276",
+          "retailer_id": "17",
+          "source_variant_id": "60729159942478",
+          "source_sku": "GOR024",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "4005",
+          "mapping_id": "5464",
+          "offer_id": "5277",
+          "retailer_id": "17",
+          "source_variant_id": "60729159975246",
+          "source_sku": "GOR044",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "4882",
+          "mapping_id": "5717",
+          "offer_id": "5530",
+          "retailer_id": "17",
+          "source_variant_id": "60729807110478",
+          "source_sku": "GOR002",
+          "in_stock": true,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "5148",
+          "mapping_id": "6042",
+          "offer_id": "5855",
+          "retailer_id": "17",
+          "source_variant_id": "60729806750030",
+          "source_sku": "GOR011",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "5149",
+          "mapping_id": "6043",
+          "offer_id": "5856",
+          "retailer_id": "17",
+          "source_variant_id": "60729806782798",
+          "source_sku": "GOR074",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "5150",
+          "mapping_id": "6044",
+          "offer_id": "5857",
+          "retailer_id": "17",
+          "source_variant_id": "60729806848334",
+          "source_sku": "GOR004",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        },
+        {
+          "variant_id": "5151",
+          "mapping_id": "6045",
+          "offer_id": "5858",
+          "retailer_id": "17",
+          "source_variant_id": "60729806946638",
+          "source_sku": "GOR012",
+          "in_stock": false,
+          "in_10reps_approved_scope": false
+        }
+      ]
+    }
+  ],
+  "refresh_manifest": {
+    "path": "config/retailers/10reps-approved-offer-manifest.json",
+    "sha256": "5b5c4583fc456a0cc2d1348bcada5e07faa18be3fadd8bafb8de01b9dcf7c4f8"
+  },
+  "refresh_scope_holds_after_separate_approval": 25,
+  "existing_registry_and_producers_preserved": true,
+  "no_current_lot_verification": true,
+  "public_state": [
+    {
+      "url": "https://www.supplementscout.co.uk/product/gorillalpha-ibiza-juice-pre-workout-480g",
+      "status": 200,
+      "product_id": "1276",
+      "rendered_known_offer_links": [
+        "5283"
+      ]
+    },
+    {
+      "url": "https://www.supplementscout.co.uk/product/gorillalpha-yeti-juice-pre-workout-480g",
+      "status": 200,
+      "product_id": "1280",
+      "rendered_known_offer_links": [
+        "5268"
+      ]
+    }
+  ],
+  "held_pplabs_source_skus": [
+    "GOR001",
+    "GOR066",
+    "GOR071",
+    "GOR067"
+  ],
+  "supplier_request_draft": "Please send current front and back label photos for each Yeti Juice 480g and Ibiza Juice 480g SKU/flavour you supply or sell, including the exact edition, GTIN, full ingredient panel, lot code and best-before date. Please identify the lots currently picked for sale and confirm any formulation changes by edition. For the same lots, please share any independent laboratory report or searchable batch certificate covering undeclared stimulants, including the analytes tested, reporting limits, test date and laboratory. If evidence is unavailable for a current lot, please identify that lot and indicate whether fulfilment can be tied to a tested lot.",
+  "supplier_contacted": false
+}
