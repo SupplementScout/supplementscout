@@ -340,9 +340,11 @@ function shopifyVariantImageUrl(product, variant) {
     : [];
   for (const image of candidates) {
     try {
-      const url = new URL(image.src);
-      if (url.origin === "https://cdn.shopify.com" && url.pathname.startsWith("/s/files/")
-        && !url.username && !url.password) return url.href;
+      const rawUrl = image.src;
+      if (typeof rawUrl !== "string" || !rawUrl.startsWith("https://cdn.shopify.com/s/files/") ||
+        /[\\\s\u0000-\u001f\u007f]/.test(rawUrl)) continue;
+      const url = new URL(rawUrl);
+      if (url.pathname.startsWith("/s/files/") && !url.hash && !/[\\\u0000-\u001f\u007f]/.test(decodeURIComponent(url.pathname))) return url.href;
     } catch {
       // Malformed merchant image URLs are not eligible evidence.
     }

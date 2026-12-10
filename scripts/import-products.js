@@ -22,6 +22,7 @@ const {
   validateReviewedParentMembership,
 } = require("./lib/retailer-shared-parent-identity");
 const { loadReviewedSourceProfile } = require("./lib/reviewed-catalogue-package");
+const { projectShopifyCatalogueReviewRecords } = require("./lib/retailer-canonical-matcher");
 const { validateCanonicalIdentityEvidence, MANUAL_OWNER_RESOLUTION_KIND, readManualOwnerResolution } = require("./lib/reviewed-catalogue-canonical-evidence");
 const {
   CONTRACT_KIND: REVIEWED_V3_KIND,
@@ -1778,6 +1779,13 @@ function normalizeCanonicalRetailerFeedRows(rows, options = {}) {
     return rows;
   }
   const genericReviewedProfile = options.reviewedCatalogueProfile || null;
+  const shopifySource = options.reviewedShopifySource;
+  const shopifyImages = shopifySource && new Map(projectShopifyCatalogueReviewRecords(shopifySource.snapshot)
+    .map(record => [record.source_record_id, record]));
+  if (shopifySource && (!genericReviewedProfile ||
+    shopifySource.snapshot.store_origin !== new URL(genericReviewedProfile.manifest.retailer.website).origin)) {
+    throw new Error("Reviewed Shopify image snapshot does not match the reviewed retailer");
+  }
   const genericReviewedRows = genericReviewedProfile
     ? new Map(genericReviewedProfile.profile.rows.map((row) => [String(row.external_variant_id), row]))
     : null;
@@ -2034,6 +2042,20 @@ function normalizeCanonicalRetailerFeedRows(rows, options = {}) {
     );
     const genericReviewed = genericReviewedRows?.get(optionalIdentifier(row.external_variant_id));
     if (!genericReviewed) return corrected;
+    if (["create_product_with_variant", "create_product_with_default_variant"].includes(genericReviewed.action) &&
+      (shopifySource || row.shopify_image_capture_sha256 || row.shopify_image_exception)) {
+      const captured = shopifyImages?.get(`${genericReviewed.external_product_id}:${genericReviewed.external_variant_id}`);
+      if (!captured || row.shopify_image_capture_sha256 !== shopifySource.sha256 ||
+        String(row.external_product_id) !== captured.external_product_id || captured.variant_url !== corrected.external_url) {
+        throw new Error(`Row ${rowNumber}: reviewed Shopify image capture or source identity mismatch`);
+      }
+      const approved = String(corrected.merchant_image_url || "").trim();
+      const exception = String(corrected.shopify_image_exception || "").trim();
+      if (String(corrected.image || "").trim() ||
+        (approved ? approved !== captured.merchant_image_url || exception : !exception)) {
+        throw new Error(`Row ${rowNumber}: bind the exact Shopify merchant_image_url or an explicit reviewed image exception`);
+      }
+    }
     const action = genericReviewed.action === "create_variant_on_existing_product"
       ? "create_variant_after_parent"
       : genericReviewed.action === "create_product_with_variant"
@@ -6280,6 +6302,9 @@ function parseArgs(argv) {
     } else if (arg.startsWith("--csv=")) {
       options.csvPath = path.resolve(process.cwd(), arg.slice("--csv=".length));
       options.csvProvided = true;
+    } else if (arg.startsWith("--reviewed-shopify-snapshot=")) {
+      if (options.reviewedShopifySnapshot) throw new Error("Only one reviewed Shopify snapshot is allowed");
+      options.reviewedShopifySnapshot = path.resolve(arg.slice("--reviewed-shopify-snapshot=".length));
     } else if (arg.startsWith("--reviewed-manifest=")) {
       options.reviewedManifestPath = arg.slice("--reviewed-manifest=".length).replaceAll("\\", "/");
     } else if (arg.startsWith("--reviewed-manifest-sha256=")) {
@@ -6329,6 +6354,9 @@ function parseArgs(argv) {
   if (options.reviewedTarget && !["staging", "production"].includes(options.reviewedTarget)) {
     throw new Error("Reviewed catalogue target must be staging or production");
   }
+  if (options.reviewedShopifySnapshot && (reviewedArguments !== 3 || !options.reviewedTarget)) {
+    throw new Error("Reviewed Shopify snapshot requires a targeted reviewed catalogue dry-run");
+  }
   if (options.reviewedTarget && reviewedArguments !== 3) {
     throw new Error("--target is supported only for reviewed catalogue dry-runs");
   }
@@ -6351,7 +6379,9 @@ async function runReviewedBoundedImport(rows, options, reviewedCatalogueProfile)
   await client.connect();
   try {
     return await roleTransaction(client, options.reviewedTarget, "validator", async connection => {
+      const snapshotBytes = options.reviewedShopifySnapshot && fs.readFileSync(options.reviewedShopifySnapshot);
       const normalizedRows = normalizeCanonicalRetailerFeedRows(rows, {
+        reviewedShopifySource: snapshotBytes && { snapshot: JSON.parse(snapshotBytes), sha256: sha256Bytes(snapshotBytes) },
         safeCreate: options.safeCreate,
         sourceFileSha256: options.sourceFileSha256,
         reviewedCatalogueProfile,
