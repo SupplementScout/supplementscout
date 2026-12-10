@@ -1,3 +1,4 @@
+import { CATALOGUE_POLICY_REVIEW_FIELDS, cataloguePolicyReviewDecision } from "../../../../scripts/lib/feed-variant-guards";
 ﻿import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { requireAdminRoute } from "../../../lib/adminAuth";
@@ -21,13 +22,14 @@ export async function POST(request: NextRequest) {
   if (!selection || form.get("confirmExecution") !== "yes") return new NextResponse("Exact execution preview confirmation is required.", { status: 400 });
   const { data, error } = await supabaseAdmin
     .from("product_match_review_queue")
-    .select("id,review_status,expires_at,source_row_fingerprint,plan_fingerprint,retailer_id,operation_type,reason_codes,decision_actor,decision_at")
+    .select(`id,review_status,expires_at,source_row_fingerprint,plan_fingerprint,retailer_id,operation_type,reason_codes,decision_actor,decision_at,${CATALOGUE_POLICY_REVIEW_FIELDS}`)
     .eq("id", selection[1])
     .eq("source_row_fingerprint", selection[2])
     .maybeSingle();
   if (error || !data || !["APPROVED", "FAILED"].includes(data.review_status) || !data.expires_at || Date.parse(data.expires_at) <= Date.now() || !data.plan_fingerprint || !data.decision_actor || !data.decision_at) {
     return new NextResponse("Approved evidence changed, lacks a sealed plan or expired; execution was not queued.", { status: 409 });
   }
+  if (cataloguePolicyReviewDecision(data)) return new NextResponse("Catalogue policy blocks this execution.", { status: 409 });
   const resolved = resolveReviewAdapter(data.retailer_id, data.operation_type, data.reason_codes);
   if (!resolved.adapter) return new NextResponse(`${resolved.code}: ${resolved.reason}`, { status: 422 });
   if (!reviewQueueConfigured()) return new NextResponse("EXECUTION_QUEUE_DISABLED: automatic review execution is disabled.", { status: 503 });

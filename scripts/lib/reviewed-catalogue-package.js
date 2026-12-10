@@ -1,3 +1,4 @@
+const { assertCataloguePolicyAllowsPlan } = require("./feed-variant-guards");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -287,6 +288,7 @@ function loadReviewedPackageScope(options, readFile = fs.readFileSync) {
     invariant(entry, "Reviewed artifact plan missing");
     const source = artifact.source_rows.find(candidate => candidate.plan_fingerprint === reviewed.plan_fingerprint);
     invariant(source && source.status === "planned" && source.source_row_fingerprint === reviewed.source_row_fingerprint, "Reviewed artifact source row mismatch");
+    assertCataloguePolicyAllowsPlan(entry.resolved_plan, source.normalized_source_row);
     validatePlan(entry, reviewed, manifest.retailer, manifest.kind, manifest.authorized_at);
   }
   return { root, manifestPath, manifest, profile, csvPath, artifactPath, artifact, csvRows, byFingerprint };

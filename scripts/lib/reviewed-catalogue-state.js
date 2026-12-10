@@ -1,3 +1,4 @@
+const { assertCataloguePolicyAllowsPlan } = require("./feed-variant-guards");
 const MAX_REVIEWED_ROWS = 200;
 const { CONTRACT_KIND: REVIEWED_V3_KIND, buildV3Envelope } = require("./reviewed-catalogue-v3");
 const { canonicalJson } = require("./canonical-json");
@@ -294,6 +295,7 @@ function createStateClient(state) {
 async function validatePlans(client, plans, context = null) {
   for (const entry of plans) {
     const plan = entry.importPlan;
+    assertCataloguePolicyAllowsPlan(plan);
     const isV3 = context?.manifest?.kind === REVIEWED_V3_KIND;
     const reviewed = isV3
       ? context.profile.rows.find(row => row.plan_fingerprint === plan.meta.plan_fingerprint)

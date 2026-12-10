@@ -1,3 +1,4 @@
+const { assertCataloguePolicyAllowsPlan } = require("./lib/feed-variant-guards");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -85,6 +86,7 @@ function verifyLoadedArtifact(directory, contract, now = new Date(), options = {
   invariant(loaded.artifact.plans.length === 1 && loaded.artifact.blocked_rows.length === 0, "approved artifact must contain exactly one unblocked plan");
   const entry = loaded.artifact.plans[0];
   const plan = entry.resolved_plan;
+  assertCataloguePolicyAllowsPlan(plan, loaded.artifact.source_rows[0]?.normalized_source_row);
   const report = read(reportPath);
   invariant(entry.operation_type === OPERATION && plan.meta.operation_type === OPERATION, "reviewed operation type mismatch");
   invariant(entry.plan_fingerprint === contract.plan_fingerprint, "approved plan fingerprint mismatch");

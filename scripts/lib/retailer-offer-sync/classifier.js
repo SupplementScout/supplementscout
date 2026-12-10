@@ -1,3 +1,4 @@
+const { cataloguePolicyDecision } = require("../feed-variant-guards");
 const { actionForChanges, deltasForChanges, sumDeltas } = require("./action-contract");
 const { fingerprint, sortRows } = require("./artifacts");
 const confirmedPriceConfiguration = require("../../../config/retailer-confirmed-price-policy.json");
@@ -285,6 +286,18 @@ function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapture
     }
     if (candidates.length !== 1) return block("IDENTITY_DRIFT", { offer_id: target.offer_id, matches: candidates.length });
     const source = candidates[0];
+    const catalogueDecision = cataloguePolicyDecision({
+      product_name: source.product_name || source.title,
+      external_name: source.external_name || target.external_name,
+      evidence_name: target.product_name || target.canonical_product_name,
+      description: source.description,
+      ingredients: source.ingredients,
+      raw_category: source.raw_category,
+    });
+    const policyCode = catalogueDecision?.code || source.catalogue_policy_code;
+    if (policyCode) return block("CATALOGUE_POLICY_SCOPE_BLOCKED", {
+      offer_id: target.offer_id, policy_code: policyCode,
+    });
     if (String(source.external_product_id) !== String(target.external_product_id)) return block("IDENTITY_DRIFT", { offer_id: target.offer_id });
     if (!policy.ignore_source_sku && identityValue(source.external_sku) !== identityValue(target.external_sku)) return block("IDENTITY_DRIFT", { offer_id: target.offer_id, field: "external_sku" });
     const invalidSource = sourceRecordFailure(source, target, policy);

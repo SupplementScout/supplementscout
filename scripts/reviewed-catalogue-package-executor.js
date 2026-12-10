@@ -1,3 +1,4 @@
+const { assertCataloguePolicyAllowsPlan } = require("./lib/feed-variant-guards");
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
@@ -238,7 +239,13 @@ function assertCleanMain(exec = execFileSync) {
   return head;
 }
 
+function approvedSource(prepared) {
+  return prepared.artifact?.source_rows?.find(row =>
+    row.source_row_fingerprint === prepared.entry.source_row_fingerprint)?.normalized_source_row;
+}
+
 async function approve(client, prepared, target) {
+  assertCataloguePolicyAllowsPlan(prepared.entry.resolved_plan, approvedSource(prepared));
   return roleTransaction(client, target, "approver", async connection => {
     const isV3 = prepared.manifest.kind === REVIEWED_V3_KIND;
     const envelope = isV3 ? buildV3Envelope(prepared) : null;
@@ -254,6 +261,7 @@ async function approve(client, prepared, target) {
 }
 
 async function apply(client, prepared, receipt, target) {
+  assertCataloguePolicyAllowsPlan(prepared.entry.resolved_plan, approvedSource(prepared));
   return roleTransaction(client, target, "executor", async connection => {
     const entry = prepared.entry;
     const isV3 = prepared.manifest.kind === REVIEWED_V3_KIND;

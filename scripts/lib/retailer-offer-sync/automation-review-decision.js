@@ -1,3 +1,4 @@
+const { cataloguePolicyReviewDecision } = require("../feed-variant-guards");
 const crypto = require("node:crypto");
 const { canonicalJson } = require("../canonical-json");
 const { canonicalTimestamp } = require("../canonical-timestamp");
@@ -19,6 +20,7 @@ function fingerprint(value) {
 
 function prepareAutomationReviewDecision({ review, request, adapter, now = new Date() }) {
   invariant(review && request && adapter, "AUTOMATION_REVIEW_DECISION_INPUT_MISSING");
+  invariant(!cataloguePolicyReviewDecision(review), "CATALOGUE_POLICY_SCOPE_BLOCKED");
   invariant(String(request.review_id) === String(review.id), "AUTOMATION_REVIEW_DECISION_REQUEST_DRIFT");
   invariant(String(review.retailer_id) === String(adapter.retailerId)
     && request.retailer_slug === adapter.retailerSlug

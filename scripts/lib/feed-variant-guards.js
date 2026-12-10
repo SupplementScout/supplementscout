@@ -849,11 +849,19 @@ const REVIEWED_SAFE_CREATE_FAMILIES = [
 const SAFE_CREATE_CREAM_EXCLUSION_PATTERN = /\bcream\b/i;
 
 const PROHIBITED_CATALOGUE_TYPE_PATTERNS = [
-  /\b(?:sarms?|ostarine|mk[-\s]?2866|ligandrol|lgd[-\s]?4033|testolone|rad[-\s]?140|andarine|s[-\s]?4|cardarine|gw[-\s]?501516|ibutamoren|mk[-\s]?677|yk[-\s]?11|acp[-\s]?105|s[-\s]?23|sr[-\s]?9009)\b/i,
-  /\b(?:bpc[-\s]?157|tb[-\s]?500|cjc[-\s]?1295|ipamorelin|ghrp[-\s]?[246]|hexarelin|sermorelin|tesamorelin|melanotan|retatrutide)\b/i,
-  /\b(?:cortagen|selank|semax|ghk[-\s]?cu|kpv)\b/i,
-  /\boptimised\s+research\s+labs\s+(?:vi-ron|de-bol|20-hydrox|deep-sleep\s+rem-08|an-var|pct-ex|zma-ex|t5-xs)\b/i,
+  ["EXCLUDE_SARM", /\b(?:selective androgen receptor modulators?|sarms?|ostarine|mk[- ]?2866|ligandrol|lgd[- ]?4033|testolone|rad[- ]?140|andarine|s[- ]?4|yk[- ]?11|acp[- ]?105|s[- ]?23)\b/gi],
+  ["EXCLUDE_PEPTIDE", /\b(?:(?:pharmacological|research)\s+peptides?|peptydy\s+(?:badawcze|farmakologiczne)|bpc[- ]?157|tb[- ]?500|cjc[- ]?1295|ipamorelin|ghrp[- ]?[246]|hexarelin|sermorelin|tesamorelin|melanotan|retatrutide|semaglutide|tirzepatide|liraglutide|cortagen|selank|semax|ghk[- ]?cu|kpv)\b/gi],
+  ["EXCLUDE_ANABOLIC_STEROID", /\b(?:anabolic(?: androgenic)? steroids?|trenbolone|nandrolone|stanozolol|oxandrolone|methandienone|methandrostenolone|methasterone|oxymetholone|boldenone|testosterone (?:enanthate|cypionate|propionate|undecanoate))\b/gi],
+  ["EXCLUDE_PROHORMONE", /\b(?:pro[- ]?hormones?|androstenedione|androstenediol|1[- ]?andro(?:sterone)?|4[- ]?andro(?:sterone)?|epiandrosterone|methylstenbolone|halodrol)\b/gi],
+  ["EXCLUDE_PHARMACOLOGICAL", /\b(?:cardarine|gw[- ]?501516|ibutamoren|mk[- ]?677|sr[- ]?9009|clenbuterol|ephedrine|sildenafil|tadalafil|dmaa|dmha|dmba|methylhexanamine|methylhexaneamine|octodrine|1[,.]3[- ]dimethyl(?:amyl|butyl)amine|2[- ]amino[- ](?:5[- ]methylhexane|6[- ]methylheptane)|4[- ]methylpentan[- ]2[- ]amine)\b/gi],
+  ["EXCLUDE_RESEARCH_CHEMICAL", /\b(?:research chemicals?|laboratory reagents?|(?:pharmaceutical|prescription)[- ](?:drug|substance|medication)s?)\b/gi],
+  // A pre-existing owner exclusion on these named catalogue identities.
+  ["EXCLUDE_PEPTIDE", /\boptimised\s+research\s+labs\s+(?:vi-ron|de-bol|20-hydrox|deep-sleep\s+rem-08|an-var|pct-ex|zma-ex|t5-xs)\b/gi],
 ];
+
+const NUTRITIONAL_PEPTIDES = /\b(?:collagen peptides?|(?:hydrolysed|hydrolyzed) collagen|(?:hydrolysed|hydrolyzed) (?:dietary )?(?:whey|casein|[a-z]+ protein)|(?:whey|casein|(?:fava|broad)[- ]bean|lentil|rice|pea|milk) (?:protein )?hydrolysate|(?:fava[- ]bean|lentil|collagen|whey|casein) (?:protein )?peptides?|peptide[- ]bonded (?:amino acids?|(?:l[- ]?)?glutamine)|(?:l[- ]?)?glutamine peptides?|whey protein (?:isolate|concentrate|hydrolysate))\b/i;
+const INCIDENTAL_COMPOUND_PREFIX = /\b(?:no|zero|without|free of|free from|does not contain|contains no|do not contain|comparison with|compared with|compared to|alternative to|unlike)\s+(?:added\s+)?$/i;
+const INCIDENTAL_COMPOUND_SUFFIX = /^(?:[- ]free\b|[- ]alternative\b)/i;
 
 const EXCLUDED_SAFE_CREATE_PATTERNS = [
   /\bcbd\b/i,
@@ -912,36 +920,64 @@ function safeCreateCreamEvidence(row, evidence) {
   );
 }
 
+function policyCompound(text) {
+  text = text.normalize("NFKC").replace(/[\u2010-\u2015\u2212]/g, "-");
+  for (const [code, pattern] of PROHIBITED_CATALOGUE_TYPE_PATTERNS) {
+    const matches = text.matchAll(pattern);
+    for (const match of matches) {
+      const prefix = text.slice(Math.max(0, match.index - 52), match.index);
+      const suffix = text.slice(match.index + match[0].length);
+      const medicationAdvice = /^prescription[- ]medications?$/i.test(match[0])
+        && /\b(?:take|taking|use|using)\s+(?:any\s+)?$/i.test(prefix);
+      if (!medicationAdvice && !INCIDENTAL_COMPOUND_PREFIX.test(prefix) && !INCIDENTAL_COMPOUND_SUFFIX.test(suffix)) return code;
+    }
+  }
+  return null;
+}
+
 function cataloguePolicyDecision(row) {
-  const identity = [row.product_name, row.external_name, row.name, row.evidence_name, row.category,
-    row.raw_category, row.merchant_category].filter(Boolean).join(" ");
+  const names = [row.product_name, row.external_name, row.name, row.evidence_name].filter(Boolean);
+  const categories = [row.category, row.raw_category, row.merchant_category].filter(Boolean);
+  const identity = [...names, ...categories].join(" ");
   const melatonin = /\bmelatonin(?:a|e)?\b/i;
   const withoutMelatoninFreeClaims = text => text.replace(/\bmelatonin[-\s]+free\b|\bfree\s+(?:of|from)\s+melatonin\b/gi, " ");
-  if (melatonin.test(withoutMelatoninFreeClaims(identity))) return {
+  const melatoninExcluded = {
     state: "EXCLUDE", code: "EXCLUDE_MELATONIN", reason: "prohibited catalogue type: melatonin (all doses)",
   };
-  if (/\bselective androgen receptor modulators?\b/i.test(identity)) return {
-    state: "EXCLUDE", code: "EXCLUDE_SARM", reason: "prohibited catalogue type: SARM or peptide",
-  };
-  if (/\b(?:pharmacological|research)\s+peptides?\b|\bpeptydy\s+(?:badawcze|farmakologiczne)\b/i.test(identity)) return {
-    state: "EXCLUDE", code: "EXCLUDE_PEPTIDE", reason: "prohibited catalogue type: SARM or peptide",
-  };
-  if (PROHIBITED_CATALOGUE_TYPE_PATTERNS.some(pattern => pattern.test(identity))) return {
-    state: "EXCLUDE", code: /\b(?:sarms?|ostarine|ligandrol|testolone|andarine|cardarine|ibutamoren)\b/i.test(identity)
-      || PROHIBITED_CATALOGUE_TYPE_PATTERNS[0].test(identity) ? "EXCLUDE_SARM" : "EXCLUDE_PEPTIDE",
-    reason: "prohibited catalogue type: SARM or peptide",
-  };
-  // This existing named owner DEFER is not an identity alias or a product-ID rule.
+  if (melatonin.test(withoutMelatoninFreeClaims(identity))) return melatoninExcluded;
+
+  // Keep identity, labelled ingredients and unstructured claims separate. Merchant
+  // classifications cannot cancel a finding from either of the first two channels.
+  const description = String(row.description || "").replace(/<[^>]*>/g, " ");
+  const explicitIngredients = Array.isArray(row.ingredients) ? row.ingredients.join(", ") : String(row.ingredients || "");
+  const ingredientPanels = [...description.matchAll(/\b(?:active\s+ingredients?|ingredients(?:\s*&\s*allergens)?)\s*:\s*([^.;]+)(?=[.;]|$)/gi)]
+    .map(match => match[1]);
+  const positiveClaims = [...description.matchAll(/(?:^|[.!?]\s+)\s*(?:(?:this product|the formula)\s+)?contains\s+(?!no\b)([^.;]+)(?=[.;]|$)/gi)]
+    .map(match => match[0]);
+  const ingredientEvidence = [explicitIngredients, ...ingredientPanels, ...positiveClaims].join(" ");
+  if (melatonin.test(withoutMelatoninFreeClaims(ingredientEvidence))) return melatoninExcluded;
+
+  const namedCode = [...names, ...categories].map(policyCompound).find(Boolean);
+  const ingredientCode = policyCompound(ingredientEvidence);
+  const code = namedCode || ingredientCode;
+  if (code) return { state: "EXCLUDE", code, reason: ["EXCLUDE_SARM", "EXCLUDE_PEPTIDE"].includes(code)
+    ? "prohibited catalogue type: SARM or peptide" : "prohibited catalogue type: verified excluded identity or active ingredient" };
+
   if (/\blimitlesss?\s+nootropic\b/i.test(identity)) return {
     state: "DEFER", code: "DEFER_OWNER_NAMED_PRODUCT", reason: "catalogue policy deferred: Limitless Nootropic requires owner review",
   };
-  if (/\bpeptides?\b/i.test(identity) && !/\b(?:collagen|whey|protein)\b/i.test(identity)) return {
-    state: "DEFER", code: "DEFER_PEPTIDE_REVIEW", reason: "catalogue policy deferred: unresolved peptide identity",
+
+  const supportingEvidence = safeCreateEvidenceText({ ...row, description });
+  if (melatonin.test(withoutMelatoninFreeClaims(supportingEvidence)) || policyCompound(supportingEvidence)) return {
+    state: "DEFER", code: "DEFER_INGREDIENT_REVIEW", reason: "catalogue policy deferred: unverified ingredient reference",
   };
-  const supportingEvidence = safeCreateEvidenceText(row);
-  if (melatonin.test(withoutMelatoninFreeClaims(supportingEvidence))
-    || PROHIBITED_CATALOGUE_TYPE_PATTERNS.some(pattern => pattern.test(supportingEvidence))) return {
-    state: "DEFER", code: "DEFER_INGREDIENT_REVIEW", reason: "catalogue policy deferred: description-only ingredient evidence",
+
+  const productIdentity = names.join(" ");
+  const nutritionEvidence = [productIdentity, ingredientEvidence, description].join(" ");
+  const nutritionalProteinName = /\b(?:whey protein|hydroly[sz]ed (?:whey|casein|protein)|(?:whey|casein) (?:protein )?hydrolysate)\b/i.test(productIdentity);
+  if (/\bpeptides?\b/i.test([productIdentity, ingredientEvidence].join(" "))
+    && !NUTRITIONAL_PEPTIDES.test(nutritionEvidence) && !nutritionalProteinName) return {
+    state: "DEFER", code: "DEFER_PEPTIDE_REVIEW", reason: "catalogue policy deferred: unresolved peptide identity",
   };
   return null;
 }
@@ -952,9 +988,19 @@ function getProhibitedCatalogueTypeReason(row) {
 
 function assertCataloguePolicyAllowsRecords(records) {
   const blocked = records.flatMap(record => {
-    const candidates = [record.product?.name, record.mapping?.external_name,
-      record.variant?.display_name && [record.product?.name, record.variant.display_name].filter(Boolean).join(" ")].filter(Boolean);
-    const decisions = candidates.map(name => cataloguePolicyDecision({ product_name: name })).filter(Boolean);
+    const decisions = [
+      cataloguePolicyDecision({
+        ...record.source,
+        product_name: record.source?.product_name || record.mapping?.external_name,
+        external_name: record.mapping?.external_name,
+      }),
+      cataloguePolicyDecision({
+        product_name: record.product?.name,
+        evidence_name: record.variant?.display_name,
+        description: record.product?.description || record.source?.description,
+        ingredients: record.product?.ingredients ?? record.source?.ingredients,
+      }),
+    ].filter(Boolean);
     const decision = decisions.find(value => value.state === "EXCLUDE") || decisions[0];
     return decision ? [{ product_id: String(record.product?.id), variant_id: String(record.variant?.id),
       mapping_id: String(record.mapping?.id), offer_id: String(record.offer?.id),
@@ -968,6 +1014,43 @@ function assertCataloguePolicyAllowsRecords(records) {
   throw error;
 }
 
+function assertCataloguePolicyAllowsPlan(plan, source) {
+  assertCataloguePolicyAllowsRecords([{
+    product: { ...plan?.expected_state?.product, ...plan?.product?.values },
+    variant: { ...plan?.expected_state?.product_variant, ...plan?.product_variant?.values },
+    mapping: { ...plan?.expected_state?.retailer_product, ...plan?.retailer_product?.values },
+    offer: plan?.expected_state?.offer,
+    source,
+  }]);
+}
+
+const CATALOGUE_POLICY_REVIEW_FIELDS = /** @type {const} */ ("source_evidence,before_state,proposed_state,current_policy_product:products!current_product_id(name,description),proposed_policy_product:products!proposed_product_id(name,description),current_policy_variant:product_variants!current_variant_id(display_name),proposed_policy_variant:product_variants!proposed_variant_id(display_name)");
+
+function cataloguePolicyReviewDecision(review) {
+  const evidence = review.source_evidence;
+  const rows = [evidence, evidence?.source, review.before_state, review.proposed_state];
+  const decisions = rows.filter(row => row && typeof row === "object").map(row => cataloguePolicyDecision({
+    product_name: row.product_name || row.canonical_product_name,
+    external_name: row.external_name || row.source_name || row.title,
+    evidence_name: row.variant_name || row.canonical_variant_name,
+    description: row.description,
+    ingredients: row.ingredients,
+    raw_category: row.raw_category,
+  })).filter(Boolean);
+  for (const key of ["current", "proposed"]) {
+    const product = review[key + "_policy_product"];
+    const variant = review[key + "_policy_variant"];
+    if (!product && !variant) continue;
+    const decision = cataloguePolicyDecision({
+      product_name: product?.name,
+      evidence_name: variant?.display_name,
+      description: product?.description,
+    });
+    if (decision) decisions.push(decision);
+  }
+  return decisions.find(decision => decision.state === "EXCLUDE") || decisions[0] || null;
+}
+
 const SCOPE_BINDING_KEYS = ["mapping_id", "offer_id", "external_product_id", "external_variant_id", "canonical_product_id", "canonical_variant_id"];
 function catalogueScopeBindings(manifest) {
   return [...manifest.rows, ...(manifest.historical_withdrawn_rows || [])].map(row =>
@@ -978,7 +1061,10 @@ function catalogueScopeBindings(manifest) {
 // A partition of the existing approved manifest, not another visibility registry.
 // Every physical binding is checked before any row can leave classifier input.
 function reconcileApprovedCatalogueScope(manifest, records) {
-  if (!manifest.historical_withdrawn_rows) return { records, historical_records: [] };
+  if (!manifest.historical_withdrawn_rows) {
+    assertCataloguePolicyAllowsRecords(records);
+    return { records, historical_records: [] };
+  }
   const fail = message => { const error = new Error(message); error.code = "CATALOGUE_SCOPE_NOT_ACTIVATED"; throw error; };
   const bindings = catalogueScopeBindings(manifest);
   const hash = require("node:crypto").createHash("sha256").update(canonicalJson(bindings)).digest("hex");
@@ -1659,6 +1745,9 @@ function formatPreflightReport(report) {
 module.exports = {
   cataloguePolicyDecision,
   assertCataloguePolicyAllowsRecords,
+  assertCataloguePolicyAllowsPlan,
+  cataloguePolicyReviewDecision,
+  CATALOGUE_POLICY_REVIEW_FIELDS,
   catalogueScopeBindings,
   reconcileApprovedCatalogueScope,
   analyzeFeedRows,
