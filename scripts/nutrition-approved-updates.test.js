@@ -1205,3 +1205,54 @@ test("reviewed catalogue metadata updates fixed fields and reads back all exact 
     await assert.rejects(reviewedMetadata.verifyState(client, plan, { applied: true }), /after-state/);
   }
 });
+
+test("reviewed canonical image recovery rejects non-image writes and verifies exact source identity", async () => {
+  const plan = reviewedMetadataFixture();
+  const sourceHash = "e".repeat(64);
+  const permissionHash = "be5bff4add7595900817400a572e396dfa9558a816a5cd28716fa90a0dcebd1c";
+  plan.operation = "exact-missing-product-image";
+  plan.review_sha256 = "18fdf23f8ea9b2cb6c4d3b6d2d3071cf1b23d4229e0abe4f7ed10f0e6c92de7e";
+  plan.fact_review_sha256s = [sourceHash, permissionHash];
+  const row = plan.rows[0];
+  Object.assign(row.product, { image: null, merged_at: null });
+  Object.assign(row.bindings[0], { retailer_id: 17, external_product_id: "7003", external_variant_id: "7004", external_sku: row.sku });
+  row.reviewed_source = { mapping_id: 303, retailer_id: 17, external_product_id: "7003", external_variant_id: "7004",
+    image_id: "7005", method: "EXACT_SHOPIFY_VARIANT_IMAGE", source_evidence_sha256: sourceHash, display_permission_sha256: permissionHash };
+  row.changes = { image: "https://cdn.shopify.com/s/files/1/1234/exact-pack.png?v=42" };
+  assert.equal(reviewedMetadata.validateTypedPlan(plan), plan);
+  for (const mutate of [
+    copy => { copy.target_environment = "STAGING"; },
+    copy => { copy.rows[0].product.id++; },
+    copy => { copy.rows[0].product.image = row.changes.image; },
+    copy => { copy.rows[0].bindings[0].external_variant_id = "7006"; },
+    copy => { copy.rows[0].reviewed_source.source_evidence_sha256 = "f".repeat(64); },
+    copy => { copy.rows[0].changes.name = "Unauthorised"; },
+    copy => { copy.rows[0].changes.image = "https://cdn.shopify.com.evil.test/s/files/1/image.png"; },
+    copy => { copy.rows[0].changes.image = "https://cdn.shopify.com/s/files/1/a%5Cb.png"; },
+  ]) {
+    const changed = structuredClone(plan);
+    mutate(changed);
+    assert.throws(() => reviewedMetadata.validateTypedPlan(changed));
+  }
+  const dbProduct = structuredClone(row.product);
+  const statements = [];
+  const client = { async query(sql, values) {
+    statements.push(sql);
+    if (sql.startsWith("select to_jsonb(p)")) return { rows: [{ row: structuredClone(dbProduct) }] };
+    if (sql.startsWith("select to_jsonb(v)")) return { rows: row.variants.map(row => ({ row })) };
+    if (sql.startsWith("select to_jsonb(m)")) return { rows: row.bindings.map(row => ({ row })) };
+    assert.equal(sql, "update public.products set image=$1 where id=$2 and image is not distinct from $3::text returning id");
+    assert.deepEqual(values, [row.changes.image, row.product.id, null]);
+    dbProduct.image = values[0];
+    return { rowCount: 1 };
+  } };
+  dbProduct.name = "Changed exact pack";
+  await assert.rejects(reviewedMetadata.applyReviewedRows(client, plan), /before-state/);
+  assert.equal(statements.some(sql => sql.startsWith("update")), false);
+  dbProduct.name = row.product.name;
+  const applied = await reviewedMetadata.applyReviewedRows(client, plan);
+  assert.deepEqual(applied, { changed_products: [{ product_id: "101", fields: ["image"] }], changed_variants: [] });
+  await reviewedMetadata.verifyState(client, plan, { applied: true });
+  await assert.rejects(reviewedMetadata.applyReviewedRows(client, plan), /before-state/);
+  assert.equal(statements.filter(sql => sql.startsWith("update")).length, 1);
+});
