@@ -1,0 +1,2030 @@
+{
+  "source": {
+    "captured_at": "2026-12-10T13:57:54.353Z",
+    "sha256": "cdd9d629def1ae4bb0941f464f58e0ba7780fece2bba2fcf19eb7b0dfe4a4543"
+  },
+  "method": "Native vendor, product brand, prior verified canonical bindings and exact SKU cross-check. SKU prefix was only a search lead. Each source and retailer mapping was independently deduplicated.",
+  "additional_source_identities_absent_from_name_filter": [],
+  "native_brand_values": [
+    "Per4m"
+  ],
+  "metrics": {
+    "raw_variant_count": 354,
+    "native_parents": 52,
+    "published": 288,
+    "published_at_source_available": 226,
+    "source_available": 264,
+    "unpublished": 66,
+    "unpublished_available": 38,
+    "accessories": 1,
+    "permanent_exclusions": 0,
+    "canonical_families_with_pplabs_offers": 26,
+    "eligible_supplement_variants": 353,
+    "available_eligible_supplement_variants": 263,
+    "raw_percent": 81.36,
+    "available_raw_percent": 85.61,
+    "eligible_percent": 81.59,
+    "available_eligible_percent": 85.93,
+    "after_immediate": {
+      "published": 299,
+      "available_published": 233,
+      "raw_percent": 84.46,
+      "available_raw_percent": 88.26,
+      "eligible_percent": 84.7,
+      "available_eligible_percent": 88.59
+    },
+    "after_conditional": {
+      "published": 318,
+      "available_published": 236,
+      "raw_percent": 89.83,
+      "available_raw_percent": 89.39,
+      "eligible_percent": 90.08,
+      "available_eligible_percent": 89.73
+    }
+  },
+  "family_physical_pack_groups": [
+    {
+      "source_names": [
+        "Per4m ZMA 120 Caps"
+      ],
+      "native_shopify_parent_ids": [
+        "16093586915662"
+      ],
+      "size": "120 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER312",
+          "name": "120 Caps",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 120 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER312",
+          "blocker": "The exact source pack is 120 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m KSM-66 Ashwagandha 60 Caps"
+      ],
+      "native_shopify_parent_ids": [
+        "16093574725966"
+      ],
+      "size": "60 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [
+        "PER168"
+      ],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER168",
+          "name": "60 Caps",
+          "in_stock": true,
+          "decision": "NEW_PACK_ANCHOR",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        }
+      ],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Vitamin C 60 Caps"
+      ],
+      "native_shopify_parent_ids": [
+        "16093537403214"
+      ],
+      "size": "60 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER352",
+          "name": "60 Caps",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 60 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER352",
+          "blocker": "The exact source pack is 60 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Glutamine 400g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093475864910"
+      ],
+      "size": "400 g",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [
+        "PER285"
+      ],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER285",
+          "name": "Unflavoured",
+          "in_stock": true,
+          "decision": "NEW_PACK_ANCHOR",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        }
+      ],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "PER4M Advanced Omega-3 90 Softgels"
+      ],
+      "native_shopify_parent_ids": [
+        "16093583016270"
+      ],
+      "size": "90 softgels",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER169",
+          "name": "90 Softgels",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 90 softgels. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER169",
+          "blocker": "The exact source pack is 90 softgels. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Liver Support 90 Caps"
+      ],
+      "native_shopify_parent_ids": [
+        "16093575676238"
+      ],
+      "size": "90 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER351",
+          "name": "90 Caps",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 90 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER351",
+          "blocker": "The exact source pack is 90 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "PER4M Sleep 120 Capsules"
+      ],
+      "native_shopify_parent_ids": [
+        "16093541695822"
+      ],
+      "size": "120 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [
+        "PER311"
+      ],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER311",
+          "name": "120 Caps",
+          "in_stock": true,
+          "decision": "NEW_PACK_ANCHOR",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        }
+      ],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Magnesium 120 Caps"
+      ],
+      "native_shopify_parent_ids": [
+        "16054811656526"
+      ],
+      "size": "120 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER331",
+          "name": "Default Title",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 120 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER331",
+          "blocker": "The exact source pack is 120 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Cream of Rice 2kg"
+      ],
+      "native_shopify_parent_ids": [
+        "16080849174862"
+      ],
+      "size": "2 kg",
+      "pack_count": 1,
+      "total": 17,
+      "published": 0,
+      "published_available": 0,
+      "missing": 17,
+      "missing_available": 1,
+      "protected_qualified": [
+        "PER182"
+      ],
+      "future_anchor_dependents": [
+        "PER174",
+        "PER176",
+        "PER403",
+        "PER404",
+        "PER242",
+        "PER402",
+        "PER241",
+        "PER178",
+        "PER179",
+        "PER177",
+        "PER173",
+        "PER180",
+        "PER172",
+        "PER181",
+        "PER171",
+        "PER175"
+      ],
+      "missing_variants": [
+        {
+          "sku": "PER174",
+          "name": "Red Velvet Cake",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER176",
+          "name": "Blueberry Muffin",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER403",
+          "name": "Vanilla Creme",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER404",
+          "name": "Salted Caramel",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER242",
+          "name": "Cookies N Creme",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER402",
+          "name": "Sticky Toffee Pudding",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER241",
+          "name": "Apple Strudel",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER178",
+          "name": "Caramel Biscuit",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER182",
+          "name": "Cherry Bakewell",
+          "in_stock": true,
+          "decision": "NEW_PACK_ANCHOR",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        },
+        {
+          "sku": "PER179",
+          "name": "Carrot Cake",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER177",
+          "name": "Chocolate Brownie Batter",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER173",
+          "name": "Chocolate Peanut Butter",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER180",
+          "name": "Chocolate Orange",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER172",
+          "name": "Jammy Biscuit",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER181",
+          "name": "Cinnamon Donut",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER171",
+          "name": "White Chocolate Hazelnut",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        },
+        {
+          "sku": "PER175",
+          "name": "Banana Creme",
+          "in_stock": false,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback."
+        }
+      ],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "PER4M Krill Oil Omega-3 & Astaxanthin 120 Softgels"
+      ],
+      "native_shopify_parent_ids": [
+        "16093595402574"
+      ],
+      "size": "120 softgels",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER394",
+          "name": "120 Softgels",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 120 softgels. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER394",
+          "blocker": "The exact source pack is 120 softgels. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "PER4M Relax Stress Support 375g"
+      ],
+      "native_shopify_parent_ids": [
+        "16091838251342"
+      ],
+      "size": "375 g",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER191",
+          "name": "Chocolate",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "Exact Chocolate hot drink powder 375g. Existing 2927 is a 375g choice with null format and flavour. Review exact metadata instead of creating a second powder variant."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER191",
+          "blocker": "Exact Chocolate hot drink powder 375g. Existing 2927 is a 375g choice with null format and flavour. Review exact metadata instead of creating a second powder variant.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Hydrate Advanced Electrolyte Shot 12x100ml",
+        "PER4M Hydrate Advanced Electrolyte Shot 12 x 100ml"
+      ],
+      "native_shopify_parent_ids": [
+        "16080855204174",
+        "16093507518798"
+      ],
+      "size": "100 ml",
+      "pack_count": 12,
+      "total": 3,
+      "published": 0,
+      "published_available": 0,
+      "missing": 3,
+      "missing_available": 3,
+      "protected_qualified": [
+        "PER274"
+      ],
+      "future_anchor_dependents": [
+        "PER273",
+        "PER275"
+      ],
+      "missing_variants": [
+        {
+          "sku": "PER274",
+          "name": "Strawberry Blackcurrant",
+          "in_stock": true,
+          "decision": "NEW_PACK_ANCHOR",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        },
+        {
+          "sku": "PER273",
+          "name": "Pink Lemonade",
+          "in_stock": true,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 12-bottle electrolyte case verified. Bind to the future Strawberry Blackcurrant anchor."
+        },
+        {
+          "sku": "PER275",
+          "name": "Raspberry Cherry",
+          "in_stock": true,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Exact 12-bottle electrolyte case verified. Bind to the future Strawberry Blackcurrant anchor."
+        }
+      ],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Creatine Sherbet 310g"
+      ],
+      "native_shopify_parent_ids": [
+        "16183889756494",
+        "16093496738126"
+      ],
+      "size": "310 g",
+      "pack_count": 1,
+      "total": 5,
+      "published": 5,
+      "published_available": 5,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "PER4M Meal Replacement 1.8kg"
+      ],
+      "native_shopify_parent_ids": [
+        "16093494870350"
+      ],
+      "size": "1.8 kg",
+      "pack_count": 1,
+      "total": 11,
+      "published": 11,
+      "published_available": 7,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m EAA XTRA 420g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093528097102"
+      ],
+      "size": "420 g",
+      "pack_count": 1,
+      "total": 11,
+      "published": 11,
+      "published_available": 8,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Plant Protein 2kg"
+      ],
+      "native_shopify_parent_ids": [
+        "16061301719374"
+      ],
+      "size": "2 kg",
+      "pack_count": 1,
+      "total": 9,
+      "published": 8,
+      "published_available": 7,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER090",
+          "name": "Chocotella/Choconut",
+          "in_stock": true,
+          "decision": "FLAVOUR_IDENTITY_CONFLICT",
+          "blocker": "Exact 2kg SKU uses Chocotella/Choconut. Canonical 1481 and 4413 are separate active candidates; exact barcode or pack mapping is needed."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER090",
+          "blocker": "Exact 2kg SKU uses Chocotella/Choconut. Canonical 1481 and 4413 are separate active candidates; exact barcode or pack mapping is needed.",
+          "status": "FLAVOUR_IDENTITY_CONFLICT"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Creatine Sherbet Sticks – 20 Sticks"
+      ],
+      "native_shopify_parent_ids": [
+        "16174433108302"
+      ],
+      "size": "6.1 g stick",
+      "pack_count": 20,
+      "total": 5,
+      "published": 5,
+      "published_available": 5,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "PER4M Liquid Chalk 250ml"
+      ],
+      "native_shopify_parent_ids": [
+        "16093606281550"
+      ],
+      "size": "250 ml",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER148",
+          "name": "250ml",
+          "in_stock": true,
+          "decision": "ACCESSORY_PRIORITY_HOLD",
+          "blocker": "Liquid chalk is a grip accessory."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER148",
+          "blocker": "Liquid chalk is a grip accessory.",
+          "status": "ACCESSORY_PRIORITY_HOLD"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Creatine 150g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093593731406"
+      ],
+      "size": "150 g",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER147",
+          "name": "Unflavoured",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The 150g powder and 50 servings are verified. Canonical 2989 displays the correct net weight but neither it nor its peer explicitly binds Unflavoured. Require reviewed flavour evidence and binding."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER147",
+          "blocker": "The 150g powder and 50 servings are verified. Canonical 2989 displays the correct net weight but neither it nor its peer explicitly binds Unflavoured. Require reviewed flavour evidence and binding.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "PER4M Curcumin 60 Capsules"
+      ],
+      "native_shopify_parent_ids": [
+        "16093571154254"
+      ],
+      "size": "60 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER333",
+          "name": "60 Caps",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 60 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER333",
+          "blocker": "The exact source pack is 60 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "PER4M Multi-Vitamins 30 Capsules"
+      ],
+      "native_shopify_parent_ids": [
+        "16093546479950"
+      ],
+      "size": "30 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER313",
+          "name": "30 Caps",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 30 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER313",
+          "blocker": "The exact source pack is 30 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "PER4M Joint 120 Capsules"
+      ],
+      "native_shopify_parent_ids": [
+        "16093541990734"
+      ],
+      "size": "120 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER334",
+          "name": "120 Caps",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 120 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER334",
+          "blocker": "The exact source pack is 120 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Creatine 90 Caps"
+      ],
+      "native_shopify_parent_ids": [
+        "16093501849934"
+      ],
+      "size": "90 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER332",
+          "name": "90 Caps",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 90 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER332",
+          "blocker": "The exact source pack is 90 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "PER4M Multi-Blend Collagen 301g / 360g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093501522254"
+      ],
+      "size": "360 g tub stated by source",
+      "pack_count": 1,
+      "total": 3,
+      "published": 0,
+      "published_available": 0,
+      "missing": 3,
+      "missing_available": 2,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER428",
+          "name": "Strawberry Blackcurrant",
+          "in_stock": true,
+          "decision": "PHYSICAL_PACK_CONFLICT",
+          "blocker": "PPLabs and manufacturer show Strawberry Blackcurrant 360g, but the distributor binds the exact merchant SKU to 301g. Need current SKU-linked pack photo or GTIN. Preserve the 301g canonical variants."
+        },
+        {
+          "sku": "PER430",
+          "name": "Apple & Mango",
+          "in_stock": true,
+          "decision": "PHYSICAL_PACK_CONFLICT",
+          "blocker": "PPLabs and manufacturer show Apple & Mango 360g, but the distributor binds the exact merchant SKU to 301g. Need current SKU-linked pack photo or GTIN. Preserve the 301g canonical variants."
+        },
+        {
+          "sku": "PER429",
+          "name": "Raspberry Cherry",
+          "in_stock": false,
+          "decision": "PHYSICAL_PACK_CONFLICT",
+          "blocker": "PPLabs and manufacturer show Raspberry Cherry 360g, but the distributor binds the exact merchant SKU to 301g. Need current SKU-linked pack photo or GTIN. Preserve the 301g canonical variants."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER428",
+          "blocker": "PPLabs and manufacturer show Strawberry Blackcurrant 360g, but the distributor binds the exact merchant SKU to 301g. Need current SKU-linked pack photo or GTIN. Preserve the 301g canonical variants.",
+          "status": "PHYSICAL_PACK_CONFLICT"
+        },
+        {
+          "sku": "PER430",
+          "blocker": "PPLabs and manufacturer show Apple & Mango 360g, but the distributor binds the exact merchant SKU to 301g. Need current SKU-linked pack photo or GTIN. Preserve the 301g canonical variants.",
+          "status": "PHYSICAL_PACK_CONFLICT"
+        },
+        {
+          "sku": "PER429",
+          "blocker": "PPLabs and manufacturer show Raspberry Cherry 360g, but the distributor binds the exact merchant SKU to 301g. Need current SKU-linked pack photo or GTIN. Preserve the 301g canonical variants.",
+          "status": "PHYSICAL_PACK_CONFLICT"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "PER4M Multi-Blend Collagen 301g / 360g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093501522254"
+      ],
+      "size": "301 g tub",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 0,
+      "protected_qualified": [
+        "PER427"
+      ],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER427",
+          "name": "Unflavoured",
+          "in_stock": false,
+          "decision": "EXACT_EXISTING",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        }
+      ],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "PER4M Gut Health 30 Capsules"
+      ],
+      "native_shopify_parent_ids": [
+        "16093494182222"
+      ],
+      "size": "30 capsules",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER392",
+          "name": "30 Caps",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 30 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER392",
+          "blocker": "The exact source pack is 30 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "PER4M Multi-Blend Collagen 60g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093493952846"
+      ],
+      "size": "60 g",
+      "pack_count": 1,
+      "total": 2,
+      "published": 0,
+      "published_available": 0,
+      "missing": 2,
+      "missing_available": 2,
+      "protected_qualified": [
+        "PER431"
+      ],
+      "future_anchor_dependents": [
+        "PER433"
+      ],
+      "missing_variants": [
+        {
+          "sku": "PER431",
+          "name": "Strawberry Blackcurrant",
+          "in_stock": true,
+          "decision": "NEW_PACK_ANCHOR",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        },
+        {
+          "sku": "PER433",
+          "name": "Apple & Mango",
+          "in_stock": true,
+          "decision": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+          "blocker": "Manufacturer and exact supplier corroborate Apple & Mango MINI 60g. Bind to the future MINI anchor."
+        }
+      ],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Energy Pre Workout 390g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093481107790"
+      ],
+      "size": "390 g",
+      "pack_count": 1,
+      "total": 11,
+      "published": 9,
+      "published_available": 2,
+      "missing": 2,
+      "missing_available": 0,
+      "protected_qualified": [
+        "PER272"
+      ],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER272",
+          "name": "Gummy Worms",
+          "in_stock": false,
+          "decision": "EXACT_EXISTING",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        },
+        {
+          "sku": "PER264",
+          "name": "Peach Sweets",
+          "in_stock": false,
+          "decision": "V4_EXACT_IDENTITY_PENDING",
+          "blocker": "Exact trade SKU and weight support a spelling-only alias. Owner identity approval is required."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER264",
+          "blocker": "Exact trade SKU and weight support a spelling-only alias. Owner identity approval is required.",
+          "status": "V4_EXACT_IDENTITY_PENDING"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Greens 144g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093477798222"
+      ],
+      "size": "144 g",
+      "pack_count": 1,
+      "total": 4,
+      "published": 4,
+      "published_available": 4,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Amino Burn 240g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093476553038"
+      ],
+      "size": "240 g",
+      "pack_count": 1,
+      "total": 3,
+      "published": 1,
+      "published_available": 1,
+      "missing": 2,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER038",
+          "name": "Strawberry Lime Twist",
+          "in_stock": true,
+          "decision": "FLAVOUR_REVIEW",
+          "blocker": "Exact 240g SKU verified. The existing target label omits Twist. Confirm exact same recipe before owner alias approval."
+        },
+        {
+          "sku": "PER039",
+          "name": "Mango Orange",
+          "in_stock": false,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "Exact 240g Mango Orange trade SKU. Candidate 987 stores 30 servings. The existing variant needs exact package-to-serving reconciliation before any change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER038",
+          "blocker": "Exact 240g SKU verified. The existing target label omits Twist. Confirm exact same recipe before owner alias approval.",
+          "status": "FLAVOUR_REVIEW"
+        },
+        {
+          "sku": "PER039",
+          "blocker": "Exact 240g Mango Orange trade SKU. Candidate 987 stores 30 servings. The existing variant needs exact package-to-serving reconciliation before any change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Creatine 400g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093473407310",
+        "16054836953422"
+      ],
+      "size": "400 g",
+      "pack_count": 1,
+      "total": 7,
+      "published": 7,
+      "published_available": 5,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Egg Protein 1.8kg"
+      ],
+      "native_shopify_parent_ids": [
+        "16080854122830"
+      ],
+      "size": "1.8 kg",
+      "pack_count": 1,
+      "total": 5,
+      "published": 5,
+      "published_available": 3,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "PER4M PRE 570g"
+      ],
+      "native_shopify_parent_ids": [
+        "16093490512206"
+      ],
+      "size": "570 g",
+      "pack_count": 1,
+      "total": 14,
+      "published": 13,
+      "published_available": 4,
+      "missing": 1,
+      "missing_available": 0,
+      "protected_qualified": [
+        "PER188"
+      ],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER188",
+          "name": "Gummy Worms",
+          "in_stock": false,
+          "decision": "EXACT_EXISTING",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        }
+      ],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Plant Protein 900–908g"
+      ],
+      "native_shopify_parent_ids": [
+        "16080853303630"
+      ],
+      "size": "900 g tub",
+      "pack_count": 1,
+      "total": 6,
+      "published": 4,
+      "published_available": 3,
+      "missing": 2,
+      "missing_available": 0,
+      "protected_qualified": [
+        "PER117"
+      ],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER019",
+          "name": "Vanilla",
+          "in_stock": false,
+          "decision": "FLAVOUR_REVIEW",
+          "blocker": "Exact 900g SKU verified. Verify that the 900g Vanilla and Vanilla Creme labels are the same recipe before any owner alias approval."
+        },
+        {
+          "sku": "PER117",
+          "name": "Strawberry Creme",
+          "in_stock": false,
+          "decision": "EXACT_EXISTING",
+          "blocker": "Exact native product, physical pack and flavour corroborated. Protected validation required."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER019",
+          "blocker": "Exact 900g SKU verified. Verify that the 900g Vanilla and Vanilla Creme labels are the same recipe before any owner alias approval.",
+          "status": "FLAVOUR_REVIEW"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Plant Protein 900–908g"
+      ],
+      "native_shopify_parent_ids": [
+        "16080853303630"
+      ],
+      "size": "908 g stated by source",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER033",
+          "name": "Chocolate Orange",
+          "in_stock": true,
+          "decision": "PHYSICAL_PACK_CONFLICT",
+          "blocker": "PPLabs explicitly assigns this SKU 908g. Trade SKU is 900g. Obtain current PER033 pack-label photograph and barcode."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER033",
+          "blocker": "PPLabs explicitly assigns this SKU 908g. Trade SKU is 900g. Obtain current PER033 pack-label photograph and barcode.",
+          "status": "PHYSICAL_PACK_CONFLICT"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Egg White Protein 900g"
+      ],
+      "native_shopify_parent_ids": [
+        "16067567092046"
+      ],
+      "size": "900 g",
+      "pack_count": 1,
+      "total": 5,
+      "published": 5,
+      "published_available": 4,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Whey Hydrate 900g"
+      ],
+      "native_shopify_parent_ids": [
+        "16068957733198"
+      ],
+      "size": "900 g",
+      "pack_count": 1,
+      "total": 7,
+      "published": 7,
+      "published_available": 3,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Creatine Sherbet 93g"
+      ],
+      "native_shopify_parent_ids": [
+        "16068549902670"
+      ],
+      "size": "93 g",
+      "pack_count": 1,
+      "total": 5,
+      "published": 5,
+      "published_available": 5,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m D3 Plus K2 120 Tabs"
+      ],
+      "native_shopify_parent_ids": [
+        "16080836591950"
+      ],
+      "size": "120 tablets",
+      "pack_count": 1,
+      "total": 1,
+      "published": 0,
+      "published_available": 0,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER170",
+          "name": "120 Tabs",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "The exact source pack is 120 tablets. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER170",
+          "blocker": "The exact source pack is 120 tablets. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Protein Pancakes 1.2kg"
+      ],
+      "native_shopify_parent_ids": [
+        "16080856908110"
+      ],
+      "size": "1.2 kg",
+      "pack_count": 1,
+      "total": 4,
+      "published": 0,
+      "published_available": 0,
+      "missing": 4,
+      "missing_available": 2,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER261",
+          "name": "Chocolate Chip",
+          "in_stock": false,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants."
+        },
+        {
+          "sku": "PER300",
+          "name": "Caramel Biscuit",
+          "in_stock": false,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants."
+        },
+        {
+          "sku": "PER262",
+          "name": "Cookies N Cream",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants."
+        },
+        {
+          "sku": "PER260",
+          "name": "Blueberry Muffin",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER261",
+          "blocker": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        },
+        {
+          "sku": "PER300",
+          "blocker": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        },
+        {
+          "sku": "PER262",
+          "blocker": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        },
+        {
+          "sku": "PER260",
+          "blocker": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Hydration 210g"
+      ],
+      "native_shopify_parent_ids": [
+        "16060405350734"
+      ],
+      "size": "210 g",
+      "pack_count": 1,
+      "total": 17,
+      "published": 17,
+      "published_available": 15,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Energy Pre Workout Shot 12x100ml"
+      ],
+      "native_shopify_parent_ids": [
+        "16059565441358"
+      ],
+      "size": "100 ml",
+      "pack_count": 12,
+      "total": 4,
+      "published": 3,
+      "published_available": 3,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [
+        "PER360"
+      ],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER360",
+          "name": "Gummy Worms",
+          "in_stock": true,
+          "decision": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+          "blocker": "Resolved prior pack/formulation hold with exact PER360 case SKU, native Gummy Worms panel, 350mg per 100ml bottle and existing exact same-parent case variants. Single-bottle targets remain separate."
+        }
+      ],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Isolate Zero 900g"
+      ],
+      "native_shopify_parent_ids": [
+        "16057173999950"
+      ],
+      "size": "900 g",
+      "pack_count": 1,
+      "total": 20,
+      "published": 16,
+      "published_available": 9,
+      "missing": 4,
+      "missing_available": 2,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER064",
+          "name": "Choc Brownie Batter",
+          "in_stock": true,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "Trade confirms Choc Brownie Batter 900g powder. Existing peer and canonical label corroborate Chocolate Brownie Batter. Existing 991 has null format. Proposed exact format review preserves every other field."
+        },
+        {
+          "sku": "PER086",
+          "name": "Strawberry",
+          "in_stock": false,
+          "decision": "FLAVOUR_OR_FORMULATION_CONFLICT",
+          "blocker": "The trade SKU names Strawberry, while target 1970 and current canonical peer name Strawberry Creme. Exact 900g label or matching barcode is needed."
+        },
+        {
+          "sku": "PER283",
+          "name": "Chocolate Eggs'plosion (Limited Edition)",
+          "in_stock": true,
+          "decision": "PHYSICAL_PACK_CONFLICT",
+          "blocker": "Current trade 900g agrees with listing. The previously conflicting limited-edition physical label remains unverified. Need current tub photo and GTIN."
+        },
+        {
+          "sku": "PER014",
+          "name": "Vanilla",
+          "in_stock": false,
+          "decision": "MISSING_LEGACY_DIMENSION",
+          "blocker": "Trade verifies 900g Vanilla. Existing 992 is Vanilla Creme and has null format. Need variant-specific label to establish alias first, then exact powder metadata."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER064",
+          "blocker": "Trade confirms Choc Brownie Batter 900g powder. Existing peer and canonical label corroborate Chocolate Brownie Batter. Existing 991 has null format. Proposed exact format review preserves every other field.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        },
+        {
+          "sku": "PER086",
+          "blocker": "The trade SKU names Strawberry, while target 1970 and current canonical peer name Strawberry Creme. Exact 900g label or matching barcode is needed.",
+          "status": "FLAVOUR_OR_FORMULATION_CONFLICT"
+        },
+        {
+          "sku": "PER283",
+          "blocker": "Current trade 900g agrees with listing. The previously conflicting limited-edition physical label remains unverified. Need current tub photo and GTIN.",
+          "status": "PHYSICAL_PACK_CONFLICT"
+        },
+        {
+          "sku": "PER014",
+          "blocker": "Trade verifies 900g Vanilla. Existing 992 is Vanilla Creme and has null format. Need variant-specific label to establish alias first, then exact powder metadata.",
+          "status": "MISSING_LEGACY_DIMENSION"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Advanced Protein 1.8kg"
+      ],
+      "native_shopify_parent_ids": [
+        "16055786340686"
+      ],
+      "size": "1.8 kg",
+      "pack_count": 1,
+      "total": 12,
+      "published": 12,
+      "published_available": 10,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Advanced Protein 800g – 12 Flavours"
+      ],
+      "native_shopify_parent_ids": [
+        "16055779721550"
+      ],
+      "size": "800 g",
+      "pack_count": 1,
+      "total": 12,
+      "published": 12,
+      "published_available": 8,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Protein Bar 12x62g"
+      ],
+      "native_shopify_parent_ids": [
+        "16055496933710"
+      ],
+      "size": "62 g",
+      "pack_count": 12,
+      "total": 13,
+      "published": 13,
+      "published_available": 12,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Advanced Whey Protein 2.01kg – 44 Flavours"
+      ],
+      "native_shopify_parent_ids": [
+        "16055544873294"
+      ],
+      "size": "2.01 kg",
+      "pack_count": 1,
+      "total": 44,
+      "published": 42,
+      "published_available": 39,
+      "missing": 2,
+      "missing_available": 2,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER200",
+          "name": "Chocolate Mochaccino",
+          "in_stock": true,
+          "decision": "PHYSICAL_PACK_CONFLICT",
+          "blocker": "Current PPLabs parent says 2.01kg. Trade places this exact Mochaccino SKU under 1.8kg. Need label and GTIN for the exact PPLabs saleable tub."
+        },
+        {
+          "sku": "PER282",
+          "name": "Chocolate Eggs'plosion (Limited Edition)",
+          "in_stock": true,
+          "decision": "PHYSICAL_PACK_CONFLICT",
+          "blocker": "PPLabs 2.01kg and exact wholesale SKU 1.8kg conflict. Need current SKU label and GTIN."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER200",
+          "blocker": "Current PPLabs parent says 2.01kg. Trade places this exact Mochaccino SKU under 1.8kg. Need label and GTIN for the exact PPLabs saleable tub.",
+          "status": "PHYSICAL_PACK_CONFLICT"
+        },
+        {
+          "sku": "PER282",
+          "blocker": "PPLabs 2.01kg and exact wholesale SKU 1.8kg conflict. Need current SKU label and GTIN.",
+          "status": "PHYSICAL_PACK_CONFLICT"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Advanced Whey Protein 900g – 45 Flavours"
+      ],
+      "native_shopify_parent_ids": [
+        "16055633281358"
+      ],
+      "size": "900 g",
+      "pack_count": 1,
+      "total": 45,
+      "published": 44,
+      "published_available": 39,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER281",
+          "name": "Chocolate Egg'splosion (Limited Edition)",
+          "in_stock": true,
+          "decision": "PHYSICAL_PACK_CONFLICT",
+          "blocker": "Preserve historical Chocolate Egg'splosion hypothesis. Exact SKU needs current 900g retail pack photo, barcode and formulation."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER281",
+          "blocker": "Preserve historical Chocolate Egg'splosion hypothesis. Exact SKU needs current 900g retail pack photo, barcode and formulation.",
+          "status": "PHYSICAL_PACK_CONFLICT"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Whey Hydrate 1.8kg"
+      ],
+      "native_shopify_parent_ids": [
+        "16054811590990"
+      ],
+      "size": "1.8 kg",
+      "pack_count": 1,
+      "total": 7,
+      "published": 7,
+      "published_available": 6,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    },
+    {
+      "source_names": [
+        "Per4m Isolate Zero 2kg"
+      ],
+      "native_shopify_parent_ids": [
+        "16053982724430"
+      ],
+      "size": "2 kg",
+      "pack_count": 1,
+      "total": 20,
+      "published": 19,
+      "published_available": 16,
+      "missing": 1,
+      "missing_available": 1,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [
+        {
+          "sku": "PER284",
+          "name": "Chocolate Eggs'plosion (Limited Edition)",
+          "in_stock": true,
+          "decision": "PHYSICAL_PACK_CONFLICT",
+          "blocker": "Current trade 2kg agrees with listing. The previously conflicting limited-edition physical label remains unverified. Need current tub photo and GTIN."
+        }
+      ],
+      "outstanding": [
+        {
+          "sku": "PER284",
+          "blocker": "Current trade 2kg agrees with listing. The previously conflicting limited-edition physical label remains unverified. Need current tub photo and GTIN.",
+          "status": "PHYSICAL_PACK_CONFLICT"
+        }
+      ]
+    },
+    {
+      "source_names": [
+        "Per4m Creatine Gummies 375g"
+      ],
+      "native_shopify_parent_ids": [
+        "16032770392398"
+      ],
+      "size": "375 g",
+      "pack_count": 1,
+      "total": 3,
+      "published": 3,
+      "published_available": 3,
+      "missing": 0,
+      "missing_available": 0,
+      "protected_qualified": [],
+      "future_anchor_dependents": [],
+      "missing_variants": [],
+      "outstanding": []
+    }
+  ],
+  "conditional": {
+    "PER182": {
+      "proposed_anchor": "60870315704654",
+      "rows": [
+        {
+          "sku": "PER174",
+          "source_variant_id": "60870315442510",
+          "flavour": "Red Velvet Cake",
+          "in_stock": false
+        },
+        {
+          "sku": "PER176",
+          "source_variant_id": "60870315475278",
+          "flavour": "Blueberry Muffin",
+          "in_stock": false
+        },
+        {
+          "sku": "PER403",
+          "source_variant_id": "60870315508046",
+          "flavour": "Vanilla Creme",
+          "in_stock": false
+        },
+        {
+          "sku": "PER404",
+          "source_variant_id": "60870315540814",
+          "flavour": "Salted Caramel",
+          "in_stock": false
+        },
+        {
+          "sku": "PER242",
+          "source_variant_id": "60870315573582",
+          "flavour": "Cookies N Creme",
+          "in_stock": false
+        },
+        {
+          "sku": "PER402",
+          "source_variant_id": "60870315606350",
+          "flavour": "Sticky Toffee Pudding",
+          "in_stock": false
+        },
+        {
+          "sku": "PER241",
+          "source_variant_id": "60870315639118",
+          "flavour": "Apple Strudel",
+          "in_stock": false
+        },
+        {
+          "sku": "PER178",
+          "source_variant_id": "60870315671886",
+          "flavour": "Caramel Biscuit",
+          "in_stock": false
+        },
+        {
+          "sku": "PER179",
+          "source_variant_id": "60931510567246",
+          "flavour": "Carrot Cake",
+          "in_stock": false
+        },
+        {
+          "sku": "PER177",
+          "source_variant_id": "60931510600014",
+          "flavour": "Chocolate Brownie Batter",
+          "in_stock": false
+        },
+        {
+          "sku": "PER173",
+          "source_variant_id": "60931510632782",
+          "flavour": "Chocolate Peanut Butter",
+          "in_stock": false
+        },
+        {
+          "sku": "PER180",
+          "source_variant_id": "60931510665550",
+          "flavour": "Chocolate Orange",
+          "in_stock": false
+        },
+        {
+          "sku": "PER172",
+          "source_variant_id": "60931510698318",
+          "flavour": "Jammy Biscuit",
+          "in_stock": false
+        },
+        {
+          "sku": "PER181",
+          "source_variant_id": "60931510731086",
+          "flavour": "Cinnamon Donut",
+          "in_stock": false
+        },
+        {
+          "sku": "PER171",
+          "source_variant_id": "60931510763854",
+          "flavour": "White Chocolate Hazelnut",
+          "in_stock": false
+        },
+        {
+          "sku": "PER175",
+          "source_variant_id": "60931510796622",
+          "flavour": "Banana Creme",
+          "in_stock": false
+        }
+      ],
+      "needs_production_parent_readback": true
+    },
+    "PER274": {
+      "proposed_anchor": "60870331007310",
+      "rows": [
+        {
+          "sku": "PER273",
+          "source_variant_id": "60943640920398",
+          "flavour": "Pink Lemonade",
+          "in_stock": true
+        },
+        {
+          "sku": "PER275",
+          "source_variant_id": "60973525762382",
+          "flavour": "Raspberry Cherry",
+          "in_stock": true
+        }
+      ],
+      "needs_production_parent_readback": true
+    },
+    "PER431": {
+      "proposed_anchor": "60943615492430",
+      "rows": [
+        {
+          "sku": "PER433",
+          "source_variant_id": "60975836037454",
+          "flavour": "Apple & Mango",
+          "in_stock": true
+        }
+      ],
+      "needs_production_parent_readback": true
+    }
+  },
+  "trade_capture": {
+    "product_page_count": 33,
+    "manufacturer": "https://per4mbetter.com/",
+    "source_registry": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/"
+  },
+  "blocker_groups": {
+    "MISSING_LEGACY_DIMENSION": {
+      "count": 21,
+      "source_skus": [
+        "PER312",
+        "PER352",
+        "PER169",
+        "PER351",
+        "PER331",
+        "PER394",
+        "PER191",
+        "PER147",
+        "PER333",
+        "PER313",
+        "PER334",
+        "PER332",
+        "PER392",
+        "PER039",
+        "PER170",
+        "PER261",
+        "PER300",
+        "PER262",
+        "PER260",
+        "PER064",
+        "PER014"
+      ]
+    },
+    "NEW_PACK_ANCHOR": {
+      "count": 6,
+      "source_skus": [
+        "PER168",
+        "PER285",
+        "PER311",
+        "PER182",
+        "PER274",
+        "PER431"
+      ]
+    },
+    "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR": {
+      "count": 19,
+      "source_skus": [
+        "PER174",
+        "PER176",
+        "PER403",
+        "PER404",
+        "PER242",
+        "PER402",
+        "PER241",
+        "PER178",
+        "PER179",
+        "PER177",
+        "PER173",
+        "PER180",
+        "PER172",
+        "PER181",
+        "PER171",
+        "PER175",
+        "PER273",
+        "PER275",
+        "PER433"
+      ]
+    },
+    "FLAVOUR_IDENTITY_CONFLICT": {
+      "count": 1,
+      "source_skus": [
+        "PER090"
+      ]
+    },
+    "ACCESSORY_PRIORITY_HOLD": {
+      "count": 1,
+      "source_skus": [
+        "PER148"
+      ]
+    },
+    "PHYSICAL_PACK_CONFLICT": {
+      "count": 9,
+      "source_skus": [
+        "PER428",
+        "PER430",
+        "PER429",
+        "PER033",
+        "PER283",
+        "PER200",
+        "PER282",
+        "PER281",
+        "PER284"
+      ]
+    },
+    "EXACT_EXISTING": {
+      "count": 4,
+      "source_skus": [
+        "PER427",
+        "PER272",
+        "PER188",
+        "PER117"
+      ]
+    },
+    "V4_EXACT_IDENTITY_PENDING": {
+      "count": 1,
+      "source_skus": [
+        "PER264"
+      ]
+    },
+    "FLAVOUR_REVIEW": {
+      "count": 2,
+      "source_skus": [
+        "PER038",
+        "PER019"
+      ]
+    },
+    "MISSING_VARIANT_ON_EXISTING_FAMILY": {
+      "count": 1,
+      "source_skus": [
+        "PER360"
+      ]
+    },
+    "FLAVOUR_OR_FORMULATION_CONFLICT": {
+      "count": 1,
+      "source_skus": [
+        "PER086"
+      ]
+    }
+  },
+  "supplier_request_unsent": true
+}

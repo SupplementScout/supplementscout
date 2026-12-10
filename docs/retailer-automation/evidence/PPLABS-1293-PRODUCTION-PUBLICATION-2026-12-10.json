@@ -1,0 +1,372 @@
+{
+  "retailer_id": 17,
+  "approved_index_sha256": "64d6a79961bc9ba5f67ac5810bc6eb5166c037c57e54b635d6910511cd5cf9ce",
+  "from": {
+    "offers": 1283,
+    "in_stock": 1070,
+    "out_of_stock": 213
+  },
+  "to": {
+    "offers": 1293,
+    "in_stock": 1076,
+    "out_of_stock": 217
+  },
+  "verified_business_delta": {
+    "offers": 10,
+    "mappings": 10,
+    "initial_history": 10,
+    "canonical_variants": 8,
+    "canonical_products": 0,
+    "old_rows_reconciled": 1283
+  },
+  "scopes": [
+    {
+      "profile": "4-production-bound-dependent-siblings-v2-paid-1",
+      "group": "dependent",
+      "status": "PASS",
+      "requested": 4,
+      "readback_at": "2026-12-10T14:00:29.728Z",
+      "rows": [
+        {
+          "plan_fingerprint": "b09205d81b93e5b79377eaec1290203d",
+          "product_id": "1629",
+          "product_variant_id": "5307",
+          "retailer_product_id": "6264",
+          "offer_id": "6077",
+          "price_history_id": "80997",
+          "external_variant_id": "60943656583502",
+          "product_name": "Optimum Nutrition Platinum Pre-Workout 420g",
+          "variant_name": "Fruit Punch / 420g",
+          "price": "28.92",
+          "shipping_cost": "2.49",
+          "total_price": "31.41",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-pre-workout-420g?variant=60943656583502&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "af7d717f5edec0514f614a476e929e820736d9d6c49a87493097cb96d20a8eda",
+          "source_row_fingerprint": "b2d8ae7268a234b944eb1b35f7890c2bed6e3a1d749f79c1edc91a6207d4fb5a",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Fruit Punch"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-pre-workout-420g?variant=60943656583502",
+          "canonical_slug": "optimum-nutrition-platinum-pre-workout-420g",
+          "kind": "create_variant",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "2299282ed8fa6b1956c2800a4a88777c",
+          "product_id": "1629",
+          "product_variant_id": "5308",
+          "retailer_product_id": "6265",
+          "offer_id": "6078",
+          "price_history_id": "80998",
+          "external_variant_id": "60943656616270",
+          "product_name": "Optimum Nutrition Platinum Pre-Workout 420g",
+          "variant_name": "Tropical / 420g",
+          "price": "28.92",
+          "shipping_cost": "2.49",
+          "total_price": "31.41",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-pre-workout-420g?variant=60943656616270&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "af7d717f5edec0514f614a476e929e820736d9d6c49a87493097cb96d20a8eda",
+          "source_row_fingerprint": "0efe4cdd5ec89fc6c046700acff0308cdd4d488e574c638ab73810b306b367be",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Tropical"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-pre-workout-420g?variant=60943656616270",
+          "canonical_slug": "optimum-nutrition-platinum-pre-workout-420g",
+          "kind": "create_variant",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "9cb64a59a1ff3f8382c987e0e9a58f80",
+          "product_id": "1630",
+          "product_variant_id": "5309",
+          "retailer_product_id": "6266",
+          "offer_id": "6079",
+          "price_history_id": "80999",
+          "external_variant_id": "61448234107214",
+          "product_name": "Sport Asylum Flavoured Creatine Monohydrate 250g",
+          "variant_name": "Green Apple / 250g",
+          "price": "21.14",
+          "shipping_cost": "2.49",
+          "total_price": "23.63",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/sport-asylum-flavoured-creatine-250g?variant=61448234107214&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "af7d717f5edec0514f614a476e929e820736d9d6c49a87493097cb96d20a8eda",
+          "source_row_fingerprint": "d11cc485a5974340da7b82aa77317f540553836d651ec3641239949fdfb5931d",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Green Apple"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/sport-asylum-flavoured-creatine-250g?variant=61448234107214",
+          "canonical_slug": "sport-asylum-flavoured-creatine-monohydrate-250g",
+          "kind": "create_variant",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "5b80667c6cf59d1647ef3a76ee14655d",
+          "product_id": "1631",
+          "product_variant_id": "5310",
+          "retailer_product_id": "6267",
+          "offer_id": "6080",
+          "price_history_id": "81000",
+          "external_variant_id": "60871781712206",
+          "product_name": "10X Athletic Protein Bars 12 x 55g",
+          "variant_name": "Milk Chocolate Pistachio / 55g / Pack of 12",
+          "price": "30.35",
+          "shipping_cost": "2.49",
+          "total_price": "32.84",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x044?variant=60871781712206&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "af7d717f5edec0514f614a476e929e820736d9d6c49a87493097cb96d20a8eda",
+          "source_row_fingerprint": "e7a7fabfcd3f227c77dca07850aa307e1f37efe89c852fdae4664140f8fe7dd9",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Milk Chocolate Pistachio"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/10x044?variant=60871781712206",
+          "canonical_slug": "10x-athletic-protein-bars-12-x-55g",
+          "kind": "create_variant",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        }
+      ],
+      "counts": {
+        "offers": 1287,
+        "in_stock": 1073,
+        "out_of_stock": 214
+      },
+      "approved_package_sha256": "60a4d1ae94aeaa7862d7472726808ad5ff4fa04880f3823c7dde3b68ea58fc84"
+    },
+    {
+      "profile": "nutrition-peptide-existing-v2-paid-1",
+      "group": "nutritional_existing",
+      "status": "PASS",
+      "requested": 2,
+      "readback_at": "2026-12-10T14:01:08.835Z",
+      "rows": [
+        {
+          "plan_fingerprint": "b8aebb556105cc8134b49dcddf5acde4",
+          "product_id": "865",
+          "product_variant_id": "1308",
+          "retailer_product_id": "6268",
+          "offer_id": "6081",
+          "price_history_id": "81001",
+          "external_variant_id": "60943646359886",
+          "product_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "variant_name": "Vanilla / 2270g",
+          "price": "67.49",
+          "shipping_cost": "2.49",
+          "total_price": "69.98",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646359886&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "6e221cfd119b367cd9c6265ce2df8c68e921e4fecf28687666deb2bf0d1fd644",
+          "source_row_fingerprint": "b0b52bc2d0100dbbc51a6465825d28a4f3fd30aae8c62375920000d04d57d735",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Vanilla"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646359886",
+          "canonical_slug": "cnp-peptide-whey-protein-blend-2-27kg",
+          "kind": "existing",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "931abad6563879ef14bff2567ce2d115",
+          "product_id": "865",
+          "product_variant_id": "1307",
+          "retailer_product_id": "6269",
+          "offer_id": "6082",
+          "price_history_id": "81002",
+          "external_variant_id": "60943646458190",
+          "product_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "variant_name": "Chocolate / 2270g",
+          "price": "67.49",
+          "shipping_cost": "2.49",
+          "total_price": "69.98",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646458190&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "6e221cfd119b367cd9c6265ce2df8c68e921e4fecf28687666deb2bf0d1fd644",
+          "source_row_fingerprint": "c7295043bfb09e859ee89e0fa30637e997f25f7c4e27d5bfaeffb423b662833d",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Chocolate"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646458190",
+          "canonical_slug": "cnp-peptide-whey-protein-blend-2-27kg",
+          "kind": "existing",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        }
+      ],
+      "counts": {
+        "offers": 1289,
+        "in_stock": 1074,
+        "out_of_stock": 215
+      },
+      "approved_package_sha256": "27c3106dee7e1d85ae07de06c86ff452a4c6b06671a99054ae2d614a3459c526"
+    },
+    {
+      "profile": "nutrition-peptide-missing-variants-v2-paid-1",
+      "group": "nutritional_variants",
+      "status": "PASS",
+      "requested": 3,
+      "readback_at": "2026-12-10T14:01:51.734Z",
+      "rows": [
+        {
+          "plan_fingerprint": "a750918459a9637ef1303d28ec90b328",
+          "product_id": "865",
+          "product_variant_id": "5311",
+          "retailer_product_id": "6270",
+          "offer_id": "6083",
+          "price_history_id": "81003",
+          "external_variant_id": "60943646392654",
+          "product_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "variant_name": "Banana / 2270g",
+          "price": "67.49",
+          "shipping_cost": "2.49",
+          "total_price": "69.98",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646392654&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "aaaa7d5696d093745de14ca0093d5ea3512e8a8181c151dcacdf2372ea1f555b",
+          "source_row_fingerprint": "18754bb53aac1f674ab6f4fcf8c67ab21cc5a1d9d651cb9a497eb5f9abaabbff",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Banana"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646392654",
+          "canonical_slug": "cnp-peptide-whey-protein-blend-2-27kg",
+          "kind": "create_variant",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "9df91ef985f5b95c9c2d138ab82845ca",
+          "product_id": "865",
+          "product_variant_id": "5312",
+          "retailer_product_id": "6271",
+          "offer_id": "6084",
+          "price_history_id": "81004",
+          "external_variant_id": "60943646425422",
+          "product_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "variant_name": "Chocolate Caramel / 2270g",
+          "price": "67.49",
+          "shipping_cost": "2.49",
+          "total_price": "69.98",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646425422&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "aaaa7d5696d093745de14ca0093d5ea3512e8a8181c151dcacdf2372ea1f555b",
+          "source_row_fingerprint": "3cc242decc215c467bb7b235560e45ea02ec4ed3f4951dad3402a6e41e678e87",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Chocolate Caramel"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646425422",
+          "canonical_slug": "cnp-peptide-whey-protein-blend-2-27kg",
+          "kind": "create_variant",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "69cd1b28eeb2d2f231a9c388f4e2ac94",
+          "product_id": "865",
+          "product_variant_id": "5313",
+          "retailer_product_id": "6272",
+          "offer_id": "6085",
+          "price_history_id": "81005",
+          "external_variant_id": "60943646490958",
+          "product_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "variant_name": "Strawberry / 2270g",
+          "price": "67.49",
+          "shipping_cost": "2.49",
+          "total_price": "69.98",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646490958&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "aaaa7d5696d093745de14ca0093d5ea3512e8a8181c151dcacdf2372ea1f555b",
+          "source_row_fingerprint": "d12da32a1c2703e6d0ad799ad8eb2111faef1c8b156cdca6b26cf27ec3eeda6c",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Strawberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/cnp-professional-pro-peptide-2-27kg?variant=60943646490958",
+          "canonical_slug": "cnp-peptide-whey-protein-blend-2-27kg",
+          "kind": "create_variant",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        }
+      ],
+      "counts": {
+        "offers": 1292,
+        "in_stock": 1075,
+        "out_of_stock": 217
+      },
+      "approved_package_sha256": "29087dc5a22fb270d607f6d6c599d74526410f06c29f3f5c03b41d8fad99393b"
+    },
+    {
+      "profile": "per4m-isolate-zero-900g-v2-paid-1",
+      "group": "per4m",
+      "status": "PASS",
+      "requested": 1,
+      "readback_at": "2026-12-10T14:02:30.718Z",
+      "rows": [
+        {
+          "plan_fingerprint": "9de72f9ed3593f7952e61d7df4789372",
+          "product_id": "328",
+          "product_variant_id": "5314",
+          "retailer_product_id": "6273",
+          "offer_id": "6086",
+          "price_history_id": "81006",
+          "external_variant_id": "60739629580622",
+          "product_name": "Per4m Isolate Zero 900g",
+          "variant_name": "Chocolate Creme / 900g",
+          "price": "44.84",
+          "shipping_cost": "2.49",
+          "total_price": "47.33",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629580622&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "2f677322a9c2c14f930fc9a199dd2bd7f9473320db41a7beea64d43561472b04",
+          "source_row_fingerprint": "74b79988d92f3e68ad5a00e1a59d6eb63adc161ec29e337eb3b8bdc813c6b986",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Chocolate Creme"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629580622",
+          "canonical_slug": "per4m-isolate-zero-900g",
+          "kind": "create_variant",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        }
+      ],
+      "counts": {
+        "offers": 1293,
+        "in_stock": 1076,
+        "out_of_stock": 217
+      },
+      "approved_package_sha256": "61746e8d6af33154b509c155a4979dd6048d9a126d45f1ea50d3ff03d8962afe"
+    }
+  ],
+  "source": {
+    "captured_at": "2026-12-10T13:57:54.353Z",
+    "sha256": "cdd9d629def1ae4bb0941f464f58e0ba7780fece2bba2fcf19eb7b0dfe4a4543"
+  },
+  "production_verified_at": "2026-12-10T14:15:17.321Z",
+  "production_contract": {
+    "ledger": 277,
+    "rpc": {
+      "oid": 425638,
+      "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+    },
+    "freeze": {
+      "registered": 0,
+      "enabled": 0,
+      "unexpired": 0
+    }
+  },
+  "exact_public_receipt": "PPLABS-1293-EXACT-PUBLIC-VERIFICATION-2026-12-10.json"
+}
