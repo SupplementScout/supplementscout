@@ -1,0 +1,598 @@
+{
+  "status": "PENDING_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-10T09:11:09.669Z",
+  "source_sha256": "42264e59fb8e51712a0b6f940998bf78daca30c3c9d6c9fdeb51ba3b03a7191d",
+  "source_families": [
+    {
+      "family": "PhD Nutrition Smart Bar 12 x 64g",
+      "canonical_product_id": "1587",
+      "shopify_parent_id": "16080854974798",
+      "anchor_source_variant": "60870330515790",
+      "anchor_variant_id": "5134",
+      "anchor_offer_id": "5841",
+      "source_evidence": [
+        "https://www.phd.com/smart-range/bar/phd-smart-bar-12x64g-new",
+        "https://www.tropicanawholesale.com/shop-by-brand/PhD-Nutrition/PhD-Nutrition-Smart-Bar-12x64g/"
+      ],
+      "size": 64,
+      "unit": "g",
+      "format": "bar",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60870330548558",
+          "canonical_product_id": "1587",
+          "source_sku": "PHD173",
+          "flavour": "Choc Peanut Butter",
+          "native_options": {
+            "Flavour": "Choc Peanut Butter"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/phd-nutrition-smart-bar-12x64g?variant=60870330548558",
+          "physical_dimensions": {
+            "size": 64,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16080854974798",
+          "price_gbp": "27.61",
+          "delivered_gbp": "30.1",
+          "in_stock": false,
+          "plan_fingerprint": "178d3db86fac5f7d5b454ff369d3d9c2",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870330581326",
+          "canonical_product_id": "1587",
+          "source_sku": "PHD174",
+          "flavour": "Cookies & Cream",
+          "native_options": {
+            "Flavour": "Cookies & Cream"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/phd-nutrition-smart-bar-12x64g?variant=60870330581326",
+          "physical_dimensions": {
+            "size": 64,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16080854974798",
+          "price_gbp": "27.61",
+          "delivered_gbp": "30.1",
+          "in_stock": true,
+          "plan_fingerprint": "cc41e2e44b9fe9e07c1a6d44837e0d14",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870330614094",
+          "canonical_product_id": "1587",
+          "source_sku": "PHD178",
+          "flavour": "Dark Choc Raspberry",
+          "native_options": {
+            "Flavour": "Dark Choc Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/phd-nutrition-smart-bar-12x64g?variant=60870330614094",
+          "physical_dimensions": {
+            "size": 64,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16080854974798",
+          "price_gbp": "27.61",
+          "delivered_gbp": "30.1",
+          "in_stock": true,
+          "plan_fingerprint": "b9c4456421331eeeb4bf7726cb0d1551",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870330646862",
+          "canonical_product_id": "1587",
+          "source_sku": "PHD176",
+          "flavour": "Choc Hazelnut",
+          "native_options": {
+            "Flavour": "Choc Hazelnut"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/phd-nutrition-smart-bar-12x64g?variant=60870330646862",
+          "physical_dimensions": {
+            "size": 64,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16080854974798",
+          "price_gbp": "27.61",
+          "delivered_gbp": "30.1",
+          "in_stock": true,
+          "plan_fingerprint": "17eeaf65ef9a0898f89a1508b18b2d8b",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870330679630",
+          "canonical_product_id": "1587",
+          "source_sku": "PHD177",
+          "flavour": "Choc Brownie",
+          "native_options": {
+            "Flavour": "Choc Brownie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/phd-nutrition-smart-bar-12x64g?variant=60870330679630",
+          "physical_dimensions": {
+            "size": 64,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16080854974798",
+          "price_gbp": "27.61",
+          "delivered_gbp": "30.1",
+          "in_stock": false,
+          "plan_fingerprint": "090316bfdbede9434e87e6ed8084ff7d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Refined Nutrition Ultra Beef 2.04kg",
+      "canonical_product_id": "1588",
+      "shopify_parent_id": "16093493100878",
+      "anchor_source_variant": "60943613133134",
+      "anchor_variant_id": "5135",
+      "anchor_offer_id": "5842",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Refined-Nutrition/Refined-Nutrition-Ultra-Beef-2-04kg/"
+      ],
+      "size": 2040,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943613165902",
+          "canonical_product_id": "1588",
+          "source_sku": "RNU112",
+          "flavour": "Green Apple",
+          "native_options": {
+            "Flavour": "Green Apple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/refined-nutrition-ultra-beef-2-04kg?variant=60943613165902",
+          "physical_dimensions": {
+            "size": 2040,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093493100878",
+          "price_gbp": "49.94",
+          "delivered_gbp": "52.43",
+          "in_stock": true,
+          "plan_fingerprint": "82889c176145940fdb502aa1ff83dea0",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943613198670",
+          "canonical_product_id": "1588",
+          "source_sku": "RNU113",
+          "flavour": "Tropical Freeze",
+          "native_options": {
+            "Flavour": "Tropical Freeze"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/refined-nutrition-ultra-beef-2-04kg?variant=60943613198670",
+          "physical_dimensions": {
+            "size": 2040,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093493100878",
+          "price_gbp": "49.94",
+          "delivered_gbp": "52.43",
+          "in_stock": true,
+          "plan_fingerprint": "a81099fc1c053255ecba2ce0d1c0bf75",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943613231438",
+          "canonical_product_id": "1588",
+          "source_sku": "RNU115",
+          "flavour": "Pineapple",
+          "native_options": {
+            "Flavour": "Pineapple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/refined-nutrition-ultra-beef-2-04kg?variant=60943613231438",
+          "physical_dimensions": {
+            "size": 2040,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093493100878",
+          "price_gbp": "49.94",
+          "delivered_gbp": "52.43",
+          "in_stock": true,
+          "plan_fingerprint": "b0550ed7a8b78dbe18386d1f1a7375b0",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Combat Fuel Cream of Rice 1.8kg",
+      "canonical_product_id": "1589",
+      "shopify_parent_id": "16080692183374",
+      "anchor_source_variant": "60869753930062",
+      "anchor_variant_id": "5136",
+      "anchor_offer_id": "5843",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Combat-Fuel/Combat-Fuel-Cream-of-Rice-1-8kg/"
+      ],
+      "size": 1800,
+      "unit": "g",
+      "format": "food",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60869753962830",
+          "canonical_product_id": "1589",
+          "source_sku": "COM013",
+          "flavour": "Simply Vanilla",
+          "native_options": {
+            "Flavour": "Simply Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/combat-fuel-cream-of-rice-1-8kg?variant=60869753962830",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "food",
+            "pack": 1
+          },
+          "source_parent": "16080692183374",
+          "price_gbp": "23.25",
+          "delivered_gbp": "25.74",
+          "in_stock": true,
+          "plan_fingerprint": "1dd900d59ee998ecf30c09b7cdec512e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60869753995598",
+          "canonical_product_id": "1589",
+          "source_sku": "COM011",
+          "flavour": "Dreamy Toffee",
+          "native_options": {
+            "Flavour": "Dreamy Toffee"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/combat-fuel-cream-of-rice-1-8kg?variant=60869753995598",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "food",
+            "pack": 1
+          },
+          "source_parent": "16080692183374",
+          "price_gbp": "23.25",
+          "delivered_gbp": "25.74",
+          "in_stock": true,
+          "plan_fingerprint": "99ae0c87f51105a535742c827645491d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60869754028366",
+          "canonical_product_id": "1589",
+          "source_sku": "COM010",
+          "flavour": "Caramel White Chocolate",
+          "native_options": {
+            "Flavour": "Caramel White Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/combat-fuel-cream-of-rice-1-8kg?variant=60869754028366",
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "food",
+            "pack": 1
+          },
+          "source_parent": "16080692183374",
+          "price_gbp": "23.25",
+          "delivered_gbp": "25.74",
+          "in_stock": true,
+          "plan_fingerprint": "537f7a0b3d9ed104e83a037de69d20cd",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Cadence Core Hydration 12 x 330ml",
+      "canonical_product_id": "1590",
+      "shopify_parent_id": "16093508174158",
+      "anchor_source_variant": "60943642427726",
+      "anchor_variant_id": "5137",
+      "anchor_offer_id": "5844",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Hydration/Cadence-Can-12x330ml/",
+        "https://proteinbargainwholesale.co.uk/products/cadence-core-hydration-rtd-12x330ml"
+      ],
+      "size": 330,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60943642460494",
+          "canonical_product_id": "1590",
+          "source_sku": "CAD009",
+          "flavour": "Cola",
+          "native_options": {
+            "Flavour": "Cola"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cadence-can-12x330ml?variant=60943642460494",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16093508174158",
+          "price_gbp": "23.60",
+          "delivered_gbp": "26.09",
+          "in_stock": true,
+          "plan_fingerprint": "f95f1975a4d2a3befe1429d1586cd72d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943642493262",
+          "canonical_product_id": "1590",
+          "source_sku": "CAD012",
+          "flavour": "Orange Cream Soda",
+          "native_options": {
+            "Flavour": "Orange Cream Soda"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cadence-can-12x330ml?variant=60943642493262",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16093508174158",
+          "price_gbp": "23.58",
+          "delivered_gbp": "26.07",
+          "in_stock": true,
+          "plan_fingerprint": "6d07a513ebc0420de0a9c49ab808dcc6",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943642526030",
+          "canonical_product_id": "1590",
+          "source_sku": "CAD008",
+          "flavour": "Melonberry",
+          "native_options": {
+            "Flavour": "Melonberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cadence-can-12x330ml?variant=60943642526030",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16093508174158",
+          "price_gbp": "23.60",
+          "delivered_gbp": "26.09",
+          "in_stock": true,
+          "plan_fingerprint": "c4f11aae898c2d92af7c39cc8e75c219",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943642558798",
+          "canonical_product_id": "1590",
+          "source_sku": "CAD011",
+          "flavour": "Watermelon Mojito",
+          "native_options": {
+            "Flavour": "Watermelon Mojito"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/cadence-can-12x330ml?variant=60943642558798",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16093508174158",
+          "price_gbp": "23.60",
+          "delivered_gbp": "26.09",
+          "in_stock": true,
+          "plan_fingerprint": "08aafd32959614eac3377f2b315f9b7e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition NA.11 Hydration 12 x 330ml",
+      "canonical_product_id": "1591",
+      "shopify_parent_id": "16093543596366",
+      "anchor_source_variant": "60943765471566",
+      "anchor_variant_id": "5138",
+      "anchor_offer_id": "5845",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/RTDPalletPromo/Applied-Nutrition-NA-11-12x330ml/",
+        "https://www.dolphinfitness.co.uk/en/applied-nutrition-na11-hydration-drink-12-x-330-ml/465471/lime-cucumber"
+      ],
+      "size": 330,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60943765504334",
+          "canonical_product_id": "1591",
+          "source_sku": "APP647",
+          "flavour": "Frozen Berries",
+          "native_options": {
+            "Flavour": "Frozen Berries"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-na-11-12x330ml?variant=60943765504334",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16093543596366",
+          "price_gbp": "22.95",
+          "delivered_gbp": "25.44",
+          "in_stock": true,
+          "plan_fingerprint": "fbc002a01a7defb9190ef15f6089cda2",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943765537102",
+          "canonical_product_id": "1591",
+          "source_sku": "APP649",
+          "flavour": "Orange & Strawberry",
+          "native_options": {
+            "Flavour": "Orange & Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-na-11-12x330ml?variant=60943765537102",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16093543596366",
+          "price_gbp": "22.95",
+          "delivered_gbp": "25.44",
+          "in_stock": true,
+          "plan_fingerprint": "1ed75153aa8956ccd81fe4573b1874ab",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60963998925134",
+          "canonical_product_id": "1591",
+          "source_sku": "APP646",
+          "flavour": "Citrus Twist",
+          "native_options": {
+            "Flavour": "Citrus Twist"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-na-11-12x330ml?variant=60963998925134",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16093543596366",
+          "price_gbp": "22.95",
+          "delivered_gbp": "25.44",
+          "in_stock": true,
+          "plan_fingerprint": "2e110d01fd786857ae2789f54f41592d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Atlas Superweight Gainer 1500 5kg",
+      "canonical_product_id": "1592",
+      "shopify_parent_id": "16080853238094",
+      "anchor_source_variant": "60870326780238",
+      "anchor_variant_id": "5139",
+      "anchor_offer_id": "5846",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Atlas/Atlas-Superweight-Gainer-1500-5kg/"
+      ],
+      "size": 5000,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60870326813006",
+          "canonical_product_id": "1592",
+          "source_sku": "ATL006",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/atlas-superweight-gainer-1500-5kg?variant=60870326813006",
+          "physical_dimensions": {
+            "size": 5000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080853238094",
+          "price_gbp": "39.99",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "plan_fingerprint": "cdf504807c250654e7bda0605c6bb9c3",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870326845774",
+          "canonical_product_id": "1592",
+          "source_sku": "ATL005",
+          "flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/atlas-superweight-gainer-1500-5kg?variant=60870326845774",
+          "physical_dimensions": {
+            "size": 5000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080853238094",
+          "price_gbp": "39.99",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "plan_fingerprint": "c7d4793aebc4dd16a1d5a985a7025f88",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870326878542",
+          "canonical_product_id": "1592",
+          "source_sku": "ATL008",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/atlas-superweight-gainer-1500-5kg?variant=60870326878542",
+          "physical_dimensions": {
+            "size": 5000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080853238094",
+          "price_gbp": "39.99",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "plan_fingerprint": "1b8f4c380e7fdc92b1a51022bde5d601",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": []
+}

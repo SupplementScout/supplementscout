@@ -1,0 +1,69 @@
+{
+  "as_of": "2026-12-10T09:11:09.669Z",
+  "source_products": 1084,
+  "source_variants": 2689,
+  "unpublished": 1622,
+  "unpublished_source_in_stock": 1333,
+  "unpublished_source_out_of_stock": 289,
+  "category_summary": {
+    "Already published": {
+      "variants": 1067,
+      "source_in_stock": 886,
+      "source_out_of_stock": 181,
+      "parent_families": 177
+    },
+    "Exact existing targets awaiting publication": {
+      "variants": 7,
+      "source_in_stock": 7,
+      "source_out_of_stock": 0,
+      "parent_families": 3
+    },
+    "Missing variants on existing families": {
+      "variants": 35,
+      "source_in_stock": 29,
+      "source_out_of_stock": 6,
+      "parent_families": 12
+    },
+    "Genuine missing canonical families": {
+      "variants": 18,
+      "source_in_stock": 15,
+      "source_out_of_stock": 3,
+      "parent_families": 4
+    },
+    "Alias review": {
+      "variants": 56,
+      "source_in_stock": 46,
+      "source_out_of_stock": 10,
+      "parent_families": 45
+    },
+    "Unresolved formulation, barcode or pack conflicts": {
+      "variants": 37,
+      "source_in_stock": 35,
+      "source_out_of_stock": 2,
+      "parent_families": 14
+    },
+    "Duplicate source identities": {
+      "variants": 2,
+      "source_in_stock": 0,
+      "source_out_of_stock": 2,
+      "parent_families": 2
+    },
+    "Policy exclusions": {
+      "variants": 0,
+      "source_in_stock": 0,
+      "source_out_of_stock": 0,
+      "parent_families": 0
+    },
+    "Insufficient evidence": {
+      "variants": 1467,
+      "source_in_stock": 1201,
+      "source_out_of_stock": 266,
+      "parent_families": 887
+    }
+  },
+  "source_duplicate_variant_ids": 0,
+  "review_note": "Repeated merchant SKUs are held as duplicate source identities. Different source IDs and conflicting canonical targets alone do not establish duplicates. Insufficient evidence includes unverified possible matches and potential families from the older grouped reconciliation.",
+  "exact_package_plan_checks": 46,
+  "eligible_in_stock": 40,
+  "source_backed_needs_anchor": 14
+}
