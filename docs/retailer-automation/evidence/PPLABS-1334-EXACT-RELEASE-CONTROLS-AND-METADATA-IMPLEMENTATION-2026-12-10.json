@@ -1,0 +1,189 @@
+{
+  "retailer_id": 17,
+  "production": {
+    "offers": 1334,
+    "in_stock": 1094,
+    "out_of_stock": 240,
+    "refresh_profiles": 0,
+    "enabled_producers": 0,
+    "per4m": {
+      "published": 324,
+      "supplement_variants": 353,
+      "published_available_at_source": 239,
+      "available_supplements": 263
+    },
+    "ledger": {
+      "count": 277,
+      "fingerprint": "ac295e625ac231f733273f45301c91821bbe62a9288ef5a7a1678d065d9fe815",
+      "last_version": "20261210055351"
+    },
+    "pr617": {
+      "oid": 425638,
+      "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+    },
+    "unchanged_definition_sha256": {
+      "v4_comparator": "2b49a5a836d1737f63dcc2b088390e60819f007d1a977eb72b1fb6d6ae1e916d",
+      "read_only_standard_validator": "82c52ed1b1ea61c209fc58f30ece725bf42c3909ffd8f95eae619843ac5ea097",
+      "standard_apply_core": "f919b9200d8fd29a3f9efda94b2e73d82e68bdffffb751862dea30953c1be15b",
+      "reviewed_variant_nutrition": "6394a7518bb7a854f646481de836d52b2f021fc9ca133e26ae552f3f709488cb"
+    },
+    "owner": "postgres",
+    "standard_functions_acl": "{postgres=X/postgres}",
+    "gorillalpha": {
+      "products": 2,
+      "offers": 52,
+      "ten_reps_bindings": 25,
+      "held_unpublished": 4
+    }
+  },
+  "staging": {
+    "ledger": 121,
+    "last_version": "20261209120000",
+    "v4_comparator": false,
+    "migration_writes": 0
+  },
+  "migration": {
+    "pr": 621,
+    "remote_approved_head": "554ea7cfcc32c57dd9d918cdb32c0595fa7f9e48",
+    "local_registration_head": "f4664e792071bba9dd3ec7ba596fff94bc7f50a8",
+    "read_only_selector_result": "PASS",
+    "pending_files": [
+      "20261210175500_reviewed_v4_product_physical_count.sql"
+    ],
+    "pending_sha256": "e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e",
+    "approved_registration_sha256": "cccc624b0348a1ceca7d0b832cd0a6d1b2e7fcd854673e63f053b0535bcf9886",
+    "approved_rollback_sha256": "cc1d4ca4f93ba79e003d6cb3dfe7c2c6664c0d4eeceb27407d1f36b4dc59c3dd",
+    "applicator_rehearsal": "REJECTED_BEFORE_DATABASE_CONNECTION",
+    "applicator_error": "20261210175500_reviewed_v4_product_physical_count.sql must have one explicit begin/commit wrapper",
+    "production_execution": "HELD",
+    "closeout": "NOT_APPLIED",
+    "approved_closeout_sha256": "f7fee1644e237d1d6a48cc85fc6a379d3192c672c4638104ef660146030e28a7",
+    "wrapper_candidate": {
+      "status": "REVIEW_ONLY_REQUIRES_NEW_EXACT_APPROVAL",
+      "reason": "Approved forward file places a single comment before BEGIN, which the existing guarded applicator rejects.",
+      "new_sha256": "cded9b474089c5c9941a6e7a06d477bfac073844bbe79ed2cd3f171e46a04e9a",
+      "original_authorized_sha256": "e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e",
+      "rollback_sha256": "cc1d4ca4f93ba79e003d6cb3dfe7c2c6664c0d4eeceb27407d1f36b4dc59c3dd",
+      "identical_executable_body": true,
+      "guarded_applicator_parser": "PASS",
+      "only_file_change": "Move the leading review comment after the existing BEGIN line",
+      "new_control_candidate_sha256": {
+        "migration-registration-preview": {
+          "scripts/lib/environment-migrations.js": "a63da8c48255136e2d883470b48b5a624bc6b3bd64a25348bfba5af08cedeccf",
+          "scripts/supabase-migration-selector.js": "039da53e5d1301e8c979e96be2c4a548af049c02cafdfa734314ff7d07d23bd3"
+        },
+        "migration-closeout-preview": {
+          "scripts/lib/environment-migrations.js": "100c8cd8a5aabb03cd82d97aa7fc127399247a708e9035e1863770b2f6cac382",
+          "scripts/supabase-migration-selector.js": "61122274e352378198310ae95bf5656284877e5b84bc45324d8ac81d2a4a8359"
+        }
+      },
+      "review_sha256": "7236bbfd5d50508183baec6be85e0ec7c5cfeb44ed610d4a92de559a495eeb8f"
+    }
+  },
+  "refresh": {
+    "main": "c8d8e2614fe7d6aeafdbade469b2b3217021883b",
+    "pr620": "UNCHANGED",
+    "production_vercel": "dpl_2HXjCEZCBekDubvH5WgZ4n7VMatQ",
+    "first_natural_run_on_release": "UNOBSERVED",
+    "latest_worker": 48502412713,
+    "latest_worker_utc": "2026-12-10T08:12:19Z",
+    "latest_shared": 48602451449,
+    "latest_shared_utc": "2026-12-10T17:19:13Z",
+    "shared_jobs": {
+      "fit_house": "success",
+      "review_queue": "success",
+      "ten_reps": "failure"
+    },
+    "ten_reps_source": "PREVIOUSLY_VERIFIED_HTTP_403",
+    "supplier_contact": false,
+    "prior_jons_and_simply_independent_after_state": "NOT_AVAILABLE"
+  },
+  "metadata": {
+    "pr": 622,
+    "draft_head": "3f2002c781d34c716585e67c3e0bc69cc761eb27",
+    "existing_command": "nutrition:approved-apply",
+    "approval_index": {
+      "sha256": "b47a81327d88537dd3cd4ebdf252f883fb8ff0308a63e6bd0dec86e99d477fda",
+      "kind": "nutrition-reviewed-catalogue-metadata-approval-index-v1",
+      "target": "PRODUCTION",
+      "production_execution_authorised": false,
+      "packages": [
+        {
+          "operation": "verified-product-pack",
+          "filename": "ten-pplabs-reviewed-metadata.json",
+          "sha256": "a01f7f8b18289ea18901da3c315ab0cd4b1f69cf810dc7db5d6bbe87b649c2aa",
+          "review_sha256": "5e00e78252bb8b1a2dc025ee8ae1718019a2c178570a1e2b674f522ec79b0592",
+          "fact_review_sha256s": [
+            "a91f786feb93d67895db1a982448300eb122fbc1f2ee794eb672d8ca3d7cbef8",
+            "0b605b1aae7214d9b42557fafc1229e162f911603832f2f99441137d32a52631"
+          ],
+          "product_rows": 10,
+          "variant_rows": 0,
+          "fields": 40
+        },
+        {
+          "operation": "exact-variant-flavour",
+          "filename": "per191-pplabs-reviewed-metadata.json",
+          "sha256": "cb4079b3370d591c4a3838eecbd8dc89c6e4e38189bf5a3f43841a71d42f4ab4",
+          "review_sha256": "b0d669d37f3cc8569a3938df4accab716a56f5f7c238d012d61bc57cd9e5033d",
+          "fact_review_sha256s": [
+            "a1a629b0e78df010c99959ead35f011a98229d17952d9fa818f68ffa88dbd316"
+          ],
+          "product_rows": 0,
+          "variant_rows": 1,
+          "fields": 2
+        }
+      ],
+      "other_business_deltas": {
+        "created_products": 0,
+        "created_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "price_history": 0
+      }
+    },
+    "qualification": {
+      "status": "PASS",
+      "report": [
+        {
+          "scope": "ten",
+          "sha256": "a01f7f8b18289ea18901da3c315ab0cd4b1f69cf810dc7db5d6bbe87b649c2aa",
+          "rows": 10,
+          "fields": 40,
+          "wrongOwnerRejected": true,
+          "wrongTargetRejected": true,
+          "staleBeforeStateRejected": true,
+          "changedBindingRejected": true,
+          "additionalBoundDefaultRejected": true,
+          "lateFailureRolledBack": true,
+          "exactDurableReadback": true,
+          "durableAttemptAndAudit": true,
+          "replayRejected": true,
+          "ambiguousCommitNoRetry": true,
+          "offersMappingsAndHistoryPreserved": true
+        },
+        {
+          "scope": "per191",
+          "sha256": "cb4079b3370d591c4a3838eecbd8dc89c6e4e38189bf5a3f43841a71d42f4ab4",
+          "rows": 1,
+          "fields": 2,
+          "wrongOwnerRejected": true,
+          "wrongTargetRejected": true,
+          "staleBeforeStateRejected": true,
+          "changedBindingRejected": true,
+          "lateFailureRolledBack": true,
+          "exactDurableReadback": true,
+          "durableAttemptAndAudit": true,
+          "replayRejected": true,
+          "ambiguousCommitNoRetry": true,
+          "offersMappingsAndHistoryPreserved": true
+        }
+      ],
+      "production_writes": 0
+    },
+    "hosted_business_writes": 0,
+    "release_authority": false,
+    "publication_plan_status": "AWAITING_METADATA_AND_FRESH_LIVE_VALIDATION"
+  },
+  "additional_infrastructure_costs": 0
+}

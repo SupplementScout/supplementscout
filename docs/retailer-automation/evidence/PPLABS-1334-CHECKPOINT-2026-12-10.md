@@ -37,3 +37,11 @@ The latest natural Review Queue run was successful at 08:12 UTC on 10 December. 
 Production ledger 277, the PR #617 Review Queue RPC fingerprint and Gorillalpha products 1276 and 1280 were independently verified. The 52 Gorillalpha offers, 25 10 Reps bindings and four unpublished holds were preserved. PPLabs has zero registered refresh profiles, enabled producers and outstanding live import approvals. The draft release branches remain deployment-disabled.
 
 [Qualification, lineage and operating evidence](PPLABS-1334-QUALIFICATION-AND-OPERATIONS-2026-12-10.json) · [Previous 1,333-offer checkpoint](PPLABS-1333-CHECKPOINT-2026-12-10.md)
+
+## Exact migration registration and typed metadata implementation
+
+The approved physical-count migration registered locally at f4664e792071bba9dd3ec7ba596fff94bc7f50a8. The read-only production selector admitted exactly the one approved file. The unchanged applicator rejected its leading review comment before opening a database connection. Production remains at ledger 277. Staging remains at 121. The closeout remains gated on successful apply and independent readback. Draft PR #621 remains at its approved remote head.
+
+Separate draft PR #622 adds the typed product pack and exact variant flavour operations to the existing owner-only nutrition apply command. Both immutable packages passed through the actual CLI and executor in isolated PostgreSQL, including the durable audit and independent readback. Production execution requires a separately authorised release and matching owner approval. The eleven offers still require actual metadata and fresh protected live plans.
+
+[Exact selector, wrapper review, draft and metadata packages](PPLABS-1334-EXACT-RELEASE-CONTROLS-AND-METADATA-IMPLEMENTATION-2026-12-10.json)
