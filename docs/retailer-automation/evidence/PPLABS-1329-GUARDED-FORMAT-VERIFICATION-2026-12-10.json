@@ -1,0 +1,147 @@
+{
+  "target": "PRODUCTION",
+  "completion": "2026-12-10T15:28:22.847Z",
+  "metadata_variant_rows": 6,
+  "canonical_creations": 0,
+  "mappings": 0,
+  "offers": 0,
+  "history": 0,
+  "verified": [
+    {
+      "sku": "PER064",
+      "pid": "328",
+      "vid": "991",
+      "format": "powder",
+      "hash": "b6b78c1ae4c0141af4a6404c1e36d25a1ac41a5e4171b6b063f25827fc061bec",
+      "source_variant": "60739629089102",
+      "manufacturer": null,
+      "trade": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/"
+      ],
+      "status": "APPLIED_VERIFIED",
+      "readback_at": "2026-12-10T15:27:34.614Z",
+      "independent_single_field_delta": 1,
+      "replay": "REJECTED_ZERO_WRITES",
+      "approved_execution_sha256": "3506ef277f7a15b3b236b832cac1f45c3e8f91ed56b3000b1819f5da169b0a26",
+      "affected_scope": {
+        "canonical_products_preserved": 6,
+        "canonical_variants_checked": 31,
+        "mappings_offers_history_preserved": 38
+      }
+    },
+    {
+      "sku": "PER312",
+      "pid": "806",
+      "vid": "2812",
+      "format": "capsule",
+      "hash": "dab9874f21fead41d22e2b28917efa707c1a37953bde48a9607c23ed788ab5db",
+      "source_variant": "60943897493838",
+      "manufacturer": "https://per4mbetter.com/products/zinc-magnesium-capsules",
+      "trade": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-ZMA/"
+      ],
+      "status": "APPLIED_VERIFIED",
+      "readback_at": "2026-12-10T15:27:43.653Z",
+      "independent_single_field_delta": 1,
+      "replay": "REJECTED_ZERO_WRITES",
+      "approved_execution_sha256": "0de40c79a20233ce967ee9792a290a5614e3f4f59e0b94d1be9c2a2e372dce7d",
+      "affected_scope": {
+        "canonical_products_preserved": 6,
+        "canonical_variants_checked": 31,
+        "mappings_offers_history_preserved": 38
+      }
+    },
+    {
+      "sku": "PER352",
+      "pid": "805",
+      "vid": "2811",
+      "format": "capsule",
+      "hash": "f9a4f6d1426fca8949119c85e6d2964986aafe3f6a9d3d60da31777a3ead583c",
+      "source_variant": "60943722611022",
+      "manufacturer": "https://per4mbetter.com/products/high-strength-vitamin-c-60-caps",
+      "trade": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Vitamin-C-60-Caps/"
+      ],
+      "status": "APPLIED_VERIFIED",
+      "readback_at": "2026-12-10T15:27:53.719Z",
+      "independent_single_field_delta": 1,
+      "replay": "REJECTED_ZERO_WRITES",
+      "approved_execution_sha256": "eb6dacfd11107322174fde4da4f5bb736ff034d21f1fdcb3a868da84f1f58b10",
+      "affected_scope": {
+        "canonical_products_preserved": 6,
+        "canonical_variants_checked": 31,
+        "mappings_offers_history_preserved": 38
+      }
+    },
+    {
+      "sku": "PER333",
+      "pid": "796",
+      "vid": "2882",
+      "format": "capsule",
+      "hash": "b997abe0cbf7e48cf4422591fed1f1e7a395c6fe147064e07b67d290931ad20e",
+      "source_variant": "60943854698830",
+      "manufacturer": "https://per4mbetter.com/products/advanced-curcumin-capsules",
+      "trade": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Curcumin/"
+      ],
+      "status": "APPLIED_VERIFIED",
+      "readback_at": "2026-12-10T15:28:03.087Z",
+      "independent_single_field_delta": 1,
+      "replay": "REJECTED_ZERO_WRITES",
+      "approved_execution_sha256": "cd79558073464049353d41f5442cbd061c0e3da6f582bbb6119e2888cf29cd1a",
+      "affected_scope": {
+        "canonical_products_preserved": 6,
+        "canonical_variants_checked": 31,
+        "mappings_offers_history_preserved": 38
+      }
+    },
+    {
+      "sku": "PER313",
+      "pid": "786",
+      "vid": "2880",
+      "format": "capsule",
+      "hash": "dfb49c33535c83f455a25bd3c7c293bb0b31224f993e1b2c651123234515e990",
+      "source_variant": "60943781364046",
+      "manufacturer": "https://per4mbetter.com/products/multivitamin-capsules",
+      "trade": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Multi-Vitamins/"
+      ],
+      "status": "APPLIED_VERIFIED",
+      "readback_at": "2026-12-10T15:28:12.012Z",
+      "independent_single_field_delta": 1,
+      "replay": "REJECTED_ZERO_WRITES",
+      "approved_execution_sha256": "d2946068d6ac12c60b4051ed683d17bf99ee7e9a05c08847e8073b9c980db2fe",
+      "affected_scope": {
+        "canonical_products_preserved": 6,
+        "canonical_variants_checked": 31,
+        "mappings_offers_history_preserved": 38
+      }
+    },
+    {
+      "sku": "PER191",
+      "pid": "927",
+      "vid": "2927",
+      "format": "powder",
+      "hash": "294034f9b3c56d0ce25cb3636b3ec15bf80a7e472077a13c915be8308e5e88cb",
+      "source_variant": "60935490011470",
+      "manufacturer": "https://per4mbetter.com/products/relax-hot-chocolate",
+      "trade": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Relax-Stress-Support-375g/"
+      ],
+      "status": "APPLIED_VERIFIED",
+      "readback_at": "2026-12-10T15:28:19.407Z",
+      "independent_single_field_delta": 1,
+      "replay": "REJECTED_ZERO_WRITES",
+      "approved_execution_sha256": "9f1f92824b4b08d1c684347f6f482df311e471af014daa2c09626f4b9023c56a",
+      "affected_scope": {
+        "canonical_products_preserved": 6,
+        "canonical_variants_checked": 31,
+        "mappings_offers_history_preserved": 38
+      }
+    }
+  ],
+  "production_contracts": {
+    "oid": 425638,
+    "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+  }
+}

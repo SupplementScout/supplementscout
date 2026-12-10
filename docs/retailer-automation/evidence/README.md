@@ -2,6 +2,8 @@
 
 ## Current authority
 
+[10 December PPLabs verified 1,329-offer checkpoint](PPLABS-1329-CHECKPOINT-2026-12-10.md)
+
 [10 December PPLabs verified 1,306-offer checkpoint](PPLABS-1306-CHECKPOINT-2026-12-10.md).
 
 RA-STAB-01 is `VERIFIED_COMPLETE` at `3/3` ordinary intervals and there is no

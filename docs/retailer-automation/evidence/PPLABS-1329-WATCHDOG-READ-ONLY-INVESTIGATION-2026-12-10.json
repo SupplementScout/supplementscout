@@ -1,0 +1,2213 @@
+{
+  "status": "OPERATING_GAPS_REMAIN",
+  "source_commit": "6c6b115982f9cfcf37cc6faae67214f5100af356",
+  "no_jobs_dispatched": true,
+  "no_schedules_profiles_or_thresholds_changed": true,
+  "review_queue_worker": {
+    "workflow": ".github/workflows/automation-review-queue-worker.yml",
+    "state": "active",
+    "cron": "8,38 * * * *",
+    "healthy_max_minutes": 60,
+    "delayed_max_minutes": 120,
+    "latest_natural_run": 48502412713,
+    "last_natural_created_at": "2026-12-10T08:12:19Z",
+    "last_natural_result": "success",
+    "root_cause_observed": "A gap in GitHub scheduled run creation, not an observed failed worker execution. Watchdog measured 366.74 minutes since successful run creation. Comparable schedule gaps existed before #618 and #619. The reason GitHub did not create intervening runs is unverified."
+  },
+  "last_shared_natural": {
+    "run": 48430782821,
+    "started_at": "2026-12-09T23:28:25Z",
+    "result": "success",
+    "executed_retailers": [
+      "Gladiator Nutrition",
+      "Holland & Barrett"
+    ],
+    "skipped_retailers": [
+      "Fit House",
+      "10 Reps"
+    ],
+    "before_both_policy_releases": true
+  },
+  "archived_watchdogs": [
+    {
+      "id": "48222399230",
+      "status": "FAILED_SYSTEM",
+      "at": "2026-12-09T03:39:39.202Z",
+      "writes": 0,
+      "codes": [
+        "REVIEW_QUEUE_WORKER_SCHEDULE_BROKEN"
+      ],
+      "platform": [
+        {
+          "id": "review_queue_worker_schedule",
+          "type": "workflow_liveness",
+          "workflow": "automation-review-queue-worker.yml",
+          "expected_event": "schedule",
+          "cadence_minutes": 30,
+          "healthy_max_age_minutes": 60,
+          "delayed_max_age_minutes": 120,
+          "status": "BROKEN",
+          "last_scheduled_run_id": "48145451769",
+          "last_scheduled_run_url": "https://github.com/SupplementScout/supplementscout/actions/runs/48145451769",
+          "last_scheduled_run_created_at": "2026-12-08T19:43:38Z",
+          "age_minutes": 476.02003333333334,
+          "warning_code": null,
+          "failure_code": "REVIEW_QUEUE_WORKER_SCHEDULE_BROKEN"
+        }
+      ],
+      "retailers": [
+        {
+          "name": "GYM HIGH",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "REVIEW_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48093480679",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T15:26:00Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 733.6533666666667,
+            "last_run_id": "48093480679",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 49,
+              "delivery_unknown": 0,
+              "fresh": 48,
+              "expiring": 0,
+              "expired": 1,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-09T15:26:53.493Z"
+          }
+        },
+        {
+          "name": "Whey Okay",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "DATABASE_OFFERS_OLDER_THAN_48H"
+          ],
+          "latest_ordinary": {
+            "id": "48068167546",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T13:15:24Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 864.2533666666667,
+            "last_run_id": "48068167546",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 659,
+              "delivery_unknown": 0,
+              "fresh": 480,
+              "expiring": 0,
+              "expired": 179,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 9,
+            "earliest_expiry": "2026-12-09T13:16:41.638Z"
+          }
+        },
+        {
+          "name": "Discount Supplements",
+          "result": "FAIL",
+          "issues": [
+            "DATABASE_OFFERS_OLDER_THAN_48H",
+            "MONITORED_BACKLOG_GROWTH",
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [],
+          "latest_ordinary": {
+            "id": "48138249608",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T19:07:08Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 512.5200333333333,
+            "last_run_id": "48138249608",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 134,
+              "delivery_unknown": 0,
+              "fresh": 87,
+              "expiring": 0,
+              "expired": 47,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-09T19:08:50.071Z"
+          }
+        },
+        {
+          "name": "Dolphin Fitness",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "DATABASE_OFFERS_OLDER_THAN_48H"
+          ],
+          "latest_ordinary": {
+            "id": "48112250558",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T16:56:59Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 642.6700333333333,
+            "last_run_id": "48112250558",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 3,
+              "delivery_unknown": 0,
+              "fresh": 1,
+              "expiring": 0,
+              "expired": 2,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-09T16:58:46.219Z"
+          }
+        },
+        {
+          "name": "Simply Supplements",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48107328219",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T16:33:06Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 666.5533666666666,
+            "last_run_id": "48107328219",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 108,
+              "delivery_unknown": 0,
+              "fresh": 105,
+              "expiring": 0,
+              "expired": 3,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 3,
+            "earliest_expiry": "2026-12-09T16:35:20.671Z"
+          }
+        },
+        {
+          "name": "KIOR Health",
+          "result": "PASS",
+          "issues": [],
+          "warnings": [],
+          "latest_ordinary": {
+            "id": "48145346427",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T19:43:06Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 476.55336666666665,
+            "last_run_id": "48145346427",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS",
+            "counts": {
+              "candidate": 10,
+              "delivery_unknown": 0,
+              "fresh": 10,
+              "expiring": 0,
+              "expired": 0,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-09T19:44:41.751Z"
+          }
+        },
+        {
+          "name": "Fit House",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48073010351",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T13:42:06Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 837.5533666666666,
+            "last_run_id": "48073010351",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 167,
+              "delivery_unknown": 0,
+              "fresh": 152,
+              "expiring": 0,
+              "expired": 15,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 15,
+            "earliest_expiry": "2026-12-09T13:44:02.754Z"
+          }
+        },
+        {
+          "name": "Jon's Supplements",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48100190056",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T15:58:55Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 700.7367,
+            "last_run_id": "48100190056",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 372,
+              "delivery_unknown": 0,
+              "fresh": 359,
+              "expiring": 0,
+              "expired": 13,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 13,
+            "earliest_expiry": "2026-12-09T16:01:24.970Z"
+          }
+        },
+        {
+          "name": "6 Pack Supplements",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48081209039",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T14:25:21Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 794.3033666666666,
+            "last_run_id": "48081209039",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 386,
+              "delivery_unknown": 0,
+              "fresh": 199,
+              "expiring": 0,
+              "expired": 187,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 187,
+            "earliest_expiry": "2026-12-09T14:26:29.398Z"
+          }
+        },
+        {
+          "name": "eBay UK",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48114871088",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T17:09:41Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 629.9700333333334,
+            "last_run_id": "48114871088",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 315,
+              "delivery_unknown": 0,
+              "fresh": 226,
+              "expiring": 0,
+              "expired": 89,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 89,
+            "earliest_expiry": "2026-12-09T17:12:44.969Z"
+          }
+        },
+        {
+          "name": "Predators Gear",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "AUTOMATION_WORKFLOW_MISSING",
+            "CAPTURE_SUCCESS_MISSING",
+            "APPLY_SUCCESS_MISSING",
+            "DB_POSTFLIGHT_SUCCESS_MISSING",
+            "EXECUTION_CONTRACT_EVIDENCE_MISSING",
+            "DATABASE_OFFERS_OLDER_THAN_48H"
+          ],
+          "latest_ordinary": null,
+          "schedule": null,
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 47,
+              "delivery_unknown": 0,
+              "fresh": 0,
+              "expiring": 0,
+              "expired": 47,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": null
+          }
+        },
+        {
+          "name": "10 Reps",
+          "result": "FAIL",
+          "issues": [
+            "CAPTURE_SUCCESS_OLDER_THAN_48H",
+            "APPLY_SUCCESS_OLDER_THAN_48H",
+            "DB_POSTFLIGHT_SUCCESS_OLDER_THAN_48H",
+            "IDEMPOTENCY_SUCCESS_OLDER_THAN_48H",
+            "LATEST_ATTEMPT_NOT_SUCCESSFUL",
+            "LATEST_ORDINARY_ATTEMPT_INCOMPLETE",
+            "DATABASE_OFFERS_OLDER_THAN_48H",
+            "MONITORED_BACKLOG_GROWTH",
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [],
+          "latest_ordinary": {
+            "id": "48073010351",
+            "result": "FAILED_OR_INCOMPLETE",
+            "created_at": "2026-12-08T13:42:06Z",
+            "stages": {
+              "capture": "failure",
+              "apply": "skipped",
+              "db_postflight": "skipped",
+              "idempotency": "skipped"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 837.5533666666666,
+            "last_run_id": "48073010351",
+            "last_execution": "FAILED_OR_INCOMPLETE"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 856,
+              "delivery_unknown": 0,
+              "fresh": 0,
+              "expiring": 0,
+              "expired": 856,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 85,
+            "earliest_expiry": null
+          }
+        },
+        {
+          "name": "Gladiator Nutrition",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48154280013",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T20:29:05Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 430.57003333333336,
+            "last_run_id": "48154280013",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 351,
+              "delivery_unknown": 0,
+              "fresh": 327,
+              "expiring": 0,
+              "expired": 24,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 24,
+            "earliest_expiry": "2026-12-09T20:31:58.510Z"
+          }
+        },
+        {
+          "name": "Holland & Barrett",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48154280013",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T20:29:05Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 430.57003333333336,
+            "last_run_id": "48154280013",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 219,
+              "delivery_unknown": 0,
+              "fresh": 160,
+              "expiring": 0,
+              "expired": 59,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 59,
+            "earliest_expiry": "2026-12-09T13:24:47.975Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "48400191311",
+      "status": "FAILED_SYSTEM",
+      "at": "2026-12-09T20:40:44.579Z",
+      "writes": 0,
+      "codes": [],
+      "platform": [
+        {
+          "id": "review_queue_worker_schedule",
+          "type": "workflow_liveness",
+          "workflow": "automation-review-queue-worker.yml",
+          "expected_event": "schedule",
+          "cadence_minutes": 30,
+          "healthy_max_age_minutes": 60,
+          "delayed_max_age_minutes": 120,
+          "status": "DELAYED",
+          "last_scheduled_run_id": "48378516063",
+          "last_scheduled_run_url": "https://github.com/SupplementScout/supplementscout/actions/runs/48378516063",
+          "last_scheduled_run_created_at": "2026-12-09T18:49:37Z",
+          "age_minutes": 111.12631666666667,
+          "warning_code": "REVIEW_QUEUE_WORKER_SCHEDULE_DELAYED",
+          "failure_code": null
+        }
+      ],
+      "retailers": [
+        {
+          "name": "GYM HIGH",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "REVIEW_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48366649098",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T17:51:02Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 169.70965,
+            "last_run_id": "48366649098",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 49,
+              "delivery_unknown": 0,
+              "fresh": 48,
+              "expiring": 0,
+              "expired": 1,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-10T17:52:01.379Z"
+          }
+        },
+        {
+          "name": "Whey Okay",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "DATABASE_OFFERS_OLDER_THAN_48H"
+          ],
+          "latest_ordinary": {
+            "id": "48329869928",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T14:55:41Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 345.05965,
+            "last_run_id": "48329869928",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 659,
+              "delivery_unknown": 0,
+              "fresh": 480,
+              "expiring": 0,
+              "expired": 179,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 9,
+            "earliest_expiry": "2026-12-10T14:57:13.982Z"
+          }
+        },
+        {
+          "name": "Discount Supplements",
+          "result": "FAIL",
+          "issues": [
+            "DATABASE_OFFERS_OLDER_THAN_48H",
+            "MONITORED_BACKLOG_GROWTH",
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "RETAILER_SCHEDULE_LIVENESS_DELAYED"
+          ],
+          "latest_ordinary": {
+            "id": "48138249608",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T19:07:08Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "DELAYED",
+            "gap_minutes": 1533.60965,
+            "last_run_id": "48138249608",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 134,
+              "delivery_unknown": 0,
+              "fresh": 0,
+              "expiring": 0,
+              "expired": 134,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": null
+          }
+        },
+        {
+          "name": "Dolphin Fitness",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "DATABASE_OFFERS_OLDER_THAN_48H"
+          ],
+          "latest_ordinary": {
+            "id": "48382762361",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T19:10:48Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 89.94298333333333,
+            "last_run_id": "48382762361",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 3,
+              "delivery_unknown": 0,
+              "fresh": 1,
+              "expiring": 0,
+              "expired": 2,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-10T19:12:14.717Z"
+          }
+        },
+        {
+          "name": "Simply Supplements",
+          "result": "FAIL",
+          "issues": [
+            "LATEST_ATTEMPT_NOT_SUCCESSFUL",
+            "LATEST_ORDINARY_ATTEMPT_INCOMPLETE",
+            "MONITORED_BACKLOG_GROWTH"
+          ],
+          "warnings": [],
+          "latest_ordinary": {
+            "id": "48378557378",
+            "result": "FAILED_OR_INCOMPLETE",
+            "created_at": "2026-12-09T18:49:49Z",
+            "stages": {
+              "capture": "success",
+              "apply": "failure",
+              "db_postflight": "skipped",
+              "idempotency": "skipped"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 110.92631666666666,
+            "last_run_id": "48378557378",
+            "last_execution": "FAILED_OR_INCOMPLETE"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 108,
+              "delivery_unknown": 0,
+              "fresh": 105,
+              "expiring": 0,
+              "expired": 3,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 3,
+            "earliest_expiry": "2026-12-10T18:53:04.194Z"
+          }
+        },
+        {
+          "name": "KIOR Health",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "RETAILER_SCHEDULE_LIVENESS_DELAYED"
+          ],
+          "latest_ordinary": {
+            "id": "48145346427",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T19:43:06Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "DELAYED",
+            "gap_minutes": 1497.6429833333334,
+            "last_run_id": "48145346427",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 10,
+              "delivery_unknown": 0,
+              "fresh": 0,
+              "expiring": 0,
+              "expired": 10,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": null
+          }
+        },
+        {
+          "name": "Fit House",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48337451540",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T15:31:47Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 308.95965,
+            "last_run_id": "48337451540",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 167,
+              "delivery_unknown": 0,
+              "fresh": 152,
+              "expiring": 0,
+              "expired": 15,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 15,
+            "earliest_expiry": "2026-12-10T15:34:16.170Z"
+          }
+        },
+        {
+          "name": "Jon's Supplements",
+          "result": "FAIL",
+          "issues": [
+            "LATEST_ATTEMPT_NOT_SUCCESSFUL",
+            "LATEST_ORDINARY_ATTEMPT_INCOMPLETE",
+            "MONITORED_BACKLOG_GROWTH",
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [],
+          "latest_ordinary": {
+            "id": "48374441229",
+            "result": "FAILED_OR_INCOMPLETE",
+            "created_at": "2026-12-09T18:29:30Z",
+            "stages": {
+              "capture": "success",
+              "apply": "failure",
+              "db_postflight": "skipped",
+              "idempotency": "skipped"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 131.24298333333334,
+            "last_run_id": "48374441229",
+            "last_execution": "FAILED_OR_INCOMPLETE"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 372,
+              "delivery_unknown": 0,
+              "fresh": 356,
+              "expiring": 0,
+              "expired": 16,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 13,
+            "earliest_expiry": "2026-12-10T18:32:22.054Z"
+          }
+        },
+        {
+          "name": "6 Pack Supplements",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48352626239",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T16:43:22Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 237.37631666666667,
+            "last_run_id": "48352626239",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 386,
+              "delivery_unknown": 0,
+              "fresh": 199,
+              "expiring": 0,
+              "expired": 187,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 187,
+            "earliest_expiry": "2026-12-10T16:44:25.482Z"
+          }
+        },
+        {
+          "name": "eBay UK",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48385704115",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T19:25:25Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 75.32631666666667,
+            "last_run_id": "48385704115",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 315,
+              "delivery_unknown": 0,
+              "fresh": 222,
+              "expiring": 0,
+              "expired": 93,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 93,
+            "earliest_expiry": "2026-12-10T19:28:37.370Z"
+          }
+        },
+        {
+          "name": "Predators Gear",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "AUTOMATION_WORKFLOW_MISSING",
+            "CAPTURE_SUCCESS_MISSING",
+            "APPLY_SUCCESS_MISSING",
+            "DB_POSTFLIGHT_SUCCESS_MISSING",
+            "EXECUTION_CONTRACT_EVIDENCE_MISSING",
+            "DATABASE_OFFERS_OLDER_THAN_48H"
+          ],
+          "latest_ordinary": null,
+          "schedule": null,
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 47,
+              "delivery_unknown": 0,
+              "fresh": 0,
+              "expiring": 0,
+              "expired": 47,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": null
+          }
+        },
+        {
+          "name": "10 Reps",
+          "result": "FAIL",
+          "issues": [
+            "CAPTURE_SUCCESS_OLDER_THAN_48H",
+            "APPLY_SUCCESS_OLDER_THAN_48H",
+            "DB_POSTFLIGHT_SUCCESS_OLDER_THAN_48H",
+            "IDEMPOTENCY_SUCCESS_OLDER_THAN_48H",
+            "LATEST_ATTEMPT_NOT_SUCCESSFUL",
+            "LATEST_ORDINARY_ATTEMPT_INCOMPLETE",
+            "DATABASE_OFFERS_OLDER_THAN_48H",
+            "MONITORED_BACKLOG_GROWTH",
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [],
+          "latest_ordinary": {
+            "id": "48337451540",
+            "result": "FAILED_OR_INCOMPLETE",
+            "created_at": "2026-12-09T15:31:47Z",
+            "stages": {
+              "capture": "failure",
+              "apply": "skipped",
+              "db_postflight": "skipped",
+              "idempotency": "skipped"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 308.95965,
+            "last_run_id": "48337451540",
+            "last_execution": "FAILED_OR_INCOMPLETE"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 856,
+              "delivery_unknown": 0,
+              "fresh": 0,
+              "expiring": 0,
+              "expired": 856,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 85,
+            "earliest_expiry": null
+          }
+        },
+        {
+          "name": "Gladiator Nutrition",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE",
+            "RETAILER_SCHEDULE_LIVENESS_DELAYED"
+          ],
+          "latest_ordinary": {
+            "id": "48154280013",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T20:29:05Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "DELAYED",
+            "gap_minutes": 1451.65965,
+            "last_run_id": "48154280013",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 351,
+              "delivery_unknown": 0,
+              "fresh": 0,
+              "expiring": 0,
+              "expired": 351,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 24,
+            "earliest_expiry": null
+          }
+        },
+        {
+          "name": "Holland & Barrett",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE",
+            "COMMERCIAL_EXPIRY_APPROACHING",
+            "RETAILER_SCHEDULE_LIVENESS_DELAYED"
+          ],
+          "latest_ordinary": {
+            "id": "48154280013",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-08T20:29:05Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "DELAYED",
+            "gap_minutes": 1451.65965,
+            "last_run_id": "48154280013",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 219,
+              "delivery_unknown": 0,
+              "fresh": 158,
+              "expiring": 158,
+              "expired": 61,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 61,
+            "earliest_expiry": "2026-12-09T20:41:06.720Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "48566062875",
+      "status": "FAILED_SYSTEM",
+      "at": "2026-12-10T14:19:03.474Z",
+      "writes": 0,
+      "codes": [
+        "REVIEW_QUEUE_WORKER_SCHEDULE_BROKEN"
+      ],
+      "platform": [
+        {
+          "id": "review_queue_worker_schedule",
+          "type": "workflow_liveness",
+          "workflow": "automation-review-queue-worker.yml",
+          "expected_event": "schedule",
+          "cadence_minutes": 30,
+          "healthy_max_age_minutes": 60,
+          "delayed_max_age_minutes": 120,
+          "status": "BROKEN",
+          "last_scheduled_run_id": "48502412713",
+          "last_scheduled_run_url": "https://github.com/SupplementScout/supplementscout/actions/runs/48502412713",
+          "last_scheduled_run_created_at": "2026-12-10T08:12:19Z",
+          "age_minutes": 366.74123333333335,
+          "warning_code": null,
+          "failure_code": "REVIEW_QUEUE_WORKER_SCHEDULE_BROKEN"
+        }
+      ],
+      "retailers": [
+        {
+          "name": "GYM HIGH",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "REVIEW_BACKLOG_OUTSIDE_BASELINE",
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48366649098",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T17:51:02Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 1228.0245666666667,
+            "last_run_id": "48366649098",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 49,
+              "delivery_unknown": 0,
+              "fresh": 48,
+              "expiring": 48,
+              "expired": 1,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-10T17:52:01.379Z"
+          }
+        },
+        {
+          "name": "Whey Okay",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "DATABASE_OFFERS_OLDER_THAN_48H",
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48329869928",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T14:55:41Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 1403.3745666666666,
+            "last_run_id": "48329869928",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 659,
+              "delivery_unknown": 0,
+              "fresh": 480,
+              "expiring": 480,
+              "expired": 179,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 9,
+            "earliest_expiry": "2026-12-10T14:57:13.982Z"
+          }
+        },
+        {
+          "name": "Discount Supplements",
+          "result": "FAIL",
+          "issues": [
+            "DATABASE_OFFERS_OLDER_THAN_48H",
+            "MONITORED_BACKLOG_GROWTH",
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48412757004",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T21:45:42Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 993.3579,
+            "last_run_id": "48412757004",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 134,
+              "delivery_unknown": 0,
+              "fresh": 85,
+              "expiring": 85,
+              "expired": 49,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-10T21:46:57.703Z"
+          }
+        },
+        {
+          "name": "Dolphin Fitness",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "DATABASE_OFFERS_OLDER_THAN_48H",
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48382762361",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T19:10:48Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 1148.2579,
+            "last_run_id": "48382762361",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 3,
+              "delivery_unknown": 0,
+              "fresh": 1,
+              "expiring": 1,
+              "expired": 2,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-10T19:12:14.717Z"
+          }
+        },
+        {
+          "name": "Simply Supplements",
+          "result": "FAIL",
+          "issues": [
+            "LATEST_ATTEMPT_NOT_SUCCESSFUL",
+            "LATEST_ORDINARY_ATTEMPT_INCOMPLETE",
+            "MONITORED_BACKLOG_GROWTH"
+          ],
+          "warnings": [
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48378557378",
+            "result": "FAILED_OR_INCOMPLETE",
+            "created_at": "2026-12-09T18:49:49Z",
+            "stages": {
+              "capture": "success",
+              "apply": "failure",
+              "db_postflight": "skipped",
+              "idempotency": "skipped"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 1169.2412333333334,
+            "last_run_id": "48378557378",
+            "last_execution": "FAILED_OR_INCOMPLETE"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 108,
+              "delivery_unknown": 0,
+              "fresh": 105,
+              "expiring": 105,
+              "expired": 3,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 3,
+            "earliest_expiry": "2026-12-10T18:53:04.194Z"
+          }
+        },
+        {
+          "name": "KIOR Health",
+          "result": "PASS",
+          "issues": [],
+          "warnings": [
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48423286273",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T22:43:48Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 935.2579,
+            "last_run_id": "48423286273",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS",
+            "counts": {
+              "candidate": 10,
+              "delivery_unknown": 0,
+              "fresh": 10,
+              "expiring": 10,
+              "expired": 0,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": "2026-12-10T22:45:26.262Z"
+          }
+        },
+        {
+          "name": "Fit House",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE",
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48337451540",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T15:31:47Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 1367.2745666666667,
+            "last_run_id": "48337451540",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 167,
+              "delivery_unknown": 0,
+              "fresh": 152,
+              "expiring": 152,
+              "expired": 15,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 15,
+            "earliest_expiry": "2026-12-10T15:34:16.170Z"
+          }
+        },
+        {
+          "name": "Jon's Supplements",
+          "result": "FAIL",
+          "issues": [
+            "LATEST_ATTEMPT_NOT_SUCCESSFUL",
+            "LATEST_ORDINARY_ATTEMPT_INCOMPLETE",
+            "MONITORED_BACKLOG_GROWTH",
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48374441229",
+            "result": "FAILED_OR_INCOMPLETE",
+            "created_at": "2026-12-09T18:29:30Z",
+            "stages": {
+              "capture": "success",
+              "apply": "failure",
+              "db_postflight": "skipped",
+              "idempotency": "skipped"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 1189.5579,
+            "last_run_id": "48374441229",
+            "last_execution": "FAILED_OR_INCOMPLETE"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 372,
+              "delivery_unknown": 0,
+              "fresh": 356,
+              "expiring": 356,
+              "expired": 16,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 13,
+            "earliest_expiry": "2026-12-10T18:32:22.054Z"
+          }
+        },
+        {
+          "name": "6 Pack Supplements",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE",
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48352626239",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T16:43:22Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 1295.6912333333332,
+            "last_run_id": "48352626239",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 386,
+              "delivery_unknown": 0,
+              "fresh": 199,
+              "expiring": 199,
+              "expired": 187,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 187,
+            "earliest_expiry": "2026-12-10T16:44:25.482Z"
+          }
+        },
+        {
+          "name": "eBay UK",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE",
+            "COMMERCIAL_EXPIRY_APPROACHING"
+          ],
+          "latest_ordinary": {
+            "id": "48385704115",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T19:25:25Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 1133.6412333333333,
+            "last_run_id": "48385704115",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 315,
+              "delivery_unknown": 0,
+              "fresh": 222,
+              "expiring": 222,
+              "expired": 93,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 93,
+            "earliest_expiry": "2026-12-10T19:28:37.370Z"
+          }
+        },
+        {
+          "name": "Predators Gear",
+          "result": "FAIL",
+          "issues": [
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [
+            "AUTOMATION_WORKFLOW_MISSING",
+            "CAPTURE_SUCCESS_MISSING",
+            "APPLY_SUCCESS_MISSING",
+            "DB_POSTFLIGHT_SUCCESS_MISSING",
+            "EXECUTION_CONTRACT_EVIDENCE_MISSING",
+            "DATABASE_OFFERS_OLDER_THAN_48H"
+          ],
+          "latest_ordinary": null,
+          "schedule": null,
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 47,
+              "delivery_unknown": 0,
+              "fresh": 0,
+              "expiring": 0,
+              "expired": 47,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 0,
+            "earliest_expiry": null
+          }
+        },
+        {
+          "name": "10 Reps",
+          "result": "FAIL",
+          "issues": [
+            "CAPTURE_SUCCESS_OLDER_THAN_48H",
+            "APPLY_SUCCESS_OLDER_THAN_48H",
+            "DB_POSTFLIGHT_SUCCESS_OLDER_THAN_48H",
+            "IDEMPOTENCY_SUCCESS_OLDER_THAN_48H",
+            "LATEST_ATTEMPT_NOT_SUCCESSFUL",
+            "LATEST_ORDINARY_ATTEMPT_INCOMPLETE",
+            "DATABASE_OFFERS_OLDER_THAN_48H",
+            "MONITORED_BACKLOG_GROWTH",
+            "COMMERCIAL_OFFERS_UNAVAILABLE"
+          ],
+          "warnings": [],
+          "latest_ordinary": {
+            "id": "48337451540",
+            "result": "FAILED_OR_INCOMPLETE",
+            "created_at": "2026-12-09T15:31:47Z",
+            "stages": {
+              "capture": "failure",
+              "apply": "skipped",
+              "db_postflight": "skipped",
+              "idempotency": "skipped"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 1367.2745666666667,
+            "last_run_id": "48337451540",
+            "last_execution": "FAILED_OR_INCOMPLETE"
+          },
+          "commercial": {
+            "result": "FAIL",
+            "counts": {
+              "candidate": 856,
+              "delivery_unknown": 0,
+              "fresh": 0,
+              "expiring": 0,
+              "expired": 856,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 85,
+            "earliest_expiry": null
+          }
+        },
+        {
+          "name": "Gladiator Nutrition",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48430782821",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T23:28:25Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 890.6412333333334,
+            "last_run_id": "48430782821",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 351,
+              "delivery_unknown": 0,
+              "fresh": 327,
+              "expiring": 0,
+              "expired": 24,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 24,
+            "earliest_expiry": "2026-12-10T23:30:36.570Z"
+          }
+        },
+        {
+          "name": "Holland & Barrett",
+          "result": "PASS_WITH_REVIEW",
+          "issues": [],
+          "warnings": [
+            "REVIEW_BACKED_BACKLOG_OUTSIDE_BASELINE"
+          ],
+          "latest_ordinary": {
+            "id": "48430782821",
+            "result": "COMPLETE_SUCCESS",
+            "created_at": "2026-12-09T23:28:25Z",
+            "stages": {
+              "capture": "success",
+              "apply": "success",
+              "db_postflight": "success",
+              "idempotency": "success"
+            }
+          },
+          "schedule": {
+            "status": "HEALTHY",
+            "gap_minutes": 890.6412333333334,
+            "last_run_id": "48430782821",
+            "last_execution": "COMPLETE_SUCCESS"
+          },
+          "commercial": {
+            "result": "PASS_WITH_MONITORED_BACKLOG",
+            "counts": {
+              "candidate": 219,
+              "delivery_unknown": 0,
+              "fresh": 155,
+              "expiring": 0,
+              "expired": 64,
+              "unverified": 0
+            },
+            "legacy_unavailable": 0,
+            "review_unavailable": 64,
+            "earliest_expiry": "2026-12-10T23:37:42.561Z"
+          }
+        }
+      ]
+    }
+  ],
+  "failed_retained_refresh_evidence": [
+    {
+      "who": "simply",
+      "id": "48378557378",
+      "artifacts": [
+        {
+          "f": "automation-review-preflight-diagnostic.json",
+          "facts": {
+            "result": "PASS",
+            "approved_mapping_count": 120,
+            "approved_offer_count": 120,
+            "guard_results.length": 6,
+            "guard_results.result": "PASS",
+            "validator_result": "PASS",
+            "parent_approval_result": "NOT_RUN",
+            "approver_result": "NOT_RUN",
+            "executor_result": "NOT_RUN",
+            "database_writes_attempted": 0,
+            "database_writes_completed": 0,
+            "business_writes_completed": 0,
+            "control_writes_completed": 0
+          },
+          "keys": [
+            "schema_version",
+            "timestamp",
+            "result",
+            "workflow_run_context",
+            "trigger_type",
+            "commit",
+            "source",
+            "approved_mapping_count",
+            "approved_offer_count",
+            "mappings_matched",
+            "mappings_missing",
+            "guard_results",
+            "validator_result",
+            "parent_approval_result",
+            "approver_result",
+            "executor_result",
+            "failure_stage",
+            "error_code",
+            "error_message",
+            "database_writes_attempted",
+            "database_writes_completed",
+            "business_writes_completed",
+            "control_writes_completed",
+            "approvals_created",
+            "approvals_consumed",
+            "recovery_calls",
+            "database_before",
+            "confirmed_price_policy",
+            "classifier_summary",
+            "validation_guard_batches",
+            "completed_at"
+          ]
+        },
+        {
+          "f": "production-apply-diagnostic.json",
+          "facts": {
+            "result": "FAIL",
+            "approved_mapping_count": 120,
+            "approved_offer_count": 120,
+            "guard_results.length": 6,
+            "guard_results.result": "PASS",
+            "validator_result": "PASS",
+            "parent_approval_result": "PASS",
+            "approver_result": "PASS",
+            "executor_result": "PASS",
+            "failure_stage": "STARTUP_OR_INTERNAL",
+            "error_code": "INTERNAL_ERROR",
+            "error_message": "forbidden catalogue row-count delta",
+            "database_writes_attempted": 1,
+            "database_writes_completed": 6,
+            "business_writes_completed": 114,
+            "control_writes_completed": 1
+          },
+          "keys": [
+            "schema_version",
+            "timestamp",
+            "result",
+            "workflow_run_context",
+            "trigger_type",
+            "commit",
+            "source",
+            "approved_mapping_count",
+            "approved_offer_count",
+            "mappings_matched",
+            "mappings_missing",
+            "guard_results",
+            "validator_result",
+            "parent_approval_result",
+            "approver_result",
+            "executor_result",
+            "failure_stage",
+            "error_code",
+            "error_message",
+            "database_writes_attempted",
+            "database_writes_completed",
+            "business_writes_completed",
+            "control_writes_completed",
+            "approvals_created",
+            "approvals_consumed",
+            "recovery_calls",
+            "database_before",
+            "confirmed_price_policy",
+            "classifier_summary",
+            "validation_guard_batches",
+            "control_registration",
+            "sequential_execution",
+            "completed_at"
+          ]
+        },
+        {
+          "f": "production-dry-run.json",
+          "facts": {
+            "result": "PASS_WITH_REVIEW",
+            "approved_mapping_count": 120,
+            "executable_plan_count": 114,
+            "executed_plan_count": 0,
+            "review_row_count": 6,
+            "blocked_row_count": 0
+          },
+          "keys": [
+            "result",
+            "mode",
+            "target",
+            "project_ref",
+            "approved_manifest_sha256",
+            "execution_scope_segment",
+            "source",
+            "reviewed_mass_oos",
+            "discovery",
+            "approved_mapping_count",
+            "execution_offer_ids",
+            "stock_change_offer_ids",
+            "verification_offer_ids",
+            "deferred_changed_offer_ids",
+            "executable_plan_count",
+            "executed_plan_count",
+            "review_row_count",
+            "blocked_row_count",
+            "scope",
+            "classification",
+            "review_rows",
+            "expected_deltas",
+            "validator_batches",
+            "safe_update"
+          ]
+        },
+        {
+          "f": "production-preflight-diagnostic.json",
+          "facts": {
+            "result": "PASS",
+            "approved_mapping_count": 120,
+            "approved_offer_count": 120,
+            "guard_results.length": 6,
+            "guard_results.result": "PASS",
+            "validator_result": "PASS",
+            "parent_approval_result": "NOT_RUN",
+            "approver_result": "NOT_RUN",
+            "executor_result": "NOT_RUN",
+            "database_writes_attempted": 0,
+            "database_writes_completed": 0,
+            "business_writes_completed": 0,
+            "control_writes_completed": 0
+          },
+          "keys": [
+            "schema_version",
+            "timestamp",
+            "result",
+            "workflow_run_context",
+            "trigger_type",
+            "commit",
+            "source",
+            "approved_mapping_count",
+            "approved_offer_count",
+            "mappings_matched",
+            "mappings_missing",
+            "guard_results",
+            "validator_result",
+            "parent_approval_result",
+            "approver_result",
+            "executor_result",
+            "failure_stage",
+            "error_code",
+            "error_message",
+            "database_writes_attempted",
+            "database_writes_completed",
+            "business_writes_completed",
+            "control_writes_completed",
+            "approvals_created",
+            "approvals_consumed",
+            "recovery_calls",
+            "database_before",
+            "confirmed_price_policy",
+            "classifier_summary",
+            "validation_guard_batches",
+            "completed_at"
+          ]
+        }
+      ]
+    },
+    {
+      "who": "jons",
+      "id": "48374441229",
+      "artifacts": [
+        {
+          "f": "automation-review-preflight-diagnostic.json",
+          "facts": {
+            "result": "PASS",
+            "approved_mapping_count": 506,
+            "approved_offer_count": 506,
+            "guard_results.length": 7,
+            "guard_results.result": "PASS",
+            "validator_result": "PASS",
+            "approver_result": "NOT_RUN",
+            "executor_result": "NOT_RUN",
+            "database_writes_attempted": 0,
+            "database_writes_completed": 0,
+            "business_writes_completed": 0,
+            "control_writes_completed": 0
+          },
+          "keys": [
+            "schema_version",
+            "timestamp",
+            "result",
+            "workflow_run_context",
+            "trigger_type",
+            "commit",
+            "source",
+            "approved_mapping_count",
+            "approved_offer_count",
+            "mappings_matched",
+            "mappings_missing",
+            "guard_results",
+            "validator_result",
+            "approver_result",
+            "executor_result",
+            "failure_stage",
+            "error_code",
+            "error_message",
+            "database_writes_attempted",
+            "database_writes_completed",
+            "business_writes_completed",
+            "control_writes_completed",
+            "approvals_created",
+            "approvals_consumed",
+            "recovery_calls",
+            "database_before",
+            "aggregate_confirmation",
+            "confirmed_price_policy",
+            "classifier_summary",
+            "completed_at"
+          ]
+        },
+        {
+          "f": "production-apply-diagnostic.json",
+          "facts": {
+            "result": "FAIL",
+            "approved_mapping_count": 506,
+            "approved_offer_count": 506,
+            "guard_results.length": 7,
+            "guard_results.result": "PASS",
+            "validator_result": "PASS",
+            "approver_result": "PASS",
+            "executor_result": "PASS",
+            "failure_stage": "STARTUP_OR_INTERNAL",
+            "error_code": "INTERNAL_ERROR",
+            "error_message": "forbidden catalogue row-count delta",
+            "database_writes_attempted": 1,
+            "database_writes_completed": 10,
+            "business_writes_completed": 471,
+            "control_writes_completed": 1
+          },
+          "keys": [
+            "schema_version",
+            "timestamp",
+            "result",
+            "workflow_run_context",
+            "trigger_type",
+            "commit",
+            "source",
+            "approved_mapping_count",
+            "approved_offer_count",
+            "mappings_matched",
+            "mappings_missing",
+            "guard_results",
+            "validator_result",
+            "approver_result",
+            "executor_result",
+            "failure_stage",
+            "error_code",
+            "error_message",
+            "database_writes_attempted",
+            "database_writes_completed",
+            "business_writes_completed",
+            "control_writes_completed",
+            "approvals_created",
+            "approvals_consumed",
+            "recovery_calls",
+            "database_before",
+            "aggregate_confirmation",
+            "confirmed_price_policy",
+            "classifier_summary",
+            "sequential_execution",
+            "completed_at"
+          ]
+        },
+        {
+          "f": "production-dry-run.json",
+          "facts": {
+            "result": "PASS_WITH_REVIEW",
+            "approved_mapping_count": 506,
+            "executable_plan_count": 471,
+            "executed_plan_count": 0,
+            "review_row_count": 35,
+            "blocked_row_count": 0
+          },
+          "keys": [
+            "result",
+            "mode",
+            "target",
+            "project_ref",
+            "approved_mapping_count",
+            "executable_plan_count",
+            "executed_plan_count",
+            "review_row_count",
+            "blocked_row_count",
+            "source",
+            "scope",
+            "classification",
+            "review",
+            "review_rows",
+            "isolation",
+            "expected_deltas",
+            "reviewed_mixed_change",
+            "discovery",
+            "validator_batches",
+            "safe_update"
+          ]
+        },
+        {
+          "f": "production-preflight-diagnostic.json",
+          "facts": {
+            "result": "PASS",
+            "approved_mapping_count": 506,
+            "approved_offer_count": 506,
+            "guard_results.length": 7,
+            "guard_results.result": "PASS",
+            "validator_result": "PASS",
+            "approver_result": "NOT_RUN",
+            "executor_result": "NOT_RUN",
+            "database_writes_attempted": 0,
+            "database_writes_completed": 0,
+            "business_writes_completed": 0,
+            "control_writes_completed": 0
+          },
+          "keys": [
+            "schema_version",
+            "timestamp",
+            "result",
+            "workflow_run_context",
+            "trigger_type",
+            "commit",
+            "source",
+            "approved_mapping_count",
+            "approved_offer_count",
+            "mappings_matched",
+            "mappings_missing",
+            "guard_results",
+            "validator_result",
+            "approver_result",
+            "executor_result",
+            "failure_stage",
+            "error_code",
+            "error_message",
+            "database_writes_attempted",
+            "database_writes_completed",
+            "business_writes_completed",
+            "control_writes_completed",
+            "approvals_created",
+            "approvals_consumed",
+            "recovery_calls",
+            "database_before",
+            "aggregate_confirmation",
+            "confirmed_price_policy",
+            "classifier_summary",
+            "completed_at"
+          ]
+        }
+      ]
+    }
+  ],
+  "ten_reps": {
+    "run": 48337451540,
+    "verified_error": "Public CSV read returned HTTP 403 for all three attempts. Dry run failed before apply.",
+    "required_recovery": "Restore an authorized reliable source response, then verify the next natural exact approved refresh and its postflight."
+  },
+  "jons_and_simply": {
+    "historical_failure": "Both runs passed validator, approver and executor. Post-apply guard reported forbidden catalogue row-count delta. Receipts report 471 and 114 business rows written respectively; failed runs lack the after snapshots needed to attribute the count change. The check compares global canonical table counts across separate reads, so unrelated concurrent canonical writes are a possible cause. Do not replay these attempts.",
+    "smallest_proposed_correction": "Preserve the guard. First retain actual before and after counts and exact scoped action deltas, and use existing guarded independent postflight to reconcile the recorded attempts. If cross-scope concurrency is proven, bind the invariant to the existing guarded scope/transaction instead of relaxing it or changing the Watchdog."
+  },
+  "commercial_coverage": "The remaining failures identify expired coverage and backlog despite successful execution for some retailers. Predators Gear has no ordinary run in this evidence. Discount Supplements had a successful latest attempt and still had old rates and growing backlog. No finding attributes these signal classes to the policy patch.",
+  "activation": "Resolve observed scheduler, source and historical-closeout blockers and see healthy natural runs before considering automated PPLabs refresh. PPLabs remains disabled."
+}

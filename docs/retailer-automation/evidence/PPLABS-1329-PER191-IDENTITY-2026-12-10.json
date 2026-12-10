@@ -1,0 +1,86 @@
+{
+  "status": "PENDING_EXACT_OWNER_IDENTITY_REVIEW",
+  "write_authority": false,
+  "source_capture_at": "2026-12-10T15:18:18.017Z",
+  "source_sha256": "15aa726d5a07aecc7e2868a2bc4327191abaf2d8657ed1da0ec9a2491c3b76ea",
+  "sku": "PER191",
+  "external_variant_id": "60935490011470",
+  "product_id": "927",
+  "variant_id": "2927",
+  "physical_pack": "Chocolate powder 375 g tub",
+  "canonical_flavour_field_before": null,
+  "canonical_flavour_field_after": null,
+  "identity_basis": "Exact manufacturer and seller formula. The only active non-default choice is 375 g and both existing retailers identify the same single-flavour Hot Chocolate product. Preparation directions describe mixed liquid. The saleable format and normalized source description describe the powder in the tub. Full current native and retained manufacturer descriptions were independently passed through current catalogue policy.",
+  "corroboration": {
+    "source_sku": "PER191",
+    "source_variant_id": "60935490011470",
+    "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-relax-stress-support-375g?variant=60935490011470",
+    "source_body_sha256": "8af35022e79181d66c00e0d9000691777e56bbe36418ae061eae8b4e3b222cf1",
+    "raw_shopify_options": {
+      "Flavour": "Chocolate"
+    },
+    "source_title": "PER4M Relax Stress Support 375g",
+    "trade": [
+      {
+        "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Relax-Stress-Support-375g/",
+        "sha256": "38a9af66ff47cfc08c336fa70a5673f680ac36d9edf8683e26bce6a93b5eec9a",
+        "sku_excerpt": "ingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 375g / Chocolate PER191 Best Before Date : 31/05/2028 Sign In To See Prices Product Information Nutritional Information Barcodes PER4M RE"
+      }
+    ],
+    "manufacturer": {
+      "url": "https://per4mbetter.com/products/relax-hot-chocolate",
+      "variants": [
+        {
+          "id": "56833871053182",
+          "sku": "PFMSTRESS001",
+          "title": "375g"
+        }
+      ],
+      "body_sha256": "204433ef2246aef79e95f20c44314985fd7b9e30b7638a03ee2c685bbddfdd09"
+    }
+  },
+  "existing_retailer_mappings": [
+    {
+      "id": "1649",
+      "retailer_id": "10",
+      "product_id": "927",
+      "product_variant_id": "2927",
+      "external_product_id": "10571983323474",
+      "external_variant_id": "52637027303762",
+      "external_sku": "PFM20001",
+      "external_name": "PER4M Relax Hot Chocolate 375g",
+      "external_gtin": null,
+      "external_options": {},
+      "external_url": "https://jonssupplements.co.uk/products/per4m-relax-hot-chocolate-stress-support-375g?variant=52637027303762",
+      "offer_id": "1463",
+      "in_stock": true
+    },
+    {
+      "id": "2816",
+      "retailer_id": "12",
+      "product_id": "927",
+      "product_variant_id": "2927",
+      "external_product_id": "326818790418",
+      "external_variant_id": "v1|326818790418|0",
+      "external_sku": null,
+      "external_name": "PER4M Relax Hot Chocolate 375g",
+      "external_gtin": "5060660085620",
+      "external_options": {
+        "Variant": "Default"
+      },
+      "external_url": "https://www.ebay.co.uk/itm/326818790418",
+      "offer_id": "2630",
+      "in_stock": true
+    }
+  ],
+  "public_pack": {
+    "url": "https://www.supplementscout.co.uk/product/per4m-relax-hot-chocolate-375g?variant=2927",
+    "http": 200,
+    "heading": "PER4M Relax Hot Chocolate 375g",
+    "selected_summary": "375g Net weight 375 g Lowest delivered price £28.99 £28.99 product + free delivery eBay UK Price checked 9 December 2026 2 in-stoc",
+    "exact_pack_in_heading_or_selection": true,
+    "public_pack_fact": true
+  },
+  "protected_read_only_pass": true,
+  "plan_fingerprint": "b06423c6d7038dd206ffbdddf2b44533"
+}

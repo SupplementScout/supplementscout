@@ -1,0 +1,60 @@
+{
+  "status": "PENDING_EXACT_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "owner_approved_prepared_format_sha256": "b6b78c1ae4c0141af4a6404c1e36d25a1ac41a5e4171b6b063f25827fc061bec",
+  "identity_approved_at": "2026-12-10T15:17:12.311Z",
+  "source_capture_at": "2026-12-10T15:18:18.017Z",
+  "source_sha256": "15aa726d5a07aecc7e2868a2bc4327191abaf2d8657ed1da0ec9a2491c3b76ea",
+  "protected_read_only_qualified": 1,
+  "exact_deltas": {
+    "mappings": 1,
+    "offers": 1,
+    "initial_history": 1,
+    "products": 0,
+    "variants": 0,
+    "canonical_metadata_updates": 0,
+    "retailers": 0
+  },
+  "batches": [
+    {
+      "profile": "per064-exact-alias-v4-paid-1",
+      "source_file": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1306/per064-exact-alias-v4-paid-1-source.json",
+      "source_sha256": "e6f70c90e7f92bb27a855c4319f8fe951e686a65a1b776b97336dbab9185df29",
+      "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1306/per064-exact-alias-v4-paid-1-dry-run.json",
+      "dry_run_sha256": "b36f170a06ba96a7a82c613e362b8d1b0daa9668110d8b07fa552b7b9afd9979",
+      "run_id": "0b876ae6-4955-4d32-bdce-329e12633533",
+      "rows": [
+        {
+          "sku": "PER064",
+          "source_variant_id": "60739629089102",
+          "canonical_product_id": "328",
+          "canonical_variant_id": "991",
+          "source_flavour": "Choc Brownie Batter",
+          "canonical_flavour": "Chocolate Brownie batter",
+          "in_stock": true,
+          "status": "PROTECTED_READ_ONLY_PASS",
+          "plan_fingerprint": "263db80e31da6c53bc4f5c5c8416e0a3",
+          "source_row_fingerprint": "7c5e8594fee5a75959c0ce216ad07c6147c6fc2be07966de2cac3f38d1b4fa14",
+          "envelope_sha256": "e98290a2f6aec69006c6438aea1bb1fa884f7c939c3f112c6e0323f9547ec971",
+          "raw_options": {
+            "Flavour": "Choc Brownie Batter"
+          },
+          "product_name": "Per4m Isolate Zero 900g",
+          "pack": [
+            "900",
+            "g",
+            "1",
+            "powder"
+          ],
+          "price": "44.84",
+          "shipping": "2.49",
+          "delivered": "47.33",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629089102",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629089102&bg_ref=1MzLuFD8Vv"
+        }
+      ]
+    }
+  ]
+}
