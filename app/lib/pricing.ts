@@ -63,9 +63,9 @@ export function hasCompleteDeliveredPriceComparison(offers: PriceInput[]) {
   );
 }
 
-export function getVerifiedPricePerServing(
+export function getVerifiedPricePerCount(
   deliveredPrice: DeliveredPrice | null,
-  servingCount: number | string | null
+  countValue: number | string | null
 ) {
   if (deliveredPrice === null) {
     return null;
@@ -75,11 +75,11 @@ export function getVerifiedPricePerServing(
     return null;
   }
 
-  if (servingCount === null || servingCount === "") {
+  if (countValue === null || countValue === "") {
     return null;
   }
 
-  const servings = Number(servingCount);
+  const servings = Number(countValue);
 
   if (!Number.isFinite(servings) || !Number.isInteger(servings) || servings <= 0) {
     return null;
@@ -92,44 +92,22 @@ export function getVerifiedPricePerServing(
     : null;
 }
 
+export const getVerifiedPricePerServing = getVerifiedPricePerCount;
+
 export function getVerifiedPricePerUnit(
   deliveredPrice: DeliveredPrice | null,
   unitCount: number | string | null,
   unitType: string | null,
   verified: boolean | null
 ) {
-  if (verified !== true || deliveredPrice === null) {
-    return null;
-  }
-
-  if (!Number.isFinite(deliveredPrice.totalPrice) || deliveredPrice.totalPrice <= 0) {
-    return null;
-  }
-
-  if (unitCount === null || unitCount === "") {
-    return null;
-  }
-
   const normalizedUnitType = unitType?.toLowerCase() || "";
+  if (verified !== true || !UNIT_PRICED_UNIT_TYPES.has(normalizedUnitType)) return null;
 
-  if (!UNIT_PRICED_UNIT_TYPES.has(normalizedUnitType)) {
-    return null;
-  }
-
-  const units = Number(unitCount);
-
-  if (!Number.isFinite(units) || !Number.isInteger(units) || units <= 0) {
-    return null;
-  }
-
-  const pricePerUnit = deliveredPrice.totalPrice / units;
-
-  return Number.isFinite(pricePerUnit) && pricePerUnit > 0
-    ? {
-      price: pricePerUnit,
-      unitType: normalizedUnitType as "capsule" | "tablet",
-    }
-    : null;
+  const pricePerUnit = getVerifiedPricePerCount(deliveredPrice, unitCount);
+  return pricePerUnit === null ? null : {
+    price: pricePerUnit,
+    unitType: normalizedUnitType as "capsule" | "tablet",
+  };
 }
 
 export function getVerifiedPricePerKg(

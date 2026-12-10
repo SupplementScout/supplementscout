@@ -1,5 +1,34 @@
 # Retailer Automation Consolidation Execution Plan
 
+**10 December 2026 owner-approved RPC production release - LIVE VERIFIED / receipt closeout in PR617:**
+Approved6f441b92 passed exact-head GitHub Quality Gate48487528419,
+Guardian48487528360, baseline48487528391 and GitGuardian; fresh isolated17.6
+rehearsal/parity/rollback3/3 PASS. Existing applicator committed only20261210055351,
+exact a62d8bcc SHA, at06:34:54.275-06:34:55.328UTC. Independent READ ONLY proves
+ledger277/ac295e62, new33986229 body, same OID425638/security metadata and no index.
+Current/page2/history/drift full JSON and Catalog Health are unchanged except as_of;
+real Data API200 and unchanged app loaders pass. Authenticated admin SSR is not
+tested without a local session; public200 and unauthenticated307/login pass.
+Five catalogue counts are unchanged. Receipt consumes only this pending; staging
+stays120/pending3. Owner's separate Nano-to-Micro intervention at06:16:29 is recorded;
+initial balance46%/occupancy32% are owner observations, current metrics unavailable.
+No statistics reset. Post-RPC counter baseline06:38:28.748010UTC; compare11/13December
+at the same time per calls/workload, with no claim attributing all gains to RPC.
+Final matching-code CI/merge receipts are bound to PR617. No index/699be97a,
+business-data write, compute/Spend Cap/schedule change, dispatch or new cost.
+[Release and immutable receipt](releases/disk-io-queue-20261210/README.md).
+
+**10 December 2026 Disk I/O RPC release preparation - READY FOR OWNER APPROVAL / NOT EXECUTED:**
+Independent branch release/disk-io-queue-20261210 starts at main35f7df4f;
+verified63978fa1 remains untouched. Exactly one production-only pending migration
+20261210055351 preserves the verified RPC body and adds target/body/security
+guards; staging remains unchanged. Existing transactional applicator, receipt
+and closeout remain mandatory. Full4680/quick1647, selector72, focused17.6 cases3,
+read-only observation case1, Guardian and inventory PASS. Original performance
+evidence is reused. No production write/DDL, push/PR/merge or infrastructure cost.
+Index release is separate and BLOCKED pending measured headroom. No RA-002 or
+other retailer scope changes. [Release packet](releases/disk-io-queue-20261210/README.md).
+
 **8 December 2026 final H&B qualification consistency — MANUAL PRODUCTION RECOVERY VERIFIED / SCHEDULED RECOVERY PENDING:**
 PR605 squashd6e36cb2873c1947577871568b2d5bfc66c51ed9 is Production READY
 (dpl_CV6GwQXPPt9x67FPX42AHJvArGSq). Existing common qualification now intersects

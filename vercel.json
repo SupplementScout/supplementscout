@@ -1,6 +1,9 @@
 {
   "git": {
     "deploymentEnabled": {
+      "fix/shared-product-pack-presentation-20261209": false,
+      "release/disk-io-queue-20261210": false,
+      "release/disk-io-index-20261210": false,
       "docs/sprint11-release-evidence-20261209": false,
       "prep/sprint11-creatine-evidence-20261208": false,
       "feat/seo-sprint10-product-buying-20261208": false,

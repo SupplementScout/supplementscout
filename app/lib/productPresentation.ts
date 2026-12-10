@@ -407,15 +407,51 @@ export function buildProductMetadataDescription(
   return truncateMetadataDescription(buildProductSummary(product));
 }
 
+// Only canonical dimensions can describe the selected saleable pack.
+export function selectedVariantPack(variant?: VariantNutritionMetrics) {
+  const size = positiveNumber(variant?.size_value);
+  const count = positiveNumber(variant?.pack_count);
+  const unit = cleanText(variant?.size_unit).toLowerCase();
+  if (size === null || count === null || !Number.isInteger(count)) return null;
+  if (variant?.product_format === "bar" && unit !== "g" && unit !== "kg") return null;
+
+  const label = unit === "g" ? formatWeight(size) :
+    unit === "kg" ? formatWeight(size * 1000) :
+    unit === "ml" ? formatVolume(size) :
+    unit === "l" ? formatVolume(size * 1000) :
+    /^(servings?|capsules?|tablets?|sachets?)$/.test(unit) ? formatUnitCount(size, unit) : null;
+  if (!label) return null;
+
+  const totalVolumeMl = unit === "ml" ? size * count : unit === "l" ? size * count * 1000 : null;
+  const totalWeightG = unit === "g" ? size * count : unit === "kg" ? size * count * 1000 : null;
+  return { size, count, unit, label: count === 1 ? label : [count, label].join(" × "), totalVolumeMl, totalWeightG };
+}
+
+// Strip a trailing pack expression before inserting the verified dimensions.
+const TRAILING_PACK = /(?:^|\s+)(?:(?:box|case|pack)\s+of\s+)?(?:\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|servings?|capsules?|tablets?|sachets?)$/i;
+const PHYSICAL_SUFFIX = /\d\s*(?:kg|g|ml|l)$/i;
+
 export function selectedVariantPresentation(
   product: ProductPresentationInput,
-  metrics: SelectedVariantPresentationMetrics
+  metrics: SelectedVariantPresentationMetrics,
+  variant: (NonNullable<VariantNutritionMetrics> & { is_default?: boolean | null }) | null = null
 ): ProductPresentationInput {
+  const pack = selectedVariantPack(variant);
+  const name = product.name.trim();
+  const family = name.replace(TRAILING_PACK, "").trim();
+  const suffix = name.slice(family.length).trim().toLowerCase().replace(/\s/g, "");
+  const sameWeight = pack?.count === 1 && (pack.unit === "g" || pack.unit === "kg") &&
+    suffix === String(pack.size) + pack.unit;
+  // A selected number of servings can coexist with a verified family weight.
+  const displayName = pack && family && !sameWeight && !(/^servings?$/.test(pack.unit) && PHYSICAL_SUFFIX.test(name))
+    ? family + " " + pack.label.replace(/(\d)\s+(kg|g|ml|l)\b/g, "$1$2")
+    : name;
   return {
     ...product,
+    name: displayName,
     product_format: metrics.product_format,
-    net_weight_g: metrics.net_weight_g,
-    net_volume_ml: null,
+    net_weight_g: pack?.totalWeightG ?? (variant && variant.is_default !== true && !pack ? null : metrics.net_weight_g),
+    net_volume_ml: pack?.totalVolumeMl ?? null,
     serving_count_verified: metrics.serving_count_verified,
     unit_count: null,
     unit_type: null,
@@ -446,18 +482,12 @@ export function buildProductKeyFacts(
   if (category) facts.push({ label: "Category", value: category });
   if (format) facts.push({ label: "Product format", value: format });
   if (weight) facts.push({ label: "Net weight", value: weight });
-  const count = positiveNumber(variant?.pack_count);
-  const barWeight = positiveNumber(variant?.size_value);
-  if (
-    variant?.product_format === "bar" &&
-    variant.size_unit?.trim().toLowerCase() === "g" &&
-    count !== null && Number.isInteger(count) && count > 1 &&
-    barWeight !== null
-  ) {
-    facts.push({
-      label: "Pack size",
-      value: `${formatNumber(count)} × ${formatNumber(barWeight)} g (${formatWeight(barWeight * count)} total)`,
-    });
+  const pack = selectedVariantPack(variant);
+  if (pack && pack.count > 1) {
+    const barWeight = variant?.product_format === "bar" && pack.unit === "g"
+      ? formatWeight(pack.count * pack.size)
+      : null;
+    facts.push({ label: "Pack size", value: barWeight ? pack.label + " (" + barWeight + " total)" : pack.label });
   }
   if (volume) facts.push({ label: "Net volume", value: volume });
   if (servings !== null && Number.isInteger(servings)) {

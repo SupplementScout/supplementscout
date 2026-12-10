@@ -148,6 +148,7 @@ const {
   getVerifiedPricePerLitre,
   getVerifiedPricePerServing,
   getVerifiedPricePerUnit,
+  getVerifiedPricePerCount,
   formatUnitPrice,
 } = pricingModule;
 const {
@@ -586,6 +587,13 @@ test("vitamin d can show serving and verified tablet prices independently", () =
 test("unit price formatting uses pence under one pound", () => {
   assert.equal(formatUnitPrice(8.68 / 180), "4.8p");
   assert.equal(formatUnitPrice(1.25), "£1.25");
+});
+
+test("verified case units reuse the delivered unit price calculation", () => {
+  const delivered = getDeliveredPrice({ price: 26.32, shipping_cost: 2.49 });
+  assert.equal(formatUnitPrice(getVerifiedPricePerCount(delivered, 12)), "£2.40");
+  assert.equal(getVerifiedPricePerCount(delivered, null), null);
+  assert.equal(getVerifiedPricePerCount(null, 12), null);
 });
 
 test("null or blank shipping has unknown delivered price", () => {
