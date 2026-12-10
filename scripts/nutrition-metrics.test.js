@@ -31,6 +31,7 @@ const {
 const {
   getVerifiedCostPer25gProtein,
   getVerifiedPricePerServing,
+  getVerifiedPricePerUnit,
   getVerifiedPricePerKg,
   getDeliveredPrice,
 } = loadModule("app/lib/pricing.ts");
@@ -51,6 +52,22 @@ function product(overrides = {}) {
     ...overrides,
   };
 }
+
+test("unattested physical-count metadata preserves the verified serving fallback", () => {
+  const parent = product({ net_weight_g: null, serving_count_verified: 60, product_format: "capsule",
+    unit_pricing_verified: false, nutrition_verified: false });
+  const variant = { size_value: 60, size_unit: "servings", pack_count: 1, product_format: "capsule",
+    nutrition_override: { unit_count: 120, unit_type: "capsule",
+      reviewed_physical_count: { evidence_sha256: "a".repeat(64) } } };
+  const effective = getEffectiveNutritionMetrics(parent, variant);
+  const price = getDeliveredPrice({ price: 21.51, shipping_cost: 2.49 });
+  assert.equal(effective.unit_pricing_verified, false);
+  assert.equal(effective.nutrition_verified, false);
+  assert.equal(getVerifiedPricePerUnit(price, 120, "capsule", effective.unit_pricing_verified), null);
+  assert.equal(getVerifiedPricePerServing(price, effective.serving_count_verified), 0.4);
+  variant.nutrition_override = { serving_count_verified: 40 };
+  assert.equal(getEffectiveNutritionMetrics(parent, variant).serving_count_verified, 40);
+});
 
 test("bar metrics use total carton mass without enabling unverified unit or nutrition metrics", () => {
   const parent = product({ product_format: "bar", net_weight_g: 55,
