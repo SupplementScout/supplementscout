@@ -177,6 +177,38 @@ test("manual v4 physical count selects exact tablets and seals the actual count"
   assert.equal(collectCanonicalVariantEvidence(rowFor(60)).unitCount, undefined, "legacy generic evidence remains unchanged");
 });
 
+test("manual V4 retains native physical Size for a verified product-level count", async () => {
+  const { createStateClient } = require("./lib/reviewed-catalogue-state");
+  const retailer = { id: "1", name: "Retailer One", slug: "retailer-one", website: "https://retailer.test" };
+  const product = { id: "101", name: "Example Mineral", slug: "example-mineral", brand: "Example", category: "Minerals",
+    product_format: "capsule", is_active: true, merged_into_product_id: null, gtin: null,
+    unit_count: 120, unit_type: "capsule", serving_count_verified: 60, unit_pricing_verified: true };
+  const variant = { id: "201", product_id: product.id, variant_key: "60-servings", display_name: "60 Servings",
+    flavour_code: null, flavour_label: null, size_value: "60", size_unit: "servings",
+    pack_count: 1, product_format: "capsule", is_active: true, is_default: false, gtin: null };
+  const row = baseFeedRow({ product_id: product.id, product_variant_id: variant.id,
+    source_captured_at: "2026-11-24T12:00:00.000Z", product_name: product.name, slug: product.slug, brand: product.brand,
+    category: product.category, variant_name: "120 Caps", flavour: "", size: "60", size_unit: "servings",
+    product_format: "capsule", unit_count: "120", unit_type: "capsule", pack_count: "1",
+    gtin: "", external_gtin: "", external_product_id: "parent", external_variant_id: "120",
+    external_url: "https://retailer.test/mineral?variant=120", external_options: JSON.stringify({ Size: "120 Caps" }) });
+  const run = (source, facts = product) => {
+    setSupabaseForTests(createStateClient({ retailer, products: [facts], product_variants: [variant],
+      retailer_products: [], offers: [], price_history: [] }));
+    return runImportRowsRaw([source], { mode: "manual", dryRun: true, contractVersion: "4" });
+  };
+  const result = await run(row);
+  assert.equal(result.planned, 1, JSON.stringify(result.blockedRows));
+  const plan = result.report.approvedRows[0].importPlan;
+  assert.equal(plan.product_variant.evidence.size_value, "60");
+  assert.equal(plan.product_variant.evidence.unit_count, "120");
+  assert.deepEqual(plan.product_variant.evidence.external_options, { Size: "120 Caps" });
+  assert.deepEqual(plan.retailer_product.values.external_options, { Size: "120 Caps" });
+  assert.equal((await run({ ...row, external_options: JSON.stringify({ Size: "60 Caps" }) })).planned, 0);
+  assert.equal((await run(row, { ...product, unit_pricing_verified: false })).planned, 0);
+  assert.equal((await run(row, { ...product, serving_count_verified: null })).planned, 0);
+});
+
 test("canonical count parser stays strict by default and rejects ambiguous pack identities", () => {
   const { parseCount } = require("./lib/reviewed-catalogue-v3");
   assert.equal(parseCount("Unflavoured / 60 tablets"), null);
