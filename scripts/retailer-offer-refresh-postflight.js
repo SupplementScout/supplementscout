@@ -246,6 +246,9 @@ function verifyPostflight(baseline, after, execution) {
   const reviewIds = new Set((execution.review_rows || []).map((row) => String(row.offer_id)));
   const transactions = execution.transaction_scoped_verification;
   const contract = mixedRefreshContract(baseline.profile);
+  if (contract && execution.executed_plan_count === 0 && execution.executions !== undefined) {
+    invariant(Array.isArray(execution.executions) && execution.executions.length === 0, "Guarded child receipts contradict a zero-execution report");
+  }
   if ((contract && execution.executed_plan_count > 0) || transactions !== undefined) {
     invariant(transactions?.kind === "mixed-refresh-transaction-receipts-v1" && Array.isArray(transactions.offers), "Missing transaction-scoped refresh evidence");
     invariant(contract && transactions.retailer_id === contract.retailerId &&

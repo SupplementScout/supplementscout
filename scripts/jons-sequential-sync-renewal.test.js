@@ -190,6 +190,8 @@ test("mixed no-op and Six Pack legacy execution retain independent postflight", 
   delete skipped.report.executions;
   delete skipped.report.expected_deltas;
   assert.doesNotThrow(() => verifyPostflight(skipped.baseline, skipped.baseline.snapshot, skipped.report));
+  skipped.report.executions = [skipped.receipt];
+  assert.throws(() => verifyPostflight(skipped.baseline, skipped.baseline.snapshot, skipped.report), /contradict a zero-execution report/);
   const legacy = refreshEvidence("six-pack-supplements");
   delete legacy.report.executions;
   assert.equal(mixedRefreshContract("six-pack-supplements"), null);

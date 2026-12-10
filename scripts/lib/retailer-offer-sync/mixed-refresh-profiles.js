@@ -17,14 +17,13 @@ const POSTFLIGHT_ALIASES = Object.freeze({
 });
 
 function sharedRunnerProfile(profile) {
-  const key = POSTFLIGHT_ALIASES[profile] ?? profile;
-  return Object.hasOwn(SHARED_RUNNER_CONFIGS, key) ? require(SHARED_RUNNER_CONFIGS[key]) : null;
+  return Object.hasOwn(SHARED_RUNNER_CONFIGS, profile) ? require(SHARED_RUNNER_CONFIGS[profile]) : null;
 }
 
 function mixedRefreshContract(profile) {
   // Jon's owns its runner. Six Pack and other legacy producers keep their own contract.
   if (profile === "jons-supplements") return { retailerId: "10" };
-  const config = sharedRunnerProfile(profile);
+  const config = sharedRunnerProfile(POSTFLIGHT_ALIASES[profile] ?? profile);
   return config ? { retailerId: String(config.retailer_id) } : null;
 }
 
