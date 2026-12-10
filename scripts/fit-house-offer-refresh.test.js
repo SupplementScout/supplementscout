@@ -695,8 +695,10 @@ test("KIOR, Discount Supplements, and Gladiator share the corrected production m
   ]) assert.ok(binding.versions.includes(identifier));
 
   assert.match(automation, /binding=migrationBinding\(spec\.environment\)/);
+  const { sharedRunnerProfile } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
+  assert.match(automation, /sharedRunnerProfile\(PROFILE\)/);
   for (const profile of ["discount-supplements", "kior-health", "gladiator-nutrition"]) {
-    assert.match(automation, new RegExp(`"${profile}":"\\.\\./config/retailers/[^\"]+"`));
+    assert.equal(sharedRunnerProfile(profile)?.retailer_slug, profile);
   }
   assert.doesNotMatch(automation, /migrationBinding\([^)]*(?:retailer_slug|PROFILE|config)/);
 });

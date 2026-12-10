@@ -1,3 +1,5 @@
+const { isDeepStrictEqual } = require("node:util");
+
 function invariant(value, message) {
   if (!value) throw new Error(message);
 }
@@ -84,4 +86,77 @@ function createSequentialExecutionProgress(diagnostic, children) {
   return { start, approved, applied, failed, state };
 }
 
-module.exports = { createSequentialExecutionProgress };
+const PROTECTED_ROW_COUNTS = ["products", "product_variants", "retailer_products", "offers"];
+
+function assertRefreshChildScope(child) {
+  const { artifact } = child;
+  const approved = artifact.expected_deltas;
+  invariant(approved?.row_count_deltas && approved?.logical_field_deltas, "Missing approved refresh write scope");
+  for (const key of PROTECTED_ROW_COUNTS) {
+    invariant(approved.row_count_deltas[key] === 0, "Refresh cannot create or remove catalogue rows");
+  }
+  invariant(Number.isSafeInteger(approved.row_count_deltas.price_history) && approved.row_count_deltas.price_history >= 0, "Invalid refresh history scope");
+  invariant(artifact.rows.length > 0, "Empty refresh child scope");
+  for (const row of artifact.rows) {
+    const plan = row.atomic_plan;
+    invariant(String(plan.retailer.id) === String(artifact.retailer_id) &&
+      String(plan.offer.id) === String(row.offer_id) && String(plan.retailer_product.id) === String(row.retailer_product_id),
+      "Refresh plan touches another retailer or offer");
+    invariant(plan.product.action === "existing" && plan.product_variant.action === "existing" &&
+      ["noop", "update"].includes(plan.retailer_product.action) &&
+      ["verify_no_change", "update"].includes(plan.offer.action) &&
+      ["noop", "create"].includes(plan.price_history.action), "Forbidden refresh plan action");
+  }
+}
+
+// Called within the existing executor transaction. The RPC returns the
+// approved deltas only after comparing the locked writes against a stable snapshot.
+// Concurrent commits stay outside that snapshot. Conflicting row updates fail in PostgreSQL.
+async function applyRefreshChild(client, child, request) {
+  assertRefreshChildScope(child);
+  const { rows } = await client.query("select public.execute_retailer_offer_sync_batch($1::jsonb) result", [request]);
+  invariant(rows.length === 1, "Missing guarded refresh receipt");
+  const receipt = rows[0].result;
+  invariant(receipt?.status === "APPLIED" && receipt.noop !== true && !receipt.code && receipt.child_plan_id === child.child_plan_id &&
+    receipt.execution_fingerprint === request.execution_fingerprint &&
+    receipt.actual_migration_fingerprint === request.expected_migration_fingerprint &&
+    typeof receipt.run_id === "string" && receipt.run_id.length > 0 &&
+    typeof receipt.recovery_manifest_id === "string" && receipt.recovery_manifest_id.length > 0,
+  "Invalid guarded refresh receipt identity or status");
+  const count = child.artifact.rows.length;
+  invariant(receipt.row_approvals_created === count && receipt.row_approvals_consumed === count && receipt.business_writes === count,
+    "Guarded refresh receipt row accounting differs from its exact scope");
+  invariant(isDeepStrictEqual(receipt.expected_deltas, child.artifact.expected_deltas) &&
+    receipt.price_history_delta === child.artifact.expected_deltas.row_count_deltas.price_history,
+  "Guarded refresh receipt write accounting differs from the approved deltas");
+  return receipt;
+}
+
+function summariseCommittedRefresh(children, executions, expected) {
+  invariant(children.length === executions.length, "Missing committed refresh receipt");
+  const retailerId = String(children[0]?.artifact.retailer_id ?? "");
+  invariant(retailerId.length > 0, "Missing committed refresh retailer");
+  const uniqueRuns = new Set();
+  const byOffer = new Map();
+  let history = 0;
+  for (const [index, child] of children.entries()) {
+    invariant(String(child.artifact.retailer_id) === retailerId, "Committed refresh crosses retailers");
+    const result = executions[index].result;
+    invariant(result.child_plan_id === child.child_plan_id && !uniqueRuns.has(result.run_id), "Duplicate or mismatched committed refresh receipt");
+    uniqueRuns.add(result.run_id);
+    history += result.price_history_delta;
+    for (const row of child.artifact.rows) {
+      const offerId = String(row.offer_id);
+      invariant(!byOffer.has(offerId), "Duplicate executed offer scope");
+      const { offer, retailer_product: mapping } = row.atomic_plan;
+      byOffer.set(offerId, {
+        offer_id: offerId, price: offer.values.price, shipping_cost: offer.values.shipping_cost, total_price: offer.values.total_price,
+        in_stock: offer.values.in_stock, url: offer.values.url, external_url: mapping.values.external_url, checked_at: offer.values.last_checked_at,
+      });
+    }
+  }
+  invariant(history === expected.row_count_deltas.price_history, "Committed refresh history differs from plan");
+  return { kind: "mixed-refresh-transaction-receipts-v1", retailer_id: retailerId, price_history_delta: history, offers: [...byOffer.values()] };
+}
+
+module.exports = { createSequentialExecutionProgress, applyRefreshChild, summariseCommittedRefresh };

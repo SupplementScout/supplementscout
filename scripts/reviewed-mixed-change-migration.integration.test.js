@@ -864,3 +864,71 @@ insert into public.offers values(
     run("docker", ["rm", "-f", container], { timeout: 30_000 });
   }
 });
+
+test("repeatable-read refresh accounting excludes independent PostgreSQL writes and detects own forbidden writes", { skip: !dockerAvailable() && "Docker unavailable" }, () => {
+  const container = "ss-refresh-race-" + crypto.randomBytes(5).toString("hex");
+  try {
+    ok(run("docker", ["run", "--detach", "--rm", "--name", container, "--network", "none", "-e", "POSTGRES_HOST_AUTH_METHOD=trust", IMAGE]), "start");
+    wait(container);
+    const result = ok(sql(container, `
+      create extension dblink;
+      create table products (id integer primary key);
+      create table variants (id integer primary key, product_id integer references products);
+      create table offers (id integer primary key, retailer_id integer not null, price numeric not null);
+      insert into products values (1);
+      insert into variants values (1,1);
+      insert into offers values (1,10,5),(2,7,5),(3,17,5);
+      select dblink_connect('publication', 'dbname=postgres');
+      begin isolation level repeatable read;
+      do $case$
+      begin
+        if (select count(*) from products)<>1 or (select count(*) from variants)<>1 then raise exception 'wrong baseline'; end if;
+        perform dblink_exec('publication', 'insert into products values (2),(3); insert into variants values (2,2),(3,3);');
+        update offers set price=6 where id=1 and retailer_id=10;
+        if (select count(*) from products)<>1 or (select count(*) from variants)<>1 then raise exception 'unrelated commit leaked into Jon snapshot'; end if;
+      end
+      $case$;
+      commit;
+      begin isolation level repeatable read;
+      do $case$
+      begin
+        if (select count(*) from variants)<>3 then raise exception 'wrong Simply baseline'; end if;
+        perform dblink_exec('publication','insert into variants select n,1 from generate_series(4,31) n');
+        update offers set price=6 where id=2 and retailer_id=7;
+        if (select count(*) from variants)<>3 then raise exception 'unrelated commit leaked into Simply snapshot'; end if;
+        begin
+          insert into products values (4);
+          if (select count(*) from products)<>3 then raise exception 'refresh attempted canonical creation' using errcode='23514'; end if;
+          raise exception 'own canonical creation invisible';
+        exception when check_violation then null;
+        end;
+        begin
+          update offers set price=20 where id=3;
+          if (select price from offers where id=3)<>5 then raise exception 'other retailer changed' using errcode='23514'; end if;
+          raise exception 'own cross-retailer update invisible';
+        exception when check_violation then null;
+        end;
+      end
+      $case$;
+      commit;
+      begin isolation level repeatable read;
+      do $case$
+      begin
+        if (select price from offers where id=2)<>6 then raise exception 'wrong baseline'; end if;
+        perform dblink_exec('publication','update offers set price=7 where id=2');
+        begin
+          update offers set price=8 where id=2;
+          raise exception 'same-row change was not blocked';
+        exception when serialization_failure then null;
+        end;
+      end
+      $case$;
+      rollback;
+      select concat((select count(*) from products), ':', (select count(*) from variants), ':',
+        (select string_agg(price::text,',' order by id) from offers));
+    `), "readback");
+    assert.match(result.stdout, /3:31:6,7,5/);
+  } finally {
+    run("docker", ["rm", "-f", container], { timeout: 30_000 });
+  }
+});

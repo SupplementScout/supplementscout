@@ -136,7 +136,23 @@ test("KIOR postflight requires timestamp-only no-change and zero history delta",
   const baseline = { schema_version:1,kind:"retailer-offer-refresh-db-baseline",result:"PASS",profile:"kior-health",snapshot };
   baseline.evidence_hash = baselineHash(baseline);
   const execution = { result:"PASS",approved_mapping_count:1,executable_plan_count:1,executed_plan_count:1,review_row_count:0,blocked_row_count:0,review_rows:[],expected_deltas:{row_count_deltas:{price_history:0},logical_field_deltas:{last_checked_at_updates:1}} };
-  const result = verifyPostflight(baseline,{row_count:1,price_history_count:2,rows:[row("2026-08-30T09:00:00Z")]},execution);
+  const updated = row("2026-08-30T09:00:00Z");
+  const { summariseCommittedRefresh } = require("./lib/retailer-offer-sync/sequential-execution-progress");
+  const withReceipt = (report, rows) => {
+    const count = rows.length;
+    const expected = { ...report.expected_deltas, row_count_deltas: {
+      products: 0, product_variants: 0, retailer_products: 0, offers: 0, price_history: 0,
+    } };
+    const receipt = { status: "APPLIED", child_plan_id: "child-1", run_id: "run-1",
+      recovery_manifest_id: "recovery-1", execution_fingerprint: "a".repeat(64), actual_migration_fingerprint: "b".repeat(64),
+      business_writes: count, row_approvals_created: count, row_approvals_consumed: count, price_history_delta: 0, expected_deltas: expected };
+    const child = { child_plan_id: "child-1", artifact: { retailer_id: rows[0].retailer_id, rows: rows.map(row => ({
+      offer_id: row.offer_id, atomic_plan: { offer: { values: row }, retailer_product: { values: { external_url: row.external_url } } },
+    })) } };
+    return { ...report, expected_deltas: expected, executions: [receipt],
+      transaction_scoped_verification: summariseCommittedRefresh([child], [{ result: receipt }], expected) };
+  };
+  const result = verifyPostflight(baseline, { row_count: 1, price_history_count: 2, rows: [updated] }, withReceipt(execution, [updated]));
   assert.equal(result.result,"PASS");
   assert.equal(result.freshness_change_count,1);
   assert.equal(result.price_history_delta,0);

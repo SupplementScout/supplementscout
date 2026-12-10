@@ -23,14 +23,15 @@ const {bindReviewedMixedChangeContract,buildMappedScopeEvidence,buildReviewedMix
 const {bindAutomationReviewDecision,verifyAutomationReviewIdempotencyTransition}=require("./lib/retailer-offer-sync/automation-review-decision");
 const {selectReviewQueueExecutionRows}=require("./lib/automation-review-execution-selection");
 const stockIdentity=require("./lib/fit-house-stock-identity");
-const {createSequentialExecutionProgress}=require("./lib/retailer-offer-sync/sequential-execution-progress");
+const {createSequentialExecutionProgress,applyRefreshChild,summariseCommittedRefresh}=require("./lib/retailer-offer-sync/sequential-execution-progress");
 const {enforceExactConfirmationScope,loadExactConfirmationScope,stateFingerprint}=require("./lib/retailer-offer-sync/exact-confirmation-scope");
 const PROFILE=process.env.RETAILER_REFRESH_PROFILE||"fit-house";
-const PROFILE_CONFIGS={"holland-barrett":"../config/retailers/holland-barrett-offer-sync.json","fit-house":"../config/retailers/fit-house-offer-sync.json","simply-supplements":"../config/retailers/simply-supplements-offer-sync.json","dolphin-vegan-protein":"../config/retailers/dolphin-vegan-protein-offer-sync.json","discount-supplements":"../config/retailers/discount-supplements-offer-sync.json","kior-health":"../config/retailers/kior-offer-sync.json","predators-gear":"../config/retailers/predators-gear-offer-sync.json","10reps":"../config/retailers/10reps-offer-sync.json","gladiator-nutrition":"../config/retailers/gladiator-nutrition-offer-sync.json","gladiator-nutrition-staging":"../config/retailers/gladiator-nutrition-staging-offer-sync.json"};
+const { sharedRunnerProfile } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
 const MAXIMUM_SEQUENTIAL_CHILDREN=50;
 const MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD=20;
-invariantProfile(PROFILE_CONFIGS[PROFILE],`unsupported retailer refresh profile ${PROFILE}`);
-const config=require(PROFILE_CONFIGS[PROFILE]);
+const config = sharedRunnerProfile(PROFILE);
+invariantProfile(config,`unsupported retailer refresh profile ${PROFILE}`);
+
 config.output_directory||="fit-house-offer-refresh";
 config.environment_prefix||="FIT_HOUSE_SYNC";
 config.phase_prefix||="FIT_HOUSE_REFRESH";
@@ -959,7 +960,7 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
 function buildReviewQueueRun(target,state,selection){return buildRun(target,state,null,null,true,null,selection)}
 function buildIdempotencyRun(target,state,idempotencyTransition=null){return buildRun(target,state,null,null,true,null,null,idempotencyTransition)}
 
-async function roleCall(target,kind,readOnly,body){if(!readOnly){invariant(config.preparation_only!==true,"REFRESH_PROFILE_NOT_ACTIVATED");if(config.guardrails.require_source_identity){const authority=loadApprovedManifest().manifest.authorization;invariant(authority?.status==="OWNER_APPROVED"&&authority.production_apply===true,"REFRESH_SOURCE_SCOPE_NOT_AUTHORIZED")}}const spec=TARGETS[target],client=new Client(postgresClientConfig({connectionString:roleCredential(target,kind),applicationName:`${config.retailer_slug}-offer-refresh-${kind}`,connectionTimeoutMillis:DATABASE_CONNECTION_TIMEOUT_MS,queryTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,statementTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,keepAlive:true}));await client.connect();try{invariant(safeUpdateDisabled((await client.query("select current_setting('app.safe_update',true) value")).rows[0].value),"SAFE_UPDATE must remain disabled");await client.query(readOnly?"begin read only":"begin");await client.query(`select set_config('app.retailer_catalogue_${target}_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)`);await client.query(`set role retailer_catalogue_${target}_${kind}`);const who=(await client.query("select current_user,session_user,current_setting('transaction_read_only') ro,current_setting('app.safe_update',true) safe_update")).rows[0];invariant(who.current_user===`retailer_catalogue_${target}_${kind}`,`${kind} role mismatch`);invariant(safeUpdateDisabled(who.safe_update),"SAFE_UPDATE became enabled");if(readOnly)invariant(who.ro==="on",`${kind} transaction is not read-only`);const result=await body(client,spec);await client.query(readOnly?"rollback":"commit");return{result,identity:who}}catch(error){try{await client.query("rollback")}catch{}throw error}finally{await client.end()}}
+async function roleCall(target,kind,readOnly,body){if(!readOnly){invariant(config.preparation_only!==true,"REFRESH_PROFILE_NOT_ACTIVATED");if(config.guardrails.require_source_identity){const authority=loadApprovedManifest().manifest.authorization;invariant(authority?.status==="OWNER_APPROVED"&&authority.production_apply===true,"REFRESH_SOURCE_SCOPE_NOT_AUTHORIZED")}}const spec=TARGETS[target],client=new Client(postgresClientConfig({connectionString:roleCredential(target,kind),applicationName:`${config.retailer_slug}-offer-refresh-${kind}`,connectionTimeoutMillis:DATABASE_CONNECTION_TIMEOUT_MS,queryTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,statementTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,keepAlive:true}));await client.connect();try{invariant(safeUpdateDisabled((await client.query("select current_setting('app.safe_update',true) value")).rows[0].value),"SAFE_UPDATE must remain disabled");await client.query(readOnly?"begin read only":kind==="executor"?"begin isolation level repeatable read":"begin");await client.query(`select set_config('app.retailer_catalogue_${target}_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)`);await client.query(`set role retailer_catalogue_${target}_${kind}`);const who=(await client.query("select current_user,session_user,current_setting('transaction_read_only') ro,current_setting('app.safe_update',true) safe_update")).rows[0];invariant(who.current_user===`retailer_catalogue_${target}_${kind}`,`${kind} role mismatch`);invariant(safeUpdateDisabled(who.safe_update),"SAFE_UPDATE became enabled");if(readOnly)invariant(who.ro==="on",`${kind} transaction is not read-only`);const result=await body(client,spec);await client.query(readOnly?"rollback":"commit");return{result,identity:who}}catch(error){try{await client.query("rollback")}catch{}throw error}finally{await client.end()}}
 function validationRequest(run,artifact){const expires=run.reviewedExpiresAt||new Date(Date.now()+14*60000).toISOString(),guard=applyOwnerApprovedMissingVariantGuardBaseline(applyReviewedOffer697GuardProof(guardrailsFor(artifact.rows,run.snapshot.products.length,artifact.policy_fingerprint,run.effectiveGuardrails),run.reviewed),run.ownerApprovedMissingAuthorization);if(run.reviewed)guard.result="BLOCK";const request={schema_version:1,kind:"retailer-existing-offer-mixed-batch-read-only-validation",artifact,validation_expires_at:expires,[`${run.target}_project_ref`]:run.spec.ref,[`${run.target}_database_identity`]:run.spec.identity,expected_migration_versions:run.binding.versions,expected_migration_fingerprint:run.binding.fingerprint,migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",code_commit:run.head,source_snapshot_fingerprint:artifact.source_snapshot_fingerprint,policy_fingerprint:artifact.policy_fingerprint,action_manifest_fingerprint:artifact.action_manifest_fingerprint,artifact_fingerprint:artifact.artifact_fingerprint,guardrails:guard,batch_fingerprint:canonicalHash({artifact_fingerprint:artifact.artifact_fingerprint,action_manifest_fingerprint:artifact.action_manifest_fingerprint,policy_fingerprint:artifact.policy_fingerprint,source_snapshot_fingerprint:artifact.source_snapshot_fingerprint,row_count:artifact.rows.length,rows:artifact.rows}),package_fingerprint:null};if(run.reviewed)return bindReviewedMixedChangeContract(request,run.reviewedContract);if(run.automationReviewDecision)return bindAutomationReviewDecision(request,run.automationReviewDecision);const confirmedOfferIds=artifact.rows.filter(row=>run.automaticPriceConfirmation?.confirmed_offer_ids.includes(String(row.offer_id))).map(row=>String(row.offer_id));if(confirmedOfferIds.length){const proof={...run.automaticPriceConfirmation,confirmed_offer_ids:confirmedOfferIds,proof_fingerprint:null};proof.proof_fingerprint=canonicalHash(proof);request.retailer_price_confirmation=proof}request.package_fingerprint=canonicalHash(request);return request}
 function validationGuardSummary(request,batchIndex){const guard=request.guardrails;return{batch_index:batchIndex,batch_size:request.artifact.rows.length,new_oos_count:guard.new_oos_count,total_oos_count:guard.total_oos_count,previous_oos_count:guard.previous_oos_count,changed_row_count:guard.changed_row_count,limits:{maximum_new_oos_count:guard.limits.maximum_new_oos_count,maximum_oos_increase_ratio:guard.limits.maximum_oos_increase_ratio,maximum_total_oos_ratio:guard.limits.maximum_total_oos_ratio,maximum_changed_record_ratio:guard.limits.maximum_changed_record_ratio}}}
 function safeRetailerCatalogueError(error){
@@ -1009,14 +1010,13 @@ async function approveAndExecute(run,registration,validations,registrationEviden
     const executeRequest={schema_version:1,approval_id:approval.approval_id,execution_fingerprint:executionFingerprint,expected_migration_versions:run.binding.versions,expected_migration_fingerprint:run.binding.fingerprint,migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",[`${run.target}_project_ref`]:run.spec.ref,[`${run.target}_database_identity`]:run.spec.identity,requested_at:new Date().toISOString(),explicit_allow:true};
     let executed;
     try{
-      executed=await roleCall(run.target,"executor",false,client=>client.query("select public.execute_retailer_offer_sync_batch($1::jsonb) result",[executeRequest]));
+      executed=await roleCall(run.target,"executor",false,client=>applyRefreshChild(client,child,executeRequest));
     }catch(error){
       throw progress?progress.failed(error):error;
     }
     let result;
     try{
-      result=executed.result.rows[0].result;
-      invariant(result.status==="APPLIED"&&Number(result.row_approvals_created)===artifact.rows.length,"executor failed");
+      result=executed.result;
       progress?.applied(result);
     }catch(error){
       throw progress?progress.failed(error):error;
@@ -1088,13 +1088,14 @@ async function executeRefresh(args,diagnostic,reviewed=null){
   diagnostic.approvals_created=executions.length;
   diagnostic.approvals_consumed=executions.length;
   const after=await readState(args.target);
-  invariant(after.counts.products===before.counts.products&&after.counts.variants===before.counts.variants&&after.counts.mappings===before.counts.mappings&&after.counts.offers===before.counts.offers,"forbidden catalogue row-count delta");
-  const historyDelta=after.counts.history-before.counts.history;
   diagnostic.database_after=after.counts;
+  const transactions=summariseCommittedRefresh(registration.children,executions,appliedExpected);
+  const historyDelta=transactions.price_history_delta;
+  invariant(after.counts.mappings===before.counts.mappings&&after.counts.offers===before.counts.offers,"retailer mapping or offer count changed");
   diagnostic.database_writes_completed=executions.length;
   const appliedRows=run.artifacts.reduce((sum,artifact)=>sum+artifact.rows.length,0);
   diagnostic.business_writes_completed=appliedRows;
-  const output={...base,executed_plan_count:appliedRows,approved_scope_segments:scopeSegmentSummary(approvedManifest,run.classification,run.artifacts,true),registration:registered.result,executions:executions.map(row=>row.result),business:{products_delta:0,variants_delta:0,mappings_delta:0,offers_delta:0,price_history_delta:historyDelta,offers_refreshed:appliedRows},recovery_calls:0};
+  const output={...base,executed_plan_count:appliedRows,approved_scope_segments:scopeSegmentSummary(approvedManifest,run.classification,run.artifacts,true),registration:registered.result,executions:executions.map(row=>row.result),transaction_scoped_verification:transactions,business:{products_delta:0,variants_delta:0,mappings_delta:0,offers_delta:0,price_history_delta:historyDelta,offers_refreshed:appliedRows},recovery_calls:0};
   write(`${args.target}-apply.json`,output);
   return output;
 }
