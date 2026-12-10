@@ -1,5 +1,15 @@
 # PPLabs 1,334-offer production checkpoint
 
+## Approved release follow-up
+
+PR #620 was merged at c8d8e2614fe7d6aeafdbade469b2b3217021883b with exact tree parity. Main Quality Gate passed and Vercel reports the exact production deployment ready. A scheduled run on that commit remains unobserved. Independent readback confirmed 1,334 production offers, 1,094 in stock, 240 out of stock and 324 current PER4M bindings.
+
+PR #621 reconciliation preserved the approved application and SQL artifacts. The production applicator admits zero pending files and rejects this SQL under the current policy. The prepared one-file registration and 278 closeout need release-control approval. Production ledger is 277 and staging is 121.
+
+Fresh identity readback verified the ten reviewed product records and the separate PER191 flavour pair. Isolated tests verified atomicity, rollback, role checks, binding-drift rejection and replay protection. The existing owner nutrition transaction supplies the execution pattern. Its field contract requires a narrow extension before it can apply these metadata facts. These review artifacts grant no production execution authority.
+
+[Release, migration registration and guarded metadata evidence](PPLABS-1334-RELEASE-AND-METADATA-QUALIFICATION-2026-12-10.json)
+
 Production retailer **17** has **1,334 offers**, with **1,094 in stock** and **240 out of stock**. PER262 published as offer **6127** for canonical product 844 and variant 1227. Independent production readback verified one new mapping, one new offer and one initial history row. It also verified zero canonical, retailer, or existing metadata changes. Consumed replay rejected with zero writes.
 
 The exact public Cookies & Cream page returned HTTP 200 and displayed the 1.2 kg pack, 16 servings, 20 g protein per serving and a £28.70 delivered PPLabs offer. The stored outbound URL preserves Shopify variant 60870333661518 with one BixGrow parameter alongside a separate direct URL. The public check used the page and stored destination without generating an affiliate click.
