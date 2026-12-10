@@ -1,6 +1,5 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
-const { isDeepStrictEqual } = require("node:util");
 const { fingerprint } = require("./retailer-offer-sync/artifacts");
 
 const SHA256 = /^[0-9a-f]{64}$/;
@@ -107,47 +106,6 @@ function validateNutrition(value, rowNumber) {
   );
 }
 
-const PHYSICAL_FIELDS = ["unit_count", "unit_type", "units_per_serving", "reviewed_physical_count"];
-const REVIEW_FIELDS = ["source_url", "evidence", "evidence_sha256", "retailer_bindings"];
-
-function validateReviewedPhysicalCount(row, label) {
-  const before = row.before_nutrition_override;
-  const after = row.after_nutrition_override;
-  const review = after.reviewed_physical_count;
-  const positiveInteger = value => Number.isSafeInteger(value) && value >= 1 && value <= 2147483647;
-  invariant(exactKeys(review, REVIEW_FIELDS), label + " physical count evidence keys mismatch");
-  invariant(typeof row.source_url === "string" && row.source_url.startsWith("https://") &&
-    row.source_url === review.source_url && typeof row.evidence === "string" &&
-    row.evidence.trim().length >= 20 && row.evidence === review.evidence &&
-    typeof review.evidence_sha256 === "string" && SHA256.test(review.evidence_sha256),
-  label + " invalid physical count evidence");
-  invariant(positiveInteger(after.unit_count) && ["capsule", "softgel", "tablet"].includes(after.unit_type),
-    label + " invalid physical count");
-  if (Object.hasOwn(after, "serving_count_verified")) {
-    invariant(positiveInteger(after.serving_count_verified), label + " invalid verified servings");
-  }
-  if (Object.hasOwn(after, "units_per_serving")) {
-    invariant(positiveInteger(after.units_per_serving) && after.units_per_serving <= after.unit_count &&
-      (!Object.hasOwn(after, "serving_count_verified") || after.units_per_serving * after.serving_count_verified === after.unit_count),
-    label + " physical and serving counts disagree");
-  }
-  const untouched = { ...after };
-  for (const field of PHYSICAL_FIELDS) delete untouched[field];
-  if (!Object.hasOwn(before, "serving_count_verified")) delete untouched.serving_count_verified;
-  invariant(isDeepStrictEqual(untouched, before), label + " count review would overwrite existing facts");
-  invariant(Array.isArray(review.retailer_bindings) && review.retailer_bindings.length <= 100,
-    label + " invalid retailer bindings");
-  let previous = 0n;
-  for (const peer of review.retailer_bindings) {
-    invariant(exactKeys(peer, ["mapping_id", "identity_sha256", "evidence_sha256"]) &&
-      typeof peer.mapping_id === "string" && POSITIVE_ID.test(peer.mapping_id) && BigInt(peer.mapping_id) > previous &&
-      typeof peer.identity_sha256 === "string" && SHA256.test(peer.identity_sha256) &&
-      typeof peer.evidence_sha256 === "string" && SHA256.test(peer.evidence_sha256),
-    label + " invalid or duplicate retailer binding");
-    previous = BigInt(peer.mapping_id);
-  }
-}
-
 function validateReviewedManifest(manifest) {
   invariant(exactKeys(manifest, MANIFEST_KEYS), "reviewed manifest keys mismatch");
   invariant(
@@ -206,16 +164,12 @@ function validateReviewedManifest(manifest) {
       isPlainObject(row.before_nutrition_override),
       `${label} before override is invalid`,
     );
-    if (isPlainObject(row.after_nutrition_override) && Object.hasOwn(row.after_nutrition_override, "reviewed_physical_count")) {
-      validateReviewedPhysicalCount(row, label);
-    } else {
-      validateNutrition(row.after_nutrition_override, index + 1);
-      invariant(
-        row.source_url === row.after_nutrition_override.source_url &&
-          row.evidence === row.after_nutrition_override.evidence,
-        `${label} evidence binding mismatch`,
-      );
-    }
+    validateNutrition(row.after_nutrition_override, index + 1);
+    invariant(
+      row.source_url === row.after_nutrition_override.source_url &&
+        row.evidence === row.after_nutrition_override.evidence,
+      `${label} evidence binding mismatch`,
+    );
   }
   invariant(
     fingerprint(manifest.changes) === manifest.reviewed_scope_hash,

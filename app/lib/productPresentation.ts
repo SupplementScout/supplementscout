@@ -11,7 +11,6 @@ export type ProductPresentationInput = {
   serving_count_verified: number | string | null;
   unit_count: number | string | null;
   unit_type: string | null;
-  units_per_serving?: number | null;
   serving_size_g?: number | string | null;
   serving_size_ml?: number | string | null;
   protein_per_serving_g?: number | string | null;
@@ -29,12 +28,11 @@ export type SelectedVariantPresentationMetrics = Pick<
   | "product_format"
   | "net_weight_g"
   | "serving_count_verified"
-  | "units_per_serving"
   | "serving_size_g"
   | "protein_per_serving_g"
   | "creatine_per_serving_g"
   | "nutrition_verified"
-> & Partial<Pick<ProductPresentationInput, "unit_count" | "unit_type">>;
+>;
 
 const GYM_HIGH_WHEY_ID = "510";
 const GYM_HIGH_WHEY_NAME = "GYM HIGH Whey Pro Synergy Dynamic 600g";
@@ -455,9 +453,8 @@ export function selectedVariantPresentation(
     net_weight_g: pack?.totalWeightG ?? (variant && variant.is_default !== true && !pack ? null : metrics.net_weight_g),
     net_volume_ml: pack?.totalVolumeMl ?? null,
     serving_count_verified: metrics.serving_count_verified,
-    unit_count: metrics.unit_count ?? null,
-    unit_type: metrics.unit_type ?? null,
-    units_per_serving: metrics.units_per_serving ?? null,
+    unit_count: null,
+    unit_type: null,
     serving_size_g: metrics.serving_size_g,
     serving_size_ml: null,
     protein_per_serving_g: metrics.protein_per_serving_g,
@@ -504,11 +501,7 @@ export function buildProductKeyFacts(
   } else if (servingSizeMl !== null) {
     facts.push({ label: "Serving size", value: `${formatNumber(servingSizeMl)} ml` });
   }
-  if (unitCount) {
-    facts.push({ label: "Unit count", value: unitCount });
-    const unitsPerServing = formatUnitCount(product.units_per_serving ?? null, product.unit_type);
-    if (unitsPerServing) facts.push({ label: "Units per serving", value: unitsPerServing });
-  }
+  if (unitCount) facts.push({ label: "Unit count", value: unitCount });
 
   if (product.nutrition_verified === true) {
     const protein = positiveNumber(product.protein_per_serving_g);

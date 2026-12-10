@@ -10,7 +10,7 @@ export type DeliveredPrice = {
 };
 
 const MASS_PRICED_PRODUCT_FORMATS = new Set(["powder", "food", "bar"]);
-const UNIT_PRICED_UNIT_TYPES = new Set(["capsule", "softgel", "tablet"]);
+const UNIT_PRICED_UNIT_TYPES: ReadonlySet<string> = new Set(["capsule", "tablet", "softgel"]);
 
 function toFinitePrice(value: number | string | null, options?: { allowZero: boolean }) {
   if (value === null || value === "") {
@@ -106,7 +106,7 @@ export function getVerifiedPricePerUnit(
   const pricePerUnit = getVerifiedPricePerCount(deliveredPrice, unitCount);
   return pricePerUnit === null ? null : {
     price: pricePerUnit,
-    unitType: normalizedUnitType as "capsule" | "softgel" | "tablet",
+    unitType: normalizedUnitType as "capsule" | "tablet" | "softgel",
   };
 }
 

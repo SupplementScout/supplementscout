@@ -35,7 +35,7 @@ const PRODUCT_FORMATS = new Set([
   "clothing",
   "other",
 ]);
-const UNIT_TYPES = new Set(["capsule", "tablet", "gummy", "sachet", "serving", "scoop"]);
+const UNIT_TYPES = new Set(["capsule", "tablet", "softgel", "gummy", "sachet", "serving", "scoop"]);
 const PRODUCT_SELECT = [
   "id",
   "name",

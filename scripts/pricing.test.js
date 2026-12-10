@@ -584,6 +584,13 @@ test("vitamin d can show serving and verified tablet prices independently", () =
   });
 });
 
+test("softgel unit pricing respects the verified flag and preserves serving pricing", () => {
+  const delivered = getDeliveredPrice({ price: 15.51, shipping_cost: 2.49 });
+  assert.deepEqual(getVerifiedPricePerUnit(delivered, 90, "softgel", true), { price: 0.2, unitType: "softgel" });
+  assert.equal(getVerifiedPricePerUnit(delivered, 90, "softgel", false), null);
+  assert.equal(getVerifiedPricePerServing(delivered, 90), 0.2);
+});
+
 test("unit price formatting uses pence under one pound", () => {
   assert.equal(formatUnitPrice(8.68 / 180), "4.8p");
   assert.equal(formatUnitPrice(1.25), "£1.25");

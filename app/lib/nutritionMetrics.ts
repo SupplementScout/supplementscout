@@ -179,27 +179,13 @@ function hasCompleteApprovedVariantNutrition(
 export function getEffectiveNutritionMetrics(
   product: ProductNutritionMetrics,
   variant: VariantNutritionMetrics
-): ProductNutritionMetrics & {
-  unit_count?: number;
-  unit_type?: string;
-  units_per_serving?: number | null;
-} {
+): ProductNutritionMetrics {
   const override =
     variant?.nutrition_override &&
     typeof variant.nutrition_override === "object" &&
     !Array.isArray(variant.nutrition_override)
       ? variant.nutrition_override
       : {};
-  const count = positiveInteger(override.unit_count);
-  const unit = typeof override.unit_type === "string" ? override.unit_type : "";
-  const servings = positiveInteger(override.serving_count_verified);
-  const unitsPerServing = positiveInteger(override.units_per_serving);
-  const review = override.reviewed_physical_count;
-  const reviewedCount = review != null && typeof review === "object" &&
-    /^[a-f0-9]{64}$/.test(String((review as Record<string, unknown>).evidence_sha256 ?? "")) && count !== null &&
-    /^(capsule|softgel|tablet)$/.test(unit) && Number(variant?.pack_count) === 1 &&
-    (unitsPerServing === null || unitsPerServing <= count &&
-      (servings === null || unitsPerServing * servings === count));
   const structuralVariantWeight = variantWeightG(variant);
   const productWeight = positiveNumber(product.net_weight_g);
   const hasStructuralBarPackWeight = structuralVariantWeight !== null &&
@@ -241,7 +227,6 @@ export function getEffectiveNutritionMetrics(
     ) === true;
 
   const effective = {
-    ...(reviewedCount ? { unit_count: count, unit_type: unit, units_per_serving: unitsPerServing } : {}),
     net_weight_g: (
       hasVariantAlignedOverride || hasStructuralBarPackWeight
         ? structuralVariantWeight
@@ -254,7 +239,7 @@ export function getEffectiveNutritionMetrics(
     serving_count_verified: overrideValue(
       override,
       "serving_count_verified",
-      distinctPackWeight || reviewedCount ? null : product.serving_count_verified
+      distinctPackWeight ? null : product.serving_count_verified
     ) as NutritionScalar,
     serving_size_g: overrideValue(
       override,
