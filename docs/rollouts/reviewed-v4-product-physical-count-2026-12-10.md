@@ -8,8 +8,8 @@ Softgel is an exact unit type throughout the existing verified importer and veri
 
 The exact forward and rollback are review-only SQL artifacts.
 
-- Forward: 643c5b815a8f53cae1dcc8f4268b2d26a154305b32ff8762f235e268e6555c55
-- Rollback: 2d0b31c8a379bc67d8bd680552f127e808e3a592820195fa74b06c0f34af0110
+- Forward: e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e
+- Rollback: cc1d4ca4f93ba79e003d6cb3dfe7c2c6664c0d4eeceb27407d1f36b4dc59c3dd
 
 Production ledger 277 currently exposes the V4 comparator and the standard apply fingerprint checked by the proposal. Staging ledger 121 has a different read-only standard core, a separate V3 executor and different role grants. The proposed SQL rejects the staging target. The isolated production-lineage test passed all nine capsule and tablet rows plus PER169 through validation, separate approval, apply, consumed-approval replay and rollback. It also verified exact forward and rollback fingerprints and unchanged grants. The existing staging V3 contract was read back independently.
 
