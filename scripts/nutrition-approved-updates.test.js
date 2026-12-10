@@ -1116,3 +1116,92 @@ test("controlled apply blocks citrulline components before their migration and p
     component.ingredient_form, component.amount_per_serving_mg,
   ]), [["citrulline_malate", 2500], ["l_citrulline", 500]]);
 });
+// Reviewed catalogue fields use this executor without entering the nutrition candidate contract.
+const reviewedMetadata = require("./lib/nutrition-reviewed-catalogue-metadata");
+
+function reviewedMetadataFixture(flavour = false) {
+  const product = { id: 101, is_active: true, merged_into_product_id: null, name: "Reviewed product",
+    product_format: flavour ? "powder" : "softgel", unit_count: null, unit_type: null,
+    serving_count_verified: null, unit_pricing_verified: false, nutrition_verified: false };
+  const variant = { id: 202, product_id: 101, is_active: true, is_default: false,
+    size_value: flavour ? 375 : 90, size_unit: flavour ? "g" : "servings", pack_count: 1,
+    flavour_code: null, flavour_label: null, variant_key: "existing-exact-variant" };
+  const row = { sku: "EXACT1", variant_id: variant.id, product,
+    variants: [{ id: 201, product_id: 101, is_active: true, is_default: true }, variant],
+    bindings: [{ id: 303, product_id: 101, product_variant_id: 202,
+      external_name: flavour ? "Reviewed 375g Chocolate" : "Reviewed 90 Softgels", external_options: {} }],
+    changes: flavour ? { flavour_code: "chocolate", flavour_label: "Chocolate" } :
+      { unit_count: 90, unit_type: "softgel", serving_count_verified: 90, unit_pricing_verified: true } };
+  if (!flavour) row.reviewed_source = {
+    shopify_variant_id: "123", manufacturer_evidence_sha256: "a".repeat(64), merchant_description_sha256: "b".repeat(64),
+  };
+  return { schema_version: 1, kind: reviewedMetadata.KIND,
+    operation: flavour ? "exact-variant-flavour" : "verified-product-pack", target_environment: "PRODUCTION",
+    run_id: "synthetic-reviewed-metadata", review_sha256: "c".repeat(64), fact_review_sha256s: ["d".repeat(64)], rows: [row] };
+}
+
+test("reviewed catalogue metadata rejects unapproved or resealed bytes before connecting", async () => {
+  const plan = reviewedMetadataFixture();
+  const bytes = Buffer.from(JSON.stringify(plan));
+  const freshHash = require("node:crypto").createHash("sha256").update(bytes).digest("hex");
+  assert.throws(() => reviewedMetadata.validatePackage(bytes, freshHash), /Exact reviewed metadata byte hash/);
+  assert.throws(() => reviewedMetadata.validatePackage(Buffer.from("tampered"), freshHash), /Exact reviewed metadata byte hash/);
+  await assert.rejects(apply.applyTransaction(plan, { reviewedMetadataBytes: bytes, metadataApproval: freshHash }), /Exact reviewed metadata byte hash/);
+});
+
+test("reviewed catalogue metadata retains exact types, native identity and independently verified count eligibility", () => {
+  assert.equal(reviewedMetadata.validateTypedPlan(reviewedMetadataFixture()).rows[0].changes.unit_type, "softgel");
+  for (const mutate of [
+    p => { p.target_environment = "STAGING"; },
+    p => { p.rows.push(structuredClone(p.rows[0])); },
+    p => { p.rows[0].product.id = 999; },
+    p => { p.rows[0].variant_id = 999; },
+    p => { p.rows[0].changes.unit_type = "capsule"; },
+    p => { p.rows[0].changes.unit_count = 120; },
+    p => { p.rows[0].changes.serving_count_verified = 0; },
+    p => { p.rows[0].changes.unit_pricing_verified = false; },
+    p => { p.rows[0].changes.nutrition_verified = true; },
+    p => { p.rows[0].bindings[0].external_options = { physical_unit_count: "60", physical_format: "softgel" }; },
+    p => { p.rows[0].bindings[0].product_variant_id = 201; },
+    p => { p.rows[0].variants.push({ ...p.rows[0].variants[1], id: 203, size_value: 30 }); },
+  ]) {
+    const plan = reviewedMetadataFixture();
+    mutate(plan);
+    assert.throws(() => reviewedMetadata.validateTypedPlan(plan));
+  }
+  const flavour = reviewedMetadataFixture(true);
+  assert.equal(reviewedMetadata.validateTypedPlan(flavour).rows[0].changes.flavour_code, "chocolate");
+  flavour.rows[0].changes.flavour_label = "Vanilla";
+  assert.throws(() => reviewedMetadata.validateTypedPlan(flavour), /Invalid exact variant flavour pair/);
+});
+
+test("reviewed catalogue metadata updates fixed fields and reads back all exact rows and bindings", async () => {
+  for (const flavour of [false, true]) {
+    const plan = reviewedMetadata.validateTypedPlan(reviewedMetadataFixture(flavour));
+    const reviewed = plan.rows[0];
+    const products = [structuredClone(reviewed.product)], variants = structuredClone(reviewed.variants), mappings = structuredClone(reviewed.bindings);
+    const calls = [];
+    const client = {
+      async query(sql, values) {
+        calls.push(sql);
+        if (sql.startsWith("update public.")) {
+          Object.assign(flavour ? variants[1] : products[0], reviewed.changes);
+          assert.deepEqual(values, flavour ? ["chocolate", "Chocolate", 101, 202] : [90, "softgel", 90, true, 101]);
+          return { rowCount: 1 };
+        }
+        const selected = sql.includes("public.products") ? products : sql.includes("public.product_variants") ? variants : mappings;
+        return { rows: selected.map(row => ({ row })) };
+      },
+    };
+    await reviewedMetadata.applyReviewedRows(client, plan);
+    assert.equal(calls.filter(sql => sql.startsWith("update ")).length, 1);
+    assert.equal(calls.filter(sql => sql.endsWith("for update")).length, 2);
+    assert.equal(calls.filter(sql => sql.endsWith("for share")).length, 1);
+    assert.equal(products[0].nutrition_verified, false);
+    assert.equal(variants[1].variant_key, "existing-exact-variant");
+    await reviewedMetadata.verifyState(client, plan, { applied: true });
+    await assert.rejects(reviewedMetadata.applyReviewedRows(client, plan), /before-state/);
+    mappings.push({ ...mappings[0], id: 304 });
+    await assert.rejects(reviewedMetadata.verifyState(client, plan, { applied: true }), /after-state/);
+  }
+});
