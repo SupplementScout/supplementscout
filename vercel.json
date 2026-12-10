@@ -2,6 +2,7 @@
   "git": {
     "deploymentEnabled": {
       "fix/shared-catalogue-policy-20261210": false,
+      "fix/fingerprinted-catalogue-policy-20261210": false,
       "fix/shared-product-pack-presentation-20261209": false,
       "release/disk-io-queue-20261210": false,
       "release/disk-io-index-20261210": false,

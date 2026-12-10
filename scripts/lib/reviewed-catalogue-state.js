@@ -293,9 +293,30 @@ function createStateClient(state) {
 }
 
 async function validatePlans(client, plans, context = null) {
+  // Sealed execution supplies the artifact. The dry-run supplies the normalized row it planned.
+  const artifactRows = context?.artifact?.source_rows;
+  const sourceByPlan = artifactRows && new Map(artifactRows.map(row => [row.plan_fingerprint, row]));
+  if (sourceByPlan) invariant(sourceByPlan.size === artifactRows.length, "Reviewed policy evidence contains duplicate plan bindings");
   for (const entry of plans) {
     const plan = entry.importPlan;
-    assertCataloguePolicyAllowsPlan(plan);
+    const binding = sourceByPlan?.get(plan.meta.plan_fingerprint);
+    if (sourceByPlan) {
+      invariant(binding?.status === "planned" && binding.source_row_fingerprint === plan.meta.source_row_fingerprint,
+        "Reviewed policy evidence does not match the plan binding");
+      invariant(binding.normalized_source_row, "Reviewed policy evidence row missing");
+    }
+    const source = binding?.normalized_source_row ?? entry.row;
+    if (source) {
+      // Import lazily because the importer uses this validator for its bounded dry run.
+      const { sourceRowFingerprint } = require("../import-products");
+      invariant(sourceRowFingerprint(source) === plan.meta.source_row_fingerprint,
+        "Reviewed policy evidence fingerprint mismatch");
+      const mapping = plan.retailer_product.values;
+      invariant(String(source.external_product_id) === String(mapping.external_product_id)
+        && String(source.external_variant_id) === String(mapping.external_variant_id),
+      "Reviewed policy evidence source identity mismatch");
+    }
+    assertCataloguePolicyAllowsPlan(plan, source);
     const isV3 = context?.manifest?.kind === REVIEWED_V3_KIND;
     const reviewed = isV3
       ? context.profile.rows.find(row => row.plan_fingerprint === plan.meta.plan_fingerprint)
