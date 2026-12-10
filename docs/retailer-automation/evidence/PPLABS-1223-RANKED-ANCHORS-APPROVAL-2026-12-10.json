@@ -1,0 +1,93 @@
+{
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "status": "PENDING_OWNER_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "source_captured_at": "2026-12-10T11:53:15.950Z",
+  "source_sha256": "0125bbcea2b07e7ea66cfed33277d4ac76ccc8c4bbb8ad50d0999b7ae1a161dc",
+  "exact_identity_review_sha256": "51fee18765c84fd47699bd71b2e64c93192d2318591ce6addaa83274806aa19f",
+  "requires_explicit_new_identity_approval": true,
+  "separate_exact_publication_required": true,
+  "expected_delta": {
+    "source_rows": 2,
+    "in_stock": 2,
+    "out_of_stock": 0,
+    "canonical_products": 2,
+    "canonical_variants": 2,
+    "mappings": 2,
+    "offers": 2,
+    "initial_history": 2
+  },
+  "batches": [
+    {
+      "id": "ranked-commercial-1223-new-family-anchors-v2-paid-1",
+      "csv_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/ranked-commercial-1223-new-family-anchors-v2-paid-1.csv",
+      "csv_sha256": "38eaef06f9e5371b2d67636756c72f5bfad034e1f42f430cc0cad224011da8ff",
+      "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/ranked-commercial-1223-new-family-anchors-v2-paid-1-dry-run.json",
+      "dry_run_sha256": "34c0f6b89057e8af03ce896227595812087feff7a1659e42fecd1a9e704f85e3",
+      "manifest_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/ranked-commercial-1223-new-family-anchors-v2-paid-1-pending-manifest.json",
+      "manifest_sha256": "263623fcc04b161feaa432da6ec8158e58decedbab7a37a3d7a6f18f4496b00a",
+      "run_id": "0c2899ad-70fe-44f2-b724-2b8670c6d823",
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "16093579968846",
+          "external_variant_id": "60943875899726",
+          "external_sku": "APP667",
+          "external_gtin": null,
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-400g?variant=60943875899726",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-400g?variant=60943875899726&bg_ref=1MzLuFD8Vv",
+          "product_id": null,
+          "product_variant_id": null,
+          "action": "create_product_with_variant",
+          "brand": "Applied Nutrition",
+          "category": "Protein Powder",
+          "product_name": "Applied Nutrition Protein Cookie Dough 400g",
+          "variant_name": "White Choc Pistachio / 400g",
+          "flavour": "white choc pistachio",
+          "size_value": "400",
+          "size_unit": "g",
+          "pack_count": "1",
+          "product_format": "powder",
+          "price": 22.77,
+          "in_stock": true,
+          "source_row_fingerprint": "23ef64fe51299736a67c1068230b21d082eb081c737f9ca126c65361cb94e50c",
+          "plan_fingerprint": "fdd149ca39d96a5fcd8c2de8c0efa856"
+        },
+        {
+          "review_row": 3,
+          "external_product_id": "16093510173006",
+          "external_variant_id": "60943656747342",
+          "external_sku": "NSP008",
+          "external_gtin": null,
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656747342",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656747342&bg_ref=1MzLuFD8Vv",
+          "product_id": null,
+          "product_variant_id": null,
+          "action": "create_product_with_variant",
+          "brand": "NutriSport",
+          "category": "Protein Powder",
+          "product_name": "NutriSport 90+ Protein 4 Phase Blend 5kg",
+          "variant_name": "Chocolate / 5000g",
+          "flavour": "chocolate",
+          "size_value": "5000",
+          "size_unit": "g",
+          "pack_count": "1",
+          "product_format": "powder",
+          "price": 59.45,
+          "in_stock": true,
+          "source_row_fingerprint": "941c810780dc94b49f226b568bb03b6e10d3e7363ea2ae933d396298a72bc1b0",
+          "plan_fingerprint": "8ba56633312ae3f35bb3a843d382f5b4"
+        }
+      ],
+      "deltas": {
+        "retailers_create": 0,
+        "products_create": 2,
+        "product_variants_create": 2,
+        "retailer_products_create": 2,
+        "offers_create": 2,
+        "price_history_create": 2
+      }
+    }
+  ]
+}

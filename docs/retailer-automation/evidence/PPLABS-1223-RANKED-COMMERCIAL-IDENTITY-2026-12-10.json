@@ -1,0 +1,1553 @@
+{
+  "status": "PENDING_OWNER_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_captured_at": "2026-12-10T11:53:15.950Z",
+  "source_sha256": "0125bbcea2b07e7ea66cfed33277d4ac76ccc8c4bbb8ad50d0999b7ae1a161dc",
+  "canonical_readback_at": "2026-12-10T12:06:52.069Z",
+  "families": [
+    {
+      "native_parent_id": "16055875502414",
+      "source_family": "Refined Nutrition Ultra EAA 300g",
+      "brand": "Refined Nutrition",
+      "canonical_product_id": "1545",
+      "canonical_family": "Refined Nutrition Ultra EAA 300g",
+      "physical_dimensions": {
+        "size": 300,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "1545",
+          "name": "Refined Nutrition Ultra EAA 300g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.activesportstrade.co.uk/Amino-Acids/norec",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "ec19b8a533f3f169fc238c13db397a8c4a627e773a802635590d4d8e71c5e576",
+      "rows": [
+        {
+          "source_variant_id": "60729823756622",
+          "native_parent_id": "16055875502414",
+          "source_sku": "RNU134",
+          "flavour": "Cherryade",
+          "native_options": {
+            "Flavour": "Cherryade"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/rnu143?variant=60729823756622",
+          "source_price_gbp": 21.14,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Exact trade SKU unavailable at accessible corroborating source"
+        },
+        {
+          "source_variant_id": "60729823789390",
+          "native_parent_id": "16055875502414",
+          "source_sku": "RNU135",
+          "flavour": "Juicy Bubblegum",
+          "native_options": {
+            "Flavour": "Juicy Bubblegum"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/rnu143?variant=60729823789390",
+          "source_price_gbp": 21.14,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Exact trade SKU unavailable at accessible corroborating source"
+        },
+        {
+          "source_variant_id": "60729823822158",
+          "native_parent_id": "16055875502414",
+          "source_sku": "RNU136",
+          "flavour": "Fantastic Orange",
+          "native_options": {
+            "Flavour": "Fantastic Orange"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/rnu143?variant=60729823822158",
+          "source_price_gbp": 21.14,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Exact trade SKU unavailable at accessible corroborating source"
+        },
+        {
+          "source_variant_id": "60729824018766",
+          "native_parent_id": "16055875502414",
+          "source_sku": "RNU142",
+          "flavour": "American Grape",
+          "native_options": {
+            "Flavour": "American Grape"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/rnu143?variant=60729824018766",
+          "source_price_gbp": 21.14,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Exact trade SKU unavailable at accessible corroborating source"
+        },
+        {
+          "source_variant_id": "60729824084302",
+          "native_parent_id": "16055875502414",
+          "source_sku": "RNU144",
+          "flavour": "Pineapple",
+          "native_options": {
+            "Flavour": "Pineapple"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/rnu143?variant=60729824084302",
+          "source_price_gbp": 21.14,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Exact trade SKU unavailable at accessible corroborating source"
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16054328623438",
+      "source_family": "Gorillalpha Yeti Juice 480g",
+      "brand": "Gorillalpha",
+      "canonical_product_id": "1280",
+      "canonical_family": "Gorillalpha Yeti Juice Pre Workout 480g",
+      "physical_dimensions": {
+        "size": 480,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "1280",
+          "name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Gorillalpha/Gorillalpha-Yeti-Juice-480g/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "7a29656716aa5cebbc21da07e7f12c8f7ea9046bfee5c04ce6fe4497847514b1",
+      "rows": [
+        {
+          "source_variant_id": "60729806881102",
+          "native_parent_id": "16054328623438",
+          "source_sku": "GOR001",
+          "flavour": "Gummy Bears",
+          "native_options": {
+            "Flavour": "Gummy Bears"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729806881102",
+          "source_price_gbp": 35.99,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "7fa8db28be478060032463a775bd8497",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729806913870",
+          "native_parent_id": "16054328623438",
+          "source_sku": "GOR066",
+          "flavour": "Ultimate Super Juice",
+          "native_options": {
+            "Flavour": "Ultimate Super Juice"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729806913870",
+          "source_price_gbp": 35.99,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "a5396ea98167eecc86732e3d2169374a",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729159745870",
+          "native_parent_id": "16054328623438",
+          "source_sku": "GOR045",
+          "flavour": "Mango & Passionfruit",
+          "native_options": {
+            "Flavour": "Mango & Passionfruit"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159745870",
+          "source_price_gbp": 35.99,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Exact 480g SKU and existing Mango Passionfruit label. Retain for a separate exact alias identity decision."
+        },
+        {
+          "source_variant_id": "60729807012174",
+          "native_parent_id": "16054328623438",
+          "source_sku": "GOR019",
+          "flavour": "Bubble Gum Blast (Limited Edition)",
+          "native_options": {
+            "Flavour": "Bubble Gum Blast (Limited Edition)"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729807012174",
+          "source_price_gbp": 35.99,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Explicit Limited Edition. Confirm label/formulation separation before treating this as a flavour alias."
+        },
+        {
+          "source_variant_id": "60729807044942",
+          "native_parent_id": "16054328623438",
+          "source_sku": "GOR020",
+          "flavour": "Ultimate Lemonade (Special Edition)",
+          "native_options": {
+            "Flavour": "Ultimate Lemonade (Special Edition)"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729807044942",
+          "source_price_gbp": 35.99,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Explicit Special Edition. Confirm exact 480g label and complete formulation before mapping to established Ultimate Lemonade."
+        },
+        {
+          "source_variant_id": "60729159811406",
+          "native_parent_id": "16054328623438",
+          "source_sku": "GOR047",
+          "flavour": "Orange & Mango",
+          "native_options": {
+            "Flavour": "Orange & Mango"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159811406",
+          "source_price_gbp": 35.99,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Exact 480g SKU and existing Orange Mango label. Retain for a separate exact alias identity decision."
+        },
+        {
+          "source_variant_id": "60729807143246",
+          "native_parent_id": "16054328623438",
+          "source_sku": "GOR071",
+          "flavour": "Ultra Orange Lemonade",
+          "native_options": {
+            "Flavour": "Ultra Orange Lemonade"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729807143246",
+          "source_price_gbp": 35.99,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "850dbfc378773f89aa5e77db9278e6f5",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60729807176014",
+          "native_parent_id": "16054328623438",
+          "source_sku": "GOR067",
+          "flavour": "Ultimate Iron Man",
+          "native_options": {
+            "Flavour": "Ultimate Iron Man"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729807176014",
+          "source_price_gbp": 35.99,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "5ee53ffaab6d7505849d4fc15229f69e",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16055866458446",
+      "source_family": "Gorillalpha Ibiza Juice 480g",
+      "brand": "Gorillalpha",
+      "canonical_product_id": null,
+      "canonical_family": "Gorillalpha Ibiza Juice Ultimate Energy Vol 1 480g",
+      "physical_dimensions": {
+        "size": 480,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "1276",
+          "name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "1420",
+          "name": "Gorillalpha Ibiza Juice Pre-Workout 520g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Gorillalpha/",
+      "secondary_proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Gorillalpha/Gorillalpha-Ibiza-Juice-Ultimate-Energy-Vol-1-480g/",
+      "proof_http": 200,
+      "proof_hash": "796c6757871c1b1ce3e2ffe45b0dcab7c8e185214932fad157a42c2feb4544c8",
+      "rows": [
+        {
+          "source_variant_id": "60729814614350",
+          "native_parent_id": "16055866458446",
+          "source_sku": "GOR008",
+          "flavour": "Pacha Fruit Strawberry Watermelon",
+          "native_options": {
+            "Flavour": "Pacha Fruit Strawberry Watermelon"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814614350",
+          "source_price_gbp": 36.79,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "The supplier groups this with standard Ibiza Juice. It is outside the proposed Ultimate Energy Vol 1 formulation."
+        },
+        {
+          "source_variant_id": "60729814778190",
+          "native_parent_id": "16055866458446",
+          "source_sku": "GOR029",
+          "flavour": "Ultimate Sherbert Double Dipped",
+          "native_options": {
+            "Flavour": "Ultimate Sherbert Double Dipped"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814778190",
+          "source_price_gbp": 35.99,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "A related active, inactive or merged family requires explicit review before creation"
+        },
+        {
+          "source_variant_id": "60729814810958",
+          "native_parent_id": "16055866458446",
+          "source_sku": "GOR030",
+          "flavour": "Ultimate Bubble Gum Popsicle",
+          "native_options": {
+            "Flavour": "Ultimate Bubble Gum Popsicle"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814810958",
+          "source_price_gbp": 35.99,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "A related active, inactive or merged family requires explicit review before creation"
+        },
+        {
+          "source_variant_id": "60729814843726",
+          "native_parent_id": "16055866458446",
+          "source_sku": "GOR031",
+          "flavour": "Ultimate Twister Lollipop",
+          "native_options": {
+            "Flavour": "Ultimate Twister Lollipop"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814843726",
+          "source_price_gbp": 35.99,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "A related active, inactive or merged family requires explicit review before creation"
+        },
+        {
+          "source_variant_id": "60729814876494",
+          "native_parent_id": "16055866458446",
+          "source_sku": "GOR032",
+          "flavour": "Ultimate Grape Strawberry Orange Lime Slushy",
+          "native_options": {
+            "Flavour": "Ultimate Grape Strawberry Orange Lime Slushy"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814876494",
+          "source_price_gbp": 35.99,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "A related active, inactive or merged family requires explicit review before creation"
+        },
+        {
+          "source_variant_id": "60729814909262",
+          "native_parent_id": "16055866458446",
+          "source_sku": "GOR033",
+          "flavour": "LUVD UP",
+          "native_options": {
+            "Flavour": "LUVD UP"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814909262",
+          "source_price_gbp": 35.99,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "A related active, inactive or merged family requires explicit review before creation"
+        }
+      ],
+      "formulation_note": "The standard 480g Ibiza canonical family 1276 is already present. The exact supplier labels isolate the Ultimate Energy Vol 1 release. Verify per-flavour label evidence prior to owner approval."
+    },
+    {
+      "native_parent_id": "16055494279502",
+      "source_family": "Applied Nutrition ABE (All Black Everything) Carbonated Can 12x330ml",
+      "brand": "Applied Nutrition",
+      "canonical_product_id": "1308",
+      "canonical_family": "Applied Nutrition ABE (All Black Everything) Carbonated Can 12x330ml",
+      "physical_dimensions": {
+        "size": 330,
+        "unit": "ml",
+        "format": "liquid",
+        "pack": 12
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "1308",
+          "name": "Applied Nutrition ABE (All Black Everything) Carbonated Can 12x330ml",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-ABE-CARBONATED-CAN-12x330ml-Fruit-Candy/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "9ebdd45021677e8a0555a98ffd7e08bf56948013a92e6f4f2a0425eb311a45e7",
+      "rows": [
+        {
+          "source_variant_id": "61436726575438",
+          "native_parent_id": "16055494279502",
+          "source_sku": "APP687",
+          "flavour": "Slush Puppie Twisted Citrus",
+          "native_options": {
+            "Flavour": "Slush Puppie Twisted Citrus"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/app370?variant=61436726575438",
+          "source_price_gbp": 22.95,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "6441a659cfff129230642c42a8ed434a",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16080856023374",
+      "source_family": "HR Labs HydroEAA 540g",
+      "brand": "HR Labs",
+      "canonical_product_id": "760",
+      "canonical_family": "HR Labs Hydro EAA 30 servings",
+      "physical_dimensions": {
+        "size": 540,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "760",
+          "name": "HR Labs Hydro EAA 30 servings",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/HR-Labs/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "ab59f5b6b503e9dd3f1b76011f9928a14a55735424091749c1d93d2940c4cbd6",
+      "rows": [
+        {
+          "source_variant_id": "60870332449102",
+          "native_parent_id": "16080856023374",
+          "source_sku": "HRL040",
+          "flavour": "Grape Bubbalicious",
+          "native_options": {
+            "Flavour": "Grape Bubbalicious"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/hr-labs-hydroeaa-540g?variant=60870332449102",
+          "source_price_gbp": 32.39,
+          "in_stock": true,
+          "canonical_variant_id": "4531",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "4268c834980bdca7ce7ea3145ef84200",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870332481870",
+          "native_parent_id": "16080856023374",
+          "source_sku": "HRL039",
+          "flavour": "Strawberry & Peaches",
+          "native_options": {
+            "Flavour": "Strawberry & Peaches"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/hr-labs-hydroeaa-540g?variant=60870332481870",
+          "source_price_gbp": 32.39,
+          "in_stock": true,
+          "canonical_variant_id": "4536",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "10886b0c31f344b3b509cf20cf05d957",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870332514638",
+          "native_parent_id": "16080856023374",
+          "source_sku": "HRL029",
+          "flavour": "Cherry Bubblegum",
+          "native_options": {
+            "Flavour": "Cherry Bubblegum"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/hr-labs-hydroeaa-540g?variant=60870332514638",
+          "source_price_gbp": 32.39,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Exact 540g trade SKU Cherry Bubblegum. Existing Chery Bubblegum requires exact V4 alias review."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16062356357454",
+      "source_family": "Applied Nutrition ABE (All Black Everything) Pre Workout | Creatine 375g",
+      "brand": "Applied Nutrition",
+      "canonical_product_id": "881",
+      "canonical_family": "ABE All Black Everything Pre-Workout 375g",
+      "physical_dimensions": {
+        "size": 375,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-ABE-All-Black-Everything-375g-Slush-Puppie-twisted-citrus/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "b3ede602acdb4f1ab7f065436628bf2f2296af770156f7364b181876fd306a1e",
+      "rows": [
+        {
+          "source_variant_id": "60766286807374",
+          "native_parent_id": "16062356357454",
+          "source_sku": "APP004",
+          "flavour": "Energy",
+          "native_options": {
+            "Flavour": "Energy"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766286807374",
+          "source_price_gbp": 22.85,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Exact APP004 at 375g, native Energy and existing Energy Flavour. Requires exact V4 owner alias review."
+        },
+        {
+          "source_variant_id": "60766287102286",
+          "native_parent_id": "16062356357454",
+          "source_sku": "APP661",
+          "flavour": "Slush Puppie Twisted Citrus",
+          "native_options": {
+            "Flavour": "Slush Puppie Twisted Citrus"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766287102286",
+          "source_price_gbp": 22.83,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Exact 375g SKU under Slush Puppie Twisted Citrus. Existing Twisted citrus requires an exact V4 decision including the licenced edition."
+        },
+        {
+          "source_variant_id": "60766287200590",
+          "native_parent_id": "16062356357454",
+          "source_sku": "APP065",
+          "flavour": "Strawberry Mojito",
+          "native_options": {
+            "Flavour": "Strawberry Mojito"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766287200590",
+          "source_price_gbp": 22.85,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Exact 375g SKU for Strawberry Mojito. Canonical Strwberry Mojito is a candidate exact V4 spelling alias."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093476553038",
+      "source_family": "Per4m Amino Burn 240g",
+      "brand": "Per4m",
+      "canonical_product_id": "782",
+      "canonical_family": "PER4M Amino Burn 30 servings",
+      "physical_dimensions": {
+        "size": 240,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "782",
+          "name": "PER4M Amino Burn 30 servings",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "84ad541b4cd70cdb2508f57b05eb51c5927e4fef6a8a86fec166c9d219179a28",
+      "rows": [
+        {
+          "source_variant_id": "60943562342734",
+          "native_parent_id": "16093476553038",
+          "source_sku": "PER038",
+          "flavour": "Strawberry Lime Twist",
+          "native_options": {
+            "Flavour": "Strawberry Lime Twist"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-amino-burn-240g?variant=60943562342734",
+          "source_price_gbp": 22.56,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "EXACT_FLAVOUR_ALIAS_REVIEW",
+          "reason": "Exact 240g Strawberry Lime Twist and canonical Strawberry Lime need an exact V4 alias decision."
+        },
+        {
+          "source_variant_id": "60943562375502",
+          "native_parent_id": "16093476553038",
+          "source_sku": "PER039",
+          "flavour": "Mango Orange",
+          "native_options": {
+            "Flavour": "Mango Orange"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-amino-burn-240g?variant=60943562375502",
+          "source_price_gbp": 22.56,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "PHYSICAL_PACK_OR_COUNT_CONFLICT",
+          "reason": "Existing raw flavour has a different pack, format or inactive identity"
+        },
+        {
+          "source_variant_id": "60943562408270",
+          "native_parent_id": "16093476553038",
+          "source_sku": "PER040",
+          "flavour": "Lemon Lime Popsicle",
+          "native_options": {
+            "Flavour": "Lemon Lime Popsicle"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-amino-burn-240g?variant=60943562408270",
+          "source_price_gbp": 22.56,
+          "in_stock": true,
+          "canonical_variant_id": "1252",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "356bbbefad1feddcdfeda973cebaf9d3",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093555065166",
+      "source_family": "Optimum Nutrition Gold Standard 100% Whey 4.54kg",
+      "brand": "Optimum Nutrition",
+      "canonical_product_id": "252",
+      "canonical_family": "Optimum Nutrition 100% Gold Standard Whey 4.54kg",
+      "physical_dimensions": {
+        "size": 4540,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "7",
+          "name": "Optimum Nutrition Gold Standard 100% Whey 2.27kg",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "33",
+          "name": "Optimum Nutrition 100% Gold Standard Whey 908g",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "252",
+          "name": "Optimum Nutrition 100% Gold Standard Whey 4.54kg",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "1371",
+          "name": "Optimum Nutrition Gold Standard 100% Whey Protein 780g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/Optimum-Nutrition-Gold-Standard-100-Whey-4-54kg/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "80f8e8e4dc05dfdbca61315a5eb1d8db00436fdecb762ca6ddc8ce5a37174f95",
+      "rows": [
+        {
+          "source_variant_id": "60943824519502",
+          "native_parent_id": "16093555065166",
+          "source_sku": "OPT070",
+          "flavour": "Vanilla Ice Cream",
+          "native_options": {
+            "Flavour": "Vanilla Ice Cream"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-4-54kg?variant=60943824519502",
+          "source_price_gbp": 178.08,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Canonical 4.54kg product 252 has an undimensioned Default. Review existing offer and size presentation before adding duplicate identities despite exact trade SKU evidence."
+        },
+        {
+          "source_variant_id": "61487828730190",
+          "native_parent_id": "16093555065166",
+          "source_sku": "OPT069",
+          "flavour": "Delicious Strawberry",
+          "native_options": {
+            "Flavour": "Delicious Strawberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-4-54kg?variant=61487828730190",
+          "source_price_gbp": 178.08,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Canonical 4.54kg product 252 has an undimensioned Default. Review existing offer and size presentation before adding duplicate identities despite exact trade SKU evidence."
+        },
+        {
+          "source_variant_id": "61487828762958",
+          "native_parent_id": "16093555065166",
+          "source_sku": "OPT068",
+          "flavour": "Double Rich Chocolate",
+          "native_options": {
+            "Flavour": "Double Rich Chocolate"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-4-54kg?variant=61487828762958",
+          "source_price_gbp": 178.08,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Canonical 4.54kg product 252 has an undimensioned Default. Review existing offer and size presentation before adding duplicate identities despite exact trade SKU evidence."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093588750670",
+      "source_family": "Applied Nutrition L-Glutamine 500g",
+      "brand": "Applied Nutrition",
+      "canonical_product_id": "1065",
+      "canonical_family": "Applied Nutrition L-Glutamine 500g",
+      "physical_dimensions": {
+        "size": 500,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "43",
+          "name": "Applied Nutrition L-Glutamine Powder 250g",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "1065",
+          "name": "Applied Nutrition L-Glutamine 500g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-L-Glutamine/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "78dc3cc31d931dd97e991f24afdb3f06e36126684c3f4a890f9a27ec7840e24f",
+      "rows": [
+        {
+          "source_variant_id": "60943903719758",
+          "native_parent_id": "16093588750670",
+          "source_sku": "APP242",
+          "flavour": null,
+          "native_options": {
+            "Size": "500g"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-l-glutamine-500g?variant=60943903719758",
+          "source_price_gbp": 21.56,
+          "in_stock": true,
+          "canonical_variant_id": "2246",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "5536c098cc2e3331911455ef596f0fbe",
+          "protected_readonly_pass": true
+        }
+      ],
+      "retained_native_option_note": "Only Size is a native selector. Unflavoured is independently stated by both product identity and source evidence."
+    },
+    {
+      "native_parent_id": "16093579968846",
+      "source_family": "Applied Nutrition Protein Cookie Dough 400g",
+      "brand": "Applied Nutrition",
+      "canonical_product_id": null,
+      "canonical_family": "Applied Nutrition Protein Cookie Dough 400g",
+      "physical_dimensions": {
+        "size": 400,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Protein-Cookie-Dough-400g/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "554f209be1b7152962ebaf009e08a3c96ea0bf5c3fc438038e6dd89690769306",
+      "rows": [
+        {
+          "source_variant_id": "60943875899726",
+          "native_parent_id": "16093579968846",
+          "source_sku": "APP667",
+          "flavour": "White Choc Pistachio",
+          "native_options": {
+            "Flavour": "White Choc Pistachio"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-400g?variant=60943875899726",
+          "source_price_gbp": 22.77,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "TRADE_VERIFIED_NEW_PACK",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "fdd149ca39d96a5fcd8c2de8c0efa856",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943875932494",
+          "native_parent_id": "16093579968846",
+          "source_sku": "APP666",
+          "flavour": "Choco Hazelnut",
+          "native_options": {
+            "Flavour": "Choco Hazelnut"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-400g?variant=60943875932494",
+          "source_price_gbp": 22.77,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16080856908110",
+      "source_family": "Per4m Protein Pancakes 1.2kg",
+      "brand": "Per4m",
+      "canonical_product_id": "844",
+      "canonical_family": "PER4M Protein Pancakes 16 Servings",
+      "physical_dimensions": {
+        "size": 1200,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "844",
+          "name": "PER4M Protein Pancakes 16 Servings",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "9dc79b33e1f0245403ce8afc1cbbf0d6527e8e0c0732dadc134c47aac5eaa4b8",
+      "rows": [
+        {
+          "source_variant_id": "60870333595982",
+          "native_parent_id": "16080856908110",
+          "source_sku": "PER261",
+          "flavour": "Chocolate Chip",
+          "native_options": {
+            "Flavour": "Chocolate Chip"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333595982",
+          "source_price_gbp": 26.21,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The four canonical flavour identities use 16 servings. Bind each exact 1.2kg trade SKU to the existing variant and confirm selected physical pack before adding rows."
+        },
+        {
+          "source_variant_id": "60870333628750",
+          "native_parent_id": "16080856908110",
+          "source_sku": "PER300",
+          "flavour": "Caramel Biscuit",
+          "native_options": {
+            "Flavour": "Caramel Biscuit"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333628750",
+          "source_price_gbp": 26.21,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The four canonical flavour identities use 16 servings. Bind each exact 1.2kg trade SKU to the existing variant and confirm selected physical pack before adding rows."
+        },
+        {
+          "source_variant_id": "60870333661518",
+          "native_parent_id": "16080856908110",
+          "source_sku": "PER262",
+          "flavour": "Cookies N Cream",
+          "native_options": {
+            "Flavour": "Cookies N Cream"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333661518",
+          "source_price_gbp": 26.21,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The four canonical flavour identities use 16 servings. Bind each exact 1.2kg trade SKU to the existing variant and confirm selected physical pack before adding rows."
+        },
+        {
+          "source_variant_id": "60943700066638",
+          "native_parent_id": "16080856908110",
+          "source_sku": "PER260",
+          "flavour": "Blueberry Muffin",
+          "native_options": {
+            "Flavour": "Blueberry Muffin"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60943700066638",
+          "source_price_gbp": 25.64,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The four canonical flavour identities use 16 servings. Bind each exact 1.2kg trade SKU to the existing variant and confirm selected physical pack before adding rows."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16080853467470",
+      "source_family": "Applied Nutrition Creatine Chews 630g",
+      "brand": "Applied Nutrition",
+      "canonical_product_id": null,
+      "canonical_family": "Applied Nutrition Creatine Chews 630g",
+      "physical_dimensions": {
+        "size": 630,
+        "unit": "g",
+        "format": "gummy",
+        "pack": 1
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-category/Creatine/?interaction=1&listing_page=2&searchterm=",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "b78f078a324ffa15dfd29be62730b9bf2f3ac381672d73d9c4f57dcc0e5ee0f4",
+      "rows": [
+        {
+          "source_variant_id": "60870327370062",
+          "native_parent_id": "16080853467470",
+          "source_sku": "APP690",
+          "flavour": "Orange Burst",
+          "native_options": {
+            "Flavour": "Orange Burst"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-chews-630g?variant=60870327370062",
+          "source_price_gbp": 22.88,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Trade verifies each 630g SKU. The product is sold as 90 soft chews, and preserved format/count evidence must establish how the existing dimensional contract presents soft chews."
+        },
+        {
+          "source_variant_id": "60870327402830",
+          "native_parent_id": "16080853467470",
+          "source_sku": "APP688",
+          "flavour": "Blackcurrant",
+          "native_options": {
+            "Flavour": "Blackcurrant"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-chews-630g?variant=60870327402830",
+          "source_price_gbp": 22.88,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Trade verifies each 630g SKU. The product is sold as 90 soft chews, and preserved format/count evidence must establish how the existing dimensional contract presents soft chews."
+        },
+        {
+          "source_variant_id": "60870327435598",
+          "native_parent_id": "16080853467470",
+          "source_sku": "APP689",
+          "flavour": "Lime Burst",
+          "native_options": {
+            "Flavour": "Lime Burst"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-chews-630g?variant=60870327435598",
+          "source_price_gbp": 22.88,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Trade verifies each 630g SKU. The product is sold as 90 soft chews, and preserved format/count evidence must establish how the existing dimensional contract presents soft chews."
+        },
+        {
+          "source_variant_id": "60943558410574",
+          "native_parent_id": "16080853467470",
+          "source_sku": "APP692",
+          "flavour": "Mix",
+          "native_options": {
+            "Flavour": "Mix"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-chews-630g?variant=60943558410574",
+          "source_price_gbp": 22.88,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Trade verifies each 630g SKU. The product is sold as 90 soft chews, and preserved format/count evidence must establish how the existing dimensional contract presents soft chews."
+        },
+        {
+          "source_variant_id": "60943617786190",
+          "native_parent_id": "16080853467470",
+          "source_sku": "APP691",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-chews-630g?variant=60943617786190",
+          "source_price_gbp": 22.88,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "Trade verifies each 630g SKU. The product is sold as 90 soft chews, and preserved format/count evidence must establish how the existing dimensional contract presents soft chews."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093510173006",
+      "source_family": "NutriSport 90+ Protein 5kg",
+      "brand": "NutriSport",
+      "canonical_product_id": null,
+      "canonical_family": "NutriSport 90+ Protein 4 Phase Blend 5kg",
+      "physical_dimensions": {
+        "size": 5000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-category/Protein-Powders/NutriSport-90-Protein-5kg/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "92728009a119d4a6fb2901f249e0433c1a9870c88d1a0b902e359fe45fcc399c",
+      "rows": [
+        {
+          "source_variant_id": "60943656649038",
+          "native_parent_id": "16093510173006",
+          "source_sku": "NSP010",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656649038",
+          "source_price_gbp": 59.45,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        },
+        {
+          "source_variant_id": "60943656681806",
+          "native_parent_id": "16093510173006",
+          "source_sku": "NSP011",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656681806",
+          "source_price_gbp": 59.45,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        },
+        {
+          "source_variant_id": "60943656714574",
+          "native_parent_id": "16093510173006",
+          "source_sku": "NSP007",
+          "flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656714574",
+          "source_price_gbp": 59.45,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        },
+        {
+          "source_variant_id": "60943656747342",
+          "native_parent_id": "16093510173006",
+          "source_sku": "NSP008",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656747342",
+          "source_price_gbp": 59.45,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "TRADE_VERIFIED_NEW_PACK",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "8ba56633312ae3f35bb3a843d382f5b4",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943656780110",
+          "native_parent_id": "16093510173006",
+          "source_sku": "NSP009",
+          "flavour": "Raspberry",
+          "native_options": {
+            "Flavour": "Raspberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-5kg?variant=60943656780110",
+          "source_price_gbp": 59.45,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16054700081486",
+      "source_family": "Applied Nutrition Creatine + Hydration 360g",
+      "brand": "Applied Nutrition",
+      "canonical_product_id": "770",
+      "canonical_family": "Applied Nutrition Creatine + Hydration 30 servings",
+      "physical_dimensions": {
+        "size": 360,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "770",
+          "name": "Applied Nutrition Creatine + Hydration 30 servings",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Creatine-Hydration-360g/",
+      "secondary_proof_url": null,
+      "proof_http": 404,
+      "proof_hash": null,
+      "rows": [
+        {
+          "source_variant_id": "60719715942734",
+          "native_parent_id": "16054700081486",
+          "source_sku": "APP528",
+          "flavour": "Berry Slush",
+          "native_options": {
+            "Flavour": "Berry Slush"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/app528?variant=60719715942734",
+          "source_price_gbp": 25.38,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The native 360g/30-serving release differs from the canonical count-only records. Exact label and eligibility of a reused dimensioned variant remain open."
+        },
+        {
+          "source_variant_id": "60766461559118",
+          "native_parent_id": "16054700081486",
+          "source_sku": "APP529",
+          "flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/app528?variant=60766461559118",
+          "source_price_gbp": 25.38,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The native 360g/30-serving release differs from the canonical count-only records. Exact label and eligibility of a reused dimensioned variant remain open."
+        },
+        {
+          "source_variant_id": "60766461624654",
+          "native_parent_id": "16054700081486",
+          "source_sku": "APP530",
+          "flavour": "Citrus Burst",
+          "native_options": {
+            "Flavour": "Citrus Burst"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/app528?variant=60766461624654",
+          "source_price_gbp": 25.38,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The native 360g/30-serving release differs from the canonical count-only records. Exact label and eligibility of a reused dimensioned variant remain open."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16080856711502",
+      "source_family": "TWP Hustle Pre-Workout 520g",
+      "brand": "TWP",
+      "canonical_product_id": "1432",
+      "canonical_family": "TWP Nutrition Hustle Pre-Workout 559g",
+      "physical_dimensions": {
+        "size": 520,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "1282",
+          "name": "TWP Hustle 520g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/TWP/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "ca089a1627002a426e295da608596d68ec81f55a8344c667588b13106808b8d5",
+      "rows": [
+        {
+          "source_variant_id": "60870333333838",
+          "native_parent_id": "16080856711502",
+          "source_sku": "TWP115",
+          "flavour": "Bubblegum Grape",
+          "native_options": {
+            "Flavour": "Bubblegum Grape"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/twp-hustle-520g?variant=60870333333838",
+          "source_price_gbp": 40.49,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The exact trade SKUs are 520g. Existing Blue Lemonade and Bubblegum Grape variants are 559g. Keep both conflicting weights distinct pending an exact historical SKU and pack binding."
+        },
+        {
+          "source_variant_id": "60870333366606",
+          "native_parent_id": "16080856711502",
+          "source_sku": "TWP042",
+          "flavour": "Blue Lemonade",
+          "native_options": {
+            "Flavour": "Blue Lemonade"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/twp-hustle-520g?variant=60870333366606",
+          "source_price_gbp": 40.49,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The exact trade SKUs are 520g. Existing Blue Lemonade and Bubblegum Grape variants are 559g. Keep both conflicting weights distinct pending an exact historical SKU and pack binding."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16054823027022",
+      "source_family": "Naughty Boy Menace V2 210g Cherry Razz",
+      "brand": "Naughty Boy",
+      "canonical_product_id": null,
+      "canonical_family": "Naughty Boy Menace V2 Cherry Razz 210g",
+      "physical_dimensions": {
+        "size": 210,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "763",
+          "name": "Naughty Boy Menace V2 60 servings",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://naughtyboylifestyle.com/products/menace-v2-30-60-servings",
+      "secondary_proof_url": null,
+      "proof_http": 429,
+      "proof_hash": null,
+      "rows": [
+        {
+          "source_variant_id": "60720896442702",
+          "native_parent_id": "16054823027022",
+          "source_sku": "NAU190",
+          "flavour": null,
+          "native_options": {},
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nau190?variant=60720896442702",
+          "source_price_gbp": 21.87,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source and 210g Cherry Razz identity are promising. Shopify supplies Default Title only and the manufacturer endpoint returned HTTP 429. Retain the case for exact label binding instead of fabricating a native flavour selector."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16080836723022",
+      "source_family": "Optimum Nutrition Serious Mass 5.45kg",
+      "brand": "Optimum Nutrition",
+      "canonical_product_id": "158",
+      "canonical_family": "Optimum Nutrition Serious Mass  5.4kg",
+      "physical_dimensions": {
+        "size": 5450,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "157",
+          "name": "Optimum Nutrition Serious Mass 2.7kg",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "158",
+          "name": "Optimum Nutrition Serious Mass  5.4kg",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "60a116c7985b00e34b8233a53fe686a229be82f4d31b3ee40c7ad94fc227c68f",
+      "rows": [
+        {
+          "source_variant_id": "60870227689806",
+          "native_parent_id": "16080836723022",
+          "source_sku": "OPT166",
+          "flavour": "Cookies & Cream",
+          "native_options": {
+            "Flavour": "Cookies & Cream"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-545kg?variant=60870227689806",
+          "source_price_gbp": 75,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 5.45kg, canonical variants are 5.4kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "60870227722574",
+          "native_parent_id": "16080836723022",
+          "source_sku": "OPT146",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-545kg?variant=60870227722574",
+          "source_price_gbp": 75,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 5.45kg, canonical variants are 5.4kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "60870227755342",
+          "native_parent_id": "16080836723022",
+          "source_sku": "OPT142",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-545kg?variant=60870227755342",
+          "source_price_gbp": 75,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 5.45kg, canonical variants are 5.4kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "60870227788110",
+          "native_parent_id": "16080836723022",
+          "source_sku": "OPT141",
+          "flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-545kg?variant=60870227788110",
+          "source_price_gbp": 75,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 5.45kg, canonical variants are 5.4kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "60939446387022",
+          "native_parent_id": "16080836723022",
+          "source_sku": "OPT145",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-545kg?variant=60939446387022",
+          "source_price_gbp": 75,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 5.45kg, canonical variants are 5.4kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "61487897313614",
+          "native_parent_id": "16080836723022",
+          "source_sku": "OPT144",
+          "flavour": "Chocolate Peanut Butter",
+          "native_options": {
+            "Flavour": "Chocolate Peanut Butter"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-545kg?variant=61487897313614",
+          "source_price_gbp": 75,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 5.45kg, canonical variants are 5.4kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16080820470094",
+      "source_family": "Optimum Nutrition Serious Mass 2.73kg",
+      "brand": "Optimum Nutrition",
+      "canonical_product_id": "157",
+      "canonical_family": "Optimum Nutrition Serious Mass 2.7kg",
+      "physical_dimensions": {
+        "size": 2730,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "157",
+          "name": "Optimum Nutrition Serious Mass 2.7kg",
+          "is_active": true,
+          "merged_into": null
+        },
+        {
+          "id": "158",
+          "name": "Optimum Nutrition Serious Mass  5.4kg",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "04e418cb2e20824d3d75c8b7c826c4d6c4d0b714c9012ad0e97df2d6d8d205ff",
+      "rows": [
+        {
+          "source_variant_id": "60870153535822",
+          "native_parent_id": "16080820470094",
+          "source_sku": "OPT139",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-273kg?variant=60870153535822",
+          "source_price_gbp": 47.63,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 2.73kg, canonical variants are 2.7kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "60870153568590",
+          "native_parent_id": "16080820470094",
+          "source_sku": "OPT138",
+          "flavour": "Cookies & Cream",
+          "native_options": {
+            "Flavour": "Cookies & Cream"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-273kg?variant=60870153568590",
+          "source_price_gbp": 47.63,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 2.73kg, canonical variants are 2.7kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "60870153601358",
+          "native_parent_id": "16080820470094",
+          "source_sku": "OPT136",
+          "flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-273kg?variant=60870153601358",
+          "source_price_gbp": 47.63,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 2.73kg, canonical variants are 2.7kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "60943565357390",
+          "native_parent_id": "16080820470094",
+          "source_sku": "OPT137",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-273kg?variant=60943565357390",
+          "source_price_gbp": 47.63,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 2.73kg, canonical variants are 2.7kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "60943612739918",
+          "native_parent_id": "16080820470094",
+          "source_sku": "OPT140",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-273kg?variant=60943612739918",
+          "source_price_gbp": 47.63,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 2.73kg, canonical variants are 2.7kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        },
+        {
+          "source_variant_id": "61487897182542",
+          "native_parent_id": "16080820470094",
+          "source_sku": "OPT165",
+          "flavour": "Chocolate Peanut Butter",
+          "native_options": {
+            "Flavour": "Chocolate Peanut Butter"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-serious-mass-273kg?variant=61487897182542",
+          "source_price_gbp": 47.63,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "INSUFFICIENT_EVIDENCE",
+          "reason": "The source is 2.73kg, canonical variants are 2.7kg. Verify exact variant trade weight, UK formulation release and barcode before any match."
+        }
+      ]
+    }
+  ]
+}
