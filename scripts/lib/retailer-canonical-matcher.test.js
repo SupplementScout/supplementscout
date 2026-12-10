@@ -5,6 +5,7 @@ const {
   brandFamily,
   matchRetailerRecords,
   productCandidates,
+  projectShopifyCatalogueReviewRecords,
   signature,
 } = require("./retailer-canonical-matcher");
 
@@ -133,4 +134,22 @@ test("blocks duplicate retailer rows targeting one canonical variant", () => {
     "CANONICAL_TARGET_COLLISION",
     "CANONICAL_TARGET_COLLISION",
   ]);
+});
+
+test("catalogue image evidence uses the exact Shopify variant or a single-variant hero", () => {
+  const exact = "https://cdn.shopify.com/s/files/example/chocolate.png?v=42";
+  const hero = "https://cdn.shopify.com/s/files/example/unflavoured.png";
+  const snapshot = { products: [
+    { id: 10, variants: [{ id: 20 }, { id: 21 }], images: [
+      { product_id: 99, position: 1, variant_ids: [20], src: hero },
+      { product_id: 10, position: 1, variant_ids: [], src: hero },
+      { product_id: 10, position: 2, variant_ids: [20], src: exact },
+      { product_id: 10, position: 3, variant_ids: [21], src: "https://other.example/s/files/example/strawberry.png" },
+    ] },
+    { id: 11, variants: [{ id: 22 }], images: [
+      { product_id: 11, position: 1, variant_ids: [], src: hero },
+    ] },
+  ] };
+  assert.deepEqual(projectShopifyCatalogueReviewRecords(snapshot)
+    .map(row => row.merchant_image_url), [exact, null, hero]);
 });

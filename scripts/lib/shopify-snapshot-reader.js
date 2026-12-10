@@ -193,30 +193,7 @@ function projectShopifyVariants(snapshot, { shippingCost = null } = {}) {
   return rows;
 }
 
-function shopifyVariantImageUrl(product, variant) {
-  const variants = product.variants || [];
-  const images = Array.isArray(product.images) ? product.images : [];
-  const exact = images.filter(image => String(image.product_id) === String(product.id)
-    && Array.isArray(image.variant_ids)
-    && image.variant_ids.some(id => String(id) === String(variant.id)));
-  const candidates = exact.length > 0 ? exact : variants.length === 1
-    ? images.filter(image => String(image.product_id) === String(product.id)
-      && Array.isArray(image.variant_ids) && image.variant_ids.length === 0
-      && Number(image.position) === 1)
-    : [];
-  for (const image of candidates) {
-    try {
-      const url = new URL(image.src);
-      if (url.origin === "https://cdn.shopify.com" && url.pathname.startsWith("/s/files/")
-        && !url.username && !url.password) return url.href;
-    } catch {
-      // Malformed merchant image URLs are not eligible evidence.
-    }
-  }
-  return null;
-}
-
-function projectShopifyCanonicalRecords(snapshot, { classifyPolicy = () => null, includeImageEvidence = false } = {}) {
+function projectShopifyCanonicalRecords(snapshot, { classifyPolicy = () => null } = {}) {
   if (!snapshot || !Array.isArray(snapshot.products)) throw new Error("A Shopify product snapshot is required");
   if (typeof classifyPolicy !== "function") throw new Error("Shopify policy classifier must be a function");
   const origin = snapshot.store_origin ? new URL(snapshot.store_origin) : null;
@@ -248,7 +225,6 @@ function projectShopifyCanonicalRecords(snapshot, { classifyPolicy = () => null,
         in_stock: Boolean(variant.available),
         variant_url: origin && product.handle ? new URL(`/products/${encodeURIComponent(product.handle)}?variant=${encodeURIComponent(variant.id)}`, origin).href : null,
       };
-      if (includeImageEvidence) record.merchant_image_url = shopifyVariantImageUrl(product, variant);
       const decision = strongestShopifyPolicy(policy, variant);
       const policyCode = decision?.code || classifyPolicy(record, product, variant) || null;
       rows.push({ ...record, policy_state: decision?.state === "DEFER" ? "DEFERRED" : policyCode ? "EXCLUDED" : "ELIGIBLE", policy_code: policyCode });
