@@ -1,0 +1,37 @@
+{
+  "retailer_id": 17,
+  "checkpoint": {
+    "offers": 1330,
+    "in_stock": 1092,
+    "out_of_stock": 238
+  },
+  "publication": {
+    "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1329/pancakes-v2-exact-owner-package.json",
+    "sha256": "2d3cf3dc975c5ab47fe2f01cf25ab1ef23e03e28aaf876a62ee086b4db5b6350",
+    "expected_delta": {
+      "source_rows": 3,
+      "in_stock": 1,
+      "out_of_stock": 2,
+      "canonical_products": 0,
+      "canonical_variants": 0,
+      "mappings": 3,
+      "offers": 3,
+      "initial_history": 3
+    },
+    "batches": [
+      {
+        "profile": "pancakes-v2-exact-paid-1",
+        "dry_run_sha256": "8c82c2e6697427922e94b61034b2b835758902817c522bc7e95dde231dc5a798",
+        "manifest_sha256": "a9b8bb145f5db505f27d79f3c74afd48f82017c34a762311f29ec06078c55718"
+      }
+    ]
+  },
+  "identity_only": {
+    "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1329/per262-pancakes-exact-alias-identity-review.json",
+    "sha256": "6590e33641c5c59c3ffe1a6263f2315ae94b25acff54e8f013e6f25a009c7d2a",
+    "source_variant_id": "60870333661518"
+  },
+  "held_per191_requires_corrected_scope": true,
+  "local_artifact_root": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1329/",
+  "restricted_artifacts_committed": false
+}
