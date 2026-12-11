@@ -1780,6 +1780,8 @@ function normalizeCanonicalRetailerFeedRows(rows, options = {}) {
   }
   const genericReviewedProfile = options.reviewedCatalogueProfile || null;
   const shopifySource = options.reviewedShopifySource;
+  // Applied during new creation preparation only. The executor reads historical signed artifacts separately.
+  const requireShopifyImageReview = genericReviewedProfile?.manifest.retailer.slug === "precision-performance-labs";
   const shopifyImages = shopifySource && new Map(projectShopifyCatalogueReviewRecords(shopifySource.snapshot)
     .map(record => [record.source_record_id, record]));
   if (shopifySource && (!genericReviewedProfile ||
@@ -2043,7 +2045,8 @@ function normalizeCanonicalRetailerFeedRows(rows, options = {}) {
     const genericReviewed = genericReviewedRows?.get(optionalIdentifier(row.external_variant_id));
     if (!genericReviewed) return corrected;
     if (["create_product_with_variant", "create_product_with_default_variant"].includes(genericReviewed.action) &&
-      (shopifySource || row.shopify_image_capture_sha256 || row.shopify_image_exception)) {
+      (requireShopifyImageReview || shopifySource || row.shopify_image_capture_sha256 || row.shopify_image_exception)) {
+      if (!shopifySource) throw new Error(`Row ${rowNumber}: reviewed Shopify image snapshot is required for canonical creation`);
       const captured = shopifyImages?.get(`${genericReviewed.external_product_id}:${genericReviewed.external_variant_id}`);
       if (!captured || row.shopify_image_capture_sha256 !== shopifySource.sha256 ||
         String(row.external_product_id) !== captured.external_product_id || captured.variant_url !== corrected.external_url) {
