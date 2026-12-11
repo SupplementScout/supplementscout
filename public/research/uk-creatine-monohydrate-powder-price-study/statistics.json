@@ -1,0 +1,267 @@
+{
+  "status": "FINAL_ANALYSIS_REVIEW_REQUIRED",
+  "snapshot_at": "2026-12-11T12:48:22.440Z",
+  "scope": "Tracked UK exact creatine monohydrate packs; Amendment 02 powder-led",
+  "counts": {
+    "qualified_direct_exact_variants": 22,
+    "qualifying_direct_observations_all_flavours": 28,
+    "selected_units": 17,
+    "powders": 13,
+    "mix_in_powders": 12,
+    "dry_scoop_powders": 1,
+    "gummies": 2,
+    "capsules": 2,
+    "families": 15,
+    "products": 13,
+    "brands": 9,
+    "observations": 21,
+    "storefronts": 6,
+    "retailer_groups": 5
+  },
+  "powder": {
+    "per_5g_gbp": {
+      "n": 13,
+      "min": 0.18987595038015206,
+      "median": 0.35247058823529415,
+      "max": 0.9093333333333333,
+      "range": 0.7194573829531813,
+      "q1": 0.284125,
+      "q3": 0.4116176470588235
+    },
+    "per_serving_gbp": {
+      "n": 13,
+      "min": 0.1291156462585034,
+      "median": 0.29960000000000003,
+      "max": 0.47259999999999996,
+      "range": 0.34348435374149655,
+      "q1": 0.23629999999999998,
+      "q3": 0.37475
+    },
+    "thirty_servings_gbp": {
+      "n": 13,
+      "min": 3.873469387755102,
+      "median": 8.988,
+      "max": 14.177999999999999,
+      "range": 10.304530612244896,
+      "q1": 7.0889999999999995,
+      "q3": 11.2425
+    },
+    "delivered_pack_pence": {
+      "n": 13,
+      "min": 1364,
+      "median": 2363,
+      "max": 4500,
+      "range": 3136,
+      "q1": 1848,
+      "q3": 2799
+    },
+    "mix_in_per_5g_gbp": {
+      "n": 12,
+      "min": 0.18987595038015206,
+      "median": 0.33436306135357374,
+      "max": 0.603921568627451,
+      "range": 0.414045618247299,
+      "q1": 0.27216875,
+      "q3": 0.38729720113851995
+    },
+    "one_per_powder_family": {
+      "n": 11,
+      "min": 0.18987595038015206,
+      "median": 0.37475,
+      "max": 0.9093333333333333,
+      "range": 0.7194573829531813,
+      "q1": 0.2918625,
+      "q3": 0.5011838235294117
+    },
+    "selected_order_by_upfront": [
+      "4933",
+      "795",
+      "799",
+      "3664",
+      "984",
+      "3665",
+      "3942",
+      "5305",
+      "783",
+      "4988",
+      "2973",
+      "4614",
+      "4560"
+    ],
+    "selected_order_by_5g": [
+      "984",
+      "4560",
+      "3942",
+      "3665",
+      "799",
+      "4614",
+      "795",
+      "2973",
+      "783",
+      "4988",
+      "5305",
+      "3664",
+      "4933"
+    ]
+  },
+  "same_recipe_comparisons": [
+    {
+      "family": "on-unflavoured-mono",
+      "variants": [
+        "783",
+        "4614"
+      ]
+    },
+    {
+      "family": "applied-unflavoured-mono",
+      "variants": [
+        "799",
+        "4560"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "variant_id": "783",
+      "format": "powder",
+      "retailer_groups": 3,
+      "lowest": {
+        "variant_id": "783",
+        "observation_id": "834",
+        "retailer": "Discount Supplements",
+        "retailer_group": "Discount Supplements",
+        "channel": "DIRECT",
+        "item_pence": 1899,
+        "delivery_pence": 499,
+        "delivered_pence": 2398,
+        "checked_at": "2026-12-10T23:36:59.672Z",
+        "snapshot_at": "2026-12-11T12:48:22.440Z",
+        "retailer_public_url": "https://www.discount-supplements.co.uk/products/optimum-nutrition-micronized-creatine-317g?variant=32398067793967"
+      },
+      "highest": {
+        "variant_id": "783",
+        "observation_id": "6070",
+        "retailer": "Precision Performance Labs",
+        "retailer_group": "Precision Performance Labs",
+        "channel": "DIRECT",
+        "item_pence": 3006,
+        "delivery_pence": 249,
+        "delivered_pence": 3255,
+        "checked_at": "2026-12-10T21:13:35.991Z",
+        "snapshot_at": "2026-12-11T12:48:22.440Z",
+        "retailer_public_url": "https://www.precisionperformancelabs.co.uk/products/opt107?variant=60731574124878"
+      },
+      "gap_pence": 857,
+      "check_window_hours": 6.707913888888889,
+      "within_6h": false
+    },
+    {
+      "variant_id": "795",
+      "format": "powder",
+      "retailer_groups": 2,
+      "lowest": {
+        "variant_id": "795",
+        "observation_id": "861",
+        "retailer": "Discount Supplements",
+        "retailer_group": "Discount Supplements",
+        "channel": "DIRECT",
+        "item_pence": 999,
+        "delivery_pence": 499,
+        "delivered_pence": 1498,
+        "checked_at": "2026-12-10T23:36:59.672Z",
+        "snapshot_at": "2026-12-11T12:48:22.440Z",
+        "retailer_public_url": "https://www.discount-supplements.co.uk/products/applied-nutrition-creatine-250g?variant=41971290996932"
+      },
+      "highest": {
+        "variant_id": "795",
+        "observation_id": "4802",
+        "retailer": "Precision Performance Labs",
+        "retailer_group": "Precision Performance Labs",
+        "channel": "DIRECT",
+        "item_pence": 1755,
+        "delivery_pence": 249,
+        "delivered_pence": 2004,
+        "checked_at": "2026-12-10T21:13:35.991Z",
+        "snapshot_at": "2026-12-11T12:48:22.440Z",
+        "retailer_public_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-monohydrate-250g?variant=60943627944270"
+      },
+      "gap_pence": 506,
+      "check_window_hours": 2.3899113888888888,
+      "within_6h": true
+    },
+    {
+      "variant_id": "799",
+      "format": "powder",
+      "retailer_groups": 2,
+      "lowest": {
+        "variant_id": "799",
+        "observation_id": "864",
+        "retailer": "Discount Supplements",
+        "retailer_group": "Discount Supplements",
+        "channel": "DIRECT",
+        "item_pence": 999,
+        "delivery_pence": 499,
+        "delivered_pence": 1498,
+        "checked_at": "2026-12-10T23:36:59.672Z",
+        "snapshot_at": "2026-12-11T12:48:22.440Z",
+        "retailer_public_url": "https://www.discount-supplements.co.uk/products/applied-nutrition-creatine-250g?variant=41971291095236"
+      },
+      "highest": {
+        "variant_id": "799",
+        "observation_id": "4803",
+        "retailer": "Precision Performance Labs",
+        "retailer_group": "Precision Performance Labs",
+        "channel": "DIRECT",
+        "item_pence": 1755,
+        "delivery_pence": 249,
+        "delivered_pence": 2004,
+        "checked_at": "2026-12-10T21:13:35.991Z",
+        "snapshot_at": "2026-12-11T12:48:22.440Z",
+        "retailer_public_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-creatine-monohydrate-250g?variant=60943628009806"
+      },
+      "gap_pence": 506,
+      "check_window_hours": 2.3899113888888888,
+      "within_6h": true
+    }
+  ],
+  "gaps_within_6h": 2,
+  "item_offer_changed_by_delivery": [],
+  "included_gummies": [
+    "1798",
+    "3666"
+  ],
+  "included_capsules": [
+    "3013",
+    "3016"
+  ],
+  "non_powder_summary": "INDIVIDUAL OBSERVATIONS ONLY",
+  "marketplace_sensitivity": {
+    "units": 20,
+    "observations": 27,
+    "powders": 15,
+    "extra_pack_ids": [
+      "2881",
+      "2943",
+      "4559"
+    ],
+    "powder_per_5g_gbp": {
+      "n": 15,
+      "min": 0.18987595038015206,
+      "median": 0.3162555344718533,
+      "max": 0.9093333333333333,
+      "range": 0.7194573829531813,
+      "q1": 0.2457,
+      "q3": 0.3954040164452878
+    }
+  },
+  "observed_window": {
+    "first_checked_at": "2026-12-10T16:54:31.182Z",
+    "last_checked_at": "2026-12-11T01:38:01.013Z"
+  },
+  "notes": [
+    "24-hour exact in-stock direct-storefront gate; eBay in supplementary sensitivity",
+    "Alias and different pack conflicts excluded under existing methodology",
+    "Price differences are recorded offer gaps; not realised saving",
+    "Nutrition declarations are manufacturer/label evidence, not lab measurements"
+  ]
+}

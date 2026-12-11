@@ -1,6 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
+      "feat/creatine-powder-price-study-20261211": false,
+      "docs/creatine-powder-study-release-20261211": false,
       "fix/prepare-pplabs-scheduled-refresh": false,
       "fix/exact-manual-confirmation-bitmap": false,
       "fix/exact-manual-sequential-confirmations": false,

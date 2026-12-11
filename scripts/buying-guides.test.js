@@ -80,7 +80,7 @@ test("Sprint 06 pages render historical prices, exact variant links and accessib
       assert.match(html, /tabindex="0"/);
     } else {
       const guideHrefs = [...html.matchAll(/href="(\/guides\/[^"?]+)"/g)].map(match => match[1]);
-      assert.equal(guideHrefs.length, 17);
+      assert.equal(guideHrefs.length, 18);
       assert.deepEqual(guideHrefs.sort(), fs.readdirSync(path.join(root,"app/guides")).filter(s => fs.existsSync(path.join(root,"app/guides",s,"page.tsx"))).map(slug => `/guides/${slug}`).sort());
     }
   }
@@ -166,7 +166,7 @@ test("Sprint 07 verified release is indexable once in sitemap, with base canonic
   const emitted = await sitemap.default();
   const urls = emitted.map(entry => entry.url);
   assert.equal(urls.filter(url => url === "https://www.supplementscout.co.uk" + route).length, 1);
-  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 18);
+  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 19);
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(sitemapReads, 1, "only the existing empty product-sitemap read is needed");
 });
@@ -830,3 +830,63 @@ test("the lowest current known delivered price wins within a variant and OOS can
 });
 
 module.exports = { load, product, deliveryProduct, guides, now, html, deliveryFile, proteinFile };
+
+test("Sprint 12 renders the approved dated powder study and serves its exact sealed public evidence", async () => {
+  const slug = "uk-creatine-monohydrate-powder-price-study";
+  const route = "/guides/" + slug;
+  const file = "app" + route + "/page.tsx";
+  const disk = path.join(root, "public/research", slug);
+  const download = "/research/" + slug + "/";
+  const stats = require(path.join(disk, "statistics.json"));
+  const snapshot = require(path.join(root, "app" + route, "snapshot.json"));
+  const { parse } = require("csv-parse/sync");
+  const rows = parse(fs.readFileSync(path.join(disk, "eligible-variants.csv")), { columns: true });
+  const offers = parse(fs.readFileSync(path.join(disk, "eligible-offers.csv")), { columns: true });
+  assert.equal(snapshot.at, "2026-12-11T12:48:22.440Z");
+  assert.equal(stats.counts.powders, 13);
+  assert.equal(stats.counts.mix_in_powders, 12);
+  assert.equal(rows.length, 17);
+  assert.equal(offers.length, 21);
+  assert.equal(offers.some((offer) => offer.observation_id === "6071"), false);
+  assert.ok(offers.some((offer) => offer.variant_id === "4614" && offer.observation_id === "4612"));
+  assert.deepEqual(stats.gaps.map((group) => group.gap_pence), [857, 506, 506]);
+  for (const row of snapshot.rows) {
+    const approved = rows.find((r) => Number(r.variant_id) === row.id);
+    const exact = new URL(approved.product_url);
+    assert.equal(exact.pathname + exact.search, row.href);
+    assert.equal(Number(approved.declared_servings), row.servings);
+    assert.equal(Number(approved.declared_monohydrate_mg_per_serving), row.monohydrateMg);
+    assert.equal(Number(approved.delivered_pence), row.deliveredPence);
+    assert.equal(Number(approved.cost_per_5g_monohydrate_gbp), row.per5g);
+  }
+
+  const sealed = fs.readFileSync(path.join(disk, "files.sha256"), "utf8").trim().split(/\r?\n/);
+  assert.equal(sealed.length, 10);
+  for (const entry of sealed) {
+    const [hash, name] = entry.split("  ");
+    const bytes = fs.readFileSync(path.join(disk, name));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), hash, name);
+    assert.doesNotMatch(bytes.toString(), /supabase-storage:\/\/|source_archive_uri|service_role|bg_ref=|sca_ref=|camref:|campid=/i);
+  }
+
+  const page = load(file);
+  const base = await page.generateMetadata();
+  assert.equal(base.alternates.canonical, route);
+  assert.deepEqual(base.robots, { index: true, follow: true });
+  for (const searchParams of [{ utm_source: "test" }, { variant: "4933" }, { page: "2" }]) {
+    const params = await page.generateMetadata({ searchParams: Promise.resolve(searchParams) });
+    assert.equal(params.alternates.canonical, route);
+    assert.deepEqual(params.robots, { index: false, follow: true });
+  }
+  const html = renderToStaticMarkup(React.createElement(page.default));
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.equal((html.match(/<figure\b/g) || []).length, 2);
+  assert.equal((html.match(/role="region"[^>]*tabindex="0"/gi) || []).length, 2);
+  for (const value of ["£0.35", "£0.19–£0.91", "£13.64", "£18.98", "£8.57", "£5.06", "£8.99", "6 hours 42 minutes"]) {
+    assert.ok(html.includes(value), value);
+  }
+  for (const row of snapshot.rows) assert.ok(html.includes('href="' + row.href + '"'), row.id);
+  for (const entry of sealed) assert.ok(html.includes('href="' + download + entry.split("  ")[1] + '"'), entry);
+  assert.match(html, /"@type":"Dataset"/);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /use client|getVerifiedCostPer5gCreatine|supabase|fetch\(/);
+});
