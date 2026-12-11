@@ -171,9 +171,10 @@ test("all mixed writers and postflight aliases require guarded child receipts", 
       assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /Missing guarded child/);
       f.report.executions = [receipt];
       assert.doesNotThrow(() => verifyPostflight(f.baseline, f.snapshot, f.report));
-      f.report.transaction_scoped_verification.retailer_id = "17";
+      const retailerId = mixedRefreshContract(profile).retailerId;
+      f.report.transaction_scoped_verification.retailer_id = String(Number(retailerId) + 1);
       assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /retailer differs/);
-      f.report.transaction_scoped_verification.retailer_id = mixedRefreshContract(profile).retailerId;
+      f.report.transaction_scoped_verification.retailer_id = retailerId;
       const fingerprint = receipt.execution_fingerprint;
       delete receipt.execution_fingerprint;
       assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /Invalid or duplicate committed child/);
