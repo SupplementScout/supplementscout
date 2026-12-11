@@ -39,3 +39,7 @@ APP437, APP438 and APP439 remain outside execution with their current records. C
 | Existing image fallback and remaining restocked offer links | `4415c1c61e4e21d41a9312c0810fbfc1b2f8995a2be1c7c035f026c2eb35a3fe` |
 
 Production ledger **278**, staging ledger **121**, and PR #617 Review Queue RPC OID **425638** and body MD5 `3398622942dd3149a49ae076d1e8d9fa` were independently verified. Gorillalpha products 1276 and 1280 retain 52 offers and 25 approved 10 Reps bindings, with four unpublished holds. PER4M remains at 335/353 overall and 250/263 available, with PER147, seventeen other supplement holds and Liquid Chalk preserved. Releases #620–622 remain intact. PPLabs automation remains disabled. No supplier request, scope expansion, protected hosted shadow, canary, workflow activation, schema, grant, added infrastructure or recurring cost.
+
+## 11 December follow-up
+
+The [disabled registration and canary checkpoint](PPLABS-1345-DISABLED-REGISTRATION-AND-CANARY-2026-12-11.md) records the corrected image draft, exact current production holdings, the installed registration boundary and the protected shadow and canary approval seals. The 10 December execution details above remain the historical receipts.
