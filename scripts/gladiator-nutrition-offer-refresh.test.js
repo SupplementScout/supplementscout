@@ -337,7 +337,8 @@ test("reviewed Shopify formulation evidence remains exact and subject to catalog
   };
   const fingerprint = snapshot => Object.assign(snapshot, shopifySnapshotFingerprints(snapshot));
   const proof = value => ({ ...ids, source_evidence_sha256: engine.canonicalHash({ ...ids, description: value }) });
-  const reviewed = entry => engine.reviewedShopifyFormulationEvidence({ rows: [ids], source_formulation_evidence: [entry] });
+  const manifestRow = { ...ids, offer_id: record.offer.id, mapping_id: record.mapping.id };
+  const reviewed = entry => engine.reviewedShopifyFormulationEvidence({ rows: [manifestRow], source_formulation_evidence: [entry] });
   const project = (snap, evidence = reviewed(proof(description))) =>
     engine.bindReviewedShopifyFormulation(snap, engine.projectSourceVariants(snap), [record], evidence);
   fingerprint(raw);
@@ -367,6 +368,28 @@ test("reviewed Shopify formulation evidence remains exact and subject to catalog
   assert.throws(() => project(raw, reviewed({ ...proof(description), source_evidence_sha256: "b".repeat(64) })), /evidence fingerprint changed/);
   assert.throws(() => project({ ...raw, semantic_source_fingerprint: "c".repeat(64) }), /source capture is incomplete or changed/);
   assert.throws(() => reviewed({ ...proof(description), external_product_id: "different-parent" }), /approved native identities/);
+
+  const other = state();
+  other.offer.id = 6001;
+  Object.assign(other.mapping, { id: 5001, external_product_id: "1", external_variant_id: "2" });
+  const segmented = {
+    rows: [manifestRow, { offer_id: 6001, mapping_id: 5001, external_product_id: "1", external_variant_id: "2" }],
+    scope_segments: { first: [6001], second: [6000] },
+    source_formulation_evidence: [proof(description)],
+  };
+  const select = (segment, records) => engine.reviewedShopifyFormulationEvidence(segmented, segment, records);
+  assert.equal(select("first", [other]).size, 0, "a narrow segment excludes unrelated reviewed proof");
+  assert.equal(select("first", [other, record]).size, 1, "a full-state run still classifies unrelated active rows");
+  assert.throws(() => engine.bindReviewedShopifyFormulation(raw, engine.projectSourceVariants(raw), [other],
+    select("second", [other])), /identity changed/, "a selected segment requires its reviewed mapping");
+  const activeProof = select("second", [record]);
+  assert.equal(project(raw, activeProof)[0].description, description);
+  const changedCapture = structuredClone(raw);
+  changedCapture.products[0].body_html += " Formula changed.";
+  assert.throws(() => project(fingerprint(changedCapture), activeProof), /evidence fingerprint changed/);
+  const wrongMapping = { ...record, mapping: { ...record.mapping, id: 5002 } };
+  assert.throws(() => engine.bindReviewedShopifyFormulation(raw, engine.projectSourceVariants(raw),
+    [wrongMapping], activeProof), /identity changed/);
 });
 
 test("Gladiator threshold shipping is exact at 74.99, 75.00 and 75.01", () => {
@@ -483,7 +506,7 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // 7 December: complete mixed-stock reporting and pence-based validator metrics.
   // Preserve approval and threshold bindings while verifying mixed-refresh receipts in a repeatable-read transaction.
   // The shared runner binds exact raw formulation only for manifests carrying reviewed evidence.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "765bf58105293592d0a3ac96e3b191bf35feeaef00a92f1a08a8913caecea983");
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "4fd51d06c28b34f5184c93717fa096a459706a41b5b4c62f650edaaf70389e34");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

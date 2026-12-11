@@ -170,20 +170,31 @@ function durableAutomationReviewStockTransitions(state){
   return[...allowed.values()].sort((left,right)=>Number(left.offer_id)-Number(right.offer_id));
 }
 function applyApprovedStableOosBaselineGuard(state,diagnostic=null,idempotencyTransition=null){const baseline=approvedStableOosBaseline();if(!baseline)return null;const databaseOosCount=state.records.filter(record=>!record.offer.in_stock).length,durableReviewTransitions=durableAutomationReviewStockTransitions(state),durableReviewOfferIds=durableReviewTransitions.map(row=>row.offer_id),durableReviewStockDelta=durableReviewTransitions.reduce((sum,row)=>sum+row.oos_delta,0);let reviewStockDelta=appliedAutomationReviewStockDelta(state,idempotencyTransition);if(idempotencyTransition){const verified=verifyAutomationReviewIdempotencyTransition(idempotencyTransition);if(durableReviewOfferIds.includes(verified.offer_id))reviewStockDelta=0}if(databaseOosCount>baseline.count){const reviewed=loadOwnerApprovedSixAbsentManifest(),byOffer=new Map(state.records.map(record=>[String(record.offer.id),record])),applied=reviewed.manifest.approved_offer_ids.filter(id=>byOffer.get(id)?.offer.in_stock===false).length,expectedOosCount=baseline.count+applied+durableReviewStockDelta+reviewStockDelta;if(databaseOosCount!==expectedOosCount)throw new RefreshError("STABLE_OOS_BASELINE_EXCEEDED",`Fit House current OOS count ${databaseOosCount} exceeds approved stable baseline ${baseline.count}`,"STATE_GUARD",{current_oos_count:databaseOosCount,approved_stable_oos_count:baseline.count,expected_oos_count:expectedOosCount,durable_review_stock_transitions:durableReviewTransitions,applied_review_stock_delta:reviewStockDelta,authority:baseline.authority,reviewed_manifest_sha256:baseline.reviewed_manifest_sha256})}const result={guard:"FIT_HOUSE_APPROVED_STABLE_OOS_BASELINE",result:"PASS",current_oos_count:databaseOosCount,maximum_approved_oos_count:baseline.count+6+durableReviewStockDelta+reviewStockDelta,durable_automation_review_stock_transitions:durableReviewTransitions,durable_automation_review_stock_delta:durableReviewStockDelta,applied_automation_review_stock_delta:reviewStockDelta,authority:baseline.authority,reviewed_manifest_sha256:baseline.reviewed_manifest_sha256};if(diagnostic)diagnostic.guard_results.push(result);return result}
-function reviewedShopifyFormulationEvidence(manifest) {
+function reviewedShopifyFormulationEvidence(manifest, scopeSegment = null, records = []) {
   const entries = manifest.source_formulation_evidence;
   if (entries === undefined) return new Map();
   invariant(config.source_platform === "SHOPIFY" && Array.isArray(entries) && entries.length > 0,
     "Reviewed formulation evidence requires a Shopify manifest");
-  const allowed = new Map(manifest.rows.map(row => [String(row.external_variant_id), String(row.external_product_id)]));
+  const allowed = new Map(manifest.rows.map(row => [String(row.external_variant_id), row]));
+  const segment = scopeSegment && manifest.scope_segments?.[scopeSegment];
+  if (scopeSegment) invariant(Array.isArray(segment) && segment.length > 0, "Unknown reviewed formulation scope segment");
+  // A full-state run still checks the non-executing rows it classifies.
+  const relevantOffers = segment && new Set([...segment.map(String), ...records.map(record => String(record.offer.id))]);
   const reviewed = new Map();
   for (const row of entries) {
+    const binding = row && allowed.get(row.external_variant_id);
     invariant(row && Object.keys(row).sort().join(",") === "external_product_id,external_variant_id,source_evidence_sha256" &&
       typeof row.external_variant_id === "string" && typeof row.external_product_id === "string" &&
-      allowed.get(row.external_variant_id) === row.external_product_id &&
+      binding && String(binding.external_product_id) === row.external_product_id &&
+      /^[1-9]\d*$/.test(String(binding.offer_id)) && /^[1-9]\d*$/.test(String(binding.mapping_id)) &&
       /^[0-9a-f]{64}$/.test(row.source_evidence_sha256) && !reviewed.has(row.external_variant_id),
     "Reviewed formulation evidence differs from approved native identities");
-    reviewed.set(row.external_variant_id, row);
+    reviewed.set(row.external_variant_id, { ...row, offer_id: String(binding.offer_id), mapping_id: String(binding.mapping_id) });
+  }
+  if (relevantOffers) {
+    for (const [variantId, row] of reviewed) {
+      if (!relevantOffers.has(row.offer_id)) reviewed.delete(variantId);
+    }
   }
   return reviewed;
 }
@@ -209,7 +220,8 @@ function bindReviewedShopifyFormulation(snapshot, sourceVariants, records, revie
     const record = recordsByVariant.get(variantId);
     invariant(product && record && String(product.id) === proof.external_product_id &&
       String(source.external_product_id) === proof.external_product_id &&
-      String(record.mapping.external_product_id) === proof.external_product_id,
+      String(record.mapping.external_product_id) === proof.external_product_id &&
+      String(record.offer.id) === proof.offer_id && String(record.mapping.id) === proof.mapping_id,
     "Reviewed formulation parent or variant identity changed");
     const description = product.body_html;
     invariant(typeof description === "string" && description.trim() &&
@@ -868,7 +880,7 @@ function applyOwnerApprovedMissingVariantGuardBaseline(guard,authorization){
 
 async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe=false,scopeSegment=null,reviewQueueSelection=null,idempotencyTransition=null){
   const approvedManifest = loadApprovedManifest().manifest;
-  const reviewedFormulations = reviewedShopifyFormulationEvidence(approvedManifest);
+  const reviewedFormulations = reviewedShopifyFormulationEvidence(approvedManifest, scopeSegment, state.records);
   assertCataloguePolicyAllowsRecords(state.records.filter(record => !reviewedFormulations.has(String(record.mapping.external_variant_id))));
   const spec=TARGETS[target];let capturedAt=freshCapturedAt();
   const stableOosGuard=applyApprovedStableOosBaselineGuard({...state,records:[...state.records,...(state.historical_records||[])]},diagnostic,idempotencyTransition);
