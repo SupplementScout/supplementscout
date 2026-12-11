@@ -92,8 +92,24 @@ test("public rendering preserves complete HTML, metadata, client props and reads
       if (route === "pre-workout") {
         const approvedIncomingLink = '<p class="mt-3 leading-7 text-zinc-700">Choosing within the ABE range? Compare <a class="font-semibold underline" href="/guides/abe-vs-abe-pump">ABE vs ABE Pump</a> for the exact packs, reviewed caffeine facts and delivered purchase costs.</p>';
         assert.equal(actual.html.split(approvedIncomingLink).length - 1, 1, "exactly one approved editorial addition");
-        assert.equal(expected.html.includes(approvedIncomingLink), false);
-        actual.html = actual.html.replace(approvedIncomingLink, "");
+        assert.deepEqual(actual.metadata, expected.metadata);
+        assert.deepEqual(actual.boundaryProps.map(({ component }) => component), expected.boundaryProps.map(({ component }) => component));
+        assert.match(actual.html, /\/product\/[^"\s]+\?variant=\d+/);
+        const mappingReads = after.calls.filter(call => call.select[0].includes("retailer_products!retailer_products_product_id_fkey"));
+        assert.equal(mappingReads.length, read === "initial" ? 1 : 0, "one bounded mapping read on cache miss");
+        if (read === "initial") {
+          const ids = mappingReads[0].conditions.find(([, key]) => key === "retailer_products.id")[2];
+          assert.deepEqual(ids, data.offers.map(offer => String(offer.retailer_product_id)));
+        }
+        const catalogueReads = after.calls.filter(call => !mappingReads.includes(call));
+        if (read === "initial") {
+          assert.ok(catalogueReads[0].bytes - before.calls[0].bytes <= data.offers.length * 35,
+            "only the exact variant identifier is added to each offer");
+        }
+        assert.deepEqual(catalogueReads.map(({ bytes, ...call }) => ({
+          ...call, select: [call.select[0].replace(/\n\s*product_variant_id,/, ""), ...call.select.slice(1)],
+        })), before.calls.map(({ bytes, ...call }) => call));
+        continue;
       }
       const oldMappings = before.calls.filter(call => call.table === "retailer_products" && !call.select[0].includes("external_options"));
       const newMappings = after.calls.filter(call => call.select[0].includes("retailer_products!retailer_products_product_id_fkey"));

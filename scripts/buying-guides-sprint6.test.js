@@ -81,9 +81,26 @@ test("delivery reversals use current exact examples and disappear when prices no
 test("serving costs require existing approved own-variant nutrition rather than parent or scoop evidence",()=>{
   const target=model.PRE_WORKOUT_BUDGET_TARGETS[0];
   assert.equal(model.preWorkoutBudgetExamples([product(target)],now)[0].costPerServing,null);
-  const p=product(target,{nutrition:true}),e=model.preWorkoutBudgetExamples([p],now)[0];assert.equal(e.verifiedServings,28);assert.equal(e.costPerServing,24.99/28);
-  const edits=[v=>delete v.nutrition_override.source_url,v=>v.nutrition_override.source_type="retailer_title",v=>v.nutrition_override.evidence="short",v=>v.nutrition_override.nutrition_verified=false,v=>v.nutrition_override.serving_count_verified=99,v=>v.nutrition_override.protein_per_serving_g=null];
-  for(const edit of edits){const row=structuredClone(p);edit(variant(row));assert.equal(model.preWorkoutBudgetExamples([row],now)[0].costPerServing,null);}
+  const p=product(target), override={serving_count_verified:45,serving_size_g:8.7};
+  variant(p).nutrition_override=override;
+  const {resolveAppliedPreWorkoutFacts}=load("app/lib/reviewedPreWorkoutFacts.ts");
+  const approval={status:"approved",product_id:target.id,product_variant_id:target.variantId,information_state:null,
+    source_url:"https://manufacturer.example/label",source_file_sha256:"a".repeat(64),source_archive_uri:"supabase-storage://nutrition-sources/label.json"};
+  const count={...approval,proposed_field:"serving_count_verified",proposed_unit:"count",proposed_value:45,approved_value:45};
+  const size={...approval,proposed_field:"serving_size_g",proposed_unit:"g",proposed_value:8.7,approved_value:8.7};
+  const proof=(rows,applied=override)=>({[target.variantId]:resolveAppliedPreWorkoutFacts(target.id,target.variantId,applied,rows)});
+  const examples=model.preWorkoutBudgetExamples([p],now,proof([count,size]));
+  assert.equal(examples[0].verifiedServings,45);
+  assert.equal(examples[0].costPerServing,24.99/45);
+  assert.match(renderToStaticMarkup(React.createElement(load(preFile).PreWorkoutBudgetGuideContent,
+    {now,result:{rows:[p],error:false,appliedFacts:proof([count,size])}})),/Delivered cost per serving/);
+  for(const invalid of [
+    proof([{...count,status:"pending"},size]),proof([count,size],{serving_size_g:8.7}),
+    proof([count,{...size,source_file_sha256:"b".repeat(64)}]),proof([{...count,product_variant_id:"other"},size]),
+    proof([count,{...size,approved_value:10}]),proof([count,{...count,proposed_value:44,approved_value:44},size]),
+  ])assert.equal(model.preWorkoutBudgetExamples([p],now,invalid)[0].costPerServing,null);
+  const mass=product(model.MASS_GAINER_BUDGET_TARGETS[0],{nutrition:true});
+  assert.equal(model.massGainerBudgetExamples([mass],now)[0].verifiedServings,28);
   const facts=product(target);variant(facts).nutrition_override={serving_size_g:8.7,caffeine:{information_state:"present_with_amount",amount_per_serving_mg:300,serving_basis_text:"30 servings"}};
   assert.equal(model.preWorkoutBudgetExamples([facts],now)[0].verifiedServings,null);const body=html(groups[0],[facts]);assert.doesNotMatch(body,/300 mg|<dt>Verified servings<\/dt>/);assert.match(body,/unknown amount is not confirmed absence/);
 });
@@ -109,12 +126,17 @@ test("metadata is database-free, approved/indexable, self-canonical and paramete
     const schema=JSON.parse(html(g,[]).match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);assert.deepEqual(schema['@graph'].map(n=>n['@type']),['WebPage','BreadcrumbList']);assert.equal(schema['@graph'][0].url,'https://www.supplementscout.co.uk'+g.route);}
 });
 test("source errors abort rather than rendering or caching a successful empty guide",async()=>{
-  for(const g of groups){const page=load(g.file,{'../../lib/buyingGuideData':{getBuyingGuideProducts:async()=>({rows:[],error:true})}});await assert.rejects(page.default(),/temporarily unavailable/);
-    const valid=load(g.file,{'../../lib/buyingGuideData':{getBuyingGuideProducts:async()=>({rows:[],error:false})}});assert.ok(await valid.default());}
+  for(const g of groups){
+    const api=g.file===preFile?"getPreWorkoutBudgetGuideData":"getBuyingGuideProducts";
+    const page=load(g.file,{'../../lib/buyingGuideData':{[api]:async()=>({rows:[],error:true})}});await assert.rejects(page.default(),/temporarily unavailable/);
+    const valid=load(g.file,{'../../lib/buyingGuideData':{[api]:async()=>({rows:[],error:false})}});assert.ok(await valid.default());}
 });
 test("each route makes one bounded shared loader call with its own cache version",async()=>{
   const keys=[],calls=[];
-  for(const g of groups){const page=load(g.file,{'../../lib/lifecycleDataCache':{createLifecycleDataLoader:(route,key,read)=>{keys.push({route,key});return read;}},'../../lib/buyingGuideData':{getBuyingGuideProducts:async slugs=>{calls.push(slugs);return{rows:[],error:false};}}});await page.default();assert.deepEqual(calls.at(-1),g.targets.map(t=>t.slug));}
+  for(const g of groups){const page=load(g.file,{'../../lib/lifecycleDataCache':{createLifecycleDataLoader:(route,key,read)=>{keys.push({route,key});return read;}},'../../lib/buyingGuideData':{
+    getBuyingGuideProducts:async slugs=>{calls.push(slugs);return{rows:[],error:false};},
+    getPreWorkoutBudgetGuideData:async()=>{calls.push("exact serving evidence");return{rows:[],error:false,appliedFacts:{}};},
+  }});await page.default();assert.deepEqual(calls.at(-1),g.file===preFile?"exact serving evidence":g.targets.map(t=>t.slug));}
   assert.equal(calls.length,2);assert.equal(new Set(keys.map(k=>k.key)).size,2);assert.deepEqual(keys.map(k=>k.route),groups.map(g=>g.route));
 });
 test("only the two approved sitemap candidates are indexable and all eight prior guides stay live",()=>{

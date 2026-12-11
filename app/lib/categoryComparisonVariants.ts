@@ -2,14 +2,14 @@ import "server-only";
 
 import { supabaseAdmin } from "./supabaseAdmin";
 import type {
+  ComparisonNutritionVariant,
   RawCategoryComparisonProduct,
   RawComparisonOffer,
 } from "./categoryComparison";
-import type { VariantNutritionMetrics } from "./nutritionMetrics";
 
 type RetailerProductVariantRow = {
   id: number | string;
-  product_variant: VariantNutritionMetrics | VariantNutritionMetrics[];
+  product_variant: ComparisonNutritionVariant | ComparisonNutritionVariant[];
 };
 
 type ProductVariantRows = {
@@ -83,10 +83,13 @@ export async function resolveCategoryComparisonVariants<
         ? null
         : variantByRetailerProductId.get(String(offer.retailer_product_id)) ||
           null;
+      const resolved = variant && (
+        offer.product_variant_id === undefined || String(offer.product_variant_id) === String(variant.id)
+      ) ? variant : null;
       return {
         ...offer,
-        product_variant: variant,
-        variant_resolution: variant ? "resolved" : "unresolved",
+        product_variant: resolved,
+        variant_resolution: resolved ? "resolved" : "unresolved",
       };
     }),
   }));

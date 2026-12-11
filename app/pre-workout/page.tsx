@@ -34,7 +34,7 @@ const description =
   "Compare current Pre Workout prices from UK supplement retailers, with recently checked offers, known delivery costs, retailer coverage and verified value metrics.";
 const getCachedPreWorkoutComparison = createLifecycleDataLoader(
   pagePath,
-  "pre-workout-comparison-v1",
+  "pre-workout-comparison-v2",
   getPreWorkoutComparison
 );
 
@@ -75,15 +75,18 @@ function formatCheckedAt(value: string | null) {
 }
 
 function productFacts(row: PreWorkoutComparisonRow) {
+  const variant = row.productUrl.includes("?variant=") ? row.bestOffer?.nutritionVariant : null;
+  const servingsFromProduct = row.productLevelFields?.includes("serving_count_verified");
   return [
-    row.netWeightG
+    variant?.flavour_label,
+    variant && row.netWeightG
       ? `${row.netWeightG.toLocaleString("en-GB")} g`
       : null,
     row.unitCount && row.unitType
       ? `${row.unitCount.toLocaleString("en-GB")} ${row.unitType}`
       : null,
     row.verifiedServingCount
-      ? `${row.verifiedServingCount.toLocaleString("en-GB")} verified servings`
+      ? `${row.verifiedServingCount.toLocaleString("en-GB")} ${servingsFromProduct ? "servings (product-level)" : "verified servings"}`
       : null,
   ].filter((value): value is string => Boolean(value));
 }

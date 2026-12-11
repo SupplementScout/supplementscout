@@ -50,6 +50,7 @@ export type RawComparisonRetailer = {
 export type RawComparisonOffer = {
   id: number | string;
   retailer_product_id: number | string | null;
+  product_variant_id?: number | string | null;
   price: number | string | null;
   shipping_cost: number | string | null;
   in_stock: boolean | null;

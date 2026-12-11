@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BuyingGuide } from "../../components/BuyingGuide";
 import BudgetGuideExample from "../../components/BudgetGuideExample";
-import { getBuyingGuideProducts } from "../../lib/buyingGuideData";
+import { getPreWorkoutBudgetGuideData } from "../../lib/buyingGuideData";
 import { guideStructuredData, type GuideProductsResult } from "../../lib/buyingGuides";
 import { PRE_WORKOUT_BUDGET_PATH, PRE_WORKOUT_BUDGET_TARGETS, preWorkoutBudgetExamples, deliveryOrderChange } from "../../lib/budgetPurchaseGuides";
 import { assertLifecycleDataAvailable, getLifecycleRobots, type RouteSearchParams } from "../../lib/indexabilityLifecycle";
 import { createLifecycleDataLoader } from "../../lib/lifecycleDataCache";
 import { formatCurrency } from "../../lib/pricing";
+import type { AppliedPreWorkoutFacts } from "../../lib/reviewedPreWorkoutFacts";
 
 const title = "Pre-Workout Under £30 UK: Compare Prices Including Delivery";
 const heading = "Which pre-workouts cost £30 or less including delivery?";
 const description = "Check selected UK pre-workouts against a £30 delivered budget: exact flavours, packs, stock, shipping and check dates, with serving costs only when verified.";
-const getCachedExamples = createLifecycleDataLoader(PRE_WORKOUT_BUDGET_PATH, "pre-workout-budget-examples-v1",
-  () => getBuyingGuideProducts(PRE_WORKOUT_BUDGET_TARGETS.map(t => t.slug)));
+const getCachedExamples = createLifecycleDataLoader(PRE_WORKOUT_BUDGET_PATH, "pre-workout-budget-examples-v2",
+  getPreWorkoutBudgetGuideData);
 export const dynamic = "force-dynamic";
 export const revalidate = 3600;
 type Props = { searchParams?: Promise<RouteSearchParams> };
@@ -22,8 +23,10 @@ export async function generateMetadata({ searchParams }: Props = {}): Promise<Me
   return { title, description, alternates: { canonical: PRE_WORKOUT_BUDGET_PATH }, robots: getLifecycleRobots(PRE_WORKOUT_BUDGET_PATH, params),
     openGraph: { title, description, url: PRE_WORKOUT_BUDGET_PATH, type: "website" }, twitter: { card: "summary", title, description } };
 }
-export function PreWorkoutBudgetGuideContent({ result, now }: { result: GuideProductsResult; now?: Date }) {
-  const examples = preWorkoutBudgetExamples(result.rows, now), cheapest = examples[0], reversal = deliveryOrderChange(examples);
+export function PreWorkoutBudgetGuideContent({ result, now }: {
+  result: GuideProductsResult & { appliedFacts?: Record<string, AppliedPreWorkoutFacts> }; now?: Date;
+}) {
+  const examples = preWorkoutBudgetExamples(result.rows, now, result.appliedFacts), cheapest = examples[0], reversal = deliveryOrderChange(examples);
   const empty = result.rows.length === 0 || examples.length === 0;
   return <BuyingGuide title={heading} breadcrumb="Pre-workout under £30" structuredData={guideStructuredData(PRE_WORKOUT_BUDGET_PATH, heading, description)}>
     <p className="text-lg leading-8 text-zinc-800"><strong>A pre-workout fits a £30 budget only when its product price and known delivery charge total £30 or less.</strong> {cheapest ? <>The lowest current cash total in this checked selection is <Link href={cheapest.productUrl} className="font-semibold underline">{cheapest.label}, {cheapest.variantLabel}</Link> at {formatCurrency(cheapest.offer.deliveredPrice!.totalPrice)} delivered.</> : "None of the selected exact packs currently qualifies; use the checks below without relying on an old price."}</p>

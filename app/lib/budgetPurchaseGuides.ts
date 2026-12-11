@@ -1,8 +1,9 @@
-import { selectGuideExample } from "./buyingGuides";
+import { selectGuideExample, type GuideExample } from "./buyingGuides";
 import type { RawCategoryComparisonProduct } from "./categoryComparison";
 import { isPreWorkoutProduct } from "./preWorkoutComparison";
 import { isMassGainerProduct } from "./massGainerComparison";
 import { getVerifiedPricePerServing } from "./pricing";
+import type { AppliedPreWorkoutFacts } from "./reviewedPreWorkoutFacts";
 
 export const PRE_WORKOUT_BUDGET_PATH = "/guides/pre-workout-under-30";
 export const MASS_GAINER_BUDGET_PATH = "/guides/mass-gainer-under-40";
@@ -30,25 +31,34 @@ export const MASS_GAINER_BUDGET_TARGETS = [
 
 type Target = typeof PRE_WORKOUT_BUDGET_TARGETS[number] | typeof MASS_GAINER_BUDGET_TARGETS[number];
 function budgetExamples(products: RawCategoryComparisonProduct[], targets: readonly Target[], budgetPence: number,
-  inScope: (product: RawCategoryComparisonProduct) => boolean, now: Date) {
+  inScope: (product: RawCategoryComparisonProduct) => boolean, now: Date,
+  servingCount = (example: GuideExample) => example.nutritionApproved && example.totalProteinG !== null
+    ? example.row.verifiedServingCount : null) {
   return targets.map(target => {
     const product = products.find(p => String(p.id) === target.id && p.slug === target.slug);
     if (!product || product.name !== target.expectedName || product.brand !== target.brand || !inScope(product)) return null;
     const example = selectGuideExample(products, target, now), offer = example?.row.bestOffer;
     if (!example || example.variant.product_format !== "powder" || !offer?.deliveredPrice ||
       Math.round(offer.deliveredPrice.totalPrice * 100) > budgetPence) return null;
-    // Reuse the strict own-variant reviewed nutrition/pack gate. Never infer a
-    // serving count from a name, scoop text, parent record or weight division.
-    const costPerServing = example.nutritionApproved && example.totalProteinG !== null
-      ? getVerifiedPricePerServing(offer.deliveredPrice, example.row.verifiedServingCount) : null;
+    const verifiedServings = servingCount(example);
+    const costPerServing = getVerifiedPricePerServing(offer.deliveredPrice, verifiedServings);
     return { ...example, offer, label: target.label,
-      verifiedServings: costPerServing !== null ? example.row.verifiedServingCount : null, costPerServing };
+      verifiedServings: costPerServing !== null ? verifiedServings : null, costPerServing };
   }).filter(example => example !== null)
     .sort((a, b) => Math.round(a.offer.deliveredPrice!.totalPrice * 100) - Math.round(b.offer.deliveredPrice!.totalPrice * 100));
 }
 export type BudgetPurchaseExample = ReturnType<typeof budgetExamples>[number];
-export function preWorkoutBudgetExamples(products: RawCategoryComparisonProduct[], now = new Date()) {
-  return budgetExamples(products, PRE_WORKOUT_BUDGET_TARGETS, PRE_WORKOUT_BUDGET_PENCE, isPreWorkoutProduct, now);
+export function preWorkoutBudgetExamples(products: RawCategoryComparisonProduct[], now = new Date(),
+  appliedFacts: Record<string, AppliedPreWorkoutFacts> = {}) {
+  return budgetExamples(products, PRE_WORKOUT_BUDGET_TARGETS, PRE_WORKOUT_BUDGET_PENCE, isPreWorkoutProduct, now, (example) => {
+    const proof = appliedFacts[String(example.variant.id)];
+    const { verifiedServingCount, servingSizeG } = example.row;
+    const grams = Number(example.variant.size_value);
+    return proof?.productId === example.row.id && proof.productVariantId === String(example.variant.id) &&
+      verifiedServingCount !== null && proof.verifiedServingCount === verifiedServingCount &&
+      servingSizeG !== null && verifiedServingCount * servingSizeG <= grams + Math.max(1, grams * 0.01)
+      ? verifiedServingCount : null;
+  });
 }
 export function massGainerBudgetExamples(products: RawCategoryComparisonProduct[], now = new Date()) {
   return budgetExamples(products, MASS_GAINER_BUDGET_TARGETS, MASS_GAINER_BUDGET_PENCE, isMassGainerProduct, now);

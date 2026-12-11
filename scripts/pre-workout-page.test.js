@@ -119,6 +119,9 @@ function loadPreWorkoutComparison(mockSupabase = {}) {
   return compileModule(preWorkoutComparisonPath, {
     mocks: {
       "./categoryComparison": categoryComparison,
+      "./categoryComparisonVariants": { resolveCategoryComparisonVariants: async (products) => products },
+      "./nutritionMetrics": compileModule(path.join(process.cwd(), "app/lib/nutritionMetrics.ts")),
+      "./productPresentation": compileModule(path.join(process.cwd(), "app/lib/productPresentation.ts")),
       "./supabase": { supabase: mockSupabase },
     },
   });
@@ -247,14 +250,37 @@ test("normalization keeps fresh mapped offers and ranks known delivery", () => {
 
 test("verified Pre Workout value metrics do not invent protein values", () => {
   const { normalizePreWorkoutComparison } = loadPreWorkoutComparison();
-  const result = normalizePreWorkoutComparison([rawProduct()], {
-    now: FIXTURE_NOW,
-  });
+  const variant = { id: 101, product_id: 1, is_active: true, flavour_label: "Orange",
+    size_value: 300, size_unit: "g", pack_count: 1, product_format: "powder" };
+  const exact = rawOffer({ variant_resolution: "resolved", product_variant: variant });
+  const product = rawProduct({ offers: [exact, rawOffer({
+    id: 12, price: 28, shipping_cost: 0, variant_resolution: "resolved",
+    product_variant: { ...variant, id: 102, flavour_label: "Lemon",
+      nutrition_override: { serving_count_verified: 45, serving_size_g: 6.7 } },
+  })] });
+  const result = normalizePreWorkoutComparison([product], { now: FIXTURE_NOW });
   const row = result.rows[0];
-
-  assert.ok(Math.abs(row.pricePerKg - 28.99 / 0.3) < 1e-10);
-  assert.ok(Math.abs(row.pricePerServing - 28.99 / 30) < 1e-10);
+  assert.equal(row.bestOffer.id, "12");
+  assert.equal(row.bestOffer.nutritionVariant.flavour_label, "Lemon");
+  assert.equal(row.netWeightG, 300);
+  assert.equal(row.verifiedServingCount, 45);
+  assert.equal(row.pricePerServing, 28 / 45);
+  assert.equal(row.productUrl, "/product/example-pre-workout-300g?variant=102");
+  assert.ok(!row.productLevelFields?.includes("serving_count_verified"));
   assert.equal(row.costPer25gProtein, null);
+  const inherited = normalizePreWorkoutComparison([rawProduct({ offers: [exact] })], { now: FIXTURE_NOW }).rows[0];
+  assert.ok(inherited.productLevelFields?.includes("serving_count_verified"));
+  assert.equal(inherited.pricePerServing, 28.99 / 30);
+  const unbound = normalizePreWorkoutComparison([rawProduct()], { now: FIXTURE_NOW }).rows[0];
+  assert.equal(unbound.pricePerServing, null);
+  const noDelivery = normalizePreWorkoutComparison([rawProduct({ offers: [{ ...exact, shipping_cost: null }] })], { now: FIXTURE_NOW }).rows[0];
+  assert.equal(noDelivery.pricePerServing, null);
+  const otherPack = normalizePreWorkoutComparison([rawProduct({ offers: [{
+    ...exact, product_variant: { ...variant, id: 103, size_value: 450 },
+  }] })], { now: FIXTURE_NOW }).rows[0];
+  assert.equal(otherPack.productUrl, "/product/example-pre-workout-300g?variant=103");
+  assert.equal(otherPack.netWeightG, 450);
+  assert.equal(otherPack.pricePerServing, null);
 });
 
 test("the indexability gate fails closed when comparison coverage falls", () => {

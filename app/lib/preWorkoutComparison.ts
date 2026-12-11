@@ -8,6 +8,9 @@ import {
   type CategoryComparisonSummary,
   type RawCategoryComparisonProduct,
 } from "./categoryComparison";
+import { resolveCategoryComparisonVariants } from "./categoryComparisonVariants";
+import { getEffectiveNutritionMetrics } from "./nutritionMetrics";
+import { selectedVariantPack } from "./productPresentation";
 import { supabase } from "./supabase";
 
 const PRE_WORKOUT_QUERY_LIMIT = 1000;
@@ -39,10 +42,36 @@ export function normalizePreWorkoutComparison(
   products: RawPreWorkoutProduct[],
   options: { now?: Date } = {}
 ): Omit<PreWorkoutComparisonResult, "error"> {
-  return normalizeCategoryComparison(products, {
+  const result = normalizeCategoryComparison(products, {
     isProductInScope: isPreWorkoutProduct,
+    resolveNutritionMetrics: (product, variant) => getEffectiveNutritionMetrics(product, variant, true),
     now: options.now,
   });
+  return {
+    ...result,
+    rows: result.rows.map((row) => {
+      const variant = row.bestOffer?.variantResolution === "resolved"
+        ? row.bestOffer.nutritionVariant : null;
+      const pack = selectedVariantPack(variant);
+      if (!variant?.id || variant.is_active !== true || String(variant.product_id) !== row.id || !pack) {
+        return { ...row, verifiedServingCount: null, pricePerServing: null, pricePerKg: null };
+      }
+      const hasCompatibleServings =
+        (pack.totalWeightG === null || pack.totalWeightG === row.netWeightG) &&
+        (pack.totalVolumeMl === null || pack.totalVolumeMl === row.netVolumeMl) &&
+        (!/^servings?$/.test(pack.unit) || pack.size * pack.count === row.verifiedServingCount);
+      return {
+        ...row,
+        productUrl: `${row.productUrl}?variant=${variant.id}`,
+        netWeightG: pack.totalWeightG,
+        unitCount: null,
+        unitType: null,
+        verifiedServingCount: hasCompatibleServings ? row.verifiedServingCount : null,
+        pricePerServing: hasCompatibleServings ? row.pricePerServing : null,
+        pricePerKg: pack.totalWeightG === row.netWeightG ? row.pricePerKg : null,
+      };
+    }),
+  };
 }
 
 export function evaluatePreWorkoutIndexability(
@@ -83,6 +112,7 @@ async function loadPreWorkoutComparison(): Promise<PreWorkoutComparisonResult> {
         offers (
           id,
           retailer_product_id,
+          product_variant_id,
           price,
           shipping_cost,
           in_stock,
@@ -108,8 +138,9 @@ async function loadPreWorkoutComparison(): Promise<PreWorkoutComparisonResult> {
     return emptyCategoryComparisonResult();
   }
 
+  const products = await resolveCategoryComparisonVariants((data || []) as RawPreWorkoutProduct[]);
   return {
-    ...normalizePreWorkoutComparison((data || []) as RawPreWorkoutProduct[]),
+    ...normalizePreWorkoutComparison(products),
     error: false,
   };
 }
