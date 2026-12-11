@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const Module = require("node:module");
 const { createHash } = require("node:crypto");
+const { execFileSync } = require("node:child_process");
 const test = require("node:test");
 const ts = require("typescript");
 const React = require("react");
@@ -80,7 +81,7 @@ test("Sprint 06 pages render historical prices, exact variant links and accessib
       assert.match(html, /tabindex="0"/);
     } else {
       const guideHrefs = [...html.matchAll(/href="(\/guides\/[^"?]+)"/g)].map(match => match[1]);
-      assert.equal(guideHrefs.length, 19);
+      assert.equal(guideHrefs.length, 20);
       assert.deepEqual(guideHrefs.sort(), fs.readdirSync(path.join(root,"app/guides")).filter(s => fs.existsSync(path.join(root,"app/guides",s,"page.tsx"))).map(slug => `/guides/${slug}`).sort());
     }
   }
@@ -166,7 +167,7 @@ test("Sprint 07 verified release is indexable once in sitemap, with base canonic
   const emitted = await sitemap.default();
   const urls = emitted.map(entry => entry.url);
   assert.equal(urls.filter(url => url === "https://www.supplementscout.co.uk" + route).length, 1);
-  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 20);
+  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 21);
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(sitemapReads, 1, "only the existing empty product-sitemap read is needed");
 });
@@ -942,4 +943,51 @@ test("dated protein price study reconciles its public evidence and lifecycle", a
   assert.ok(markup.includes(download + "eligible-variants.csv"));
   assert.ok(markup.includes(download + "charts.html"));
   assert.doesNotMatch(fs.readFileSync(path.join(root, "app" + route + "/page.tsx"), "utf8"), /\bsupabase\b|\bfetch\(/);
+});
+
+
+test("pre-workout shopping study reconciles the public extracts, claims and lifecycle", async () => {
+  const slug = "uk-pre-workout-price-per-serving-study";
+  const route = "/guides/" + slug;
+  const disk = path.join(root, "public", "research", slug);
+  const read = name => JSON.parse(fs.readFileSync(path.join(disk, name), "utf8"));
+  const data = read("dataset.json");
+  const stats = read("statistics.json");
+  const snapshot = require(path.join(root, "app" + route, "snapshot.json"));
+  const { parse } = require("csv-parse/sync");
+  assert.equal(data.rows.length, 75);
+  assert.equal(data.offers.length, 95);
+  assert.equal(parse(fs.readFileSync(path.join(disk, "eligible-variants.csv"))).length, 76);
+  assert.equal(parse(fs.readFileSync(path.join(disk, "eligible-offers.csv"))).length, 96);
+  assert.deepEqual(snapshot.statistics, stats);
+  assert.equal(stats.sameVariantMedianGapPence, 532);
+  assert.equal(stats.cheapestSellerChanged, 4);
+  assert.equal(stats.flavourGroupsWithVariation, 2);
+  for (const example of snapshot.examples) {
+    const row = data.rows.find(value => value.variantId === example.variantId);
+    assert(example.href.endsWith("?variant=" + row.variantId));
+    assert.equal(example.costPerServing, row.selectedOffer.deliveredPence / (100 * row.servings));
+  }
+  execFileSync(process.execPath, [path.join(disk, "reproduce.mjs")], { stdio: "pipe" });
+  for (const line of fs.readFileSync(path.join(disk, "files.sha256"), "utf8").trim().split(/\r?\n/)) {
+    const [hash, name] = line.split("  ");
+    const bytes = fs.readFileSync(path.join(disk, name));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), hash);
+    assert.doesNotMatch(bytes.toString(), /supabase-storage:\/\/|reviewed_by|candidate_fingerprint|service_role|C:\\Projects/i);
+  }
+  const file = "app" + route + "/page.tsx";
+  const page = load(file);
+  const metadata = await page.generateMetadata();
+  assert.deepEqual(metadata.robots, { index: true, follow: true });
+  assert.equal(metadata.alternates.canonical, route);
+  assert.equal((await page.generateMetadata({ searchParams: Promise.resolve({ preview: "x" }) })).robots.index, false);
+  const markup = renderToStaticMarkup(React.createElement(page.default));
+  for (const value of ["£0.50", "£1.68", "£0.89", "£0.99", "£5.32", "20:11:06", "19:34:05"]) assert.ok(markup.includes(value), value);
+  assert.match(markup, /"@type":"Article"/);
+  assert.match(markup, /"@type":"Dataset"/);
+  assert.match(markup, /id="methodology"/);
+  assert.match(markup, /tabindex="0"/);
+  assert.ok(markup.includes("/research/" + slug + "/charts.html"));
+  assert.ok(markup.includes("/research/" + slug + "/eligible-variants.csv"));
+  assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /\bsupabase\b|\bfetch\(/);
 });

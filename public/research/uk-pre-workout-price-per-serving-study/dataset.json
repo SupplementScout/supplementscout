@@ -1,0 +1,2438 @@
+{
+  "snapshotAt": "2026-12-11T20:11:06.271Z",
+  "offerFreshnessHours": 24,
+  "rows": [
+    {
+      "variantId": 714,
+      "family": "Optimum Nutrition Gold Standard Pre-Workout",
+      "brand": "Optimum Nutrition",
+      "product": "Optimum Nutrition Gold Standard Pre-Workout 330g",
+      "flavour": "Blue Raspberry",
+      "packGrams": 330,
+      "servings": 30,
+      "servingGrams": 11,
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g?variant=714",
+      "servingDeclarationUrl": "https://www.optimumnutrition.com/en-gb/products/gold-standard-pre-workout-powder-eu?variant=52105829548299",
+      "selectedOffer": {
+        "variantId": 714,
+        "retailer": "discount-supplements",
+        "retailerGroup": "discount-supplements",
+        "itemPence": 2099,
+        "deliveryPence": 499,
+        "deliveredPence": 2598,
+        "checkedAt": "2026-12-10T23:36:59.672Z"
+      }
+    },
+    {
+      "variantId": 715,
+      "family": "Optimum Nutrition Gold Standard Pre-Workout",
+      "brand": "Optimum Nutrition",
+      "product": "Optimum Nutrition Gold Standard Pre-Workout 330g",
+      "flavour": "Fruit Punch",
+      "packGrams": 330,
+      "servings": 30,
+      "servingGrams": 11,
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g?variant=715",
+      "servingDeclarationUrl": "https://www.optimumnutrition.com/en-gb/products/gold-standard-pre-workout-powder-eu?variant=52105829548299",
+      "selectedOffer": {
+        "variantId": 715,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2157,
+        "deliveryPence": 399,
+        "deliveredPence": 2556,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 716,
+      "family": "Optimum Nutrition Gold Standard Pre-Workout",
+      "brand": "Optimum Nutrition",
+      "product": "Optimum Nutrition Gold Standard Pre-Workout 330g",
+      "flavour": "Green Apple",
+      "packGrams": 330,
+      "servings": 30,
+      "servingGrams": 11,
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g?variant=716",
+      "servingDeclarationUrl": "https://www.optimumnutrition.com/en-gb/products/gold-standard-pre-workout-powder-eu?variant=52105829548299",
+      "selectedOffer": {
+        "variantId": 716,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2157,
+        "deliveryPence": 399,
+        "deliveredPence": 2556,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 717,
+      "family": "Optimum Nutrition Gold Standard Pre-Workout",
+      "brand": "Optimum Nutrition",
+      "product": "Optimum Nutrition Gold Standard Pre-Workout 330g",
+      "flavour": "Watermelon",
+      "packGrams": 330,
+      "servings": 30,
+      "servingGrams": 11,
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g?variant=717",
+      "servingDeclarationUrl": "https://www.optimumnutrition.com/en-gb/products/gold-standard-pre-workout-powder-eu?variant=52105829548299",
+      "selectedOffer": {
+        "variantId": 717,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2157,
+        "deliveryPence": 399,
+        "deliveredPence": 2556,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 764,
+      "family": "Dorian Yates Blood & Guts",
+      "brand": "Dorian Yates",
+      "product": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "flavour": "Blueberry",
+      "packGrams": 380,
+      "servings": 20,
+      "servingGrams": 19,
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=764",
+      "servingDeclarationUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g",
+      "selectedOffer": {
+        "variantId": 764,
+        "retailer": "discount-supplements",
+        "retailerGroup": "discount-supplements",
+        "itemPence": 1999,
+        "deliveryPence": 499,
+        "deliveredPence": 2498,
+        "checkedAt": "2026-12-10T23:36:59.672Z"
+      }
+    },
+    {
+      "variantId": 765,
+      "family": "Dorian Yates Blood & Guts",
+      "brand": "Dorian Yates",
+      "product": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "flavour": "Bubblegum",
+      "packGrams": 380,
+      "servings": 20,
+      "servingGrams": 19,
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=765",
+      "servingDeclarationUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g",
+      "selectedOffer": {
+        "variantId": 765,
+        "retailer": "discount-supplements",
+        "retailerGroup": "discount-supplements",
+        "itemPence": 1999,
+        "deliveryPence": 499,
+        "deliveredPence": 2498,
+        "checkedAt": "2026-12-10T23:36:59.672Z"
+      }
+    },
+    {
+      "variantId": 766,
+      "family": "Dorian Yates Blood & Guts",
+      "brand": "Dorian Yates",
+      "product": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "flavour": "Cola",
+      "packGrams": 380,
+      "servings": 20,
+      "servingGrams": 19,
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=766",
+      "servingDeclarationUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g",
+      "selectedOffer": {
+        "variantId": 766,
+        "retailer": "discount-supplements",
+        "retailerGroup": "discount-supplements",
+        "itemPence": 1999,
+        "deliveryPence": 499,
+        "deliveredPence": 2498,
+        "checkedAt": "2026-12-10T23:36:59.672Z"
+      }
+    },
+    {
+      "variantId": 767,
+      "family": "Dorian Yates Blood & Guts",
+      "brand": "Dorian Yates",
+      "product": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "flavour": "Mango",
+      "packGrams": 380,
+      "servings": 20,
+      "servingGrams": 19,
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=767",
+      "servingDeclarationUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g",
+      "selectedOffer": {
+        "variantId": 767,
+        "retailer": "discount-supplements",
+        "retailerGroup": "discount-supplements",
+        "itemPence": 1999,
+        "deliveryPence": 499,
+        "deliveredPence": 2498,
+        "checkedAt": "2026-12-10T23:36:59.672Z"
+      }
+    },
+    {
+      "variantId": 768,
+      "family": "Dorian Yates Blood & Guts",
+      "brand": "Dorian Yates",
+      "product": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "flavour": "Mojito",
+      "packGrams": 380,
+      "servings": 20,
+      "servingGrams": 19,
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=768",
+      "servingDeclarationUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g",
+      "selectedOffer": {
+        "variantId": 768,
+        "retailer": "discount-supplements",
+        "retailerGroup": "discount-supplements",
+        "itemPence": 1999,
+        "deliveryPence": 499,
+        "deliveredPence": 2498,
+        "checkedAt": "2026-12-10T23:36:59.672Z"
+      }
+    },
+    {
+      "variantId": 769,
+      "family": "Dorian Yates Blood & Guts",
+      "brand": "Dorian Yates",
+      "product": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "flavour": "Strawberry",
+      "packGrams": 380,
+      "servings": 20,
+      "servingGrams": 19,
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=769",
+      "servingDeclarationUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g",
+      "selectedOffer": {
+        "variantId": 769,
+        "retailer": "discount-supplements",
+        "retailerGroup": "discount-supplements",
+        "itemPence": 1999,
+        "deliveryPence": 499,
+        "deliveredPence": 2498,
+        "checkedAt": "2026-12-10T23:36:59.672Z"
+      }
+    },
+    {
+      "variantId": 770,
+      "family": "Dorian Yates Blood & Guts",
+      "brand": "Dorian Yates",
+      "product": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "flavour": "Watermelon",
+      "packGrams": 380,
+      "servings": 20,
+      "servingGrams": 19,
+      "productUrl": "https://www.supplementscout.co.uk/product/dorian-yates-blood--guts-pre-workout-380g?variant=770",
+      "servingDeclarationUrl": "https://www.discount-supplements.co.uk/products/dy-nutrition-blood-guts-pre-workout-380g",
+      "selectedOffer": {
+        "variantId": 770,
+        "retailer": "discount-supplements",
+        "retailerGroup": "discount-supplements",
+        "itemPence": 1999,
+        "deliveryPence": 499,
+        "deliveredPence": 2498,
+        "checkedAt": "2026-12-10T23:36:59.672Z"
+      }
+    },
+    {
+      "variantId": 815,
+      "family": "Applied Nutrition Pump 3G Zero-Stim",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition Pump 3G Zero Stim 375g",
+      "flavour": "Fruit Burst",
+      "packGrams": 375,
+      "servings": 25,
+      "servingGrams": 15,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-pump-3g-zero-stim-375g?variant=815",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/pump-3g-zero-stimulant-375g",
+      "selectedOffer": {
+        "variantId": 815,
+        "retailer": "holland-barrett",
+        "retailerGroup": "holland-barrett",
+        "itemPence": 2000,
+        "deliveryPence": 349,
+        "deliveredPence": 2349,
+        "checkedAt": "2026-12-11T01:38:01.013Z"
+      }
+    },
+    {
+      "variantId": 816,
+      "family": "Applied Nutrition Pump 3G Zero-Stim",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition Pump 3G Zero Stim 375g",
+      "flavour": "Icy Blue Razz",
+      "packGrams": 375,
+      "servings": 25,
+      "servingGrams": 15,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-pump-3g-zero-stim-375g?variant=816",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/pump-3g-zero-stimulant-375g",
+      "selectedOffer": {
+        "variantId": 816,
+        "retailer": "holland-barrett",
+        "retailerGroup": "holland-barrett",
+        "itemPence": 2000,
+        "deliveryPence": 349,
+        "deliveredPence": 2349,
+        "checkedAt": "2026-12-11T01:38:01.013Z"
+      }
+    },
+    {
+      "variantId": 972,
+      "family": "Naughty Boy Energy",
+      "brand": "Naughty Boy",
+      "product": "Naughty Boy Energy Pre-Workout 30 servings",
+      "flavour": "Pineapple Crush",
+      "packGrams": 390,
+      "servings": 30,
+      "servingGrams": 13,
+      "productUrl": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings?variant=972",
+      "servingDeclarationUrl": "https://www.ambiactive.com/produktas/naughty-boy-energy-pre-workout-390-g/",
+      "selectedOffer": {
+        "variantId": 972,
+        "retailer": "fit-house",
+        "retailerGroup": "fit-house",
+        "itemPence": 2499,
+        "deliveryPence": 399,
+        "deliveredPence": 2898,
+        "checkedAt": "2026-12-11T18:44:31.914Z"
+      }
+    },
+    {
+      "variantId": 1004,
+      "family": "PEScience Prolific",
+      "brand": "PEScience",
+      "product": "PEScience Prolific 280g",
+      "flavour": "Mango Splash",
+      "packGrams": 280,
+      "servings": 20,
+      "servingGrams": 14,
+      "productUrl": "https://www.supplementscout.co.uk/product/pescience-prolific-280g?variant=1004",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/pes-prolific-280g/135428",
+      "selectedOffer": {
+        "variantId": 1004,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2957,
+        "deliveryPence": 399,
+        "deliveredPence": 3356,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1006,
+      "family": "Warrior Rage",
+      "brand": "Warrior",
+      "product": "Warrior Rage Unleash Hell Pre Workout 392g",
+      "flavour": "Blazin Berry",
+      "packGrams": 392,
+      "servings": 45,
+      "servingGrams": 8.7,
+      "productUrl": "https://www.supplementscout.co.uk/product/warrior-rage-unleash-hell-pre-workout-392g?variant=1006",
+      "servingDeclarationUrl": "https://teamwarrior.com/products/warrior-rage-pre-workout-powder",
+      "selectedOffer": {
+        "variantId": 1006,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 1861,
+        "deliveryPence": 399,
+        "deliveredPence": 2260,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1384,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Bubblegum Crush",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1384",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1384,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1385,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Candy Ice Blast",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1385",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1385,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1386,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Cherry Cola",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1386",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1386,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1387,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Cool Watermelon",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1387",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1387,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1388,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Energy Flavour",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1388",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1388,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1389,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Strwberry Mojito",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1389",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1389,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1390,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Sour Apple",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1390",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1390,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1391,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Sour Gummy Bear",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1391",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1391,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1392,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Slush Puppie",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1392",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1392,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1393,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Icy Blue Raz",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1393",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1393,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1394,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "ABE All Black Everything Pre-Workout 375g",
+      "flavour": "Fruit punch",
+      "packGrams": 375,
+      "servings": 30,
+      "servingGrams": 12.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/abe-all-black-everything-pre-workout-375g?variant=1394",
+      "servingDeclarationUrl": "https://appliednutrition.uk/products/abe-all-black-everything-375g",
+      "selectedOffer": {
+        "variantId": 1394,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2285,
+        "deliveryPence": 249,
+        "deliveredPence": 2534,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 1581,
+      "family": "PEScience Prolific",
+      "brand": "PEScience",
+      "product": "PEScience Prolific 280g",
+      "flavour": "Melon Berry Twist",
+      "packGrams": 280,
+      "servings": 20,
+      "servingGrams": 14,
+      "productUrl": "https://www.supplementscout.co.uk/product/pescience-prolific-280g?variant=1581",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/pes-prolific-280g/135428",
+      "selectedOffer": {
+        "variantId": 1581,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2957,
+        "deliveryPence": 399,
+        "deliveredPence": 3356,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1582,
+      "family": "PEScience Prolific",
+      "brand": "PEScience",
+      "product": "PEScience Prolific 280g",
+      "flavour": "Guava Pineapple Punch",
+      "packGrams": 280,
+      "servings": 20,
+      "servingGrams": 14,
+      "productUrl": "https://www.supplementscout.co.uk/product/pescience-prolific-280g?variant=1582",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/pes-prolific-280g/135428",
+      "selectedOffer": {
+        "variantId": 1582,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2957,
+        "deliveryPence": 399,
+        "deliveredPence": 3356,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1583,
+      "family": "PEScience Prolific",
+      "brand": "PEScience",
+      "product": "PEScience Prolific 280g",
+      "flavour": "Raspberry Lemonade",
+      "packGrams": 280,
+      "servings": 20,
+      "servingGrams": 14,
+      "productUrl": "https://www.supplementscout.co.uk/product/pescience-prolific-280g?variant=1583",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/pes-prolific-280g/135428",
+      "selectedOffer": {
+        "variantId": 1583,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2957,
+        "deliveryPence": 399,
+        "deliveredPence": 3356,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1584,
+      "family": "PEScience Prolific",
+      "brand": "PEScience",
+      "product": "PEScience Prolific 280g",
+      "flavour": "Sour Green Apple",
+      "packGrams": 280,
+      "servings": 20,
+      "servingGrams": 14,
+      "productUrl": "https://www.supplementscout.co.uk/product/pescience-prolific-280g?variant=1584",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/pes-prolific-280g/135428",
+      "selectedOffer": {
+        "variantId": 1584,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2957,
+        "deliveryPence": 399,
+        "deliveredPence": 3356,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1585,
+      "family": "PEScience Prolific",
+      "brand": "PEScience",
+      "product": "PEScience Prolific 280g",
+      "flavour": "Sour Peach Candy",
+      "packGrams": 280,
+      "servings": 20,
+      "servingGrams": 14,
+      "productUrl": "https://www.supplementscout.co.uk/product/pescience-prolific-280g?variant=1585",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/pes-prolific-280g/135428",
+      "selectedOffer": {
+        "variantId": 1585,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2957,
+        "deliveryPence": 399,
+        "deliveredPence": 3356,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1586,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 195g",
+      "flavour": "Green Apple",
+      "packGrams": 195,
+      "servings": 30,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-195g?variant=1586",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/cellucor-c4-original-60-servings/158666/pink-lemonade",
+      "selectedOffer": {
+        "variantId": 1586,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2277,
+        "deliveryPence": 399,
+        "deliveredPence": 2676,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1587,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 195g",
+      "flavour": "Fruit Punch",
+      "packGrams": 195,
+      "servings": 30,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-195g?variant=1587",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/cellucor-c4-original-60-servings/158666/pink-lemonade",
+      "selectedOffer": {
+        "variantId": 1587,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2277,
+        "deliveryPence": 399,
+        "deliveredPence": 2676,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1588,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 195g",
+      "flavour": "Watermelon",
+      "packGrams": 195,
+      "servings": 30,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-195g?variant=1588",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/cellucor-c4-original-60-servings/158666/pink-lemonade",
+      "selectedOffer": {
+        "variantId": 1588,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2277,
+        "deliveryPence": 399,
+        "deliveredPence": 2676,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1589,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 195g",
+      "flavour": "Orange",
+      "packGrams": 195,
+      "servings": 30,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-195g?variant=1589",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/cellucor-c4-original-60-servings/158666/pink-lemonade",
+      "selectedOffer": {
+        "variantId": 1589,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2277,
+        "deliveryPence": 399,
+        "deliveredPence": 2676,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1590,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 195g",
+      "flavour": "Pink Lemonade",
+      "packGrams": 195,
+      "servings": 30,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-195g?variant=1590",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/cellucor-c4-original-60-servings/158666/pink-lemonade",
+      "selectedOffer": {
+        "variantId": 1590,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2277,
+        "deliveryPence": 399,
+        "deliveredPence": 2676,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1591,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 195g",
+      "flavour": "Strawberry Margarita",
+      "packGrams": 195,
+      "servings": 30,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-195g?variant=1591",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/cellucor-c4-original-60-servings/158666/pink-lemonade",
+      "selectedOffer": {
+        "variantId": 1591,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2277,
+        "deliveryPence": 399,
+        "deliveredPence": 2676,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1592,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 195g",
+      "flavour": "Cherry Limeade",
+      "packGrams": 195,
+      "servings": 30,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-195g?variant=1592",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/cellucor-c4-original-60-servings/158666/pink-lemonade",
+      "selectedOffer": {
+        "variantId": 1592,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2277,
+        "deliveryPence": 399,
+        "deliveredPence": 2676,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1593,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 195g",
+      "flavour": "Cosmic Rainbow",
+      "packGrams": 195,
+      "servings": 30,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-195g?variant=1593",
+      "servingDeclarationUrl": "https://www.dolphinfitness.co.uk/en/cellucor-c4-original-60-servings/158666/pink-lemonade",
+      "selectedOffer": {
+        "variantId": 1593,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2277,
+        "deliveryPence": 399,
+        "deliveredPence": 2676,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1601,
+      "family": "Warrior Rage",
+      "brand": "Warrior",
+      "product": "Warrior Rage Unleash Hell Pre Workout 392g",
+      "flavour": "Energy Burst",
+      "packGrams": 392,
+      "servings": 45,
+      "servingGrams": 8.7,
+      "productUrl": "https://www.supplementscout.co.uk/product/warrior-rage-unleash-hell-pre-workout-392g?variant=1601",
+      "servingDeclarationUrl": "https://teamwarrior.com/products/warrior-rage-pre-workout-powder",
+      "selectedOffer": {
+        "variantId": 1601,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 1861,
+        "deliveryPence": 399,
+        "deliveredPence": 2260,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1602,
+      "family": "Warrior Rage",
+      "brand": "Warrior",
+      "product": "Warrior Rage Unleash Hell Pre Workout 392g",
+      "flavour": "Krazy Cola",
+      "packGrams": 392,
+      "servings": 45,
+      "servingGrams": 8.7,
+      "productUrl": "https://www.supplementscout.co.uk/product/warrior-rage-unleash-hell-pre-workout-392g?variant=1602",
+      "servingDeclarationUrl": "https://teamwarrior.com/products/warrior-rage-pre-workout-powder",
+      "selectedOffer": {
+        "variantId": 1602,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 1861,
+        "deliveryPence": 399,
+        "deliveredPence": 2260,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1603,
+      "family": "Warrior Rage",
+      "brand": "Warrior",
+      "product": "Warrior Rage Unleash Hell Pre Workout 392g",
+      "flavour": "Savage Strawberry",
+      "packGrams": 392,
+      "servings": 45,
+      "servingGrams": 8.7,
+      "productUrl": "https://www.supplementscout.co.uk/product/warrior-rage-unleash-hell-pre-workout-392g?variant=1603",
+      "servingDeclarationUrl": "https://teamwarrior.com/products/warrior-rage-pre-workout-powder",
+      "selectedOffer": {
+        "variantId": 1603,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 1861,
+        "deliveryPence": 399,
+        "deliveredPence": 2260,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1604,
+      "family": "Warrior Rage",
+      "brand": "Warrior",
+      "product": "Warrior Rage Unleash Hell Pre Workout 392g",
+      "flavour": "Wicked Watermelon",
+      "packGrams": 392,
+      "servings": 45,
+      "servingGrams": 8.7,
+      "productUrl": "https://www.supplementscout.co.uk/product/warrior-rage-unleash-hell-pre-workout-392g?variant=1604",
+      "servingDeclarationUrl": "https://teamwarrior.com/products/warrior-rage-pre-workout-powder",
+      "selectedOffer": {
+        "variantId": 1604,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 1861,
+        "deliveryPence": 399,
+        "deliveredPence": 2260,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1605,
+      "family": "Warrior Rage",
+      "brand": "Warrior",
+      "product": "Warrior Rage Unleash Hell Pre Workout 392g",
+      "flavour": "Charged Cherry",
+      "packGrams": 392,
+      "servings": 45,
+      "servingGrams": 8.7,
+      "productUrl": "https://www.supplementscout.co.uk/product/warrior-rage-unleash-hell-pre-workout-392g?variant=1605",
+      "servingDeclarationUrl": "https://teamwarrior.com/products/warrior-rage-pre-workout-powder",
+      "selectedOffer": {
+        "variantId": 1605,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 1861,
+        "deliveryPence": 399,
+        "deliveredPence": 2260,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1606,
+      "family": "Warrior Rage",
+      "brand": "Warrior",
+      "product": "Warrior Rage Unleash Hell Pre Workout 392g",
+      "flavour": "Blazin Blue Berry",
+      "packGrams": 392,
+      "servings": 45,
+      "servingGrams": 8.7,
+      "productUrl": "https://www.supplementscout.co.uk/product/warrior-rage-unleash-hell-pre-workout-392g?variant=1606",
+      "servingDeclarationUrl": "https://teamwarrior.com/products/warrior-rage-pre-workout-powder",
+      "selectedOffer": {
+        "variantId": 1606,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 1861,
+        "deliveryPence": 399,
+        "deliveredPence": 2260,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1610,
+      "family": "Rich Piana Full As F*ck",
+      "brand": "5% Nutrition",
+      "product": "5 Nutrition Rich Piana  Full As F*ck 387g",
+      "flavour": "Southern Sweet Tea",
+      "packGrams": 387,
+      "servings": 30,
+      "servingGrams": 12.9,
+      "productUrl": "https://www.supplementscout.co.uk/product/5-nutrition-rich-piana--full-as-fck-387g?variant=1610",
+      "servingDeclarationUrl": "https://www.bodyandfit.com/en-row/products/full-as-f-ck",
+      "selectedOffer": {
+        "variantId": 1610,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 3570,
+        "deliveryPence": 399,
+        "deliveredPence": 3969,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1611,
+      "family": "Rich Piana Full As F*ck",
+      "brand": "5% Nutrition",
+      "product": "5 Nutrition Rich Piana  Full As F*ck 387g",
+      "flavour": "Wild Berry",
+      "packGrams": 387,
+      "servings": 30,
+      "servingGrams": 12.9,
+      "productUrl": "https://www.supplementscout.co.uk/product/5-nutrition-rich-piana--full-as-fck-387g?variant=1611",
+      "servingDeclarationUrl": "https://www.bodyandfit.com/en-row/products/full-as-f-ck",
+      "selectedOffer": {
+        "variantId": 1611,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 3570,
+        "deliveryPence": 399,
+        "deliveredPence": 3969,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1655,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 390g",
+      "flavour": "Fruit Punch",
+      "packGrams": 390,
+      "servings": 60,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-390g?variant=1655",
+      "servingDeclarationUrl": "https://wheyokay.com/cellucor-c4-original-390g-1090-p.asp",
+      "selectedOffer": {
+        "variantId": 1655,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 3345,
+        "deliveryPence": 399,
+        "deliveredPence": 3744,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1656,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 390g",
+      "flavour": "Green Apple",
+      "packGrams": 390,
+      "servings": 60,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-390g?variant=1656",
+      "servingDeclarationUrl": "https://wheyokay.com/cellucor-c4-original-390g-1090-p.asp",
+      "selectedOffer": {
+        "variantId": 1656,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 3345,
+        "deliveryPence": 399,
+        "deliveredPence": 3744,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1657,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 390g",
+      "flavour": "Icy Blue Razz",
+      "packGrams": 390,
+      "servings": 60,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-390g?variant=1657",
+      "servingDeclarationUrl": "https://wheyokay.com/cellucor-c4-original-390g-1090-p.asp",
+      "selectedOffer": {
+        "variantId": 1657,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 3345,
+        "deliveryPence": 399,
+        "deliveredPence": 3744,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1658,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 390g",
+      "flavour": "Orange Burst",
+      "packGrams": 390,
+      "servings": 60,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-390g?variant=1658",
+      "servingDeclarationUrl": "https://wheyokay.com/cellucor-c4-original-390g-1090-p.asp",
+      "selectedOffer": {
+        "variantId": 1658,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 3345,
+        "deliveryPence": 399,
+        "deliveredPence": 3744,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1659,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 390g",
+      "flavour": "Pink Lemonade",
+      "packGrams": 390,
+      "servings": 60,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-390g?variant=1659",
+      "servingDeclarationUrl": "https://wheyokay.com/cellucor-c4-original-390g-1090-p.asp",
+      "selectedOffer": {
+        "variantId": 1659,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 3345,
+        "deliveryPence": 399,
+        "deliveredPence": 3744,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1660,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 390g",
+      "flavour": "Strawberry Margarita",
+      "packGrams": 390,
+      "servings": 60,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-390g?variant=1660",
+      "servingDeclarationUrl": "https://wheyokay.com/cellucor-c4-original-390g-1090-p.asp",
+      "selectedOffer": {
+        "variantId": 1660,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 3345,
+        "deliveryPence": 399,
+        "deliveredPence": 3744,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1661,
+      "family": "Cellucor C4 Original",
+      "brand": "Cellucor",
+      "product": "Cellucor C4 Original 390g",
+      "flavour": "Watermelon",
+      "packGrams": 390,
+      "servings": 60,
+      "servingGrams": 6.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/cellucor-c4-original-390g?variant=1661",
+      "servingDeclarationUrl": "https://wheyokay.com/cellucor-c4-original-390g-1090-p.asp",
+      "selectedOffer": {
+        "variantId": 1661,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 3345,
+        "deliveryPence": 399,
+        "deliveredPence": 3744,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1663,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Candy Ice Blast",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1663",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1663,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1664,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Cherry Cola",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1664",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1664,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1665,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Energy",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1665",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1665,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1666,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Fruit Punch",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1666",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1666,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1667,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Icy Blue Raz",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1667",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1667,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1668,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Sour Apple",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1668",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1668,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1669,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Sour Gummy Bear",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1669",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1669,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1670,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Strawberry Mojito",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1670",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1670,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1671,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Tropical",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1671",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1671,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1672,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Baddy Berry",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1672",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1672,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1673,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Swizzels Drumstick Squashies",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1673",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1673,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1674,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Swizzels Love Hearts",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1674",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1674,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1675,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Swizzels Refreshers Lemon",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1675",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1675,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1676,
+      "family": "Applied Nutrition ABE Ultimate",
+      "brand": "Applied Nutrition",
+      "product": "Applied Nutrition ABE Ultimate Pre-Workout 315g",
+      "flavour": "Twirler Ice Cream",
+      "packGrams": 315,
+      "servings": 30,
+      "servingGrams": 10.5,
+      "productUrl": "https://www.supplementscout.co.uk/product/applied-nutrition-abe-ultimate-pre-workout-315g?variant=1676",
+      "servingDeclarationUrl": "https://connect.appliednutrition.uk/product/abe-all-black-everything-pre-workout-copy/",
+      "selectedOffer": {
+        "variantId": 1676,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2673,
+        "deliveryPence": 399,
+        "deliveredPence": 3072,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1731,
+      "family": "Optimum Nutrition Gold Standard Pre-Workout",
+      "brand": "Optimum Nutrition",
+      "product": "Optimum Nutrition Gold Standard Pre-Workout 330g",
+      "flavour": "Pink Lemonade",
+      "packGrams": 330,
+      "servings": 30,
+      "servingGrams": 11,
+      "productUrl": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-pre-workout-330g?variant=1731",
+      "servingDeclarationUrl": "https://www.optimumnutrition.com/en-gb/products/gold-standard-pre-workout-powder-eu",
+      "selectedOffer": {
+        "variantId": 1731,
+        "retailer": "whey-okay",
+        "retailerGroup": "gym-high/whey-okay",
+        "itemPence": 2157,
+        "deliveryPence": 399,
+        "deliveredPence": 2556,
+        "checkedAt": "2026-12-11T18:14:41.016Z"
+      }
+    },
+    {
+      "variantId": 1978,
+      "family": "Naughty Boy Energy",
+      "brand": "Naughty Boy",
+      "product": "Naughty Boy Energy Pre-Workout 30 servings",
+      "flavour": "Strawberry Mango",
+      "packGrams": 390,
+      "servings": 30,
+      "servingGrams": 13,
+      "productUrl": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings?variant=1978",
+      "servingDeclarationUrl": "https://www.ambiactive.com/produktas/naughty-boy-energy-pre-workout-390-g/",
+      "selectedOffer": {
+        "variantId": 1978,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2710,
+        "deliveryPence": 249,
+        "deliveredPence": 2959,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 4082,
+      "family": "Naughty Boy Energy",
+      "brand": "Naughty Boy",
+      "product": "Naughty Boy Energy Pre-Workout 30 servings",
+      "flavour": "Candy Bubblegum",
+      "packGrams": 390,
+      "servings": 30,
+      "servingGrams": 13,
+      "productUrl": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings?variant=4082",
+      "servingDeclarationUrl": "https://www.ambiactive.com/produktas/naughty-boy-energy-pre-workout-390-g/",
+      "selectedOffer": {
+        "variantId": 4082,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2710,
+        "deliveryPence": 249,
+        "deliveredPence": 2959,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 4084,
+      "family": "Naughty Boy Energy",
+      "brand": "Naughty Boy",
+      "product": "Naughty Boy Energy Pre-Workout 30 servings",
+      "flavour": "Orange & Passion Fruit",
+      "packGrams": 390,
+      "servings": 30,
+      "servingGrams": 13,
+      "productUrl": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings?variant=4084",
+      "servingDeclarationUrl": "https://www.ambiactive.com/produktas/naughty-boy-energy-pre-workout-390-g/",
+      "selectedOffer": {
+        "variantId": 4084,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2710,
+        "deliveryPence": 249,
+        "deliveredPence": 2959,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 4088,
+      "family": "Naughty Boy Energy",
+      "brand": "Naughty Boy",
+      "product": "Naughty Boy Energy Pre-Workout 30 servings",
+      "flavour": "Tropical Punch",
+      "packGrams": 390,
+      "servings": 30,
+      "servingGrams": 13,
+      "productUrl": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings?variant=4088",
+      "servingDeclarationUrl": "https://www.ambiactive.com/produktas/naughty-boy-energy-pre-workout-390-g/",
+      "selectedOffer": {
+        "variantId": 4088,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2710,
+        "deliveryPence": 249,
+        "deliveredPence": 2959,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    },
+    {
+      "variantId": 4089,
+      "family": "Naughty Boy Energy",
+      "brand": "Naughty Boy",
+      "product": "Naughty Boy Energy Pre-Workout 30 servings",
+      "flavour": "Ultra Energy",
+      "packGrams": 390,
+      "servings": 30,
+      "servingGrams": 13,
+      "productUrl": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings?variant=4089",
+      "servingDeclarationUrl": "https://www.ambiactive.com/produktas/naughty-boy-energy-pre-workout-390-g/",
+      "selectedOffer": {
+        "variantId": 4089,
+        "retailer": "precision-performance-labs",
+        "retailerGroup": "precision-performance-labs",
+        "itemPence": 2710,
+        "deliveryPence": 249,
+        "deliveredPence": 2959,
+        "checkedAt": "2026-12-10T21:13:35.991Z"
+      }
+    }
+  ],
+  "offers": [
+    {
+      "variantId": 714,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 2099,
+      "deliveryPence": 499,
+      "deliveredPence": 2598,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 714,
+      "retailer": "holland-barrett",
+      "retailerGroup": "holland-barrett",
+      "itemPence": 3000,
+      "deliveryPence": 0,
+      "deliveredPence": 3000,
+      "checkedAt": "2026-12-11T01:38:01.013Z"
+    },
+    {
+      "variantId": 714,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2714,
+      "deliveryPence": 249,
+      "deliveredPence": 2963,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 715,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2714,
+      "deliveryPence": 249,
+      "deliveredPence": 2963,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 715,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2157,
+      "deliveryPence": 399,
+      "deliveredPence": 2556,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 716,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 2099,
+      "deliveryPence": 499,
+      "deliveredPence": 2598,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 716,
+      "retailer": "holland-barrett",
+      "retailerGroup": "holland-barrett",
+      "itemPence": 3000,
+      "deliveryPence": 0,
+      "deliveredPence": 3000,
+      "checkedAt": "2026-12-11T01:38:01.013Z"
+    },
+    {
+      "variantId": 716,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2714,
+      "deliveryPence": 249,
+      "deliveredPence": 2963,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 716,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2157,
+      "deliveryPence": 399,
+      "deliveredPence": 2556,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 717,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 2099,
+      "deliveryPence": 499,
+      "deliveredPence": 2598,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 717,
+      "retailer": "holland-barrett",
+      "retailerGroup": "holland-barrett",
+      "itemPence": 3000,
+      "deliveryPence": 0,
+      "deliveredPence": 3000,
+      "checkedAt": "2026-12-11T01:38:01.013Z"
+    },
+    {
+      "variantId": 717,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2714,
+      "deliveryPence": 249,
+      "deliveredPence": 2963,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 717,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2157,
+      "deliveryPence": 399,
+      "deliveredPence": 2556,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 764,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 1999,
+      "deliveryPence": 499,
+      "deliveredPence": 2498,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 764,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2631,
+      "deliveryPence": 399,
+      "deliveredPence": 3030,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 765,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 1999,
+      "deliveryPence": 499,
+      "deliveredPence": 2498,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 765,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2631,
+      "deliveryPence": 399,
+      "deliveredPence": 3030,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 766,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 1999,
+      "deliveryPence": 499,
+      "deliveredPence": 2498,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 766,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2631,
+      "deliveryPence": 399,
+      "deliveredPence": 3030,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 767,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 1999,
+      "deliveryPence": 499,
+      "deliveredPence": 2498,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 768,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 1999,
+      "deliveryPence": 499,
+      "deliveredPence": 2498,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 768,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2631,
+      "deliveryPence": 399,
+      "deliveredPence": 3030,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 769,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 1999,
+      "deliveryPence": 499,
+      "deliveredPence": 2498,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 770,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 1999,
+      "deliveryPence": 499,
+      "deliveredPence": 2498,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 815,
+      "retailer": "6-pack-supplements",
+      "retailerGroup": "6-pack-supplements",
+      "itemPence": 2499,
+      "deliveryPence": 499,
+      "deliveredPence": 2998,
+      "checkedAt": "2026-12-11T19:34:05.076Z"
+    },
+    {
+      "variantId": 815,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 1899,
+      "deliveryPence": 499,
+      "deliveredPence": 2398,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 815,
+      "retailer": "holland-barrett",
+      "retailerGroup": "holland-barrett",
+      "itemPence": 2000,
+      "deliveryPence": 349,
+      "deliveredPence": 2349,
+      "checkedAt": "2026-12-11T01:38:01.013Z"
+    },
+    {
+      "variantId": 815,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2510,
+      "deliveryPence": 249,
+      "deliveredPence": 2759,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 816,
+      "retailer": "6-pack-supplements",
+      "retailerGroup": "6-pack-supplements",
+      "itemPence": 2499,
+      "deliveryPence": 499,
+      "deliveredPence": 2998,
+      "checkedAt": "2026-12-11T19:34:05.076Z"
+    },
+    {
+      "variantId": 816,
+      "retailer": "discount-supplements",
+      "retailerGroup": "discount-supplements",
+      "itemPence": 1899,
+      "deliveryPence": 499,
+      "deliveredPence": 2398,
+      "checkedAt": "2026-12-10T23:36:59.672Z"
+    },
+    {
+      "variantId": 816,
+      "retailer": "holland-barrett",
+      "retailerGroup": "holland-barrett",
+      "itemPence": 2000,
+      "deliveryPence": 349,
+      "deliveredPence": 2349,
+      "checkedAt": "2026-12-11T01:38:01.013Z"
+    },
+    {
+      "variantId": 816,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2510,
+      "deliveryPence": 249,
+      "deliveredPence": 2759,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 972,
+      "retailer": "fit-house",
+      "retailerGroup": "fit-house",
+      "itemPence": 2499,
+      "deliveryPence": 399,
+      "deliveredPence": 2898,
+      "checkedAt": "2026-12-11T18:44:31.914Z"
+    },
+    {
+      "variantId": 972,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2710,
+      "deliveryPence": 249,
+      "deliveredPence": 2959,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1004,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2957,
+      "deliveryPence": 399,
+      "deliveredPence": 3356,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1006,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 1861,
+      "deliveryPence": 399,
+      "deliveredPence": 2260,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1384,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1385,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1386,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1387,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1388,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1389,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1390,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1391,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1392,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1393,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1394,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2285,
+      "deliveryPence": 249,
+      "deliveredPence": 2534,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 1581,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2957,
+      "deliveryPence": 399,
+      "deliveredPence": 3356,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1582,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2957,
+      "deliveryPence": 399,
+      "deliveredPence": 3356,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1583,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2957,
+      "deliveryPence": 399,
+      "deliveredPence": 3356,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1584,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2957,
+      "deliveryPence": 399,
+      "deliveredPence": 3356,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1585,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2957,
+      "deliveryPence": 399,
+      "deliveredPence": 3356,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1586,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2277,
+      "deliveryPence": 399,
+      "deliveredPence": 2676,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1587,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2277,
+      "deliveryPence": 399,
+      "deliveredPence": 2676,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1588,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2277,
+      "deliveryPence": 399,
+      "deliveredPence": 2676,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1589,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2277,
+      "deliveryPence": 399,
+      "deliveredPence": 2676,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1590,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2277,
+      "deliveryPence": 399,
+      "deliveredPence": 2676,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1591,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2277,
+      "deliveryPence": 399,
+      "deliveredPence": 2676,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1592,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2277,
+      "deliveryPence": 399,
+      "deliveredPence": 2676,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1593,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2277,
+      "deliveryPence": 399,
+      "deliveredPence": 2676,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1601,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 1861,
+      "deliveryPence": 399,
+      "deliveredPence": 2260,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1602,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 1861,
+      "deliveryPence": 399,
+      "deliveredPence": 2260,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1603,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 1861,
+      "deliveryPence": 399,
+      "deliveredPence": 2260,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1604,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 1861,
+      "deliveryPence": 399,
+      "deliveredPence": 2260,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1605,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 1861,
+      "deliveryPence": 399,
+      "deliveredPence": 2260,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1606,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 1861,
+      "deliveryPence": 399,
+      "deliveredPence": 2260,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1610,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 3570,
+      "deliveryPence": 399,
+      "deliveredPence": 3969,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1611,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 3570,
+      "deliveryPence": 399,
+      "deliveredPence": 3969,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1655,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 3345,
+      "deliveryPence": 399,
+      "deliveredPence": 3744,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1656,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 3345,
+      "deliveryPence": 399,
+      "deliveredPence": 3744,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1657,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 3345,
+      "deliveryPence": 399,
+      "deliveredPence": 3744,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1658,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 3345,
+      "deliveryPence": 399,
+      "deliveredPence": 3744,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1659,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 3345,
+      "deliveryPence": 399,
+      "deliveredPence": 3744,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1660,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 3345,
+      "deliveryPence": 399,
+      "deliveredPence": 3744,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1661,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 3345,
+      "deliveryPence": 399,
+      "deliveredPence": 3744,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1663,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1664,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1665,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1666,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1667,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1668,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1669,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1670,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1671,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1672,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1673,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1674,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1675,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1676,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2673,
+      "deliveryPence": 399,
+      "deliveredPence": 3072,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1731,
+      "retailer": "whey-okay",
+      "retailerGroup": "gym-high/whey-okay",
+      "itemPence": 2157,
+      "deliveryPence": 399,
+      "deliveredPence": 2556,
+      "checkedAt": "2026-12-11T18:14:41.016Z"
+    },
+    {
+      "variantId": 1978,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2710,
+      "deliveryPence": 249,
+      "deliveredPence": 2959,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 4082,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2710,
+      "deliveryPence": 249,
+      "deliveredPence": 2959,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 4084,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2710,
+      "deliveryPence": 249,
+      "deliveredPence": 2959,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 4088,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2710,
+      "deliveryPence": 249,
+      "deliveredPence": 2959,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    },
+    {
+      "variantId": 4089,
+      "retailer": "precision-performance-labs",
+      "retailerGroup": "precision-performance-labs",
+      "itemPence": 2710,
+      "deliveryPence": 249,
+      "deliveredPence": 2959,
+      "checkedAt": "2026-12-10T21:13:35.991Z"
+    }
+  ]
+}

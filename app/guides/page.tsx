@@ -38,6 +38,7 @@ const groups = [
   ] },
   { title: "Delivery and original price research", links: [
     ["protein-powder-price-vs-value-study", "Protein powder price versus value in 24 UK shopping observations", "A dated comparison of delivered pack prices and cost per 25 g of declared protein."],
+    ["uk-pre-workout-price-per-serving-study", "UK pre-workout price per serving study", "Delivered prices and declared serving costs for 75 exact variants, with an 11 December 2026 snapshot."],
     ["supplement-prices-including-delivery", "Why delivery changes supplement price comparisons", "Check the total purchase rather than the headline item price."],
     ["uk-creatine-monohydrate-powder-price-study", "UK Creatine Monohydrate Powder Price Study", "Compare 13 exact powder packs by delivered cost and declared monohydrate. Snapshot 11 December 2026."],
     ["uk-supplement-price-check-2026-12", "UK price study: 44 exact variants, £4.89 median delivered gap", "Read the 5 December 2026 grouped analysis, method and historical data."],
