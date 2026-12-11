@@ -334,7 +334,7 @@ export function normalizeCategoryComparison(
         bestOffer?.nutritionVariant ||
         relationOne(scopedOffers[0]?.product_variant) ||
         null;
-      const baseNutritionMetrics = {
+      const baseNutritionMetrics: EffectiveComparisonNutrition = {
         net_weight_g: product.net_weight_g,
         serving_count_verified: product.serving_count_verified,
         serving_size_g: product.serving_size_g ?? null,
