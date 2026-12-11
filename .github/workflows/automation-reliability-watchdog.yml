@@ -40,6 +40,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           AUTOMATION_WATCHDOG_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
+          PPLABS_REFRESH_ENABLED: ${{ vars.PPLABS_REFRESH_ENABLED }}
         run: node scripts/automation-reliability-watchdog.js --output=tmp/automation-reliability/watchdog.json
 
       - name: Publish watchdog summary

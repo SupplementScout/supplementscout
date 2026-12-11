@@ -62,6 +62,7 @@ on:
   schedule:
     - cron: "47 2 * * *"
     - cron: "17 8 * * *"
+    - cron: "17 9,21 * * *"
 
 permissions:
   contents: read
@@ -391,6 +392,7 @@ jobs:
           RETAILER_REFRESH_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
           RETAILER_REFRESH_APPROVER_DATABASE_URL: ${{ secrets.JONS_SYNC_APPROVER_DATABASE_URL }}
           RETAILER_REFRESH_EXECUTOR_DATABASE_URL: ${{ secrets.JONS_SYNC_EXECUTOR_DATABASE_URL }}
+          RETAILER_REFRESH_REVIEW_CONTRACT_SHA: ${{ steps.review_source.outputs.contract_sha256 }}
         run: node scripts/fit-house-offer-refresh.js --target=production --mode=apply --isolate-unsafe=true
 
       - name: Verify ${{ env.RETAILER_DISPLAY_NAME }} DB postflight read-only
@@ -419,7 +421,9 @@ jobs:
           name: ${{ env.RETAILER_REFRESH_PROFILE }}-offer-refresh-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 14
           if-no-files-found: warn
-          path: ${{ env.RETAILER_REFRESH_OUTPUT_DIRECTORY }}/*.json
+          path: |
+            ${{ env.RETAILER_REFRESH_OUTPUT_DIRECTORY }}/*.json
+            ${{ env.RETAILER_REFRESH_OUTPUT_DIRECTORY }}/*-committed-children.jsonl
 
   holland-barrett-offer-refresh:
     name: holland-barrett-offer-refresh
@@ -441,9 +445,27 @@ jobs:
       RETAILER_SOURCE_SECRET: HOLLAND_BARRETT_PARTNERIZE_FEED_URL
     steps: *shared_existing_offer_refresh_steps
 
+  pplabs-offer-refresh:
+    name: pplabs-offer-refresh
+    if: ${{ vars.PPLABS_REFRESH_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '17 9,21 * * *' && github.run_attempt == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production-readonly
+    outputs: *shared_existing_offer_refresh_outputs
+    env:
+      PPLABS_REFRESH_ENABLED: ${{ vars.PPLABS_REFRESH_ENABLED }}
+      RETAILER_REFRESH_PROFILE: precision-performance-labs
+      RETAILER_REFRESH_MANUAL_APPLY: "false"
+      RETAILER_DISPLAY_NAME: Precision Performance Labs
+      RETAILER_REFRESH_OUTPUT_DIRECTORY: tmp/pplabs-review-only-refresh
+      RETAILER_REFRESH_CRON: "17 9,21 * * *"
+      RETAILER_CONTRACT_TEST: scripts/fit-house-exact-confirmations.test.js
+      RETAILER_SOURCE_SECRET: ""
+    steps: *shared_existing_offer_refresh_steps
+
   refresh-review-queue:
-    needs: [fit-house-offer-refresh, ten-reps-offer-refresh, gladiator-nutrition-offer-refresh, holland-barrett-offer-refresh]
-    if: ${{ always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.operation == 'apply' || inputs.operation == 'review-only'))) && ((needs.fit-house-offer-refresh.outputs.artifact_id != '' && needs.fit-house-offer-refresh.outputs.artifact_digest != '' && needs.fit-house-offer-refresh.outputs.source_contract_sha256 != '' && needs.fit-house-offer-refresh.outputs.review_scope_fingerprint != '') || (needs.ten-reps-offer-refresh.outputs.artifact_id != '' && needs.ten-reps-offer-refresh.outputs.artifact_digest != '' && needs.ten-reps-offer-refresh.outputs.source_contract_sha256 != '' && needs.ten-reps-offer-refresh.outputs.review_scope_fingerprint != '') || (((github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && (inputs.operation == 'review-only' || inputs.operation == 'apply')) || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.gladiator-nutrition-offer-refresh.outputs.artifact_id != '' && needs.gladiator-nutrition-offer-refresh.outputs.artifact_digest != '' && needs.gladiator-nutrition-offer-refresh.outputs.source_contract_sha256 != '' && needs.gladiator-nutrition-offer-refresh.outputs.review_scope_fingerprint != '')) || (always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.retailer == 'holland-barrett' && (inputs.operation == 'review-only' || inputs.operation == 'apply'))) && needs.holland-barrett-offer-refresh.outputs.artifact_id != '' && needs.holland-barrett-offer-refresh.outputs.artifact_digest != '' && needs.holland-barrett-offer-refresh.outputs.source_contract_sha256 != '' && needs.holland-barrett-offer-refresh.outputs.review_scope_fingerprint != '') }}
+    needs: [fit-house-offer-refresh, ten-reps-offer-refresh, gladiator-nutrition-offer-refresh, holland-barrett-offer-refresh, pplabs-offer-refresh]
+    if: ${{ always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.operation == 'apply' || inputs.operation == 'review-only'))) && ((needs.fit-house-offer-refresh.outputs.artifact_id != '' && needs.fit-house-offer-refresh.outputs.artifact_digest != '' && needs.fit-house-offer-refresh.outputs.source_contract_sha256 != '' && needs.fit-house-offer-refresh.outputs.review_scope_fingerprint != '') || (needs.ten-reps-offer-refresh.outputs.artifact_id != '' && needs.ten-reps-offer-refresh.outputs.artifact_digest != '' && needs.ten-reps-offer-refresh.outputs.source_contract_sha256 != '' && needs.ten-reps-offer-refresh.outputs.review_scope_fingerprint != '') || (((github.event_name == 'workflow_dispatch' && inputs.retailer == 'gladiator-nutrition' && (inputs.operation == 'review-only' || inputs.operation == 'apply')) || (github.event_name == 'schedule' && github.event.schedule == '17 8 * * *')) && needs.gladiator-nutrition-offer-refresh.outputs.artifact_id != '' && needs.gladiator-nutrition-offer-refresh.outputs.artifact_digest != '' && needs.gladiator-nutrition-offer-refresh.outputs.source_contract_sha256 != '' && needs.gladiator-nutrition-offer-refresh.outputs.review_scope_fingerprint != '')) || (always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.retailer == 'holland-barrett' && (inputs.operation == 'review-only' || inputs.operation == 'apply'))) && needs.holland-barrett-offer-refresh.outputs.artifact_id != '' && needs.holland-barrett-offer-refresh.outputs.artifact_digest != '' && needs.holland-barrett-offer-refresh.outputs.source_contract_sha256 != '' && needs.holland-barrett-offer-refresh.outputs.review_scope_fingerprint != '' || (vars.PPLABS_REFRESH_ENABLED == 'true' && github.event_name == 'schedule' && github.event.schedule == '17 9,21 * * *' && github.run_attempt == '1' && needs.pplabs-offer-refresh.result == 'success' && needs.pplabs-offer-refresh.outputs.artifact_id != '' && needs.pplabs-offer-refresh.outputs.artifact_digest != '' && needs.pplabs-offer-refresh.outputs.source_contract_sha256 != '' && needs.pplabs-offer-refresh.outputs.review_scope_fingerprint != '')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: production-readonly
@@ -521,6 +543,25 @@ jobs:
           source-contract-sha256: ${{ needs.holland-barrett-offer-refresh.outputs.source_contract_sha256 }}
           source-directory: tmp/automation-review-reconciliation/holland-barrett-source
           evidence-prefix: holland-barrett
+          source-run-id: ${{ github.run_id }}
+          source-commit-sha: ${{ github.sha }}
+          github-token: ${{ github.token }}
+          supabase-url: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          service-role-key: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          durable-sealed-artifacts-enforcement: ${{ vars.DURABLE_SEALED_ARTIFACTS_ENFORCEMENT }}
+      - name: Reconcile and publish fresh Precision Performance Labs Review Queue source
+        if: ${{ !cancelled() && steps.publication-checkout.outcome == 'success' && steps.publication-node.outcome == 'success' && steps.publication-install.outcome == 'success' && vars.PPLABS_REFRESH_ENABLED == 'true' && github.event_name == 'schedule' && github.event.schedule == '17 9,21 * * *' && github.run_attempt == '1' && needs.pplabs-offer-refresh.result == 'success' && needs.pplabs-offer-refresh.outputs.artifact_id != '' && needs.pplabs-offer-refresh.outputs.artifact_digest != '' && needs.pplabs-offer-refresh.outputs.source_contract_sha256 != '' && needs.pplabs-offer-refresh.outputs.review_scope_fingerprint != '' }}
+        env:
+          PPLABS_REFRESH_ENABLED: ${{ vars.PPLABS_REFRESH_ENABLED }}
+        uses: ./.github/actions/publish-automation-review-queue
+        with:
+          display-name: Precision Performance Labs
+          profile: precision-performance-labs
+          artifact-id: ${{ needs.pplabs-offer-refresh.outputs.artifact_id }}
+          artifact-digest: ${{ needs.pplabs-offer-refresh.outputs.artifact_digest }}
+          source-contract-sha256: ${{ needs.pplabs-offer-refresh.outputs.source_contract_sha256 }}
+          source-directory: tmp/automation-review-reconciliation/precision-performance-labs-source
+          evidence-prefix: precision-performance-labs
           source-run-id: ${{ github.run_id }}
           source-commit-sha: ${{ github.sha }}
           github-token: ${{ github.token }}

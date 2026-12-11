@@ -1,5 +1,10 @@
 # Retailer Automation Consolidation Execution Plan
 
+**11 December 2026 PPLabs twice-daily activation preparation.** The manual
+1,315-row freshness execution and replay are complete. The prepared 09:17 and
+21:17 UTC workflow uses the shared guarded runner and keeps the repository gate
+disabled. Exact release and activation remain separate owner decisions. [Activation evidence and recovery](PPLABS-SCHEDULE-ACTIVATION-2026-12-11.md)
+
 **10 December 2026 owner-approved RPC production release - LIVE VERIFIED / receipt closeout in PR617:**
 Approved6f441b92 passed exact-head GitHub Quality Gate48487528419,
 Guardian48487528360, baseline48487528391 and GitGuardian; fresh isolated17.6

@@ -24,11 +24,13 @@ const {bindAutomationReviewDecision,verifyAutomationReviewIdempotencyTransition}
 const {selectReviewQueueExecutionRows}=require("./lib/automation-review-execution-selection");
 const stockIdentity=require("./lib/fit-house-stock-identity");
 const {createSequentialExecutionProgress,applyRefreshChild,summariseCommittedRefresh}=require("./lib/retailer-offer-sync/sequential-execution-progress");
+const {scheduledExecutionAllowed,scheduledRowGroups}=require("./lib/retailer-offer-sync/scheduled-execution");
 const {enforceExactConfirmationScope,loadExactConfirmationScope,loadExactManualConfirmation,stateFingerprint,
   MAXIMUM_SEQUENTIAL_CHILDREN,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,MINIMUM_PARENT_WINDOW_MS}=require("./lib/retailer-offer-sync/exact-confirmation-scope");
 const PROFILE=process.env.RETAILER_REFRESH_PROFILE||"fit-house";
 const { sharedRunnerProfile } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
 const validatedManualRuns = new WeakSet();
+const validatedScheduledRuns = new WeakSet();
 const config = sharedRunnerProfile(PROFILE);
 invariantProfile(config,`unsupported retailer refresh profile ${PROFILE}`);
 
@@ -115,7 +117,7 @@ function effectiveOfferPolicy(ordinary=null){
 function runtimePolicyFingerprint(){
   // Execution authority is separately SHA-pinned and still included in the adapter/artifact fingerprint.
   // It must not change the installed business-policy/SQL guard contract.
-  const policyConfig={...config};delete policyConfig.exact_confirmation_scope;delete policyConfig.require_exact_confirmation_scope;delete policyConfig.exact_manual_confirmation;
+  const policyConfig={...config};delete policyConfig.exact_confirmation_scope;delete policyConfig.require_exact_confirmation_scope;delete policyConfig.exact_manual_confirmation;delete policyConfig.scheduled_execution;
   // The common rule is bound by its own v3 proof fingerprint. Preserve the
   // installed baseline contract used by existing registration and approvals.
   return sha256({config:policyConfig,effective_guardrails:effectiveOfferPolicy()});
@@ -866,9 +868,9 @@ async function readVerifiedAutomationReviewStockTransitionEvidence(client,retail
 
 async function readState(target){
   const spec=TARGETS[target],url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY,approved=loadApprovedManifest(),exactRows=config.manifest_mode==="row_manifest"&&approved.manifest.rows.every(row=>row.mapping_id&&row.offer_id)?(approved.manifest.historical_withdrawn_rows?catalogueScopeBindings(approved.manifest):approved.manifest.rows):null;const productColumns="id,name,is_active,merged_into_product_id,product_format"+(approved.manifest.historical_withdrawn_rows?",owner_withdrawal_state,owner_withdrawal_reason,owner_withdrawn_at":"");let retailers,products,variants,mappings,offers,history,authoritativeCounts=null,automationReviews=[],automationReviewExecutions=[];
-  if(url&&key&&new URL(url).hostname.split(".")[0]===spec.ref){const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});[retailers,products,variants,mappings,offers,history,automationReviews,automationReviewExecutions]=await Promise.all([
+  if(!config.scheduled_execution&&url&&key&&new URL(url).hostname.split(".")[0]===spec.ref){const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});[retailers,products,variants,mappings,offers,history,automationReviews,automationReviewExecutions]=await Promise.all([
       all(client,"retailers","id,name,slug,website",q=>q.eq("id",config.retailer_id)),all(client,"products",productColumns),all(client,"product_variants","id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,is_active,is_default"),all(client,"retailer_products","id,retailer_id,product_id,product_variant_id,external_product_id,external_variant_id,external_sku,external_options,external_name,external_slug,external_gtin,external_url,match_method,match_confidence,updated_at",q=>q.eq("retailer_id",config.retailer_id)),all(client,"offers","id,product_id,retailer_id,product_variant_id,retailer_product_id,price,shipping_cost,total_price,in_stock,url,last_checked_at",q=>q.eq("retailer_id",config.retailer_id)),all(client,"price_history","id"),config.retailer_id===9?all(client,"product_match_review_queue","id,offer_id,review_status,operation_type,source_row_fingerprint,plan_fingerprint,before_state,proposed_state",q=>q.eq("retailer_id",config.retailer_id).eq("review_status","EXECUTED")):Promise.resolve([]),config.retailer_id===9?all(client,"automation_review_execution_requests","review_id,retailer_id,operation_type,review_fingerprint,plan_fingerprint,status,postflight_hash,executed_offer_ids,failed_offer_ids,remaining_offer_ids,actual_deltas,database_writes,idempotency_result,last_checkpoint,completed_at",q=>q.eq("retailer_id",config.retailer_id).eq("status","EXECUTED")):Promise.resolve([])]);
-  }else{const connection=roleCredential(target,"validator");const client=new Client(postgresClientConfig({connectionString:connection,applicationName:`${config.retailer_slug}-offer-refresh-${target}-read`,connectionTimeoutMillis:DATABASE_CONNECTION_TIMEOUT_MS,queryTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,statementTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,keepAlive:true,defaultReadOnly:true}));await client.connect();try{await client.query("begin read only");await client.query(`select set_config('app.retailer_catalogue_${target}_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)`);await client.query(`set role retailer_catalogue_${target}_validator`);invariant((await client.query("select current_user,current_setting('transaction_read_only') ro")).rows[0].current_user===`retailer_catalogue_${target}_validator`,"read role mismatch");if(target==="staging"&&exactRows){const state=await readRowManifestState(client,{targetEnvironment:spec.environment,targetProjectRef:spec.ref,retailer:{id:config.retailer_id,slug:config.retailer_slug},rows:exactRows});retailers=[state.retailer];products=state.products;variants=state.product_variants;mappings=state.retailer_products;offers=state.offers;history=state.price_history;authoritativeCounts={products:Number(state.counts.products),variants:Number(state.counts.product_variants),history:Number(state.counts.price_history)}}else [retailers,products,variants,mappings,offers,history]=await Promise.all([
+  }else{const connection=roleCredential(target,"validator");const client=new Client(postgresClientConfig({connectionString:connection,applicationName:`${config.retailer_slug}-offer-refresh-${target}-read`,connectionTimeoutMillis:DATABASE_CONNECTION_TIMEOUT_MS,queryTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,statementTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,keepAlive:true,defaultReadOnly:true}));await client.connect();try{await client.query("begin read only");await client.query(`select set_config('app.retailer_catalogue_${target}_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)`);await client.query(`set role retailer_catalogue_${target}_validator`);invariant((await client.query("select current_user,current_setting('transaction_read_only') ro")).rows[0].current_user===`retailer_catalogue_${target}_validator`,"read role mismatch");if(exactRows&&(target==="staging"||config.scheduled_execution)){const state=await readRowManifestState(client,{targetEnvironment:spec.environment,targetProjectRef:spec.ref,retailer:{id:config.retailer_id,slug:config.retailer_slug},rows:exactRows});retailers=[state.retailer];products=state.products;variants=state.product_variants;mappings=state.retailer_products;offers=state.offers;history=state.price_history;authoritativeCounts={products:Number(state.counts.products),variants:Number(state.counts.product_variants),history:Number(state.counts.price_history)}}else [retailers,products,variants,mappings,offers,history]=await Promise.all([
         client.query("select id,name,slug,website from public.retailers where id=$1",[config.retailer_id]).then(r=>r.rows),client.query(`select ${productColumns} from public.products`).then(r=>r.rows),client.query("select id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,is_active,is_default from public.product_variants").then(r=>r.rows),client.query("select id,retailer_id,product_id,product_variant_id,external_product_id,external_variant_id,external_sku,external_options,external_name,external_slug,external_gtin,external_url,match_method,match_confidence,to_char(updated_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') updated_at from public.retailer_products where retailer_id=$1",[config.retailer_id]).then(r=>r.rows),client.query("select id,product_id,retailer_id,product_variant_id,retailer_product_id,price,shipping_cost,total_price,in_stock,url,to_char(last_checked_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') last_checked_at from public.offers where retailer_id=$1",[config.retailer_id]).then(r=>r.rows),client.query("select id from public.price_history").then(r=>r.rows)]);const evidence=await readVerifiedAutomationReviewStockTransitionEvidence(client,config.retailer_id);automationReviews=evidence.automationReviews;automationReviewExecutions=evidence.automationReviewExecutions;await client.query("rollback")}finally{await client.end()}}
   invariant(retailers.length===1&&retailers[0].slug===config.retailer_slug&&retailers[0].website===config.store_url,`${config.retailer_name} retailer mismatch`);
   if(exactRows){
@@ -1066,7 +1068,18 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
   }
   const executionRows=selectApprovedScopeSegment(rows,classification,approvedManifest,scopeSegment,Boolean(reviewed));
   const confirmedExecutionPriceIds=confirmedPriceExecutionScope(automaticPriceConfirmation,confirmedPriceObservations,classification,executionRows,snapshot.semantic_source_fingerprint,diagnostic);
-  const artifacts=[],executionBatches=reviewed?[executionRows]:automaticPriceConfirmation?.kind==="retailer-two-capture-price-confirmation-v3"?confirmedPriceExecutionBatches(executionRows,confirmedExecutionPriceIds,other=>balancedExecutionBatches(other)):balancedExecutionBatches(executionRows,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,3,confirmedExecutionPriceIds);invariant(executionBatches.length<=MAXIMUM_SEQUENTIAL_CHILDREN,"execution exceeds shared sequential child capacity");for(const batch of executionBatches)artifacts.push(buildRefreshArtifact({spec,binding,head,snapshot,adapterFingerprint,policyFingerprint,expectedStateFingerprint,rows:batch.map(executionRow)}));
+  const scheduledGroups=config.scheduled_execution&&!scopeSegment&&!reviewed
+    ?scheduledRowGroups(config.scheduled_execution.segments,approvedManifest,executionRows):null;
+  const artifactGroups=(scheduledGroups||[{segment:scopeSegment,rows:executionRows}]).map(({segment,rows})=>{
+    const batchRows=scheduledGroups?confirmedExecutionPriceIds.filter(id=>rows.some(row=>String(row.offer_id)===id)):confirmedExecutionPriceIds;
+    const executionBatches=reviewed?[rows]:automaticPriceConfirmation?.kind==="retailer-two-capture-price-confirmation-v3"
+      ?confirmedPriceExecutionBatches(rows,batchRows,other=>balancedExecutionBatches(other))
+      :balancedExecutionBatches(rows,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,3,batchRows);
+    invariant(executionBatches.length<=MAXIMUM_SEQUENTIAL_CHILDREN,"execution exceeds shared sequential child capacity");
+    return {segment,artifacts:executionBatches.map(batch=>buildRefreshArtifact({spec,binding,head,snapshot,adapterFingerprint,
+      policyFingerprint,expectedStateFingerprint,rows:batch.map(executionRow)}))};
+  });
+  const artifacts=artifactGroups.flatMap(group=>group.artifacts);
   const manifest=[...state.records].sort((a,b)=>Number(a.mapping.id)-Number(b.mapping.id)).map(row=>({mapping_id:String(row.mapping.id),offer_id:String(row.offer.id),external_product_id:String(row.mapping.external_product_id),external_variant_id:String(row.mapping.external_variant_id),canonical_product_id:String(row.product.id),canonical_variant_id:String(row.variant.id)}));
   const sourceIds=new Set(sourceVariants.map(row=>String(row.external_variant_id))),mappedIds=new Set(manifest.map(row=>row.external_variant_id));
   const discovery={new_variants:[...sourceIds].filter(id=>!mappedIds.has(id)),missing_variants:[...mappedIds].filter(id=>!sourceIds.has(id))};
@@ -1076,12 +1089,12 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
     ?reviewed.buildContract({artifact:artifacts[0],targetEnvironment:spec.environment,expiresAt:reviewedExpiresAt})
     :buildReviewedMixedChangeContract({reviewed,artifact:artifacts[0],targetEnvironment:spec.environment,expiresAt:reviewedExpiresAt,scopedSourceEvidence,mappedSourceEvidence})):null;
   const ownerApprovedMissingAuthorization=ownerApprovedMissing?.newUnavailableCount===1?{offer_id:"697",manifest_sha256:ownerApprovedMissing.manifest_sha256,global_total_oos_count:classification.guard_evidence.current_oos}:null;
-  return{target,spec,capturedAt,snapshot,sourceVariants,classification,artifacts,manifest,exactConfirmationState:config.exact_confirmation_scope?{active:confirmationStateFingerprint(state.records),historical:confirmationStateFingerprint(state.historical_records||[]),mapped_source:mappedOfferSourceFingerprint(state.records,reconciled.sourceVariants)}:null,manifestFingerprint:canonicalHash({approved_manifest_sha256:config.manifest_sha256.toUpperCase(),environment:spec.environment,rows:manifest}),binding,head,discovery,effectiveGuardrails:policy,massOosAuthorization:massOosAuthorization.review,ownerApprovedMissingAuthorization,reviewed,reviewedExpiresAt,reviewedContract,scopedSourceEvidence,mappedSourceEvidence,isolateUnsafe,automaticPriceConfirmation,scopeSegment,reviewQueueSelection,protectedStockExecutionActive:Number(ownerApprovedSix?.authorizedChangeCount||0)>0};
+  return{target,spec,capturedAt,snapshot,sourceVariants,classification,artifacts,scheduledArtifactGroups:scheduledGroups?artifactGroups:null,manifest,exactConfirmationState:config.exact_confirmation_scope?{active:confirmationStateFingerprint(state.records),historical:confirmationStateFingerprint(state.historical_records||[]),mapped_source:mappedOfferSourceFingerprint(state.records,reconciled.sourceVariants)}:null,manifestFingerprint:canonicalHash({approved_manifest_sha256:config.manifest_sha256.toUpperCase(),environment:spec.environment,rows:manifest}),binding,head,discovery,effectiveGuardrails:policy,massOosAuthorization:massOosAuthorization.review,ownerApprovedMissingAuthorization,reviewed,reviewedExpiresAt,reviewedContract,scopedSourceEvidence,mappedSourceEvidence,isolateUnsafe,automaticPriceConfirmation,scopeSegment,reviewQueueSelection,protectedStockExecutionActive:Number(ownerApprovedSix?.authorizedChangeCount||0)>0};
 }
 function buildReviewQueueRun(target,state,selection){return buildRun(target,state,null,null,true,null,selection)}
 function buildIdempotencyRun(target,state,idempotencyTransition=null){return buildRun(target,state,null,null,true,null,null,idempotencyTransition)}
 
-async function roleCall(target,kind,readOnly,body,run=null){if(!readOnly){if(config.preparation_only===true){invariant(validatedManualRuns.has(run)&&run.target===target,"REFRESH_PROFILE_NOT_ACTIVATED");invariant(Date.now()<run.manualConfirmation.expires,"EXACT_MANUAL_CONFIRMATION_SOURCE_EXPIRED");}if(config.guardrails.require_source_identity){const authority=loadApprovedManifest().manifest.authorization;invariant(authority?.status==="OWNER_APPROVED"&&authority.production_apply===true,"REFRESH_SOURCE_SCOPE_NOT_AUTHORIZED")}}const spec=TARGETS[target],client=new Client(postgresClientConfig({connectionString:roleCredential(target,kind),applicationName:`${config.retailer_slug}-offer-refresh-${kind}`,connectionTimeoutMillis:DATABASE_CONNECTION_TIMEOUT_MS,queryTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,statementTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,keepAlive:true}));await client.connect();try{invariant(safeUpdateDisabled((await client.query("select current_setting('app.safe_update',true) value")).rows[0].value),"SAFE_UPDATE must remain disabled");await client.query(readOnly?"begin read only":kind==="executor"?"begin isolation level repeatable read":"begin");await client.query(`select set_config('app.retailer_catalogue_${target}_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)`);await client.query(`set role retailer_catalogue_${target}_${kind}`);const who=(await client.query("select current_user,session_user,current_setting('transaction_read_only') ro,current_setting('app.safe_update',true) safe_update")).rows[0];invariant(who.current_user===`retailer_catalogue_${target}_${kind}`,`${kind} role mismatch`);invariant(safeUpdateDisabled(who.safe_update),"SAFE_UPDATE became enabled");if(readOnly)invariant(who.ro==="on",`${kind} transaction is not read-only`);const result=await body(client,spec);await client.query(readOnly?"rollback":"commit");return{result,identity:who}}catch(error){try{await client.query("rollback")}catch{}throw error}finally{await client.end()}}
+async function roleCall(target,kind,readOnly,body,run=null){if(!readOnly){if(config.preparation_only===true){invariant(run?.target===target&&(validatedManualRuns.has(run)||validatedScheduledRuns.has(run)),"REFRESH_PROFILE_NOT_ACTIVATED");if(run.manualConfirmation)invariant(Date.now()<run.manualConfirmation.expires,"EXACT_MANUAL_CONFIRMATION_SOURCE_EXPIRED");}if(config.guardrails.require_source_identity){const authority=loadApprovedManifest().manifest.authorization;invariant(authority?.status==="OWNER_APPROVED"&&authority.production_apply===true,"REFRESH_SOURCE_SCOPE_NOT_AUTHORIZED")}}const spec=TARGETS[target],client=new Client(postgresClientConfig({connectionString:roleCredential(target,kind),applicationName:`${config.retailer_slug}-offer-refresh-${kind}`,connectionTimeoutMillis:DATABASE_CONNECTION_TIMEOUT_MS,queryTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,statementTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,keepAlive:true}));await client.connect();try{invariant(safeUpdateDisabled((await client.query("select current_setting('app.safe_update',true) value")).rows[0].value),"SAFE_UPDATE must remain disabled");await client.query(readOnly?"begin read only":kind==="executor"?"begin isolation level repeatable read":"begin");await client.query(`select set_config('app.retailer_catalogue_${target}_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)`);await client.query(`set role retailer_catalogue_${target}_${kind}`);const who=(await client.query("select current_user,session_user,current_setting('transaction_read_only') ro,current_setting('app.safe_update',true) safe_update")).rows[0];invariant(who.current_user===`retailer_catalogue_${target}_${kind}`,`${kind} role mismatch`);invariant(safeUpdateDisabled(who.safe_update),"SAFE_UPDATE became enabled");if(readOnly)invariant(who.ro==="on",`${kind} transaction is not read-only`);const result=await body(client,spec);await client.query(readOnly?"rollback":"commit");return{result,identity:who}}catch(error){try{await client.query("rollback")}catch{}throw error}finally{await client.end()}}
 function validationRequest(run,artifact){const expires=run.reviewedExpiresAt||new Date(Date.now()+14*60000).toISOString(),guard=applyOwnerApprovedMissingVariantGuardBaseline(applyReviewedOffer697GuardProof(guardrailsFor(artifact.rows,run.snapshot.products.length,artifact.policy_fingerprint,run.effectiveGuardrails),run.reviewed),run.ownerApprovedMissingAuthorization);if(run.reviewed)guard.result="BLOCK";const request={schema_version:1,kind:"retailer-existing-offer-mixed-batch-read-only-validation",artifact,validation_expires_at:expires,[`${run.target}_project_ref`]:run.spec.ref,[`${run.target}_database_identity`]:run.spec.identity,expected_migration_versions:run.binding.versions,expected_migration_fingerprint:run.binding.fingerprint,migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",code_commit:run.head,source_snapshot_fingerprint:artifact.source_snapshot_fingerprint,policy_fingerprint:artifact.policy_fingerprint,action_manifest_fingerprint:artifact.action_manifest_fingerprint,artifact_fingerprint:artifact.artifact_fingerprint,guardrails:guard,batch_fingerprint:canonicalHash({artifact_fingerprint:artifact.artifact_fingerprint,action_manifest_fingerprint:artifact.action_manifest_fingerprint,policy_fingerprint:artifact.policy_fingerprint,source_snapshot_fingerprint:artifact.source_snapshot_fingerprint,row_count:artifact.rows.length,rows:artifact.rows}),package_fingerprint:null};if(run.reviewed)return bindReviewedMixedChangeContract(request,run.reviewedContract);if(run.automationReviewDecision)return bindAutomationReviewDecision(request,run.automationReviewDecision);const confirmedOfferIds=artifact.rows.filter(row=>run.automaticPriceConfirmation?.confirmed_offer_ids.includes(String(row.offer_id))).map(row=>String(row.offer_id));if(confirmedOfferIds.length){const proof={...run.automaticPriceConfirmation,confirmed_offer_ids:confirmedOfferIds,proof_fingerprint:null};proof.proof_fingerprint=canonicalHash(proof);request.retailer_price_confirmation=proof}request.package_fingerprint=canonicalHash(request);return request}
 function validationGuardSummary(request,batchIndex){const guard=request.guardrails;return{batch_index:batchIndex,batch_size:request.artifact.rows.length,new_oos_count:guard.new_oos_count,total_oos_count:guard.total_oos_count,previous_oos_count:guard.previous_oos_count,changed_row_count:guard.changed_row_count,limits:{maximum_new_oos_count:guard.limits.maximum_new_oos_count,maximum_oos_increase_ratio:guard.limits.maximum_oos_increase_ratio,maximum_total_oos_ratio:guard.limits.maximum_total_oos_ratio,maximum_changed_record_ratio:guard.limits.maximum_changed_record_ratio}}}
 function safeRetailerCatalogueError(error){
@@ -1115,8 +1128,8 @@ async function approveAndExecute(run,registration,validations,registrationEviden
     if(run.reviewed)approvalRequest.reviewed_mixed_change_contract=run.reviewedContract;
     let approved;
     try{
-      if(run.manualConfirmation)invariant(Date.parse(validations[index]?.request.validation_expires_at)>Date.now(),
-        "EXACT_MANUAL_CONFIRMATION_CHILD_VALIDATION_EXPIRED");
+      if(run.manualConfirmation||run.scheduledSegment)invariant(Date.parse(validations[index]?.request.validation_expires_at)>Date.now(),
+        "SEQUENTIAL_CHILD_VALIDATION_EXPIRED");
       approved=await roleCall(run.target,"approver",false,client=>client.query("select public.approve_retailer_offer_sync_batch($1::jsonb) result",[approvalRequest]),run);
     }catch(error){
       const wrapped=controlChildApprovalError(error,registrationEvidence,child,index);
@@ -1145,8 +1158,9 @@ async function approveAndExecute(run,registration,validations,registrationEviden
       throw progress?progress.failed(error):error;
     }
     results.push({validation:validations[index].result,approval,result});
-    if(run.manualConfirmation&&registration.children.length>1) {
-      const log=path.join(OUT,`production-manual-confirmation-${registration.parent_plan_id}-committed-children.jsonl`);
+    if(run.scheduledSegment||(run.manualConfirmation&&registration.children.length>1)) {
+      const label=run.manualConfirmation?"manual-confirmation":"scheduled-refresh";
+      const log=path.join(OUT,`production-${label}-${registration.parent_plan_id}-committed-children.jsonl`);
       fs.appendFileSync(log,`${JSON.stringify(result)}\n`,{flush:true});
     }
   }
@@ -1238,6 +1252,84 @@ function verifyManualConfirmationPostflight(run, before, after) {
   "Exact manual offer postflight differs");
   return { result:"PASS", scopeSegment:run.scopeSegment, timestamps:expected.size, other_changes:0 };
 }
+
+async function executeGuardedParent(run,validations,diagnostic,approvalSha=null) {
+  const registration=registrationRequest(run);
+  if(run.scheduledSegment||(run.manualConfirmation&&registration.children.length>1)) {
+    const label=run.manualConfirmation?"manual-confirmation":"scheduled-refresh";
+    write(`production-${label}-${registration.parent_plan_id}-intent.json`,{
+      ...(approvalSha?{approval_sha256:approvalSha}:{segment:run.scheduledSegment}),
+      parent_plan_id:registration.parent_plan_id,parent_plan_fingerprint:registration.parent_plan_fingerprint,
+      children:registration.children.map(child=>({id:child.child_plan_id,fingerprint:child.artifact.artifact_fingerprint})),
+    },{flag:"wx",flush:true});
+  }
+  diagnostic.database_writes_attempted=1;
+  const registered=await register(run,registration);
+  diagnostic.control_writes_completed=1;
+  diagnostic.control_registration=controlRegistrationEvidence(registration,registered.result);
+  try {
+    const approval=await prepareSequentialParentApproval(run,registration);
+    diagnostic.parent_approval_result=approval?"PASS":"NOT_REQUIRED";
+  } catch(error) {
+    throw controlParentApprovalError(error,diagnostic.control_registration);
+  }
+  const executions=await approveAndExecute(run,registration,validations,diagnostic.control_registration,diagnostic);
+  return {registration,registered,executions};
+}
+
+async function executeScheduledParents(run,base,diagnostic) {
+  const {PROFILES,capture,baselineHash,verifyPostflight}=require("./retailer-offer-refresh-postflight");
+  const profile=PROFILES[PROFILE];
+  const readBaseline=async()=>{
+    const {result:snapshot}=await roleCall(run.target,"validator",true,client=>capture(client,profile));
+    const evidence={schema_version:1,kind:"retailer-offer-refresh-db-baseline",result:"PASS",profile:PROFILE,snapshot};
+    return {...evidence,evidence_hash:baselineHash(evidence)};
+  };
+  const groups=run.scheduledArtifactGroups;
+  invariant(groups?.length&&profile,"SCHEDULED_REFRESH_SCOPE_MISSING");
+  const completed=[],combinedChildren=[],combinedExecutions=[];
+  let previous=await readBaseline();
+  diagnostic.scheduled_completed_segments=completed;
+  for(const {segment,artifacts} of groups) {
+    if(!artifacts.length)continue;
+    diagnostic.scheduled_current_segment=segment;
+    const parentRun={...run,artifacts,scheduledSegment:segment};
+    const validations=await validate(parentRun,diagnostic);
+    validatedScheduledRuns.add(parentRun);
+    const committed=await executeGuardedParent(parentRun,validations,diagnostic);
+    const rows=artifacts.flatMap(artifact=>artifact.rows);
+    const expected=sumDeltas(rows);
+    const transactions=summariseCommittedRefresh(committed.registration.children,committed.executions,expected);
+    const report={...base,execution_offer_ids:rows.map(row=>String(row.offer_id)),review_row_count:0,review_rows:[],
+      executable_plan_count:rows.length,executed_plan_count:rows.length,expected_deltas:expected,
+      executions:committed.executions.map(row=>row.result),transaction_scoped_verification:transactions,registration:committed.registered.result};
+    write(`production-scheduled-${segment}-receipts.json`,report,{flag:"wx",flush:true});
+    const current=await readBaseline();
+    const postflight=verifyPostflight(previous,current.snapshot,report);
+    write(`production-scheduled-${segment}-db-postflight.json`,postflight,{flag:"wx",flush:true});
+    completed.push({segment,registration:committed.registered.result,readback_hash:postflight.postflight_hash,rows:rows.length});
+    combinedChildren.push(...committed.registration.children);
+    combinedExecutions.push(...committed.executions);
+    previous=current;
+  }
+  diagnostic.scheduled_current_segment=null;
+  return {registrations:completed,children:combinedChildren,executions:combinedExecutions};
+}
+
+function assertBoundScheduledReview(run, reviewRows) {
+  const bytes=fs.readFileSync(path.join(OUT,"automation-review-source-contract.json"));
+  invariant(crypto.createHash("sha256").update(bytes).digest("hex")===process.env.RETAILER_REFRESH_REVIEW_CONTRACT_SHA,
+    "SCHEDULED_REFRESH_REVIEW_CONTRACT_HASH_MISMATCH");
+  const proof=JSON.parse(bytes);
+  invariant(proof.kind==="automation-review-source-contract"&&proof.retailer.id===String(config.retailer_id)
+    &&proof.run_id===process.env.GITHUB_RUN_ID&&proof.run_attempt===process.env.GITHUB_RUN_ATTEMPT
+    &&proof.commit_sha===run.head&&proof.approved_mapping_count===config.approved_mapping_count
+    &&Date.parse(proof.expires_at)>Date.now()&&proof.source_fingerprint===run.snapshot.semantic_source_fingerprint
+    &&proof.executable_plan_count===run.artifacts.reduce((count,artifact)=>count+artifact.rows.length,0)
+    &&canonicalHash([...proof.review_offer_ids].sort())===canonicalHash(reviewRows.map(row=>String(row.offer_id)).sort()),
+  "SCHEDULED_REFRESH_REVIEW_SCOPE_DRIFT");
+}
+
 async function executeRefresh(args,diagnostic,reviewed=null){
   const spec=TARGETS[args.target];
   invariant(!process.env.SAFE_UPDATE,"SAFE_UPDATE must be unset");
@@ -1249,7 +1341,9 @@ async function executeRefresh(args,diagnostic,reviewed=null){
   const approvedManifest=loadApprovedManifest().manifest;
   const manualBinding=args.manualConfirmation?migrationBinding(spec.environment):null;
   const manual=args.manualConfirmation?loadExactManualConfirmation(ROOT,config,args,approvedManifest,{...spec,...manualBinding}):null;
-  if(args.mode==="apply"&&config.preparation_only===true)invariant(manual,"REFRESH_PROFILE_NOT_ACTIVATED");
+  const scheduled=!reviewed&&scheduledExecutionAllowed(config.scheduled_execution,args);
+  if(scheduled)invariant(git("rev-parse","HEAD")===process.env.GITHUB_SHA,"SCHEDULED_REFRESH_RELEASE_COMMIT_MISMATCH");
+  if(args.mode==="apply"&&config.preparation_only===true)invariant(manual||scheduled,"REFRESH_PROFILE_NOT_ACTIVATED");
   const retained=manual?bindManualSource(manual,args.sourceCapture):null;
   // The configured ordinary apply cannot bypass owner scope by omitting a YAML operation/selector.
   const exactScope=!reviewed&&((args.mode==="apply"&&(config.require_exact_confirmation_scope===true||config.exact_confirmation_scope))
@@ -1264,6 +1358,11 @@ async function executeRefresh(args,diagnostic,reviewed=null){
   enforceConfirmationOnly(run,process.env[`${config.phase_prefix}_CONFIRMATIONS_ONLY`]);
   const counts={};for(const row of run.classification.rows)counts[row.action]=(counts[row.action]||0)+1;
   const reviewRows=(run.classification.quarantined_rows||[]).map(row=>reviewReportRow(row,{confirmedPricePolicy:confirmedPricePolicyFor(config,run.target)}));
+  if(scheduled)assertBoundScheduledReview(run,reviewRows);
+  if(config.scheduled_execution&&args.mode==="dry-run"&&process.env.RETAILER_REFRESH_PHASE==="idempotency"){
+    invariant(run.artifacts.every(artifact=>artifact.rows.every(row=>row.action==="VERIFY_NO_CHANGE")),
+      "SCHEDULED_REFRESH_IDEMPOTENCY_COMMERCIAL_DRIFT");
+  }
   const reportContext=executionReportContext(run);
   if(run.artifacts.length===0){
     if(exactScope)enforceExactConfirmationScope(run,exactScope,[],config);
@@ -1271,9 +1370,11 @@ async function executeRefresh(args,diagnostic,reviewed=null){
     write(`${args.target}-${args.mode}.json`,output);
     return output;
   }
-  const validations=await validate(run,diagnostic);
-  diagnostic.validator_result="PASS";
-  diagnostic.guard_results.push({guard:"VALIDATOR",result:"PASS",batches:validations.length});
+  const validations=scheduled?[]:await validate(run,diagnostic);
+  if(!scheduled){
+    diagnostic.validator_result="PASS";
+    diagnostic.guard_results.push({guard:"VALIDATOR",result:"PASS",batches:validations.length});
+  }
   const appliedExpected=run.artifacts.reduce((total,artifact)=>{for(const key of Object.keys(total.row_count_deltas))total.row_count_deltas[key]+=artifact.expected_deltas.row_count_deltas[key];for(const key of Object.keys(total.logical_field_deltas))total.logical_field_deltas[key]+=artifact.expected_deltas.logical_field_deltas[key];return total},{row_count_deltas:{...ZERO_ROWS},logical_field_deltas:{...ZERO_LOGICAL}});
   const executablePlanCount=run.artifacts.reduce((sum,artifact)=>sum+artifact.rows.length,0);
   const executionOfferIds=run.artifacts.flatMap(artifact=>artifact.rows.map(row=>String(row.offer_id))).sort((a,b)=>Number(a)-Number(b));
@@ -1281,26 +1382,23 @@ async function executeRefresh(args,diagnostic,reviewed=null){
   const verificationOfferIds=run.artifacts.flatMap(artifact=>artifact.rows.filter(row=>row.action==="VERIFY_NO_CHANGE").map(row=>String(row.offer_id))).sort((a,b)=>Number(a)-Number(b));
   enforceProtectedStockReportScope(run,{executionOfferIds,stockChangeOfferIds,verificationOfferIds});
   if(exactScope)diagnostic.exact_confirmation_scope=enforceExactConfirmationScope(run,exactScope,validations,config);
-  const base={result:reviewRows.length||run.classification.deferred_changed_offer_ids?.length?"PASS_WITH_REVIEW":"PASS",mode:args.mode,target:args.target,project_ref:spec.ref,...reportContext,approved_mapping_count:config.approved_mapping_count,execution_offer_ids:executionOfferIds,stock_change_offer_ids:stockChangeOfferIds,verification_offer_ids:verificationOfferIds,deferred_changed_offer_ids:run.classification.deferred_changed_offer_ids||[],executable_plan_count:executablePlanCount,executed_plan_count:0,review_row_count:reviewRows.length,blocked_row_count:0,scope:{mappings:config.approved_mapping_count,offers:config.approved_mapping_count,children:run.artifacts.length,rows:executablePlanCount},approved_scope_segments:scopeSegmentSummary(approvedManifest,run.classification,run.artifacts),classification:counts,review_rows:reviewRows,expected_deltas:appliedExpected,validator_batches:validations.length,safe_update:"unset"};
+  const base={result:reviewRows.length||run.classification.deferred_changed_offer_ids?.length?"PASS_WITH_REVIEW":"PASS",mode:args.mode,target:args.target,project_ref:spec.ref,...reportContext,approved_mapping_count:config.approved_mapping_count,execution_offer_ids:executionOfferIds,stock_change_offer_ids:stockChangeOfferIds,verification_offer_ids:verificationOfferIds,deferred_changed_offer_ids:run.classification.deferred_changed_offer_ids||[],executable_plan_count:executablePlanCount,executed_plan_count:0,review_row_count:reviewRows.length,blocked_row_count:0,scope:{mappings:config.approved_mapping_count,offers:config.approved_mapping_count,children:run.artifacts.length,rows:executablePlanCount},approved_scope_segments:scopeSegmentSummary(approvedManifest,run.classification,run.artifacts),classification:counts,review_rows:reviewRows,expected_deltas:appliedExpected,validator_batches:scheduled?run.artifacts.length:validations.length,safe_update:"unset"};
   if(args.mode==="dry-run"){write(`${args.target}-dry-run.json`,base);return base}
-  if(manual)validatedManualRuns.add(run);
-  const registration=registrationRequest(run);
-  if(manual&&registration.children.length>1)
-    write(`production-manual-confirmation-${registration.parent_plan_id}-intent.json`,{
-      approval_sha256:args.manualConfirmation,parent_plan_id:registration.parent_plan_id,parent_plan_fingerprint:registration.parent_plan_fingerprint,
-      children:registration.children.map(child=>({id:child.child_plan_id,fingerprint:child.artifact.artifact_fingerprint})),
-    },{flag:"wx",flush:true});
-  diagnostic.database_writes_attempted=1;
-  const registered=await register(run,registration);
-  diagnostic.control_writes_completed=1;
-  diagnostic.control_registration=controlRegistrationEvidence(registration,registered.result);
-  try{
-    const parentApproval=await prepareSequentialParentApproval(run,registration);
-    diagnostic.parent_approval_result=parentApproval?"PASS":"NOT_REQUIRED";
-  }catch(error){
-    throw controlParentApprovalError(error,diagnostic.control_registration);
+  if(scheduled) {
+    const applied=await executeScheduledParents(run,base,diagnostic);
+    const transactions=summariseCommittedRefresh(applied.children,applied.executions,appliedExpected);
+    const output={...base,executed_plan_count:executablePlanCount,
+      approved_scope_segments:scopeSegmentSummary(approvedManifest,run.classification,run.artifacts,true),
+      registrations:applied.registrations,executions:applied.executions.map(row=>row.result),transaction_scoped_verification:transactions,
+      business:{products_delta:0,variants_delta:0,mappings_delta:0,offers_delta:0,price_history_delta:transactions.price_history_delta,offers_refreshed:executablePlanCount},recovery_calls:0};
+    Object.assign(diagnostic,{approver_result:"PASS",executor_result:"PASS",approvals_created:applied.executions.length,
+      approvals_consumed:applied.executions.length,database_writes_completed:applied.executions.length,business_writes_completed:executablePlanCount,validator_result:"PASS"});
+    diagnostic.guard_results.push({guard:"VALIDATOR",result:"PASS",batches:applied.executions.length});
+    write(`${args.target}-apply.json`,output);
+    return output;
   }
-  const executions=await approveAndExecute(run,registration,validations,diagnostic.control_registration,diagnostic);
+  if(manual)validatedManualRuns.add(run);
+  const {registration,registered,executions}=await executeGuardedParent(run,validations,diagnostic,args.manualConfirmation);
   diagnostic.approver_result="PASS";
   diagnostic.executor_result="PASS";
   diagnostic.approvals_created=executions.length;

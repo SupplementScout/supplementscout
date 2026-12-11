@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "fix/prepare-pplabs-scheduled-refresh": false,
       "fix/exact-manual-confirmation-bitmap": false,
       "fix/exact-manual-sequential-confirmations": false,
       "fix/pplabs-exact-manual-confirmation-20261211": false,

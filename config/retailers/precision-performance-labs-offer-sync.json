@@ -30,6 +30,8 @@
   },
   "guardrails": {
     "preserve_existing_urls": true,
+    "require_unchanged_shipping": true,
+    "quarantine_shipping_policy_drift": true,
     "allow_two_capture_price_confirmation": false,
     "allowed_existing_offer_hosts": [
       "www.precisionperformancelabs.co.uk"
@@ -74,6 +76,13 @@
     "maximum_price_change_absolute_gbp": "20.00"
   },
   "preparation_only": true,
+  "scheduled_execution": {
+    "gate": "PPLABS_REFRESH_ENABLED",
+    "workflow_ref": "SupplementScout/supplementscout/.github/workflows/fit-house-offer-refresh.yml@refs/heads/main",
+    "job": "pplabs-offer-refresh",
+    "cron": "17 9,21 * * *",
+    "segments": ["A", "B"]
+  },
   "exact_manual_confirmation": {
     "path": "config/retailers/precision-performance-labs-exact-manual-confirmation-20261211.json",
     "sha256": "e321100327517e00773162bf3ab002bc670e505017f6324e2261bdf512c22a4a",

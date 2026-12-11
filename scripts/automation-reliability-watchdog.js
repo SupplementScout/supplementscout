@@ -61,7 +61,17 @@ function invariant(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-function loadConfig(file = CONFIG_PATH) {
+function validScheduleLiveness(settings) {
+  return settings && Number.isInteger(settings.cadence_minutes) && settings.cadence_minutes > 0
+    && Number.isInteger(settings.healthy_max_age_minutes) && settings.healthy_max_age_minutes >= settings.cadence_minutes
+    && Number.isInteger(settings.delayed_max_age_minutes) && settings.delayed_max_age_minutes > settings.healthy_max_age_minutes;
+}
+
+function monitoredBacklogFor(config, profile) {
+  return profile.activation_backlog || config.monitored_backlog.retailers[String(profile.id)];
+}
+
+function loadConfig(file = CONFIG_PATH, env = process.env) {
   const config = JSON.parse(fs.readFileSync(file, "utf8"));
   invariant(config.schema_version === 3, "Unsupported watchdog config");
   invariant(
@@ -73,10 +83,7 @@ function loadConfig(file = CONFIG_PATH) {
     && config.commercial_freshness.warning_horizon_hours < MAXIMUM_CURRENT_OFFER_AGE_HOURS,
   "Watchdog commercial warning horizon is invalid");
   const liveness = config.retailer_schedule_liveness;
-  invariant(liveness && Number.isInteger(liveness.cadence_minutes) && liveness.cadence_minutes > 0
-    && Number.isInteger(liveness.healthy_max_age_minutes) && liveness.healthy_max_age_minutes >= liveness.cadence_minutes
-    && Number.isInteger(liveness.delayed_max_age_minutes) && liveness.delayed_max_age_minutes > liveness.healthy_max_age_minutes,
-  "Watchdog retailer liveness thresholds are invalid");
+  invariant(validScheduleLiveness(liveness), "Watchdog retailer liveness thresholds are invalid");
   invariant(
     Array.isArray(config.platform_checks) && config.platform_checks.length > 0,
     "Watchdog platform checks are missing",
@@ -144,6 +151,16 @@ function loadConfig(file = CONFIG_PATH) {
   for (const profile of config.retailers) {
     invariant(profile.job_name === undefined || /^[a-z0-9-]+$/.test(profile.job_name), `Watchdog job binding is invalid for retailer ${profile.id}`);
     invariant(profile.enabled === undefined || typeof profile.enabled === "boolean", `Watchdog enabled flag is invalid for retailer ${profile.id}`);
+    invariant(profile.schedule_liveness === undefined || validScheduleLiveness(profile.schedule_liveness),
+      `Watchdog profile liveness thresholds are invalid for retailer ${profile.id}`);
+    if (profile.activation_gate !== undefined) {
+      invariant(profile.enabled === false && typeof profile.activation_gate === "string"
+        && /^[A-Z][A-Z0-9_]+_REFRESH_ENABLED$/.test(profile.activation_gate) && profile.activation_backlog
+        && !baseline.retailers[String(profile.id)], `Watchdog activation binding is invalid for retailer ${profile.id}`);
+      profile.enabled = env[profile.activation_gate] === "true";
+    }
+    invariant(profile.activation_backlog === undefined || profile.activation_gate,
+      `Watchdog activation backlog must have a gate for retailer ${profile.id}`);
     invariant(profile.artifact_name_prefix === undefined || (typeof profile.artifact_name_prefix === "string" && /^[a-z0-9-]+-$/.test(profile.artifact_name_prefix)), `Watchdog artifact prefix is invalid for retailer ${profile.id}`);
     invariant(
       profile.stages &&
@@ -186,7 +203,7 @@ function loadConfig(file = CONFIG_PATH) {
         `Watchdog review publication binding is invalid for retailer ${profile.id}`,
       );
     }
-    const rule = baseline.retailers[String(profile.id)];
+    const rule = monitoredBacklogFor(config, profile);
     // A disabled profile has no observations or approved backlog baseline yet.
     if (!rule && profile.enabled === false) continue;
     invariant(
@@ -764,8 +781,8 @@ function commercialFreshnessResult(evaluation, settings, now = new Date(), basel
 
 function applyOperationalSignals(evaluation, profile, config, now) {
   const commercial = commercialFreshnessResult(evaluation, config.commercial_freshness, now,
-    config.monitored_backlog.retailers[evaluation.retailer_id]);
-  const schedule = retailerScheduleLiveness(profile, evaluation.stages, config.retailer_schedule_liveness, now);
+    monitoredBacklogFor(config, profile));
+  const schedule = retailerScheduleLiveness(profile, evaluation.stages, profile.schedule_liveness || config.retailer_schedule_liveness, now);
   const failures = [...new Set([...evaluation.failures, ...commercial.failures, ...(schedule?.failure_code ? [schedule.failure_code] : [])])];
   return { ...evaluation, legacy_integrity_result: evaluation.result,
     result: failures.length ? "FAIL" : evaluation.result,
@@ -1412,7 +1429,7 @@ async function run(options, dependencies = {}) {
     retailers.push(
       applyOperationalSignals(applyMonitoredBacklog(
         evaluated,
-        config.monitored_backlog.retailers[String(profile.id)],
+        monitoredBacklogFor(config, profile),
       ), profile, config, now),
     );
   }

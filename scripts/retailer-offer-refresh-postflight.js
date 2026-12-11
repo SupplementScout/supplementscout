@@ -7,21 +7,22 @@ const { canonicalJson, normalizeDecimalString } = require("./lib/canonical-json"
 const { canonicalizeTimestamps, timestampEpochNanoseconds } = require("./lib/canonical-timestamp");
 const { reconcileApprovedCatalogueScope } = require("./lib/feed-variant-guards");
 const { normalizeConnectionString, withPostgresRoleSession } = require("./lib/retailer-offer-sync/production-role-session");
-const { mixedRefreshContract } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
-const sourceProfile = require("../config/retailers/holland-barrett-offer-sync.json");
+const { mixedRefreshContract,sharedRunnerProfile } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
+
+function sharedProfile(key) {
+  const source = sharedRunnerProfile(key);
+  return { retailerId: String(source.retailer_id), retailerName: source.retailer_name,
+    credential: `${source.environment_prefix}_VALIDATOR_DATABASE_URL`,
+    manifestPath: source.manifest_path, approvedMappingCount: source.approved_mapping_count };
+}
 
 const ROOT = path.resolve(__dirname, "..");
 const VALIDATOR_LOGIN = "supplementscout_production_validator_login";
 const VALIDATOR_ROLE = "retailer_catalogue_production_validator";
 const PROFILES = Object.freeze({
   "gym-high": { retailerId:"1",retailerName:"GYM HIGH",credential:"GYM_HIGH_VALIDATOR_DATABASE_URL",approvedMappingCount:66 },
-  "holland-barrett": {
-    retailerId: String(sourceProfile.retailer_id),
-    retailerName: sourceProfile.retailer_name,
-    credential: `${sourceProfile.environment_prefix}_VALIDATOR_DATABASE_URL`,
-    manifestPath: sourceProfile.manifest_path,
-    approvedMappingCount: sourceProfile.approved_mapping_count,
-  },
+  "precision-performance-labs": sharedProfile("precision-performance-labs"),
+  "holland-barrett": sharedProfile("holland-barrett"),
   "10-reps": {
     retailerId: "14",
     retailerName: "10 Reps",

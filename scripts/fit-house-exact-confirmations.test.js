@@ -10,6 +10,9 @@ const {buildVerifiedNoChangePlan,buildVerifiedNoChangeDryRun}=require('./verifie
 const {buildDryRunArtifact}=require('./import-products');
 const {migrationBinding}=require('./lib/environment-migrations');
 const {sha256}=require('./lib/shopify-snapshot-reader');
+const {scheduledExecutionAllowed,scheduledRowGroups}=require('./lib/retailer-offer-sync/scheduled-execution');
+const pplabs=require('../config/retailers/precision-performance-labs-offer-sync.json');
+const pplabsManifest=require('../config/retailers/precision-performance-labs-offer-manifest.json');
 const {projectRowManifestOfferSyncState,ROW_MANIFEST_OFFER_SYNC_KEYS}=require('./lib/reviewed-catalogue-state');
 const activeConfig=require('../config/retailers/fit-house-offer-sync.json'),prior=require('./test-fixtures/retailer-quarantine-captured-evidence-2026-11-09.json');
 // Archived policy is exercised only as a historical gate fixture, never active runtime configuration.
@@ -137,8 +140,8 @@ test('retired exact selector is absent from the active policy and catalogue',()=
 test('process gate is mandatory for configured ordinary apply, after SQL and before registration',()=>{
  const source=engine.executeRefresh.toString();
  assert.match(source,/args\.mode==="apply"&&\(config\.require_exact_confirmation_scope===true\|\|config\.exact_confirmation_scope\)/);
- const validation=source.indexOf('await validate(run,diagnostic)'),gate=source.indexOf('diagnostic.exact_confirmation_scope=enforceExactConfirmationScope'),writes=source.indexOf('diagnostic.database_writes_attempted=1'),registration=source.indexOf('await register(run,registration)');
- assert.ok(validation>=0&&gate>validation&&writes>gate&&registration>writes);
+ const validation=source.indexOf('await validate(run,diagnostic)'),gate=source.indexOf('diagnostic.exact_confirmation_scope=enforceExactConfirmationScope'),registration=source.indexOf('await executeGuardedParent(run,validations');
+ assert.ok(validation>=0&&gate>validation&&registration>gate);
  assert.match(source,/if\(run\.artifacts\.length===0\)\{\s*if\(exactScope\)enforceExactConfirmationScope/);
 });
 test('actual ordinary apply control flow reaches no registration for drift, even without a scope selector',async t=>{
@@ -172,8 +175,8 @@ test('actual ordinary apply control flow reaches no registration for drift, even
 const workflow=yaml.load(fs.readFileSync(path.join(ROOT,'.github/workflows/fit-house-offer-refresh.yml'),'utf8'));
 const outputs={artifact_id:'1',artifact_digest:'sealed',source_contract_sha256:'bound',review_scope_fingerprint:'scope'};
 function enabled(item,operation,retailer='fit-house',event='workflow_dispatch',schedule='47 2 * * *'){
- const needs=Object.fromEntries(['fit-house-offer-refresh','ten-reps-offer-refresh','gladiator-nutrition-offer-refresh'].map(k=>[k,{outputs}]));
- return Boolean(vm.runInNewContext(item.if.replace(/^\$\{\{\s*|\s*\}\}$/g,'').replace(/needs\.([a-z-]+)/g,(_,key)=>`needs["${key}"]`),{github:{ref:'refs/heads/main',event_name:event,event:{schedule}},inputs:{operation,retailer},needs,always:()=>true,success:()=>true},{timeout:1000}));
+ const needs=Object.fromEntries(['fit-house-offer-refresh','ten-reps-offer-refresh','gladiator-nutrition-offer-refresh','holland-barrett-offer-refresh','pplabs-offer-refresh'].map(k=>[k,{outputs}]));
+ return Boolean(vm.runInNewContext(item.if.replace(/^\$\{\{\s*|\s*\}\}$/g,'').replace(/needs\.([a-z-]+)/g,(_,key)=>`needs["${key}"]`),{github:{ref:'refs/heads/main',event_name:event,event:{schedule}},inputs:{operation,retailer},vars:{},needs,always:()=>true,success:()=>true},{timeout:1000}));
 }
 test('retired exact operation is unavailable and cannot enable any job or another retailer',()=>{
  assert.equal(workflow.on.workflow_dispatch.inputs.operation.options.includes('apply-exact-confirmations'),false);
@@ -429,4 +432,87 @@ test('shared runner registers the sealed child order and blocks B or a partial r
  actualStates.get(f.targets[1].offer_id).last_checked_at=capturedAt;
  await assert.rejects(execute('B'),/REGISTRATION_BOUNDARY/);
  assert.equal(harness.validated[1].flat().join(','),f.manifest.scope_segments.B.join(','));
+});
+
+test('scheduled apply needs the exact PPLabs cron, protected job, first attempt and whole approved scope',()=>{
+ const policy=pplabs.scheduled_execution;
+ const args={target:'production',mode:'apply',isolateUnsafe:true};
+ const env={GITHUB_ACTIONS:'true',GITHUB_EVENT_NAME:'schedule',GITHUB_REF:'refs/heads/main',GITHUB_WORKFLOW_REF:policy.workflow_ref,
+  GITHUB_JOB:policy.job,GITHUB_REPOSITORY:'SupplementScout/supplementscout',GITHUB_RUN_ID:'3',GITHUB_RUN_ATTEMPT:'1',
+  GITHUB_SHA:'a'.repeat(40),GITHUB_EVENT_PATH:'test-event.json',[policy.gate]:'true'};
+ const evidence=()=>JSON.stringify({schedule:policy.cron});
+ assert.equal(scheduledExecutionAllowed(policy,args,env,evidence),true);
+ for (const [key,value] of [[policy.gate,'false'],['GITHUB_RUN_ATTEMPT','2'],['GITHUB_JOB','another-job'],
+  ['GITHUB_WORKFLOW_REF','workflow@refs/heads/sandbox'],['GITHUB_EVENT_NAME','workflow_dispatch'],['GITHUB_REF','refs/heads/sandbox']])
+  assert.equal(scheduledExecutionAllowed(policy,args,{...env,[key]:value},evidence),false,key);
+ for (const overrides of [{scopeSegment:'B'},{manualConfirmation:'a'.repeat(64)},{target:'staging'},{isolateUnsafe:false}])
+  assert.equal(scheduledExecutionAllowed(policy,{...args,...overrides},env,evidence),false);
+ assert.equal(scheduledExecutionAllowed(policy,args,env,()=>JSON.stringify({schedule:'17 8 * * *'})),false);
+ const groups=scheduledRowGroups(policy.segments,pplabsManifest,pplabsManifest.rows);
+ assert.deepEqual(groups.map(({segment,rows})=>[segment,rows.length,Math.ceil(rows.length/20)]),[['A',671,34],['B',668,34]]);
+ const held=['4881','5061','5062','6120','6121','6122'];
+ assert.equal(groups.flatMap(group=>group.rows).some(row=>held.includes(row.offer_id)),false);
+ assert.throws(()=>scheduledRowGroups(['B'],pplabsManifest,pplabsManifest.rows),/differs from the manifest/);
+ const overlap=structuredClone(pplabsManifest);
+ overlap.scope_segments.B.push(overlap.scope_segments.A[0]);
+ assert.throws(()=>scheduledRowGroups(policy.segments,overlap,pplabsManifest.rows),/overlap/);
+});
+
+test('a scheduled partition is independently reconciled before the second parent can register',async()=>{
+ const filename=path.join(ROOT,'scripts/fit-house-offer-refresh.js'),nativeRequire=createRequire(filename);
+ const fixtureData=fixture();
+ const rows=fixtureData.run.artifacts[0].rows.slice(0,2);
+ const caseRun=async failA=>{
+  const harness={events:[],failA};
+  const runtime={exports:{}};
+  const requireForTest=id=>{
+   if(id==='./retailer-offer-refresh-postflight')return {
+    PROFILES:{'precision-performance-labs':{}},capture:async()=>({clock:harness.events.length}),baselineHash:()=> 'test-baseline',
+    verifyPostflight(_before,_after,report){
+     assert.equal(report.executions.length,1);
+     const segment=harness.events.at(-1).split(' ')[1];
+     harness.events.push('postflight '+segment);
+     if(failA&&segment==='A')throw new Error('INDEPENDENT_POSTFLIGHT_FAILED');
+     return {postflight_hash:'verified-'+segment};
+    },
+   };
+   if(id==='./lib/retailer-offer-sync/sequential-execution-progress')return {
+    ...nativeRequire(id),summariseCommittedRefresh:()=>({price_history_delta:0}),
+   };
+   return nativeRequire(id);
+  };
+  vm.runInNewContext(fs.readFileSync(filename,'utf8')+`
+   roleCall=async(_target,kind,readOnly,callback)=>{if(kind!=="validator"||!readOnly)throw new Error("POSTFLIGHT_ROLE_DRIFT");return{result:await callback({})};};
+   write=()=>{};
+   validate=async run=>{harness.events.push("validate "+run.scheduledSegment);return [{result:{valid:true}}];};
+   executeGuardedParent=async run=>{
+    if(!validatedScheduledRuns.has(run))throw new Error("PARENT_VALIDATION_REQUIRED");
+    harness.events.push("commit "+run.scheduledSegment);
+    return {registration:{children:[]},registered:{result:{}},executions:[{result:{status:"APPLIED"}}]};
+   };
+   module.exports.underTest=executeScheduledParents;
+  `,{module:runtime,exports:runtime.exports,require:requireForTest,__dirname:path.dirname(filename),__filename:filename,
+    process:{env:{RETAILER_REFRESH_PROFILE:'precision-performance-labs'}},Buffer,console,URL,Date,setTimeout,clearTimeout,harness},{timeout:1000});
+  const run={target:'production',scheduledArtifactGroups:['A','B'].map((segment,index)=>({segment,artifacts:[{rows:[rows[index]]}]}))};
+  const result=runtime.exports.underTest(run,{result:'PASS'}, {});
+  if(failA)await assert.rejects(result,/INDEPENDENT_POSTFLIGHT_FAILED/);
+  else assert.equal((await result).registrations.length,2);
+  return harness.events;
+ };
+ assert.deepEqual(await caseRun(false),['validate A','commit A','postflight A','validate B','commit B','postflight B']);
+ assert.deepEqual(await caseRun(true),['validate A','commit A','postflight A']);
+});
+
+test('PPLabs shipping drift and aggregate stock observations become read-only review cards',()=>{
+ const {PROFILES}=require('./lib/automation-review-publication-profiles');
+ const publication=PROFILES['precision-performance-labs'];
+ assert.equal(publication.manualReviewOnly,true);
+ assert.deepEqual(publication.automaticPublicationEvents,['schedule']);
+ for(const reason of ['SHIPPING_POLICY_DRIFT','MASS_OOS']){
+  const card=publication.reviewCard({price:'70.00',shipping_cost:'2.49',total_price:'72.49',in_stock:true},{
+   action:'READ_ONLY_REVIEW',evidence_reason:reason,
+  });
+  assert.equal(card.operationType,'MANUAL_REVIEW');
+  assert.deepEqual(card.proposedState,{catalogue_action:'KEEP_UNCHANGED',review_only:true,automatic_action:false});
+ }
 });
