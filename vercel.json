@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "fix/shopify-catalogue-image-evidence-20261210": false,
       "fix/typed-owner-metadata-20261210": false,
       "fix/shared-physical-count-20261210": false,
       "fix/shared-refresh-postflight-20261210": false,

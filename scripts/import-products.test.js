@@ -9644,6 +9644,90 @@ test("reviewed V2 keeps direct and affiliate URLs separate and hash-locks its ta
   assert.match(blocked.blockedRows[0].reason, /parent identity contract mismatch|URL/);
 });
 
+test("reviewed Shopify creation carries the exact native image to the protected product plan", async () => {
+  const profile = reviewedV2Profile("PRODUCTION");
+  const source = profile.profile.rows[0];
+  const website = "https://www.precisionperformancelabs.co.uk";
+  const retailer = { id: 17, name: "Precision Performance Labs", slug: "precision-performance-labs", website };
+  profile.manifest.retailer = retailer;
+  source.external_url = website + "/products/creatine?variant=" + source.external_variant_id;
+  const image = "https://cdn.shopify.com/s/files/1/1234/creatine.png?v=42";
+  const row = baseCanonicalFeedRow({
+    retailer_name: retailer.name, retailer_website: retailer.website,
+    external_product_id: source.external_product_id, external_variant_id: source.external_variant_id,
+    external_sku: "EX-CREATINE-500", external_url: source.external_url, affiliate_url: source.affiliate_url,
+    image: "", merchant_image_url: image, shopify_image_capture_sha256: "a".repeat(64),
+  });
+  const snapshot = { store_origin: website, products: [{
+    id: source.external_product_id, handle: "creatine", title: row.product_name,
+    variants: [{ id: source.external_variant_id, sku: row.external_sku }],
+    images: [{ product_id: source.external_product_id, variant_ids: [source.external_variant_id], src: image }],
+  }] };
+  const options = { safeCreate: true, reviewedCatalogueProfile: profile,
+    reviewedShopifySource: { snapshot, sha256: row.shopify_image_capture_sha256 } };
+  const normalized = normalizeCanonicalRetailerFeedRows([row], options);
+  setSupabaseForTests(createMockSupabase(reviewedSeed({ retailers: [profile.manifest.retailer] })));
+  const result = await runImportRowsRaw(normalized, { mode: "feed", dryRun: true, safeCreate: true, rowsAlreadyNormalized: true });
+  assert.equal(result.report.approvedRows.length, 1, JSON.stringify(result.blockedRows));
+  assert.equal(result.report.approvedRows[0].importPlan.product.values.image, image);
+  assert.notEqual(sourceRowFingerprint(normalized[0]), sourceRowFingerprint({ ...normalized[0], merchant_image_url: "" }));
+
+  const missing = { ...row, merchant_image_url: "" };
+  const noCapture = { mode: "feed", dryRun: true, safeCreate: true, reviewedCatalogueProfile: profile };
+  await assert.rejects(() => runImportRowsRaw(
+    [{ ...missing, shopify_image_capture_sha256: "" }], noCapture,
+  ), /reviewed Shopify image snapshot is required/);
+  await assert.rejects(() => runImportRowsRaw(
+    [{ ...missing, shopify_image_exception: "Approved packaging unavailable" }], noCapture,
+  ), /reviewed Shopify image snapshot is required/);
+  const mapped = structuredClone(profile);
+  mapped.profile.rows[0].action = "map_existing_variant";
+  assert.doesNotThrow(() => normalizeCanonicalRetailerFeedRows(
+    [{ ...missing, shopify_image_capture_sha256: "" }],
+    { safeCreate: true, reviewedCatalogueProfile: mapped },
+  ));
+  assert.throws(() => normalizeCanonicalRetailerFeedRows([missing], options), /exact Shopify merchant_image_url/);
+  const exception = { ...missing, shopify_image_exception: "Owner-reviewed packaging evidence unavailable" };
+  setSupabaseForTests(createMockSupabase(reviewedSeed({ retailers: [retailer] })));
+  const reviewedException = normalizeCanonicalRetailerFeedRows([exception], options);
+  const allowedException = await runImportRowsRaw(reviewedException, { ...noCapture, rowsAlreadyNormalized: true });
+  assert.equal(allowedException.report.approvedRows.length, 1, JSON.stringify(allowedException.blockedRows));
+  assert.equal(allowedException.report.approvedRows[0].importPlan.product.values.image, null);
+  assert.throws(() => normalizeCanonicalRetailerFeedRows([row], {
+    ...options, reviewedShopifySource: { ...options.reviewedShopifySource, sha256: "b".repeat(64) },
+  }), /image capture or source identity mismatch/);
+
+  for (const changedIdentity of [
+    p => { p.id = "10000000000999"; },
+    p => { p.variants[0].id = "20000000000999"; },
+  ]) {
+    const changed = structuredClone(snapshot);
+    changedIdentity(changed.products[0]);
+    assert.throws(() => normalizeCanonicalRetailerFeedRows([row], {
+      ...options, reviewedShopifySource: { ...options.reviewedShopifySource, snapshot: changed },
+    }), /image capture or source identity mismatch/);
+  }
+  const ambiguous = structuredClone(snapshot);
+  ambiguous.products[0].variants.push({ id: "20000000000999" });
+  Object.assign(ambiguous.products[0].images[0], { variant_ids: [], position: 1 });
+  assert.throws(() => normalizeCanonicalRetailerFeedRows([row], {
+    ...options, reviewedShopifySource: { ...options.reviewedShopifySource, snapshot: ambiguous },
+  }), /exact Shopify merchant_image_url/);
+
+  for (const invalidImage of [
+    { product_id: "another-product" },
+    { src: "https://cdn.shopify.com/s/files/a%ZZ.png" },
+    { src: "https://cdn.shopify.com/s/files/a%5Cb.png" },
+    { src: "https://cdn.shopify.com.evil.test/s/files/a.png" },
+  ]) {
+    const changed = structuredClone(snapshot);
+    Object.assign(changed.products[0].images[0], invalidImage);
+    assert.throws(() => normalizeCanonicalRetailerFeedRows([row], {
+      ...options, reviewedShopifySource: { ...options.reviewedShopifySource, snapshot: changed },
+    }), /exact Shopify merchant_image_url/);
+  }
+});
+
 test("reviewed V2 reuses a persisted retailer slug instead of deriving it from the display name", async () => {
   const row = baseCanonicalFeedRow({ retailer_name: "Registered & Nutrition", product_id: "742" });
   const profile = reviewedV2Profile("PRODUCTION");
