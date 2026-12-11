@@ -1,9 +1,11 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),test=require('node:test'),vm=require('node:vm'),yaml=require('js-yaml');
 const {createRequire}=require('node:module');
 const engine=require('./fit-house-offer-refresh');
-const {enforceExactConfirmationScope,idsHash,loadExactConfirmationScope}=require('./lib/retailer-offer-sync/exact-confirmation-scope');
+const {enforceExactConfirmationScope,idsHash,loadExactConfirmationScope,loadExactManualConfirmation}=require('./lib/retailer-offer-sync/exact-confirmation-scope');
 const {reconcileApprovedCatalogueScope}=require('./lib/feed-variant-guards');
 const {sealArtifact}=require('./lib/retailer-offer-sync/artifacts');
+const {createHash,randomUUID}=require('node:crypto');
+const {tmpdir}=require('node:os');
 const {buildVerifiedNoChangePlan}=require('./verified-no-change-offer-refresh');
 const {migrationBinding}=require('./lib/environment-migrations');
 const {sha256}=require('./lib/shopify-snapshot-reader');
@@ -189,4 +191,119 @@ test('ordinary operations keep their job/publication choices and existing permis
  const ds=require('../config/retailers/discount-supplements-approved-offer-manifest.json');
  const segment=Object.keys(ds.scope_segments)[0],rows=ds.rows.map(row=>({offer_id:String(row.offer_id)}));
  assert.equal(engine.selectApprovedScopeSegment(rows,{quarantined_rows:[]},ds,segment).length,ds.scope_segments[segment].length);
+});
+function manualFixture(t) {
+ const dir=fs.mkdtempSync(path.join(tmpdir(),'exact-manual-confirmation-'));
+ t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const rawSha=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const save=(file,value)=>{
+  const bytes=JSON.stringify(value);
+  fs.mkdirSync(path.dirname(file),{recursive:true});
+  fs.writeFileSync(file,bytes);
+  return rawSha(bytes);
+ };
+ const f=fixture();
+ const first=f.run.artifacts[0].rows[0], plan=first.atomic_plan;
+ const mapping=plan.expected_state.retailer_product;
+ const row={...first,retailer_product_id:String(mapping.id),external_product_id:mapping.external_product_id,
+  external_variant_id:mapping.external_variant_id,source_captured_at:capturedAt};
+ const targetRow={offer_id:row.offer_id,mapping_id:row.retailer_product_id,canonical_product_id:String(plan.product.id),
+  canonical_variant_id:String(plan.product_variant.id),external_product_id:row.external_product_id,external_variant_id:row.external_variant_id};
+ const manifest={rows:[targetRow],scope_segments:{A:[row.offer_id]}};
+ const binding={...migrationBinding('PRODUCTION'),ref:evidence.target_project_ref,identity:evidence.target_database_identity};
+ const child=sealArtifact({kind:'retailer-existing-offer-mixed-batch-execution',state:'DRY_RUN_READY',block:null,
+  target_environment:'PRODUCTION',target_project_ref:binding.ref,target_database_identity:binding.identity,retailer_slug:'fit-house',retailer_id:'9',
+  expected_migration_fingerprint:binding.fingerprint,expected_migration_versions:binding.versions,
+  source_captured_at:capturedAt,source_snapshot_fingerprint:sourceHash,expected_deltas:delta,rows:[row]});
+ const expiry=new Date(NOW+3600000).toISOString();
+ const packet={executable:false,approval_issued:false,authorized_proposal_sha256:'a'.repeat(64),
+  source_capture_at:capturedAt,source_valid_until:expiry,packages:[{segment:'A',child,
+   validation:[{artifact_fingerprint:child.artifact_fingerprint,valid:true,status:'DRY_RUN_VALIDATED',row_count:1}]}]};
+ const packageFile=path.join(dir,'validation.json');
+ const seal={schema_version:1,kind:'exact-manual-offer-confirmation',target_environment:'PRODUCTION',target_project_ref:binding.ref,
+  retailer_id:9,retailer_slug:'fit-house',approved_manifest_sha256:activeConfig.manifest_sha256,
+  migration_count:binding.versions.length,migration_fingerprint:binding.fingerprint,reviewed_proposal_sha256:packet.authorized_proposal_sha256,
+  source:{captured_at:capturedAt,valid_until:expiry,semantic_sha256:sourceHash,raw_sha256:'b'.repeat(64)},
+  segments:[{segment:'A',parent_plan_id:randomUUID(),child_plan_id:randomUUID(),reviewed_artifact_fingerprint:child.artifact_fingerprint,
+   rows:[{offer_id:row.offer_id,mapping_id:row.retailer_product_id,plan_fingerprint:plan.meta.plan_fingerprint}]}]};
+ const indexPath='config/retailers/test-exact-manual-confirmation.json';
+ seal.validated_package_sha256=save(packageFile,packet);
+ const indexSha=save(path.join(dir,indexPath),seal);
+ const manualConfig={...activeConfig,preparation_only:true,exact_manual_confirmation:{path:indexPath,sha256:indexSha}};
+ const args={target:'production',mode:'apply',scopeSegment:'A',manualConfirmation:indexSha,validatedPackage:packageFile,sourceCapture:'retained-test-file'};
+ const scoped={counts:{},retailer:plan.expected_state.retailer,products:[plan.expected_state.product],
+  product_variants:[plan.expected_state.product_variant],retailer_products:[mapping],offers:[plan.expected_state.offer],price_history:[{id:'1'}]};
+ return{dir,args,manualConfig,manifest,binding,seal,scoped,save,packageFile};
+}
+
+test('manual confirmation loader requires pinned evidence, exact segment, ledger and unexpired source',t=>{
+ const f=manualFixture(t);
+ const load=(overrides={},runtime=f.manualConfig,binding=f.binding,now=NOW)=>
+  loadExactManualConfirmation(f.dir,runtime,{...f.args,...overrides},f.manifest,binding,now);
+ const verified=load();
+ assert.equal(verified.segment.parent_plan_id,f.seal.segments[0].parent_plan_id);
+ assert.equal(verified.segment.child_plan_id,f.seal.segments[0].child_plan_id);
+ assert.deepEqual(verified.targetRows,f.manifest.rows);
+ assert.throws(()=>load({target:'staging'}));
+ assert.throws(()=>load({scopeSegment:'B'}));
+ assert.throws(()=>load({manualConfirmation:'1'.repeat(64)}));
+ assert.throws(()=>load({}, {...f.manualConfig,preparation_only:false}));
+ assert.throws(()=>load({},f.manualConfig,{...f.binding,fingerprint:'3'.repeat(64)}));
+ assert.throws(()=>load({},f.manualConfig,f.binding,Date.parse(f.seal.source.valid_until)-20*60000),/minimum parent approval window/);
+ assert.throws(()=>load({},f.manualConfig,f.binding,Date.parse(f.seal.source.valid_until)),/source expired/);
+ fs.appendFileSync(f.packageFile,' ');
+ assert.throws(()=>load(),/SHA mismatch/);
+});
+
+test('manual execution reaches registration only after validation and rejects a consumed before-state',async t=>{
+ t.mock.method(Date,'now',()=>NOW);
+ const f=manualFixture(t),filename=path.join(ROOT,'scripts/fit-house-offer-refresh.js'),source=fs.readFileSync(filename,'utf8');
+ const nativeRequire=createRequire(filename);
+ const requireForTest=id=>{
+  if(id==='./lib/retailer-offer-sync/mixed-refresh-profiles')return{sharedRunnerProfile:()=>f.manualConfig};
+  if(id==='./lib/retailer-offer-sync/exact-confirmation-scope')return{...nativeRequire(id),
+   loadExactManualConfirmation:(root,...args)=>loadExactManualConfirmation(f.dir,...args)};
+  return nativeRequire(id);
+ };
+ const runtimeModule={exports:{}},harness={state:f.scoped,count:0,registration:null};
+ const processStub={env:{}};
+ vm.runInNewContext(source+`
+ git=(operation)=>operation==="branch"?"main":operation==="status"?"":"a".repeat(40);
+ loadApprovedManifest=()=>({manifest:harness.manifest});
+ bindManualSource=()=>({snapshot:{captured_at:harness.capture,semantic_source_fingerprint:harness.source,products:[],source_diagnostic:{pagination_completed:true}},variants:[]});
+ readManualConfirmationState=async()=>({scoped:harness.state,counts:{offers:1,mappings:1}});
+ validate=async()=>{harness.count++;if(harness.fail)throw new Error("SQL_VALIDATION_FAILED");return[];};
+ const originalRegister=register;
+ module.exports.unapprovedRegister=originalRegister;
+ register=async(run,request)=>{if(!validatedManualRuns.has(run))throw new Error("MISSING_PRIVATE_EXECUTION_AUTHORITY");harness.registration=request;throw new Error("REGISTRATION_BOUNDARY");};
+ module.exports.verifyManualConfirmationPostflight=verifyManualConfirmationPostflight;
+ `,{module:runtimeModule,exports:runtimeModule.exports,require:requireForTest,__dirname:path.dirname(filename),__filename:filename,
+  process:processStub,Buffer,console,Date,URL,setTimeout,clearTimeout,harness},{timeout:1000});
+ Object.assign(harness,{manifest:f.manifest,capture:capturedAt,source:sourceHash});
+ const runtime=runtimeModule.exports;
+ const execute=(args=f.args)=>runtime.executeRefresh(args,{guard_results:[]});
+ await assert.rejects(runtime.unapprovedRegister({target:'production',artifacts:[],manualConfirmation:{}},{}),/REFRESH_PROFILE_NOT_ACTIVATED/);
+ await assert.rejects(execute({target:'production',mode:'apply',scopeSegment:'A'}),/REFRESH_PROFILE_NOT_ACTIVATED/);
+ processStub.env.GITHUB_ACTIONS='true';
+ await assert.rejects(execute(),/local clean origin\/main/);
+ delete processStub.env.GITHUB_ACTIONS;
+ harness.fail=true;
+ await assert.rejects(execute(),/SQL_VALIDATION_FAILED/);
+ assert.equal(harness.registration,null);
+ harness.fail=false;
+ await assert.rejects(execute(),/REGISTRATION_BOUNDARY/);
+ assert.equal(harness.registration.parent_plan_id,f.seal.segments[0].parent_plan_id);
+ assert.equal(harness.registration.children[0].child_plan_id,f.seal.segments[0].child_plan_id);
+ const final=structuredClone(f.scoped);
+ final.offers[0].last_checked_at=capturedAt;
+ const run={scopeSegment:'A',artifacts:[harness.registration.children[0].artifact]};
+ assert.equal(runtime.verifyManualConfirmationPostflight(run,{scoped:f.scoped},{scoped:final}).timestamps,1);
+ const drift=structuredClone(final);
+ drift.price_history.push({id:'2'});
+ assert.throws(()=>runtime.verifyManualConfirmationPostflight(run,{scoped:f.scoped},{scoped:drift}),/history postflight differs/);
+ harness.state=final;
+ harness.registration=null;
+ await assert.rejects(execute(),/BEFORE_STATE_CHANGED_OR_CONSUMED/);
+ assert.equal(harness.registration,null);
+ assert.equal(harness.count,2);
 });
