@@ -1,3 +1,4 @@
+const { projectShopifyCanonicalRecords } = require("./shopify-snapshot-reader");
 const {
   normalizeFlavour,
   parsePackCount,
@@ -326,7 +327,43 @@ function enforceUniqueCanonicalTargets(matches) {
   );
 }
 
+function shopifyVariantImageUrl(product, variant) {
+  const variants = product.variants || [];
+  const images = Array.isArray(product.images) ? product.images : [];
+  const exact = images.filter(image => String(image.product_id) === String(product.id)
+    && Array.isArray(image.variant_ids)
+    && image.variant_ids.some(id => String(id) === String(variant.id)));
+  const candidates = exact.length > 0 ? exact : variants.length === 1
+    ? images.filter(image => String(image.product_id) === String(product.id)
+      && Array.isArray(image.variant_ids) && image.variant_ids.length === 0
+      && Number(image.position) === 1)
+    : [];
+  for (const image of candidates) {
+    try {
+      const rawUrl = image.src;
+      if (typeof rawUrl !== "string" || !rawUrl.startsWith("https://cdn.shopify.com/s/files/") ||
+        /[\\\s\u0000-\u001f\u007f]/.test(rawUrl)) continue;
+      const url = new URL(rawUrl);
+      if (url.pathname.startsWith("/s/files/") && !url.hash && !/[\\\u0000-\u001f\u007f]/.test(decodeURIComponent(url.pathname))) return url.href;
+    } catch {
+      // Malformed merchant image URLs are not eligible evidence.
+    }
+  }
+  return null;
+}
+
+function projectShopifyCatalogueReviewRecords(snapshot) {
+  const rows = projectShopifyCanonicalRecords(snapshot);
+  const products = new Map(snapshot.products.map(product => [String(product.id), product]));
+  return rows.map(row => {
+    const product = products.get(row.external_product_id);
+    const variant = product.variants.find(item => String(item.id) === row.external_variant_id);
+    return { ...row, merchant_image_url: shopifyVariantImageUrl(product, variant) };
+  });
+}
+
 module.exports = {
+  projectShopifyCatalogueReviewRecords,
   canonicalVariantEvidence,
   compatibleEvidence,
   dice,

@@ -313,7 +313,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
     // Phase 14B preserves numeric source options in explicit identity-only v5.
     // Default v2 and reviewed V2 NEW rejection retain their regression coverage.
-    "scripts/import-products.js": "977f8b850e5ca1eeee31b19c1003cb4d651f52b11688fe28822293a7a611e8e3",
+    // Exact reviewed Shopify creation image evidence is checked only on its opted-in dry run.
+    "scripts/import-products.js": "649839d3afacf2dfbaa49115690f0d451b0edfb772e5017846c2bbf7cfeb3795",
     "supabase/migrations/20260718170000_add_read_only_mixed_batch_validator.sql": "09ece7d68328ee7e383375f6d13f55933e7c18be88137fa0108046d69f121510",
   };
   for (const [relative, expected] of Object.entries(immutable)) assert.equal(sha256Text(path.join(ROOT, relative)), expected, relative);

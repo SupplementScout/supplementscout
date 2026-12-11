@@ -9,10 +9,13 @@ const {
   applyArtifactPlan,
   approveArtifactPlan,
   buildAtomicImportPlan,
+  normalizeCanonicalRetailerFeedRows,
+  runImportRows,
   setSupabaseForTests,
   writeDryRunArtifact,
 } = require("./import-products");
 const { canonicalJson } = require("./lib/canonical-json");
+const { createStateClient } = require("./lib/reviewed-catalogue-state");
 
 const root = path.resolve(__dirname, "..");
 const baseline = path.join(root, "supabase/migrations/20260712211120_baseline_current_public_schema.sql");
@@ -1050,6 +1053,49 @@ test("real atomic import RPC scenarios on disposable PostgreSQL", { skip: !docke
           assert.equal(createVariantCheck.history_count, 1);
         }
       }
+
+      const exactImage = "https://cdn.shopify.com/s/files/1/1234/native-pack.png?v=42";
+      const sourceProductId = "10000000000009";
+      const sourceVariantId = "20000000000009";
+      const retailer = state.retailer;
+      const externalUrl = new URL("/products/native-image-pack?variant=" + sourceVariantId, retailer.website).href;
+      const row = {
+        retailer_name: retailer.name, retailer_website: retailer.website,
+        external_product_id: sourceProductId, external_variant_id: sourceVariantId, external_sku: "NATIVE-IMAGE-TEST",
+        product_name: "Native Shopify Creatine 500g", brand: "Native Shopify", category: "Creatine",
+        slug: "native-shopify-creatine-500g", external_url: externalUrl, affiliate_url: externalUrl,
+        product_format: "powder",
+        variant_name: "Default Title", external_options: "{}", price: "24.99", shipping_known: "true", shipping_cost: "2.49",
+        in_stock: "true", is_for_sale: "true", image: "", merchant_image_url: exactImage,
+        shopify_image_capture_sha256: "a".repeat(64), source_updated_at: new Date().toISOString(),
+      };
+      const reviewedRow = {
+        review_row: 1, action: "create_product_with_default_variant",
+        external_product_id: sourceProductId, external_variant_id: sourceVariantId,
+        product_id: null, product_variant_id: null, product_name: row.product_name, variant_name: row.variant_name,
+        flavour: null, size_value: null, size_unit: null, pack_count: null, product_format: "powder",
+        brand: row.brand, category: row.category, external_url: externalUrl, affiliate_url: externalUrl,
+      };
+      const imageRows = normalizeCanonicalRetailerFeedRows([row], {
+        safeCreate: true,
+        reviewedCatalogueProfile: { manifest: { kind: "reviewed-catalogue-package-v2", retailer,
+          target_environment: "STAGING", target_project_ref: "hxnrsyyqffztlvcrtgbf" }, profile: { row_count: 1, rows: [reviewedRow] } },
+        reviewedShopifySource: { sha256: row.shopify_image_capture_sha256, snapshot: {
+          store_origin: new URL(retailer.website).origin, products: [{ id: sourceProductId, handle: "native-image-pack",
+            variants: [{ id: sourceVariantId, sku: row.external_sku }],
+            images: [{ product_id: sourceProductId, variant_ids: [sourceVariantId], src: exactImage }] }],
+        } },
+      });
+      setSupabaseForTests(createStateClient({ retailer, products: [], product_variants: [], retailer_products: [], offers: [], price_history: [] }));
+      const imageDryRun = await runImportRows(imageRows, { mode: "feed", dryRun: true, safeCreate: true, rowsAlreadyNormalized: true });
+      assert.equal(imageDryRun.report.approvedRows.length, 1, JSON.stringify(imageDryRun.blockedRows));
+      assert.equal(imageDryRun.report.approvedRows[0].importPlan.product.values.image, exactImage);
+      const imageArtifact = writeDryRunArtifact(imageRows, imageDryRun, { artifactPath: path.join(artifactDirectory, "native-image.json") });
+      const imageApply = { artifactPath: imageArtifact.artifactPath, planFingerprint: imageArtifact.artifact.plans[0].plan_fingerprint };
+      setSupabaseForTests(postgresRpcClient(container, database));
+      const imageApproval = await approveArtifactPlan(imageApply);
+      await applyArtifactPlan({ ...imageApply, approvalId: imageApproval.approvalId, pilotApply: true });
+      assert.equal(psqlJson(container, database, "select to_jsonb(image) from public.products where slug='native-shopify-creatine-500g'"), exactImage);
 
       const legacyState = psqlJson(container, database, `select jsonb_build_object(
         'retailer',(select jsonb_build_object('id',id,'name',name,'slug',slug,'website',website) from public.retailers where id=4),
