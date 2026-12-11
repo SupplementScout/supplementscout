@@ -9687,9 +9687,12 @@ test("reviewed Shopify creation carries the exact native image to the protected 
     { safeCreate: true, reviewedCatalogueProfile: mapped },
   ));
   assert.throws(() => normalizeCanonicalRetailerFeedRows([missing], options), /exact Shopify merchant_image_url/);
-  assert.doesNotThrow(() => normalizeCanonicalRetailerFeedRows([
-    { ...missing, shopify_image_exception: "Owner-reviewed packaging evidence unavailable" },
-  ], options));
+  const exception = { ...missing, shopify_image_exception: "Owner-reviewed packaging evidence unavailable" };
+  setSupabaseForTests(createMockSupabase(reviewedSeed({ retailers: [retailer] })));
+  const reviewedException = normalizeCanonicalRetailerFeedRows([exception], options);
+  const allowedException = await runImportRowsRaw(reviewedException, { ...noCapture, rowsAlreadyNormalized: true });
+  assert.equal(allowedException.report.approvedRows.length, 1, JSON.stringify(allowedException.blockedRows));
+  assert.equal(allowedException.report.approvedRows[0].importPlan.product.values.image, null);
   assert.throws(() => normalizeCanonicalRetailerFeedRows([row], {
     ...options, reviewedShopifySource: { ...options.reviewedShopifySource, sha256: "b".repeat(64) },
   }), /image capture or source identity mismatch/);

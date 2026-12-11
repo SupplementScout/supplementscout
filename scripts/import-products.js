@@ -2044,6 +2044,7 @@ function normalizeCanonicalRetailerFeedRows(rows, options = {}) {
     );
     const genericReviewed = genericReviewedRows?.get(optionalIdentifier(row.external_variant_id));
     if (!genericReviewed) return corrected;
+    let reviewedShopifyImageException = null;
     if (["create_product_with_variant", "create_product_with_default_variant"].includes(genericReviewed.action) &&
       (requireShopifyImageReview || shopifySource || row.shopify_image_capture_sha256 || row.shopify_image_exception)) {
       if (!shopifySource) throw new Error(`Row ${rowNumber}: reviewed Shopify image snapshot is required for canonical creation`);
@@ -2058,6 +2059,7 @@ function normalizeCanonicalRetailerFeedRows(rows, options = {}) {
         (approved ? approved !== captured.merchant_image_url || exception : !exception)) {
         throw new Error(`Row ${rowNumber}: bind the exact Shopify merchant_image_url or an explicit reviewed image exception`);
       }
+      if (!approved) reviewedShopifyImageException = exception;
     }
     const action = genericReviewed.action === "create_variant_on_existing_product"
       ? "create_variant_after_parent"
@@ -2073,6 +2075,7 @@ function normalizeCanonicalRetailerFeedRows(rows, options = {}) {
       __reviewed_catalogue_identity: {
         contract: reviewedContract,
         retailer_slug: genericReviewedProfile.manifest.retailer.slug,
+        ...(reviewedShopifyImageException ? { reviewed_shopify_image_exception: reviewedShopifyImageException } : {}),
         review_row: genericReviewed.review_row,
         action,
         external_product_id: genericReviewed.external_product_id,
@@ -2538,7 +2541,8 @@ function validateFeedRowForWrites(row, rowNumber, options = {}) {
     const reviewedExistingVariant =
       row.__reviewed_six_pack_family_identity
         ?.canonical_product_variant_id;
-    if (!reviewedExistingVariant) {
+    const reviewedImageException = row.__reviewed_catalogue_identity?.reviewed_shopify_image_exception;
+    if (!reviewedExistingVariant && !reviewedImageException) {
       capture(() => required(row.image || row.merchant_image_url, "image", rowNumber));
     }
     capture(() => required(getDirectRetailerProductUrl(row), "merchant_deep_link", rowNumber));
