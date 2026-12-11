@@ -33,6 +33,14 @@ const UNIT_VALUE_KEYS = new Set([
 
 const PACK_WEIGHT_ROUNDING_TOLERANCE_RATE = 0.01;
 
+const PRODUCT_LEVEL_NUTRITION_FIELDS = [
+  "net_weight_g", "serving_count_verified", "serving_size_g", "protein_per_serving_g",
+] as const;
+export type ProductLevelNutritionField = typeof PRODUCT_LEVEL_NUTRITION_FIELDS[number];
+type NutritionMetricsWithProvenance = ProductNutritionMetrics & {
+  productLevelFields: ProductLevelNutritionField[];
+};
+
 function hasOwn(object: Record<string, unknown>, key: string) {
   return Object.prototype.hasOwnProperty.call(object, key);
 }
@@ -179,7 +187,17 @@ function hasCompleteApprovedVariantNutrition(
 export function getEffectiveNutritionMetrics(
   product: ProductNutritionMetrics,
   variant: VariantNutritionMetrics
-): ProductNutritionMetrics {
+): ProductNutritionMetrics;
+export function getEffectiveNutritionMetrics(
+  product: ProductNutritionMetrics,
+  variant: VariantNutritionMetrics,
+  includeProvenance: true
+): NutritionMetricsWithProvenance;
+export function getEffectiveNutritionMetrics(
+  product: ProductNutritionMetrics,
+  variant: VariantNutritionMetrics,
+  includeProvenance?: true
+): ProductNutritionMetrics | NutritionMetricsWithProvenance {
   const override =
     variant?.nutrition_override &&
     typeof variant.nutrition_override === "object" &&
@@ -265,14 +283,22 @@ export function getEffectiveNutritionMetrics(
     nutrition_verified: nutritionVerified,
   };
 
-  if (!failClosedForPackMismatch) return effective;
-
-  return {
+  const metrics = failClosedForPackMismatch ? {
     ...effective,
     serving_count_verified: null,
     serving_size_g: null,
     protein_per_serving_g: null,
     creatine_per_serving_g: null,
     nutrition_verified: false,
+  } : effective;
+
+  if (!includeProvenance) return metrics;
+
+  return {
+    ...metrics,
+    productLevelFields: variant ? PRODUCT_LEVEL_NUTRITION_FIELDS.filter((field) =>
+      !hasOwn(override, field) && positiveNumber(metrics[field]) !== null &&
+      (field !== "net_weight_g" || structuralVariantWeight === null)
+    ) : [],
   };
 }

@@ -761,7 +761,7 @@ test("PDP derives facts and scoped offers from the requested selected variant", 
 
   assert.match(source, /selectedOffers[\s\S]+getResolvedOfferVariantId\(offer\) === String\(selectedVariant\.id\)/);
   assert.match(source, /const selectedVariant = requestedVariantValue === undefined && packMismatch/);
-  assert.match(source, /getEffectiveNutritionMetrics\(\s*product,\s*selectedVariant\s*\)/);
+  assert.match(source, /getEffectiveNutritionMetrics\(\s*product,\s*selectedVariant,\s*true\s*\)/);
   assert.match(source, /selectedVariantPresentation\(product, \{ \.\.\.effectiveMetrics, serving_count_verified: servingCount \}, selectedVariant\)/);
   assert.match(source, /buildProductKeyFacts\(selectedPresentation, selectedVariant\)/);
   assert.match(source, /"Protein per serving"/);
@@ -1034,6 +1034,42 @@ test("rendered PDP unit metrics and hero reuse the same cheapest delivered exact
   }
   assert.doesNotMatch(text, /£2\.00 per serving|£80\.00 per kg|£2\.00 per 25 g protein|£2\.00 per 5 g creatine/);
   assert.deepEqual(result.reads, ["products", "products", "offers", "product_variants", "retailer_products", "price_history"]);
+});
+
+test("selected protein powder displays exact and inherited serving data without changing unit costs", async () => {
+  const input = deliveredRankingFixture();
+  const plainText = ({ html }) => html.replace(/<[^>]+>/g, " ");
+  const inherited = await renderProductPage(input);
+  assert.match(inherited.html, /Servings \(product-level\)/);
+  assert.doesNotMatch(inherited.html, /20 verified servings/);
+  assert.match(inherited.html, /Includes product-level nutrition data/);
+  assert.match(plainText(inherited), /£1\.60 per 25 g protein/);
+
+  const exactOverride = { net_weight_g: 500, serving_count_verified: 20, serving_size_g: 25,
+    protein_per_serving_g: 25, nutrition_verified: true };
+  const exact = await renderProductPage({
+    ...input, variantOverrides: { ...input.variantOverrides, nutrition_override: exactOverride },
+  });
+  assert.match(exact.html, /20 verified servings/);
+  assert.match(exact.html, /Verified cost per 25 g protein/);
+  assert.doesNotMatch(exact.html, /Includes product-level nutrition data/);
+  assert.match(plainText(exact), /£1\.60 per 25 g protein/);
+  assert.deepEqual(exact.reads, inherited.reads);
+
+  const mixed = await renderProductPage({
+    ...input, variantOverrides: { ...input.variantOverrides, nutrition_override: { serving_count_verified: 20 } },
+  });
+  assert.match(mixed.html, /Verified price per serving/);
+  assert.match(mixed.html, /Includes product-level nutrition data/);
+  assert.doesNotMatch(mixed.html, /Servings \(product-level\)/);
+
+  for (const missing of ["serving_count_verified", "protein_per_serving_g"]) {
+    const partial = await renderProductPage({
+      ...input, variantOverrides: { ...input.variantOverrides, nutrition_override: { ...exactOverride, [missing]: null } },
+    });
+    assert.doesNotMatch(partial.html, /per 25 g protein|product-level nutrition data/);
+    if (missing === "serving_count_verified") assert.doesNotMatch(partial.html, /20 verified servings/);
+  }
 });
 
 test("rendered PDP metrics preserve unknown delivery, verified nutrition and a sole variant", async () => {

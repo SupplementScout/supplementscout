@@ -49,7 +49,7 @@ export function normalizeWheyComparison(
 ): Omit<WheyComparisonResult, "error"> {
   return normalizeCategoryComparison(products, {
     isProductInScope: isWheyProteinProduct,
-    resolveNutritionMetrics: getEffectiveNutritionMetrics,
+    resolveNutritionMetrics: (product, variant) => getEffectiveNutritionMetrics(product, variant, true),
     now: options.now,
   });
 }

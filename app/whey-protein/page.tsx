@@ -83,15 +83,22 @@ function formatCheckedAt(value: string | null) {
 }
 
 function productFacts(row: WheyComparisonRow) {
+  const productFields = row.productLevelFields ?? [];
+  const servingLabel = productFields.includes("serving_count_verified")
+    ? "servings (product-level)"
+    : "verified servings";
+  const proteinLabel = productFields.includes("protein_per_serving_g")
+    ? "g protein per serving (product-level)"
+    : "g verified protein per serving";
   return [
     row.netWeightG
       ? `${row.netWeightG.toLocaleString("en-GB")} g`
       : null,
     row.verifiedServingCount
-      ? `${row.verifiedServingCount.toLocaleString("en-GB")} verified servings`
+      ? `${row.verifiedServingCount.toLocaleString("en-GB")} ${servingLabel}`
       : null,
     row.nutritionVerified && row.proteinPerServingG
-      ? `${row.proteinPerServingG.toLocaleString("en-GB")} g verified protein per serving`
+      ? `${row.proteinPerServingG.toLocaleString("en-GB")} ${proteinLabel}`
       : null,
   ].filter((value): value is string => Boolean(value));
 }
@@ -158,6 +165,11 @@ function WheyProductCard({
     return <UnavailableComparisonProductCard row={row} position={position} />;
   }
   const facts = productFacts(row);
+  const productFields = row.productLevelFields ?? [];
+  const proteinCostUsesProductData = productFields.includes("protein_per_serving_g") ||
+    (row.verifiedServingCount === null
+      ? productFields.includes("serving_size_g") || productFields.includes("net_weight_g")
+      : productFields.includes("serving_count_verified"));
   const retailerNames = [
     ...new Set(row.offers.map((offer) => offer.retailer.name)),
   ];
@@ -236,7 +248,9 @@ function WheyProductCard({
               )}
               {row.costPer25gProtein !== null && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-zinc-600">Cost / 25 g protein</dt>
+                  <dt className="text-zinc-600">
+                    Cost / 25 g protein{proteinCostUsesProductData ? " (includes product-level data)" : ""}
+                  </dt>
                   <dd className="font-semibold">
                     {formatCurrency(row.costPer25gProtein)}
                   </dd>

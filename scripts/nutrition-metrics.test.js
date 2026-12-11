@@ -53,6 +53,20 @@ function product(overrides = {}) {
   };
 }
 
+test("nutrition provenance follows resolved values through exact, mixed and blocked pack data", () => {
+  const parent = product();
+  const variant = { size_value: 2000, size_unit: "g", pack_count: 1, product_format: "powder", nutrition_override: {} };
+  const withProvenance = (overrides = {}) => getEffectiveNutritionMetrics(parent, { ...variant, ...overrides }, true);
+  const { productLevelFields, ...values } = withProvenance();
+  assert.deepEqual(values, getEffectiveNutritionMetrics(parent, variant));
+  assert.deepEqual(productLevelFields, ["serving_count_verified", "serving_size_g", "protein_per_serving_g"]);
+  assert.deepEqual(withProvenance({
+    nutrition_override: { serving_count_verified: null, protein_per_serving_g: 24, nutrition_verified: true },
+  }).productLevelFields, ["serving_size_g"]);
+  assert.deepEqual(withProvenance({ size_value: 1000 }).productLevelFields, []);
+  assert.deepEqual(getEffectiveNutritionMetrics(parent, null, true).productLevelFields, []);
+});
+
 test("unattested physical-count metadata preserves the verified serving fallback", () => {
   const parent = product({ net_weight_g: null, serving_count_verified: 60, product_format: "capsule",
     unit_pricing_verified: false, nutrition_verified: false });

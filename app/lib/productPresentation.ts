@@ -9,6 +9,7 @@ export type ProductPresentationInput = {
   net_weight_g: number | string | null;
   net_volume_ml: number | string | null;
   serving_count_verified: number | string | null;
+  servingCountFromProduct?: boolean;
   unit_count: number | string | null;
   unit_type: string | null;
   serving_size_g?: number | string | null;
@@ -279,7 +280,10 @@ function buildVerifiedFactSentence(product: ProductPresentationInput) {
   const contents: string[] = [];
 
   if (servings !== null && Number.isInteger(servings)) {
-    contents.push(`${formatNumber(servings)} verified servings`);
+    const servingDescription = product.servingCountFromProduct
+      ? "servings according to product-level data"
+      : "verified servings";
+    contents.push(`${formatNumber(servings)} ${servingDescription}`);
   }
 
   if (unitCount && !(servings !== null && unitCount.startsWith(`${servings} `))) {
@@ -492,7 +496,7 @@ export function buildProductKeyFacts(
   if (volume) facts.push({ label: "Net volume", value: volume });
   if (servings !== null && Number.isInteger(servings)) {
     facts.push({
-      label: "Verified servings",
+      label: product.servingCountFromProduct ? "Servings (product-level)" : "Verified servings",
       value: `${formatNumber(servings)} servings`,
     });
   }
