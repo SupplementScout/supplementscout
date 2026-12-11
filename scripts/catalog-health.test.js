@@ -993,6 +993,7 @@ test("automation watchdog covers all retailers on a read-only six-hour schedule"
   assert.equal(config.retailers.length, 15);
   assert.equal(activeRetailerProfiles(config).length, 14);
   assert.equal(config.retailers.find(profile => profile.id === 17).enabled, false);
+  assert.equal(config.retailers.find(profile => profile.id === 17).workflow, null);
   assert.equal(config.monitored_backlog.retailers["17"], undefined);
   assert.ok(!activeRetailerProfiles(config).some(profile => profile.id === 17));
   assert.equal(config.schema_version, 3);
@@ -2143,7 +2144,7 @@ test("watchdog configuration binds exact stage alternatives for every retailer",
     db_postflight: ["Verify Gladiator Nutrition DB postflight read-only"],
     idempotency: ["Verify Gladiator Nutrition idempotency with a fresh source capture"],
   });
-  assert.equal([...profiles.values()].filter((stages) => stages.idempotency.length > 0).length, 14);
+  assert.equal([...profiles.values()].filter((stages) => stages.idempotency.length > 0).length, 13);
 });
 
 test("Gladiator watchdog binds the live scheduled job and publication without changing its debt policy", () => {
