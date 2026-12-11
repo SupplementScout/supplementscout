@@ -10,7 +10,7 @@ const MAXIMUM_SEQUENTIAL_CHILDREN = 50;
 const MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD = 20;
 const MINIMUM_PARENT_WINDOW_MS = 30 * 60000;
 const HEX64 = /^[0-9a-f]{64}$/;
-const UNCHANGED_FIELDS = Object.freeze({ price:false, stock:false, url:false });
+const UNCHANGED_FIELDS = Object.freeze({ price:false, stock:false, url:false, blocked:false });
 
 function requireScope(value, message) {
   if (!value) { const error = new Error(`Exact confirmation scope: ${message}`); error.code = 'EXACT_CONFIRMATION_SCOPE_BLOCKED'; error.stage = 'EXACT_CONFIRMATION_SCOPE'; throw error; }
@@ -127,7 +127,7 @@ function requireManualRow(row, expected, target, review) {
     && String(plan.product.id) === String(target.canonical_product_id)
     && String(plan.product_variant.id) === String(target.canonical_variant_id)
     && row.source_captured_at === review.source.captured_at
-    && row.action === 'VERIFY_NO_CHANGE' && Object.values(row.changed_fields).every(value => value === false)
+    && row.action === 'VERIFY_NO_CHANGE' && canonicalJson(row.changed_fields) === canonicalJson(UNCHANGED_FIELDS)
     && canonicalJson(row.expected_deltas) === canonicalJson(deltasForChanges(UNCHANGED_FIELDS))
     && plan.offer.action === 'verify_no_change' && String(plan.offer.id) === row.offer_id
     && plan.product.action === 'existing' && plan.product_variant.action === 'existing'
