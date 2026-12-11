@@ -658,7 +658,7 @@ test("manual Fit House confirmation mode is scoped and runs its guard before reg
   const source=fs.readFileSync(path.join(__dirname,"fit-house-offer-refresh.js"),"utf8");
   const execution=source.slice(source.indexOf("async function executeRefresh("));
   assert(execution.indexOf("enforceConfirmationOnly(run,")<execution.indexOf("await validate(run,diagnostic)"));
-  assert(execution.indexOf("enforceConfirmationOnly(run,")<execution.indexOf("await register(run,"));
+  assert(execution.indexOf("enforceConfirmationOnly(run,")<execution.indexOf("await executeGuardedParent(run,"));
 });
 
 test("shared role sessions accept only an unset or explicitly disabled legacy SAFE_UPDATE setting", () => {
@@ -974,7 +974,7 @@ test("three newly absent audited rows require owner approval before artifacts or
       && error.detail.artifacts_created === 0
       && error.detail.registration_attempted === false,
   );
-  assert.ok(automation.indexOf("requireAuditedMissingOwnerApproval(auditedMissing,reconciled,classified,reviewed,ownerApprovedMissing)") < automation.indexOf("const artifacts=[]"));
+  assert.ok(automation.indexOf("requireAuditedMissingOwnerApproval(auditedMissing,reconciled,classified,reviewed,ownerApprovedMissing)") < automation.indexOf("const artifactGroups="));
 });
 
 test("a returned audited variant may restock but cannot become absent again without owner approval", () => {
@@ -1288,6 +1288,6 @@ test("bounded state rejects wrong environment and retailer while production dire
   await assert.rejects(readRowManifestState(wrongEnvironment, options), /environment mismatch/);
   const wrongRetailer = { query: async (_sql, values) => ({ rows: [{ state: boundedState(values[0], rows, { retailer: { id: 78, slug: "other" } }) }] }) };
   await assert.rejects(readRowManifestState(wrongRetailer, options), /retailer mismatch/);
-  assert.match(automation, /if\(target==="staging"&&exactRows\).*?else \[retailers,products,variants,mappings,offers,history\]=await Promise\.all/s);
+  assert.match(automation, /if\(exactRows&&\(target==="staging"\|\|config\.scheduled_execution\)\).*?else \[retailers,products,variants,mappings,offers,history\]=await Promise\.all/s);
   assert.match(automation, /select id,name,slug,website from public\.retailers where id=\$1/);
 });

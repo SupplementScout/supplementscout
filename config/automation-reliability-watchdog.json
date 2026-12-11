@@ -226,13 +226,26 @@
       "id": 17,
       "name": "Precision Performance Labs",
       "enabled": false,
-      "artifact_name_prefix": "pplabs-review-only-refresh-",
-      "workflow": null,
+      "activation_gate": "PPLABS_REFRESH_ENABLED",
+      "artifact_name_prefix": "precision-performance-labs-offer-refresh-",
+      "workflow": "fit-house-offer-refresh.yml",
+      "job_name": "pplabs-offer-refresh",
+      "schedule_liveness": { "cadence_minutes": 720, "healthy_max_age_minutes": 720, "delayed_max_age_minutes": 1080 },
+      "activation_backlog": {
+        "maximum_offers_older_than_48h": 6,
+        "maximum_review_row_count": 0,
+        "allowed_failure_codes": [],
+        "allowed_stale_offer_ids": ["4881", "5061", "5062", "6120", "6121", "6122"]
+      },
+      "review_publication": {
+        "job_name": "refresh-review-queue",
+        "step_name": "Reconcile and publish fresh Precision Performance Labs Review Queue source"
+      },
       "stages": {
-        "capture": [],
-        "apply": [],
-        "db_postflight": [],
-        "idempotency": []
+        "capture": ["Dry-run exact approved Precision Performance Labs offers"],
+        "apply": ["Apply safe Precision Performance Labs offer refresh rows"],
+        "db_postflight": ["Verify Precision Performance Labs DB postflight read-only"],
+        "idempotency": ["Verify Precision Performance Labs idempotency with a fresh source capture"]
       }
     },
     {

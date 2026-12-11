@@ -508,7 +508,7 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Preserve approval and threshold bindings while verifying mixed-refresh receipts in a repeatable-read transaction.
   // The shared runner binds exact raw formulation only for manifests carrying reviewed evidence.
   // Exact manual confirmations share the sequential capacity and executor.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "cb71204365ff9d9f5bba41010daa75d5542f060b1ace1ffe9750fec83e1073ce");
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "ec59c52ee678bdf3636a96153b70c3a37d0abe1818950348fd5a1d17fddde7de");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
@@ -584,7 +584,7 @@ const pauseEmptyOutputs = () => ({artifact_id:"",artifact_digest:"",source_contr
 function pauseContext(event, cron="47 2 * * *", retailer="fit-house", operation="dry-run", ref="refs/heads/main") {
   return { github:{ref,event_name:event,event:{schedule:cron}}, inputs:{retailer,operation}, vars:{}, always:()=>true, success:()=>true, cancelled:()=>false,
     steps:Object.fromEntries(["publication-checkout","publication-node","publication-install"].map(id=>[id,{outcome:"success"}])),
-    needs:Object.fromEntries(["fit-house-offer-refresh","ten-reps-offer-refresh","gladiator-nutrition-offer-refresh","holland-barrett-offer-refresh"].map(name=>[name,{outputs:pauseEmptyOutputs()}])) };
+    needs:Object.fromEntries(["fit-house-offer-refresh","ten-reps-offer-refresh","gladiator-nutrition-offer-refresh","holland-barrett-offer-refresh","pplabs-offer-refresh"].map(name=>[name,{outputs:pauseEmptyOutputs()}])) };
 }
 function pauseEvaluate(expression, ctx) { return Boolean(vm.runInNewContext(expression.replace(/(needs|steps)\.([a-z0-9-]+)/g, (_, object, key) => object + "[" + JSON.stringify(key) + "]"),ctx,{timeout:1000})); }
 function pauseEligible(job, ctx) {
@@ -697,7 +697,7 @@ test("shared scheduled queue publication cannot publish missing Fit outputs whil
   assert.ok(fitStep);assert.equal(pauseEvaluate(fitStep[1],ctx),false);
 });
 test("the reviewed Gladiator manual workflow retains the separately pinned Fit House and 10 Reps runtimes",()=>{
-  assert.equal(crypto.createHash("sha256").update(pauseWorkflow).digest("hex"),"0b47ed788b87c6c7252c26146112f642129393d011cad6fbac2391db684f99b7");
+  assert.equal(crypto.createHash("sha256").update(pauseWorkflow).digest("hex"),"c1298c2dd52434dfa9d5d8861c7d6617e4aba86b5611940a3537f13e1512abc0");
 });
 
 test("existing independent queue worker performs zero writes with an empty QUEUED inventory, a separate rollout precondition",async()=>{
@@ -710,7 +710,9 @@ test("existing independent queue worker performs zero writes with an empty QUEUE
 test("shared publications isolate retailer failures while retaining setup, artifact and cancellation prerequisites", () => {
   const steps = require("js-yaml").load(pauseWorkflow).jobs["refresh-review-queue"].steps;
   const publications = steps.filter(step => step.uses === "./.github/actions/publish-automation-review-queue");
-  assert.equal(publications.length, 4);
+  assert.equal(publications.length, 5);
+  const pplabs = publications.find(step => step.with.profile === "precision-performance-labs");
+  const existing = publications.filter(step => step !== pplabs);
   const ready = pauseContext("schedule", "17 8 * * *");
   for (const item of Object.values(ready.needs)) Object.assign(item.outputs, { artifact_id:"123", artifact_digest:"digest", source_contract_sha256:"contract", review_scope_fingerprint:"scope" });
   const eligible = (step, ctx) => {
@@ -720,9 +722,10 @@ test("shared publications isolate retailer failures while retaining setup, artif
   };
   for (const failed of [null, "gladiator-nutrition", "holland-barrett"]) {
     ready.success = () => failed === null;
-    for (const step of publications) assert.equal(eligible(step, ready), true, (failed || "both valid") + ": " + step.with.profile);
+    for (const step of existing) assert.equal(eligible(step, ready), true, (failed || "both valid") + ": " + step.with.profile);
+    assert.equal(eligible(pplabs, ready), false);
   }
-  for (const step of publications) {
+  for (const step of existing) {
     const job = step.with["source-contract-sha256"].match(/needs\.([a-z-]+)\./)[1];
     for (const key of Object.keys(ready.needs[job].outputs)) {
       const old = ready.needs[job].outputs[key]; ready.needs[job].outputs[key] = "";
@@ -734,6 +737,27 @@ test("shared publications isolate retailer failures while retaining setup, artif
     ready.cancelled = () => true; assert.equal(eligible(step, ready), false); ready.cancelled = () => false;
     assert.equal(step["continue-on-error"], undefined);
   }
+  const schedule = pauseContext("schedule", "17 9,21 * * *");
+  schedule.github.run_attempt = "1";
+  const scope = schedule.needs["pplabs-offer-refresh"];
+  scope.result = "success";
+  Object.assign(scope.outputs, { artifact_id:"123", artifact_digest:"digest", source_contract_sha256:"contract", review_scope_fingerprint:"scope" });
+  assert.equal(pauseEligible("pplabs-offer-refresh", schedule), false);
+  assert.equal(eligible(pplabs, schedule), false);
+  schedule.vars.PPLABS_REFRESH_ENABLED = "true";
+  assert.equal(pauseEligible("pplabs-offer-refresh", schedule), true);
+  assert.equal(pauseEligible("refresh-review-queue", schedule), true);
+  assert.equal(eligible(pplabs, schedule), true);
+  scope.result = "failure";
+  assert.equal(eligible(pplabs, schedule), false);
+  scope.result = "success";
+  schedule.github.run_attempt = "2";
+  assert.equal(pauseEligible("pplabs-offer-refresh", schedule), false);
+  assert.equal(eligible(pplabs, schedule), false);
+  schedule.github.run_attempt = "1";
+  schedule.github.event_name = "workflow_dispatch";
+  assert.equal(pauseEligible("pplabs-offer-refresh", schedule), false);
+  assert.equal(eligible(pplabs, schedule), false);
   const composite = fs.readFileSync(path.join(ROOT, ".github/actions/publish-automation-review-queue/action.yml"), "utf8");
   assert.match(composite, /--source-artifact-digest=/);
   assert.match(composite, /--source-contract-sha256=/);

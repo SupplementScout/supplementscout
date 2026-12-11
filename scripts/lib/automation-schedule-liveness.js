@@ -219,6 +219,8 @@ function scheduledJobCron(source, jobName) {
   const end = lines.findIndex((line, index) => index >= start && /^  [a-z0-9-]+:/.test(line));
   const conditions = lines.slice(start, end < 0 ? undefined : end).filter(line => /^    if: /.test(line));
   if (conditions.length !== 1) return null;
+  const scheduleOnly = conditions[0].match(/^    if: \$\{\{ vars\.[A-Z0-9_]+_REFRESH_ENABLED == 'true' && github\.ref == 'refs\/heads\/main' && github\.event_name == 'schedule' && github\.event\.schedule == '([^']+)' && github\.run_attempt == '1' \}\}$/);
+  if (scheduleOnly) return scheduleOnly[1];
   const match = conditions[0].match(/^    if: \$\{\{ (.*?)\(\(github\.event_name == 'schedule' && github\.event\.schedule == '([^']+)'\) \|\| \(github\.event_name == 'workflow_dispatch' && (.*)\)\) \}\}$/);
   if (!match) return null;
   const prefix = match[1].replace(/(?:inputs|vars)\.[a-zA-Z_]+ (?:==|!=) '[^']*'|github\.ref == 'refs\/heads\/main'|always\(\)/g, "");

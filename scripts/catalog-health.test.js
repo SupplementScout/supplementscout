@@ -993,7 +993,7 @@ test("automation watchdog covers all retailers on a read-only six-hour schedule"
   assert.equal(config.retailers.length, 15);
   assert.equal(activeRetailerProfiles(config).length, 14);
   assert.equal(config.retailers.find(profile => profile.id === 17).enabled, false);
-  assert.equal(config.retailers.find(profile => profile.id === 17).workflow, null);
+  assert.equal(config.retailers.find(profile => profile.id === 17).workflow, "fit-house-offer-refresh.yml");
   assert.equal(config.monitored_backlog.retailers["17"], undefined);
   assert.ok(!activeRetailerProfiles(config).some(profile => profile.id === 17));
   assert.equal(config.schema_version, 3);
@@ -2144,7 +2144,27 @@ test("watchdog configuration binds exact stage alternatives for every retailer",
     db_postflight: ["Verify Gladiator Nutrition DB postflight read-only"],
     idempotency: ["Verify Gladiator Nutrition idempotency with a fresh source capture"],
   });
-  assert.equal([...profiles.values()].filter((stages) => stages.idempotency.length > 0).length, 13);
+  assert.equal([...profiles.values()].filter((stages) => stages.idempotency.length > 0).length, 14);
+});
+
+test("PPLabs observation uses the activation gate and a separate 12-hour liveness policy", () => {
+  const frozen = loadWatchdogConfig(undefined, {});
+  assert.equal(activeRetailerProfiles(frozen).length, 14);
+  const activated = loadWatchdogConfig(undefined, {PPLABS_REFRESH_ENABLED:"true"});
+  const profile = activeRetailerProfiles(activated).find(entry=>entry.id===17);
+  assert.equal(activeRetailerProfiles(activated).length, 15);
+  assert.deepEqual(profile.activation_backlog.allowed_stale_offer_ids,["4881","5061","5062","6120","6121","6122"]);
+  assert.equal(profile.activation_backlog.maximum_review_row_count,0);
+  assert.deepEqual(profile.schedule_liveness,{cadence_minutes:720,healthy_max_age_minutes:720,delayed_max_age_minutes:1080});
+  assert.equal(activated.retailer_schedule_liveness.cadence_minutes,1440);
+  const source = fs.readFileSync(path.join(process.cwd(),".github/workflows/fit-house-offer-refresh.yml"),"utf8");
+  assert.equal(scheduledJobCron(source,profile.job_name),"17 9,21 * * *");
+  const selected={run_id:"12",event:"schedule",profile_selection_confirmed:true,created_at:"2026-12-11T09:17:00Z"};
+  const stages={latest_listed_ordinary_run:selected,latest_ordinary_attempt:selected};
+  for(const [time,result] of [["21:17:00","HEALTHY"],["21:18:00","DELAYED"]]) {
+    assert.equal(retailerScheduleLiveness(profile,stages,profile.schedule_liveness,new Date(`2026-12-11T${time}Z`)).status,result);
+  }
+  assert.equal(retailerScheduleLiveness(profile,stages,profile.schedule_liveness,new Date("2026-12-12T03:18:00Z")).status,"BROKEN");
 });
 
 test("Gladiator watchdog binds the live scheduled job and publication without changing its debt policy", () => {
@@ -2376,6 +2396,7 @@ test("shared DB postflight covers exact retailer scopes", () => {
     "holland-barrett": [219, 219],
     "jons-supplements": [506, null],
     "kior-health": [11, 11],
+    "precision-performance-labs": [1339, 1339],
     "simply-supplements": [120, null],
     "six-pack-supplements": [504, 504],
     "whey-okay": [589, 589],

@@ -2180,7 +2180,7 @@ test("shared retailer workflow publishes all registered profiles through one gen
   assert.match(workflow, /Bind fresh Fit House Review Queue source/);
   assert.match(workflow, /Bind fresh 10 Reps Review Queue source/);
   assert.match(workflow, /Validate fresh Gladiator Nutrition Review Queue binding/);
-  assert.match(workflow, /refresh-review-queue:[\s\S]*needs: \[fit-house-offer-refresh, ten-reps-offer-refresh, gladiator-nutrition-offer-refresh, holland-barrett-offer-refresh\]/);
+  assert.match(workflow, /refresh-review-queue:[\s\S]*needs: \[fit-house-offer-refresh, ten-reps-offer-refresh, gladiator-nutrition-offer-refresh, holland-barrett-offer-refresh, pplabs-offer-refresh\]/);
   assert.doesNotMatch(workflow, /needs\.fit-house-offer-refresh\.result == 'success'/);
   assert.doesNotMatch(workflow, /needs\.ten-reps-offer-refresh\.result == 'success'/);
   assert.match(workflow, /Capture Fit House DB baseline read-only[\s\S]*Bind fresh Fit House Review Queue source[\s\S]*Apply all approved Fit House offer refresh/);
@@ -2190,8 +2190,8 @@ test("shared retailer workflow publishes all registered profiles through one gen
   assert.doesNotMatch(tenRepsApply, /review-only/);
   assert.match(workflow, /refresh-review-queue:[\s\S]*inputs\.operation == 'review-only'/);
   assert.match(workflow, /github\.event_name == 'schedule'|inputs\.operation == 'apply'/);
-  assert.equal((queueJob.match(/uses: \.\/\.github\/actions\/publish-automation-review-queue/g) || []).length, 4);
-  for (const profile of ["fit-house", "10-reps", "gladiator-nutrition", "holland-barrett"]) {
+  assert.equal((queueJob.match(/uses: \.\/\.github\/actions\/publish-automation-review-queue/g) || []).length, 5);
+  for (const profile of ["fit-house", "10-reps", "gladiator-nutrition", "holland-barrett", "precision-performance-labs"]) {
     assert.match(queueJob, new RegExp(`profile: ${profile}`));
   }
   assert.doesNotMatch(queueJob, /shared-retailer-automation-review-source\.js|automation-review-reconciliation-apply\.js|actions\/download-artifact@v8/);
@@ -2202,9 +2202,9 @@ test("shared retailer workflow publishes all registered profiles through one gen
   assert.match(action, /durable-sealed-artifacts-enforcement:\s*\n\s*description:[^\n]+\n\s*required: false\s*\n\s*default: ""/);
   assert.doesNotMatch(action, /vars\.DURABLE_SEALED_ARTIFACTS_ENFORCEMENT/);
   assert.equal((action.match(/DURABLE_SEALED_ARTIFACTS_ENFORCEMENT: \$\{\{ inputs\.durable-sealed-artifacts-enforcement \}\}/g) || []).length, 2);
-  assert.equal((queueJob.match(/durable-sealed-artifacts-enforcement: \$\{\{ vars\.DURABLE_SEALED_ARTIFACTS_ENFORCEMENT \}\}/g) || []).length, 4);
+  assert.equal((queueJob.match(/durable-sealed-artifacts-enforcement: \$\{\{ vars\.DURABLE_SEALED_ARTIFACTS_ENFORCEMENT \}\}/g) || []).length, 5);
   assert.doesNotMatch(action, /fit-house|10reps|gladiator-nutrition|holland-barrett|--mode=apply|register_|APPROVER_DATABASE_URL|EXECUTOR_DATABASE_URL/);
-  for (const displayName of ["Fit House", "10 Reps", "Gladiator Nutrition", "Holland & Barrett"]) {
+  for (const displayName of ["Fit House", "10 Reps", "Gladiator Nutrition", "Holland & Barrett", "Precision Performance Labs"]) {
     const publication = queueJob.match(new RegExp(`- name: Reconcile and publish fresh ${displayName} Review Queue source[\\s\\S]*?(?=\\n      - name:)`))?.[0] || "";
     assert.match(publication, /uses: \.\/\.github\/actions\/publish-automation-review-queue/);
     assert.match(publication, /durable-sealed-artifacts-enforcement: \$\{\{ vars\.DURABLE_SEALED_ARTIFACTS_ENFORCEMENT \}\}/);
