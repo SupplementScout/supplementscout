@@ -1,0 +1,105 @@
+{
+  "snapshot": "2026-12-11 17:03:15.475915+00",
+  "earliestChecked": "2026-12-10T21:13:35.991+00:00",
+  "latestChecked": "2026-12-11T01:38:01.013+00:00",
+  "screened": 72,
+  "included": 24,
+  "excluded": 48,
+  "reasons": {
+    "DIRECT_CHECK_OLDER_THAN_24H": 10,
+    "FRESH_MARKETPLACE_ONLY": 10,
+    "MISSING_DECLARED_SERVINGS": 28
+  },
+  "families": 7,
+  "brands": 6,
+  "proteinTypes": 6,
+  "packSizes": 9,
+  "retailerGroups": [
+    "Precision Performance Labs",
+    "Discount Supplements",
+    "Holland & Barrett"
+  ],
+  "sameVariantGroupPairs": 0,
+  "itemGbp": {
+    "min": 25.2,
+    "q1": 33.8075,
+    "median": 38.835,
+    "q3": 67.7425,
+    "max": 98
+  },
+  "deliveredGbp": {
+    "min": 28.69,
+    "q1": 35.675,
+    "median": 41.325,
+    "q3": 69.61,
+    "max": 98
+  },
+  "costPer25Gbp": {
+    "min": 0.8147546897546898,
+    "q1": 0.8484567901234568,
+    "median": 1.390497590808006,
+    "q3": 1.5349794238683128,
+    "max": 2.2274844720496896
+  },
+  "declaredProteinPerPackG": {
+    "min": 322,
+    "q1": 571.5,
+    "median": 1215,
+    "q3": 1593,
+    "max": 1824
+  },
+  "equalFamilyWeightMedian": 1.3547348484848485,
+  "familyMedians": [
+    {
+      "family": "Applied Nutrition ISO-XP",
+      "observations": 4,
+      "median": 1.4646464646464648
+    },
+    {
+      "family": "NXT Beef Protein Isolate",
+      "observations": 7,
+      "median": 0.8484567901234568
+    },
+    {
+      "family": "CNP Professional Whey",
+      "observations": 2,
+      "median": 1.3547348484848485
+    },
+    {
+      "family": "PER4M Plant Protein",
+      "observations": 1,
+      "median": 0.8147546897546898
+    },
+    {
+      "family": "Optimum Nutrition Gold Standard Whey",
+      "observations": 3,
+      "median": 1.437793427230047
+    },
+    {
+      "family": "Myprotein Impact Whey Isolate Snickers",
+      "observations": 2,
+      "median": 2.153234989648033
+    },
+    {
+      "family": "Applied Nutrition Essential Protein",
+      "observations": 5,
+      "median": 0.8479638009049774
+    }
+  ],
+  "oneLowestVariantIdPerFamilyMedian": 1.1719696969696969,
+  "manufacturerServingCountOnly": 18,
+  "manufacturerServingCountMedian": 1.4646464646464648,
+  "paidDelivery": 17,
+  "itemOnlyCostPer25Median": 1.3750473792505957,
+  "packPriceRankReversalsWhenAddingDelivery": [],
+  "cheapestItem": 4632,
+  "cheapestDelivered": 4632,
+  "cheapestUnitCost": 1484,
+  "deliveredRankOfCheapestUnitCost": 13,
+  "unitCostRankOfCheapestDelivered": 24,
+  "bananaPackPair": {
+    "smaller": 1316,
+    "larger": 1309,
+    "lowerUnitCostPercent": 23.77432865237744
+  }
+}

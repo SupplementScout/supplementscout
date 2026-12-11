@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protein powder price versus value | SupplementScout</title>
+<style>
+  :root { color-scheme: light; font: 1rem/1.5 system-ui, sans-serif; color: #192d26; background: #f3f6f2; }
+  body { margin: 2rem auto; padding: 0 1rem; max-width: 58rem; }
+  h1, h2 { line-height: 1.15; }
+  figure { padding: 1rem; margin: 1.5rem 0; background: white; border: 1px solid #d4dfd8; border-radius: .75rem; }
+  figcaption p { max-width: 64ch; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: minmax(10rem, 1fr) 2fr 4.5rem; gap: .65rem; align-items: center; padding: .5rem 0; }
+  .track { display: block; width: 100%; height: 1rem; border-radius: .25rem; background: #e6eee8; }
+  .fill { display: block; height: 100%; width: var(--bar); border-radius: .25rem; background: #235d46; }
+  strong { text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 35rem) { li { grid-template-columns: 1fr auto; }
+    .track { grid-row: 2; grid-column: 1 / -1; } strong { grid-column: 2; grid-row: 1; } }
+</style>
+<main>
+  <h1>What you pay for the pack and for its protein</h1>
+  <p>Four examples from 24 tracked UK offers. Historical snapshot on 11 December 2026 at 17:03 UTC.</p>
+  <figure>
+    <figcaption><h2>Delivered price for one pack</h2>
+      <p>The Myprotein pack had the lowest delivered price in the sample. Bar scale £0 to £50.</p></figcaption>
+    <ol>
+      <li>Myprotein Snickers Original 500 g <span class="track" aria-hidden="true"><span class="fill" style="--bar:57.38%"></span></span> <strong>£28.69</strong></li>
+      <li>NXT Pear Drops 540 g <span class="track" aria-hidden="true"><span class="fill" style="--bar:59.68%"></span></span> <strong>£29.84</strong></li>
+      <li>Applied Essential Strawberry Milkshake 1.6 kg <span class="track" aria-hidden="true"><span class="fill" style="--bar:74.96%"></span></span> <strong>£37.48</strong></li>
+      <li>PER4M Raspberry White Chocolate 2 kg <span class="track" aria-hidden="true"><span class="fill" style="--bar:90.34%"></span></span> <strong>£45.17</strong></li>
+    </ol>
+  </figure>
+  <figure>
+    <figcaption><h2>Delivered cost per 25 g of declared protein</h2>
+      <p>The PER4M pack had the lowest protein unit cost, although its delivered price was higher. Bar scale £0 to £2.50.</p></figcaption>
+    <ol>
+      <li>PER4M Raspberry White Chocolate 2 kg <span class="track" aria-hidden="true"><span class="fill" style="--bar:32.5902%"></span></span> <strong>£0.81</strong></li>
+      <li>Applied Essential Strawberry Milkshake 1.6 kg <span class="track" aria-hidden="true"><span class="fill" style="--bar:33.7658%"></span></span> <strong>£0.84</strong></li>
+      <li>NXT Pear Drops 540 g <span class="track" aria-hidden="true"><span class="fill" style="--bar:61.3992%"></span></span> <strong>£1.53</strong></li>
+      <li>Myprotein Snickers Original 500 g <span class="track" aria-hidden="true"><span class="fill" style="--bar:89.0994%"></span></span> <strong>£2.23</strong></li>
+    </ol>
+  </figure>
+  <p><a href="eligible-variants.csv">Download all 24 observations and price components</a></p>
+</main>
+</html>

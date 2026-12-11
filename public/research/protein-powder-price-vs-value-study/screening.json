@@ -1,0 +1,530 @@
+[
+  {
+    "variantId": 732,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 733,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 734,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 735,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 756,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 757,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 758,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 759,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1020,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1309,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1316,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1484,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1704,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1705,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1706,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1707,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1708,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1709,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1710,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1711,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1712,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1723,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1724,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1725,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1726,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1727,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1728,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1729,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1730,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1762,
+    "eligible": false,
+    "reasons": [
+      "FRESH_MARKETPLACE_ONLY"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 1785,
+    "eligible": false,
+    "reasons": [
+      "DIRECT_CHECK_OLDER_THAN_24H"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 3473,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 3486,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 3493,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4565,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4567,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4568,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4632,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4648,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4742,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4743,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4744,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4784,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4785,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4786,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4787,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4788,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4789,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4790,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4791,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4792,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4793,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4794,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4795,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4796,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4797,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4798,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4799,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4800,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4801,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4802,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4803,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4804,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4805,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4806,
+    "eligible": true,
+    "reasons": [],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4835,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4884,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4885,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4886,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4887,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4888,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  },
+  {
+    "variantId": 4889,
+    "eligible": false,
+    "reasons": [
+      "MISSING_DECLARED_SERVINGS"
+    ],
+    "otherQualifiedGroups": 0
+  }
+]
