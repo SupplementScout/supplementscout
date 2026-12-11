@@ -507,7 +507,7 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // 7 December: complete mixed-stock reporting and pence-based validator metrics.
   // Preserve approval and threshold bindings while verifying mixed-refresh receipts in a repeatable-read transaction.
   // The shared runner binds exact raw formulation only for manifests carrying reviewed evidence.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "4fd51d06c28b34f5184c93717fa096a459706a41b5b4c62f650edaaf70389e34");
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "d796e6b787af3c1c8838f40875b33850e363cf2aac8163f468f39abf151ab2c9");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

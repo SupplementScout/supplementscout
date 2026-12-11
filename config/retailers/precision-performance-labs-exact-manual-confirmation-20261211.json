@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "exact-manual-offer-confirmation",
+  "target_environment": "PRODUCTION",
+  "target_project_ref": "aftboxmrdgyhizicfsfu",
+  "retailer_id": 17,
+  "retailer_slug": "precision-performance-labs",
+  "approved_manifest_sha256": "3e211108bcd318e349e06e8edd5ceabc4de916c495c30c8380bbe7453a378376",
+  "migration_count": 279,
+  "migration_fingerprint": "5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149",
+  "reviewed_proposal_sha256": "400965cf50b161387d5221f81784d842b09dca434298afdcae168a07d752f127",
+  "validated_package_sha256": "c0c5ad6a57700c706a94db0846cd43e042296e227c5bf318f4025559bd78c228",
+  "source": {
+    "captured_at": "2026-12-10T21:13:35.991Z",
+    "valid_until": "2026-12-11T21:13:35.991Z",
+    "raw_sha256": "cddbd5c4e7041bb6f1a3836ef2ea062da7bc0dcf58115afb5f76ada47d98f504",
+    "semantic_sha256": "294612f0b16efea31e6ac7d95688549c9dd8ad5608f9f346a9710104359cc152"
+  },
+  "segments": [
+    {
+      "segment": "A",
+      "parent_plan_id": "a9e3c9a4-0939-4fa5-8eb1-9be52edcf98d",
+      "child_plan_id": "acbba3d2-b64b-4b1d-a273-543e4da25e48",
+      "reviewed_artifact_fingerprint": "eed1c930419a8b92a20d678e0a0bec2a7f145705fe6e2efeeb1efb645f8a7e1a",
+      "rows": [
+        {
+          "offer_id": "4794",
+          "mapping_id": "4981",
+          "plan_fingerprint": "3c3dc1a7fcadb8874b1a7e3cb6bbaf9e"
+        },
+        {
+          "offer_id": "4798",
+          "mapping_id": "4985",
+          "plan_fingerprint": "95cc21515aade1ad645f5cbf8da060e1"
+        },
+        {
+          "offer_id": "5109",
+          "mapping_id": "5296",
+          "plan_fingerprint": "ebb792a3725d8cffabf656de521158b9"
+        }
+      ]
+    },
+    {
+      "segment": "B",
+      "parent_plan_id": "e76a962e-b0bd-40be-82c3-5e2b321ae7f5",
+      "child_plan_id": "6a15345c-6922-436a-916f-ae991f8ad344",
+      "reviewed_artifact_fingerprint": "514036e5e7091503ae406b941f1f3301bdfb9719b1afd5cd2303ba85a7ab6801",
+      "rows": [
+        {
+          "offer_id": "5471",
+          "mapping_id": "5658",
+          "plan_fingerprint": "ebf4c40d2f3f3e40c1b754d47cdddb7f"
+        }
+      ]
+    }
+  ]
+}

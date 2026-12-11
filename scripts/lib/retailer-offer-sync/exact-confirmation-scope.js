@@ -4,6 +4,7 @@ const crypto = require('node:crypto');
 const { canonicalJson } = require('../canonical-json');
 const { canonicalizeTimestamps, timestampEpochNanoseconds } = require('../canonical-timestamp');
 const { sealArtifact } = require('./artifacts');
+const { deltasForChanges, sumDeltas } = require('./action-contract');
 
 function requireScope(value, message) {
   if (!value) { const error = new Error(`Exact confirmation scope: ${message}`); error.code = 'EXACT_CONFIRMATION_SCOPE_BLOCKED'; error.stage = 'EXACT_CONFIRMATION_SCOPE'; throw error; }
@@ -95,4 +96,82 @@ function enforceExactConfirmationScope(run, evidence, validations, config, now =
   return { result: 'PASS', execution_count: actual.length, execution_ids_sha256: idsHash(actual), review_count: reviews.length,
     source_run_id: evidence.source_evidence.run_id, source_artifact_id: evidence.source_evidence.artifact_id };
 }
-module.exports = { enforceExactConfirmationScope, idsHash, loadExactConfirmationScope, sortedIds, stateFingerprint };
+function readSealedJson(file, sha256) {
+  const bytes = fs.readFileSync(file);
+  requireScope(crypto.createHash('sha256').update(bytes).digest('hex') === sha256, 'manual evidence SHA mismatch');
+  return JSON.parse(bytes);
+}
+
+function loadExactManualConfirmation(root, config, args, manifest, binding, now = Date.now()) {
+  const policy = config.exact_manual_confirmation;
+  requireScope(args.target === 'production' && args.mode === 'apply' && args.scopeSegment
+    && config.preparation_only === true && policy?.sha256 === args.manualConfirmation
+    && /^config\/retailers\/[a-z0-9-]+\.json$/.test(policy.path)
+    && args.validatedPackage && args.sourceCapture, 'manual approval or execution context missing');
+  const review = readSealedJson(path.join(root, policy.path), policy.sha256);
+  requireScope(review.schema_version === 1 && review.kind === 'exact-manual-offer-confirmation'
+    && review.target_environment === 'PRODUCTION' && review.target_project_ref === binding.ref
+    && review.retailer_id === config.retailer_id && review.retailer_slug === config.retailer_slug
+    && review.approved_manifest_sha256 === config.manifest_sha256
+    && review.migration_count === binding.versions.length && review.migration_fingerprint === binding.fingerprint,
+  'manual approval identity or ledger drift');
+  const captured = Date.parse(review.source.captured_at), expires = Date.parse(review.source.valid_until);
+  requireScope(captured <= now && expires > now && expires - captured <= config.guardrails.source_freshness_hours * 3600000,
+    'manual confirmation source expired');
+  requireScope(expires > now + 30 * 60000, 'manual confirmation source cannot cover the minimum parent approval window');
+  const segment = review.segments.find(row => row.segment === args.scopeSegment);
+  const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+  const controlIds = review.segments.flatMap(row => [row.parent_plan_id, row.child_plan_id]);
+  requireScope(segment && controlIds.every(id => uuid.test(id)) && new Set(controlIds).size === controlIds.length,
+    'missing or duplicate manual control identifiers');
+  const packet = readSealedJson(args.validatedPackage, review.validated_package_sha256);
+  requireScope(packet.executable === false && packet.approval_issued === false
+    && packet.authorized_proposal_sha256 === review.reviewed_proposal_sha256
+    && packet.source_capture_at === review.source.captured_at && packet.source_valid_until === review.source.valid_until,
+  'manual confirmation validation evidence drift');
+  const prepared = packet.packages.find(row => row.segment === segment.segment);
+  requireScope(prepared?.child && prepared.validation?.length === 1, 'manual child not previously validated');
+  const { artifact_fingerprint: fingerprint, ...core } = prepared.child;
+  const rows = core.rows, scopeIds = sortedIds(segment.rows.map(row => row.offer_id));
+  requireScope(fingerprint === segment.reviewed_artifact_fingerprint && sealArtifact(core).artifact_fingerprint === fingerprint
+    && core.kind === 'retailer-existing-offer-mixed-batch-execution' && core.state === 'DRY_RUN_READY' && core.block === null
+    && core.target_environment === 'PRODUCTION' && core.target_project_ref === binding.ref
+    && core.target_database_identity === binding.identity
+    && String(core.retailer_id) === String(review.retailer_id) && core.retailer_slug === review.retailer_slug
+    && core.expected_migration_fingerprint === binding.fingerprint
+    && canonicalJson(core.expected_migration_versions) === canonicalJson(binding.versions)
+    && core.source_captured_at === review.source.captured_at && core.source_snapshot_fingerprint === review.source.semantic_sha256
+    && scopeIds.length > 0 && scopeIds.length <= 20 && idsHash(rows.map(row => row.offer_id)) === idsHash(scopeIds)
+    && prepared.validation[0].artifact_fingerprint === fingerprint && prepared.validation[0].valid === true
+    && prepared.validation[0].status === 'DRY_RUN_VALIDATED' && prepared.validation[0].row_count === rows.length,
+  'manual child artifact or validation drift');
+  const targets = new Map(manifest.rows.map(row => [String(row.offer_id), row]));
+  const approved = new Map(segment.rows.map(row => [row.offer_id, row]));
+  const available = new Set(manifest.scope_segments?.[segment.segment]?.map(String));
+  const delta = deltasForChanges({ price:false, stock:false, url:false });
+  for (const row of rows) {
+    const plan = row.atomic_plan, expected = approved.get(row.offer_id), target = targets.get(row.offer_id);
+    requireScope(target && expected && available.has(row.offer_id)
+      && row.retailer_product_id === expected.mapping_id && String(target.mapping_id) === expected.mapping_id
+      && row.external_product_id === target.external_product_id && row.external_variant_id === target.external_variant_id
+      && plan.meta.plan_fingerprint === expected.plan_fingerprint
+      && String(plan.product.id) === String(target.canonical_product_id)
+      && String(plan.product_variant.id) === String(target.canonical_variant_id)
+      && row.action === 'VERIFY_NO_CHANGE' && Object.values(row.changed_fields).every(value => value === false)
+      && canonicalJson(row.expected_deltas) === canonicalJson(delta)
+      && plan.offer.action === 'verify_no_change' && String(plan.offer.id) === row.offer_id
+      && plan.product.action === 'existing' && plan.product_variant.action === 'existing'
+      && plan.retailer.action === 'existing' && String(plan.retailer.id) === String(review.retailer_id)
+      && plan.retailer_product.action === 'noop' && String(plan.retailer_product.id) === expected.mapping_id
+      && plan.price_history.action === 'noop' && plan.approval.approved === false
+      && timestampEpochNanoseconds(plan.offer.values.last_checked_at) === timestampEpochNanoseconds(review.source.captured_at)
+      && timestampEpochNanoseconds(plan.expected_state.offer.last_checked_at) < timestampEpochNanoseconds(review.source.captured_at),
+    'manual row identity, time or scope drift');
+    for (const field of ['price','shipping_cost','total_price','in_stock','url'])
+      requireScope(canonicalJson(plan.offer.values[field]) === canonicalJson(plan.expected_state.offer[field]), 'manual commercial values drift');
+  }
+  requireScope(canonicalJson(core.expected_deltas) === canonicalJson(sumDeltas(rows)), 'manual aggregate delta drift');
+  return { review, segment, reviewedChild: prepared.child, targetRows: scopeIds.map(id => targets.get(id)), expires };
+}
+
+module.exports = { enforceExactConfirmationScope, idsHash, loadExactConfirmationScope, loadExactManualConfirmation, sortedIds, stateFingerprint };
