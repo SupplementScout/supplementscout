@@ -84,6 +84,7 @@ const staticPages: MetadataRoute.Sitemap = [
   { url: `${siteUrl}/guides/uk-supplement-price-check-2026-12`, changeFrequency: "yearly", priority: 0.6 },
   { url: `${siteUrl}/guides/uk-creatine-monohydrate-powder-price-study`, changeFrequency: "yearly", priority: 0.6 },
   { url: `${siteUrl}/guides/protein-powder-price-vs-value-study`, changeFrequency: "yearly", priority: 0.6 },
+  { url: `${siteUrl}/guides/uk-pre-workout-price-per-serving-study`, changeFrequency: "yearly", priority: 0.6 },
   { url: `${siteUrl}/guides/abe-vs-abe-pump`, changeFrequency: "weekly", priority: 0.6 },
   { url: `${siteUrl}/guides/per4m-whey-vs-applied-nutrition-critical-whey`, changeFrequency: "weekly", priority: 0.6 },
   { url: `${siteUrl}/guides/pre-workout-under-30`, changeFrequency: "weekly", priority: 0.6 },

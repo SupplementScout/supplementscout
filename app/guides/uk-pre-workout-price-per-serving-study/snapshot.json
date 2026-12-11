@@ -1,0 +1,149 @@
+{
+  "statistics": {
+    "snapshotAt": "2026-12-11T20:11:06.271Z",
+    "firstCheckAt": "2026-12-10T21:13:35.991Z",
+    "lastCheckAt": "2026-12-11T19:34:05.076Z",
+    "variants": 75,
+    "families": 9,
+    "brands": 8,
+    "packSizes": 9,
+    "directOffers": 95,
+    "groupedDirectOffers": 95,
+    "retailerGroups": 6,
+    "deliveredPricePence": [
+      2260,
+      3969
+    ],
+    "deliveredMedianPence": 2676,
+    "perServingGbp": [
+      0.5022222222222222,
+      1.678
+    ],
+    "medianPerServingGbp": 0.892,
+    "familyBalancedMedianGbp": 0.9863333333333333,
+    "itemOnlyMedianGbp": 0.7616666666666667,
+    "itemVsDelivered": {
+      "reversals": 231,
+      "nonTiedPairs": 2505
+    },
+    "deliveredVsPerServing": {
+      "reversals": 781,
+      "nonTiedPairs": 2505
+    },
+    "cheapestSellerChanged": 4,
+    "sameVariantGroups": 11,
+    "sameVariantMedianGapPence": 532,
+    "sameVariantGapRangePence": [
+      61,
+      649
+    ],
+    "flavourGroups": 11,
+    "flavourGroupsWithVariation": 2,
+    "maxFlavourSpreadGbp": 0.020333333333333314,
+    "lowestBoth": true,
+    "lowestUnitVariant": 1006,
+    "highestUnitVariant": 1585,
+    "largestGapVariant": 815,
+    "familiesByMedian": [
+      {
+        "family": "Warrior Rage",
+        "variants": 7,
+        "median": 0.5022222222222222
+      },
+      {
+        "family": "Optimum Nutrition Gold Standard Pre-Workout",
+        "variants": 5,
+        "median": 0.852
+      },
+      {
+        "family": "Cellucor C4 Original",
+        "variants": 15,
+        "median": 0.892
+      },
+      {
+        "family": "Applied Nutrition Pump 3G Zero-Stim",
+        "variants": 2,
+        "median": 0.9396
+      },
+      {
+        "family": "Naughty Boy Energy",
+        "variants": 6,
+        "median": 0.9863333333333333
+      },
+      {
+        "family": "Applied Nutrition ABE Ultimate",
+        "variants": 25,
+        "median": 1.024
+      },
+      {
+        "family": "Dorian Yates Blood & Guts",
+        "variants": 7,
+        "median": 1.249
+      },
+      {
+        "family": "Rich Piana Full As F*ck",
+        "variants": 2,
+        "median": 1.323
+      },
+      {
+        "family": "PEScience Prolific",
+        "variants": 6,
+        "median": 1.678
+      }
+    ]
+  },
+  "examples": [
+    {
+      "variantId": 1006,
+      "href": "/product/warrior-rage-unleash-hell-pre-workout-392g?variant=1006",
+      "product": "Warrior Rage Unleash Hell Pre Workout 392g",
+      "flavour": "Blazin Berry",
+      "packGrams": 392,
+      "servings": 45,
+      "servingGrams": 8.7,
+      "itemPence": 1861,
+      "deliveryPence": 399,
+      "deliveredPence": 2260,
+      "costPerServing": 0.5022222222222222
+    },
+    {
+      "variantId": 815,
+      "href": "/product/applied-nutrition-pump-3g-zero-stim-375g?variant=815",
+      "product": "Applied Nutrition Pump 3G Zero Stim 375g",
+      "flavour": "Fruit Burst",
+      "packGrams": 375,
+      "servings": 25,
+      "servingGrams": 15,
+      "itemPence": 2000,
+      "deliveryPence": 349,
+      "deliveredPence": 2349,
+      "costPerServing": 0.9396
+    },
+    {
+      "variantId": 770,
+      "href": "/product/dorian-yates-blood--guts-pre-workout-380g?variant=770",
+      "product": "Dorian Yates Blood & Guts Pre Workout 380g",
+      "flavour": "Watermelon",
+      "packGrams": 380,
+      "servings": 20,
+      "servingGrams": 19,
+      "itemPence": 1999,
+      "deliveryPence": 499,
+      "deliveredPence": 2498,
+      "costPerServing": 1.249
+    },
+    {
+      "variantId": 1585,
+      "href": "/product/pescience-prolific-280g?variant=1585",
+      "product": "PEScience Prolific 280g",
+      "flavour": "Sour Peach Candy",
+      "packGrams": 280,
+      "servings": 20,
+      "servingGrams": 14,
+      "itemPence": 2957,
+      "deliveryPence": 399,
+      "deliveredPence": 3356,
+      "costPerServing": 1.678
+    }
+  ]
+}
