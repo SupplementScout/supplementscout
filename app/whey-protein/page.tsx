@@ -42,7 +42,7 @@ const description =
   "Compare current Whey Protein prices from UK supplement retailers, including known delivery, retailer coverage and verified value metrics.";
 const getCachedWheyComparison = createLifecycleDataLoader(
   pagePath,
-  "whey-comparison-v1",
+  "whey-comparison-v2",
   getWheyComparison
 );
 
