@@ -482,7 +482,8 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Generic environment aliases retain precedence of every existing profile value.
   // 7 December: complete mixed-stock reporting and pence-based validator metrics.
   // Preserve approval and threshold bindings while verifying mixed-refresh receipts in a repeatable-read transaction.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "ea5c5aad0d6842207e08aa2300aa6116144bfae777965a564c6be85f77ac9553");
+  // The shared runner binds exact raw formulation only for manifests carrying reviewed evidence.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "765bf58105293592d0a3ac96e3b191bf35feeaef00a92f1a08a8913caecea983");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
