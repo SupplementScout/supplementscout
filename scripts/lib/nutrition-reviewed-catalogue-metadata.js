@@ -5,12 +5,31 @@ const { parseCount } = require("./reviewed-catalogue-v3");
 const KIND = "nutrition-reviewed-catalogue-metadata-plan-v1";
 const PACK = "verified-product-pack";
 const FLAVOUR = "exact-variant-flavour";
+const IMAGE = "exact-missing-product-image";
+const IMAGE_FIELDS = ["image"];
+const IMAGE_EVIDENCE_TYPES = new Set(["EXACT_SHOPIFY_VARIANT_IMAGE", "SAME_PACK_FAMILY_GALLERY_IMAGE", "EXACT_PACK_AND_FLAVOUR_GALLERY_IMAGE"]);
 const PACK_FIELDS = ["unit_count", "unit_type", "serving_count_verified", "unit_pricing_verified"];
 const FLAVOUR_FIELDS = ["flavour_code", "flavour_label"];
 const APPROVED_PACKAGE_BYTES = Object.freeze({
   "a01f7f8b18289ea18901da3c315ab0cd4b1f69cf810dc7db5d6bbe87b649c2aa": { operation: PACK, rows: 10 },
   "cb4079b3370d591c4a3838eecbd8dc89c6e4e38189bf5a3f43841a71d42f4ab4": { operation: FLAVOUR, rows: 1 },
 });
+// Exact approved byte scope from the existing eleven-batch owner review. Each batch still requires separate execution approval.
+const REVIEWED_IMAGE_PACKAGES = Object.freeze({
+  "09f1153c960784a98d09736dee53295df2b3af3afb40bf2341fbdcf480f55714": 10,
+  "3fc4db85549ccea09d87d0bb63d2d4a5b4e82a8d8f64a730f3984f70f5f04571": 10,
+  "dcc7150445139e8a049939e9b3999baeb1574b3d182ebf46bf60bad63d6b2c18": 10,
+  "b0605aa90e65946b901c97f1c8d0bc469ea1836bce54b329cda836a163be82ee": 10,
+  "0812b762200e9836f28d4f21013d72a6ca89d57c65a96093ed65946a0e0a75e6": 10,
+  "deed906caf212d3340eec3c248d43e5591a6c768f0de5dad4000c3654ce5dc2e": 10,
+  "ea6873dc0e93ec686720dba819c48824db6270173ad9ea350309c92f199d3c8d": 10,
+  "46269b11ba7e30f7aaf558cb5fe361ab98894d745f6c78bbd3a9d65e4cb10319": 10,
+  "813c61994368ebe41455b05ffb20e963e7eb190ca36d200217a1be2ea34597ab": 10,
+  "478869dcaadc5139a88736d7b471afb80c7d0ff36bf7d819b5ac82cdc9ca3823": 10,
+  "a5cc9a111fa3d9b46d3ba258cfe04de3e00a401fcaa4faf13c7b037202f0e017": 3,
+});
+const IMAGE_PERMISSION_SHA256 = "be5bff4add7595900817400a572e396dfa9558a816a5cd28716fa90a0dcebd1c";
+const IMAGE_REVIEW_SHA256 = "18fdf23f8ea9b2cb6c4d3b6d2d3071cf1b23d4229e0abe4f7ed10f0e6c92de7e";
 const SHA256 = /^[0-9a-f]{64}$/;
 
 function requireExact(condition, message) {
@@ -69,9 +88,35 @@ function verifyFlavour(row, selected) {
   "Reviewed flavour disagrees with existing bindings or an active variant");
 }
 
+function verifyImage(row, plan) {
+  const { product, changes, reviewed_source: source } = row;
+  requireExact(exactKeys(changes, IMAGE_FIELDS) && (product.image === null ||
+    typeof product.image === "string" && product.image.trim() === "") && product.merged_at === null,
+  "Reviewed image requires a blank active canonical product image");
+  const image = changes.image;
+  let url;
+  try { url = new URL(image); } catch { throw new Error("Invalid reviewed Shopify image URL"); }
+  requireExact(typeof image === "string" && image.startsWith("https://cdn.shopify.com/s/files/") &&
+    url.href === image && !url.hash && !/[\\\s\u0000-\u001f\u007f]/.test(image) &&
+    !/[\\\u0000-\u001f\u007f]/.test(decodeURIComponent(url.pathname)),
+  "Invalid reviewed Shopify image URL");
+  requireExact(exactKeys(source, ["mapping_id", "retailer_id", "external_product_id", "external_variant_id", "image_id",
+    "method", "source_evidence_sha256", "display_permission_sha256"]) &&
+    positiveInteger(source.mapping_id) && positiveInteger(source.retailer_id) &&
+    [source.external_product_id, source.external_variant_id, source.image_id].every(value => typeof value === "string" && /^\d+$/.test(value)) &&
+    IMAGE_EVIDENCE_TYPES.has(source.method) && source.display_permission_sha256 === IMAGE_PERMISSION_SHA256 &&
+    SHA256.test(source.source_evidence_sha256) && plan.review_sha256 === IMAGE_REVIEW_SHA256 &&
+    plan.fact_review_sha256s.includes(source.source_evidence_sha256) && plan.fact_review_sha256s.includes(source.display_permission_sha256),
+  "Missing sealed image or display permission evidence");
+  const binding = row.bindings.find(candidate => candidate.id === source.mapping_id);
+  requireExact(binding && binding.retailer_id === source.retailer_id && binding.product_variant_id === row.variant_id &&
+    binding.external_product_id === source.external_product_id && binding.external_variant_id === source.external_variant_id &&
+    binding.external_sku === row.sku, "Reviewed image source association changed");
+}
+
 function validateTypedPlan(plan) {
   requireExact(exactKeys(plan, ["schema_version", "kind", "operation", "target_environment", "run_id", "review_sha256", "fact_review_sha256s", "rows"]) &&
-    plan.schema_version === 1 && plan.kind === KIND && [PACK, FLAVOUR].includes(plan.operation) &&
+    plan.schema_version === 1 && plan.kind === KIND && [PACK, FLAVOUR, IMAGE].includes(plan.operation) &&
     plan.target_environment === "PRODUCTION" && /^[a-z0-9-]{1,100}$/.test(plan.run_id) &&
     SHA256.test(plan.review_sha256) && Array.isArray(plan.fact_review_sha256s) &&
     plan.fact_review_sha256s.length > 0 && plan.fact_review_sha256s.every(hash => SHA256.test(hash)) &&
@@ -79,18 +124,22 @@ function validateTypedPlan(plan) {
   const seen = new Set();
   for (const row of plan.rows) {
     const pack = plan.operation === PACK;
-    requireExact(exactKeys(row, ["sku", "variant_id", "product", "variants", "bindings", "changes", ...(pack ? ["reviewed_source"] : [])]) &&
+    const image = plan.operation === IMAGE;
+    requireExact(exactKeys(row, ["sku", "variant_id", "product", "variants", "bindings", "changes", ...(pack || image ? ["reviewed_source"] : [])]) &&
       /^[A-Z0-9-]{1,40}$/.test(row.sku) && positiveInteger(row.product?.id) && !seen.has(row.product.id) &&
       row.product.is_active === true && row.product.merged_into_product_id === null &&
       positiveInteger(row.variant_id) && Array.isArray(row.variants) && Array.isArray(row.bindings) &&
       row.bindings.length > 0 && row.changes && typeof row.changes === "object", "Invalid or unexpected reviewed identity");
     seen.add(row.product.id);
     const selected = row.variants.find(variant => variant.id === row.variant_id);
-    requireExact(selected?.is_active === true && selected.is_default === false &&
+    requireExact(selected?.is_active === true && (image || selected.is_default === false) &&
       row.variants.every(variant => variant.product_id === row.product.id) &&
-      row.bindings.every(binding => binding.product_id === row.product.id && binding.product_variant_id === row.variant_id),
+      row.bindings.every(binding => binding.product_id === row.product.id && (image
+        ? row.variants.some(variant => variant.id === binding.product_variant_id)
+        : binding.product_variant_id === row.variant_id)),
     "Selected variant or attached retailer binding disagrees with the reviewed identity");
-    if (pack) verifyPack(row, selected);
+    if (image) verifyImage(row, plan);
+    else if (pack) verifyPack(row, selected);
     else verifyFlavour(row, selected);
   }
   return plan;
@@ -98,7 +147,8 @@ function validateTypedPlan(plan) {
 
 function validatePackage(bytes, approvalSha) {
   const sha256 = createHash("sha256").update(bytes).digest("hex");
-  const policy = APPROVED_PACKAGE_BYTES[sha256];
+  const imageRows = REVIEWED_IMAGE_PACKAGES[sha256];
+  const policy = APPROVED_PACKAGE_BYTES[sha256] ?? (imageRows && { operation: IMAGE, rows: imageRows });
   requireExact(policy && approvalSha === sha256, "Exact reviewed metadata byte hash and separate execution approval are required");
   const plan = validateTypedPlan(JSON.parse(bytes.toString("utf8")));
   requireExact(plan.operation === policy.operation && plan.rows.length === policy.rows, "Unexpected reviewed execution scope");
@@ -108,7 +158,7 @@ function validatePackage(bytes, approvalSha) {
 function expectedState(plan, applied) {
   const states = plan.rows.toSorted((left, right) => left.product.id - right.product.id);
   return {
-    products: states.map(row => applied && plan.operation === PACK ? { ...row.product, ...row.changes } : row.product),
+    products: states.map(row => applied && (plan.operation === PACK || plan.operation === IMAGE) ? { ...row.product, ...row.changes } : row.product),
     variants: states.flatMap(row => row.variants.map(variant =>
       applied && plan.operation === FLAVOUR && variant.id === row.variant_id ? { ...variant, ...row.changes } : variant))
       .sort((left, right) => left.id - right.id),
@@ -132,7 +182,14 @@ async function applyReviewedRows(client, plan) {
   await verifyState(client, plan, { lock: true });
   const changes = { changed_products: [], changed_variants: [] };
   for (const row of plan.rows) {
-    if (plan.operation === PACK) {
+    if (plan.operation === IMAGE) {
+      const result = await client.query(
+        "update public.products set image=$1 where id=$2 and image is not distinct from $3::text returning id",
+        [row.changes.image, row.product.id, row.product.image],
+      );
+      requireExact(result.rowCount === 1, "Reviewed product image did not update exactly once");
+      changes.changed_products.push({ product_id: String(row.product.id), fields: IMAGE_FIELDS });
+    } else if (plan.operation === PACK) {
       const result = await client.query(
         "update public.products set unit_count=$1,unit_type=$2,serving_count_verified=$3,unit_pricing_verified=$4 where id=$5 returning id",
         [...PACK_FIELDS.map(field => row.changes[field]), row.product.id],
