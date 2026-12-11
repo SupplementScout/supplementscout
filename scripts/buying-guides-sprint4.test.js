@@ -288,7 +288,7 @@ test("pair metadata, sitemap and factual schema preserve the published guide lib
   assert.equal(schema["@graph"][0].url,"https://www.supplementscout.co.uk"+brandPairRoute);
   assert.doesNotMatch(JSON.stringify(schema),/Article|FAQPage|ratingValue|datePublished|author/);
   assert.equal(fs.readFileSync(path.join(root,"app/sitemap.ts"),"utf8").split(brandPairRoute).length-1,1);
-  assert.equal(Object.entries(lifecycle.PUBLIC_INDEXABILITY_LIFECYCLE).filter(([p,s])=>p.startsWith("/guides/")&&p!==brandPairRoute&&s==="live_verified").length,17);
+  assert.equal(Object.entries(lifecycle.PUBLIC_INDEXABILITY_LIFECYCLE).filter(([p,s])=>p.startsWith("/guides/")&&p!==brandPairRoute&&s==="live_verified").length,18);
 });
 test("pair loader batches exactly two slugs through the shared cache and fails closed on data errors",async()=>{
   let reads=0;const keys=[];
