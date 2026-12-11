@@ -59,6 +59,7 @@ export const PUBLIC_INDEXABILITY_LIFECYCLE = Object.freeze({
   "/guides/protein-flavour-price-differences": "live_verified",
   // Sprint11: correct Production and public four-width readback verified 9 December 2026.
   "/guides/creatine-gummies-vs-powder-cost": "live_verified",
+  "/guides/uk-creatine-monohydrate-powder-price-study": "launch_approved",
 } satisfies Readonly<Record<string, IndexabilityLifecycleStatus>>);
 
 /** Reserved decisions which deliberately do not create public routes. */

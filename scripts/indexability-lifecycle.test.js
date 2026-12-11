@@ -58,6 +58,7 @@ const staticEditorialPaths = [
   "/guides/clear-whey-vs-regular-whey-value",
   "/guides/protein-flavour-price-differences",
   "/guides/creatine-gummies-vs-powder-cost",
+  "/guides/uk-creatine-monohydrate-powder-price-study",
 ];
 
 const pageFiles = new Map(
@@ -96,7 +97,10 @@ test("the public lifecycle registry is complete, routable and separate from owne
   assert.ok(["launch_approved", "live_verified"].includes(researchStatus));
   const gummyPath = "/guides/creatine-gummies-vs-powder-cost";
   const gummyLive = lifecycle.getLifecycleStatus(gummyPath) === "live_verified";
-  assert.equal(liveVerifiedPaths.length, (researchStatus === "live_verified" ? 33 : 32) + Number(gummyLive));
+  const powderStudyPath = "/guides/uk-creatine-monohydrate-powder-price-study";
+  const powderStudyStatus = lifecycle.getLifecycleStatus(powderStudyPath);
+  assert.ok(["launch_approved", "live_verified"].includes(powderStudyStatus));
+  assert.equal(liveVerifiedPaths.length, (researchStatus === "live_verified" ? 33 : 32) + Number(gummyLive) + Number(powderStudyStatus === "live_verified"));
   assert.deepEqual(plannedPaths, [
     "/testosterone-boosters",
     "/fat-burners",
@@ -104,8 +108,8 @@ test("the public lifecycle registry is complete, routable and separate from owne
     "/nootropics",
     "/carbohydrates",
   ]);
-  assert.deepEqual(launchApprovedPaths, [...(researchStatus === "launch_approved" ? [researchPath] : []), ...(!gummyLive ? [gummyPath] : [])]);
-  assert.equal(publicPaths.length, 39);
+  assert.deepEqual(launchApprovedPaths, [...(researchStatus === "launch_approved" ? [researchPath] : []), ...(!gummyLive ? [gummyPath] : []), ...(powderStudyStatus === "launch_approved" ? [powderStudyPath] : [])]);
+  assert.equal(publicPaths.length, 40);
   for (const route of publicPaths) {
     assert.equal(fs.existsSync(pageFiles.get(route)), true, route);
     assert.equal(
