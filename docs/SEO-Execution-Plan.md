@@ -1,5 +1,7 @@
 # SupplementScout SEO Execution Plan
 
+**11 December 2026 Sprint 12.** The UK creatine monohydrate powder price study is live verified. See the [publication evidence and measurement windows](rollouts/creatine-powder-price-study-sprint12-2026-12-11.md).
+
 **9 December 2026 Sprint11 — production verified; minimal closeout:**
 The unchanged six-fact artifact was archived/read back, authenticated-reviewed
 as3859–3864 and guardedly applied only to1798/3608 on8December21:05:38.452UTC.
