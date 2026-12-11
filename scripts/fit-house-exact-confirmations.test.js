@@ -6,7 +6,8 @@ const {reconcileApprovedCatalogueScope}=require('./lib/feed-variant-guards');
 const {sealArtifact}=require('./lib/retailer-offer-sync/artifacts');
 const {createHash,randomUUID}=require('node:crypto');
 const {tmpdir}=require('node:os');
-const {buildVerifiedNoChangePlan}=require('./verified-no-change-offer-refresh');
+const {buildVerifiedNoChangePlan,buildVerifiedNoChangeDryRun}=require('./verified-no-change-offer-refresh');
+const {buildDryRunArtifact}=require('./import-products');
 const {migrationBinding}=require('./lib/environment-migrations');
 const {sha256}=require('./lib/shopify-snapshot-reader');
 const {projectRowManifestOfferSyncState,ROW_MANIFEST_OFFER_SYNC_KEYS}=require('./lib/reviewed-catalogue-state');
@@ -23,6 +24,7 @@ const delta={row_count_deltas:{products:0,product_variants:0,retailer_products:0
 
 function fixture(){
  const byId=new Map(state.records.map(r=>[String(r.offer.id),r]));
+ const verificationRecords=[];
  const rows=evidence.execution_offer_ids.map(id=>{
   const record=structuredClone(byId.get(id));record.retailer={id:9,name:'Fit House',slug:'fit-house',website:'https://fithouse.uk'};
   // Retained identity fixtures omit nullable label fields; these nulls are test-only, never source evidence.
@@ -32,7 +34,9 @@ function fixture(){
   Object.assign(record,{product:bounded.products[0],variant:bounded.product_variants[0],mapping:bounded.retailer_products[0],offer:bounded.offers[0]});
   const source={external_product_id:record.mapping.external_product_id,external_variant_id:record.mapping.external_variant_id,
    price:record.offer.price,in_stock:record.offer.in_stock,url:record.offer.url,external_url:record.mapping.external_url};
-  const {plan}=buildVerifiedNoChangePlan(engine.verificationRecord(record,source,sourceHash,capturedAt),{
+  const verification=engine.verificationRecord(record,source,sourceHash,capturedAt);
+  verificationRecords.push(verification);
+  const {plan}=buildVerifiedNoChangePlan(verification,{
    targetEnvironment:'PRODUCTION',targetProjectRef:evidence.target_project_ref,sourceSnapshotSha256s:new Set([sourceHash]),now:new Date(NOW)});
   return{offer_id:id,action:'VERIFY_NO_CHANGE',changed_fields:{price:false,stock:false,url:false,blocked:false},expected_deltas:structuredClone(delta),atomic_plan:plan};
  });
@@ -44,7 +48,7 @@ function fixture(){
   exactConfirmationState:{active:engine.confirmationStateFingerprint(state.records),historical:engine.confirmationStateFingerprint(state.historical_records),mapped_source:evidence.mapped_source_fingerprint}};
  const validations=artifacts.map(artifact=>({request:{artifact:structuredClone(artifact),validation_expires_at:new Date(NOW+14*60000).toISOString()},
   result:{valid:true,status:'DRY_RUN_VALIDATED',row_count:artifact.rows.length}}));
- return{run,validations};
+ return{run,validations,verificationRecords};
 }
 function check(f,e=evidence,c=config){return enforceExactConfirmationScope(f.run,e,f.validations,c,NOW);}
 function blocked(mutate){const f=fixture();mutate(f);assert.throws(()=>check(f));}
@@ -306,4 +310,121 @@ test('manual execution reaches registration only after validation and rejects a 
  await assert.rejects(execute(),/BEFORE_STATE_CHANGED_OR_CONSUMED/);
  assert.equal(harness.registration,null);
  assert.equal(harness.count,2);
+});
+
+function sequentialManualFixture(t) {
+ const f=manualFixture(t);
+ const input=fixture().verificationRecords.slice(0,3);
+ const dryRun=buildVerifiedNoChangeDryRun(input,{
+  targetEnvironment:'PRODUCTION',targetProjectRef:f.binding.ref,expectedCount:input.length,
+  sourceSnapshotSha256s:[sourceHash],now:new Date(NOW),
+ });
+ const artifact=buildDryRunArtifact(dryRun.records,dryRun.result,{environmentMarker:'production'});
+ const packSha=f.save(f.packageFile,artifact);
+ fs.writeFileSync(`${f.packageFile}.sha256`,packSha);
+ const targets=artifact.plans.map(({resolved_plan:p})=>({
+  offer_id:p.offer.id,mapping_id:p.retailer_product.id,external_product_id:p.retailer_product.values.external_product_id,
+  external_variant_id:p.retailer_product.values.external_variant_id,canonical_product_id:p.product.id,canonical_variant_id:p.product_variant.id,
+ }));
+ const approvalRows=targets.map((row,index)=>({
+  offer_id:row.offer_id,mapping_id:row.mapping_id,plan_fingerprint:artifact.plans[index].plan_fingerprint,
+ }));
+ const makeSection=(segment,rows)=>{
+  const children=rows.map((row,index)=>({ordinal:index+1,count:1,rows:[row],exact_membership_sha256:engine.canonicalHash([row])}));
+  return{segment,count:rows.length,children,exact_membership_sha256:engine.canonicalHash(children.map(child=>child.exact_membership_sha256))};
+ };
+ const index={schema_version:1,kind:'test-sequential-exact-index',target_environment:'PRODUCTION',target_project_ref:f.binding.ref,
+  retailer_id:f.seal.retailer_id,approved_manifest_sha256:f.seal.approved_manifest_sha256,
+  migration_count:f.binding.versions.length,migration_fingerprint:f.binding.fingerprint,authorization_granted:false,executable:false,
+  source:{...f.seal.source,retained_capture:{sha256:'2'.repeat(64)}},consumed_canary_rows:[],prior_stock_scope_excluded_ids:[],catalogue_hold_ids:[],
+  row_count:3,child_count:3,expected_business_delta:{last_checked_at:3,price:0,stock:0},evidence:{original_plans:{sha256:packSha}},
+  segments:[makeSection('A',approvalRows.slice(0,2)),makeSection('B',approvalRows.slice(2))],
+ };
+ const manifest={rows:targets,scope_segments:{A:targets.slice(0,2).map(row=>row.offer_id),B:[targets[2].offer_id]}};
+ const file=path.join(f.dir,'approval-index.json');
+ function seal(value=index){
+  const manualConfirmation=f.save(file,value);
+  return {args:{...f.args,manualConfirmation,approvalIndex:file},manualConfig:{...f.manualConfig,exact_manual_confirmation:{
+   ...f.manualConfig.exact_manual_confirmation,sequential_sha256:manualConfirmation,sequential_index_kind:index.kind,
+  }}};
+ }
+ const load=({args,manualConfig}=seal(),now=NOW)=>loadExactManualConfirmation(f.dir,manualConfig,args,manifest,f.binding,now);
+ return {f,index,manifest,targets,artifact,load,seal};
+}
+
+test('sequential manual confirmation binds ordered children, stable IDs and all predecessor rows',t=>{
+ const f=sequentialManualFixture(t);
+ const sealed=f.seal();
+ const a=f.load(sealed);
+ const b=f.load({...sealed,args:{...sealed.args,scopeSegment:'B'}});
+ assert.deepEqual(a.segment,f.load(sealed).segment);
+ assert.equal(new Set([a.segment.parent_plan_id,...a.segment.child_plan_ids,b.segment.parent_plan_id,...b.segment.child_plan_ids]).size,5);
+ assert.deepEqual(a.reviewedChildren.map(child=>child.rows[0].offer_id), f.manifest.scope_segments.A);
+ assert.deepEqual(b.reviewedChildren.map(child=>child.rows[0].offer_id), f.manifest.scope_segments.B);
+ assert.deepEqual(b.predecessorRows,a.targetRows);
+ assert.deepEqual(a.predecessorRows,[]);
+ assert.throws(()=>f.load({...sealed,args:{...sealed.args,manualConfirmation:'0'.repeat(64)}}),/not pinned/);
+ assert.throws(()=>f.load(sealed,Date.parse(f.index.source.valid_until)-30*60000),/minimum parent approval window/);
+});
+
+test('sequential manual confirmation rejects altered bytes, child order, excluded rows and commercial authority',t=>{
+ const f=sequentialManualFixture(t);
+ for (const [alter,message] of [
+  [index=>index.segments[0].children.reverse(),/count or fingerprint drift/],
+  [index=>{index.segments[0].children[0].ordinal=2;},/child membership drift/],
+  [index=>index.catalogue_hold_ids.push(f.targets[0].offer_id),/outside approved segment/],
+  [index=>{index.expected_business_delta.price=1;},/aggregate scope drift/],
+ ]) {
+  const index=structuredClone(f.index);
+  alter(index);
+  assert.throws(()=>f.load(f.seal(index)),message);
+ }
+ const sealed=f.seal();
+ fs.appendFileSync(sealed.args.approvalIndex,' ');
+ assert.throws(()=>f.load(sealed),/SHA mismatch/);
+ f.seal();
+ fs.appendFileSync(sealed.args.validatedPackage,' ');
+ assert.throws(()=>f.load(sealed),/SHA-256 mismatch/);
+});
+
+test('shared runner registers the sealed child order and blocks B or a partial replay before registration',async t=>{
+ t.mock.method(Date,'now',()=>NOW);
+ const f=sequentialManualFixture(t),sealed=f.seal();
+ const filename=path.join(ROOT,'scripts/fit-house-offer-refresh.js'),nativeRequire=createRequire(filename);
+ const actualStates=new Map(f.artifact.plans.map(({resolved_plan})=>[resolved_plan.offer.id,structuredClone(resolved_plan.expected_state.offer)]));
+ const runtimeModule={exports:{}},harness={registrations:[],validated:[]};
+ const requireForTest=id=>{
+  if(id==='./lib/retailer-offer-sync/mixed-refresh-profiles')return{sharedRunnerProfile:()=>sealed.manualConfig};
+  if(id==='./lib/reviewed-catalogue-state')return{
+   ...nativeRequire(id),
+   readRowManifestState:async(_client,{rows})=>({
+    offers:rows.map(row=>actualStates.get(row.offer_id)),retailer_products:rows.map(row=>({id:row.mapping_id})),
+   }),
+  };
+  return nativeRequire(id);
+ };
+ vm.runInNewContext(fs.readFileSync(filename,'utf8')+`
+ git=(operation)=>operation==="branch"?"main":operation==="status"?"":"a".repeat(40);
+ loadApprovedManifest=()=>({manifest:harness.manifest});
+ bindManualSource=()=>({snapshot:{captured_at:harness.capture,semantic_source_fingerprint:harness.source,products:[],source_diagnostic:{pagination_completed:true}},variants:[]});
+ roleCall=async(_target,_role,readOnly,callback)=>{if(!readOnly)throw new Error("UNEXPECTED_WRITE");return{result:await callback({})};};
+ validate=async run=>{harness.validated.push(run.artifacts.map(child=>child.rows.map(row=>row.offer_id)));return run.artifacts.map(()=>({result:{valid:true}}));};
+ write=()=>{};
+ register=async(run,request)=>{if(!validatedManualRuns.has(run))throw new Error("MISSING_PRIVATE_EXECUTION_AUTHORITY");harness.registrations.push(request);throw new Error("REGISTRATION_BOUNDARY");};
+ `,{module:runtimeModule,exports:runtimeModule.exports,require:requireForTest,__dirname:path.dirname(filename),__filename:filename,
+  process:{env:{}},Buffer,console,Date,URL,setTimeout,clearTimeout,harness},{timeout:1000});
+ Object.assign(harness,{manifest:f.manifest,capture:capturedAt,source:sourceHash});
+ const execute=segment=>runtimeModule.exports.executeRefresh({...sealed.args,scopeSegment:segment},{guard_results:[]});
+ await assert.rejects(execute('B'),/PREDECESSOR_NOT_COMPLETE/);
+ assert.equal(harness.validated.length,0);
+ await assert.rejects(execute('A'),/REGISTRATION_BOUNDARY/);
+ assert.deepEqual(Array.from(harness.registrations[0].children,child=>child.child_plan_id), f.load(sealed).segment.child_plan_ids);
+ assert.equal(harness.validated[0].flat().join(','),f.manifest.scope_segments.A.join(','));
+ actualStates.get(f.targets[0].offer_id).last_checked_at=capturedAt;
+ await assert.rejects(execute('A'),/BEFORE_STATE_CHANGED_OR_CONSUMED/);
+ await assert.rejects(execute('B'),/PREDECESSOR_NOT_COMPLETE/);
+ assert.equal(harness.registrations.length,1);
+ actualStates.get(f.targets[1].offer_id).last_checked_at=capturedAt;
+ await assert.rejects(execute('B'),/REGISTRATION_BOUNDARY/);
+ assert.equal(harness.validated[1].flat().join(','),f.manifest.scope_segments.B.join(','));
 });

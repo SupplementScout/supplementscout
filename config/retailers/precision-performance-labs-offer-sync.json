@@ -76,6 +76,8 @@
   "preparation_only": true,
   "exact_manual_confirmation": {
     "path": "config/retailers/precision-performance-labs-exact-manual-confirmation-20261211.json",
-    "sha256": "e321100327517e00773162bf3ab002bc670e505017f6324e2261bdf512c22a4a"
+    "sha256": "e321100327517e00773162bf3ab002bc670e505017f6324e2261bdf512c22a4a",
+    "sequential_sha256": "75933ff913e6c4cdaa780f7cca6a919e92ba82ff0016be0e6440946d56e47063",
+    "sequential_index_kind": "PPLABS_REMAINING_EXACT_FRESHNESS_EXECUTION_APPROVAL_INDEX"
   }
 }
