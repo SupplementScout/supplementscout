@@ -360,6 +360,8 @@ test('sequential manual confirmation binds ordered children, stable IDs and all 
  assert.deepEqual(a.segment,f.load(sealed).segment);
  assert.equal(new Set([a.segment.parent_plan_id,...a.segment.child_plan_ids,b.segment.parent_plan_id,...b.segment.child_plan_ids]).size,5);
  assert.deepEqual(a.reviewedChildren.map(child=>child.rows[0].offer_id), f.manifest.scope_segments.A);
+ for (const row of a.reviewedChildren.flatMap(child=>child.rows))
+  assert.deepEqual(row.changed_fields,{price:false,stock:false,url:false,blocked:false});
  assert.deepEqual(b.reviewedChildren.map(child=>child.rows[0].offer_id), f.manifest.scope_segments.B);
  assert.deepEqual(b.predecessorRows,a.targetRows);
  assert.deepEqual(a.predecessorRows,[]);
