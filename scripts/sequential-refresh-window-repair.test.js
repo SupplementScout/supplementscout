@@ -90,7 +90,7 @@ test('shared sequential registrations accept the same bounded 50-child capacity 
   assert.match(capacity,/retailer-offer-sync:global-execution/);
   assert.equal(MAXIMUM_SEQUENTIAL_CHILDREN,50);
   assert.equal(MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,20);
-  assert.match(automation,/balancedExecutionBatches\(executionRows,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,3,/);
+  assert.match(automation,/balancedExecutionBatches\(rows,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,3,/);
   assert.match(automation,/executionBatches\.length<=MAXIMUM_SEQUENTIAL_CHILDREN/);
   assert.doesNotMatch(capacity,/\b(?:insert into|update|delete from)\s+public\.(?:products|product_variants|retailer_products|offers|price_history|retailers)\b/i);
 });
