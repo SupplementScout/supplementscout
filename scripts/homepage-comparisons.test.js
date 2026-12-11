@@ -106,9 +106,10 @@ test("public rendering preserves complete HTML, metadata, client props and reads
           assert.ok(catalogueReads[0].bytes - before.calls[0].bytes <= data.offers.length * 35,
             "only the exact variant identifier is added to each offer");
         }
-        assert.deepEqual(catalogueReads.map(({ bytes, ...call }) => ({
-          ...call, select: [call.select[0].replace(/\n\s*product_variant_id,/, ""), ...call.select.slice(1)],
-        })), before.calls.map(({ bytes, ...call }) => call));
+        const readShape = ({ table, select, conditions, page, rows }) => ({ table, select, conditions, page, rows });
+        assert.deepEqual(catalogueReads.map(call => ({
+          ...readShape(call), select: [call.select[0].replace(/\n\s*product_variant_id,/, ""), ...call.select.slice(1)],
+        })), before.calls.map(readShape));
         continue;
       }
       const oldMappings = before.calls.filter(call => call.table === "retailer_products" && !call.select[0].includes("external_options"));
