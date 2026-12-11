@@ -412,8 +412,11 @@ export default async function ProductPage({
     : null;
   const effectiveMetrics = getEffectiveNutritionMetrics(
     product,
-    selectedVariant
+    selectedVariant,
+    true
   );
+  const productLevelFields = effectiveMetrics.product_format === "powder" &&
+    /\b(?:protein|whey|casein)\b/i.test(product.category ?? "") ? effectiveMetrics.productLevelFields : [];
   const saleablePack = selectedVariantPack(selectedVariant);
   const hasPackDimensions = saleablePack !== null || legacyDefaultPack;
   const totalWeight = saleablePack?.totalWeightG ?? effectiveMetrics.net_weight_g;
@@ -423,6 +426,15 @@ export default async function ProductPage({
     (!saleablePack || !/^servings?$/.test(saleablePack.unit) ||
       Number(effectiveMetrics.serving_count_verified) === saleablePack.size * saleablePack.count)
     ? effectiveMetrics.serving_count_verified : null;
+  const servingCountFromProduct = servingCount !== null && productLevelFields.includes("serving_count_verified");
+  const proteinCostUsesProductData = productLevelFields.includes("protein_per_serving_g") ||
+    (servingCount === null
+      ? productLevelFields.includes("serving_size_g") ||
+        (saleablePack?.totalWeightG == null && productLevelFields.includes("net_weight_g"))
+      : servingCountFromProduct);
+  const showsProductNutrition = servingCountFromProduct ||
+    (effectiveMetrics.nutrition_verified === true && productLevelFields.includes("protein_per_serving_g")) ||
+    productLevelFields.includes("serving_size_g");
   const verifiedPricePerServing = getVerifiedPricePerServing(cheapestDeliveredPrice, servingCount);
   const packUnit = selectedVariant?.product_format === "bar" ? "bar" :
     product.unit_pricing_verified === true && Number(product.unit_count) === saleablePack?.count &&
@@ -473,7 +485,10 @@ export default async function ProductPage({
     effectiveMetrics.product_format
   );
   const selectedPresentation = selectedVariant
-    ? selectedVariantPresentation(product, { ...effectiveMetrics, serving_count_verified: servingCount }, selectedVariant)
+    ? {
+        ...selectedVariantPresentation(product, { ...effectiveMetrics, serving_count_verified: servingCount }, selectedVariant),
+        servingCountFromProduct,
+      }
     : product;
   const productSummary = myproteinClearWhey
     ? "Myprotein Clear Whey Protein Isolate is a whey isolate protein powder. Flavours can have different pack weights: compare the exact flavour and pack, rather than treating different sizes as the same variant."
@@ -556,6 +571,7 @@ export default async function ProductPage({
         "Net volume",
         "Pack size",
         "Verified servings",
+        "Servings (product-level)",
         "Unit count",
         "Protein per serving",
         "Creatine per serving",
@@ -706,6 +722,11 @@ export default async function ProductPage({
                     </div>
                   ))}
                 </dl>
+              )}
+              {showsProductNutrition && (
+                <p className="mt-2 text-sm text-zinc-600">
+                  Some nutrition facts use product-level data and may vary by flavour.
+                </p>
               )}
 
               <div className="ss-card mt-5 w-full min-w-0 max-w-full p-5 sm:mt-7 sm:p-6 lg:mt-8 lg:p-8">
@@ -1072,7 +1093,7 @@ export default async function ProductPage({
                   £{verifiedPricePerServing.toFixed(2)} per serving
                     </div>
                     <p className="mt-1 text-sm text-[#6B7280]">
-                      Verified price per serving
+                      {servingCountFromProduct ? "Based on product-level serving data" : "Verified price per serving"}
                     </p>
                   </>
                 )}
@@ -1130,7 +1151,7 @@ export default async function ProductPage({
                       {formatCurrency(verifiedCostPer25gProtein)} per 25 g protein
                     </div>
                     <p className="mt-1 text-sm text-[#6B7280]">
-                      Verified cost per 25 g protein
+                      {proteinCostUsesProductData ? "Includes product-level nutrition data" : "Verified cost per 25 g protein"}
                     </p>
                   </div>
                 )}
