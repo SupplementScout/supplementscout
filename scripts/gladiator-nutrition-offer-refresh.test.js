@@ -319,6 +319,56 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
   for (const [relative, expected] of Object.entries(immutable)) assert.equal(sha256Text(path.join(ROOT, relative)), expected, relative);
 });
 
+test("reviewed Shopify formulation evidence remains exact and subject to catalogue policy", () => {
+  const { shopifySnapshotFingerprints } = require("./lib/shopify-snapshot-reader");
+  const { assertCataloguePolicyAllowsRecords } = require("./lib/feed-variant-guards");
+  const record = state();
+  record.product.name = "Creatine Monohydrate + Peptide";
+  record.mapping.external_name = "Creatine Monohydrate + Peptide";
+  const ids = {
+    external_product_id: record.mapping.external_product_id,
+    external_variant_id: record.mapping.external_variant_id,
+  };
+  const description = "<p>PeptiStrong is a fava bean protein hydrolysate.</p>";
+  const raw = {
+    store_origin: config.store_url, source_diagnostic: { pagination_completed: true },
+    products: [{ id: ids.external_product_id, title: record.product.name, body_html: description,
+      variants: [{ id: ids.external_variant_id, price: "75.00", available: true }] }],
+  };
+  const fingerprint = snapshot => Object.assign(snapshot, shopifySnapshotFingerprints(snapshot));
+  const proof = value => ({ ...ids, source_evidence_sha256: engine.canonicalHash({ ...ids, description: value }) });
+  const reviewed = entry => engine.reviewedShopifyFormulationEvidence({ rows: [ids], source_formulation_evidence: [entry] });
+  const project = (snap, evidence = reviewed(proof(description))) =>
+    engine.bindReviewedShopifyFormulation(snap, engine.projectSourceVariants(snap), [record], evidence);
+  fingerprint(raw);
+  assert.throws(() => assertCataloguePolicyAllowsRecords([record]), /catalogue policy/);
+  const [source] = project(raw);
+  assert.equal(source.description, description);
+  assert.equal(source.reviewed_formulation_evidence_sha256, proof(description).source_evidence_sha256);
+  assert.doesNotThrow(() => buildExistingOfferUpdatePlan({
+    ...record, source: { ...source, price: "75.00", shipping_cost: "0.00", total_price: "75.00", in_stock: false, url: AFFILIATE_URL },
+    sourceCapturedAt: CAPTURED_AT, sourceSnapshotFingerprint: raw.semantic_source_fingerprint,
+  }));
+
+  const prohibited = "<p>Ingredients: fava bean protein hydrolysate, BPC-157.</p>";
+  const bad = structuredClone(raw);
+  bad.products[0].body_html = prohibited;
+  assert.throws(() => project(fingerprint(bad), reviewed(proof(prohibited))), /catalogue policy/);
+  for (const change of [
+    p => { delete p.products[0].body_html; },
+    p => { p.products[0].body_html += " Formula changed."; },
+    p => { p.products[0].id = "different-parent"; },
+    p => { p.products[0].variants[0].id = "different-variant"; },
+  ]) {
+    const changed = structuredClone(raw);
+    change(changed);
+    assert.throws(() => project(fingerprint(changed)), /formulation/);
+  }
+  assert.throws(() => project(raw, reviewed({ ...proof(description), source_evidence_sha256: "b".repeat(64) })), /evidence fingerprint changed/);
+  assert.throws(() => project({ ...raw, semantic_source_fingerprint: "c".repeat(64) }), /source capture is incomplete or changed/);
+  assert.throws(() => reviewed({ ...proof(description), external_product_id: "different-parent" }), /approved native identities/);
+});
+
 test("Gladiator threshold shipping is exact at 74.99, 75.00 and 75.01", () => {
   const rows = engine.projectSourceVariants({ products: [{ id: "1", handle: "test", variants: [
     { id: "1", price: "74.99", available: true },

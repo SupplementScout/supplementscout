@@ -5,7 +5,7 @@ const {execFileSync}=require("node:child_process");
 const {Client}=require("pg");
 const {postgresClientConfig}=require("./lib/secure-postgres");
 const {createClient}=require("@supabase/supabase-js");
-const {readShopifySnapshot,projectShopifyVariants,sha256}=require("./lib/shopify-snapshot-reader");
+const {readShopifySnapshot,projectShopifyVariants,shopifySnapshotFingerprints,sha256}=require("./lib/shopify-snapshot-reader");
 const {readDolphinSnapshot}=require("./dolphin-vegan-protein-feed");
 const {readWooCommerceMappedSnapshot}=require("./lib/woocommerce-mapped-snapshot-reader");
 const {readCsvProductFeed}=require("./lib/csv-product-feed-reader");
@@ -170,6 +170,62 @@ function durableAutomationReviewStockTransitions(state){
   return[...allowed.values()].sort((left,right)=>Number(left.offer_id)-Number(right.offer_id));
 }
 function applyApprovedStableOosBaselineGuard(state,diagnostic=null,idempotencyTransition=null){const baseline=approvedStableOosBaseline();if(!baseline)return null;const databaseOosCount=state.records.filter(record=>!record.offer.in_stock).length,durableReviewTransitions=durableAutomationReviewStockTransitions(state),durableReviewOfferIds=durableReviewTransitions.map(row=>row.offer_id),durableReviewStockDelta=durableReviewTransitions.reduce((sum,row)=>sum+row.oos_delta,0);let reviewStockDelta=appliedAutomationReviewStockDelta(state,idempotencyTransition);if(idempotencyTransition){const verified=verifyAutomationReviewIdempotencyTransition(idempotencyTransition);if(durableReviewOfferIds.includes(verified.offer_id))reviewStockDelta=0}if(databaseOosCount>baseline.count){const reviewed=loadOwnerApprovedSixAbsentManifest(),byOffer=new Map(state.records.map(record=>[String(record.offer.id),record])),applied=reviewed.manifest.approved_offer_ids.filter(id=>byOffer.get(id)?.offer.in_stock===false).length,expectedOosCount=baseline.count+applied+durableReviewStockDelta+reviewStockDelta;if(databaseOosCount!==expectedOosCount)throw new RefreshError("STABLE_OOS_BASELINE_EXCEEDED",`Fit House current OOS count ${databaseOosCount} exceeds approved stable baseline ${baseline.count}`,"STATE_GUARD",{current_oos_count:databaseOosCount,approved_stable_oos_count:baseline.count,expected_oos_count:expectedOosCount,durable_review_stock_transitions:durableReviewTransitions,applied_review_stock_delta:reviewStockDelta,authority:baseline.authority,reviewed_manifest_sha256:baseline.reviewed_manifest_sha256})}const result={guard:"FIT_HOUSE_APPROVED_STABLE_OOS_BASELINE",result:"PASS",current_oos_count:databaseOosCount,maximum_approved_oos_count:baseline.count+6+durableReviewStockDelta+reviewStockDelta,durable_automation_review_stock_transitions:durableReviewTransitions,durable_automation_review_stock_delta:durableReviewStockDelta,applied_automation_review_stock_delta:reviewStockDelta,authority:baseline.authority,reviewed_manifest_sha256:baseline.reviewed_manifest_sha256};if(diagnostic)diagnostic.guard_results.push(result);return result}
+function reviewedShopifyFormulationEvidence(manifest) {
+  const entries = manifest.source_formulation_evidence;
+  if (entries === undefined) return new Map();
+  invariant(config.source_platform === "SHOPIFY" && Array.isArray(entries) && entries.length > 0,
+    "Reviewed formulation evidence requires a Shopify manifest");
+  const allowed = new Map(manifest.rows.map(row => [String(row.external_variant_id), String(row.external_product_id)]));
+  const reviewed = new Map();
+  for (const row of entries) {
+    invariant(row && Object.keys(row).sort().join(",") === "external_product_id,external_variant_id,source_evidence_sha256" &&
+      typeof row.external_variant_id === "string" && typeof row.external_product_id === "string" &&
+      allowed.get(row.external_variant_id) === row.external_product_id &&
+      /^[0-9a-f]{64}$/.test(row.source_evidence_sha256) && !reviewed.has(row.external_variant_id),
+    "Reviewed formulation evidence differs from approved native identities");
+    reviewed.set(row.external_variant_id, row);
+  }
+  return reviewed;
+}
+
+function bindReviewedShopifyFormulation(snapshot, sourceVariants, records, reviewed) {
+  if (reviewed.size === 0) return sourceVariants;
+  invariant(snapshot.source_diagnostic?.pagination_completed === true &&
+    shopifySnapshotFingerprints(snapshot).semantic_source_fingerprint === snapshot.semantic_source_fingerprint,
+  "Reviewed formulation source capture is incomplete or changed");
+  const rawByVariant = new Map();
+  for (const product of snapshot.products) {
+    for (const variant of product.variants || []) {
+      if (reviewed.has(String(variant.id))) rawByVariant.set(String(variant.id), product);
+    }
+  }
+  const recordsByVariant = new Map(records.map(record => [String(record.mapping.external_variant_id), record]));
+  const bound = new Set();
+  const projected = sourceVariants.map(source => {
+    const variantId = String(source.external_variant_id);
+    const proof = reviewed.get(variantId);
+    if (!proof) return source;
+    const product = rawByVariant.get(variantId);
+    const record = recordsByVariant.get(variantId);
+    invariant(product && record && String(product.id) === proof.external_product_id &&
+      String(source.external_product_id) === proof.external_product_id &&
+      String(record.mapping.external_product_id) === proof.external_product_id,
+    "Reviewed formulation parent or variant identity changed");
+    const description = product.body_html;
+    invariant(typeof description === "string" && description.trim() &&
+      canonicalHash({ external_product_id: proof.external_product_id, external_variant_id: variantId, description }) ===
+        proof.source_evidence_sha256,
+    "Reviewed formulation description or evidence fingerprint changed");
+    const exactSource = { ...source, product_name: product.title, raw_category: product.product_type,
+      description, reviewed_formulation_evidence_sha256: proof.source_evidence_sha256 };
+    assertCataloguePolicyAllowsRecords([{ ...record, source: exactSource }]);
+    bound.add(variantId);
+    return exactSource;
+  });
+  invariant(bound.size === reviewed.size, "Reviewed formulation evidence is missing its exact native variant");
+  return projected;
+}
+
 function projectSourceVariants(snapshot){
   if(config.source_platform==="PARTNERIZE_PRODUCT_FEED"){
     invariant(config.shipping_policy.mode==="source","source delivery must not be overridden");
@@ -811,7 +867,9 @@ function applyOwnerApprovedMissingVariantGuardBaseline(guard,authorization){
 }
 
 async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe=false,scopeSegment=null,reviewQueueSelection=null,idempotencyTransition=null){
-  assertCataloguePolicyAllowsRecords(state.records);
+  const approvedManifest = loadApprovedManifest().manifest;
+  const reviewedFormulations = reviewedShopifyFormulationEvidence(approvedManifest);
+  assertCataloguePolicyAllowsRecords(state.records.filter(record => !reviewedFormulations.has(String(record.mapping.external_variant_id))));
   const spec=TARGETS[target];let capturedAt=freshCapturedAt();
   const stableOosGuard=applyApprovedStableOosBaselineGuard({...state,records:[...state.records,...(state.historical_records||[])]},diagnostic,idempotencyTransition);
   let snapshot;
@@ -821,13 +879,13 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
     if(diagnostic&&error.diagnostic)Object.assign(diagnostic.source,{http_status:error.diagnostic.final_http_status,content_type:error.diagnostic.final_content_type,bytes_received:error.diagnostic.bytes_received||0,pages_fetched:error.diagnostic.pages_fetched||0,pagination_completed:Boolean(error.diagnostic.pagination_completed),request_headers:error.diagnostic.request_headers||null,redirect_policy:error.diagnostic.redirect_policy||null,retries:error.diagnostic.retry_count||0,pages:error.diagnostic.pages||[]});
     throw new RefreshError(error.code||"SOURCE_UNAVAILABLE",error.message,"SOURCE_FETCH",{source_diagnostic:error.diagnostic||null});
   }
-  const sourceVariants=projectSourceVariants(snapshot),health=sourceHealth(snapshot,sourceVariants);
+  const sourceVariants=bindReviewedShopifyFormulation(snapshot,projectSourceVariants(snapshot),state.records,reviewedFormulations),health=sourceHealth(snapshot,sourceVariants);
   if(diagnostic)diagnostic.source.fingerprint=snapshot.semantic_source_fingerprint;
   if(diagnostic){applySourceDiagnostic(diagnostic,snapshot,sourceVariants,health);diagnostic.guard_results.push({guard:"SOURCE_HEALTH",result:health.result,code:health.code,product_ratio:health.product_ratio,variant_ratio:health.variant_ratio,threshold:health.minimum_ratio,genuine_collapse_threshold:health.genuine_collapse_ratio})}
   if(health.result!=="PASS")throw new RefreshError(health.code,`${config.retailer_name} source guard blocked: ${health.code}`,"SOURCE_GUARD",health);
   invariant(new Set(sourceVariants.map(row=>String(row.external_variant_id))).size===sourceVariants.length,"duplicate source identity");
   const duplicateSku=new Map();for(const row of sourceVariants)if(row.external_sku)duplicateSku.set(row.external_sku,(duplicateSku.get(row.external_sku)||0)+1);
-  const targets=sourceIdentityTargets(state.records,loadApprovedManifest().manifest),targetByVariant=new Map(targets.map(row=>[row.external_variant_id,row]));for(const row of sourceVariants){const targetRow=targetByVariant.get(String(row.external_variant_id));if(targetRow&&targetRow.external_sku===null&&row.external_sku&&duplicateSku.get(row.external_sku)>1)row.external_sku=null}
+  const targets=sourceIdentityTargets(state.records,approvedManifest),targetByVariant=new Map(targets.map(row=>[row.external_variant_id,row]));for(const row of sourceVariants){const targetRow=targetByVariant.get(String(row.external_variant_id));if(targetRow&&targetRow.external_sku===null&&row.external_sku&&duplicateSku.get(row.external_sku)>1)row.external_sku=null}
   let scopedSourceEvidence=null,mappedSourceEvidence=null;
   if(reviewed?.mapped){
     try{
@@ -888,7 +946,7 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
     const confirmPriceAnomalies=!ordinaryPricePolicy&&config.guardrails.allow_two_capture_price_confirmation!==false;
     if(aggregateReasons.has(classification.reason)||(confirmPriceAnomalies&&hardPriceOfferIds.length)||ordinaryPriceOfferIds.length){
       const firstMappedFingerprint=mappedOfferSourceFingerprint(state.records,reconciled.sourceVariants),secondCapturedAt=freshCapturedAt();
-      const secondSnapshot=await readSourceSnapshot(secondCapturedAt),secondRaw=projectSourceVariants(secondSnapshot),secondHealth=sourceHealth(secondSnapshot,secondRaw);
+      const secondSnapshot=await readSourceSnapshot(secondCapturedAt),secondRaw=bindReviewedShopifyFormulation(secondSnapshot,projectSourceVariants(secondSnapshot),state.records,reviewedFormulations),secondHealth=sourceHealth(secondSnapshot,secondRaw);
       invariant(secondHealth.result==="PASS",`second ${config.retailer_name} source capture failed health checks`);
       const secondOwner=config.retailer_id===9?reconcileOwnerApprovedMissingVariant(state.records,secondRaw):null;
       const secondOwnerSix=config.retailer_id===9?reconcileOwnerApprovedSixAbsent([...state.records,...(state.historical_records||[])],secondOwner?.sourceVariants||secondRaw,secondSnapshot.semantic_source_fingerprint,undefined,undefined,undefined,reviewStockDelta):null;
@@ -943,7 +1001,7 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
   for(const classified of plannedRows){const record=recordByOffer.get(String(classified.offer_id)),source=sourceFor(record,sourceByVariant);let plan;if(classified.action==="VERIFY_NO_CHANGE")plan=buildVerifiedNoChangePlan(verificationRecord(record,source,snapshot.semantic_source_fingerprint,capturedAt),{targetEnvironment:spec.environment,targetProjectRef:spec.ref,sourceSnapshotSha256s:new Set([snapshot.semantic_source_fingerprint]),now:new Date(capturedAt)}).plan;else{const built=buildExistingOfferUpdatePlan({product:record.product,variant:record.variant,retailer:record.retailer,mapping:record.mapping,offer:record.offer,source:{...source,url:source.url,shipping_cost:source.shipping_cost,total_price:source.total_price},sourceCapturedAt:capturedAt,sourceSnapshotFingerprint:snapshot.semantic_source_fingerprint});plan=built.plan;invariant(built.changed.price===classified.changed_fields.price&&built.changed.stock===classified.changed_fields.stock&&built.changed.url===classified.changed_fields.url,"classifier/plan changed-field mismatch")}
     rows.push({...classified,atomic_plan:plan,policy_fingerprint:policyFingerprint});
   }
-  const executionRows=selectApprovedScopeSegment(rows,classification,loadApprovedManifest().manifest,scopeSegment,Boolean(reviewed));
+  const executionRows=selectApprovedScopeSegment(rows,classification,approvedManifest,scopeSegment,Boolean(reviewed));
   const confirmedExecutionPriceIds=confirmedPriceExecutionScope(automaticPriceConfirmation,confirmedPriceObservations,classification,executionRows,snapshot.semantic_source_fingerprint,diagnostic);
   const artifacts=[],executionBatches=reviewed?[executionRows]:automaticPriceConfirmation?.kind==="retailer-two-capture-price-confirmation-v3"?confirmedPriceExecutionBatches(executionRows,confirmedExecutionPriceIds,other=>balancedExecutionBatches(other)):balancedExecutionBatches(executionRows,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,3,confirmedExecutionPriceIds);invariant(executionBatches.length<=MAXIMUM_SEQUENTIAL_CHILDREN,"execution exceeds shared sequential child capacity");for(const batch of executionBatches){const part=batch.map(executionRow),expected=sumDeltas(part),actionManifestFingerprint=canonicalHash({state:"DRY_RUN_READY",rows:part,expected_deltas:expected});artifacts.push(sealArtifact({kind:"retailer-existing-offer-mixed-batch-execution",retailer_slug:config.retailer_slug,retailer_id:String(config.retailer_id),target_environment:spec.environment,target_project_ref:spec.ref,target_database_identity:spec.identity,expected_migration_versions:binding.versions,expected_migration_fingerprint:binding.fingerprint,migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",source_snapshot_fingerprint:snapshot.semantic_source_fingerprint,adapter_fingerprint:adapterFingerprint,policy_fingerprint:policyFingerprint,code_commit:head,expected_state_fingerprint:expectedStateFingerprint,source_captured_at:capturedAt,state:"DRY_RUN_READY",block:null,rows:part,expected_deltas:expected,action_manifest_fingerprint:actionManifestFingerprint}))}
   const manifest=[...state.records].sort((a,b)=>Number(a.mapping.id)-Number(b.mapping.id)).map(row=>({mapping_id:String(row.mapping.id),offer_id:String(row.offer.id),external_product_id:String(row.mapping.external_product_id),external_variant_id:String(row.mapping.external_variant_id),canonical_product_id:String(row.product.id),canonical_variant_id:String(row.variant.id)}));
@@ -1132,4 +1190,4 @@ async function main(argv=process.argv.slice(2)){
 }
 
 if(require.main===module)main().catch(error=>{console.error(error.stack||error);process.exitCode=1});
-module.exports={confirmedPriceExecutionBatches,readSourceSnapshot,sourceIdentityTargets,confirmationStateFingerprint,enforceConfirmationOnly,enforceProtectedStockReportScope,APPROVED_CANONICAL_REBINDINGS,MAXIMUM_SEQUENTIAL_CHILDREN,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,RefreshError,executionReportContext,appliedAutomationReviewStockDelta,durableAutomationReviewStockTransitions,applyApprovedStableOosBaselineGuard,applyOwnerApprovedMissingVariantGuardBaseline,applyReviewedOffer697GuardProof,approvedStableOosBaseline,approveAndExecute,authorizeOwnerApprovedMissingVariant,authorizeOwnerApprovedSixStockOnly,authorizeReviewedMassOos,balancedExecutionBatches,buildIdempotencyRun,buildReviewQueueRun,buildRun,canonicalHash,classificationDiagnostic,controlChildApprovalError,controlParentApprovalError,controlRegistrationEvidence,diagnosticTemplate,effectiveOfferPolicy,executeRefresh,executionRow,freshCapturedAt,guardrailsFor,isApprovedCanonicalSuccessor,isExactOwnerBoundAuditedMissingReview,isolateAggregatePriceChanges,loadApprovedManifest,loadAuditedMissingVariantManifest,loadOwnerApprovedMissingVariantManifest,loadOwnerApprovedReturnIsolationManifest,loadOwnerApprovedReturnedOfferManifest,loadOwnerApprovedSixAbsentManifest,loadReviewedMassOosManifest,mappedOfferSourceFingerprint,migrationBinding,normalizeExactScopeRows,normalizeVerifiedAutomationReviewStockTransitionRows,parseArgs,prepareSequentialParentApproval,projectSourceVariants,readState,readVerifiedAutomationReviewStockTransitionEvidence,reconcileAuditedMissingVariants,reconcileMissingMappedVariants,reconcileOwnerApprovedMissingVariant,reconcileOwnerApprovedSixAbsent,register,registrationRequest,requireAuditedMissingOwnerApproval,reviewReportRow,runWithDiagnostic,runtimePolicyFingerprint,safeRetailerCatalogueError,safeUpdateDisabled,safeValidatorResult,scopeSegmentSummary,selectApprovedScopeSegment,selectOrdinaryExecutionRows,selectOwnerApprovedSixExecutionRows,selectOwnerReconciledSourceVariants,selectReviewQueueExecutionRows,sourceHealth,sumDeltas,validate,validationGuardSummary,verificationRecord};
+module.exports={bindReviewedShopifyFormulation,reviewedShopifyFormulationEvidence,confirmedPriceExecutionBatches,readSourceSnapshot,sourceIdentityTargets,confirmationStateFingerprint,enforceConfirmationOnly,enforceProtectedStockReportScope,APPROVED_CANONICAL_REBINDINGS,MAXIMUM_SEQUENTIAL_CHILDREN,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,RefreshError,executionReportContext,appliedAutomationReviewStockDelta,durableAutomationReviewStockTransitions,applyApprovedStableOosBaselineGuard,applyOwnerApprovedMissingVariantGuardBaseline,applyReviewedOffer697GuardProof,approvedStableOosBaseline,approveAndExecute,authorizeOwnerApprovedMissingVariant,authorizeOwnerApprovedSixStockOnly,authorizeReviewedMassOos,balancedExecutionBatches,buildIdempotencyRun,buildReviewQueueRun,buildRun,canonicalHash,classificationDiagnostic,controlChildApprovalError,controlParentApprovalError,controlRegistrationEvidence,diagnosticTemplate,effectiveOfferPolicy,executeRefresh,executionRow,freshCapturedAt,guardrailsFor,isApprovedCanonicalSuccessor,isExactOwnerBoundAuditedMissingReview,isolateAggregatePriceChanges,loadApprovedManifest,loadAuditedMissingVariantManifest,loadOwnerApprovedMissingVariantManifest,loadOwnerApprovedReturnIsolationManifest,loadOwnerApprovedReturnedOfferManifest,loadOwnerApprovedSixAbsentManifest,loadReviewedMassOosManifest,mappedOfferSourceFingerprint,migrationBinding,normalizeExactScopeRows,normalizeVerifiedAutomationReviewStockTransitionRows,parseArgs,prepareSequentialParentApproval,projectSourceVariants,readState,readVerifiedAutomationReviewStockTransitionEvidence,reconcileAuditedMissingVariants,reconcileMissingMappedVariants,reconcileOwnerApprovedMissingVariant,reconcileOwnerApprovedSixAbsent,register,registrationRequest,requireAuditedMissingOwnerApproval,reviewReportRow,runWithDiagnostic,runtimePolicyFingerprint,safeRetailerCatalogueError,safeUpdateDisabled,safeValidatorResult,scopeSegmentSummary,selectApprovedScopeSegment,selectOrdinaryExecutionRows,selectOwnerApprovedSixExecutionRows,selectOwnerReconciledSourceVariants,selectReviewQueueExecutionRows,sourceHealth,sumDeltas,validate,validationGuardSummary,verificationRecord};
