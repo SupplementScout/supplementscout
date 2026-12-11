@@ -251,6 +251,29 @@ test("whey card and Quick decision preserve the price-bearing variant without ch
   assert.equal(loaded.calls(), 0, "link rendering adds no data read");
 });
 
+test("whey cards qualify mixed provenance without changing the variant or quoted unit cost", () => {
+  const result = override => ({
+    ...loadWheyComparison().normalizeWheyComparison([rawProduct({
+      offers: [rawOffer({
+        product_variant: { id: "4000", product_id: "1", is_active: true, size_value: 1000,
+          size_unit: "g", product_format: "powder", nutrition_override: override },
+        variant_resolution: "resolved",
+      })],
+    })], { now: FIXTURE_NOW }),
+    error: false,
+  });
+  const render = value => renderToStaticMarkup(React.createElement(
+    loadPage(value).page.WheyProteinPageContent, { result: value }
+  ));
+  const mixed = result({ serving_count_verified: 40 });
+  const exact = result({ serving_count_verified: 40, protein_per_serving_g: 20, nutrition_verified: true });
+  assert.equal(mixed.rows[0].costPer25gProtein, exact.rows[0].costPer25gProtein);
+  assert.match(render(mixed), /verified servings.*protein per serving \(product-level\)/);
+  assert.match(render(mixed), /Cost \/ 25 g protein \(includes product-level data\)/);
+  assert.match(render(mixed), /\?variant=4000/);
+  assert.doesNotMatch(render(exact), /protein per serving \(product-level\)|includes product-level data/);
+});
+
 test("whey links never invent a selection for missing, inactive, foreign, malformed or unresolved identities", () => {
   for (const overrides of [
     { product_variant: null },

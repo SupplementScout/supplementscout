@@ -1,4 +1,5 @@
 import { isCreatineOfferFresh } from "./creatineLaunch";
+import type { ProductLevelNutritionField } from "./nutritionMetrics";
 import {
   classifyOfferCollection,
   type OfferPresentationState,
@@ -25,6 +26,7 @@ type EffectiveComparisonNutrition = {
   product_format: string | null;
   unit_pricing_verified: boolean | null;
   nutrition_verified: boolean | null;
+  productLevelFields?: ProductLevelNutritionField[];
 };
 export type ComparisonNutritionVariant = {
   id?: number | string;
@@ -114,6 +116,7 @@ export type CategoryComparisonRow = {
   proteinPerServingG: number | null;
   creatinePerServingG: number | null;
   nutritionVerified: boolean;
+  productLevelFields?: ProductLevelNutritionField[];
   unitPricingVerified: boolean;
   offers: CategoryComparisonOffer[];
   bestOffer: CategoryComparisonOffer | null;
@@ -389,6 +392,9 @@ export function normalizeCategoryComparison(
         proteinPerServingG,
         creatinePerServingG,
         nutritionVerified,
+        ...(effectiveMetrics.productLevelFields?.length && bestOffer?.variantResolution !== "unresolved"
+          ? { productLevelFields: effectiveMetrics.productLevelFields }
+          : {}),
         unitPricingVerified,
         offers,
         bestOffer,

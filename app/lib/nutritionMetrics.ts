@@ -36,7 +36,7 @@ const PACK_WEIGHT_ROUNDING_TOLERANCE_RATE = 0.01;
 const PRODUCT_LEVEL_NUTRITION_FIELDS = [
   "net_weight_g", "serving_count_verified", "serving_size_g", "protein_per_serving_g",
 ] as const;
-type ProductLevelNutritionField = typeof PRODUCT_LEVEL_NUTRITION_FIELDS[number];
+export type ProductLevelNutritionField = typeof PRODUCT_LEVEL_NUTRITION_FIELDS[number];
 type NutritionMetricsWithProvenance = ProductNutritionMetrics & {
   productLevelFields: ProductLevelNutritionField[];
 };
