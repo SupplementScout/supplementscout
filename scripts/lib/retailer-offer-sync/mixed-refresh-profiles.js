@@ -1,4 +1,5 @@
 const SHARED_RUNNER_CONFIGS = Object.freeze({
+  "precision-performance-labs": "../../../config/retailers/precision-performance-labs-offer-sync.json",
   "holland-barrett": "../../../config/retailers/holland-barrett-offer-sync.json",
   "fit-house": "../../../config/retailers/fit-house-offer-sync.json",
   "simply-supplements": "../../../config/retailers/simply-supplements-offer-sync.json",

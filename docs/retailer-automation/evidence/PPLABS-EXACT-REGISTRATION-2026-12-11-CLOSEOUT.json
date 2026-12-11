@@ -1,0 +1,70 @@
+{
+  "kind": "pplabs-exact-registration-postapply-closeout-v1",
+  "status": "PREPARED_ONLY",
+  "verification_ledger": "isolated model, requires independent production readback after approval and apply",
+  "expected_receipt": {
+    "schema_version": 1,
+    "kind": "selected-migration-repository-closeout-v1",
+    "environment": "PRODUCTION",
+    "project_ref": "aftboxmrdgyhizicfsfu",
+    "pre_state": {
+      "ledger_count": 278,
+      "ledger_fingerprint": "279f3ec02c79b3ae00e1540d2274da5af8dbfaf44fc40f5542c3654e6b6bfbeb"
+    },
+    "consumed_pending": {
+      "count": 1,
+      "ordered_filenames": [
+        "20261211120000_register_pplabs_existing_offer_scope.sql"
+      ],
+      "ordered_identifiers": [
+        "20261211120000_register_pplabs_existing_offer_scope"
+      ],
+      "ordered_sha256": [
+        "8566525a8f848dfa27da661561a470348725381c4b83eed46bd5bac9fcd4d219"
+      ]
+    },
+    "post_state": {
+      "ledger_count": 279,
+      "ledger_fingerprint": "5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149"
+    },
+    "repository_updates": [
+      {
+        "file": "scripts/lib/environment-migrations.js",
+        "field": "PENDING_MIGRATIONS.PRODUCTION",
+        "from": [
+          {
+            "filename": "20261211120000_register_pplabs_existing_offer_scope.sql",
+            "sha256": "8566525a8f848dfa27da661561a470348725381c4b83eed46bd5bac9fcd4d219"
+          }
+        ],
+        "to": []
+      },
+      {
+        "file": "scripts/supabase-migration-selector.js",
+        "field": "CONTRACTS.PRODUCTION.ledgerCount",
+        "from": 278,
+        "to": 279
+      },
+      {
+        "file": "scripts/supabase-migration-selector.js",
+        "field": "CONTRACTS.PRODUCTION.ledgerFingerprint",
+        "from": "279f3ec02c79b3ae00e1540d2274da5af8dbfaf44fc40f5542c3654e6b6bfbeb",
+        "to": "5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149"
+      }
+    ],
+    "status": "CLOSEOUT_REQUIRED",
+    "database_writes": {
+      "migration_apply_count": 1
+    }
+  },
+  "selector_rehearsal": {
+    "pending_before": 1,
+    "pending_after": 0,
+    "staging_excluded": true
+  },
+  "applicator_confirmation_label": "1443d250d711b61c",
+  "closeout_patch": {
+    "path": "docs/retailer-automation/evidence/PPLABS-EXACT-REGISTRATION-2026-12-11-CLOSEOUT.patch",
+    "sha256": "b22ff44d465ec8219d0137e3c68801d65cb448a4d024b9d3f4a1667be13aff15"
+  }
+}

@@ -7,6 +7,10 @@
 # Deterministic retailer configuration and approval manifests must use LF.
 /config/retailers/** text eol=lf
 
+# Exact PPLabs release-control packages are verified by their raw SHA-256.
+/docs/retailer-automation/evidence/PPLABS-EXACT-REGISTRATION-2026-12-11-*.json text eol=lf
+/docs/retailer-automation/evidence/PPLABS-EXACT-REGISTRATION-2026-12-11-CLOSEOUT.patch text eol=lf
+
 # Immutable feed evidence and database migration contracts must use LF.
 /data/feeds/**/*.csv text eol=lf
 /supabase/migrations/**/*.sql text eol=lf

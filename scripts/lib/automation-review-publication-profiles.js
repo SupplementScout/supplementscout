@@ -4,6 +4,7 @@ const { actionForChanges } = require("./retailer-offer-sync/action-contract");
 const { buildGuardEvidence, confirmedPricePolicyFor, isolateAggregateRiskRows } = require("./retailer-offer-sync/classifier");
 const stockIdentity = require("./fit-house-stock-identity");
 const sourceProfile = require("../../config/retailers/holland-barrett-offer-sync.json");
+const pplabsProfile = require("../../config/retailers/precision-performance-labs-offer-sync.json");
 const simplySourceProfile = require("../../config/retailers/simply-supplements-offer-sync.json");
 const SOURCE_REVIEW_POLICIES = Object.freeze({
   CANONICAL_IDENTITY_CONFLICT: Object.freeze({ reasonCode: "IDENTITY_CONFLICT", reviewKind: "IDENTITY_CONFLICT", operation: "MANUAL_REVIEW_IDENTITY" }),
@@ -748,6 +749,22 @@ const PROFILES = Object.freeze({
     workflow: ".github/workflows/fit-house-offer-refresh.yml", workflowName: "Shared Retailer Offer Refresh", reviewType: "mixed", classifierCoverage: "mixed-partition",
     classifierReviewReasons: Object.freeze(["MASS_OOS", "MASS_PRICE", "MASS_CHANGE"]), readOnlyReviewPolicies: SOURCE_REVIEW_POLICIES, publicationEnabled: sourceProfile.preparation_only !== true }),
   "fit-house": profile({ key: "fit-house", retailer: Object.freeze({ id: "9", name: "Fit House", slug: "fit-house" }), approvedMappingCount: 284, sourceDirectory: "fit-house-offer-refresh", artifactPrefix: "fit-house-offer-refresh", reconciliationFile: "fit-house-reconciliation-dry-run.json", contractName: "fit-house-automation-review-source-v1", workflow: ".github/workflows/fit-house-offer-refresh.yml", workflowName: "Shared Retailer Offer Refresh", reviewType: "mixed", stockOnlyCommercialChanges: true, identityReviewReasons: stockIdentity.IDENTITY_REASONS, reviewCard: stockIdentity.reviewCard, classifierCoverage: "mixed-partition", classifierReviewReasons: Object.freeze(["MASS_OOS", "OWNER_DEFERRED_STOCK_REVIEW", ...stockIdentity.IDENTITY_REASONS]) }),
+  "precision-performance-labs": profile({
+    key: pplabsProfile.retailer_slug,
+    retailer: Object.freeze({ id: String(pplabsProfile.retailer_id), name: pplabsProfile.retailer_name, slug: pplabsProfile.retailer_slug }),
+    approvedMappingCount: pplabsProfile.approved_mapping_count,
+    sourceDirectory: pplabsProfile.output_directory,
+    artifactPrefix: pplabsProfile.output_directory,
+    reconciliationFile: "pplabs-reconciliation-dry-run.json",
+    contractName: "pplabs-automation-review-source-v1",
+    workflow: ".github/workflows/fit-house-offer-refresh.yml",
+    workflowName: "Shared Retailer Offer Refresh",
+    reviewType: "mixed",
+    classifierCoverage: "mixed-partition",
+    classifierReviewReasons: Object.freeze(["MASS_OOS", "MASS_PRICE", "MASS_CHANGE"]),
+    readOnlyReviewPolicies: SOURCE_REVIEW_POLICIES,
+    publicationEnabled: pplabsProfile.preparation_only !== true,
+  }),
   "gladiator-nutrition": profile({ key: "gladiator-nutrition", retailer: Object.freeze({ id: "15", name: "Gladiator Nutrition", slug: "gladiator-nutrition" }), approvedMappingCount: 603, sourceDirectory: "gladiator-nutrition-offer-refresh", artifactPrefix: "gladiator-nutrition-offer-refresh", reconciliationFile: "gladiator-nutrition-reconciliation-dry-run.json", contractName: "gladiator-nutrition-automation-review-source-v1", workflow: ".github/workflows/fit-house-offer-refresh.yml", workflowName: "Shared Retailer Offer Refresh", reviewType: "mixed", classifierCoverage: "mixed-partition",
     classifierReviewReasons: Object.freeze(["MASS_OOS", "MASS_PRICE", "MASS_CHANGE"]),
     readOnlyReviewPolicies: Object.freeze({ MASS_PRICE: SOURCE_REVIEW_POLICIES.MASS_PRICE, MASS_CHANGE: SOURCE_REVIEW_POLICIES.MASS_CHANGE,

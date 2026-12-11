@@ -223,6 +223,24 @@
       }
     },
     {
+      "id": 17,
+      "name": "Precision Performance Labs",
+      "enabled": false,
+      "artifact_name_prefix": "pplabs-review-only-refresh-",
+      "workflow": "fit-house-offer-refresh.yml",
+      "job_name": "pplabs-offer-refresh",
+      "review_publication": {
+        "job_name": "refresh-review-queue",
+        "step_name": "Reconcile and publish fresh PPLabs Review Queue source"
+      },
+      "stages": {
+        "capture": ["Dry-run exact approved PPLabs offers"],
+        "apply": ["Apply safe PPLabs offer refresh rows"],
+        "db_postflight": ["Verify PPLabs DB postflight read-only"],
+        "idempotency": ["Verify PPLabs idempotency with a fresh source capture"]
+      }
+    },
+    {
       "id": 15,
       "name": "Gladiator Nutrition",
       "artifact_name_prefix": "gladiator-nutrition-offer-refresh-",
