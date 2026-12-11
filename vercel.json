@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "fix/exact-manual-sequential-confirmations": false,
       "fix/pplabs-exact-manual-confirmation-20261211": false,
       "fix/pplabs-closed-registration-20261211": false,
       "fix/shopify-catalogue-image-evidence-20261210": false,

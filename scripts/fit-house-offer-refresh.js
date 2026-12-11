@@ -24,11 +24,10 @@ const {bindAutomationReviewDecision,verifyAutomationReviewIdempotencyTransition}
 const {selectReviewQueueExecutionRows}=require("./lib/automation-review-execution-selection");
 const stockIdentity=require("./lib/fit-house-stock-identity");
 const {createSequentialExecutionProgress,applyRefreshChild,summariseCommittedRefresh}=require("./lib/retailer-offer-sync/sequential-execution-progress");
-const {enforceExactConfirmationScope,loadExactConfirmationScope,loadExactManualConfirmation,stateFingerprint}=require("./lib/retailer-offer-sync/exact-confirmation-scope");
+const {enforceExactConfirmationScope,loadExactConfirmationScope,loadExactManualConfirmation,stateFingerprint,
+  MAXIMUM_SEQUENTIAL_CHILDREN,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,MINIMUM_PARENT_WINDOW_MS}=require("./lib/retailer-offer-sync/exact-confirmation-scope");
 const PROFILE=process.env.RETAILER_REFRESH_PROFILE||"fit-house";
 const { sharedRunnerProfile } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
-const MAXIMUM_SEQUENTIAL_CHILDREN=50;
-const MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD=20;
 const validatedManualRuns = new WeakSet();
 const config = sharedRunnerProfile(PROFILE);
 invariantProfile(config,`unsupported retailer refresh profile ${PROFILE}`);
@@ -64,6 +63,7 @@ function parseArgs(argv) {
   const keys = new Map([
     ["target","target"],["mode","mode"],["isolate-unsafe","isolateUnsafe"],["scope-segment","scopeSegment"],
     ["manual-confirmation","manualConfirmation"],["validated-package","validatedPackage"],["source-capture","sourceCapture"],
+    ["approval-index","approvalIndex"],
   ]);
   const out = {};
   for (const arg of argv) {
@@ -78,9 +78,9 @@ function parseArgs(argv) {
     throw new Error("isolate-unsafe must be true or false");
   out.isolateUnsafe = out.isolateUnsafe === "true";
   if (!out.scopeSegment) delete out.scopeSegment;
-  if ([out.manualConfirmation,out.validatedPackage,out.sourceCapture].some(value=>value!==undefined)) {
+  if ([out.manualConfirmation,out.validatedPackage,out.sourceCapture,out.approvalIndex].some(value=>value!==undefined)) {
     invariant(out.target==="production" && out.mode==="apply" && out.scopeSegment && !out.isolateUnsafe
-      && /^[0-9a-f]{64}$/.test(out.manualConfirmation||"") && out.validatedPackage && out.sourceCapture,
+      && /^[0-9a-f]{64}$/.test(out.manualConfirmation||"") && out.validatedPackage && out.sourceCapture && out.approvalIndex!=="",
     "manual confirmation requires an exact production apply, segment, approval SHA, validated package and source capture");
   }
   return out;
@@ -121,7 +121,7 @@ function runtimePolicyFingerprint(){
   return sha256({config:policyConfig,effective_guardrails:effectiveOfferPolicy()});
 }
 function uuid(){return crypto.randomUUID()}
-function write(name,value){fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,name),`${JSON.stringify(value,null,2)}\n`)}
+function write(name,value,options){fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,name),`${JSON.stringify(value,null,2)}\n`,options)}
 function loadApprovedManifest(){
   const file=path.join(ROOT,config.manifest_path),bytes=fs.readFileSync(file),actual=crypto.createHash("sha256").update(bytes.toString("utf8").replace(/\r\n/g,"\n")).digest("hex");
   invariant(actual===config.manifest_sha256,"approved manifest SHA mismatch");
@@ -383,6 +383,28 @@ async function all(client,table,columns,filter){const out=[];for(let from=0;;fro
 function money(value){return value==null?null:Number(value).toFixed(2)}
 function timestamp(value){return value instanceof Date?value.toISOString():value}
 function executionRow(row){return{offer_id:row.offer_id,retailer_product_id:row.retailer_product_id,external_product_id:row.external_product_id,external_variant_id:row.external_variant_id,action:row.action,changed_fields:row.changed_fields,source_captured_at:row.source_captured_at,expected_deltas:row.expected_deltas,atomic_plan:row.atomic_plan}}
+function buildRefreshArtifact({spec,binding,head,snapshot,adapterFingerprint,policyFingerprint,expectedStateFingerprint,rows}){
+  const expectedDeltas=sumDeltas(rows);
+  return sealArtifact({
+    kind:"retailer-existing-offer-mixed-batch-execution",retailer_slug:config.retailer_slug,retailer_id:String(config.retailer_id),
+    target_environment:spec.environment,target_project_ref:spec.ref,target_database_identity:spec.identity,
+    expected_migration_versions:binding.versions,expected_migration_fingerprint:binding.fingerprint,
+    migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",
+    source_snapshot_fingerprint:snapshot.semantic_source_fingerprint,source_captured_at:snapshot.captured_at,
+    adapter_fingerprint:adapterFingerprint,policy_fingerprint:policyFingerprint,code_commit:head,expected_state_fingerprint:expectedStateFingerprint,
+    state:"DRY_RUN_READY",block:null,rows,expected_deltas:expectedDeltas,
+    action_manifest_fingerprint:canonicalHash({state:"DRY_RUN_READY",rows,expected_deltas:expectedDeltas}),
+  });
+}
+function refreshAdapterFingerprint(readerFile){
+  return sha256({
+    reader:fs.readFileSync(path.join(ROOT,"scripts",readerFile),"utf8"),
+    classifier:fs.readFileSync(path.join(ROOT,"scripts/lib/retailer-offer-sync/classifier.js"),"utf8"),
+    config,...stockIdentity.adapterFingerprint(config),
+    ...(config.source_platform==="PARTNERIZE_PRODUCT_FEED"?{projector:fs.readFileSync(path.join(ROOT,"scripts/lib/partnerize-product-feed-projector.js"),"utf8"),
+      canonical_json:fs.readFileSync(path.join(ROOT,"scripts/lib/canonical-json.js"),"utf8")}: {}),
+  });
+}
 function reviewReportRow(row,{confirmedPricePolicy=null}={}){
   const target=row.target||{},source=row.source||{};
   return{
@@ -1036,7 +1058,7 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
       throw new RefreshError("REVIEWED_MANIFEST_DRIFT",`live ${config.retailer_name} source/state differs from reviewed mixed-change manifest`,"REVIEWED_CONTRACT",{classifier_reason:classification.reason||null,reviewed_manifest_sha256:reviewed.sha256,reviewed_source_fingerprint:reviewed.manifest.source_capture_sha256,live_source_fingerprint:snapshot.semantic_source_fingerprint,reviewed_scope:expected,live_scope:stable});
     }
   }else if(!isolateUnsafe&&(classification.state!=="DRY_RUN_READY"||classification.rows.length!==config.approved_mapping_count))throw new RefreshError(classification.reason||"CLASSIFIER_BLOCKED",`full ${config.retailer_name} classifier blocked`,"CLASSIFIER",{...(classification.detail||{}),guard_evidence:classification.guard_evidence||null});
-  const sourceByVariant=new Map(reconciled.sourceVariants.map(row=>[String(row.external_variant_id),row])),recordByOffer=new Map(state.records.map(row=>[String(row.offer.id),row])),binding=migrationBinding(spec.environment),head=process.env.GITHUB_SHA||git("rev-parse","HEAD"),policyFingerprint=runtimePolicyFingerprint(),readerFile=config.source_platform==="PRODUCT_PAGE"?"dolphin-vegan-protein-feed.js":config.source_platform==="WOOCOMMERCE_PRODUCT_PAGES"?path.join("lib","woocommerce-mapped-snapshot-reader.js"):config.source_platform==="CSV_PRODUCT_FEED"?path.join("lib","csv-product-feed-reader.js"):config.source_platform==="PARTNERIZE_PRODUCT_FEED"?path.join("lib","partnerize-product-feed-reader.js"):path.join("lib","shopify-snapshot-reader.js"),adapterFingerprint=sha256({reader:fs.readFileSync(path.join(ROOT,"scripts",readerFile),"utf8"),classifier:fs.readFileSync(path.join(ROOT,"scripts","lib","retailer-offer-sync","classifier.js"),"utf8"),config,...stockIdentity.adapterFingerprint(config),...(config.source_platform==="PARTNERIZE_PRODUCT_FEED"?{projector:fs.readFileSync(path.join(ROOT,"scripts/lib/partnerize-product-feed-projector.js"),"utf8"),canonical_json:fs.readFileSync(path.join(ROOT,"scripts/lib/canonical-json.js"),"utf8")}: {})}),expectedStateFingerprint=canonicalHash(state.records.map(row=>({product:row.product,variant:row.variant,mapping:row.mapping,offer:row.offer}))),rows=[];
+  const sourceByVariant=new Map(reconciled.sourceVariants.map(row=>[String(row.external_variant_id),row])),recordByOffer=new Map(state.records.map(row=>[String(row.offer.id),row])),binding=migrationBinding(spec.environment),head=process.env.GITHUB_SHA||git("rev-parse","HEAD"),policyFingerprint=runtimePolicyFingerprint(),readerFile=config.source_platform==="PRODUCT_PAGE"?"dolphin-vegan-protein-feed.js":config.source_platform==="WOOCOMMERCE_PRODUCT_PAGES"?path.join("lib","woocommerce-mapped-snapshot-reader.js"):config.source_platform==="CSV_PRODUCT_FEED"?path.join("lib","csv-product-feed-reader.js"):config.source_platform==="PARTNERIZE_PRODUCT_FEED"?path.join("lib","partnerize-product-feed-reader.js"):path.join("lib","shopify-snapshot-reader.js"),adapterFingerprint=refreshAdapterFingerprint(readerFile),expectedStateFingerprint=canonicalHash(state.records.map(row=>({product:row.product,variant:row.variant,mapping:row.mapping,offer:row.offer}))),rows=[];
   partitionExecutableRows(classification,{approvedOfferIds:state.records.map(record=>String(record.offer.id))});
   const plannedRows=reviewQueueSelection?selectReviewQueueExecutionRows(classification,reviewQueueSelection):reviewed?classification.rows.filter(row=>row.action!=="VERIFY_NO_CHANGE"):selectOrdinaryExecutionRows(classification,ownerApprovedSix);
   for(const classified of plannedRows){const record=recordByOffer.get(String(classified.offer_id)),source=sourceFor(record,sourceByVariant);let plan;if(classified.action==="VERIFY_NO_CHANGE")plan=buildVerifiedNoChangePlan(verificationRecord(record,source,snapshot.semantic_source_fingerprint,capturedAt),{targetEnvironment:spec.environment,targetProjectRef:spec.ref,sourceSnapshotSha256s:new Set([snapshot.semantic_source_fingerprint]),now:new Date(capturedAt)}).plan;else{const built=buildExistingOfferUpdatePlan({product:record.product,variant:record.variant,retailer:record.retailer,mapping:record.mapping,offer:record.offer,source:{...source,url:source.url,shipping_cost:source.shipping_cost,total_price:source.total_price},sourceCapturedAt:capturedAt,sourceSnapshotFingerprint:snapshot.semantic_source_fingerprint});plan=built.plan;invariant(built.changed.price===classified.changed_fields.price&&built.changed.stock===classified.changed_fields.stock&&built.changed.url===classified.changed_fields.url,"classifier/plan changed-field mismatch")}
@@ -1044,7 +1066,7 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
   }
   const executionRows=selectApprovedScopeSegment(rows,classification,approvedManifest,scopeSegment,Boolean(reviewed));
   const confirmedExecutionPriceIds=confirmedPriceExecutionScope(automaticPriceConfirmation,confirmedPriceObservations,classification,executionRows,snapshot.semantic_source_fingerprint,diagnostic);
-  const artifacts=[],executionBatches=reviewed?[executionRows]:automaticPriceConfirmation?.kind==="retailer-two-capture-price-confirmation-v3"?confirmedPriceExecutionBatches(executionRows,confirmedExecutionPriceIds,other=>balancedExecutionBatches(other)):balancedExecutionBatches(executionRows,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,3,confirmedExecutionPriceIds);invariant(executionBatches.length<=MAXIMUM_SEQUENTIAL_CHILDREN,"execution exceeds shared sequential child capacity");for(const batch of executionBatches){const part=batch.map(executionRow),expected=sumDeltas(part),actionManifestFingerprint=canonicalHash({state:"DRY_RUN_READY",rows:part,expected_deltas:expected});artifacts.push(sealArtifact({kind:"retailer-existing-offer-mixed-batch-execution",retailer_slug:config.retailer_slug,retailer_id:String(config.retailer_id),target_environment:spec.environment,target_project_ref:spec.ref,target_database_identity:spec.identity,expected_migration_versions:binding.versions,expected_migration_fingerprint:binding.fingerprint,migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",source_snapshot_fingerprint:snapshot.semantic_source_fingerprint,adapter_fingerprint:adapterFingerprint,policy_fingerprint:policyFingerprint,code_commit:head,expected_state_fingerprint:expectedStateFingerprint,source_captured_at:capturedAt,state:"DRY_RUN_READY",block:null,rows:part,expected_deltas:expected,action_manifest_fingerprint:actionManifestFingerprint}))}
+  const artifacts=[],executionBatches=reviewed?[executionRows]:automaticPriceConfirmation?.kind==="retailer-two-capture-price-confirmation-v3"?confirmedPriceExecutionBatches(executionRows,confirmedExecutionPriceIds,other=>balancedExecutionBatches(other)):balancedExecutionBatches(executionRows,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,3,confirmedExecutionPriceIds);invariant(executionBatches.length<=MAXIMUM_SEQUENTIAL_CHILDREN,"execution exceeds shared sequential child capacity");for(const batch of executionBatches)artifacts.push(buildRefreshArtifact({spec,binding,head,snapshot,adapterFingerprint,policyFingerprint,expectedStateFingerprint,rows:batch.map(executionRow)}));
   const manifest=[...state.records].sort((a,b)=>Number(a.mapping.id)-Number(b.mapping.id)).map(row=>({mapping_id:String(row.mapping.id),offer_id:String(row.offer.id),external_product_id:String(row.mapping.external_product_id),external_variant_id:String(row.mapping.external_variant_id),canonical_product_id:String(row.product.id),canonical_variant_id:String(row.variant.id)}));
   const sourceIds=new Set(sourceVariants.map(row=>String(row.external_variant_id))),mappedIds=new Set(manifest.map(row=>row.external_variant_id));
   const discovery={new_variants:[...sourceIds].filter(id=>!mappedIds.has(id)),missing_variants:[...mappedIds].filter(id=>!sourceIds.has(id))};
@@ -1075,7 +1097,7 @@ function safeRetailerCatalogueError(error){
 }
 function safeValidatorResult(result){return{valid:result?.valid===true,status:typeof result?.status==="string"&&/^[A-Z_]{1,40}$/.test(result.status)?result.status:null,row_count:Number.isInteger(Number(result?.row_count))&&Number(result.row_count)>=0?Number(result.row_count):null}}
 async function validate(run,diagnostic=null){const outputs=[];for(const [index,artifact] of run.artifacts.entries()){const request=validationRequest(run,artifact),summary=validationGuardSummary(request,index+1);if(diagnostic)(diagnostic.validation_guard_batches||=[]).push(summary);try{const call=await roleCall(run.target,"validator",true,client=>client.query("select public.validate_retailer_offer_sync_batch_read_only($1::jsonb) result",[request]));const result=call.result.rows[0].result;if(!(result?.valid===true&&result.status==="DRY_RUN_VALIDATED"&&Number(result.row_count)===artifact.rows.length))throw new RefreshError("VALIDATOR_INVALID_RESULT","read-only validator returned an invalid batch result","VALIDATOR",{...summary,validator_result:safeValidatorResult(result)});outputs.push({request,result,identity:call.identity})}catch(error){if(error instanceof RefreshError)throw error;throw new RefreshError("VALIDATOR_REJECTED","read-only validator rejected an exact offer batch","VALIDATOR",{...summary,offer_ids:artifact.rows.map(row=>String(row.offer_id)),...safeRetailerCatalogueError(error)})}}return outputs}
-function registrationRequest(run){stockIdentity.assertNoHeldExecution(config,run.artifacts);if(run.manualConfirmation)invariant(run.manualConfirmation.expires>Date.now()+30*60000,"EXACT_MANUAL_CONFIRMATION_PARENT_WINDOW_EXPIRED");const parentId=run.manualConfirmation?.segment.parent_plan_id||uuid(),children=run.artifacts.map(artifact=>({child_plan_id:run.manualConfirmation?.segment.child_plan_id||uuid(),artifact})),workflow=run.manualConfirmation?{repository:"SupplementScout/supplementscout",run_id:`local-exact-confirmation-${parentId}`,run_attempt:"1",actor:"local-authorised-operator"}:{repository:process.env.GITHUB_REPOSITORY||"SupplementScout/supplementscout",run_id:process.env.GITHUB_RUN_ID||`local-${Date.now()}`,run_attempt:process.env.GITHUB_RUN_ATTEMPT||"1",actor:process.env.GITHUB_ACTOR||"local-authorised-operator"},expiresAt=run.reviewedExpiresAt||new Date(Math.min(Date.now()+44*60000,run.manualConfirmation?.expires??Infinity)).toISOString(),approvedManifestSha=config.manifest_sha256.toUpperCase(),reviewedManifest=run.reviewed?run.manifest.map(row=>({mapping_id:row.mapping_id,offer_id:row.offer_id,external_product_id:row.external_product_id,external_variant_id:row.external_variant_id})):run.manifest,reviewedManifestFingerprint=run.reviewed?canonicalHash(reviewedManifest):run.manifestFingerprint,parentHashInput={schema_version:1,kind:"retailer-existing-offer-sync-parent",parent_plan_id:parentId,target_environment:run.spec.environment,target_project_ref:run.spec.ref,target_database_identity:run.spec.identity,retailer_id:String(config.retailer_id),source_country:"GB",source_snapshot_fingerprint:run.snapshot.semantic_source_fingerprint,source_captured_at:run.capturedAt,manifest_fingerprint:reviewedManifestFingerprint,...(run.reviewed?{}:{approved_manifest_sha256:approvedManifestSha}),child_plan_ids:children.map(row=>row.child_plan_id),child_fingerprints:children.map(row=>row.artifact.artifact_fingerprint),code_commit:run.head,expires_at:expiresAt,workflow};const request={schema_version:1,kind:"retailer-existing-offer-sync-control-plan-registration",target_environment:run.spec.environment,target_project_ref:run.spec.ref,target_database_identity:run.spec.identity,retailer_id:String(config.retailer_id),retailer_slug:config.retailer_slug,source_platform:config.source_platform,source_domain:new URL(config.store_url).hostname.replace(/^www\./,""),source_country:"GB",source_snapshot_fingerprint:run.snapshot.semantic_source_fingerprint,source_captured_at:run.capturedAt,...(run.reviewed?{}:{approved_manifest_sha256:approvedManifestSha}),manifest:reviewedManifest,manifest_fingerprint:reviewedManifestFingerprint,parent_plan_id:parentId,parent_plan_fingerprint:canonicalHash(parentHashInput),children,code_commit:run.head,expires_at:expiresAt,workflow,...(run.reviewed?{reviewed_mixed_change_contract:run.reviewedContract}:{}),request_fingerprint:null};request.request_fingerprint=canonicalHash(request);return request}
+function registrationRequest(run){stockIdentity.assertNoHeldExecution(config,run.artifacts);if(run.manualConfirmation)invariant(run.manualConfirmation.expires>Date.now()+MINIMUM_PARENT_WINDOW_MS,"EXACT_MANUAL_CONFIRMATION_PARENT_WINDOW_EXPIRED");if(run.manualConfirmation)invariant(run.manualConfirmation.segment.child_plan_ids.length===run.artifacts.length,"EXACT_MANUAL_CONFIRMATION_CHILD_COUNT_DRIFT");const parentId=run.manualConfirmation?.segment.parent_plan_id||uuid(),children=run.artifacts.map((artifact,index)=>({child_plan_id:run.manualConfirmation?run.manualConfirmation.segment.child_plan_ids[index]:uuid(),artifact})),workflow=run.manualConfirmation?{repository:"SupplementScout/supplementscout",run_id:`local-exact-confirmation-${parentId}`,run_attempt:"1",actor:"local-authorised-operator"}:{repository:process.env.GITHUB_REPOSITORY||"SupplementScout/supplementscout",run_id:process.env.GITHUB_RUN_ID||`local-${Date.now()}`,run_attempt:process.env.GITHUB_RUN_ATTEMPT||"1",actor:process.env.GITHUB_ACTOR||"local-authorised-operator"},expiresAt=run.reviewedExpiresAt||new Date(Math.min(Date.now()+44*60000,run.manualConfirmation?.expires??Infinity)).toISOString(),approvedManifestSha=config.manifest_sha256.toUpperCase(),reviewedManifest=run.reviewed?run.manifest.map(row=>({mapping_id:row.mapping_id,offer_id:row.offer_id,external_product_id:row.external_product_id,external_variant_id:row.external_variant_id})):run.manifest,reviewedManifestFingerprint=run.reviewed?canonicalHash(reviewedManifest):run.manifestFingerprint,parentHashInput={schema_version:1,kind:"retailer-existing-offer-sync-parent",parent_plan_id:parentId,target_environment:run.spec.environment,target_project_ref:run.spec.ref,target_database_identity:run.spec.identity,retailer_id:String(config.retailer_id),source_country:"GB",source_snapshot_fingerprint:run.snapshot.semantic_source_fingerprint,source_captured_at:run.capturedAt,manifest_fingerprint:reviewedManifestFingerprint,...(run.reviewed?{}:{approved_manifest_sha256:approvedManifestSha}),child_plan_ids:children.map(row=>row.child_plan_id),child_fingerprints:children.map(row=>row.artifact.artifact_fingerprint),code_commit:run.head,expires_at:expiresAt,workflow};const request={schema_version:1,kind:"retailer-existing-offer-sync-control-plan-registration",target_environment:run.spec.environment,target_project_ref:run.spec.ref,target_database_identity:run.spec.identity,retailer_id:String(config.retailer_id),retailer_slug:config.retailer_slug,source_platform:config.source_platform,source_domain:new URL(config.store_url).hostname.replace(/^www\./,""),source_country:"GB",source_snapshot_fingerprint:run.snapshot.semantic_source_fingerprint,source_captured_at:run.capturedAt,...(run.reviewed?{}:{approved_manifest_sha256:approvedManifestSha}),manifest:reviewedManifest,manifest_fingerprint:reviewedManifestFingerprint,parent_plan_id:parentId,parent_plan_fingerprint:canonicalHash(parentHashInput),children,code_commit:run.head,expires_at:expiresAt,workflow,...(run.reviewed?{reviewed_mixed_change_contract:run.reviewedContract}:{}),request_fingerprint:null};request.request_fingerprint=canonicalHash(request);return request}
 async function register(run,request){const rpc=run.reviewed?"register_reviewed_mixed_change_control_plan":config.registration_rpc,call=await roleCall(run.target,"validator",false,client=>client.query(`select public.${rpc}($1::jsonb) result`,[request]),run),result=call.result.rows[0].result;invariant(result.status==="REGISTERED"&&Number(result.mapping_count)===config.approved_mapping_count&&Number(result.child_count)===run.artifacts.length&&Number(result.business_writes)===0,"registration failed");if(run.reviewed)invariant(result.reviewed_mixed_change===true&&Number(result.operation_count)===run.artifacts[0].rows.length,"reviewed registration failed");return{result,identity:call.identity}}
 async function prepareSequentialParentApproval(run,registration){if(run.reviewed)return null;const request={schema_version:1,parent_plan_id:registration.parent_plan_id,parent_plan_fingerprint:registration.parent_plan_fingerprint,retailer_id:String(config.retailer_id),approved_by:`github-${config.retailer_slug}-sync:${registration.workflow.run_id}`,expires_at:registration.expires_at,workflow:registration.workflow,[`${run.target}_project_ref`]:run.spec.ref,[`${run.target}_database_identity`]:run.spec.identity};const prepared=await roleCall(run.target,"approver",false,client=>client.query("select public.prepare_sequential_retailer_offer_sync_parent_approval($1::jsonb) result",[request]),run),result=prepared.result.rows[0].result;invariant(result.status==="APPROVED"&&Number(result.business_writes)===0&&String(result.retailer_id)===String(config.retailer_id),"sequential parent approval failed");return result}
 async function approveAndExecute(run,registration,validations,registrationEvidence,diagnostic=null){
@@ -1093,6 +1115,8 @@ async function approveAndExecute(run,registration,validations,registrationEviden
     if(run.reviewed)approvalRequest.reviewed_mixed_change_contract=run.reviewedContract;
     let approved;
     try{
+      if(run.manualConfirmation)invariant(Date.parse(validations[index]?.request.validation_expires_at)>Date.now(),
+        "EXACT_MANUAL_CONFIRMATION_CHILD_VALIDATION_EXPIRED");
       approved=await roleCall(run.target,"approver",false,client=>client.query("select public.approve_retailer_offer_sync_batch($1::jsonb) result",[approvalRequest]),run);
     }catch(error){
       const wrapped=controlChildApprovalError(error,registrationEvidence,child,index);
@@ -1121,6 +1145,10 @@ async function approveAndExecute(run,registration,validations,registrationEviden
       throw progress?progress.failed(error):error;
     }
     results.push({validation:validations[index].result,approval,result});
+    if(run.manualConfirmation&&registration.children.length>1) {
+      const log=path.join(OUT,`production-manual-confirmation-${registration.parent_plan_id}-committed-children.jsonl`);
+      fs.appendFileSync(log,`${JSON.stringify(result)}\n`,{flush:true});
+    }
   }
   return results;
 }
@@ -1134,8 +1162,11 @@ function enforceProtectedStockReportScope(run,{executionOfferIds,stockChangeOffe
   invariant(stockChangeOfferIds.length+verificationOfferIds.length===executionOfferIds.length&&stockChangeOfferIds.length<=1&&verificationOfferIds.length===19*Math.ceil(stockChangeOfferIds.length/3),"Fit House protected-offer report scope mismatch");
 }
 function bindManualSource(manual, file) {
-  const snapshot = JSON.parse(fs.readFileSync(file, "utf8"));
+  const bytes = fs.readFileSync(file);
+  const snapshot = JSON.parse(bytes.toString("utf8"));
   const expected = manual.review.source;
+  if (expected.retained_capture) invariant(crypto.createHash("sha256").update(bytes).digest("hex") === expected.retained_capture.sha256,
+    "Exact manual native source bytes drift");
   const fingerprints = shopifySnapshotFingerprints(snapshot);
   invariant(config.source_platform === "SHOPIFY" && snapshot.store_origin === config.store_url
     && snapshot.market_country === "GB" && snapshot.captured_at === expected.captured_at
@@ -1146,7 +1177,7 @@ function bindManualSource(manual, file) {
   invariant(sourceHealth(snapshot, variants).result === "PASS", "Exact manual source health failed");
   const identities = new Map(variants.map(row => [String(row.external_variant_id), row]));
   invariant(identities.size === variants.length, "Duplicate native source identity");
-  for (const row of manual.reviewedChild.rows) {
+  for (const row of manual.reviewedChildren.flatMap(child=>child.rows)) {
     const source = identities.get(row.external_variant_id);
     const offer = row.atomic_plan.offer.values;
     invariant(source && source.external_product_id === row.external_product_id && !source.catalogue_policy_code
@@ -1155,29 +1186,40 @@ function bindManualSource(manual, file) {
   }
   return { snapshot, variants };
 }
-async function readManualConfirmationState(manual, spec) {
+async function readManualConfirmationState(manual, spec, checkPredecessor=false) {
   const options = {targetEnvironment:spec.environment,targetProjectRef:spec.ref,retailer:{id:config.retailer_id,slug:config.retailer_slug},rows:manual.targetRows};
-  const {result:scoped} = await roleCall("production","validator",true,client=>readRowManifestState(client,options));
+  const {result:scoped} = await roleCall("production","validator",true,async client=>{
+    if (checkPredecessor && manual.predecessorRows.length) {
+      const previous=await readRowManifestState(client,{...options,rows:manual.predecessorRows});
+      invariant(previous.offers.every(offer=>canonicalTimestamp(offer.last_checked_at) === canonicalTimestamp(manual.review.source.captured_at)),
+        "EXACT_MANUAL_CONFIRMATION_PREDECESSOR_NOT_COMPLETE");
+    }
+    return readRowManifestState(client,options);
+  });
   const counts = {mappings:scoped.retailer_products.length,offers:scoped.offers.length};
   return { scoped, counts };
 }
 function buildManualConfirmationRun(manual, source, before, manifest, spec, binding, head) {
-  const approvedChild = {...manual.reviewedChild};
-  delete approvedChild.artifact_fingerprint;
+  const reviewedRows=manual.reviewedChildren.flatMap(child=>child.rows);
   const offers = new Map(before.scoped.offers.map(offer=>[String(offer.id),offer]));
-  for (const row of approvedChild.rows) {
+  for (const row of reviewedRows) {
     const current = offers.get(row.offer_id);
     invariant(current && canonicalTimestamp(current.last_checked_at) === canonicalTimestamp(row.atomic_plan.expected_state.offer.last_checked_at),
       "EXACT_MANUAL_CONFIRMATION_BEFORE_STATE_CHANGED_OR_CONSUMED");
   }
   const scoped = {...before.scoped};
   delete scoped.counts;
-  const child = sealArtifact({...approvedChild,code_commit:head,expected_state_fingerprint:canonicalHash(scoped)});
+  const expectedStateFingerprint=canonicalHash(scoped);
+  const adapterFingerprint=refreshAdapterFingerprint(path.join("lib","shopify-snapshot-reader.js"));
+  const policyFingerprint=runtimePolicyFingerprint();
+  const artifacts=manual.reviewedChildren.map(({artifact_fingerprint,...approvedChild})=>artifact_fingerprint
+    ?sealArtifact({...approvedChild,code_commit:head,expected_state_fingerprint:expectedStateFingerprint})
+    :buildRefreshArtifact({spec,binding,head,snapshot:source.snapshot,adapterFingerprint,policyFingerprint,expectedStateFingerprint,rows:approvedChild.rows}));
   const mapped = new Set(manifest.rows.map(row=>row.external_variant_id));
   return {
     target:"production", spec, binding, head, manualConfirmation:manual,
     snapshot:source.snapshot, sourceVariants:source.variants, capturedAt:source.snapshot.captured_at,
-    classification:{rows:child.rows,quarantined_rows:[]}, artifacts:[child],
+    classification:{rows:reviewedRows,quarantined_rows:[]}, artifacts,
     effectiveGuardrails:effectiveOfferPolicy(), scopeSegment:manual.segment.segment, manifest:manifest.rows,
     manifestFingerprint:canonicalHash({approved_manifest_sha256:config.manifest_sha256.toUpperCase(),environment:spec.environment,rows:manifest.rows}),
     discovery:{new_variants:source.variants.filter(row=>!mapped.has(row.external_variant_id)),missing_variants:[]},
@@ -1188,7 +1230,7 @@ function verifyManualConfirmationPostflight(run, before, after) {
   const beforeCatalogue = catalogue(before.scoped), afterCatalogue = catalogue(after.scoped);
   const beforeOffers = before.scoped.offers, afterOffers = after.scoped.offers;
   invariant(canonicalHash(beforeCatalogue) === canonicalHash(afterCatalogue), "Exact manual catalogue or history postflight differs");
-  const expected = new Map(run.artifacts[0].rows.map(row=>[row.offer_id,row.atomic_plan.offer.values.last_checked_at]));
+  const expected = new Map(run.artifacts.flatMap(child=>child.rows.map(row=>[row.offer_id,row.atomic_plan.offer.values.last_checked_at])));
   const omitTimestamp = offers=>offers.map(offer=>Object.fromEntries(Object.entries(offer).filter(([field])=>field!=="last_checked_at")));
   invariant(canonicalHash(omitTimestamp(beforeOffers)) === canonicalHash(omitTimestamp(afterOffers))
     && afterOffers.length === expected.size && afterOffers.every(offer=>expected.has(String(offer.id))
@@ -1213,7 +1255,7 @@ async function executeRefresh(args,diagnostic,reviewed=null){
   const exactScope=!reviewed&&((args.mode==="apply"&&(config.require_exact_confirmation_scope===true||config.exact_confirmation_scope))
     ||(args.scopeSegment&&args.scopeSegment===config.exact_confirmation_scope?.segment))
     ?loadExactConfirmationScope(ROOT,config):null;
-  const before=manual?await readManualConfirmationState(manual,spec):await readState(args.target);
+  const before=manual?await readManualConfirmationState(manual,spec,true):await readState(args.target);
   diagnostic.approved_mapping_count=config.approved_mapping_count;
   diagnostic.approved_offer_count=config.approved_mapping_count;
   diagnostic.database_before=before.counts;
@@ -1242,8 +1284,14 @@ async function executeRefresh(args,diagnostic,reviewed=null){
   const base={result:reviewRows.length||run.classification.deferred_changed_offer_ids?.length?"PASS_WITH_REVIEW":"PASS",mode:args.mode,target:args.target,project_ref:spec.ref,...reportContext,approved_mapping_count:config.approved_mapping_count,execution_offer_ids:executionOfferIds,stock_change_offer_ids:stockChangeOfferIds,verification_offer_ids:verificationOfferIds,deferred_changed_offer_ids:run.classification.deferred_changed_offer_ids||[],executable_plan_count:executablePlanCount,executed_plan_count:0,review_row_count:reviewRows.length,blocked_row_count:0,scope:{mappings:config.approved_mapping_count,offers:config.approved_mapping_count,children:run.artifacts.length,rows:executablePlanCount},approved_scope_segments:scopeSegmentSummary(approvedManifest,run.classification,run.artifacts),classification:counts,review_rows:reviewRows,expected_deltas:appliedExpected,validator_batches:validations.length,safe_update:"unset"};
   if(args.mode==="dry-run"){write(`${args.target}-dry-run.json`,base);return base}
   if(manual)validatedManualRuns.add(run);
+  const registration=registrationRequest(run);
+  if(manual&&registration.children.length>1)
+    write(`production-manual-confirmation-${registration.parent_plan_id}-intent.json`,{
+      approval_sha256:args.manualConfirmation,parent_plan_id:registration.parent_plan_id,parent_plan_fingerprint:registration.parent_plan_fingerprint,
+      children:registration.children.map(child=>({id:child.child_plan_id,fingerprint:child.artifact.artifact_fingerprint})),
+    },{flag:"wx",flush:true});
   diagnostic.database_writes_attempted=1;
-  const registration=registrationRequest(run),registered=await register(run,registration);
+  const registered=await register(run,registration);
   diagnostic.control_writes_completed=1;
   diagnostic.control_registration=controlRegistrationEvidence(registration,registered.result);
   try{
