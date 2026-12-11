@@ -43,8 +43,8 @@ function waitForPostgres(container) {
   assert.fail("PostgreSQL did not start");
 }
 
-function fixtureSql(includeHollandBarrett = false) {
-  const manifests = [[12, STAGING_MANIFEST], [15, PRODUCTION_MANIFEST]];
+function fixtureSql(includeHollandBarrett = false, additionalManifests = []) {
+  const manifests = [[12, STAGING_MANIFEST], [15, PRODUCTION_MANIFEST], ...additionalManifests];
   if (includeHollandBarrett) manifests.push([16, require("../config/retailers/holland-barrett-existing-offer-manifest.json")]);
   const products = new Map();
   const variants = new Map();
@@ -249,6 +249,160 @@ function hollandBarrettRegistrationScenario(container) {
   console.log(`HB_REGISTRATION_POSTGRES_CASE PASS scope=219 isolated_rows=217 children=11 negative_cases=${rejected} replay=true parent_readiness=true rollback=true business_writes=0`);
 }
 
+// Use the same isolated registrar harness. These are control-plan fixtures;
+// production offer values, business approvals and execution are never used.
+function pplabsRegistrationScenario(container) {
+  const { unwrapTransaction } = require("./apply-selected-migrations");
+  const database = "pplabs_registration";
+  const migration = "20261211120000_register_pplabs_existing_offer_scope";
+  const migrationFile = path.join(ROOT, `supabase/migrations/${migration}.sql`);
+  const rollbackFile = path.join(ROOT, `supabase/rollbacks/${migration}_rollback.sql`);
+  const migrationSql = fs.readFileSync(migrationFile, "utf8");
+  const original = fs.readFileSync(rollbackFile, "utf8").match(/CREATE OR REPLACE FUNCTION [\s\S]*?\$function\$;/g);
+  const wheys = Array.from({ length: 586 }, (_, i) => ({
+    mapping_id: String(30000 + i), offer_id: String(30000 + i), external_product_id: String(30000 + i),
+    external_variant_id: String(40000 + i), canonical_product_id: "21000", canonical_variant_id: "21000",
+  }));
+  const manifest = require("../config/retailers/precision-performance-labs-offer-manifest.json");
+  const rows = normalizedRows(manifest);
+  const manifestSha = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "config/retailers/precision-performance-labs-offer-manifest.json"))).digest("hex");
+  const production = TARGETS.PRODUCTION;
+  const registrar = "public.register_retailer_offer_sync_control_plan(jsonb)";
+  const approver = "public.prepare_sequential_retailer_offer_sync_parent_approval(jsonb)";
+  const registry = "public.retailer_offer_sync_parent_profiles()";
+  const runSql = statement => ok(psqlText(container, database, statement), "isolated PPLabs SQL");
+  const query = statement => ok(psql(container, database, statement), "independent PPLabs readback").stdout.trim();
+  const definitions = () => query(`select jsonb_agg(jsonb_build_array(p.oid,md5(p.prosrc),p.proowner,p.proacl::text) order by p.oid) from pg_proc p where p.oid in ('${registrar}'::regprocedure,'${registry}'::regprocedure,'${approver}'::regprocedure)`);
+  const profiles = () => query(`select jsonb_agg(to_jsonb(p) order by p.retailer_id) from ${registry} p where p.retailer_id<>17`);
+  const business = () => query("select md5((select jsonb_agg(to_jsonb(p) order by id) from products p)::text || (select jsonb_agg(to_jsonb(v) order by id) from product_variants v)::text || (select jsonb_agg(to_jsonb(m) order by id) from retailer_products m)::text || (select jsonb_agg(to_jsonb(o) order by id) from offers o)::text || (select jsonb_agg(to_jsonb(r) order by id) from retailers r)::text || (select count(*) from price_history)::text)");
+  const control = () => query("select jsonb_build_array((select count(*) from retailer_catalogue_parent_plans),(select count(*) from retailer_catalogue_child_plans))::text");
+
+  ok(exec(container, ["createdb", "-U", "postgres", database]), "create isolated PPLabs fixture");
+  runSql(fixtureSql(false, [[17, manifest], [3, { rows: wheys }]]));
+  const parentSource = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261116211000_register_shared_parent_approval_profiles.sql"), "utf8")
+    .replaceAll("\r\n", "\n").match(/CREATE OR REPLACE FUNCTION public\.prepare_sequential_retailer_offer_sync_parent_approval[\s\S]*?\$function\$\n;/)[0];
+  const productionIdentity = JSON.stringify({ target_environment: "PRODUCTION", project_ref: production.projectRef, database_identity: production.databaseIdentity });
+  const stagingIdentity = JSON.stringify({ target_environment: "STAGING", project_ref: TARGETS.STAGING.projectRef, database_identity: TARGETS.STAGING.databaseIdentity });
+  const identitySql = target => `create or replace function public.retailer_catalogue_actual_database_target() returns jsonb language sql as $$select ${quote(target)}::jsonb$$;`;
+  runSql(`
+    insert into retailers values (17,'Precision Performance Labs','precision-performance-labs','https://www.precisionperformancelabs.co.uk'),
+      (3,'Whey Okay','whey-okay','https://wheyokay.com');
+    update offers set shipping_cost=2.49,total_price=price+2.49 where retailer_id=17;
+    create table public.price_history(id bigint);
+    ${identitySql(productionIdentity)}
+    ${original.join("\n")}
+    ${parentSource}
+    revoke all on function ${registrar}, ${registry}, ${approver} from public,anon,authenticated,service_role;
+    grant execute on function ${registrar} to retailer_catalogue_production_validator;
+    grant execute on function ${approver} to retailer_catalogue_production_approver;
+  `);
+  const originalDefinitions = definitions(), originalProfiles = profiles(), beforeBusiness = business(), beforeControl = control();
+  runSql(identitySql(stagingIdentity));
+  fails(psqlFile(container, database, migrationFile), "staging migration exclusion at the SQL boundary", /PPLABS_REGISTRATION_TARGET_MISMATCH/);
+  assert.equal(definitions(), originalDefinitions);
+  runSql(identitySql(productionIdentity));
+  const inner = unwrapTransaction(migrationSql, migration);
+  runSql(`begin; ${inner}
+    do $$begin if (select count(*) from ${registry} where retailer_id=17)<>1 then raise exception 'missing scope'; end if; end$$;
+    rollback;`);
+  assert.equal(definitions(), originalDefinitions, "guarded rehearsal rolled back every definition");
+  ok(psqlFile(container, database, migrationFile), "apply exact migration to disposable production fixture");
+  assert.equal(profiles(), originalProfiles);
+  assert.equal(query(`select required_manifest_sha256 from ${registry} where retailer_id=17`), manifestSha);
+  assert.equal(control(), beforeControl, "profile installation creates zero parent or child plans");
+  assert.equal(business(), beforeBusiness, "profile installation changes zero business data");
+  const preparedDefinitions = definitions();
+  for (const role of ["anon", "authenticated", "service_role", "retailer_catalogue_production_approver", "retailer_catalogue_production_executor", "retailer_catalogue_staging_validator"]) {
+    assert.equal(query(`select has_function_privilege('${role}','${registrar}','execute')`), "f");
+  }
+
+  function seal(value) {
+    const { parent_plan_id, target_environment, target_project_ref, target_database_identity, retailer_id,
+      source_country, source_snapshot_fingerprint, source_captured_at, approved_manifest_sha256,
+      code_commit, expires_at, workflow } = value;
+    value.manifest_fingerprint = sha({ approved_manifest_sha256, environment: target_environment, rows: value.manifest });
+    value.parent_plan_fingerprint = sha({
+      schema_version: 1, kind: "retailer-existing-offer-sync-parent", parent_plan_id, target_environment,
+      target_project_ref, target_database_identity, retailer_id, source_country, source_snapshot_fingerprint,
+      source_captured_at, manifest_fingerprint: value.manifest_fingerprint, approved_manifest_sha256,
+      child_plan_ids: value.children.map(child => child.child_plan_id),
+      child_fingerprints: value.children.map(child => child.artifact.artifact_fingerprint), code_commit, expires_at, workflow,
+    });
+    value.request_fingerprint = null;
+    value.request_fingerprint = sha(value);
+    return value;
+  }
+  function plan(scope, whey = false) {
+    const target = request("PRODUCTION");
+    const retailerId = whey ? "3" : "17";
+    const slug = whey ? "whey-okay" : "precision-performance-labs";
+    const approvedSha = whey ? "52565db2747d905fa2db68162ebd56b1b4e5b8a3d007bb10c144f2213e216905" : manifestSha;
+    Object.assign(target, { retailer_id: retailerId, retailer_slug: slug, source_platform: whey ? "EKM_GOOGLE_PRODUCT_FEED" : "SHOPIFY",
+      source_domain: whey ? "wheyokay.com" : "precisionperformancelabs.co.uk", approved_manifest_sha256: approvedSha.toUpperCase(),
+      manifest: structuredClone(whey ? wheys : rows), parent_plan_id: crypto.randomUUID(), expires_at: new Date(Date.now()+44*60_000).toISOString() });
+    const template = target.children[0].artifact;
+    target.children = [];
+    for (let i = 0; i < scope.length; i += 20) {
+      const childRows = scope.slice(i,i+20).map(row => ({
+        retailer_product_id: row.mapping_id, offer_id: row.offer_id, external_product_id: row.external_product_id, external_variant_id: row.external_variant_id,
+        action: "VERIFY_NO_CHANGE",
+        atomic_plan: { product: { action:"existing" }, product_variant: { action:"existing" }, retailer:{ action:"existing", id:retailerId },
+          retailer_product: { action:"noop", id:row.mapping_id }, approval:{ approved:false },
+          offer: { action:"verify_no_change", id:row.offer_id, values: { price:"10", shipping_cost:"2.49", total_price:"12.49", in_stock:true, url:"https://prf.hn/frozen" } } },
+      }));
+      const artifact = { ...template, retailer_id: retailerId, retailer_slug: slug, rows: childRows };
+      artifact.artifact_fingerprint = sha(artifact);
+      target.children.push({ child_plan_id: crypto.randomUUID(), artifact });
+    }
+    return seal(target);
+  }
+  function invoke(value) {
+    return psqlTextAs(container, database, `set role ${production.role}; select public.register_retailer_offer_sync_control_plan(${quote(JSON.stringify(value))}::jsonb)::text;`, production.login);
+  }
+  const split = key => rows.filter(row => manifest.scope_segments[key].includes(row.offer_id));
+  const a = split("A"), b = split("B");
+  assert.deepEqual([a.length,b.length],[671,668]);
+  function reject(label, edit, code) {
+    const value = plan(a.slice(0,2));
+    edit(value);
+    fails(invoke(seal(value)), label, code);
+    assert.equal(control(), beforeControl);
+  }
+  reject("wrong retailer", v => { v.retailer_id = "15"; }, /RSBI_ENVIRONMENT_BLOCKED/);
+  reject("wrong manifest digest", v => { v.approved_manifest_sha256 = "0".repeat(64); }, /RSBI_ENVIRONMENT_BLOCKED/);
+  reject("changed manifest rows despite valid digest field", v => { v.manifest[0].offer_id = "5061"; }, /RSBI_SOURCE_HASH_MISMATCH/);
+  reject("unexpected child row", v => { v.children[0].artifact.rows[0].offer_id = "6120"; }, /RSBI_EXPECTED_STATE_MISMATCH/);
+  reject("mixed segments", v => { v.children[0].artifact.rows = plan([a[0],b[0]]).children[0].artifact.rows; }, /parent cannot mix/);
+  reject("duplicate child rows", v => { v.children[0].artifact.rows = plan([a[0],a[0]]).children[0].artifact.rows; }, /RSBI_DUPLICATE_IDENTITY/);
+  reject("wrong shipping", v => { v.children[0].artifact.rows[0].atomic_plan.offer.values.shipping_cost = "3.49"; }, /RSBI_GUARDRAIL_EXCEEDED/);
+  reject("changed outbound URL", v => { v.children[0].artifact.rows[0].atomic_plan.offer.values.url = "https://wrong.invalid"; }, /RSBI_GUARDRAIL_EXCEEDED/);
+  reject("too many children", v => { v.children = Array(51).fill(v.children[0]); }, /RSBI_GUARDRAIL_EXCEEDED/);
+  reject("oversized child", v => { v.children[0].artifact.rows = Array(21).fill(v.children[0].artifact.rows[0]); }, /RSBI_GUARDRAIL_EXCEEDED/);
+  const first = plan(a);
+  const firstReceipt = resultJson(ok(invoke(first), "exact PPLabs segment A"));
+  assert.deepEqual([firstReceipt.mapping_count,firstReceipt.child_count,firstReceipt.business_writes],[1339,34,0]);
+  const registered = control();
+  fails(invoke(first), "exact registration replay", /RSBI_REPLAY_BLOCKED/);
+  fails(invoke(plan(a)), "duplicate active registration", /RSBI_REPLAY_BLOCKED/);
+  assert.equal(control(), registered);
+  fails(psqlFile(container, database, rollbackFile), "rollback refuses active PPLabs plans", /PPLABS_REGISTRATION_ACTIVE_PARENT/);
+  runSql("update retailer_catalogue_parent_plans set status='APPLIED' where retailer_id=17;");
+  const secondReceipt = resultJson(ok(invoke(plan(b)), "exact PPLabs segment B"));
+  assert.deepEqual([secondReceipt.child_count,secondReceipt.business_writes],[34,0]);
+  assert.equal(query("select jsonb_agg(plan_rows order by parent_plan_id) from (select parent_plan_id,count(*) plan_rows from retailer_catalogue_child_plans where retailer_id=17 group by parent_plan_id) as exact"), "[34, 34]");
+  const whey = resultJson(ok(invoke(plan(wheys,true)), "existing Whey Okay registration"));
+  assert.deepEqual([whey.mapping_count,whey.business_writes],[586,0]);
+  assert.equal(business(), beforeBusiness);
+  assert.equal(definitions(), preparedDefinitions);
+  runSql("update retailer_catalogue_parent_plans set status='APPLIED' where retailer_id=17;");
+  const beforeRestore = control();
+  ok(psqlFile(container, database, rollbackFile), "restore exact registrar and closed registry");
+  assert.equal(definitions(), originalDefinitions);
+  assert.equal(control(), beforeRestore, "only the isolated routine definitions were restored");
+  assert.equal(business(), beforeBusiness);
+  console.log("PPLABS_REGISTRATION_POSTGRES_CASE PASS segments=671+668 children=34+34 negative_checks=10 replay=true rollback=true staging_rejected=true business_writes=0");
+}
+
 test("Gladiator registration binds disposable STAGING 12 and PRODUCTION 15 and rejects cross-environment identities", { skip: !dockerAvailable() && "Docker daemon unavailable" }, () => {
   const container = `supplementscout-gladiator-binding-${crypto.randomBytes(5).toString("hex")}`;
   let primaryError;
@@ -282,6 +436,7 @@ test("Gladiator registration binds disposable STAGING 12 and PRODUCTION 15 and r
     ok(psqlFile(container, database, ROLLBACK), "rollback exact environment-safe registration");
     assert.equal(ok(psql(container, database, "select to_regprocedure('public.register_gladiator_nutrition_offer_sync_control_plan(jsonb)') is null"), "rollback readback").stdout.trim(), "t");
     hollandBarrettRegistrationScenario(container);
+    pplabsRegistrationScenario(container);
   } catch (error) { primaryError = error; throw error; } finally {
     const cleanup = run("docker", ["rm", "-f", container], { timeout: 30000 });
     if (!primaryError && cleanup.status !== 0) assert.fail(output(cleanup));

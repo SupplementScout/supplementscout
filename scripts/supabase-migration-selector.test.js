@@ -106,7 +106,11 @@ const CATALOG_HEALTH_COUNTS_PENDING = Object.freeze({filename:"20261120150000_ad
 const CURRENT_PRODUCTION_LEDGER_COUNT = 278;
 const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "279f3ec02c79b3ae00e1540d2274da5af8dbfaf44fc40f5542c3654e6b6bfbeb";
 const REVIEWED_V4_PHYSICAL_COUNT_MIGRATION = "20261210175500_reviewed_v4_product_physical_count";
-const PRODUCTION_PENDING = Object.freeze([]);
+const PPLABS_DISABLED_REGISTRATION = "20261211120000_register_pplabs_existing_offer_scope";
+const PRODUCTION_PENDING = Object.freeze([{
+  filename: "20261211120000_register_pplabs_existing_offer_scope.sql",
+  sha256: "8566525a8f848dfa27da661561a470348725381c4b83eed46bd5bac9fcd4d219",
+}]);
 const SHARED_RELEASE_RECEIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/retailer-automation/evidence/SHARED-IMPORT-CONTRACTS-PRODUCTION-273-CLOSEOUT-2026-11-27.json"), "utf8"));
 const SHARED_RELEASE_PENDING = SHARED_RELEASE_RECEIPT.consumed_pending.ordered_filenames.map((filename, index) => ({ filename, sha256: SHARED_RELEASE_RECEIPT.consumed_pending.ordered_sha256[index] }));
 function sharedReleaseInput(sourceDir = SOURCE) { const c = CONTRACTS.PRODUCTION; return { environment: "PRODUCTION", projectRef: c.projectRef, sourceDir, databaseTarget: { target_environment: "PRODUCTION", project_ref: c.projectRef, database_identity: c.databaseIdentity }, remoteLedger: migrationBinding("PRODUCTION").versions.map(id => ({ version: id.slice(0, 14), name: id.slice(15) })) }; }
@@ -1912,6 +1916,7 @@ test("shared production binding includes hard-price and refresh-binding migratio
     CURRENT_PRODUCTION_LEDGER_FINGERPRINT);
   const productionPrerequisiteIdentifiers = [
     ...migrationBinding("PRODUCTION").versions.filter(identifier =>
+      identifier !== PPLABS_DISABLED_REGISTRATION &&
       identifier !== REVIEWED_V4_PHYSICAL_COUNT_MIGRATION &&
       identifier !== "20261210055351_narrow_automation_review_queue_page" &&
       identifier !== "20261208090000_allow_holland_barrett_partial_source_refresh" &&
@@ -1939,6 +1944,7 @@ test("shared production binding includes hard-price and refresh-binding migratio
     "3b833f177f113e8e7e8554806d26a563ac520129beb0567c1210dc00938d1912",
   );
   const productionPostIdentifiers = migrationBinding("PRODUCTION").versions.filter(identifier =>
+    identifier !== PPLABS_DISABLED_REGISTRATION &&
     identifier !== REVIEWED_V4_PHYSICAL_COUNT_MIGRATION &&
     identifier !== "20261210055351_narrow_automation_review_queue_page" &&
       identifier !== "20261208090000_allow_holland_barrett_partial_source_refresh" &&
@@ -2158,7 +2164,7 @@ test("reviewed V4 physical count closeout keeps only the applied production line
   assert.equal(sha256File(path.join(SOURCE, filename)), sha256);
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === REVIEWED_V4_PHYSICAL_COUNT_MIGRATION).length, 1);
   assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, CURRENT_PRODUCTION_LEDGER_FINGERPRINT);
-  assert.deepEqual(validateSelection(sharedReleaseInput()).pending_files, []);
+  assert.deepEqual(validateSelection(sharedReleaseInput()).pending_files, PRODUCTION_PENDING.map(row => row.filename));
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
   assert.ok(!migrationBinding("STAGING").versions.includes(REVIEWED_V4_PHYSICAL_COUNT_MIGRATION));
 });

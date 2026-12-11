@@ -1,0 +1,29 @@
+{
+  "kind": "pplabs-exact-registration-one-file-selector-v1",
+  "status": "PREPARED_ONLY",
+  "project_ref": "aftboxmrdgyhizicfsfu",
+  "pre_ledger_count": 278,
+  "post_ledger_count": 279,
+  "pre_ledger_fingerprint": "279f3ec02c79b3ae00e1540d2274da5af8dbfaf44fc40f5542c3654e6b6bfbeb",
+  "post_ledger_fingerprint": "5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149",
+  "pending_count": 1,
+  "pending_files": [
+    "20261211120000_register_pplabs_existing_offer_scope.sql"
+  ],
+  "pending_sha256s": {
+    "20261211120000_register_pplabs_existing_offer_scope.sql": "8566525a8f848dfa27da661561a470348725381c4b83eed46bd5bac9fcd4d219"
+  },
+  "confirmation_label": "1443d250d711b61c",
+  "selected_inventory_fingerprint": "0729cd19898d44afe0b4e92ba80ad5625dbb70b3b7a485eeb03aa1aa6b4b3a51",
+  "staging": {
+    "observed_ledger_count": 121,
+    "selector_baseline_count": 120,
+    "applied_staging_only_overlay": "20261209120000_project_reviewed_v3_existing_physical_size",
+    "independent_pplabs_exclusion": true,
+    "staging_pending_files_unchanged": [
+      "20261104120000_allow_automation_review_hard_price_anomaly.sql",
+      "20261105100000_refresh_pending_review_execution_binding.sql",
+      "20261119150000_read_automation_review_queue_page.sql"
+    ]
+  }
+}

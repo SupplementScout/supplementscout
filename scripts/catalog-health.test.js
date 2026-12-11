@@ -990,8 +990,12 @@ test("automation watchdog covers all retailers on a read-only six-hour schedule"
     path.join(process.cwd(), ".github/workflows/automation-reliability-watchdog.yml"),
     "utf8"
   );
-  assert.equal(config.retailers.length, 14);
+  assert.equal(config.retailers.length, 15);
   assert.equal(activeRetailerProfiles(config).length, 14);
+  assert.equal(config.retailers.find(profile => profile.id === 17).enabled, false);
+  assert.equal(config.retailers.find(profile => profile.id === 17).workflow, null);
+  assert.equal(config.monitored_backlog.retailers["17"], undefined);
+  assert.ok(!activeRetailerProfiles(config).some(profile => profile.id === 17));
   assert.equal(config.schema_version, 3);
   assert.equal(config.maximum_success_age_hours, 48);
   assert.deepEqual(config.platform_checks, [{

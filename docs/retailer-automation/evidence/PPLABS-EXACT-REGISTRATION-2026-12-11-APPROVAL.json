@@ -1,0 +1,86 @@
+{
+  "kind": "pplabs-exact-disabled-registration-release-approval-v1",
+  "status": "PREPARED_AWAITING_EXACT_OWNER_RELEASE_APPROVAL",
+  "review_scope_sha256": "b6be3631510e68f14fb806199070672a2bc5440e50031d8aff160325a080a905",
+  "previously_approved_disabled_scope_sha256": "cc7c887a05fa4117d66b9cc978eff8119876351af9bac5205cf20d5419ba4e26",
+  "required_base": "b4b4d2b107fe59e81c477417f305745b8c78910c",
+  "target": "aftboxmrdgyhizicfsfu",
+  "retailer_id": 17,
+  "profile_config_sha256": "1966a39404a20839228cc44c7a6adcdea0a79bb2bedf75ece6fab1a6c90def27",
+  "manifest_sha256": "3e211108bcd318e349e06e8edd5ceabc4de916c495c30c8380bbe7453a378376",
+  "manifest_rows_sha256": "38de588fabca0d9db6539b26e73c98b1e5a7ddac0997d87c20b2eeb0c45b83de",
+  "scope": {
+    "rows": 1339,
+    "a": 671,
+    "b": 668,
+    "excluded_offer_ids": [
+      4881,
+      5061,
+      5062,
+      6120,
+      6121,
+      6122
+    ],
+    "overlap": 0,
+    "parent_max_children": 50,
+    "maximum_rows_per_child": 20
+  },
+  "forward": {
+    "path": "supabase/migrations/20261211120000_register_pplabs_existing_offer_scope.sql",
+    "sha256": "8566525a8f848dfa27da661561a470348725381c4b83eed46bd5bac9fcd4d219"
+  },
+  "rollback": {
+    "path": "supabase/rollbacks/20261211120000_register_pplabs_existing_offer_scope_rollback.sql",
+    "sha256": "ff9c834f38e4ba1de6e0c16048dc0b4e2f345814dbc32d57376d47e75901223a",
+    "requires_separate_recovery_approval": true
+  },
+  "selected_migration": {
+    "path": "docs/retailer-automation/evidence/PPLABS-EXACT-REGISTRATION-2026-12-11-SELECTOR.json",
+    "sha256": "7f7f9b328d68014f6fd30827030671914485d6e852f047e50a27eb08463d5e17"
+  },
+  "expected_postapply": {
+    "path": "docs/retailer-automation/evidence/PPLABS-EXACT-REGISTRATION-2026-12-11-CLOSEOUT.json",
+    "sha256": "8f845f488b3844549a362ec72c3f7159eb4e3d2d5cae9450c62b965e53f6a161",
+    "patch_sha256": "b22ff44d465ec8219d0137e3c68801d65cb448a4d024b9d3f4a1667be13aff15"
+  },
+  "production_definition_readback": {
+    "registrar": {
+      "before_sha256": "e40a2a284f2dbebe6b269b7c2b3955d92beaefb4cd0b0684e01a43ba1fdef339",
+      "after_sha256": "64981f5c506f612ce83477a976056e93827971305b244a65ea5b80518783b33a",
+      "owner": "postgres",
+      "acl": "{postgres=X/postgres,retailer_catalogue_production_validator=X/postgres}"
+    },
+    "profiles": {
+      "before_sha256": "1c6289d77e44be1d36962988c75fa60dc651c68a8d14c54b3016644c59edbf29",
+      "after_sha256": "00e61f254580ed16fd69963d3efba95be1c0ef05af7d24b3eba20cd6ed5bd9a7",
+      "owner": "postgres",
+      "acl": "{postgres=X/postgres}"
+    },
+    "parent_approver": {
+      "sha256": "ccd4e3b62e30ecb7b50ce067da3cece0ec104a603c9140afdfd337cd25bb0b70",
+      "owner": "postgres",
+      "acl": "{postgres=X/postgres,retailer_catalogue_production_approver=X/postgres}"
+    }
+  },
+  "required_business_delta": {
+    "retailers": 0,
+    "products": 0,
+    "variants": 0,
+    "mappings": 0,
+    "offers": 0,
+    "price_history": 0,
+    "refresh_approvals": 0,
+    "parent_plans": 0,
+    "child_plans": 0,
+    "producer_registrations": 0,
+    "schedules": 0,
+    "disabled_allowlist_entries": 1
+  },
+  "upcoming_qualification_packages": {
+    "shadow_proposal_sha256": "2309225758bf13a29c56a7d972c045fc2af61d0a14014aee6de18dec78f50f61",
+    "capped_canary_proposal_sha256": "400965cf50b161387d5221f81784d842b09dca434298afdcae168a07d752f127",
+    "pending_freshness_review_sha256": "a63e2b8c2743a6641f9c67a240459089a6fe760aa898d39944ffccc76efe1788",
+    "pending_child_partition_sha256": "c9817dbe9e86d261b7a021c7333c0fbb1c687d991f0e359c18afe3293f29ba14",
+    "freshness_expires_at": "2026-12-11T21:13:35.991Z"
+  }
+}

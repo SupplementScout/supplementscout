@@ -117,9 +117,9 @@ function loadConfig(file = CONFIG_PATH) {
       `Watchdog platform liveness codes are invalid for ${check.id}`,
     );
   }
-  invariant(config.retailers.length === EXPECTED_RETAILER_COUNT, `Watchdog must cover ${EXPECTED_RETAILER_COUNT} retailers`);
+  const configuredIds = new Set(config.retailers.map(profile => String(profile.id)));
   invariant(
-    new Set(config.retailers.map((row) => String(row.id))).size === EXPECTED_RETAILER_COUNT,
+    configuredIds.size === config.retailers.length,
     "Watchdog retailer IDs must be unique",
   );
   const baseline = config.monitored_backlog;
@@ -129,7 +129,8 @@ function loadConfig(file = CONFIG_PATH) {
     "Watchdog monitored backlog snapshot hash is invalid",
   );
   invariant(
-    Object.keys(baseline.retailers || {}).length === EXPECTED_RETAILER_COUNT,
+    Object.keys(baseline.retailers || {}).length === EXPECTED_RETAILER_COUNT
+      && Object.keys(baseline.retailers).every(id => configuredIds.has(id)),
     `Watchdog monitored backlog must cover ${EXPECTED_RETAILER_COUNT} retailers`,
   );
   invariant(
@@ -186,6 +187,8 @@ function loadConfig(file = CONFIG_PATH) {
       );
     }
     const rule = baseline.retailers[String(profile.id)];
+    // A disabled profile has no observations or approved backlog baseline yet.
+    if (!rule && profile.enabled === false) continue;
     invariant(
       Number.isInteger(rule?.maximum_offers_older_than_48h) &&
         rule.maximum_offers_older_than_48h >= 0,

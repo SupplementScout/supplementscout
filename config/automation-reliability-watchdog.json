@@ -223,6 +223,19 @@
       }
     },
     {
+      "id": 17,
+      "name": "Precision Performance Labs",
+      "enabled": false,
+      "artifact_name_prefix": "pplabs-review-only-refresh-",
+      "workflow": null,
+      "stages": {
+        "capture": [],
+        "apply": [],
+        "db_postflight": [],
+        "idempotency": []
+      }
+    },
+    {
       "id": 15,
       "name": "Gladiator Nutrition",
       "artifact_name_prefix": "gladiator-nutrition-offer-refresh-",
