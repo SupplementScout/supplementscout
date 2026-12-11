@@ -59,6 +59,7 @@ const staticEditorialPaths = [
   "/guides/protein-flavour-price-differences",
   "/guides/creatine-gummies-vs-powder-cost",
   "/guides/uk-creatine-monohydrate-powder-price-study",
+  "/guides/protein-powder-price-vs-value-study",
 ];
 
 const pageFiles = new Map(
@@ -100,7 +101,10 @@ test("the public lifecycle registry is complete, routable and separate from owne
   const powderStudyPath = "/guides/uk-creatine-monohydrate-powder-price-study";
   const powderStudyStatus = lifecycle.getLifecycleStatus(powderStudyPath);
   assert.ok(["launch_approved", "live_verified"].includes(powderStudyStatus));
-  assert.equal(liveVerifiedPaths.length, (researchStatus === "live_verified" ? 33 : 32) + Number(gummyLive) + Number(powderStudyStatus === "live_verified"));
+  const proteinStudyPath = "/guides/protein-powder-price-vs-value-study";
+  const proteinStudyStatus = lifecycle.getLifecycleStatus(proteinStudyPath);
+  assert.ok(["launch_approved", "live_verified"].includes(proteinStudyStatus));
+  assert.equal(liveVerifiedPaths.length, (researchStatus === "live_verified" ? 33 : 32) + Number(gummyLive) + Number(powderStudyStatus === "live_verified") + Number(proteinStudyStatus === "live_verified"));
   assert.deepEqual(plannedPaths, [
     "/testosterone-boosters",
     "/fat-burners",
@@ -108,8 +112,8 @@ test("the public lifecycle registry is complete, routable and separate from owne
     "/nootropics",
     "/carbohydrates",
   ]);
-  assert.deepEqual(launchApprovedPaths, [...(researchStatus === "launch_approved" ? [researchPath] : []), ...(!gummyLive ? [gummyPath] : []), ...(powderStudyStatus === "launch_approved" ? [powderStudyPath] : [])]);
-  assert.equal(publicPaths.length, 40);
+  assert.deepEqual(launchApprovedPaths, [...(researchStatus === "launch_approved" ? [researchPath] : []), ...(!gummyLive ? [gummyPath] : []), ...(powderStudyStatus === "launch_approved" ? [powderStudyPath] : []), ...(proteinStudyStatus === "launch_approved" ? [proteinStudyPath] : [])]);
+  assert.equal(publicPaths.length, 41);
   for (const route of publicPaths) {
     assert.equal(fs.existsSync(pageFiles.get(route)), true, route);
     assert.equal(

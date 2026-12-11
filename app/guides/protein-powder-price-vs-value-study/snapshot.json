@@ -1,0 +1,102 @@
+{
+  "at": "2026-12-11 17:03:15.475915+00",
+  "first": "2026-12-10T21:13:35.991+00:00",
+  "last": "2026-12-11T01:38:01.013+00:00",
+  "count": 24,
+  "screened": 72,
+  "excluded": {
+    "DIRECT_CHECK_OLDER_THAN_24H": 10,
+    "FRESH_MARKETPLACE_ONLY": 10,
+    "MISSING_DECLARED_SERVINGS": 28
+  },
+  "families": 7,
+  "brands": 6,
+  "types": 6,
+  "sizes": 9,
+  "retailerGroups": 3,
+  "paidDelivery": 17,
+  "itemOnlyMedian": 1.3750473792505957,
+  "min": 0.8147546897546898,
+  "max": 2.2274844720496896,
+  "median": 1.390497590808006,
+  "familyMedian": 1.3547348484848485,
+  "representativeMedian": 1.1719696969696969,
+  "manufacturerCount": 18,
+  "manufacturerMedian": 1.4646464646464648,
+  "largerReduction": 23.77432865237744,
+  "highestToLowestPercent": 63.4226545693956,
+  "rows": [
+    {
+      "id": 4632,
+      "href": "/product/myprotein-impact-whey-isolate-powder?variant=4632",
+      "flavour": "Snickers Original",
+      "packGrams": 500,
+      "servings": 14,
+      "protein": 23,
+      "itemPence": 2520,
+      "deliveryPence": 349,
+      "deliveredPence": 2869,
+      "per25": 2.2274844720496896
+    },
+    {
+      "id": 3473,
+      "href": "/product/nxt-nutrition-beef-protein-isolate-540g?variant=3473",
+      "flavour": "Pear Drops",
+      "packGrams": 540,
+      "servings": 18,
+      "protein": 27,
+      "itemPence": 2735,
+      "deliveryPence": 249,
+      "deliveredPence": 2984,
+      "per25": 1.5349794238683128
+    },
+    {
+      "id": 4744,
+      "href": "/product/applied-nutrition-essential-protein-1-6kg?variant=4744",
+      "flavour": "Strawberry Milkshake",
+      "packGrams": 1600,
+      "servings": 50,
+      "protein": 22.2,
+      "itemPence": 3499,
+      "deliveryPence": 249,
+      "deliveredPence": 3748,
+      "per25": 0.8441441441441442
+    },
+    {
+      "id": 1484,
+      "href": "/product/per4m-plant-protein-2kg?variant=1484",
+      "flavour": "Raspberry White Chocolate",
+      "packGrams": 2000,
+      "servings": 66,
+      "protein": 21,
+      "itemPence": 4268,
+      "deliveryPence": 249,
+      "deliveredPence": 4517,
+      "per25": 0.8147546897546898
+    },
+    {
+      "id": 1316,
+      "href": "/product/cnp-premium-whey-900g?variant=1316",
+      "flavour": "Banana",
+      "packGrams": 900,
+      "servings": 30,
+      "protein": 20,
+      "itemPence": 3441,
+      "deliveryPence": 249,
+      "deliveredPence": 3690,
+      "per25": 1.5375
+    },
+    {
+      "id": 1309,
+      "href": "/product/cnp-premium-whey-2kg?variant=1309",
+      "flavour": "Banana",
+      "packGrams": 2000,
+      "servings": 66,
+      "protein": 20,
+      "itemPence": 5939,
+      "deliveryPence": 249,
+      "deliveredPence": 6188,
+      "per25": 1.1719696969696969
+    }
+  ]
+}
