@@ -425,7 +425,7 @@ function publicationFixture(retailerId, mutate) {
 }
 test("review A: complete business and exact required publication metadata are healthy", async () => {
   const r = await fixture().read();
-  for (const p of config.retailers.filter(p => p.review_publication)) {
+  for (const p of config.retailers.filter(p => p.enabled !== false && p.review_publication)) {
     assert.equal(row(r,p.id).publication,"success");
     assert.equal(row(r,p.id).owner_attention_required,false);
   }

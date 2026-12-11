@@ -502,3 +502,17 @@ test('a scheduled partition is independently reconciled before the second parent
  assert.deepEqual(await caseRun(false),['validate A','commit A','postflight A','validate B','commit B','postflight B']);
  assert.deepEqual(await caseRun(true),['validate A','commit A','postflight A']);
 });
+
+test('PPLabs shipping drift and aggregate stock observations become read-only review cards',()=>{
+ const {PROFILES}=require('./lib/automation-review-publication-profiles');
+ const publication=PROFILES['precision-performance-labs'];
+ assert.equal(publication.manualReviewOnly,true);
+ assert.deepEqual(publication.automaticPublicationEvents,['schedule']);
+ for(const reason of ['SHIPPING_POLICY_DRIFT','MASS_OOS']){
+  const card=publication.reviewCard({price:'70.00',shipping_cost:'2.49',total_price:'72.49',in_stock:true},{
+   action:'READ_ONLY_REVIEW',evidence_reason:reason,
+  });
+  assert.equal(card.operationType,'MANUAL_REVIEW');
+  assert.deepEqual(card.proposedState,{catalogue_action:'KEEP_UNCHANGED',review_only:true,automatic_action:false});
+ }
+});
