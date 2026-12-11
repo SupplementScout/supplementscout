@@ -38,6 +38,7 @@ export type AppliedPreWorkoutFacts = {
   productVariantId: string;
   facts: AppliedPreWorkoutFact[];
   caffeineFreeConfirmed: boolean;
+  verifiedServingCount?: number;
 };
 
 export function hasCompleteAppliedPreWorkoutFacts(facts: AppliedPreWorkoutFacts) {
@@ -239,12 +240,14 @@ function uniqueSources(candidates: ReviewedNutritionCandidate[]) {
   return [...new Set(candidates.map(sourceKind))];
 }
 
+function hasDurableSource(candidate: ReviewedNutritionCandidate) {
+  return candidate.source_url?.startsWith("https://") &&
+    /^[0-9a-f]{64}$/.test(candidate.source_file_sha256 || "") &&
+    candidate.source_archive_uri?.startsWith("supabase-storage://nutrition-sources/");
+}
+
 function componentSourceContext(candidate: ReviewedNutritionCandidate) {
-  if (
-    !candidate.source_url?.startsWith("https://") ||
-    !/^[0-9a-f]{64}$/.test(candidate.source_file_sha256 || "") ||
-    !candidate.source_archive_uri?.startsWith("supabase-storage://nutrition-sources/")
-  ) return null;
+  if (!hasDurableSource(candidate)) return null;
   return canonical({
     source_url: candidate.source_url,
     source_file_sha256: candidate.source_file_sha256,
@@ -299,6 +302,21 @@ export function resolveAppliedPreWorkoutFacts(
     );
     return matches.length ? [{ ...definition, value, matches }] : [];
   });
+  const count = finitePositive(override.serving_count_verified);
+  const basis = appliedServings.length === 1 ? appliedServings[0] : null;
+  const countCandidates = matchingCandidates(candidates, exactProductId, exactVariantId, "serving_count_verified");
+  const verifiedServingCount = count !== null && Number.isInteger(count) && basis &&
+    countCandidates.length > 0 && countCandidates.every((candidate) =>
+      candidate.proposed_unit === "count" && candidate.information_state === null &&
+      finitePositive(candidate.proposed_value) === count &&
+      finitePositive(candidate.approved_value) === count &&
+      hasDurableSource(candidate) &&
+      basis.matches.some((size) =>
+        size.source_url === candidate.source_url &&
+        size.source_file_sha256 === candidate.source_file_sha256 &&
+        size.source_archive_uri === candidate.source_archive_uri
+      )
+    ) ? count : null;
 
   const structuredMatches = new Map<AppliedPreWorkoutFactKey, ReviewedNutritionCandidate[]>();
   for (const [candidateField, targetField] of Object.entries(STRUCTURED_FIELDS)) {
@@ -446,6 +464,7 @@ export function resolveAppliedPreWorkoutFacts(
     productId: exactProductId,
     productVariantId: exactVariantId,
     facts,
+    ...(verifiedServingCount !== null ? { verifiedServingCount } : {}),
     caffeineFreeConfirmed: facts.some(
       (fact) => fact.key === "caffeine" && fact.informationState === "confirmed_absent"
     ),

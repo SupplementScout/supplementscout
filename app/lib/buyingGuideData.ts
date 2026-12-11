@@ -2,6 +2,9 @@ import "server-only";
 import { supabase } from "./supabase";
 import { resolveCategoryComparisonVariants } from "./categoryComparisonVariants";
 import type { RawCategoryComparisonProduct } from "./categoryComparison";
+import { PRE_WORKOUT_BUDGET_TARGETS } from "./budgetPurchaseGuides";
+import { selectGuideExample } from "./buyingGuides";
+import { loadAppliedPreWorkoutFacts } from "./reviewedPreWorkoutFacts.server";
 
 // Existing catalogue projection and resolver, bounded to the reviewed examples.
 // The full whey/two-product loaders read whole categories/catalogues and compact
@@ -31,5 +34,22 @@ export async function getBuyingGuideProducts(slugs: readonly string[]) {
     return { rows, error: false };
   } catch {
     return { rows: [], error: true };
+  }
+}
+
+export async function getPreWorkoutBudgetGuideData() {
+  const result = await getBuyingGuideProducts(PRE_WORKOUT_BUDGET_TARGETS.map((target) => target.slug));
+  if (result.error) return { ...result, appliedFacts: {} };
+  const variants = PRE_WORKOUT_BUDGET_TARGETS.flatMap((target) => {
+    const example = selectGuideExample(result.rows, target);
+    return example?.variant.nutrition_override?.serving_count_verified != null ? [{
+      id: target.variantId, product_id: target.id, nutrition_override: example.variant.nutrition_override,
+    }] : [];
+  });
+  try {
+    const facts = await loadAppliedPreWorkoutFacts(variants, { failOnError: true });
+    return { ...result, appliedFacts: Object.fromEntries(facts) };
+  } catch {
+    return { rows: [], error: true, appliedFacts: {} };
   }
 }

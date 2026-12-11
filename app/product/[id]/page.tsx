@@ -426,7 +426,10 @@ export default async function ProductPage({
     (!saleablePack || !/^servings?$/.test(saleablePack.unit) ||
       Number(effectiveMetrics.serving_count_verified) === saleablePack.size * saleablePack.count)
     ? effectiveMetrics.serving_count_verified : null;
-  const servingCountFromProduct = servingCount !== null && productLevelFields.includes("serving_count_verified");
+  const servingCountFromProduct = servingCount !== null && (
+    productLevelFields.includes("serving_count_verified") ||
+    (product.category === "Pre Workout" && effectiveMetrics.productLevelFields.includes("serving_count_verified"))
+  );
   const proteinCostUsesProductData = productLevelFields.includes("protein_per_serving_g") ||
     (servingCount === null
       ? productLevelFields.includes("serving_size_g") ||
