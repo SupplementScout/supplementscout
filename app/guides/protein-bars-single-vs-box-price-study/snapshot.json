@@ -1,0 +1,138 @@
+{
+  "family": "PER4M Protein Bars",
+  "observedAt": "2026-12-12T09:42:57.231Z",
+  "rows": [
+    {
+      "flavour": "Caramel Biscuit",
+      "barWeightG": 62,
+      "boxCount": 12,
+      "manufacturerUrl": "https://per4mbetter.com/products/caramel-biscuit-protein-bar",
+      "single": {
+        "variantId": "2341",
+        "path": "/product/per4m-protein-bar-62g?variant=2341",
+        "retailer": "6 Pack Supplements",
+        "itemPence": 300,
+        "deliveryPence": 499,
+        "checkedAt": "2026-12-11T19:34:05.076+00:00"
+      },
+      "box": {
+        "variantId": "1451",
+        "path": "/product/per4m-protein-bars-box-of-12-x-62g?variant=1451",
+        "retailer": "Jon's Supplements",
+        "itemPence": 2495,
+        "deliveryPence": 399,
+        "checkedAt": "2026-12-11T21:31:08.053+00:00"
+      }
+    },
+    {
+      "flavour": "Chocolate Brownie",
+      "barWeightG": 62,
+      "boxCount": 12,
+      "manufacturerUrl": "https://per4mbetter.com/products/chocolate-brownie-protein-bar",
+      "single": {
+        "variantId": "2345",
+        "path": "/product/per4m-protein-bar-62g?variant=2345",
+        "retailer": "6 Pack Supplements",
+        "itemPence": 300,
+        "deliveryPence": 499,
+        "checkedAt": "2026-12-11T19:34:05.076+00:00"
+      },
+      "box": {
+        "variantId": "1452",
+        "path": "/product/per4m-protein-bars-box-of-12-x-62g?variant=1452",
+        "retailer": "Jon's Supplements",
+        "itemPence": 2495,
+        "deliveryPence": 399,
+        "checkedAt": "2026-12-11T21:31:08.053+00:00"
+      }
+    },
+    {
+      "flavour": "Chocolate Peanut Butter",
+      "barWeightG": 62,
+      "boxCount": 12,
+      "manufacturerUrl": "https://per4mbetter.com/products/chocolate-peanut-butter-protein-bar",
+      "single": {
+        "variantId": "2346",
+        "path": "/product/per4m-protein-bar-62g?variant=2346",
+        "retailer": "6 Pack Supplements",
+        "itemPence": 300,
+        "deliveryPence": 499,
+        "checkedAt": "2026-12-11T19:34:05.076+00:00"
+      },
+      "box": {
+        "variantId": "1454",
+        "path": "/product/per4m-protein-bars-box-of-12-x-62g?variant=1454",
+        "retailer": "Jon's Supplements",
+        "itemPence": 2495,
+        "deliveryPence": 399,
+        "checkedAt": "2026-12-11T21:31:08.053+00:00"
+      }
+    },
+    {
+      "flavour": "Chocotella",
+      "barWeightG": 62,
+      "boxCount": 12,
+      "manufacturerUrl": "https://per4mbetter.com/products/chocotella-protein-bar",
+      "single": {
+        "variantId": "2343",
+        "path": "/product/per4m-protein-bar-62g?variant=2343",
+        "retailer": "6 Pack Supplements",
+        "itemPence": 300,
+        "deliveryPence": 499,
+        "checkedAt": "2026-12-11T19:34:05.076+00:00"
+      },
+      "box": {
+        "variantId": "1455",
+        "path": "/product/per4m-protein-bars-box-of-12-x-62g?variant=1455",
+        "retailer": "Jon's Supplements",
+        "itemPence": 2495,
+        "deliveryPence": 399,
+        "checkedAt": "2026-12-11T21:31:08.053+00:00"
+      }
+    },
+    {
+      "flavour": "Dubai Chocolate",
+      "barWeightG": 62,
+      "boxCount": 12,
+      "manufacturerUrl": "https://per4mbetter.com/products/dubai-chocolate-protein-bar",
+      "single": {
+        "variantId": "2340",
+        "path": "/product/per4m-protein-bar-62g?variant=2340",
+        "retailer": "6 Pack Supplements",
+        "itemPence": 300,
+        "deliveryPence": 499,
+        "checkedAt": "2026-12-11T19:34:05.076+00:00"
+      },
+      "box": {
+        "variantId": "1458",
+        "path": "/product/per4m-protein-bars-box-of-12-x-62g?variant=1458",
+        "retailer": "Jon's Supplements",
+        "itemPence": 2495,
+        "deliveryPence": 399,
+        "checkedAt": "2026-12-11T21:31:08.053+00:00"
+      }
+    },
+    {
+      "flavour": "Salted Caramel",
+      "barWeightG": 62,
+      "boxCount": 12,
+      "manufacturerUrl": "https://per4mbetter.com/products/salted-caramel-protein-bar",
+      "single": {
+        "variantId": "2347",
+        "path": "/product/per4m-protein-bar-62g?variant=2347",
+        "retailer": "6 Pack Supplements",
+        "itemPence": 300,
+        "deliveryPence": 499,
+        "checkedAt": "2026-12-11T19:34:05.076+00:00"
+      },
+      "box": {
+        "variantId": "1459",
+        "path": "/product/per4m-protein-bars-box-of-12-x-62g?variant=1459",
+        "retailer": "Jon's Supplements",
+        "itemPence": 2495,
+        "deliveryPence": 399,
+        "checkedAt": "2026-12-11T21:31:08.053+00:00"
+      }
+    }
+  ]
+}

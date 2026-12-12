@@ -81,7 +81,7 @@ test("Sprint 06 pages render historical prices, exact variant links and accessib
       assert.match(html, /tabindex="0"/);
     } else {
       const guideHrefs = [...html.matchAll(/href="(\/guides\/[^"?]+)"/g)].map(match => match[1]);
-      assert.equal(guideHrefs.length, 20);
+      assert.equal(guideHrefs.length, 21);
       assert.deepEqual(guideHrefs.sort(), fs.readdirSync(path.join(root,"app/guides")).filter(s => fs.existsSync(path.join(root,"app/guides",s,"page.tsx"))).map(slug => `/guides/${slug}`).sort());
     }
   }
@@ -167,7 +167,7 @@ test("Sprint 07 verified release is indexable once in sitemap, with base canonic
   const emitted = await sitemap.default();
   const urls = emitted.map(entry => entry.url);
   assert.equal(urls.filter(url => url === "https://www.supplementscout.co.uk" + route).length, 1);
-  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 21);
+  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 22);
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(sitemapReads, 1, "only the existing empty product-sitemap read is needed");
 });
@@ -990,4 +990,61 @@ test("pre-workout shopping study reconciles the public extracts, claims and life
   assert.ok(markup.includes("/research/" + slug + "/charts.html"));
   assert.ok(markup.includes("/research/" + slug + "/eligible-variants.csv"));
   assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /\bsupabase\b|\bfetch\(/);
+});
+
+test("Protein Bars case study reconciles all six pairs and public evidence without live reads", async () => {
+  const slug = "protein-bars-single-vs-box-price-study";
+  const route = "/guides/" + slug;
+  const file = "app" + route + "/page.tsx";
+  const data = require(path.join(root, "app" + route, "snapshot.json"));
+  const disk = path.join(root, "public", "research", slug);
+  const csv = fs.readFileSync(path.join(disk, "matched-pairs.csv"), "utf8");
+  const chart = fs.readFileSync(path.join(disk, "charts.html"), "utf8");
+  const entries = require("csv-parse/sync").parse(csv, { columns: true });
+  assert.equal(data.family, "PER4M Protein Bars");
+  assert.equal(data.rows.length, 6);
+  assert.equal(new Set(data.rows.map(row => row.flavour)).size, 6);
+  assert.equal(entries.length, 6);
+  for (const [i, row] of data.rows.entries()) {
+    const record = entries[i];
+    assert.equal(row.barWeightG, 62);
+    assert.equal(row.boxCount, 12);
+    assert.equal(record.flavour, row.flavour);
+    assert.equal(Number(record.box_bar_count), row.boxCount);
+    assert.equal(Number(record.bar_weight_g), row.barWeightG);
+    assert.equal(record.manufacturer_flavour_page, row.manufacturerUrl);
+    assert.match(row.manufacturerUrl, /^https:\/\/per4mbetter\.com\/products\//);
+    for (const [kind, offer] of [["single", row.single], ["box", row.box]]) {
+      const age = Date.parse(data.observedAt) - Date.parse(offer.checkedAt);
+      assert.ok(age >= 0 && age < 24 * 60 * 60 * 1000);
+      assert.ok(offer.path.endsWith("?variant=" + offer.variantId));
+      assert.deepEqual([record[kind + "_variant_id"], record[kind + "_retailer"], record[kind + "_observed_at"]], [offer.variantId, offer.retailer, offer.checkedAt]);
+      assert.equal(Math.round(Number(record[kind + "_item_gbp"]) * 100), offer.itemPence);
+      assert.equal(Math.round(Number(record[kind + "_delivery_gbp"]) * 100), offer.deliveryPence);
+    }
+    assert.notEqual(row.single.retailer, row.box.retailer);
+    const single = row.single.itemPence + row.single.deliveryPence;
+    const box = row.box.itemPence + row.box.deliveryPence;
+    assert.deepEqual([single, box, box - single], [799, 2894, 2095]);
+    assert.equal(((1 - box / (12 * single)) * 100).toFixed(1), "69.8");
+    assert.equal(((1 - row.box.itemPence / (12 * row.single.itemPence)) * 100).toFixed(1), "30.7");
+  }
+  const page = load(file);
+  const metadata = await page.generateMetadata();
+  assert.equal(metadata.alternates.canonical, route);
+  assert.deepEqual(metadata.robots, { index: true, follow: true });
+  assert.deepEqual((await page.generateMetadata({ searchParams: Promise.resolve({ preview: "1" }) })).robots, { index: false, follow: true });
+  const markup = renderToStaticMarkup(React.createElement(page.default));
+  for (const text of ["£7.99", "£28.94", "£2.41", "£20.95", "69.8%", "30.7%", "19:34:05", "21:31:08", "09:42:57"]) assert.ok(markup.includes(text), text);
+  for (const link of ["/protein-bars", data.rows[0].single.path, data.rows[0].box.path, "/affiliate-disclosure", "/research/" + slug + "/matched-pairs.csv", "/research/" + slug + "/charts.html"]) assert.ok(markup.includes(link), link);
+  assert.match(markup, /id="methodology"/);
+  assert.match(markup, /tabindex="0"/);
+  assert.match(markup, /"@type":"Article"/);
+  assert.match(markup, /"@type":"Dataset"/);
+  assert.match(chart, /<figcaption>Delivered cost per bar/);
+  assert.match(chart, /£7\.99 per bar[\s\S]*£2\.41 per bar/);
+  for (const output of [markup, csv, chart]) assert.doesNotMatch(output, /supabase-storage:|candidate_fingerprint|reviewed_by|service_role|C:[/\\]Projects/i);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /use client|\bsupabase\b|\bfetch\s*\(/);
+  const hub = renderToStaticMarkup(React.createElement(load("app/guides/page.tsx").default));
+  assert.equal(hub.split('href="' + route + '"').length - 1, 1);
 });
