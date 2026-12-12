@@ -1036,6 +1036,99 @@ test("rendered PDP unit metrics and hero reuse the same cheapest delivered exact
   assert.deepEqual(result.reads, ["products", "products", "offers", "product_variants", "retailer_products", "price_history"]);
 });
 
+test("PDP separates verified physical packs from exact and inherited magnesium servings", async () => {
+  const fixture = {
+    facts: false,
+    productOverrides: {
+      name: "Magnesium bisglycinate", category: "Vitamins", product_format: "capsule",
+      net_weight_g: null, unit_count: 120, unit_type: "capsule", unit_pricing_verified: true,
+      serving_count_verified: null, serving_size_g: null, protein_per_serving_g: null,
+      creatine_per_serving_g: null, nutrition_verified: false,
+    },
+    variantOverrides: {
+      display_name: "120 capsules", product_format: null, flavour_label: null, is_default: true,
+      size_value: null, size_unit: null, pack_count: null,
+    },
+    offerOverrides: { price: 12.99, shipping_cost: 1.99 },
+  };
+  const text = ({ html }) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const before = await renderProductPage(fixture);
+  assert.match(text(before), /12\.5p per capsule/);
+  assert.doesNotMatch(text(before), /Verified price per serving/);
+  const exact = { ...fixture, variantOverrides: {
+    ...fixture.variantOverrides, nutrition_override: { serving_count_verified: 60 },
+  } };
+  const after = await renderProductPage(exact);
+  assert.match(text(after), /120 capsules/);
+  assert.match(text(after), /Verified servings 60 servings/);
+  assert.match(text(after), /\u00a30\.25 per serving Verified price per serving/);
+  assert.match(text(after), /12\.5p per capsule Verified price per capsule/);
+  assert.doesNotMatch(text(after), /Based on product-level serving data/);
+  assert.deepEqual(after.reads, before.reads);
+
+  const inherited = await renderProductPage({
+    ...fixture, productOverrides: { ...fixture.productOverrides, serving_count_verified: 60 },
+    variantOverrides: { ...fixture.variantOverrides, is_default: false, size_value: 60,
+      size_unit: "servings", pack_count: 1, product_format: "capsule" },
+    offerOverrides: { price: 12.99, shipping_cost: 3.99 },
+  });
+  assert.match(text(inherited), /Servings \(product-level\) 60 servings/);
+  assert.match(text(inherited), /\u00a30\.28 per serving Based on product-level serving data/);
+  assert.doesNotMatch(text(inherited), /Verified price per serving|Verified price per capsule/);
+
+  for (const offerOverrides of [{ shipping_cost: null }, { in_stock: false },
+    { last_checked_at: "2000-01-01T00:00:00Z" }]) {
+    const result = await renderProductPage({ ...exact, offerOverrides: { ...exact.offerOverrides, ...offerOverrides } });
+    assert.match(text(result), /Verified servings 60 servings/);
+    assert.doesNotMatch(text(result), /Verified price per serving|Verified price per capsule/);
+  }
+});
+
+test("PDP preserves counted-unit pack guards when a variant has a serving override", async () => {
+  const fixture = {
+    facts: false,
+    productOverrides: {
+      name: "Magnesium citrate", category: "Vitamins", product_format: "tablet",
+      net_weight_g: null, unit_count: 60, unit_type: "tablet", unit_pricing_verified: true,
+      serving_count_verified: null, serving_size_g: null, protein_per_serving_g: null,
+      creatine_per_serving_g: null, nutrition_verified: false,
+    },
+    variantOverrides: {
+      display_name: "Unflavoured / 60 tablets", product_format: "tablet", flavour_label: null,
+      size_value: 60, size_unit: "tablets", pack_count: 1, nutrition_override: { serving_count_verified: 30 },
+    },
+    offerOverrides: { price: 12.48, shipping_cost: 3.49 },
+  };
+  const text = ({ html }) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const verified = await renderProductPage(fixture);
+  assert.match(text(verified), /26\.6p per tablet Verified price per tablet/);
+  assert.match(text(verified), /\u00a30\.53 per serving/);
+
+  const v = fixture.variantOverrides;
+  const p = fixture.productOverrides;
+  for (const example of [
+    { variantOverrides: { ...v, size_value: 120 } },
+    { variantOverrides: { ...v, size_unit: null, size_value: null } },
+    { variantOverrides: { ...v, pack_count: 2 } },
+    { variantOverrides: { ...v, product_format: "capsule" } },
+    { variantOverrides: { ...v, nutrition_override: { ...v.nutrition_override, unit_count: 120, unit_pricing_verified: true } } },
+    { variantOverrides: { ...v, nutrition_override: { ...v.nutrition_override, unit_type: "capsule", unit_pricing_verified: true } } },
+    { variantOverrides: { ...v, nutrition_override: { ...v.nutrition_override, unit_pricing_verified: false } } },
+    { productOverrides: { ...p, unit_pricing_verified: false }, variantOverrides: {
+      ...v, display_name: "Unflavoured / 120 tablets", size_value: null, size_unit: null, nutrition_override: {},
+    } },
+    { productOverrides: { ...p, unit_type: "gummy" } },
+  ]) {
+    assert.doesNotMatch(text(await renderProductPage({ ...fixture, ...example })), /Verified price per (?:tablet|capsule|softgel|gummy)/);
+  }
+
+  const softgel = await renderProductPage({
+    ...fixture, productOverrides: { ...p, product_format: "softgel", unit_type: "softgel" },
+    variantOverrides: { ...v, product_format: "softgel", is_default: true, size_value: null, size_unit: null, pack_count: null },
+  });
+  assert.match(text(softgel), /26\.6p per softgel Verified price per softgel/);
+});
+
 test("selected protein powder displays exact and inherited serving data without changing unit costs", async () => {
   const input = deliveredRankingFixture();
   const plainText = ({ html }) => html.replace(/<[^>]+>/g, " ");

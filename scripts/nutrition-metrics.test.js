@@ -57,7 +57,8 @@ test("nutrition provenance follows resolved values through exact, mixed and bloc
   const parent = product();
   const variant = { size_value: 2000, size_unit: "g", pack_count: 1, product_format: "powder", nutrition_override: {} };
   const withProvenance = (overrides = {}) => getEffectiveNutritionMetrics(parent, { ...variant, ...overrides }, true);
-  const { productLevelFields, ...values } = withProvenance();
+  const { productLevelFields, physicalUnitPricingVerified, ...values } = withProvenance();
+  assert.equal(physicalUnitPricingVerified, true);
   assert.deepEqual(values, getEffectiveNutritionMetrics(parent, variant));
   assert.deepEqual(productLevelFields, ["serving_count_verified", "serving_size_g", "protein_per_serving_g"]);
   assert.deepEqual(withProvenance({

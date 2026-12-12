@@ -8,6 +8,8 @@ export type ProductNutritionMetrics = {
   creatine_per_serving_g: NutritionScalar;
   product_format: string | null;
   unit_pricing_verified: boolean | null;
+  unit_count?: NutritionScalar;
+  unit_type?: string | null;
   nutrition_verified: boolean | null;
 };
 
@@ -31,6 +33,8 @@ const UNIT_VALUE_KEYS = new Set([
   "serving_size_g",
 ]);
 
+const PHYSICAL_PACK_VALUE_KEYS = new Set(["net_weight_g", "net_volume_ml", "unit_count", "unit_type", "product_format"]);
+
 const PACK_WEIGHT_ROUNDING_TOLERANCE_RATE = 0.01;
 
 const PRODUCT_LEVEL_NUTRITION_FIELDS = [
@@ -39,6 +43,7 @@ const PRODUCT_LEVEL_NUTRITION_FIELDS = [
 export type ProductLevelNutritionField = typeof PRODUCT_LEVEL_NUTRITION_FIELDS[number];
 type NutritionMetricsWithProvenance = ProductNutritionMetrics & {
   productLevelFields: ProductLevelNutritionField[];
+  physicalUnitPricingVerified: boolean;
 };
 
 function hasOwn(object: Record<string, unknown>, key: string) {
@@ -294,8 +299,20 @@ export function getEffectiveNutritionMetrics(
 
   if (!includeProvenance) return metrics;
 
+  const explicitUnitCount = positiveInteger(override.unit_count);
+  const matchingPhysicalCount = !hasOwn(override, "unit_count") ||
+    (explicitUnitCount !== null && explicitUnitCount === positiveInteger(product.unit_count));
+  const matchingPhysicalType = (!hasOwn(override, "unit_type") || override.unit_type === product.unit_type) &&
+    (!variant?.product_format || !product.unit_type || variant.product_format === product.unit_type);
+  // Serving facts do not replace verification of an otherwise unchanged physical pack.
+  const physicalUnitPricingVerified = !materialPackMismatch && matchingPhysicalCount && matchingPhysicalType &&
+    (overridesAny(override, PHYSICAL_PACK_VALUE_KEYS)
+      ? override.unit_pricing_verified === true
+      : overrideValue(override, "unit_pricing_verified", product.unit_pricing_verified) === true);
+
   return {
     ...metrics,
+    physicalUnitPricingVerified,
     productLevelFields: variant ? PRODUCT_LEVEL_NUTRITION_FIELDS.filter((field) =>
       !hasOwn(override, field) && positiveNumber(metrics[field]) !== null &&
       (field !== "net_weight_g" || structuralVariantWeight === null)
