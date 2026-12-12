@@ -62,6 +62,7 @@ const staticEditorialPaths = [
   "/guides/protein-powder-price-vs-value-study",
   "/guides/uk-pre-workout-price-per-serving-study",
   "/guides/protein-bars-single-vs-box-price-study",
+  "/guides/magnesium-supplement-price-study",
 ];
 
 const pageFiles = new Map(
@@ -112,7 +113,10 @@ test("the public lifecycle registry is complete, routable and separate from owne
   const proteinBarStudyPath = "/guides/protein-bars-single-vs-box-price-study";
   const proteinBarStudyStatus = lifecycle.getLifecycleStatus(proteinBarStudyPath);
   assert.ok(["launch_approved", "live_verified"].includes(proteinBarStudyStatus));
-  assert.equal(liveVerifiedPaths.length, (researchStatus === "live_verified" ? 33 : 32) + Number(gummyLive) + Number(powderStudyStatus === "live_verified") + Number(proteinStudyStatus === "live_verified") + Number(preWorkoutStudyStatus === "live_verified") + Number(proteinBarStudyStatus === "live_verified"));
+  const magnesiumStudyPath = "/guides/magnesium-supplement-price-study";
+  const magnesiumStudyStatus = lifecycle.getLifecycleStatus(magnesiumStudyPath);
+  assert.ok(["launch_approved", "live_verified"].includes(magnesiumStudyStatus));
+  assert.equal(liveVerifiedPaths.length, (researchStatus === "live_verified" ? 33 : 32) + Number(gummyLive) + Number(powderStudyStatus === "live_verified") + Number(proteinStudyStatus === "live_verified") + Number(preWorkoutStudyStatus === "live_verified") + Number(proteinBarStudyStatus === "live_verified") + Number(magnesiumStudyStatus === "live_verified"));
   assert.deepEqual(plannedPaths, [
     "/testosterone-boosters",
     "/fat-burners",
@@ -120,8 +124,8 @@ test("the public lifecycle registry is complete, routable and separate from owne
     "/nootropics",
     "/carbohydrates",
   ]);
-  assert.deepEqual(launchApprovedPaths, [...(researchStatus === "launch_approved" ? [researchPath] : []), ...(!gummyLive ? [gummyPath] : []), ...(powderStudyStatus === "launch_approved" ? [powderStudyPath] : []), ...(proteinStudyStatus === "launch_approved" ? [proteinStudyPath] : []), ...(preWorkoutStudyStatus === "launch_approved" ? [preWorkoutStudyPath] : []), ...(proteinBarStudyStatus === "launch_approved" ? [proteinBarStudyPath] : [])]);
-  assert.equal(publicPaths.length, 43);
+  assert.deepEqual(launchApprovedPaths, [...(researchStatus === "launch_approved" ? [researchPath] : []), ...(!gummyLive ? [gummyPath] : []), ...(powderStudyStatus === "launch_approved" ? [powderStudyPath] : []), ...(proteinStudyStatus === "launch_approved" ? [proteinStudyPath] : []), ...(preWorkoutStudyStatus === "launch_approved" ? [preWorkoutStudyPath] : []), ...(proteinBarStudyStatus === "launch_approved" ? [proteinBarStudyPath] : []), ...(magnesiumStudyStatus === "launch_approved" ? [magnesiumStudyPath] : [])]);
+  assert.equal(publicPaths.length, 44);
   for (const route of publicPaths) {
     assert.equal(fs.existsSync(pageFiles.get(route)), true, route);
     assert.equal(

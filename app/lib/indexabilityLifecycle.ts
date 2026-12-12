@@ -63,6 +63,7 @@ export const PUBLIC_INDEXABILITY_LIFECYCLE = Object.freeze({
   "/guides/protein-powder-price-vs-value-study": "live_verified",
   "/guides/uk-pre-workout-price-per-serving-study": "live_verified",
   "/guides/protein-bars-single-vs-box-price-study": "live_verified",
+  "/guides/magnesium-supplement-price-study": "launch_approved",
 } satisfies Readonly<Record<string, IndexabilityLifecycleStatus>>);
 
 /** Reserved decisions which deliberately do not create public routes. */

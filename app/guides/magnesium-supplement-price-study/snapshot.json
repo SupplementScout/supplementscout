@@ -1,0 +1,55 @@
+{
+  "snapshotAt": "2026-12-12T11:40:18.438Z",
+  "sameVariant": [
+    {
+      "retailer": "Whey Okay",
+      "group": "GYM HIGH / Whey Okay",
+      "variantId": "85",
+      "packCount": 60,
+      "unit": "capsule",
+      "itemPence": 887,
+      "deliveryPence": 399,
+      "checkedAt": "2026-12-11T18:14:41.016Z",
+      "productPath": "/product/biotech-usa-magnesium-chelate-60-caps?variant=85",
+      "identityUrl": "https://shop.biotechusa.com/products/magnesium-chelate-60-tablets"
+    },
+    {
+      "retailer": "6 Pack Supplements",
+      "group": "6 Pack Supplements",
+      "variantId": "85",
+      "packCount": 60,
+      "unit": "capsule",
+      "itemPence": 999,
+      "deliveryPence": 499,
+      "checkedAt": "2026-12-11T19:34:05.076Z",
+      "productPath": "/product/biotech-usa-magnesium-chelate-60-caps?variant=85",
+      "identityUrl": "https://shop.biotechusa.com/products/magnesium-chelate-60-tablets"
+    }
+  ],
+  "packSizes": [
+    {
+      "retailer": "Holland & Barrett",
+      "group": "Holland & Barrett",
+      "variantId": "4584",
+      "packCount": 60,
+      "unit": "tablet",
+      "itemPence": 1248,
+      "deliveryPence": 349,
+      "checkedAt": "2026-12-12T01:36:07.999Z",
+      "productPath": "/product/solgar-magnesium-citrate-tablets?variant=4584",
+      "identityUrl": "https://www.solgar.com/products/solgar-magnesium-citrate-tablets"
+    },
+    {
+      "retailer": "Holland & Barrett",
+      "group": "Holland & Barrett",
+      "variantId": "4585",
+      "packCount": 120,
+      "unit": "tablet",
+      "itemPence": 1918,
+      "deliveryPence": 349,
+      "checkedAt": "2026-12-12T01:36:07.999Z",
+      "productPath": "/product/solgar-magnesium-citrate-tablets?variant=4585",
+      "identityUrl": "https://www.solgar.com/products/solgar-magnesium-citrate-tablets"
+    }
+  ]
+}
