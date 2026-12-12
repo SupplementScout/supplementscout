@@ -1,5 +1,7 @@
 # SupplementScout SEO Execution Plan
 
+**12 December 2026 Protein Bars Phase E.** The narrow [PER4M shopping case study](rollouts/protein-bars-single-vs-box-price-study-2026-12-12.md) is live verified. The rollout records the provenance correction, publication T0, evidence and measurement windows. Sprint08 category metadata and its previous T0 retain their existing status.
+
 **11 December 2026 Protein Data-Led Growth.** The narrow protein powder shopping study is live verified. The broad UK flagship remains HOLD. See the [publication evidence, measurement windows and handover](rollouts/protein-price-value-study-2026-12-11.md).
 
 **11 December 2026 Sprint 12.** The UK creatine monohydrate powder price study is live verified. See the [publication evidence and measurement windows](rollouts/creatine-powder-price-study-sprint12-2026-12-11.md).
