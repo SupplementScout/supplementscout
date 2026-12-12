@@ -1,5 +1,7 @@
 # SupplementScout SEO Execution Plan
 
+**12 December 2026 Magnesium Phase E.** The physical-unit pricing and serving provenance correction and the two-example [Magnesium shopping study](rollouts/magnesium-supplement-price-study-2026-12-12.md) are live verified. The rollout records T0, the settled measurement windows and the Vitamin D handover. Protected category metadata and earlier T0s retain their existing status.
+
 **12 December 2026 Protein Bars Phase E.** The narrow [PER4M shopping case study](rollouts/protein-bars-single-vs-box-price-study-2026-12-12.md) is live verified. The rollout records the provenance correction, publication T0, evidence and measurement windows. Sprint08 category metadata and its previous T0 retain their existing status.
 
 **11 December 2026 Protein Data-Led Growth.** The narrow protein powder shopping study is live verified. The broad UK flagship remains HOLD. See the [publication evidence, measurement windows and handover](rollouts/protein-price-value-study-2026-12-11.md).
