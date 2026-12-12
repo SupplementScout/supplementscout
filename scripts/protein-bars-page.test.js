@@ -252,7 +252,7 @@ test("page metadata, SSR, schema and discovery use one Protein Bars canonical", 
   const home = fs.readFileSync(path.join(process.cwd(), "app/page.tsx"), "utf8");
   const whey = fs.readFileSync(path.join(process.cwd(), "app/whey-protein/page.tsx"), "utf8");
   const vegan = fs.readFileSync(path.join(process.cwd(), "app/vegan-protein/page.tsx"), "utf8");
-  assert.equal((sitemap.match(/\/protein-bars/g) || []).length, 1);
+  assert.equal((sitemap.match(/\/protein-bars`/g) || []).length, 1);
   assert.match(home, /Protein bars", href: "\/protein-bars"/);
   assert.match(whey, /href="\/protein-bars"/);
   assert.match(vegan, /href="\/protein-bars"/);
