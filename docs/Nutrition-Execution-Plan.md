@@ -1,5 +1,7 @@
 # Nutrition Data Enrichment — Execution Plan
 
+**12 December 2026 Protein Bars closeout.** The 46 facts and 23 derived flags remain applied across the authorised 23 exact variants. The product provenance correction and one-family shopping study are live verified. The 14 exclusions retain their recorded reasons. The [Phase E release evidence](rollouts/protein-bars-single-vs-box-price-study-2026-12-12.md) records the case study and the Vitamins & Minerals handover for a separate owner scope.
+
 **11 December 2026 Pre-Workout closeout.** Enrichment is complete within the approved 75 exact serving-count facts. Phase F released the three customer-facing corrections and the dated Pre-Workout shopping study. Production evidence, protected boundaries and the Protein Bars handover are recorded in [the Phase F rollout](rollouts/pre-workout-price-per-serving-study-2026-12-11.md). The unresolved ingredient and formulation cases stay in the existing backlog. Protein Bars is the next category handover and its enrichment remains a separate task.
 
 **11 December 2026 Protein enrichment closeout.** Phase E completed the authorised exact-variant scope of 220 fields across 62 variants. The 28 partial variants retain their unresolved serving counts. The Phase G publication and remaining evidence limits are recorded in [the protein study rollout](rollouts/protein-price-value-study-2026-12-11.md). The next Pre-Workout category handover requires separate authorisation. No new nutrition work was started here.
