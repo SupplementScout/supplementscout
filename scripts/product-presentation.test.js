@@ -1072,6 +1072,61 @@ test("selected protein powder displays exact and inherited serving data without 
   }
 });
 
+test("Protein Bars PDP labels inherited inputs while preserving exact packs and unit prices", async () => {
+  const single = {
+    facts: false,
+    productOverrides: { name: "Fixture protein bar", brand: "Fixture", category: "Protein Bars",
+      product_format: "bar", net_weight_g: 62, serving_count_verified: 1, serving_size_g: 62,
+      protein_per_serving_g: 20, nutrition_verified: true },
+    variantOverrides: { display_name: "Caramel / 62g", flavour_label: "Caramel", product_format: "bar",
+      size_value: 62, nutrition_override: { protein_per_serving_g: 20, serving_size_g: 62, nutrition_verified: true } },
+    offerOverrides: { price: 3, shipping_cost: 4.99 },
+  };
+  const exactNutrition = { ...single.variantOverrides.nutrition_override, serving_count_verified: 1 };
+  const exact = await renderProductPage({ ...single, variantOverrides: { ...single.variantOverrides, nutrition_override: exactNutrition } });
+  assert.match(exact.html, /Verified cost per 25 g protein/);
+  assert.match(exact.html, /£9\.99 per 25 g protein/);
+  assert.doesNotMatch(exact.html, /product-level nutrition data|Servings \(product-level\)/);
+
+  const mixed = await renderProductPage(single);
+  assert.match(mixed.html, /Servings \(product-level\)/);
+  assert.match(mixed.html, /Based on product-level serving data/);
+  assert.match(mixed.html, /Includes product-level nutrition data/);
+  assert.match(mixed.html, /£9\.99 per 25 g protein/);
+  assert.doesNotMatch(mixed.html, /Verified cost per 25 g protein|Protein per serving uses product-level data/);
+  assert.deepEqual(mixed.reads, exact.reads);
+
+  const inherited = await renderProductPage({ ...single,
+    variantOverrides: { ...single.variantOverrides, product_format: "snack", nutrition_override: { serving_count_verified: 1 } },
+  });
+  assert.match(inherited.html, /Protein per serving uses product-level data/);
+  assert.match(inherited.html, /Includes product-level nutrition data/);
+  assert.doesNotMatch(inherited.html, /Verified cost per 25 g protein|Servings \(product-level\)/);
+
+  const box = await renderProductPage({ ...single,
+    productOverrides: { ...single.productOverrides, net_weight_g: 744, serving_count_verified: 12 },
+    variantOverrides: { ...single.variantOverrides, pack_count: 12 },
+    offerOverrides: { price: 24.95, shipping_cost: 3.99 },
+  });
+  assert.match(box.html, /12 × 62 g \(744 g total\)/);
+  assert.match(box.html.replace(/<[^>]+>/g, ""), /£2\.41 per bar/);
+  assert.match(box.html, /£3\.01 per 25 g protein/);
+  assert.match(box.html, /Includes product-level nutrition data/);
+  assert.doesNotMatch(box.html, /Verified cost per 25 g protein/);
+
+  for (const missing of ["serving_count_verified", "protein_per_serving_g"]) {
+    const partial = await renderProductPage({ ...single, variantOverrides: {
+      ...single.variantOverrides, nutrition_override: { ...exactNutrition, [missing]: null },
+    } });
+    assert.doesNotMatch(partial.html, /per 25 g protein/);
+  }
+  for (const state of [{ empty: true }, { offerOverrides: { last_checked_at: "2000-01-01T00:00:00Z" } },
+    { variantOverrides: { ...single.variantOverrides, size_value: 75, nutrition_override: {} } }]) {
+    const { html } = await renderProductPage({ ...single, ...state });
+    assert.doesNotMatch(html, /per 25 g protein/);
+  }
+});
+
 test("rendered PDP metrics preserve unknown delivery, verified nutrition and a sole variant", async () => {
   const input = deliveredRankingFixture();
   input.variantId = null; // The sole confirmed default remains usable.
