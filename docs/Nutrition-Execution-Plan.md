@@ -1,5 +1,7 @@
 # Nutrition Data Enrichment — Execution Plan
 
+**12 December 2026 Vitamin D and programme closeout.** Vitamin D is complete within its authorised four-fact scope. Guarded apply is verified and all four exact product pages are LIVE VERIFIED. The standalone study is HOLD and active category development is PAUSED. The [final programme closeout](rollouts/vitamin-d-programme-closeout-2026-12-12.md) records 430 applied facts across six scopes, five publication cycles and the restart point. Preserve the existing nutrition workflow, protected facts and historical checkpoints.
+
 **12 December 2026 Magnesium closeout.** The 11 facts across seven exact variants remain applied within the approved scope. The physical-unit pricing and provenance correction and two-example study are live verified. Preserve the existing Solgar, Reflex, Osavi and TBJP blockers. [Release evidence and the Vitamin D handover](rollouts/magnesium-supplement-price-study-2026-12-12.md) record the final planned category before the owner's scheduled pause. Vitamin D enrichment requires its separate scope.
 
 **12 December 2026 Protein Bars closeout.** The 46 facts and 23 derived flags remain applied across the authorised 23 exact variants. The product provenance correction and one-family shopping study are live verified. The 14 exclusions retain their recorded reasons. The [Phase E release evidence](rollouts/protein-bars-single-vs-box-price-study-2026-12-12.md) records the case study and the Vitamins & Minerals handover for a separate owner scope.

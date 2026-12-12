@@ -1,5 +1,7 @@
 # SupplementScout Operating Plan
 
+**12 December 2026 owner checkpoint. Active category development PAUSED.** Vitamin D is complete within the authorised four-fact scope. Guarded apply and public customer value are verified. The standalone research remains HOLD. The [Vitamin D and programme closeout](rollouts/vitamin-d-programme-closeout-2026-12-12.md) records six completed enrichment scopes, 430 applied facts, five completed publication cycles and the retained measurement windows. Existing operations continue under their current settings. A future owner-authorised restart begins with the programme's measured commercial results.
+
 **9 December 2026 Sprint11 — production verified; minimal closeout:**
 PR613 reviewed85338abf was normally squash merged asbf1c9248 with exact-tree
 parity7c1e6f2a. Correct Git/main Productiondpl_FuHqkbSkk3YKNDdFw5U6fnXvTNqZ
