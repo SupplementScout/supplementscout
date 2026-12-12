@@ -86,6 +86,7 @@ const staticPages: MetadataRoute.Sitemap = [
   { url: `${siteUrl}/guides/protein-powder-price-vs-value-study`, changeFrequency: "yearly", priority: 0.6 },
   { url: `${siteUrl}/guides/uk-pre-workout-price-per-serving-study`, changeFrequency: "yearly", priority: 0.6 },
   { url: `${siteUrl}/guides/protein-bars-single-vs-box-price-study`, changeFrequency: "yearly", priority: 0.6 },
+  { url: `${siteUrl}/guides/magnesium-supplement-price-study`, changeFrequency: "yearly", priority: 0.6 },
   { url: `${siteUrl}/guides/abe-vs-abe-pump`, changeFrequency: "weekly", priority: 0.6 },
   { url: `${siteUrl}/guides/per4m-whey-vs-applied-nutrition-critical-whey`, changeFrequency: "weekly", priority: 0.6 },
   { url: `${siteUrl}/guides/pre-workout-under-30`, changeFrequency: "weekly", priority: 0.6 },

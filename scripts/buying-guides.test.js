@@ -81,7 +81,7 @@ test("Sprint 06 pages render historical prices, exact variant links and accessib
       assert.match(html, /tabindex="0"/);
     } else {
       const guideHrefs = [...html.matchAll(/href="(\/guides\/[^"?]+)"/g)].map(match => match[1]);
-      assert.equal(guideHrefs.length, 21);
+      assert.equal(guideHrefs.length, 22);
       assert.deepEqual(guideHrefs.sort(), fs.readdirSync(path.join(root,"app/guides")).filter(s => fs.existsSync(path.join(root,"app/guides",s,"page.tsx"))).map(slug => `/guides/${slug}`).sort());
     }
   }
@@ -167,7 +167,7 @@ test("Sprint 07 verified release is indexable once in sitemap, with base canonic
   const emitted = await sitemap.default();
   const urls = emitted.map(entry => entry.url);
   assert.equal(urls.filter(url => url === "https://www.supplementscout.co.uk" + route).length, 1);
-  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 22);
+  assert.equal(urls.filter(url => /\/guides(?:\/|$)/.test(url)).length, 23);
   assert.equal(new Set(urls).size, urls.length);
   assert.equal(sitemapReads, 1, "only the existing empty product-sitemap read is needed");
 });
@@ -1044,6 +1044,63 @@ test("Protein Bars case study reconciles all six pairs and public evidence witho
   assert.match(chart, /<figcaption>Delivered cost per bar/);
   assert.match(chart, /£7\.99 per bar[\s\S]*£2\.41 per bar/);
   for (const output of [markup, csv, chart]) assert.doesNotMatch(output, /supabase-storage:|candidate_fingerprint|reviewed_by|service_role|C:[/\\]Projects/i);
+  assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /use client|\bsupabase\b|\bfetch\s*\(/);
+  const hub = renderToStaticMarkup(React.createElement(load("app/guides/page.tsx").default));
+  assert.equal(hub.split('href="' + route + '"').length - 1, 1);
+});
+
+test("Magnesium study reconciles two historical shopping examples with four public observations", async () => {
+  const slug = "magnesium-supplement-price-study";
+  const route = "/guides/" + slug;
+  const publicPath = "/research/" + slug;
+  const file = "app" + route + "/page.tsx";
+  const snapshot = require(path.join(root, "app" + route, "snapshot.json"));
+  const base = path.join(root, "public", "research", slug);
+  const csv = fs.readFileSync(path.join(base, "observations.csv"), "utf8");
+  const chart = fs.readFileSync(path.join(base, "charts.html"), "utf8");
+  const rows = require("csv-parse/sync").parse(csv, { columns: true });
+  const offers = [...snapshot.sameVariant, ...snapshot.packSizes];
+  assert.deepEqual(offers.map(row => row.variantId), ["85", "85", "4584", "4585"]);
+  assert.deepEqual(offers.map(row => row.packCount), [60, 60, 60, 120]);
+  assert.deepEqual(offers.map(row => row.unit), ["capsule", "capsule", "tablet", "tablet"]);
+  assert.deepEqual(snapshot.sameVariant.map(row => row.group), ["GYM HIGH / Whey Okay", "6 Pack Supplements"]);
+  assert.equal(snapshot.packSizes[0].retailer, snapshot.packSizes[1].retailer);
+  assert.equal(rows.length, 4);
+  const epoch = Date.parse(snapshot.snapshotAt);
+  for (const [i, offer] of offers.entries()) {
+    const row = rows[i];
+    const age = epoch - Date.parse(offer.checkedAt);
+    assert.ok(age >= 0 && age < 86400000);
+    assert.ok(offer.productPath.endsWith("?variant=" + offer.variantId));
+    assert.deepEqual([row.public_variant_id, row.retailer, row.retailer_group, row.observed_at_utc,
+      Number(row.physical_pack_count), row.physical_unit, row.identity_source_url],
+    [offer.variantId, offer.retailer, offer.group, offer.checkedAt, offer.packCount, offer.unit, offer.identityUrl]);
+    assert.deepEqual([Number(row.item_gbp), Number(row.delivery_gbp), Number(row.delivered_gbp)],
+    [offer.itemPence / 100, offer.deliveryPence / 100, (offer.itemPence + offer.deliveryPence) / 100]);
+    assert.equal(row.delivered_per_physical_unit_gbp, ((offer.itemPence + offer.deliveryPence) / 100 / offer.packCount).toFixed(8));
+    assert.equal(row.product_url, "https://www.supplementscout.co.uk" + offer.productPath);
+  }
+  assert.deepEqual(offers.map(offer => offer.itemPence + offer.deliveryPence), [1286, 1498, 1597, 2267]);
+  assert.equal(((1 - (2267 / 120) / (1597 / 60)) * 100).toFixed(2), "29.02");
+  assert.equal((1597 / 60).toFixed(1), "26.6");
+  assert.equal((2267 / 120).toFixed(1), "18.9");
+
+  const page = load(file);
+  const metadata = await page.generateMetadata();
+  assert.equal(metadata.alternates.canonical, route);
+  assert.deepEqual(metadata.robots, { index: true, follow: true });
+  assert.deepEqual((await page.generateMetadata({ searchParams: Promise.resolve({ anything: "1" }) })).robots, { index: false, follow: true });
+  const markup = renderToStaticMarkup(React.createElement(page.default));
+  for (const value of ["\u00a312.86", "\u00a314.98", "\u00a32.12", "\u00a31.00", "\u00a315.97", "\u00a322.67", "\u00a36.70", "29.02%", "26.6p", "18.9p", "18:14:41", "19:34:05", "01:36:07"]) assert.ok(markup.includes(value), value);
+  for (const link of ["/magnesium", "/affiliate-disclosure", "/guides/supplement-prices-including-delivery", publicPath + "/observations.csv", publicPath + "/charts.html", ...offers.map(offer => offer.productPath)]) assert.ok(markup.includes(link), link);
+  assert.match(markup, /id="methodology"/);
+  assert.match(markup, /tabindex="0"/);
+  assert.match(markup, /scope="row"/);
+  assert.match(markup, /"@type":"Article"/);
+  assert.match(markup, /"@type":"Dataset"/);
+  assert.match(chart, /<figcaption>Upfront cost of buying one pack/);
+  for (const value of ["&pound;12.86", "&pound;14.98", "&pound;15.97", "&pound;22.67"]) assert.ok(chart.includes(value), value);
+  for (const source of [markup, csv, chart]) assert.doesNotMatch(source, /supabase-storage:|candidate_fingerprint|reviewed_by|service_role|C:[/\\]Projects/i);
   assert.doesNotMatch(fs.readFileSync(path.join(root, file), "utf8"), /use client|\bsupabase\b|\bfetch\s*\(/);
   const hub = renderToStaticMarkup(React.createElement(load("app/guides/page.tsx").default));
   assert.equal(hub.split('href="' + route + '"').length - 1, 1);

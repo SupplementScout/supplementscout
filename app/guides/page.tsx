@@ -38,6 +38,7 @@ const groups = [
   ] },
   { title: "Delivery and original price research", links: [
     ["protein-bars-single-vs-box-price-study", "Single protein bars versus a box of 12", "A dated PER4M case study comparing delivered prices and cost per bar."],
+    ["magnesium-supplement-price-study", "Magnesium supplement prices in two UK shopping examples", "See how recorded delivery and pack size affected four observed prices."],
     ["protein-powder-price-vs-value-study", "Protein powder price versus value in 24 UK shopping observations", "A dated comparison of delivered pack prices and cost per 25 g of declared protein."],
     ["uk-pre-workout-price-per-serving-study", "UK pre-workout price per serving study", "Delivered prices and declared serving costs for 75 exact variants, with an 11 December 2026 snapshot."],
     ["supplement-prices-including-delivery", "Why delivery changes supplement price comparisons", "Check the total purchase rather than the headline item price."],
