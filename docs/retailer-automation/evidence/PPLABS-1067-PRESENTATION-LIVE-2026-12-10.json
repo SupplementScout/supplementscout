@@ -1,0 +1,276 @@
+{
+  "deployment_id": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+  "commit": "3292e333db6e017f15e66672ae9650081c876c57",
+  "exact_public_postflight": {
+    "status": "PASS",
+    "rows": [
+      {
+        "source_variant_id": "61291222958414",
+        "offer_id": "5822",
+        "canonical_variant_id": "5122",
+        "heading": "PER4M Creatine Sherbet Sticks 20 × 6.1g",
+        "flavour": "Peach Sweets",
+        "size": 6.1,
+        "pack_count": 20,
+        "net_weight": "122g",
+        "delivered_price": 23.63,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g",
+        "product_schema": "EXACT_SELECTED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g?variant=5122"
+      },
+      {
+        "source_variant_id": "61291222991182",
+        "offer_id": "5823",
+        "canonical_variant_id": "5123",
+        "heading": "PER4M Creatine Sherbet Sticks 20 × 6.1g",
+        "flavour": "Cherry Fizz",
+        "size": 6.1,
+        "pack_count": 20,
+        "net_weight": "122g",
+        "delivered_price": 23.63,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g",
+        "product_schema": "EXACT_SELECTED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g?variant=5123"
+      },
+      {
+        "source_variant_id": "61291223056718",
+        "offer_id": "5824",
+        "canonical_variant_id": "5124",
+        "heading": "PER4M Creatine Sherbet Sticks 20 × 6.1g",
+        "flavour": "Rainbow Candy",
+        "size": 6.1,
+        "pack_count": 20,
+        "net_weight": "122g",
+        "delivered_price": 23.63,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g",
+        "product_schema": "EXACT_SELECTED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g?variant=5124"
+      },
+      {
+        "source_variant_id": "61310225678670",
+        "offer_id": "5825",
+        "canonical_variant_id": "5125",
+        "heading": "PER4M Creatine Sherbet Sticks 20 × 6.1g",
+        "flavour": "Fizzy Bubblegum Bottles",
+        "size": 6.1,
+        "pack_count": 20,
+        "net_weight": "122g",
+        "delivered_price": 23.63,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g",
+        "product_schema": "EXACT_SELECTED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g?variant=5125"
+      },
+      {
+        "source_variant_id": "60870225068366",
+        "offer_id": "5826",
+        "canonical_variant_id": "5126",
+        "heading": "USN Muscle Fuel Anabolic 2kg",
+        "flavour": "Vanilla",
+        "size": 2000,
+        "pack_count": 1,
+        "net_weight": null,
+        "delivered_price": 39.35,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg",
+        "product_schema": "EXACT_SELECTED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg?variant=5126"
+      },
+      {
+        "source_variant_id": "60870225101134",
+        "offer_id": "5827",
+        "canonical_variant_id": "5127",
+        "heading": "USN Muscle Fuel Anabolic 2kg",
+        "flavour": "Cookies & Cream",
+        "size": 2000,
+        "pack_count": 1,
+        "net_weight": null,
+        "delivered_price": 39.35,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg",
+        "product_schema": "EXACT_SELECTED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg?variant=5127"
+      },
+      {
+        "source_variant_id": "60943638528334",
+        "offer_id": "5828",
+        "canonical_variant_id": "5128",
+        "heading": "USN Muscle Fuel Anabolic 2kg",
+        "flavour": "Caramel Peanut Butter",
+        "size": 2000,
+        "pack_count": 1,
+        "net_weight": null,
+        "delivered_price": 39.35,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg",
+        "product_schema": "EXACT_SELECTED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg?variant=5128"
+      },
+      {
+        "source_variant_id": "60943638593870",
+        "offer_id": "5829",
+        "canonical_variant_id": "5129",
+        "heading": "USN Muscle Fuel Anabolic 2kg",
+        "flavour": "Chocolate Caramel",
+        "size": 2000,
+        "pack_count": 1,
+        "net_weight": null,
+        "delivered_price": 39.35,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg",
+        "product_schema": "EXACT_SELECTED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg?variant=5129"
+      },
+      {
+        "source_variant_id": "60943561982286",
+        "offer_id": "5830",
+        "canonical_variant_id": "5130",
+        "heading": "Optimum Nutrition Gold Standard 100% Whey 450g",
+        "flavour": "Vanilla Ice Cream",
+        "size": 450,
+        "pack_count": 1,
+        "net_weight": null,
+        "delivered_price": 36.15,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+        "product_schema": "SUPPRESSED_MIXED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=5130"
+      },
+      {
+        "source_variant_id": "60943562015054",
+        "offer_id": "5831",
+        "canonical_variant_id": "5131",
+        "heading": "Optimum Nutrition Gold Standard 100% Whey 450g",
+        "flavour": "Banana Cream",
+        "size": 450,
+        "pack_count": 1,
+        "net_weight": null,
+        "delivered_price": 36.15,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+        "product_schema": "SUPPRESSED_MIXED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=5131"
+      },
+      {
+        "source_variant_id": "61487827222862",
+        "offer_id": "5832",
+        "canonical_variant_id": "5132",
+        "heading": "Optimum Nutrition Gold Standard 100% Whey 480g",
+        "flavour": "Chocolate Peanut Butter",
+        "size": 480,
+        "pack_count": 1,
+        "net_weight": null,
+        "delivered_price": 36.15,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+        "product_schema": "SUPPRESSED_MIXED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=5132"
+      },
+      {
+        "source_variant_id": "61487827255630",
+        "offer_id": "5833",
+        "canonical_variant_id": "5133",
+        "heading": "Optimum Nutrition Gold Standard 100% Whey 480g",
+        "flavour": "Cookies & Cream",
+        "size": 480,
+        "pack_count": 1,
+        "net_weight": null,
+        "delivered_price": 36.15,
+        "exact_comparison": true,
+        "stock": true,
+        "stored_affiliate_verified": true,
+        "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+        "product_schema": "SUPPRESSED_MIXED_PACK",
+        "public_page": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=5133"
+      }
+    ]
+  },
+  "observations": {
+    "window_utc": {
+      "start": "2026-12-10T08:45:00.000Z",
+      "end": "2026-12-10T09:23:00.000Z"
+    },
+    "grouping": [
+      "product route",
+      "function start type",
+      "deployment"
+    ],
+    "ttfb_ms": [
+      {
+        "deploymentId": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+        "functionStartType": "cold",
+        "requestPath": "/product/optimum-nutrition-gold-standard-whey-2-27kg",
+        "p50": 2962,
+        "n": 1
+      },
+      {
+        "deploymentId": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+        "functionStartType": "cold",
+        "requestPath": "/product/usn-muscle-fuel-anabolic-4kg",
+        "p50": 1996,
+        "n": 1
+      },
+      {
+        "deploymentId": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+        "functionStartType": "hot",
+        "requestPath": "/product/optimum-nutrition-gold-standard-whey-2-27kg",
+        "p50": 1661,
+        "n": 9
+      },
+      {
+        "deploymentId": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+        "functionStartType": "hot",
+        "requestPath": "/product/per4m-creatine-sherbet-sticks-20-x-6-1g",
+        "p50": 1218,
+        "n": 9
+      },
+      {
+        "deploymentId": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+        "functionStartType": "hot",
+        "requestPath": "/product/usn-muscle-fuel-anabolic-4kg",
+        "p50": 751,
+        "n": 8
+      }
+    ],
+    "earlier_warm_median_ms": {
+      "usn": {
+        "value": 703,
+        "n": 2
+      },
+      "per4m_sticks": {
+        "value": 1205,
+        "n": 2
+      },
+      "optimum": {
+        "value": 1516,
+        "n": 4
+      }
+    },
+    "interpretation": "Ordinary Vercel function observations on the same released build. Route-specific samples are too small to support a sustained change; NOCCO has no samples in this window. No additional monitoring plan or artificial affiliate traffic."
+  }
+}

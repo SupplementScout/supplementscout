@@ -1,0 +1,476 @@
+{
+  "retailer_id": 17,
+  "approved_index_sha256": "184d61f74c4bc04b3e8dc27a413fb7892ed3290e9f78e4bff6220e5952977769",
+  "from": {
+    "offers": 1293,
+    "in_stock": 1076,
+    "out_of_stock": 217
+  },
+  "to": {
+    "offers": 1306,
+    "in_stock": 1085,
+    "out_of_stock": 221
+  },
+  "verified_business_delta": {
+    "offers": 13,
+    "mappings": 13,
+    "initial_history": 13,
+    "canonical_products": 6,
+    "canonical_variants": 7,
+    "canonical_metadata_updates": 0,
+    "retailers": 0
+  },
+  "guarded_v2_counts_before": {
+    "offers": 1293,
+    "products": 1593,
+    "price_history": 1293,
+    "product_variants": 4832,
+    "retailer_products": 1293
+  },
+  "guarded_v2_counts_after": {
+    "offers": 1304,
+    "products": 1599,
+    "price_history": 1304,
+    "product_variants": 4839,
+    "retailer_products": 1304
+  },
+  "previous_rows_reconciled_unchanged": 1293,
+  "source": {
+    "captured_at": "2026-12-10T14:45:01.209Z",
+    "sha256": "5b2019a95b1e193bfb628d49b1687517a6332633cf88bbd7a7b4431a72e2daf2"
+  },
+  "production_readback_at": "2026-12-10T14:55:24.688Z",
+  "scopes": [
+    {
+      "profile": "per4m-completion-existing-v2-paid-1",
+      "group": "A1",
+      "status": "PASS",
+      "requested": 4,
+      "readback_at": "2026-12-10T14:50:44.062Z",
+      "rows": [
+        {
+          "plan_fingerprint": "7dc800c23c457e46cf6ae5e253133470",
+          "product_id": "1291",
+          "product_variant_id": "3905",
+          "retailer_product_id": "6274",
+          "offer_id": "6087",
+          "price_history_id": "81007",
+          "external_variant_id": "60973538804046",
+          "product_name": "Per4m Multi-Blend Collagen 301g",
+          "variant_name": "Unflavoured / 301g",
+          "price": "28.34",
+          "shipping_cost": "2.49",
+          "total_price": "30.83",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-301g?variant=60973538804046&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "6f1d9e53b05454debfb78ae0d25270eb3fdbe10f3cf38efad0f70c7f71a96ef3",
+          "source_row_fingerprint": "769f03a6e90ea5030a8fb16ce5cd627e907ee79609c791a45aa69c2ece7cef71",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Unflavoured"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-301g?variant=60973538804046",
+          "canonical_slug": "per4m-multi-blend-collagen-301g",
+          "kind": "existing",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "7fec5bd0637891b6cf37b7f9800debb1",
+          "product_id": "882",
+          "product_variant_id": "1398",
+          "retailer_product_id": "6275",
+          "offer_id": "6088",
+          "price_history_id": "81008",
+          "external_variant_id": "60943581544782",
+          "product_name": "PER4M Energy Pre Workout 390g",
+          "variant_name": "Gummy Worms / 390g",
+          "price": "22.94",
+          "shipping_cost": "2.49",
+          "total_price": "25.43",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-390g?variant=60943581544782&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "6f1d9e53b05454debfb78ae0d25270eb3fdbe10f3cf38efad0f70c7f71a96ef3",
+          "source_row_fingerprint": "f91111383ec4f559ed201e8ba09ee1c6c538acfebc66ab34bf1983c04aeb9f98",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Gummy Worms"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-390g?variant=60943581544782",
+          "canonical_slug": "per4m-energy-pre-workout-390g",
+          "kind": "existing",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "978a2bf7f075bc9498f008e2b91c8391",
+          "product_id": "789",
+          "product_variant_id": "3592",
+          "retailer_product_id": "6276",
+          "offer_id": "6089",
+          "price_history_id": "81009",
+          "external_variant_id": "60975603024206",
+          "product_name": "Per4m Pre-Workout Stim 570g",
+          "variant_name": "Gummy Worms / 570g",
+          "price": "32.39",
+          "shipping_cost": "2.49",
+          "total_price": "34.88",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-pre-570g?variant=60975603024206&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "6f1d9e53b05454debfb78ae0d25270eb3fdbe10f3cf38efad0f70c7f71a96ef3",
+          "source_row_fingerprint": "4314371acf3ed8a5d89f8387d68a052491d2990f9789206b57651a9af4791ebd",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Gummy Worms"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-pre-570g?variant=60975603024206",
+          "canonical_slug": "per4m-pre-workout-stim-570g",
+          "kind": "existing",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "9bba20fc7033d6bdba6c21e8b116e8a0",
+          "product_id": "1010",
+          "product_variant_id": "2090",
+          "retailer_product_id": "6277",
+          "offer_id": "6090",
+          "price_history_id": "81010",
+          "external_variant_id": "60870327107918",
+          "product_name": "PER4M Plant Advanced Vegan Protein 900g",
+          "variant_name": "Strawberry Creme / 900g",
+          "price": "24.29",
+          "shipping_cost": "2.49",
+          "total_price": "26.78",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-plant-protein-900g?variant=60870327107918&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "6f1d9e53b05454debfb78ae0d25270eb3fdbe10f3cf38efad0f70c7f71a96ef3",
+          "source_row_fingerprint": "9c9cf83641b39e25a0e9b346790a402c16c4de5326958b6d20cc4d72e28d6b6c",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Strawberry Creme"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-plant-protein-900g?variant=60870327107918",
+          "canonical_slug": "per4m-plant-advanced-vegan-protein-900g",
+          "kind": "existing",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        }
+      ],
+      "counts": {
+        "offers": 1297,
+        "in_stock": 1076,
+        "out_of_stock": 221
+      },
+      "approved_package_sha256": "5805b1e7da14787004e69f4e8efec3c5dc44a9306cd9374f4b0a550792948c8d"
+    },
+    {
+      "profile": "per4m-completion-missing-variants-v2-paid-1",
+      "group": "A2",
+      "status": "PASS",
+      "requested": 1,
+      "readback_at": "2026-12-10T14:51:24.120Z",
+      "rows": [
+        {
+          "plan_fingerprint": "caea0966115360983222b4d0634fa9f3",
+          "product_id": "1566",
+          "product_variant_id": "5315",
+          "retailer_product_id": "6278",
+          "offer_id": "6091",
+          "price_history_id": "81011",
+          "external_variant_id": "60752644145486",
+          "product_name": "PER4M Energy Pre Workout Shots 12 x 100ml",
+          "variant_name": "Gummy Worms / 100 ml / Box of 12",
+          "price": "22.55",
+          "shipping_cost": "2.49",
+          "total_price": "25.04",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-shot-12x100ml?variant=60752644145486&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "d89ffc5e8348ef3bbfddd1dcda9e649ddc38bfaf980804f58d0cadbdb8727d08",
+          "source_row_fingerprint": "da1fbb612109a7e339e26552ebe1d8f230b84f8fde78794f89ac844bb99a0f05",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Gummy Worms"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-shot-12x100ml?variant=60752644145486",
+          "canonical_slug": "per4m-energy-pre-workout-shots-12-x-100ml",
+          "kind": "create_variant",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        }
+      ],
+      "counts": {
+        "offers": 1298,
+        "in_stock": 1077,
+        "out_of_stock": 221
+      },
+      "approved_package_sha256": "c9d64b2bd9c106bb813c89153f4e8b1cc53e2d7f1e1b4ef2a9cd5d8746a746e4"
+    },
+    {
+      "profile": "per4m-completion-anchors-v2-paid-1",
+      "group": "A3",
+      "status": "PASS",
+      "requested": 4,
+      "readback_at": "2026-12-10T14:52:06.604Z",
+      "rows": [
+        {
+          "plan_fingerprint": "6cd01d6f20c4d57a04993b46a5fa6e3c",
+          "product_id": "1632",
+          "product_variant_id": "5316",
+          "retailer_product_id": "6279",
+          "offer_id": "6092",
+          "price_history_id": "81012",
+          "external_variant_id": "60943560737102",
+          "product_name": "PER4M Glutamine 400g",
+          "variant_name": "Unflavoured / 400 g",
+          "price": "21.14",
+          "shipping_cost": "2.49",
+          "total_price": "23.63",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-glutamine-400g?variant=60943560737102&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "1025648205fef3bf02d762f5c9a4a07a572c6cdeaef6110aea40dc8fd03cbe6d",
+          "source_row_fingerprint": "f637f2191997f2926fd1f9645dd7849c1cf4f487c9715115016fbbc0cb385ea1",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Unflavoured"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-glutamine-400g?variant=60943560737102",
+          "canonical_slug": "per4m-glutamine-400g",
+          "kind": "create_reviewed_variant",
+          "canonical_product_action": "create_or_reuse_reviewed",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "b0ba63c428573c6f226938d38914e96b",
+          "product_id": "1633",
+          "product_variant_id": "5317",
+          "retailer_product_id": "6280",
+          "offer_id": "6093",
+          "price_history_id": "81013",
+          "external_variant_id": "60870315704654",
+          "product_name": "Per4m Cream of Rice 2kg",
+          "variant_name": "Cherry Bakewell / 2000 g",
+          "price": "22.55",
+          "shipping_cost": "2.49",
+          "total_price": "25.04",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315704654&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "1025648205fef3bf02d762f5c9a4a07a572c6cdeaef6110aea40dc8fd03cbe6d",
+          "source_row_fingerprint": "162196b5b6233e79192358fbfbdc5f73051e740dead0741cb4d7b9703c3ea094",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Cherry Bakewell"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315704654",
+          "canonical_slug": "per4m-cream-of-rice-2kg",
+          "kind": "create_reviewed_variant",
+          "canonical_product_action": "create_or_reuse_reviewed",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "a91ffc2a4142fd4bfb95709f7f9ab9fb",
+          "product_id": "1634",
+          "product_variant_id": "5318",
+          "retailer_product_id": "6281",
+          "offer_id": "6094",
+          "price_history_id": "81014",
+          "external_variant_id": "60870331007310",
+          "product_name": "PER4M Hydrate Advanced Electrolyte Shot 12 x 100ml",
+          "variant_name": "Strawberry Blackcurrant / 100 ml / Box of 12",
+          "price": "21.14",
+          "shipping_cost": "2.49",
+          "total_price": "23.63",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-hydrate-advanced-electrolyte-shot-12x100ml?variant=60870331007310&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "1025648205fef3bf02d762f5c9a4a07a572c6cdeaef6110aea40dc8fd03cbe6d",
+          "source_row_fingerprint": "edddf50d34c565c5ac0ae16f07a46c182b0f84ea2816771bbe41b0441cd073cd",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Strawberry Blackcurrant"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-hydrate-advanced-electrolyte-shot-12x100ml?variant=60870331007310",
+          "canonical_slug": "per4m-hydrate-advanced-electrolyte-shot-12-x-100ml",
+          "kind": "create_reviewed_variant",
+          "canonical_product_action": "create_or_reuse_reviewed",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "b7f278261176bfa246cc4ab80eb97a08",
+          "product_id": "1635",
+          "product_variant_id": "5319",
+          "retailer_product_id": "6282",
+          "offer_id": "6095",
+          "price_history_id": "81015",
+          "external_variant_id": "60943615492430",
+          "product_name": "PER4M Multi-Blend Collagen MINI 60g",
+          "variant_name": "Strawberry Blackcurrant / 60 g",
+          "price": "11.97",
+          "shipping_cost": "2.49",
+          "total_price": "14.46",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-60g?variant=60943615492430&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "1025648205fef3bf02d762f5c9a4a07a572c6cdeaef6110aea40dc8fd03cbe6d",
+          "source_row_fingerprint": "711a4d309d0da4e06e938e1d7e3fc45cff33df239cf49a85803dc0a549586a2d",
+          "plan_kind": "feed",
+          "source_options": {
+            "Flavour": "Strawberry Blackcurrant"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-60g?variant=60943615492430",
+          "canonical_slug": "per4m-multi-blend-collagen-mini-60g",
+          "kind": "create_reviewed_variant",
+          "canonical_product_action": "create_or_reuse_reviewed",
+          "replay": "REJECTED_ZERO_WRITES"
+        }
+      ],
+      "counts": {
+        "offers": 1302,
+        "in_stock": 1081,
+        "out_of_stock": 221
+      },
+      "approved_package_sha256": "939cda550972427abc17cb27d8f43fdb410ca39375f905064324851cfed9182c"
+    },
+    {
+      "profile": "per4m-completion-count-anchors-v2-paid-1",
+      "group": "A4",
+      "status": "PASS",
+      "requested": 2,
+      "readback_at": "2026-12-10T14:52:44.775Z",
+      "rows": [
+        {
+          "plan_fingerprint": "81a186060e8b663bb721762417333392",
+          "product_id": "1636",
+          "product_variant_id": "5320",
+          "retailer_product_id": "6283",
+          "offer_id": "6096",
+          "price_history_id": "81016",
+          "external_variant_id": "60943860531534",
+          "product_name": "PER4M KSM-66 Ashwagandha 60 Capsules",
+          "variant_name": "60 capsules",
+          "price": "21.14",
+          "shipping_cost": "2.49",
+          "total_price": "23.63",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-ksm-66-ashwaghanda-60-caps?variant=60943860531534&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "45fe6d9e732281e5624f482391c9739a4cbf26e657e245d7e9bad77a52a7c1bf",
+          "source_row_fingerprint": "f75aab4479c0128dc43973813b7f404ffc4b548bda426ba5f50b5a0da6e1207c",
+          "plan_kind": "feed",
+          "source_options": {
+            "Size": "60 Caps"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-ksm-66-ashwaghanda-60-caps?variant=60943860531534",
+          "canonical_slug": "per4m-ksm-66-ashwagandha-60-capsules",
+          "kind": "create_reviewed_variant",
+          "canonical_product_action": "create_or_reuse_reviewed",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "4e7325d43bbd1bdbe4a4baaf16fe9721",
+          "product_id": "1637",
+          "product_variant_id": "5321",
+          "retailer_product_id": "6284",
+          "offer_id": "6097",
+          "price_history_id": "81017",
+          "external_variant_id": "60943752954190",
+          "product_name": "PER4M Sleep 120 Capsules",
+          "variant_name": "120 capsules",
+          "price": "26.99",
+          "shipping_cost": "2.49",
+          "total_price": "29.48",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-sleep-120-caps?variant=60943752954190&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "45fe6d9e732281e5624f482391c9739a4cbf26e657e245d7e9bad77a52a7c1bf",
+          "source_row_fingerprint": "ce3586a98eb0c74c70d280e0e2fef10d1d70000106b4ed372b83d0363728e2d9",
+          "plan_kind": "feed",
+          "source_options": {
+            "Size": "120 Caps"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-sleep-120-caps?variant=60943752954190",
+          "canonical_slug": "per4m-sleep-120-capsules",
+          "kind": "create_reviewed_variant",
+          "canonical_product_action": "create_or_reuse_reviewed",
+          "replay": "REJECTED_ZERO_WRITES"
+        }
+      ],
+      "counts": {
+        "offers": 1304,
+        "in_stock": 1083,
+        "out_of_stock": 221
+      },
+      "approved_package_sha256": "296d892286309b2f9c8db5e3db53303cf0eef04169424ff96903a06d478e401f"
+    },
+    {
+      "profile": "abe-two-exact-alias-v4-paid-1",
+      "group": "B",
+      "status": "PASS",
+      "requested": 2,
+      "readback_at": "2026-12-10T14:53:34.538Z",
+      "rows": [
+        {
+          "plan_fingerprint": "e1d1dd0c9f8d5528b265d2a142dd0bfe",
+          "product_id": "881",
+          "product_variant_id": "1388",
+          "retailer_product_id": "6285",
+          "offer_id": "6098",
+          "price_history_id": "81018",
+          "external_variant_id": "60766286807374",
+          "product_name": "ABE All Black Everything Pre-Workout 375g",
+          "variant_name": "Energy Flavour / 375g",
+          "price": "22.85",
+          "shipping_cost": "2.49",
+          "total_price": "25.34",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766286807374&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "dbbc3565739b5b3ff29e206a4137eee3dd42f21aad25fd3c74c345a08bae8b9f",
+          "source_row_fingerprint": "f7272a13e38f9c6b565f2f27af11466f12e8ab4d38620f27b34ca6d3f3ad1670",
+          "plan_kind": "manual",
+          "source_options": {
+            "Flavour": "Energy"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766286807374",
+          "canonical_slug": "abe-all-black-everything-pre-workout-375g",
+          "kind": "existing",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        },
+        {
+          "plan_fingerprint": "dc95b025c64bda16d51c4e60da18435d",
+          "product_id": "881",
+          "product_variant_id": "1389",
+          "retailer_product_id": "6286",
+          "offer_id": "6099",
+          "price_history_id": "81019",
+          "external_variant_id": "60766287200590",
+          "product_name": "ABE All Black Everything Pre-Workout 375g",
+          "variant_name": "Strwberry Mojito / 375g",
+          "price": "22.85",
+          "shipping_cost": "2.49",
+          "total_price": "25.34",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766287200590&bg_ref=1MzLuFD8Vv",
+          "artifact_sha256": "dbbc3565739b5b3ff29e206a4137eee3dd42f21aad25fd3c74c345a08bae8b9f",
+          "source_row_fingerprint": "b790a5d93a12d51dd15adf15f05875c4d0d31492f27c4a3ddc4229bcb34aaf12",
+          "plan_kind": "manual",
+          "source_options": {
+            "Flavour": "Strawberry Mojito"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766287200590",
+          "canonical_slug": "abe-all-black-everything-pre-workout-375g",
+          "kind": "existing",
+          "canonical_product_action": "existing",
+          "replay": "REJECTED_ZERO_WRITES"
+        }
+      ],
+      "counts": {
+        "offers": 1306,
+        "in_stock": 1085,
+        "out_of_stock": 221
+      },
+      "approved_package_sha256": "6c31ce76d14f6d8516480fd7707f77b56a3a05313e4ab2eb8791a0adf0c991f2"
+    }
+  ],
+  "public_receipt": {
+    "file": "PPLABS-1306-EXACT-PUBLIC-VERIFICATION-2026-12-10.json",
+    "sha256": "c1d7a7850740c1a1908b2395bdc883fc62e0b3887a60cd0a640555e7cd2fadfb"
+  },
+  "approval_replays_rejected_without_writes": 13
+}

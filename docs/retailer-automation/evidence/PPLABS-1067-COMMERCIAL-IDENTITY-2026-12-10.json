@@ -1,0 +1,983 @@
+{
+  "status": "PENDING_OWNER_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_sha256": "42264e59fb8e51712a0b6f940998bf78daca30c3c9d6c9fdeb51ba3b03a7191d",
+  "source_captured_at": "2026-12-10T09:11:09.669Z",
+  "canonical_readback_at": "2026-12-10T09:21:05.446Z",
+  "families": [
+    {
+      "source_parent": "16088923898190",
+      "raw_source_family": "HUEL Complete Nutrition Bar 12x55g",
+      "canonical_family": "Huel Complete Nutrition Bar 12 x 55g",
+      "canonical_product_id": null,
+      "physical_pack": "12 × 55 g retail case for these exact SKUs. Separate 51 g recipe and case are excluded.",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Huel/HUEL-Complete-Nutrition-Bar-12x55g/",
+        "https://rednevaltrading.com/product/huel-chocolate-caramel-complete-nutrition-bar-55g/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60920644632910",
+          "source_sku": "HUE027",
+          "source_flavour": "Chocolate Caramel",
+          "native_options": {
+            "Flavour": "Chocolate Caramel"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/huel-complete-nutrition-bar-12x55g?variant=60920644632910",
+          "source_price": "28.84",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 55,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "5d7b26203345df1c3e96c90290775ad6",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60920644665678",
+          "source_sku": "HUE028",
+          "source_flavour": "Chocolate Fudge Brownie",
+          "native_options": {
+            "Flavour": "Chocolate Fudge Brownie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/huel-complete-nutrition-bar-12x55g?variant=60920644665678",
+          "source_price": "28.84",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 55,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60920644698446",
+          "source_sku": "HUE029",
+          "source_flavour": "Dark Chocolate and Raspberry",
+          "native_options": {
+            "Flavour": "Dark Chocolate and Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/huel-complete-nutrition-bar-12x55g?variant=60920644698446",
+          "source_price": "28.84",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 55,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60920644731214",
+          "source_sku": "HUE030",
+          "source_flavour": "Chocolate Cookie Dough",
+          "native_options": {
+            "Flavour": "Chocolate Cookie Dough"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/huel-complete-nutrition-bar-12x55g?variant=60920644731214",
+          "source_price": "28.84",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 55,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16091838349646",
+      "raw_source_family": "NutriSport H3avyweight Whey Protein Complex 6kg",
+      "canonical_family": "NutriSport H3avyweight Whey Protein Complex 6kg",
+      "canonical_product_id": null,
+      "physical_pack": "Exact 6 kg case across four supplier SKUs, distinct from existing 500 g pack (1272).",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/NutriSport/NutriSport-H3avyweight-Whey-Protein-Complex-6kg/",
+        "https://nutrisport.co.uk/product/5-H3AVYWEIGHT-WHEY-PROTEIN-COMPLEX.html"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60935490175310",
+          "source_sku": "NSP178",
+          "source_flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-h3avyweight-whey-protein-complex-6kg?variant=60935490175310",
+          "source_price": "74.79",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 6000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "bbd6b0bdba0611b2ec19ac9c2ad09722",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60935490208078",
+          "source_sku": "NSP180",
+          "source_flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-h3avyweight-whey-protein-complex-6kg?variant=60935490208078",
+          "source_price": "74.79",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 6000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60935490240846",
+          "source_sku": "NSP179",
+          "source_flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-h3avyweight-whey-protein-complex-6kg?variant=60935490240846",
+          "source_price": "74.79",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 6000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60935490273614",
+          "source_sku": "NSP177",
+          "source_flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-h3avyweight-whey-protein-complex-6kg?variant=60935490273614",
+          "source_price": "74.79",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 6000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16080853958990",
+      "raw_source_family": "Nutri Vegan Pure Plant Protein 1.2kg",
+      "canonical_family": "Nutri Vegan Pure Plant Protein 1.2kg",
+      "canonical_product_id": null,
+      "physical_pack": "Exact 1.2 kg pea, rice and soya blend from native parent and six SKUs. Distinct from 500 g and 908 g packs.",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/NutriVegan/Nutri-Vegan-Pure-Plant-Protein-1-2Kg/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60870328549710",
+          "source_sku": "NSP205",
+          "source_flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328549710",
+          "source_price": "21.25",
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60870328582478",
+          "source_sku": "NSP204",
+          "source_flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328582478",
+          "source_price": "21.25",
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60870328615246",
+          "source_sku": "NSP203",
+          "source_flavour": "Banana",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328615246",
+          "source_price": "21.25",
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60870328648014",
+          "source_sku": "NSP206",
+          "source_flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328648014",
+          "source_price": "21.25",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "77fb202e20d55f086ebd2acaff551b6c",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870328680782",
+          "source_sku": "NSP208",
+          "source_flavour": "Unflavoured",
+          "native_options": {
+            "Flavour": "Unflavoured"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328680782",
+          "source_price": "21.25",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60870328713550",
+          "source_sku": "NSP207",
+          "source_flavour": "Raspberry",
+          "native_options": {
+            "Flavour": "Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutri-vegan-pure-plant-protein-1-2kg?variant=60870328713550",
+          "source_price": "21.25",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 1200,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16080854417742",
+      "raw_source_family": "Alpha Neon Pumped TF 380g",
+      "canonical_family": "Alpha Neon Pumped TF 380g",
+      "canonical_product_id": null,
+      "physical_pack": "Exact 380 g non-stimulant pump range. Energy is an explicitly listed flavour of the same formula.",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Alpha-Neon/Alpha-Neon-Pumped-TF-380g/",
+        "https://proteinbargainwholesale.co.uk/products/alpha-neon-pumped-tf"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60870329532750",
+          "source_sku": "NEO023",
+          "source_flavour": "Cherry Cola",
+          "native_options": {
+            "Flavour": "Cherry Cola"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/alpha-neon-pumped-tf-380g?variant=60870329532750",
+          "source_price": "34.76",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 380,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "ce185ea3b93cae7b870d5f5462b43a79",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870329565518",
+          "source_sku": "NEO021",
+          "source_flavour": "Energy",
+          "native_options": {
+            "Flavour": "Energy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/alpha-neon-pumped-tf-380g?variant=60870329565518",
+          "source_price": "34.76",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 380,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60870329598286",
+          "source_sku": "NEO020",
+          "source_flavour": "Rainbow Candy",
+          "native_options": {
+            "Flavour": "Rainbow Candy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/alpha-neon-pumped-tf-380g?variant=60870329598286",
+          "source_price": "34.76",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 380,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60870329631054",
+          "source_sku": "NEO022",
+          "source_flavour": "Raspberry Lemonade",
+          "native_options": {
+            "Flavour": "Raspberry Lemonade"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/alpha-neon-pumped-tf-380g?variant=60870329631054",
+          "source_price": "34.76",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 380,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16093486350670",
+      "raw_source_family": "Bloom Greens & Superfoods 180g",
+      "canonical_family": "Bloom Greens 180g",
+      "canonical_product_id": "1290",
+      "physical_pack": "Same 180 g Greens & Superfoods powder and four exact active variants.",
+      "proof": [
+        "https://www.dolphinfitness.co.uk/en/bloom-greens-and-superfoods-180g/475482/strawberry-kiwi"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60943597338958",
+          "source_sku": "OOM009",
+          "source_flavour": "Strawberry Kiwi",
+          "native_options": {
+            "Flavour": "Strawberry Kiwi"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/bloom-greens-180g?variant=60943597338958",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": "3868",
+          "physical_dimensions": {
+            "size": 180,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "0fb68ef6a955efceff822d302321b6a3",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "61444694212942",
+          "source_sku": "OOM008",
+          "source_flavour": "Berry",
+          "native_options": {
+            "Flavour": "Berry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/bloom-greens-180g?variant=61444694212942",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": "3770",
+          "physical_dimensions": {
+            "size": 180,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "9576603d62835fbd2c56373dd13432c2",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "61444694245710",
+          "source_sku": "OOM007",
+          "source_flavour": "Mango",
+          "native_options": {
+            "Flavour": "Mango"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/bloom-greens-180g?variant=61444694245710",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": "3866",
+          "physical_dimensions": {
+            "size": 180,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "8b438448398b2e49556b2b1824278523",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "61444694278478",
+          "source_sku": "OOM010",
+          "source_flavour": "Original",
+          "native_options": {
+            "Flavour": "Original"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/bloom-greens-180g?variant=61444694278478",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": "3867",
+          "physical_dimensions": {
+            "size": 180,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "ba2a08c4facdd0575658e42d1f2486b6",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16093565747534",
+      "raw_source_family": "Trained By JP EAA 300g",
+      "canonical_family": "Trained By JP EAA + Hydration 300g",
+      "canonical_product_id": "856",
+      "physical_pack": "EAA + Hydration 300 g proven by exact Sour Watermelon trade name, SKU and GTIN. Exact same-pack new flavours only. Fizzy Blue Bottle vs existing plural variant stays under alias review.",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Trained-By-JP/Trained-By-JP-EAA-300g-Fizzy-Blue-Bottle/",
+        "https://www.mygp.com/store/product/trained-by-jp-eaa-hydration-sour-watermelon-300g-powder"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60943842574670",
+          "source_sku": "TBJ021",
+          "source_flavour": "Sour Watermelon",
+          "native_options": {
+            "Flavour": "Sour Watermelon"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-eaa-300g?variant=60943842574670",
+          "source_price": "22.04",
+          "in_stock": true,
+          "canonical_variant_id": "1280",
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "04ec26ace1e4fd4951a4eb55ebff276e",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943842607438",
+          "source_sku": "TBJ018",
+          "source_flavour": "Fizzy Cola",
+          "native_options": {
+            "Flavour": "Fizzy Cola"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-eaa-300g?variant=60943842607438",
+          "source_price": "22.04",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "7cdca07e925212a578f51214b43a4a13",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943842640206",
+          "source_sku": "TBJ019",
+          "source_flavour": "Fizzy Blue Bottle",
+          "native_options": {
+            "Flavour": "Fizzy Blue Bottle"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-eaa-300g?variant=60943842640206",
+          "source_price": "22.04",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "HELD",
+          "reason": "Outside exact corroborated SKU set"
+        },
+        {
+          "source_variant_id": "60943842672974",
+          "source_sku": "TBJ017",
+          "source_flavour": "Sour Peach Ring",
+          "native_options": {
+            "Flavour": "Sour Peach Ring"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-eaa-300g?variant=60943842672974",
+          "source_price": "22.04",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "1c0f5bb444a3ccb658e916baf05e8110",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943842705742",
+          "source_sku": "TBJ020",
+          "source_flavour": "Sour Cherry",
+          "native_options": {
+            "Flavour": "Sour Cherry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-eaa-300g?variant=60943842705742",
+          "source_price": "22.04",
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "d0f5d8007df143dc2942ffc6ee6719b5",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16056105599310",
+      "raw_source_family": "Gorillalpha Thriller Juice 520g",
+      "canonical_family": "Gorillalpha Thriller Juice Pre-Workout 520g",
+      "canonical_product_id": "1421",
+      "physical_pack": "Exact GOR043 Raspberry & Lemonade Slushy SKU under existing Thriller Juice 520 g. The Sherbert spelling variant stays under alias review.",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Gorillalpha/",
+        "https://www.wolfsupplements.co.uk/products/gorillalpha-thriller-juice-520g"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60730755416398",
+          "source_sku": "GOR048",
+          "source_flavour": "Orange Lemonade Sherbert Slushy",
+          "native_options": {
+            "Flavour": "Orange Lemonade Sherbert Slushy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gor050?variant=60730755416398",
+          "source_price": "35.76",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 520,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "HELD",
+          "reason": "Outside exact corroborated SKU set"
+        },
+        {
+          "source_variant_id": "60730755449166",
+          "source_sku": "GOR043",
+          "source_flavour": "Raspberry & Lemonade Slushy",
+          "native_options": {
+            "Flavour": "Raspberry & Lemonade Slushy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/gor050?variant=60730755449166",
+          "source_price": "35.76",
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 520,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "1006d7d2be8659bf9c9a4f95b5c3dd67",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16074912334158",
+      "raw_source_family": "Mutant GEAAR 378g",
+      "canonical_family": "Mutant GEAAR 30 servings",
+      "canonical_product_id": "776",
+      "physical_pack": "Native 378 g parent has a live Sweet Iced Tea anchor under canonical 776. Each of the four enumerated wholesale SKUs shares the 378 g, 30-serving powder. Excludes the separate 400 g listing.",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Mutant/Mutant-GEAAR-378g/",
+        "https://www.dolphinfitness.co.uk/en/mutant-geaar-378g/229274/rocket-pop",
+        "https://b2b.ecosupplements.eu/product/geaar-rocket-pop-378g/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60835596140878",
+          "source_sku": "MUT125",
+          "source_flavour": "Peach Mango",
+          "native_options": {
+            "Flavour": "Peach Mango"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/mutant-geaar-378g?variant=60835596140878",
+          "source_price": "23.54",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "3bfb9d0150b1736eda2a2acc6539dea7",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60835596173646",
+          "source_sku": "MUT128",
+          "source_flavour": "Rocket Pop",
+          "native_options": {
+            "Flavour": "Rocket Pop"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/mutant-geaar-378g?variant=60835596173646",
+          "source_price": "23.54",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "0d72b2ae25a436da9bae313bfefe63b0",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60835596206414",
+          "source_sku": "MUT124",
+          "source_flavour": "Tropical Fruit Punch",
+          "native_options": {
+            "Flavour": "Tropical Fruit Punch"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/mutant-geaar-378g?variant=60835596206414",
+          "source_price": "23.54",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "4cbc7c51d67e5d742b2cddc95a0b5df1",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60835596271950",
+          "source_sku": "MUT126",
+          "source_flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/mutant-geaar-378g?variant=60835596271950",
+          "source_price": "23.54",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 30,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "16633349a6972af0f243e9e792f74084",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16080835510606",
+      "raw_source_family": "10X Athletic PUMP 600g",
+      "canonical_family": "10X Athletic PUMP Non-Stim Pre Workout 50 servings",
+      "canonical_product_id": "756",
+      "physical_pack": "Exact 600 g SKU set matches manufacturer non-stim PUMP, 50 × 12 g servings. Apple Attack and Cobra Ki match the active canonical 50-serving options. No servings facts are added as product metadata.",
+      "proof": [
+        "https://www.10xathletic.com/products/10x-pump?variant=39604411629619",
+        "https://www.tropicanawholesale.com/shop-by-brand/10X-Athletic/10X-Athletic-PUMP-600g/",
+        "https://www.dolphinfitness.co.uk/en/10x-athletic-pump-pre-workout-600g/316398/apple-attack"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60870224544078",
+          "source_sku": "10X028",
+          "source_flavour": "Wreck It Raz",
+          "native_options": {
+            "Flavour": "Wreck It Raz"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-pump-600g?variant=60870224544078",
+          "source_price": "36.44",
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "22ee11bf6bd96692cd07565bc7c41db2",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870224576846",
+          "source_sku": "10X024",
+          "source_flavour": "Fruit Bomb",
+          "native_options": {
+            "Flavour": "Fruit Bomb"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-pump-600g?variant=60870224576846",
+          "source_price": "36.44",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "fe27da10ca77e45bc40d730d4d70e4ce",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870224609614",
+          "source_sku": "10X023",
+          "source_flavour": "Cobra Ki",
+          "native_options": {
+            "Flavour": "Cobra Ki"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-pump-600g?variant=60870224609614",
+          "source_price": "36.44",
+          "in_stock": true,
+          "canonical_variant_id": "1974",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "d3a17084ee76aa0eac1215daea01486b",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870224642382",
+          "source_sku": "10X026",
+          "source_flavour": "Apple Attack",
+          "native_options": {
+            "Flavour": "Apple Attack"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-pump-600g?variant=60870224642382",
+          "source_price": "36.44",
+          "in_stock": true,
+          "canonical_variant_id": "885",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "b340759ceb9f3481e6d06ae516d78537",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870224675150",
+          "source_sku": "10X029",
+          "source_flavour": "Loco Limon",
+          "native_options": {
+            "Flavour": "Loco Limon"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-pump-600g?variant=60870224675150",
+          "source_price": "36.44",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "b950c439f1e78a64591c91744cef4aee",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870224707918",
+          "source_sku": "10X027",
+          "source_flavour": "Peach Purge",
+          "native_options": {
+            "Flavour": "Peach Purge"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-pump-600g?variant=60870224707918",
+          "source_price": "36.44",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "servings",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "b0888ffc77bb02bd3a8d187cbf0ccc21",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16054826598734",
+      "raw_source_family": "NXT Nutrition Beef Protein Isolate 1.8kg",
+      "canonical_family": "NXT Nutrition Beef Protein Isolate 1.8kg",
+      "canonical_product_id": "1370",
+      "physical_pack": "Exact NXT039 Blue Coconut 1.8 kg standard Beef Protein Isolate powder. Separate from the Professional range and 540 g SKU.",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Powders/NXT-Nutrition-Beef-Protein-Isolate-1-8kg/",
+        "https://nutricircle.co.uk/products/nxt-nutrition-beef-protein-isolate-1-8kg-blue-coconut"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60727026188622",
+          "source_sku": "NXT039",
+          "source_flavour": "Blue Coconut",
+          "native_options": {
+            "Flavour": "Blue Coconut"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt061?variant=60727026188622",
+          "source_price": "51.05",
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "fa026260fc5d9451f5ff10178ee81555",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16054760702286",
+      "raw_source_family": "Darkstims Pump V2 – 520g",
+      "canonical_family": "Darkstims Pump V2 Stim-Free Pre-Workout 520g",
+      "canonical_product_id": "1275",
+      "physical_pack": "Exact DRK025 Cherry 520 g V2 stim-free powder verified by supplier SKU, alongside four already mapped variants from this native parent.",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-category/Pump-Stim-Free/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "61448647016782",
+          "source_sku": "DRK025",
+          "source_flavour": "Cherry",
+          "native_options": {
+            "Flavour": "Cherry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/drk028?variant=61448647016782",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 520,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "SAME_PACK_NEW_VARIANT",
+          "plan_fingerprint": "9b9573cc534e370087105839e0b02cf8",
+          "protected_readonly_pass": true
+        }
+      ]
+    }
+  ]
+}

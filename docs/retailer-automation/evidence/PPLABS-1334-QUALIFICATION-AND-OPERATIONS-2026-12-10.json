@@ -1,0 +1,421 @@
+{
+  "production_lineage": {
+    "at": "2026-12-10T17:42:59.960Z",
+    "ledger": 277,
+    "ledger_hash": "ac295e625ac231f733273f45301c91821bbe62a9288ef5a7a1678d065d9fe815",
+    "expected_baseline_ledger": 277,
+    "role_contracts": [
+      {
+        "schema": "atomic_import_private",
+        "name": "assert_standard_plan",
+        "signature": "atomic_import_private.assert_standard_plan(jsonb)",
+        "body_md5": "3a2830598a65025924fe3ad666f69f94",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "sha256": "2b49a5a836d1737f63dcc2b088390e60819f007d1a977eb72b1fb6d6ae1e916d"
+      },
+      {
+        "schema": "atomic_import_private",
+        "name": "physical_count_matches",
+        "signature": "atomic_import_private.physical_count_matches(text,text,text)",
+        "body_md5": "d5f4244a1c7b34c1f58423a22e5c5877",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": false,
+        "sha256": "2c06fc05a02ab8b2c9962f097f3512274754ec1546af88c608999a6c54af035b"
+      },
+      {
+        "schema": "public",
+        "name": "apply_approved_product_import_plan",
+        "signature": "apply_approved_product_import_plan(uuid,text,text,text,bigint,text,text)",
+        "body_md5": "dfbac63d735cba7429dc4c84b91de6e7",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,service_role=X/postgres,retailer_catalogue_production_executor=X/postgres}",
+        "security_definer": true,
+        "sha256": "f0d7a666e37979eb1e8979bd959bed7ee9d44280497065a21299b413d9280da7"
+      },
+      {
+        "schema": "public",
+        "name": "apply_reviewed_product_variant_nutrition",
+        "signature": "apply_reviewed_product_variant_nutrition(jsonb,boolean)",
+        "body_md5": "aec75c09ec872c17ef26a4592bb56a3c",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "sha256": "6394a7518bb7a854f646481de836d52b2f021fc9ca133e26ae552f3f709488cb"
+      },
+      {
+        "schema": "public",
+        "name": "approve_reviewed_catalogue_import_plan",
+        "signature": "approve_reviewed_catalogue_import_plan(jsonb,text,text,text,text,timestamp with time zone)",
+        "body_md5": "8204b0d7550db8aa2c310473bf29d28b",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,retailer_catalogue_production_approver=X/postgres}",
+        "security_definer": true,
+        "sha256": "816d5a3fc7b5fc4daa558eacd2b1ed792ba54b948b10df73129840b4c1df6288"
+      },
+      {
+        "schema": "public",
+        "name": "atomic_import_apply_standard_plan_core",
+        "signature": "atomic_import_apply_standard_plan_core(jsonb)",
+        "body_md5": "b6c13bd86c688e5083e6f1f127fa3c09",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "sha256": "f919b9200d8fd29a3f9efda94b2e73d82e68bdffffb751862dea30953c1be15b"
+      },
+      {
+        "schema": "public",
+        "name": "atomic_import_validate_standard_plan_core",
+        "signature": "atomic_import_validate_standard_plan_core(jsonb)",
+        "body_md5": "2c7108652b77155abef23398ce9d750d",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "sha256": "82c52ed1b1ea61c209fc58f30ece725bf42c3909ffd8f95eae619843ac5ea097"
+      },
+      {
+        "schema": "public",
+        "name": "read_automation_review_queue_page_v1",
+        "signature": "read_automation_review_queue_page_v1(jsonb)",
+        "body_md5": "3398622942dd3149a49ae076d1e8d9fa",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "security_definer": false,
+        "sha256": "01c62f4dc1549aef5ad9e309c7a2746e4eb8f5d14fb157311b920734cf785de3"
+      }
+    ],
+    "counts": {
+      "offers": 1334,
+      "in_stock": 1094,
+      "out_of_stock": 240
+    },
+    "freeze": {
+      "registered": 0,
+      "enabled": 0,
+      "active_approvals": 0
+    },
+    "preserve": {
+      "products": [
+        "1276",
+        "1280"
+      ],
+      "offers": 52,
+      "physical_10reps_mappings": 25,
+      "published_gor_holds": 0
+    },
+    "rpc": {
+      "oid": 425638,
+      "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+    },
+    "legacy": [
+      {
+        "id": "1",
+        "slug": "gym-high-crea-4-elite",
+        "name": "GYM HIGH CREA-4 Elite Capsules",
+        "unit_count": 240,
+        "unit_type": "capsule",
+        "serving_count_verified": 60,
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "variant_id": "559",
+        "size_value": null,
+        "size_unit": null,
+        "is_default": true,
+        "nutrition_override": {},
+        "in_stock": true,
+        "total_price": null
+      },
+      {
+        "id": "1",
+        "slug": "gym-high-crea-4-elite",
+        "name": "GYM HIGH CREA-4 Elite Capsules",
+        "unit_count": 240,
+        "unit_type": "capsule",
+        "serving_count_verified": 60,
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "variant_id": "2965",
+        "size_value": "60",
+        "size_unit": "servings",
+        "is_default": false,
+        "nutrition_override": {},
+        "in_stock": true,
+        "total_price": "24.99"
+      },
+      {
+        "id": "967",
+        "slug": "gym-high-crea-4-elite-60-servings",
+        "name": "Gym High CREA-4 Elite 60 servings",
+        "unit_count": null,
+        "unit_type": null,
+        "serving_count_verified": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "variant_id": "1886",
+        "size_value": null,
+        "size_unit": null,
+        "is_default": true,
+        "nutrition_override": {},
+        "in_stock": null,
+        "total_price": null
+      }
+    ]
+  },
+  "staging_lineage": {
+    "ledger": 121,
+    "validator_sha256": "a232807053f588ed43d302212bb7dfc7b80f607d458fbb046a7ba141f8454787",
+    "apply_sha256": "0fb47d632b21b4323a16fd4e9a3ec9886b747a21014e247e8d73f7999a586209",
+    "v3_executor_sha256": "b6670a735282f9d04d0064ce2a3bdbbca055d1b99201a4db87fed2d50a25c734",
+    "v4_comparator_installed": false,
+    "proposed_forward_qualification": "REJECTS_STAGING_ATTESTATION"
+  },
+  "physical_count": {
+    "pr": 621,
+    "head": "554ea7cfcc32c57dd9d918cdb32c0595fa7f9e48",
+    "broad_held_head": "f69a7058fdb989bef2bb1ad15d1cce68fd5e3f71",
+    "forward_sha256": "e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e",
+    "rollback_sha256": "cc1d4ca4f93ba79e003d6cb3dfe7c2c6664c0d4eeceb27407d1f36b4dc59c3dd",
+    "previous_product_data_commits": [
+      "25dd99e8",
+      "ab4794e0",
+      "699e9d58",
+      "e9de712f",
+      "db205d2e",
+      "5b81223a",
+      "927dbd52",
+      "b93e6767"
+    ],
+    "isolated": {
+      "status": "PASS",
+      "rows": [
+        {
+          "sku": "PER312",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "6fcce12b37d9146f8bb58b54fa8e4143",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER352",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "47d412dda0e67134ef8912f0451ab8d0",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER169",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "b59de0354a60d428059ce235e7d11f6d",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER351",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "7fab48ca284de95edca9a614bbbeb2cf",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER331",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "0e8c35ae008410fea90dcf946bdc8626",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER333",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "5d6054c6ff494fc6080436e92ddbd2a4",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER313",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "de2de0962245000f564bb7761ca33e5d",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER334",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "d90ac5b01816f23e5142297831d896d1",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER392",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "506cd2b447117ffb8bbbca70a02ca4a1",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER170",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "aba7d4ed4e401b7327f6f6281ab15b3e",
+          "rollback": true,
+          "status": "PASS"
+        }
+      ],
+      "metadata_review_sql_rolled_back": [
+        "nine",
+        "softgel"
+      ],
+      "guards": [
+        "unused defaults",
+        "supported identical active peer",
+        "same-serving different pack",
+        "bound default",
+        "conflicting attached retailer pack",
+        "conflicting split count options",
+        "missing verified physical and serving facts",
+        "unverified unit-pricing flag",
+        "independent nutrition flag",
+        "raw size mismatch",
+        "unchanged raw source options",
+        "exact rollback and grants",
+        "forward and rollback replay rejection",
+        "staging lineage rejected"
+      ]
+    },
+    "historical_softgel": {
+      "historical_products": 3,
+      "constraints": [
+        "CHECK (((unit_count IS NULL) OR (unit_count > 0)))"
+      ]
+    },
+    "existing_indexes": [
+      "product_variants_product_key_unique",
+      "retailer_products_product_variant_id_idx",
+      "retailer_products_product_id_idx"
+    ]
+  },
+  "refresh": {
+    "pr": 620,
+    "head": "f69e4377102ae95f7ace555c77721db9cc8895ae",
+    "profiles": [
+      "fit-house",
+      "10reps",
+      "gladiator-nutrition",
+      "holland-barrett",
+      "simply-supplements",
+      "dolphin-vegan-protein",
+      "discount-supplements",
+      "kior-health",
+      "predators-gear",
+      "gladiator-nutrition-staging",
+      "jons-supplements"
+    ],
+    "aliases": [
+      "10-reps",
+      "dolphin-fitness"
+    ],
+    "legacy": "Six Pack separate runner, supported legacy report and no-op",
+    "original_historical_after_state": "Jon and Simply snapshots still missing",
+    "isolated_repeatable_read": "PASS",
+    "zero_execution_receipt_inconsistency": "REJECTED"
+  },
+  "natural": {
+    "review_queue": {
+      "id": 48502412713,
+      "status": "success",
+      "at": "2026-12-10T08:12:19Z"
+    },
+    "shared_refresh": {
+      "id": 48602451449,
+      "status": "failure",
+      "at": "2026-12-10T17:19:13Z",
+      "ten_reps_job": "failure",
+      "fit_house_job": "success",
+      "review_queue_job": "success"
+    },
+    "ten_reps_reference_source": "Blocked by confirmed prior HTTP 403. No new retailer request. No stock inference.",
+    "scheduler_platform_cause": "UNVERIFIED"
+  },
+  "supplier_contact": false,
+  "costs_added": 0
+}

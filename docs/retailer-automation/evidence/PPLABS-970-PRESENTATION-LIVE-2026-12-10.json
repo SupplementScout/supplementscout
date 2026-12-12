@@ -1,0 +1,903 @@
+{
+  "approved_commit": "ca8e3b1939b31a2af575adda5bcf5e461a78f3e4",
+  "reviewed_integration": "afdf22c31d895882ef94a79163ff09576599b4bb",
+  "deployed_commit": "3292e333db6e017f15e66672ae9650081c876c57",
+  "verified_git_tree": "6a4531ced24c8c822a0d194cf21321ee33886412",
+  "deployment_id": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+  "production_state": "READY",
+  "verified_redirects": [
+    [
+      "/product/35",
+      308,
+      "/product/727"
+    ],
+    [
+      "/product/7nutrition-citruline-malate-250g",
+      308,
+      "/product/727"
+    ],
+    [
+      "/product/727",
+      200
+    ]
+  ],
+  "public_cases": [
+    {
+      "key": "nocco-case",
+      "url": "https://www.supplementscout.co.uk/product/nocco-bcaa-drink-330ml?variant=4110",
+      "variant": "4110",
+      "status": 200,
+      "ttfb_ms": 1134,
+      "total_ms": 1239,
+      "compressed_bytes": 12550,
+      "heading": "Nocco BCAA Drink 12 × 330ml",
+      "heading_matches": true,
+      "details_match": true,
+      "net_weight": null,
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "5506"
+      ],
+      "selected_buy_ids": [
+        "5506"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "1",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/nocco-bcaa-drink-330ml",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "Nocco BCAA Drink 12 × 330ml",
+          "url": "https://www.supplementscout.co.uk/product/nocco-bcaa-drink-330ml",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 26.32,
+            "lowPrice": 26.32,
+            "offerCount": 1,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/nocco-bcaa-drink-330ml"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "nocco-single",
+      "url": "https://www.supplementscout.co.uk/product/nocco-bcaa-drink-330ml?variant=1687",
+      "variant": "1687",
+      "status": 200,
+      "ttfb_ms": 1034,
+      "total_ms": 1200,
+      "compressed_bytes": 9947,
+      "heading": "Nocco BCAA Drink 330ml",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": null,
+      "delivered_price_visible": null,
+      "stored_affiliate_ok": null,
+      "main_offer_ids": [],
+      "selected_buy_ids": [],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": null,
+      "available": null,
+      "no_selected_offer": true,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/nocco-bcaa-drink-330ml",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "usn-2kg",
+      "url": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg?variant=4563",
+      "variant": "4563",
+      "status": 200,
+      "ttfb_ms": 1083,
+      "total_ms": 1232,
+      "compressed_bytes": 13082,
+      "heading": "USN Muscle Fuel Anabolic 2kg",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": "Net weight 2 kg",
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "5457",
+        "4560"
+      ],
+      "selected_buy_ids": [
+        "5457"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "2",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "USN Muscle Fuel Anabolic 2kg",
+          "url": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 45,
+            "lowPrice": 36.86,
+            "offerCount": 2,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "usn-4kg",
+      "url": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg?variant=791",
+      "variant": "791",
+      "status": 200,
+      "ttfb_ms": 1106,
+      "total_ms": 1240,
+      "compressed_bytes": 12963,
+      "heading": "USN Muscle Fuel Anabolic 4kg",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": "Net weight 4 kg",
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "4872",
+        "1546"
+      ],
+      "selected_buy_ids": [
+        "4872"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "2",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "USN Muscle Fuel Anabolic 4kg",
+          "url": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 67.16,
+            "lowPrice": 64.6,
+            "offerCount": 2,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/usn-muscle-fuel-anabolic-4kg"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "optimum-450g",
+      "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=4566",
+      "variant": "4566",
+      "status": 200,
+      "ttfb_ms": 1897,
+      "total_ms": 1996,
+      "compressed_bytes": 15306,
+      "heading": "Optimum Nutrition Gold Standard 100% Whey 450g",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": "Net weight 450 g",
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "4563",
+        "5461"
+      ],
+      "selected_buy_ids": [
+        "4563"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "2",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "optimum-2270g",
+      "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg?variant=4565",
+      "variant": "4565",
+      "status": 200,
+      "ttfb_ms": 2102,
+      "total_ms": 2202,
+      "compressed_bytes": 15411,
+      "heading": "Optimum Nutrition Gold Standard 100% Whey 2.27kg",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": "Net weight 2.27 kg",
+      "delivered_price_visible": null,
+      "stored_affiliate_ok": null,
+      "main_offer_ids": [
+        "4562"
+      ],
+      "selected_buy_ids": [
+        "4562"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": null,
+      "available": "1",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "Optimum Nutrition Gold Standard 100% Whey 2.27kg",
+          "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 98,
+            "lowPrice": 98,
+            "offerCount": 1,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-gold-standard-whey-2-27kg"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "per4m-sticks",
+      "url": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g?variant=4941",
+      "variant": "4941",
+      "status": 200,
+      "ttfb_ms": 1569,
+      "total_ms": 1664,
+      "compressed_bytes": 11034,
+      "heading": "PER4M Creatine Sherbet Sticks 20 × 6.1g",
+      "heading_matches": true,
+      "details_match": true,
+      "net_weight": "Net weight 122 g",
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "5605"
+      ],
+      "selected_buy_ids": [
+        "5605"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "1",
+      "no_selected_offer": false,
+      "has_alternatives": false,
+      "canonical": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "PER4M Creatine Sherbet Sticks 20 × 6.1g",
+          "url": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 21.14,
+            "lowPrice": 21.14,
+            "offerCount": 1,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/per4m-creatine-sherbet-sticks-20-x-6-1g"
+          }
+        }
+      ],
+      "links": {
+        "variant": false,
+        "internal": true
+      }
+    },
+    {
+      "key": "ufit-case",
+      "url": "https://www.supplementscout.co.uk/product/ufit-25g-protein-milkshake-10-x-330ml?variant=4920",
+      "variant": "4920",
+      "status": 200,
+      "ttfb_ms": 1279,
+      "total_ms": 1385,
+      "compressed_bytes": 11971,
+      "heading": "UFIT 25g Protein Milkshake 10 × 330ml",
+      "heading_matches": true,
+      "details_match": true,
+      "net_weight": null,
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "5568"
+      ],
+      "selected_buy_ids": [
+        "5568"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "1",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/ufit-25g-protein-milkshake-10-x-330ml",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "UFIT 25g Protein Milkshake 10 × 330ml",
+          "url": "https://www.supplementscout.co.uk/product/ufit-25g-protein-milkshake-10-x-330ml",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 23.11,
+            "lowPrice": 23.11,
+            "offerCount": 1,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/ufit-25g-protein-milkshake-10-x-330ml"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "per4m-case-bar",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-bars-box-of-12-x-62g?variant=1457",
+      "variant": "1457",
+      "status": 200,
+      "ttfb_ms": 1478,
+      "total_ms": 1497,
+      "compressed_bytes": 13710,
+      "heading": "PER4M Protein Bars 12 × 62g",
+      "heading_matches": true,
+      "details_match": true,
+      "net_weight": "Net weight 744 g",
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "5615"
+      ],
+      "selected_buy_ids": [
+        "5615"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "1",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/per4m-protein-bars-box-of-12-x-62g",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "PER4M Protein Bars 12 × 62g",
+          "url": "https://www.supplementscout.co.uk/product/per4m-protein-bars-box-of-12-x-62g",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 27.59,
+            "lowPrice": 27.59,
+            "offerCount": 1,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/per4m-protein-bars-box-of-12-x-62g"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "per4m-single-bar",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-bar-62g?variant=2339",
+      "variant": "2339",
+      "status": 200,
+      "ttfb_ms": 1541,
+      "total_ms": 1628,
+      "compressed_bytes": 10185,
+      "heading": "PER4M Protein Bar 62g",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": "Net weight 62 g",
+      "delivered_price_visible": null,
+      "stored_affiliate_ok": null,
+      "main_offer_ids": [],
+      "selected_buy_ids": [],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": null,
+      "available": null,
+      "no_selected_offer": true,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/per4m-protein-bar-62g",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "single-powder",
+      "url": "https://www.supplementscout.co.uk/product/per4m-egg-white-protein-900g?variant=4976",
+      "variant": "4976",
+      "status": 200,
+      "ttfb_ms": 1307,
+      "total_ms": 1394,
+      "compressed_bytes": 11497,
+      "heading": "PER4M Egg White Protein 900g",
+      "heading_matches": true,
+      "details_match": true,
+      "net_weight": "Net weight 900 g",
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "5660"
+      ],
+      "selected_buy_ids": [
+        "5660"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "1",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/per4m-egg-white-protein-900g",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "PER4M Egg White Protein 900g",
+          "url": "https://www.supplementscout.co.uk/product/per4m-egg-white-protein-900g",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 29.19,
+            "lowPrice": 29.19,
+            "offerCount": 1,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/per4m-egg-white-protein-900g"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "capsules",
+      "url": "https://www.supplementscout.co.uk/product/gym-high-crea-4-elite?variant=2965",
+      "variant": "2965",
+      "status": 200,
+      "ttfb_ms": 3401,
+      "total_ms": 3494,
+      "compressed_bytes": 18127,
+      "heading": "GYM HIGH CREA-4 Elite Capsules 60 servings",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": null,
+      "delivered_price_visible": null,
+      "stored_affiliate_ok": null,
+      "main_offer_ids": [
+        "1912",
+        "1"
+      ],
+      "selected_buy_ids": [
+        "1"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": null,
+      "available": "2",
+      "no_selected_offer": false,
+      "has_alternatives": false,
+      "canonical": "https://www.supplementscout.co.uk/product/gym-high-crea-4-elite",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "GYM HIGH CREA-4 Elite Capsules 60 servings",
+          "url": "https://www.supplementscout.co.uk/product/gym-high-crea-4-elite",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 25.99,
+            "lowPrice": 25.99,
+            "offerCount": 2,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/gym-high-crea-4-elite"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "tablets",
+      "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-opti-men-90-tablets?variant=341",
+      "variant": "341",
+      "status": 200,
+      "ttfb_ms": 1212,
+      "total_ms": 1311,
+      "compressed_bytes": 11357,
+      "heading": "Optimum Nutrition Opti-Men 90 Tablets",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": null,
+      "delivered_price_visible": null,
+      "stored_affiliate_ok": null,
+      "main_offer_ids": [
+        "2765",
+        "346"
+      ],
+      "selected_buy_ids": [
+        "2765"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": null,
+      "available": "2",
+      "no_selected_offer": false,
+      "has_alternatives": false,
+      "canonical": "https://www.supplementscout.co.uk/product/optimum-nutrition-opti-men-90-tablets",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "Optimum Nutrition Opti-Men 90 Tablets",
+          "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-opti-men-90-tablets",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 19.99,
+            "lowPrice": 18.99,
+            "offerCount": 2,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/optimum-nutrition-opti-men-90-tablets"
+          }
+        }
+      ],
+      "links": {
+        "variant": false,
+        "internal": true
+      }
+    },
+    {
+      "key": "same-pack-orange",
+      "url": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings?variant=4084",
+      "variant": "4084",
+      "status": 200,
+      "ttfb_ms": 1608,
+      "total_ms": 1705,
+      "compressed_bytes": 13867,
+      "heading": "Naughty Boy Energy Pre-Workout 30 servings",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": null,
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "5606"
+      ],
+      "selected_buy_ids": [
+        "5606"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "1",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "Naughty Boy Energy Pre-Workout 30 servings",
+          "url": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 27.1,
+            "lowPrice": 27.1,
+            "offerCount": 1,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    },
+    {
+      "key": "same-pack-pineapple",
+      "url": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings?variant=972",
+      "variant": "972",
+      "status": 200,
+      "ttfb_ms": 1656,
+      "total_ms": 1762,
+      "compressed_bytes": 17786,
+      "heading": "Naughty Boy Energy Pre-Workout 30 servings",
+      "heading_matches": true,
+      "details_match": null,
+      "net_weight": null,
+      "delivered_price_visible": true,
+      "stored_affiliate_ok": true,
+      "main_offer_ids": [
+        "975",
+        "5578"
+      ],
+      "selected_buy_ids": [
+        "975"
+      ],
+      "cross_variant_pplabs_primary": [],
+      "exact_expected_offer_visible": true,
+      "available": "2",
+      "no_selected_offer": false,
+      "has_alternatives": true,
+      "canonical": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings",
+      "canonical_matches": true,
+      "robots": null,
+      "product_schema": [
+        {
+          "name": "Naughty Boy Energy Pre-Workout 30 servings",
+          "url": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings",
+          "offers": {
+            "@type": "AggregateOffer",
+            "availability": "https://schema.org/InStock",
+            "highPrice": 27.1,
+            "lowPrice": 24.99,
+            "offerCount": 2,
+            "priceCurrency": "GBP",
+            "url": "https://www.supplementscout.co.uk/product/naughty-boy-energy-pre-workout-30-servings"
+          }
+        }
+      ],
+      "links": {
+        "variant": true,
+        "internal": true
+      }
+    }
+  ],
+  "function_metrics": {
+    "unmatched_route": {
+      "query_id": "observability-api-85dfb8e3-c853-435d-a233-c3e0a74b7ed6",
+      "window": {
+        "start": "2026-12-10T08:00:00.000Z",
+        "end": "2026-12-10T08:34:00.000Z"
+      },
+      "groups": [
+        {
+          "deploymentId": "dpl_AVgLG2YE1DxXYPLT2Afjnwt22aiB",
+          "functionStartType": "hot",
+          "p50": 979.1600341796875,
+          "n": 521
+        },
+        {
+          "deploymentId": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+          "functionStartType": "cold",
+          "p50": 1553,
+          "n": 3
+        },
+        {
+          "deploymentId": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+          "functionStartType": "hot",
+          "p50": 1203,
+          "n": 44
+        },
+        {
+          "deploymentId": "dpl_JDRibZfQ2Kuk4HQfLGywV1kVa6Rm",
+          "functionStartType": "prewarmed",
+          "p50": 1121,
+          "n": 1
+        }
+      ]
+    },
+    "matched_warm_paths": {
+      "query_id": "observability-api-3bc6f1c1-6759-4550-9994-da52971f1d5b",
+      "window": {
+        "start": "2026-12-10T08:10:00.000Z",
+        "end": "2026-12-10T08:35:00.000Z"
+      },
+      "paths": [
+        {
+          "path": "/product/gym-high-crea-4-elite",
+          "before": {
+            "median_ms": 1043,
+            "samples": 1
+          },
+          "after": {
+            "median_ms": 984,
+            "samples": 2
+          },
+          "delta_ms": -59
+        },
+        {
+          "path": "/product/naughty-boy-energy-pre-workout-30-servings",
+          "before": {
+            "median_ms": 1360,
+            "samples": 2
+          },
+          "after": {
+            "median_ms": 1385,
+            "samples": 5
+          },
+          "delta_ms": 25
+        },
+        {
+          "path": "/product/nocco-bcaa-drink-330ml",
+          "before": {
+            "median_ms": 635,
+            "samples": 2
+          },
+          "after": {
+            "median_ms": 618,
+            "samples": 2
+          },
+          "delta_ms": -17
+        },
+        {
+          "path": "/product/optimum-nutrition-gold-standard-whey-2-27kg",
+          "before": {
+            "median_ms": 1688,
+            "samples": 3
+          },
+          "after": {
+            "median_ms": 1516,
+            "samples": 4
+          },
+          "delta_ms": -172
+        },
+        {
+          "path": "/product/optimum-nutrition-opti-men-90-tablets",
+          "before": {
+            "median_ms": 796,
+            "samples": 1
+          },
+          "after": {
+            "median_ms": 682,
+            "samples": 2
+          },
+          "delta_ms": -114
+        },
+        {
+          "path": "/product/per4m-creatine-sherbet-sticks-20-x-6-1g",
+          "before": {
+            "median_ms": 1194,
+            "samples": 1
+          },
+          "after": {
+            "median_ms": 1205,
+            "samples": 2
+          },
+          "delta_ms": 11
+        },
+        {
+          "path": "/product/per4m-egg-white-protein-900g",
+          "before": {
+            "median_ms": 1017,
+            "samples": 10
+          },
+          "after": {
+            "median_ms": 1025,
+            "samples": 2
+          },
+          "delta_ms": 8
+        },
+        {
+          "path": "/product/per4m-protein-bar-62g",
+          "before": {
+            "median_ms": 591,
+            "samples": 2
+          },
+          "after": {
+            "median_ms": 918,
+            "samples": 2
+          },
+          "delta_ms": 327
+        },
+        {
+          "path": "/product/per4m-protein-bars-box-of-12-x-62g",
+          "before": {
+            "median_ms": 1086,
+            "samples": 1
+          },
+          "after": {
+            "median_ms": 999,
+            "samples": 2
+          },
+          "delta_ms": -87
+        },
+        {
+          "path": "/product/ufit-25g-protein-milkshake-10-x-330ml",
+          "before": {
+            "median_ms": 1110,
+            "samples": 1
+          },
+          "after": {
+            "median_ms": 955,
+            "samples": 2
+          },
+          "delta_ms": -155
+        },
+        {
+          "path": "/product/usn-muscle-fuel-anabolic-4kg",
+          "before": {
+            "median_ms": 781,
+            "samples": 2
+          },
+          "after": {
+            "median_ms": 703,
+            "samples": 2
+          },
+          "delta_ms": -78
+        }
+      ],
+      "median_delta_ms": -59
+    }
+  },
+  "synthetic_samples": [
+    {
+      "phase": "before",
+      "at": "2026-12-10T08:20:05.864Z",
+      "median_ttfb_ms": 1285,
+      "median_compressed_bytes": 14675,
+      "n": 15
+    },
+    {
+      "phase": "after",
+      "at": "2026-12-10T08:23:44.897Z",
+      "median_ttfb_ms": 1485,
+      "median_compressed_bytes": 12997,
+      "n": 15
+    },
+    {
+      "phase": "repeat",
+      "at": "2026-12-10T08:29:30.183Z",
+      "median_ttfb_ms": 1478,
+      "median_compressed_bytes": 12963,
+      "n": 15
+    }
+  ],
+  "metric_interpretation": "Median compressed bytes decreased from 14675 to 12997 and 12963; median TTFB rose from 1285 ms to 1485 and 1478 ms in the two bounded post-release probes. Speed Insights queries require Speed Insights Plus for this team, so field Core Web Vitals were unavailable. Overall warm product-route function timing was 979 ms (521 samples) before and 1203 ms (44 samples) after; matched-path warm medians improved by 59 ms across 11 URLs. Small matched groups limit conclusions. Synthetic and aggregate samples do not isolate deployment effects. GitHub regression tests cover fixed read counts and client component boundaries."
+}

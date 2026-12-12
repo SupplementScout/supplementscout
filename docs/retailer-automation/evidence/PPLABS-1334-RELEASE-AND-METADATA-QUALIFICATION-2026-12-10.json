@@ -1,0 +1,762 @@
+{
+  "checkpoint_date": "2026-12-10",
+  "brand_readback_at": "2026-12-10T18:34:36.375Z",
+  "source_snapshot_at": "2026-12-10T17:33:23.294Z",
+  "source_membership": {
+    "published": 324,
+    "supplement_variants": 353,
+    "available_published": 239,
+    "available_supplements": 263,
+    "remaining_including_accessory": 30
+  },
+  "production_readback": {
+    "at": "2026-12-10T18:28:26.574Z",
+    "ledger": 277,
+    "ledger_hash": "ac295e625ac231f733273f45301c91821bbe62a9288ef5a7a1678d065d9fe815",
+    "expected_baseline_ledger": 277,
+    "role_contracts": [
+      {
+        "schema": "atomic_import_private",
+        "name": "assert_standard_plan",
+        "signature": "atomic_import_private.assert_standard_plan(jsonb)",
+        "body_md5": "3a2830598a65025924fe3ad666f69f94",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "sha256": "2b49a5a836d1737f63dcc2b088390e60819f007d1a977eb72b1fb6d6ae1e916d"
+      },
+      {
+        "schema": "public",
+        "name": "apply_reviewed_product_variant_nutrition",
+        "signature": "apply_reviewed_product_variant_nutrition(jsonb,boolean)",
+        "body_md5": "aec75c09ec872c17ef26a4592bb56a3c",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "sha256": "6394a7518bb7a854f646481de836d52b2f021fc9ca133e26ae552f3f709488cb"
+      },
+      {
+        "schema": "public",
+        "name": "atomic_import_apply_standard_plan_core",
+        "signature": "atomic_import_apply_standard_plan_core(jsonb)",
+        "body_md5": "b6c13bd86c688e5083e6f1f127fa3c09",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "sha256": "f919b9200d8fd29a3f9efda94b2e73d82e68bdffffb751862dea30953c1be15b"
+      },
+      {
+        "schema": "public",
+        "name": "atomic_import_validate_standard_plan_core",
+        "signature": "atomic_import_validate_standard_plan_core(jsonb)",
+        "body_md5": "2c7108652b77155abef23398ce9d750d",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres}",
+        "security_definer": true,
+        "sha256": "82c52ed1b1ea61c209fc58f30ece725bf42c3909ffd8f95eae619843ac5ea097"
+      },
+      {
+        "schema": "public",
+        "name": "read_automation_review_queue_page_v1",
+        "signature": "read_automation_review_queue_page_v1(jsonb)",
+        "body_md5": "3398622942dd3149a49ae076d1e8d9fa",
+        "owner": "postgres",
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "security_definer": false,
+        "sha256": "01c62f4dc1549aef5ad9e309c7a2746e4eb8f5d14fb157311b920734cf785de3"
+      }
+    ],
+    "counts": {
+      "offers": 1334,
+      "in_stock": 1094,
+      "out_of_stock": 240
+    },
+    "freeze": {
+      "registered": 0,
+      "enabled": 0,
+      "active_approvals": 0
+    },
+    "preserve": {
+      "products": [
+        "1276",
+        "1280"
+      ],
+      "offers": 52,
+      "physical_10reps_mappings": 25,
+      "published_gor_holds": 0
+    },
+    "rpc": {
+      "oid": 425638,
+      "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+    },
+    "legacy": [
+      {
+        "id": "1",
+        "slug": "gym-high-crea-4-elite",
+        "name": "GYM HIGH CREA-4 Elite Capsules",
+        "unit_count": 240,
+        "unit_type": "capsule",
+        "serving_count_verified": 60,
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "variant_id": "559",
+        "size_value": null,
+        "size_unit": null,
+        "is_default": true,
+        "nutrition_override": {},
+        "in_stock": true,
+        "total_price": null
+      },
+      {
+        "id": "1",
+        "slug": "gym-high-crea-4-elite",
+        "name": "GYM HIGH CREA-4 Elite Capsules",
+        "unit_count": 240,
+        "unit_type": "capsule",
+        "serving_count_verified": 60,
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "variant_id": "2965",
+        "size_value": "60",
+        "size_unit": "servings",
+        "is_default": false,
+        "nutrition_override": {},
+        "in_stock": true,
+        "total_price": "24.99"
+      },
+      {
+        "id": "967",
+        "slug": "gym-high-crea-4-elite-60-servings",
+        "name": "Gym High CREA-4 Elite 60 servings",
+        "unit_count": null,
+        "unit_type": null,
+        "serving_count_verified": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "variant_id": "1886",
+        "size_value": null,
+        "size_unit": null,
+        "is_default": true,
+        "nutrition_override": {},
+        "in_stock": null,
+        "total_price": null
+      }
+    ],
+    "latest_migration": "20261210055351"
+  },
+  "refresh_release": {
+    "pr": 620,
+    "approved_head": "f69e4377102ae95f7ace555c77721db9cc8895ae",
+    "main_commit": "c8d8e2614fe7d6aeafdbade469b2b3217021883b",
+    "whole_tree_parity": true,
+    "quality_gate": {
+      "run": 48615961605,
+      "conclusion": "success"
+    },
+    "vercel": {
+      "id": "dpl_2HXjCEZCBekDubvH5WgZ4n7VMatQ",
+      "state": "READY",
+      "target": "production"
+    },
+    "existing_workflow_definitions_and_profiles_unchanged": true,
+    "next_operational_status": "AWAITING_NATURAL_RUN",
+    "previous_jons_and_simply_after_snapshots": "MISSING"
+  },
+  "physical_count_release": {
+    "pr": 621,
+    "status": "HELD_RELEASE_SELECTOR_ZERO_PENDING",
+    "production_writes": 0,
+    "application_approved_head": "554ea7cfcc32c57dd9d918cdb32c0595fa7f9e48",
+    "local_reconciled_head": "817b1e2f1860363fe5e238998f1be732083f7e18",
+    "isolated_exact_cases": {
+      "status": "PASS",
+      "rows": [
+        {
+          "sku": "PER312",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "6fcce12b37d9146f8bb58b54fa8e4143",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER352",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "47d412dda0e67134ef8912f0451ab8d0",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER169",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "b59de0354a60d428059ce235e7d11f6d",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER351",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "7fab48ca284de95edca9a614bbbeb2cf",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER331",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "0e8c35ae008410fea90dcf946bdc8626",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER333",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "5d6054c6ff494fc6080436e92ddbd2a4",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER313",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "de2de0962245000f564bb7761ca33e5d",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER334",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "d90ac5b01816f23e5142297831d896d1",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER392",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "506cd2b447117ffb8bbbca70a02ca4a1",
+          "rollback": true,
+          "status": "PASS"
+        },
+        {
+          "sku": "PER170",
+          "version": 4,
+          "plan_kind": "manual",
+          "approval": "CONSUMED",
+          "delta": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "exact_plan_fingerprint": "aba7d4ed4e401b7327f6f6281ab15b3e",
+          "rollback": true,
+          "status": "PASS"
+        }
+      ],
+      "metadata_review_sql_rolled_back": [
+        "nine",
+        "softgel"
+      ],
+      "guards": [
+        "unused defaults",
+        "supported identical active peer",
+        "same-serving different pack",
+        "bound default",
+        "conflicting attached retailer pack",
+        "conflicting split count options",
+        "missing verified physical and serving facts",
+        "unverified unit-pricing flag",
+        "independent nutrition flag",
+        "raw size mismatch",
+        "unchanged raw source options",
+        "exact rollback and grants",
+        "forward and rollback replay rejection",
+        "staging lineage rejected"
+      ]
+    },
+    "isolated_private_helper_access": "DENIED",
+    "registration_review": {
+      "sha256": "cccc624b0348a1ceca7d0b832cd0a6d1b2e7fcd854673e63f053b0535bcf9886",
+      "kind": "SELECTOR_REGISTRATION_REVIEW_ONLY",
+      "approved_application_head": "554ea7cfcc32c57dd9d918cdb32c0595fa7f9e48",
+      "reconciled_local_head": "817b1e2f1860363fe5e238998f1be732083f7e18",
+      "current_main": "c8d8e2614fe7d6aeafdbade469b2b3217021883b",
+      "current_pending": [],
+      "unmodified_selector_rejects_overlay": true,
+      "target_pending": [
+        {
+          "filename": "20261210175500_reviewed_v4_product_physical_count.sql",
+          "sha256": "e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e"
+        }
+      ],
+      "stage_excluded_sha256": "e52ce0f3bc48b11634d590fcf3be07024810721d0e5a065c6078c6a227c95b2e",
+      "exact_before": {
+        "count": 277,
+        "fingerprint": "ac295e625ac231f733273f45301c91821bbe62a9288ef5a7a1678d065d9fe815"
+      },
+      "expected_after": {
+        "count": 278,
+        "fingerprint": "279f3ec02c79b3ae00e1540d2274da5af8dbfaf44fc40f5542c3654e6b6bfbeb"
+      },
+      "activation_requires_reviewed_registration_release": true,
+      "files": {
+        "scripts/lib/environment-migrations.js": {
+          "before_sha256": "59ad6eac378958c34be841d1deb1968ac1e1aa5c48bd2802256ac3e224fcd389",
+          "preview_sha256": "8b2f9e7d52a3d8c8d45a1e6ca0080deb76b3766a3c892175c4956433f2aaafdd"
+        },
+        "scripts/supabase-migration-selector.js": {
+          "before_sha256": "c4788d4edd45739a461ece55e1224d67086db3d223281d337cccb4e4e0e01101",
+          "preview_sha256": "33c391b0006d6ae455d15779b53e1044314eab4cccbc6391e8557d208b106781"
+        }
+      }
+    },
+    "closeout_review": {
+      "sha256": "f7fee1644e237d1d6a48cc85fc6a379d3192c672c4638104ef660146030e28a7",
+      "kind": "CLOSEOUT_REVIEW_ONLY_UNAPPLIED",
+      "expected_production_ledger": {
+        "count": 278,
+        "fingerprint": "279f3ec02c79b3ae00e1540d2274da5af8dbfaf44fc40f5542c3654e6b6bfbeb"
+      },
+      "production_pending": [],
+      "rejects_preapply_ledger": true,
+      "passes_simulated_postapply_ledger": true,
+      "preview_file_hashes": {
+        "scripts/lib/environment-migrations.js": "100c8cd8a5aabb03cd82d97aa7fc127399247a708e9035e1863770b2f6cac382",
+        "scripts/supabase-migration-selector.js": "f23e51048cff687dcebb349e6e867d52168154a9a8729f39b272307a36857c07"
+      }
+    },
+    "rollback_sha256": "cc1d4ca4f93ba79e003d6cb3dfe7c2c6664c0d4eeceb27407d1f36b4dc59c3dd",
+    "staging": {
+      "ledger": 121,
+      "compatibility": "PRODUCTION_PROPOSAL_REJECTED_IN_ISOLATION",
+      "writes": 0,
+      "latest_migration": "20261209120000",
+      "read_only_core_sha256": "a232807053f588ed43d302212bb7dfc7b80f607d458fbb046a7ba141f8454787",
+      "v3_executor_sha256": "b6670a735282f9d04d0064ce2a3bdbbca055d1b99201a4db87fed2d50a25c734",
+      "v4_private_comparator_installed": false
+    },
+    "combined_focused_tests": {
+      "passed": 162,
+      "failed": 0
+    }
+  },
+  "metadata": {
+    "authorized_facts_verified_against_live_state": true,
+    "approved_execution_route_installed_for_exact_fields": false,
+    "existing_execution_model": "nutrition:approved-apply owner transaction applies approved nutrition-candidate fields and variant JSON overrides",
+    "execution_proposal": "Extend that owner-only transaction with these exact typed field sets, the reviewed importer artifact, locked full before-state and bindings, durable audit and independent readback. No SQL endpoint or extra database migration needed.",
+    "production_writes": 0,
+    "packets": {
+      "ten": {
+        "proposal_sha256": "5e00e78252bb8b1a2dc025ee8ae1718019a2c178570a1e2b674f522ec79b0592",
+        "approved_fact_hashes": [
+          "a91f786feb93d67895db1a982448300eb122fbc1f2ee794eb672d8ca3d7cbef8",
+          "0b605b1aae7214d9b42557fafc1229e162f911603832f2f99441137d32a52631"
+        ],
+        "rehearsal_sql_sha256": "3aa904210381c28b0015cc916cf8e89889169c73c6f6a784728a2c082315bfa0",
+        "scope": [
+          {
+            "sku": "PER312",
+            "product_id": 806,
+            "variant_id": 2812,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 120,
+              "unit_type": "capsule",
+              "serving_count_verified": 60,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1267
+            ]
+          },
+          {
+            "sku": "PER352",
+            "product_id": 805,
+            "variant_id": 2811,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 60,
+              "unit_type": "capsule",
+              "serving_count_verified": 60,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1266
+            ]
+          },
+          {
+            "sku": "PER351",
+            "product_id": 801,
+            "variant_id": 2794,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 90,
+              "unit_type": "capsule",
+              "serving_count_verified": 30,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1262
+            ]
+          },
+          {
+            "sku": "PER331",
+            "product_id": 798,
+            "variant_id": 2793,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 120,
+              "unit_type": "capsule",
+              "serving_count_verified": 60,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1259,
+              3096
+            ]
+          },
+          {
+            "sku": "PER333",
+            "product_id": 796,
+            "variant_id": 2882,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 60,
+              "unit_type": "capsule",
+              "serving_count_verified": 60,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1257,
+              2811,
+              3097
+            ]
+          },
+          {
+            "sku": "PER313",
+            "product_id": 786,
+            "variant_id": 2880,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 30,
+              "unit_type": "capsule",
+              "serving_count_verified": 30,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1178,
+              2913
+            ]
+          },
+          {
+            "sku": "PER334",
+            "product_id": 802,
+            "variant_id": 2795,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 120,
+              "unit_type": "capsule",
+              "serving_count_verified": 30,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1263
+            ]
+          },
+          {
+            "sku": "PER392",
+            "product_id": 797,
+            "variant_id": 2792,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 30,
+              "unit_type": "capsule",
+              "serving_count_verified": 30,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1258
+            ]
+          },
+          {
+            "sku": "PER170",
+            "product_id": 800,
+            "variant_id": 2893,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 120,
+              "unit_type": "tablet",
+              "serving_count_verified": 120,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1261,
+              2813
+            ]
+          },
+          {
+            "sku": "PER169",
+            "product_id": 799,
+            "variant_id": 2883,
+            "before": {
+              "unit_count": null,
+              "unit_type": null,
+              "serving_count_verified": null,
+              "unit_pricing_verified": false
+            },
+            "after": {
+              "unit_count": 90,
+              "unit_type": "softgel",
+              "serving_count_verified": 90,
+              "unit_pricing_verified": true
+            },
+            "binding_ids": [
+              1260,
+              2812
+            ]
+          }
+        ],
+        "fields": [
+          "unit_count",
+          "unit_type",
+          "serving_count_verified",
+          "unit_pricing_verified"
+        ]
+      },
+      "per191": {
+        "proposal_sha256": "b0d669d37f3cc8569a3938df4accab716a56f5f7c238d012d61bc57cd9e5033d",
+        "approved_fact_hashes": [
+          "a1a629b0e78df010c99959ead35f011a98229d17952d9fa818f68ffa88dbd316"
+        ],
+        "rehearsal_sql_sha256": "a92583fc436bae1ff335e4c77883d59dbe19b8b5a05c2dd96cf0c1c8bce24cec",
+        "scope": [
+          {
+            "sku": "PER191",
+            "product_id": 927,
+            "variant_id": 2927,
+            "before": {
+              "flavour_code": null,
+              "flavour_label": null
+            },
+            "after": {
+              "flavour_code": "chocolate",
+              "flavour_label": "Chocolate"
+            },
+            "binding_ids": [
+              1649,
+              2816
+            ]
+          }
+        ],
+        "fields": [
+          "flavour_code",
+          "flavour_label"
+        ]
+      }
+    },
+    "isolated": {
+      "status": "PASS",
+      "production_changes": 0,
+      "proof": [
+        {
+          "scope": "ten",
+          "rows": 10,
+          "fields": 40,
+          "owner_denied_for_anon": true,
+          "late_row_drift_rolled_back": true,
+          "changed_binding_rejected": true,
+          "committed_fixture_state_exact": true,
+          "replay_rejected": true,
+          "restored_exactly": true
+        },
+        {
+          "scope": "per191",
+          "rows": 1,
+          "fields": 2,
+          "owner_denied_for_anon": true,
+          "late_row_drift_rolled_back": true,
+          "changed_binding_rejected": true,
+          "committed_fixture_state_exact": true,
+          "replay_rejected": true,
+          "restored_exactly": true
+        }
+      ]
+    }
+  },
+  "public_product_checks": [
+    {
+      "uri": "https://www.supplementscout.co.uk/product/gym-high-crea-4-elite?variant=2965",
+      "code": 200,
+      "occurrences": [
+        "60 servings",
+        "verified price per serving"
+      ]
+    },
+    {
+      "uri": "https://www.supplementscout.co.uk/product/gym-high-crea-4-elite?variant=559",
+      "code": 200,
+      "occurrences": [
+        "60 servings"
+      ]
+    },
+    {
+      "uri": "https://www.supplementscout.co.uk/product/a-to-z-multivitamins-and-minerals?variant=442",
+      "code": 200,
+      "occurrences": [
+        "180 tablets",
+        "180 servings",
+        "verified price per serving",
+        "verified price per tablet"
+      ]
+    },
+    {
+      "uri": "https://www.supplementscout.co.uk/product/per4m-d3-and-k2-120-tablets?variant=2893",
+      "code": 200,
+      "occurrences": [
+        "120 tablets",
+        "120 servings"
+      ]
+    },
+    {
+      "uri": "https://www.supplementscout.co.uk/product/per4m-advanced-omega-3-90-softgels?variant=2883",
+      "code": 200,
+      "occurrences": [
+        "90 softgels",
+        "90 servings"
+      ]
+    }
+  ],
+  "operations": {
+    "newer_natural_runs_after_release": 0,
+    "standalone_review_queue": {
+      "id": 48502412713,
+      "created_at": "2026-12-10T08:12:19Z",
+      "result": "success"
+    },
+    "shared_refresh": {
+      "id": 48602451449,
+      "created_at": "2026-12-10T17:19:13Z",
+      "fit_house": "success",
+      "review_queue_job": "success",
+      "ten_reps": "failure"
+    },
+    "ten_reps_source": "PREVIOUSLY_VERIFIED_HTTP_403",
+    "supplier_contact": false,
+    "additional_infrastructure_costs": 0
+  }
+}

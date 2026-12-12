@@ -1,0 +1,267 @@
+{
+  "retailer_id": 17,
+  "source_sha256": "8824ddc1f12980a67360b3663a51ea4a2c60ad598b9668e993b6096709765be1",
+  "source_captured_at": "2026-12-10T13:32:13.790Z",
+  "status": "PENDING_OWNER_IDENTITY",
+  "write_authority": false,
+  "decisions": [
+    {
+      "sku": "APP004",
+      "source_variant_id": "60766286807374",
+      "source_parent_id": "16062356357454",
+      "source_flavour": "Energy",
+      "native_options": {
+        "Flavour": "Energy"
+      },
+      "in_stock": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766286807374",
+      "source_gbp": 22.85,
+      "family": "ABE All Black Everything Pre-Workout 375g",
+      "canonical_product_id": "881",
+      "canonical_variant_id": "1388",
+      "canonical_flavour": "Energy Flavour",
+      "dimensions": {
+        "size": 375,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "references": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-ABE-All-Black-Everything-375g-Slush-Puppie-twisted-citrus/",
+        "https://appliednutrition.uk/products/abe-all-black-everything-375g?_pos=1&_sid=ee04ebb0f&_ss=r"
+      ],
+      "evidence_peers": [
+        {
+          "mapping_id": "1502",
+          "product_id": "881",
+          "product_variant_id": "1388",
+          "retailer_id": "10",
+          "external_name": "ABE All Black Everything Pre-Workout 375g",
+          "external_product_id": "10281884975442",
+          "external_variant_id": "51591755301202",
+          "external_sku": null,
+          "external_url": "https://jonssupplements.co.uk/products/abe-all-black-everything-pre-workout-375g?variant=51591755301202",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "375g",
+            "Flavour": "Energy Flavour"
+          },
+          "offer_id": "1316",
+          "in_stock": true,
+          "price": "20.99",
+          "total_price": "24.98"
+        }
+      ],
+      "decision": "PENDING_EXACT_V4_IDENTITY",
+      "reason": "Energy is the same 375g caffeinated product flavour as Energy Flavour. Exact alternate label requires owner V4 binding."
+    },
+    {
+      "sku": "APP065",
+      "source_variant_id": "60766287200590",
+      "source_parent_id": "16062356357454",
+      "source_flavour": "Strawberry Mojito",
+      "native_options": {
+        "Flavour": "Strawberry Mojito"
+      },
+      "in_stock": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766287200590",
+      "source_gbp": 22.85,
+      "family": "ABE All Black Everything Pre-Workout 375g",
+      "canonical_product_id": "881",
+      "canonical_variant_id": "1389",
+      "canonical_flavour": "Strwberry Mojito",
+      "dimensions": {
+        "size": 375,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "references": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-ABE-All-Black-Everything-375g-Slush-Puppie-twisted-citrus/",
+        "https://appliednutrition.uk/products/abe-all-black-everything-375g?_pos=1&_sid=ee04ebb0f&_ss=r"
+      ],
+      "evidence_peers": [
+        {
+          "mapping_id": "1503",
+          "product_id": "881",
+          "product_variant_id": "1389",
+          "retailer_id": "10",
+          "external_name": "ABE All Black Everything Pre-Workout 375g",
+          "external_product_id": "10281884975442",
+          "external_variant_id": "51591755333970",
+          "external_sku": null,
+          "external_url": "https://jonssupplements.co.uk/products/abe-all-black-everything-pre-workout-375g?variant=51591755333970",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "375g",
+            "Flavour": "Strwberry Mojito"
+          },
+          "offer_id": "1317",
+          "in_stock": true,
+          "price": "20.99",
+          "total_price": "24.98"
+        }
+      ],
+      "decision": "PENDING_EXACT_V4_IDENTITY",
+      "reason": "Exact 375g supplier SKU and manufacturer Strawberry Mojito support the existing Strawberry Mojito spelling error. Exact row needs owner V4 binding."
+    },
+    {
+      "sku": "APP661",
+      "source_variant_id": "60766287102286",
+      "source_parent_id": "16062356357454",
+      "source_flavour": "Slush Puppie Twisted Citrus",
+      "native_options": {
+        "Flavour": "Slush Puppie Twisted Citrus"
+      },
+      "in_stock": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766287102286",
+      "source_gbp": 22.83,
+      "family": "ABE All Black Everything Pre-Workout 375g",
+      "canonical_product_id": "881",
+      "canonical_variant_id": "1395",
+      "canonical_flavour": "Twisted citrus",
+      "dimensions": {
+        "size": 375,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "references": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-ABE-All-Black-Everything-375g-Slush-Puppie-twisted-citrus/",
+        "https://appliednutrition.uk/products/abe-all-black-everything-375g?_pos=1&_sid=ee04ebb0f&_ss=r"
+      ],
+      "evidence_peers": [
+        {
+          "mapping_id": "1509",
+          "product_id": "881",
+          "product_variant_id": "1395",
+          "retailer_id": "10",
+          "external_name": "ABE All Black Everything Pre-Workout 375g",
+          "external_product_id": "10281884975442",
+          "external_variant_id": "54046885708114",
+          "external_sku": null,
+          "external_url": "https://jonssupplements.co.uk/products/abe-all-black-everything-pre-workout-375g?variant=54046885708114",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "375g",
+            "Flavour": "Twisted citrus"
+          },
+          "offer_id": "1323",
+          "in_stock": true,
+          "price": "20.99",
+          "total_price": "24.98"
+        }
+      ],
+      "decision": "HOLD_LICENSED_EDITION",
+      "reason": "Supplier binds the licensed Slush Puppie 375g edition. Canonical peer confirms Twisted citrus but omits the licensed edition and the barcode. Require exact matching label or GTIN."
+    },
+    {
+      "sku": "PER064",
+      "source_variant_id": "60739629089102",
+      "source_parent_id": "16057173999950",
+      "source_flavour": "Choc Brownie Batter",
+      "native_options": {
+        "Flavour": "Choc Brownie Batter"
+      },
+      "in_stock": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629089102",
+      "source_gbp": 44.84,
+      "family": "Per4m Isolate Zero 900g",
+      "canonical_product_id": "328",
+      "canonical_variant_id": "991",
+      "canonical_flavour": "Chocolate Brownie batter",
+      "dimensions": {
+        "size": 900,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "references": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/"
+      ],
+      "evidence_peers": [
+        {
+          "mapping_id": "1135",
+          "product_id": "328",
+          "product_variant_id": "991",
+          "retailer_id": "9",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_product_id": "8640456491248",
+          "external_variant_id": "45643095507184",
+          "external_sku": null,
+          "external_url": "https://fithouse.uk/products/per4m-isolate-zero-900g?variant=45643095507184",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "Chcolate Brownie batter",
+            "option2": null,
+            "option3": null
+          },
+          "offer_id": "949",
+          "in_stock": true,
+          "price": "41.99",
+          "total_price": "45.98"
+        }
+      ],
+      "decision": "HOLD_LEGACY_DIMENSION",
+      "reason": "Trade verifies the 900g Chocolate Brownie Batter SKU and the same physical weight is stored for the candidate. The existing variant lacks powder format and requires reviewed dimension evidence and alias approval."
+    },
+    {
+      "sku": "PER283",
+      "source_variant_id": "60739629547854",
+      "source_parent_id": "16057173999950",
+      "source_flavour": "Chocolate Eggs'plosion (Limited Edition)",
+      "native_options": {
+        "Flavour": "Chocolate Eggs'plosion (Limited Edition)"
+      },
+      "in_stock": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629547854",
+      "source_gbp": 44.84,
+      "family": "Per4m Isolate Zero 900g",
+      "canonical_product_id": "328",
+      "canonical_variant_id": null,
+      "canonical_flavour": null,
+      "dimensions": {
+        "size": 900,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "references": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/"
+      ],
+      "evidence_peers": [],
+      "decision": "HOLD_PACK_CONFLICT",
+      "reason": "The restricted limited edition has an unresolved exact-label pack split. Preserve the historical hold."
+    },
+    {
+      "sku": "PER012",
+      "source_variant_id": "60739629580622",
+      "source_parent_id": "16057173999950",
+      "source_flavour": "Chocolate Creme",
+      "native_options": {
+        "Flavour": "Chocolate Creme"
+      },
+      "in_stock": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629580622",
+      "source_gbp": 44.84,
+      "family": "Per4m Isolate Zero 900g",
+      "canonical_product_id": "328",
+      "canonical_variant_id": null,
+      "canonical_flavour": null,
+      "dimensions": {
+        "size": 900,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "references": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/"
+      ],
+      "evidence_peers": [],
+      "decision": "READY_MISSING_VARIANT",
+      "reason": "Exact source and supplier SKU identify Chocolate Creme 900g whey isolate powder. The existing 900g family has no Chocolate Creme identity. The 2kg variant stays separate.",
+      "plan_fingerprint": "9de72f9ed3593f7952e61d7df4789372",
+      "protected_readonly_pass": true
+    }
+  ]
+}

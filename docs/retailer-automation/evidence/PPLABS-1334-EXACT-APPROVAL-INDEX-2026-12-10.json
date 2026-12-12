@@ -1,0 +1,500 @@
+{
+  "per262": {
+    "sha256": "02a028e2a64a2c4cfcc0baee92ba834af90b4538ddaa615e96c8704aeaa52ba4",
+    "status": "CONSUMED_AND_READ_BACK",
+    "offer_id": "6127"
+  },
+  "per191": {
+    "status": "HELD_NO_INSTALLED_EXACT_GUARDED_ROUTE",
+    "production_changes": 0,
+    "current_variant": 2927,
+    "preserved_format": "powder",
+    "current_bindings": [
+      1649,
+      2816
+    ],
+    "exact_flavour": [
+      "chocolate",
+      "Chocolate"
+    ],
+    "source_body_sha256": "8af35022e79181d66c00e0d9000691777e56bbe36418ae061eae8b4e3b222cf1",
+    "fresh_publication_package": null,
+    "review_sha256": "a1a629b0e78df010c99959ead35f011a98229d17952d9fa818f68ffa88dbd316",
+    "forward_sha256": "c46fd511ce3f24932bf85a3e68f78f2ce1d50d5c99aad09d9d5ae90baeeb3ce6",
+    "rollback_sha256": "a3557d2b15369f29976bdca7403a3587fb50d866ffb20c027bf7a114b6020dff",
+    "next_authority": "Release or identify an existing owner-guarded data-only flavour correction for the two exact fields. Create a fresh publication plan only after independent readback."
+  },
+  "groups": {
+    "nine": {
+      "package_name": "nine-product-metadata-package.json",
+      "approval_scope_sha256": "a91f786feb93d67895db1a982448300eb122fbc1f2ee794eb672d8ca3d7cbef8",
+      "read_only_status": "PASS",
+      "live_status": "HELD_PENDING_SUPPORTED_GUARDED_EXECUTION_AND_APPROVAL",
+      "csv_sha256": "cf899b31827968decc7e3bdf3ecadbeae03877d5c9c756814190e0b31b631d07",
+      "dry_run_sha256": "22ed2a48f0157f48add6f6c724e9535231cb4a5ea5e64cc6e9d5971da5f1eb94",
+      "review_sql_sha256": "375abe7974544bb58222f01a64986e5a5f884b292b2e807d92d698ce4baff685",
+      "expected_delta": {
+        "products_updated": 9,
+        "fields_updated": 36,
+        "product_creations": 0,
+        "variant_changes": 0,
+        "offer_changes": 0,
+        "mapping_changes": 0,
+        "history_changes": 0
+      },
+      "rows": [
+        {
+          "sku": "PER312",
+          "product_id": "806",
+          "selected_variant_id": "2812",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 120,
+            "unit_type": "capsule",
+            "serving_count_verified": 60,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1267,
+              "identity_sha256": "512d7478049b01e8aa99eda39dfcac76c01831cf09b749e2d4e5bf8e48bcc48d"
+            }
+          ]
+        },
+        {
+          "sku": "PER352",
+          "product_id": "805",
+          "selected_variant_id": "2811",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 60,
+            "unit_type": "capsule",
+            "serving_count_verified": 60,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1266,
+              "identity_sha256": "ce3dc6ee83e61719a528f185b74c7157003ade57d2afe6d13e3c88a8a1304cbe"
+            }
+          ]
+        },
+        {
+          "sku": "PER351",
+          "product_id": "801",
+          "selected_variant_id": "2794",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 90,
+            "unit_type": "capsule",
+            "serving_count_verified": 30,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1262,
+              "identity_sha256": "3f582a20d84c781ca5e6131eb40f14140fca4caa4675b0d45dbf8b9524bda375"
+            }
+          ]
+        },
+        {
+          "sku": "PER331",
+          "product_id": "798",
+          "selected_variant_id": "2793",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 120,
+            "unit_type": "capsule",
+            "serving_count_verified": 60,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1259,
+              "identity_sha256": "ed34b82c84786a902298c1887079ff1dca61fb418ee6285c1de4113d4ad4c603"
+            },
+            {
+              "mapping_id": 3096,
+              "identity_sha256": "2283d684260d77382945943ba8ad28f6a333d42aa696709b8c2739207a08dc27"
+            }
+          ]
+        },
+        {
+          "sku": "PER333",
+          "product_id": "796",
+          "selected_variant_id": "2882",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 60,
+            "unit_type": "capsule",
+            "serving_count_verified": 60,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1257,
+              "identity_sha256": "37abed0a2a998fef17eb9d913840e4ab99ec3f80da76636cc699252ae941b80f"
+            },
+            {
+              "mapping_id": 2811,
+              "identity_sha256": "44f08139b8b28fb0f61de4530e89e92d8698c0bdf00e6a9c168e082ba871b011"
+            },
+            {
+              "mapping_id": 3097,
+              "identity_sha256": "96033ab3b33e2eb286a2c41cbc516ac0119cde4995daab2d7915577b984a6bb2"
+            }
+          ]
+        },
+        {
+          "sku": "PER313",
+          "product_id": "786",
+          "selected_variant_id": "2880",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 30,
+            "unit_type": "capsule",
+            "serving_count_verified": 30,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1178,
+              "identity_sha256": "446de797f1b4f42f3a0d26e90f8ca75c9194ab6827cadc228c64daa18d4068d3"
+            },
+            {
+              "mapping_id": 2913,
+              "identity_sha256": "f4ae7a2c54d19fd316f1281cae2dabd60f2b658f456fd120b9ad73868b56e4f0"
+            }
+          ]
+        },
+        {
+          "sku": "PER334",
+          "product_id": "802",
+          "selected_variant_id": "2795",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 120,
+            "unit_type": "capsule",
+            "serving_count_verified": 30,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1263,
+              "identity_sha256": "a007844599428b8826747944d9fa8a105c80708c1fa67b7acbd51a3103d8471a"
+            }
+          ]
+        },
+        {
+          "sku": "PER392",
+          "product_id": "797",
+          "selected_variant_id": "2792",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 30,
+            "unit_type": "capsule",
+            "serving_count_verified": 30,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1258,
+              "identity_sha256": "58de6c75eccbaeab4842326719d66ac17c1e4af1bf0770fcbcf07df8f479ed20"
+            }
+          ]
+        },
+        {
+          "sku": "PER170",
+          "product_id": "800",
+          "selected_variant_id": "2893",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 120,
+            "unit_type": "tablet",
+            "serving_count_verified": 120,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1261,
+              "identity_sha256": "f7f66adcf98a25f06a2592e21d2773332d49b8798404fc3678d5aceb31aae7ce"
+            },
+            {
+              "mapping_id": 2813,
+              "identity_sha256": "327287c80bca4367a17b66caa574ceeb49d838f5edfaf1fba6803829e6fcdd08"
+            }
+          ]
+        }
+      ]
+    },
+    "softgel": {
+      "package_name": "softgel-product-metadata-package.json",
+      "approval_scope_sha256": "0b605b1aae7214d9b42557fafc1229e162f911603832f2f99441137d32a52631",
+      "read_only_status": "PASS",
+      "live_status": "HELD_PENDING_SUPPORTED_GUARDED_EXECUTION_AND_APPROVAL",
+      "csv_sha256": "ee442ed6d6c4ba647d251eb09322b323e4a9b1674e0c2df0d010d2a87c85f2b9",
+      "dry_run_sha256": "c7175616ee4ca6d52a16c81ab9f31337481b5c39a09fd424bdd7bca357f329fe",
+      "review_sql_sha256": "db72796690d004f5f8783bee95b72d540d50a8c936274736a19e6d43dcab974e",
+      "expected_delta": {
+        "products_updated": 1,
+        "fields_updated": 4,
+        "product_creations": 0,
+        "variant_changes": 0,
+        "offer_changes": 0,
+        "mapping_changes": 0,
+        "history_changes": 0
+      },
+      "rows": [
+        {
+          "sku": "PER169",
+          "product_id": "799",
+          "selected_variant_id": "2883",
+          "before": {
+            "unit_count": null,
+            "unit_type": null,
+            "serving_count_verified": null,
+            "unit_pricing_verified": false
+          },
+          "proposed": {
+            "unit_count": 90,
+            "unit_type": "softgel",
+            "serving_count_verified": 90,
+            "unit_pricing_verified": true
+          },
+          "attached": [
+            {
+              "mapping_id": 1260,
+              "identity_sha256": "06211ea8c3b4ce360b9c6b4c0acafca8078a494fed3aa1ad0c40a69579d79813"
+            },
+            {
+              "mapping_id": 2812,
+              "identity_sha256": "9cfd428dbf6c9138d3b1f7fda2eb2e537d98d713e7821f462ece51a652cd5b94"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "next_publication_scope": {
+    "status": "EXACT_DRAFTS_LOCAL_ONLY_PENDING_LIVE_DATA_AND_RELEASE",
+    "sha256": "20c6bd3eb963744efa7f6dfdb7f99cf0d342b3e7c7060317218a76d0b9c6ebac",
+    "fresh_source_at": "2026-12-10T17:33:23.294Z",
+    "rows": [
+      {
+        "sku": "PER312",
+        "canonical": [
+          "806",
+          "2812"
+        ],
+        "shopify_variant_id": "60943897493838",
+        "physical": [
+          "120",
+          "capsules"
+        ],
+        "price": "18.32",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "20.81",
+        "local_plan_fingerprint": "6fcce12b37d9146f8bb58b54fa8e4143"
+      },
+      {
+        "sku": "PER352",
+        "canonical": [
+          "805",
+          "2811"
+        ],
+        "shopify_variant_id": "60943722611022",
+        "physical": [
+          "60",
+          "capsules"
+        ],
+        "price": "14.09",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "16.58",
+        "local_plan_fingerprint": "47d412dda0e67134ef8912f0451ab8d0"
+      },
+      {
+        "sku": "PER169",
+        "canonical": [
+          "799",
+          "2883"
+        ],
+        "shopify_variant_id": "60943882781006",
+        "physical": [
+          "90",
+          "softgels"
+        ],
+        "price": "21.14",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "23.63",
+        "local_plan_fingerprint": "b59de0354a60d428059ce235e7d11f6d"
+      },
+      {
+        "sku": "PER351",
+        "canonical": [
+          "801",
+          "2794"
+        ],
+        "shopify_variant_id": "60943864201550",
+        "physical": [
+          "90",
+          "capsules"
+        ],
+        "price": "33.74",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "36.23",
+        "local_plan_fingerprint": "7fab48ca284de95edca9a614bbbeb2cf"
+      },
+      {
+        "sku": "PER331",
+        "canonical": [
+          "798",
+          "2793"
+        ],
+        "shopify_variant_id": "60720809869646",
+        "physical": [
+          "120",
+          "capsules"
+        ],
+        "price": "17.61",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "20.1",
+        "local_plan_fingerprint": "0e8c35ae008410fea90dcf946bdc8626"
+      },
+      {
+        "sku": "PER333",
+        "canonical": [
+          "796",
+          "2882"
+        ],
+        "shopify_variant_id": "60943854698830",
+        "physical": [
+          "60",
+          "capsules"
+        ],
+        "price": "22.94",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "25.43",
+        "local_plan_fingerprint": "5d6054c6ff494fc6080436e92ddbd2a4"
+      },
+      {
+        "sku": "PER313",
+        "canonical": [
+          "786",
+          "2880"
+        ],
+        "shopify_variant_id": "60943781364046",
+        "physical": [
+          "30",
+          "capsules"
+        ],
+        "price": "18.32",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "20.81",
+        "local_plan_fingerprint": "de2de0962245000f564bb7761ca33e5d"
+      },
+      {
+        "sku": "PER334",
+        "canonical": [
+          "802",
+          "2795"
+        ],
+        "shopify_variant_id": "60943754264910",
+        "physical": [
+          "120",
+          "capsules"
+        ],
+        "price": "24.29",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "26.78",
+        "local_plan_fingerprint": "d90ac5b01816f23e5142297831d896d1"
+      },
+      {
+        "sku": "PER392",
+        "canonical": [
+          "797",
+          "2792"
+        ],
+        "shopify_variant_id": "60943615820110",
+        "physical": [
+          "30",
+          "capsules"
+        ],
+        "price": "21.14",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "23.63",
+        "local_plan_fingerprint": "506cd2b447117ffb8bbbca70a02ca4a1"
+      },
+      {
+        "sku": "PER170",
+        "canonical": [
+          "800",
+          "2893"
+        ],
+        "shopify_variant_id": "60870227525966",
+        "physical": [
+          "120",
+          "tablets"
+        ],
+        "price": "18.32",
+        "stock": true,
+        "shipping": "2.49",
+        "delivered": "20.81",
+        "local_plan_fingerprint": "aba7d4ed4e401b7327f6f6281ab15b3e"
+      }
+    ]
+  }
+}

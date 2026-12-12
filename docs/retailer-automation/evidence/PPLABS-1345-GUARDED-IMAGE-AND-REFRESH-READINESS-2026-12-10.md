@@ -1,0 +1,49 @@
+# PPLabs guarded image and refresh readiness
+
+10 December 2026. Retailer 17 remains at **1,345 offers**, with 1,105 in stock and 240 out of stock. No hosted write, profile registration, workflow dispatch, deployment or schedule change was made. The original read-only scope is retained in the [previous checkpoint](PPLABS-1345-IMAGE-AND-REFRESH-QUALIFICATION-2026-12-10.md).
+
+## Image prevention and recovery
+
+The owner directly confirmed permission to display PPLabs product images on SupplementScout for the exact 103-image recovery review, SHA-256 `18fdf23f8ea9b2cb6c4d3b6d2d3071cf1b23d4229e0abe4f7ed10f0e6c92de7e`. The permission receipt is `be5bff4add7595900817400a572e396dfa9558a816a5cd28716fa90a0dcebd1c`. This replaces the previous permission prerequisite. It provides no hosted execution authority.
+
+[Draft PR #623](https://github.com/SupplementScout/supplementscout/pull/623) at `900a3ef62b96a0c539db82b07e962d68a15e24d1` connects the image projection to the existing reviewed importer. For future reviewed PPLabs creation, supply the exact native capture to the reviewed dry run with `--reviewed-shopify-snapshot`. The CSV records its exact file hash in `shopify_image_capture_sha256`, the selected source URL in `merchant_image_url`, or a reviewed `shopify_image_exception` with a blank image. The importer checks the retailer origin, native parent, native variant and direct variant URL. It accepts exact variant images and an unambiguous single-variant lead image. The existing package seals the approved CSV and plan. The regression test used the importer, exact approval and atomic SQL writer in disposable PostgreSQL and independently read the stored canonical URL. The protected Shopify Snapshot Reader and ordinary offer refresh are unchanged. The public page continues to render the canonical product image with existing optimisation.
+
+[Draft PR #624](https://github.com/SupplementScout/supplementscout/pull/624) at `a3c9ab94c1d0e521c97939d1306bfde90d530fac` adds one fixed `products.image` operation to the existing reviewed owner-only metadata lifecycle. All 103 live records still had the exact expected blank image, canonical identity, physical-pack representation and bound source mapping. The eleven protected batch bytes passed exact validation. The first ten batches contain ten products each and the last contains three. The disposable database rehearsal passed exact image-only writes, independent readback, stale-identity rejection, late-row rollback, wrong-target and wrong-role rejection, replay and independent reconciliation after simulated COMMIT acknowledgement loss. The existing local attempt audit precedes hosted connection and the completed audit follows independent readback. The generic sealed artifact service does not currently grant owner image execution. The closed exact batch pins reuse the existing approval lifecycle and add no migration, grant or registry.
+
+The permitted future delta is **103 image fields only**, with no canonical creations or other metadata, mapping, offer or price history change. Successful recovery would reduce Catalog Health from **109 to six**. Preserved holds are 1141 pending an exact 7Nutrition image, 1602 pending verified QNT 12 × 330 ml pack representation, and Fighter Shots 1582, 1616, 1617 and 1620 pending decisive formulation-linked imagery.
+
+## Stock and freshness evidence
+
+A new Shopify capture hit the existing bounded retry stop. The retained complete GB capture at 21:13:35 UTC remained inside the existing freshness window and was used against a fresh production before-state. The sealed dry-run artifacts use the existing stock planner, verified-no-change builder and atomic importer.
+
+The role-separated read-only validator accepted **1,339 of 1,339 plans**. The proposed delta is **20 stock changes** (18 restocks, two newly unavailable), **1,339 timestamp updates**, zero price changes and zero price-history rows. The checkpoint has **964 stale offers**. The individual protected importer route is installed with separate approver and executor roles and can be qualified for exact stock-only operation without enabling the shared scheduler. It requires a fresh capture and before-state, sealed plan, explicit separate approval for each plan, independent postflight and replay checks. No approval IDs were issued. Shared production parents are unavailable until the reviewed retailer 17 profile and exact manifest are admitted.
+
+APP437 (offer 5061, mapping 5248, canonical variant 859, Shopify variant 60943802368334), APP438 (4881, 5068, 861, 60943802433870) and APP439 (5062, 5249, 862, 60943802401102) stay outside the proposed scope with all current data preserved. CNP281 (6120), APP680 (6121) and APP513 (6122) also stay held. The exact native product descriptions and retained reviewed nutritional facts both resolved `DEFER_PEPTIDE_REVIEW` when bound to the matching source rows. The current shared projection drops that evidence before the canonical policy check. Preserve the exact description or equivalent reviewed evidence in a future shared source-bound contract while continuing to apply the permanent policy. The comparable source evidence gave no formulation-change signal.
+
+## Disabled shared refresh and production controls
+
+The isolated existing runner loaded the exact disabled candidate configuration and row manifest. It passed 1,339 source, shipping and tracked/direct URL bindings, including the £74.99 and £75.00 boundary, both stock states, the incomplete-source fail-closed test and zero planned canonical creation and price-history writes. Segment A contains 671 offers and 34 children. Segment B contains 668 offers and 34 children. They share one source, with no overlap. Existing shared and Gladiator regression suites passed 90 tests. Production retailer 17 remains outside the installed shared parent profile. The Gladiator registration is retailer- and manifest-bound, and carries no authority for retailer 17.
+
+The existing bounded reader returned 243 canonical products, 1,567 variants, 1,345 mappings, 1,345 offers and 1,345 latest history rows in 5.033 seconds. Independent product and offer parity passed. A compact independent query counted 1,345 price-history rows for the same exact offers and 74,693 globally. These happened to agree per offer at the checkpoint. The bounded reader alone does not preserve broader history accounting or prove concurrency and transactional postflight equivalence. Existing production Disk I/O statistics were collected at 22:14 UTC using the established SQL. They are cumulative across production. Use matching per-call baselines and Dashboard statistics during a separately authorised bounded shadow and canary to measure PPLabs I/O. No production workload benchmark or metrics reset was performed.
+
+The installed protected profile and exact manifest admission need their own owner-approved release. Qualify existing Review Queue publication and Watchdog correlation under retailer 17, with producer registration only if required by that workflow. Authorise protected shadow separately, then a fresh capped canary with exact child receipts, independent target and cross-retailer readback, single-use replay, interrupted-run reconciliation and Disk I/O measurement. Approve scheduling only after these checks. Jon’s failed its retailer-specific approved ledger binding at preflight with `RSBI_SOURCE_HASH_MISMATCH`. No shared infrastructure failure follows from that incident. The newer eBay scheduled run succeeded. Shared runner and Review Queue worker have no newer runs. [Jon’s preflight](https://github.com/SupplementScout/supplementscout/actions/runs/48638238895) · [eBay run](https://github.com/SupplementScout/supplementscout/actions/runs/48650066859)
+
+## Exact owner review index
+
+| Decision or evidence | SHA-256 |
+| --- | --- |
+| Eleven-batch image execution review | `ad8bf8016588597a689399b0881b4d17ab7d5fbe3f789c287c185c51c3b1792a` |
+| Stock and freshness review and deltas | `c1e2f728aa62395d226a436cb09500a588ee6e709b1f303752c5c97a6ebc3f11` |
+| Stock-only dry run, 20 plans | `50b6eac059726ce8c0a9035b1aba63d5e6b6ee7b0af87224b315943f11630166` |
+| Verified-no-change dry run, 1,319 plans | `b4b3be8a5a3e79743498e4c9c4917a2bbc2fcbb270e889c912a223e37355c1d2` |
+| Exact two-parent child partition review | `8ff1746bb9234aa227c12519671ae4dea18223520121df76201d1eb3e507f514` |
+| Disabled shared profile qualification | `b2bce5c4ddac37ea935f7f26004e76644a534162a9b01ead92679b7842d02066` |
+
+Production and staging ledgers independently read **278** and **121**. Production PR #617 RPC remains OID **425638**, body MD5 `3398622942dd3149a49ae076d1e8d9fa`. Gorillalpha products 1276 and 1280, 52 offers, 25 approved bindings and four unpublished holds are retained. PER4M remains at 335/353 supplements and 250/263 available supplements. PER147, the seventeen other supplement holds and PER148 Liquid Chalk remain held. PRs #620–622, all six refresh holds and the automation freeze were preserved. No supplier contact, added infrastructure or recurring costs. PR #615 remains draft and deployment-disabled.
+
+### Independent bounded mapping and variant check
+
+A separate production read-only pass matched every projected value for **1,567 variants and 1,345 retailer mappings**. A missing mapping and a contradictory Shopify variant each failed closed. This complements the independent 243-product and 1,345-offer comparisons and the historical-accounting gap described above. Exact local readback SHA-256 `4d2a5cb711b1e801944a4adafb0d0361cb00e4dfd15321b3a2232450f43c8bfb`.
+## Executed production follow-up
+
+See the [bounded execution receipt](PPLABS-1345-IMAGE-RECOVERY-AND-STOCK-EXECUTION-2026-12-10.md) for the #624 release, 103 recovered canonical images, 20 stock corrections, public verification and remaining exact approval boundaries. The numbers above describe the earlier read-only checkpoint.

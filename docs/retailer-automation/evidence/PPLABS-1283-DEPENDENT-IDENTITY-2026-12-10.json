@@ -1,0 +1,153 @@
+{
+  "status": "PENDING_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-10T13:32:13.790Z",
+  "source_sha256": "8824ddc1f12980a67360b3663a51ea4a2c60ad598b9668e993b6096709765be1",
+  "source_families": [
+    {
+      "family": "Optimum Nutrition Platinum Pre-Workout 420g",
+      "canonical_product_id": "1629",
+      "shopify_parent_id": "16093510140238",
+      "anchor_source_variant": "60943656550734",
+      "anchor_variant_id": "5304",
+      "anchor_offer_id": "6074",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Pre-Workout/?interaction=1&listing_page=5"
+      ],
+      "size": 420,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943656583502",
+          "canonical_product_id": "1629",
+          "source_sku": "OPT247",
+          "flavour": "Fruit Punch",
+          "native_options": {
+            "Flavour": "Fruit Punch"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-pre-workout-420g?variant=60943656583502",
+          "physical_dimensions": {
+            "size": 420,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093510140238",
+          "price_gbp": "28.92",
+          "delivered_gbp": "31.41",
+          "in_stock": true,
+          "plan_fingerprint": "b09205d81b93e5b79377eaec1290203d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943656616270",
+          "canonical_product_id": "1629",
+          "source_sku": "OPT249",
+          "flavour": "Tropical",
+          "native_options": {
+            "Flavour": "Tropical"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-pre-workout-420g?variant=60943656616270",
+          "physical_dimensions": {
+            "size": 420,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093510140238",
+          "price_gbp": "28.92",
+          "delivered_gbp": "31.41",
+          "in_stock": false,
+          "plan_fingerprint": "2299282ed8fa6b1956c2800a4a88777c",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Sport Asylum Flavoured Creatine Monohydrate 250g",
+      "canonical_product_id": "1630",
+      "shopify_parent_id": "16093573611854",
+      "anchor_source_variant": "60943858598222",
+      "anchor_variant_id": "5305",
+      "anchor_offer_id": "6075",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Sport-Asylum/Sport-Asylum-Flavoured-Creatine-250g/"
+      ],
+      "size": 250,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "61448234107214",
+          "canonical_product_id": "1630",
+          "source_sku": "SPO020",
+          "flavour": "Green Apple",
+          "native_options": {
+            "Flavour": "Green Apple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/sport-asylum-flavoured-creatine-250g?variant=61448234107214",
+          "physical_dimensions": {
+            "size": 250,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093573611854",
+          "price_gbp": "21.14",
+          "delivered_gbp": "23.63",
+          "in_stock": true,
+          "plan_fingerprint": "9cb64a59a1ff3f8382c987e0e9a58f80",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "10X Athletic Protein Bars 12 x 55g",
+      "canonical_product_id": "1631",
+      "shopify_parent_id": "16054824468814",
+      "anchor_source_variant": "60720901652814",
+      "anchor_variant_id": "5306",
+      "anchor_offer_id": "6076",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/10X-Athletic/"
+      ],
+      "size": 55,
+      "unit": "g",
+      "format": "snack",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60871781712206",
+          "canonical_product_id": "1631",
+          "source_sku": "10X047",
+          "flavour": "Milk Chocolate Pistachio",
+          "native_options": {
+            "Flavour": "Milk Chocolate Pistachio"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x044?variant=60871781712206",
+          "physical_dimensions": {
+            "size": 55,
+            "unit": "g",
+            "format": "snack",
+            "pack": 12
+          },
+          "source_parent": "16054824468814",
+          "price_gbp": "30.35",
+          "delivered_gbp": "32.84",
+          "in_stock": true,
+          "plan_fingerprint": "5b80667c6cf59d1647ef3a76ee14655d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": []
+}

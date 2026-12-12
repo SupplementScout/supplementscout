@@ -1,0 +1,53 @@
+{
+  "status": "PENDING_EXACT_STOCK_CORRECTION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-891/three-stock-corrections-source.json",
+  "source_file_sha256": "063c64a9cc5d931340ac9c2530cf609421db44be5842a19226f3509fd078fe6e",
+  "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-891/three-stock-corrections-dry-run.json",
+  "dry_run_sha256": "ff9b39f42e4d9d5a14ee03fc65a34ed4f106e5377def8ca678bfbf48765e4137",
+  "expected_delta": {
+    "retailers": 0,
+    "canonical_products": 0,
+    "canonical_variants": 0,
+    "new_offers": 0,
+    "offer_stock_updates": 3,
+    "new_mappings": 0,
+    "price_history": 0
+  },
+  "rows": [
+    {
+      "id": "60739629613390",
+      "offer_id": 5549,
+      "product": "Per4m Isolate Zero 900g",
+      "variant": "White Chocolate Hazlenut / 900g",
+      "before": true,
+      "after": false,
+      "price": 44.84,
+      "delivered": 47.33,
+      "plan": "393d2fdc903bfad1e026f2d000f5a3e8"
+    },
+    {
+      "id": "60943826354510",
+      "offer_id": 5662,
+      "product": "Applied Nutrition Cream of Rice 1kg",
+      "variant": "Apple Crumble / 1000g",
+      "before": true,
+      "after": false,
+      "price": 15.44,
+      "delivered": 17.93,
+      "plan": "d08f325d47c4f0e96a1a6c8ec6ef643c"
+    },
+    {
+      "id": "60870315016526",
+      "offer_id": 5667,
+      "product": "Applied Nutrition ABE Stim Free Pump Shots 12 x 100ml",
+      "variant": "Cherry Cola / 100ml / Box of 12",
+      "before": true,
+      "after": false,
+      "price": 23.96,
+      "delivered": 26.45,
+      "plan": "46db67b88575ae2e1b847d20e6e48700"
+    }
+  ]
+}

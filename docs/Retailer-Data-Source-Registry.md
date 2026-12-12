@@ -578,6 +578,31 @@ Products with at least 2 active retailers.
   readback and all 20 public product pages passed. Original rows 3 and 5 remain
   excluded.
 
+## Precision Performance Labs — 9 December 2026 identity registered; pilot held
+
+- Confirmed commercial partner; BixGrow `bg_ref=1MzLuFD8Vv`, 5% standard,
+  7.5% Naughty Boy; lifetime customer commission retailer-confirmed, purchase
+  attribution independently untested.
+- Primary source: existing Shopify reader against
+  `https://www.precisionperformancelabs.co.uk` in GB context. The supplied Render
+  feed is a documented reference, without a new parser or fallback.
+- Fresh source: 1,075 products / 2,679 variants. Existing matching plus strict
+  identity checks yields 326 candidates; existing offline importer accepts 321
+  (260 in stock / 61 out of stock), holding five. None is publication-approved.
+- Production retailer ID **17** registered through the owner's exact approved
+  identity-only plan. Independent readback and consumed-approval/duplicate guards
+  pass; only retailers +1, all other business-table deltas and existing-row
+  digests unchanged. No mappings or offers exist for PPLabs yet.
+- All 321 frozen candidates now pass fresh production read-only SQL validation.
+  The unchanged 20-variant pilot is bound to ID 17; two pending existing V2
+  packages preserve 16 paid-delivery / four free-delivery rows. The remaining
+  301 comprise 240 in-stock and 61 out-of-stock candidates, not approved offers.
+- Local PostgreSQL atomicity/rollback tests pass 5/5. Staging access is resolved,
+  but catalogue/interface qualification remains blocked; publication and schedule
+  activation remain pending. No staging write, deployment or workflow dispatch.
+- Configuration-first audit and guarded operations:
+  [PPLabs preparation](retailer-automation/PPLABS-ONBOARDING-2026-12-09.md).
+
 ## Initial registry template
 
 | Retailer | Platform | Source | Affiliate network | Feed | Overlap | Commercial score | Integration score | Status | Next action |

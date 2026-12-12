@@ -1,0 +1,93 @@
+{
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "status": "PENDING_OWNER_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "source_captured_at": "2026-12-10T10:12:31.824Z",
+  "source_sha256": "5dd074709a0d0f0531ca72816ba6d6081443d0e75bf641c7eb1e0dc9e878b48f",
+  "exact_identity_review_sha256": "5f8ce45ebd3c731cf11c877a2754b1fe6a7ec76895d261ff042f486dfdc7d3a6",
+  "requires_explicit_new_identity_approval": true,
+  "separate_exact_publication_required": true,
+  "expected_delta": {
+    "source_rows": 2,
+    "in_stock": 2,
+    "out_of_stock": 0,
+    "canonical_products": 0,
+    "canonical_variants": 2,
+    "mappings": 2,
+    "offers": 2,
+    "initial_history": 2
+  },
+  "batches": [
+    {
+      "id": "ranked-family-wave-1113-b-existing-family-variants-v2-paid-1",
+      "csv_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-b-existing-family-variants-v2-paid-1.csv",
+      "csv_sha256": "bce84cf8b2a8473aca0331f36b3400db6e4497b2ab028a02eff2c1eaabdb9aa6",
+      "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-b-existing-family-variants-v2-paid-1-dry-run.json",
+      "dry_run_sha256": "d6b9ff34ea4a8ec70657d8bb128af95a84c9c86091a69eaa149815d873728aa6",
+      "manifest_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1067/ranked-family-wave-1113-b-existing-family-variants-v2-paid-1-pending-manifest.json",
+      "manifest_sha256": "ecd692cad04fdad48b64704c4031f70659bf136b1cd8e7ac0fa457a0e6251562",
+      "run_id": "e93a0e07-500d-484e-8109-b902fe555208",
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "16093481730382",
+          "external_variant_id": "60943583281486",
+          "external_sku": "OPT302",
+          "external_gtin": null,
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-768-780g?variant=60943583281486",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-768-780g?variant=60943583281486&bg_ref=1MzLuFD8Vv",
+          "product_id": 1371,
+          "product_variant_id": null,
+          "action": "create_variant_on_existing_product",
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Gold Standard 100% Whey Protein 780g",
+          "variant_name": "Banana Cream / 780g",
+          "flavour": "banana cream",
+          "size_value": "780",
+          "size_unit": "g",
+          "pack_count": "1",
+          "product_format": "powder",
+          "price": 53.2,
+          "in_stock": true,
+          "source_row_fingerprint": "245b2f0f45ca5138885215813a6226fd533d7d08dc971f15b5af13fa5e0eff7c",
+          "plan_fingerprint": "8064606aad3b5e860f0a1756a0768eab"
+        },
+        {
+          "review_row": 3,
+          "external_product_id": "16093481730382",
+          "external_variant_id": "60943583314254",
+          "external_sku": "OPT297",
+          "external_gtin": null,
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-768-780g?variant=60943583314254",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-gold-standard-whey-768-780g?variant=60943583314254&bg_ref=1MzLuFD8Vv",
+          "product_id": 1371,
+          "product_variant_id": null,
+          "action": "create_variant_on_existing_product",
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Gold Standard 100% Whey Protein 780g",
+          "variant_name": "Delicious Strawberry / 780g",
+          "flavour": "delicious strawberry",
+          "size_value": "780",
+          "size_unit": "g",
+          "pack_count": "1",
+          "product_format": "powder",
+          "price": 53.2,
+          "in_stock": true,
+          "source_row_fingerprint": "9e196f52202af58f444dd862c117c4f346bc1d25e30980f1a4f507e45a737de0",
+          "plan_fingerprint": "0eaded5bb9b16777b7ef2642c743714f"
+        }
+      ],
+      "deltas": {
+        "retailers_create": 0,
+        "products_create": 0,
+        "product_variants_create": 2,
+        "retailer_products_create": 2,
+        "offers_create": 2,
+        "price_history_create": 2
+      }
+    }
+  ]
+}

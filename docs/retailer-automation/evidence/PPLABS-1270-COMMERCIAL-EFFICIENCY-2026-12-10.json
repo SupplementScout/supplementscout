@@ -1,0 +1,162 @@
+{
+  "published": 1270,
+  "source_products": 1084,
+  "source_variants": 2689,
+  "raw_coverage_percent": 47.23,
+  "confirmed_policy_excluded": 0,
+  "eligible_source_denominator": 2689,
+  "eligible_coverage_percent": 47.23,
+  "unpublished": 1419,
+  "unpublished_source_in_stock": 1156,
+  "total_source_in_stock": 2217,
+  "scope_groups": {
+    "Already published": {
+      "variants": 1270,
+      "source_in_stock": 1061,
+      "source_parents": 224
+    },
+    "Bounded brand or family alias review": {
+      "variants": 25,
+      "source_in_stock": 23,
+      "source_parents": 24
+    },
+    "Flavour alias review": {
+      "variants": 18,
+      "source_in_stock": 13,
+      "source_parents": 10
+    },
+    "Separate or unresolved formulations": {
+      "variants": 7,
+      "source_in_stock": 7,
+      "source_parents": 3
+    },
+    "Physical pack, count or barcode conflicts": {
+      "variants": 39,
+      "source_in_stock": 36,
+      "source_parents": 16
+    },
+    "Duplicate source identities": {
+      "variants": 2,
+      "source_in_stock": 0,
+      "source_parents": 2
+    },
+    "Commercial scope holds or policy review": {
+      "variants": 72,
+      "source_in_stock": 69,
+      "source_parents": 35
+    },
+    "Insufficient evidence": {
+      "variants": 1224,
+      "source_in_stock": 985,
+      "source_parents": 796
+    },
+    "Source-backed ranked siblings requiring live anchors": {
+      "variants": 4,
+      "source_in_stock": 3,
+      "source_parents": 3
+    },
+    "Nutritional ingredient verified, identity review": {
+      "variants": 8,
+      "source_in_stock": 5,
+      "source_parents": 4
+    },
+    "Protected-qualified next approval": {
+      "variants": 13,
+      "source_in_stock": 9,
+      "source_parents": 9
+    },
+    "Targeted identity or formulation review": {
+      "variants": 3,
+      "source_in_stock": 3,
+      "source_parents": 3
+    },
+    "Ingredient or current lot review": {
+      "variants": 4,
+      "source_in_stock": 3,
+      "source_parents": 1
+    }
+  },
+  "ranked_register_reused": {
+    "families": 484,
+    "previously_ranked_in_stock": 600
+  },
+  "exact_next": {
+    "offers": 13,
+    "in_stock": 9,
+    "existing_product_pages": 5,
+    "existing_variants": 4,
+    "new_variants_on_existing_family": 6,
+    "new_packs": 3
+  },
+  "dependent_after_new_anchors": {
+    "offers": 4,
+    "in_stock": 3
+  },
+  "targeted_research": {
+    "families": 8,
+    "variants": 14,
+    "protected_qualified": 7,
+    "held": 3
+  },
+  "unresolved": {
+    "rows": 1330,
+    "in_stock": 1075,
+    "groups": {
+      "Bounded brand or family alias review": {
+        "variants": 25,
+        "source_in_stock": 23,
+        "source_parents": 24
+      },
+      "Flavour alias review": {
+        "variants": 18,
+        "source_in_stock": 13,
+        "source_parents": 10
+      },
+      "Separate or unresolved formulations": {
+        "variants": 7,
+        "source_in_stock": 7,
+        "source_parents": 3
+      },
+      "Physical pack, count or barcode conflicts": {
+        "variants": 39,
+        "source_in_stock": 36,
+        "source_parents": 16
+      },
+      "Duplicate source identities": {
+        "variants": 2,
+        "source_in_stock": 0,
+        "source_parents": 2
+      },
+      "Insufficient evidence": {
+        "variants": 1224,
+        "source_in_stock": 985,
+        "source_parents": 796
+      },
+      "Nutritional ingredient verified, identity review": {
+        "variants": 8,
+        "source_in_stock": 5,
+        "source_parents": 4
+      },
+      "Targeted identity or formulation review": {
+        "variants": 3,
+        "source_in_stock": 3,
+        "source_parents": 3
+      },
+      "Ingredient or current lot review": {
+        "variants": 4,
+        "source_in_stock": 3,
+        "source_parents": 1
+      }
+    }
+  },
+  "commercial_accessory_holds": 72,
+  "historical_nutrition_identity_reviews": 8,
+  "other_ranked_in_stock_examples": [],
+  "effort": [
+    "Highest return from the four exact existing-target offers first, followed by in-stock verified pack offers.",
+    "Three new packs require separate anchor review, public presentation and independent readback before validating four dependent flavours.",
+    "Rank remaining existing-page protein, creatine, pre-workout and recovery matches by useful price competition and exact evidence. Assess Naughty Boy first where evidence permits at the agreed 7.5% commission. Keep public ranking by existing comparison rules.",
+    "Collect only decisive evidence for unresolved aliases, pack collisions, stimulants and formula splits, and leave the grouped barcode request unsent. Accessories stay low priority. Owner determines the final mapping scope."
+  ],
+  "pending_ref": "PPLABS-1270-NEXT-APPROVAL-INDEX-2026-12-10.json"
+}

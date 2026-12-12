@@ -1,0 +1,70 @@
+{
+  "retailer_id": 17,
+  "status": "PENDING_SEPARATE_EXECUTION_APPROVALS",
+  "production_write_authority": false,
+  "baseline": {
+    "offers": 1329,
+    "in_stock": 1091,
+    "out_of_stock": 238
+  },
+  "source": {
+    "sha256": "15aa726d5a07aecc7e2868a2bc4327191abaf2d8657ed1da0ec9a2491c3b76ea",
+    "at": "2026-12-10T15:18:18.017Z",
+    "shopify_parents": 1081,
+    "shopify_variants": 2681
+  },
+  "per064": {
+    "completed_metadata_correction": {
+      "file": "PPLABS-1329-GUARDED-FORMAT-VERIFICATION-2026-12-10.json",
+      "sha256": "accb41b155c44d62899a1a26520f0bb8ef777622f27973fd428ce7920346e9e7"
+    },
+    "identity_envelope_sha256": "e98290a2f6aec69006c6438aea1bb1fa884f7c939c3f112c6e0323f9547ec971",
+    "publication": {
+      "file": "PPLABS-1329-PER064-V4-PUBLICATION-2026-12-10.json",
+      "sha256": "e206b35fa7395415c4f350f9c9cd149b5dc69c5a21096fa3fc2335db2f96b0ce",
+      "expected_delta": {
+        "mappings": 1,
+        "offers": 1,
+        "initial_history": 1,
+        "products": 0,
+        "variants": 0,
+        "canonical_metadata_updates": 0,
+        "retailers": 0
+      }
+    }
+  },
+  "per191": {
+    "identity": {
+      "file": "PPLABS-1329-PER191-IDENTITY-2026-12-10.json",
+      "sha256": "9548a98e6bbaefcab75590e5cd3bcae7f67290244a7805120ebec326d26ec5fb"
+    },
+    "publication": {
+      "file": "PPLABS-1329-PER191-V2-PUBLICATION-2026-12-10.json",
+      "sha256": "365cc980cc59539b471b698fac2440b3497c05354b27e88ae7077671185bb4c9",
+      "expected_delta": {
+        "source_rows": 1,
+        "in_stock": 1,
+        "out_of_stock": 0,
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 1,
+        "offers": 1,
+        "initial_history": 1
+      }
+    }
+  },
+  "pancakes": {
+    "qualification": {
+      "file": "PPLABS-1329-PANCAKES-ENRICHMENT-QUALIFICATION-2026-12-10.json",
+      "sha256": "76ca995b020bfceeaa895e3e98b97b40b254083c415fb7c693a1f61e5e10fee4"
+    },
+    "execution_manifest_sha256": "ed33e6d51f600d10055881c932c4532889f4bedd8ab20bfa841f6cde9c314dd6",
+    "guarded_contract_sha256": "27cf6ff8e929c2059046dec5b85ba1286ca4ae0e39c66c8d4d5788fe8b32b162",
+    "approved_fact_review_sha256": "d13e92d4a447bbd3de4468fe49bfef53068973ec713b4936639ae58e4af33c54",
+    "publication_authorised": false
+  },
+  "legacy": {
+    "file": "PPLABS-1329-LEGACY-PACK-QUALIFICATION-2026-12-10.json",
+    "sha256": "fc33d1eedd3a99d848fe6f9155882263a5c4f7f856977c6d2250a39fd0d7dd52"
+  }
+}

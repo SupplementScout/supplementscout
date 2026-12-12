@@ -1,0 +1,38 @@
+{
+  "status": "PENDING_EXACT_OWNER_REBINDING_FOR_MANUAL_V4_STOCK_UPDATE",
+  "write_authority": false,
+  "retailer_id": 17,
+  "offer_id": 5471,
+  "source_variant_id": "60726496821582",
+  "shopify_parent": "16055497720142",
+  "sku": "CNP318",
+  "canonical_product_id": 745,
+  "canonical_variant_id": 819,
+  "native_flavour": "Lemon Drop",
+  "canonical_flavour": "Lemon",
+  "established_identity_evidence": "PPLABS-676-NEXT-IDENTITY-DECISIONS-2026-12-09.md",
+  "established_identity_evidence_sha256": "3f05399323ed98c257a20f6be5eb2a25ee094c9ec977a7f719e2cbb09f933dd4",
+  "snapshot_captured_at": "2026-12-10T09:11:09.669Z",
+  "source_sha256": "42264e59fb8e51712a0b6f940998bf78daca30c3c9d6c9fdeb51ba3b03a7191d",
+  "before_checked_at": "2026-12-10T09:26:47.502Z",
+  "before": {
+    "in_stock": true,
+    "price_gbp": 21.43,
+    "shipping_gbp": 2.49,
+    "delivered_gbp": 23.92
+  },
+  "requested_after": {
+    "in_stock": false,
+    "price_gbp": 21.43,
+    "shipping_gbp": 2.49,
+    "delivered_gbp": 23.92
+  },
+  "authorized_delta_if_applied": {
+    "existing_offer_stock_and_freshness_update": 1,
+    "mappings": 0,
+    "new_offers": 0,
+    "price_history": 0,
+    "canonical_rows": 0
+  },
+  "guard": "The manual V4 alias envelope requires an explicit resolution bound to the fresh source and stock-update before-state. The recorded Lemon Drop to Lemon identity is preserved."
+}

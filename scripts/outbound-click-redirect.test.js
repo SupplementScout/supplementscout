@@ -108,6 +108,18 @@ test("valid in-stock offer records a click and redirects to exact database URL",
   ]);
 });
 
+test("PPLabs tracked variant destination reaches the shared redirect and click record unchanged", async () => {
+  const pplabs = require("../config/retailers/pplabs-shopify.json");
+  const destination = `${pplabs.retailer.website}/products/per069?variant=60726796321102&bg_ref=${pplabs.affiliate_policy.identifier}&campaign=keep`;
+  const { dataSource, calls } = createDataSource({ offer: {
+    id: "123", product_id: "456", retailer_id: "789", url: destination, in_stock: true,
+  } });
+  const result = await resolveOutboundRedirect({ offerId: "123", source: "product_best_offer", dataSource });
+  assert.equal(result.ok, true);
+  assert.equal(result.destinationUrl, destination);
+  assert.equal(calls.insertedClicks[0].destination_url, destination);
+});
+
 test("missing offer does not insert a click or redirect externally", async () => {
   const { dataSource, calls } = createDataSource({ offer: null });
   const result = await resolveOutboundRedirect({

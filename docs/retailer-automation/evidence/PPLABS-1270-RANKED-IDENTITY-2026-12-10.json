@@ -1,0 +1,438 @@
+{
+  "status": "PENDING_OWNER_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_captured_at": "2026-12-10T12:30:33.282Z",
+  "source_sha256": "6d1285215d6f4cc8a76a6e78bfdad6b4ae481853b0852fa36f4d66305ce28214",
+  "canonical_readback_at": "2026-12-10T12:42:53.220Z",
+  "families": [
+    {
+      "native_parent_id": "16056325833038",
+      "source_family": "Optimum Nutrition Micronised Creatine 317g",
+      "brand": "Optimum Nutrition",
+      "canonical_product_id": "231",
+      "canonical_family": "Optimum Nutrition Micronised Creatine 317g",
+      "physical_dimensions": {
+        "size": 317,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "231",
+          "name": "Optimum Nutrition Micronised Creatine 317g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/optimum-nutrition-micronised-creatine-317g/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "81b40033578686b9ca83f34020c590642a83727b4f1ab0a868a09af7c8ba37d5",
+      "rows": [
+        {
+          "source_variant_id": "60731574124878",
+          "native_parent_id": "16056325833038",
+          "source_sku": "OPT107",
+          "flavour": null,
+          "native_options": {},
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/opt107?variant=60731574124878",
+          "source_price_gbp": 30.06,
+          "in_stock": true,
+          "canonical_variant_id": "783",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "f6d6ace7a3d51f4fc72e45e395f74287",
+          "protected_readonly_pass": true
+        }
+      ],
+      "retained_native_option_note": "Shopify supplies Default Title and no native flavour option. Unflavoured is explicit in the source description."
+    },
+    {
+      "native_parent_id": "16054836592974",
+      "source_family": "Optimum Nutrition Micronised Creatine 634g",
+      "brand": "Optimum Nutrition",
+      "canonical_product_id": "231",
+      "canonical_family": "Optimum Nutrition Micronised Creatine 317g",
+      "physical_dimensions": {
+        "size": 634,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "231",
+          "name": "Optimum Nutrition Micronised Creatine 317g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/optimum-nutrition-micronised-creatine-317g/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "811417d936e51f0a294d80234e96a38383c864cdd3912897ef905c05d6a4f072",
+      "rows": [
+        {
+          "source_variant_id": "60721027613006",
+          "native_parent_id": "16054836592974",
+          "source_sku": "OPT108",
+          "flavour": null,
+          "native_options": {},
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/opt108?variant=60721027613006",
+          "source_price_gbp": 43.59,
+          "in_stock": true,
+          "canonical_variant_id": "4614",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "6fa5c023216bd947fb4a3a7f9c451161",
+          "protected_readonly_pass": true
+        }
+      ],
+      "retained_native_option_note": "Shopify supplies Default Title and no native flavour option. Unflavoured is explicit in the source description."
+    },
+    {
+      "native_parent_id": "16093593731406",
+      "source_family": "Per4m Creatine 150g",
+      "brand": "Per4m",
+      "canonical_product_id": "680",
+      "canonical_family": "PER4M Micronised Creatine 150g",
+      "physical_dimensions": {
+        "size": 150,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "680",
+          "name": "PER4M Micronised Creatine 150g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Creatine-150g/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "78b712f4c423b4bc8fd42be758d589d4d2a6722aa729e86a12d39537a96ddbc5",
+      "rows": [
+        {
+          "source_variant_id": "60943918137678",
+          "native_parent_id": "16093593731406",
+          "source_sku": "PER147",
+          "flavour": "Unflavoured",
+          "native_options": {
+            "Flavour": "Unflavoured"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-150g?variant=60943918137678",
+          "source_price_gbp": 14.09,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "IDENTITY_REVIEW",
+          "reason": "Active variant 2989 has the same physical pack but no explicit flavour. The source is unflavoured. Verify the existing identity instead of creating a duplicate."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16059565539662",
+      "source_family": "NOCCO BCAA 12x330ml",
+      "brand": "NOCCO",
+      "canonical_product_id": "272",
+      "canonical_family": "Nocco BCAA Drink 330ml",
+      "physical_dimensions": {
+        "size": 330,
+        "unit": "ml",
+        "format": "liquid",
+        "pack": 12
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "272",
+          "name": "Nocco BCAA Drink 330ml",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/NOCCO/NOCCO-BCAA-12x330ml-Caribbean-2/",
+      "secondary_proof_url": "https://nocco.com/product/bcaa-plus-apple/",
+      "proof_http": 200,
+      "proof_hash": "24b2d4757b3f28a07b3c4c547db7fbf7315c52e101ee8b50dd785e1a411e4ef3",
+      "rows": [
+        {
+          "source_variant_id": "60752644637006",
+          "native_parent_id": "16059565539662",
+          "source_sku": "NOC018",
+          "flavour": "Apple",
+          "native_options": {
+            "Flavour": "Apple"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/nocco-bcaa-12x330ml?variant=60752644637006",
+          "source_price_gbp": 26.32,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "FORMULATION_REVIEW",
+          "reason": "Exact Apple case is the caffeine-free BCAA+ formulation. Do not map it to the generic NOCCO BCAA canonical family 272 without variant-specific formulation evidence."
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093510140238",
+      "source_family": "Optimum Nutrition Platinum Pre-Workout 420g",
+      "brand": "Optimum Nutrition",
+      "canonical_product_id": null,
+      "canonical_family": "Optimum Nutrition Platinum Pre-Workout 420g",
+      "physical_dimensions": {
+        "size": 420,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-category/Pre-Workout/?interaction=1&listing_page=5",
+      "secondary_proof_url": "https://www.optimumnutrition.com/products/platinum-pre-workout-powder?variant=52105828499723",
+      "proof_http": 200,
+      "proof_hash": "5e85a9e5574dc48f902d87619188bb531cba3e3fac2afff9c17bffc1241903c3",
+      "rows": [
+        {
+          "source_variant_id": "60943656550734",
+          "native_parent_id": "16093510140238",
+          "source_sku": "OPT248",
+          "flavour": "Blue Razz",
+          "native_options": {
+            "Flavour": "Blue Razz"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-pre-workout-420g?variant=60943656550734",
+          "source_price_gbp": 28.92,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "TRADE_VERIFIED_NEW_PACK",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "0f308a1d1c0f621931bc60a4cdfe7dde",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943656583502",
+          "native_parent_id": "16093510140238",
+          "source_sku": "OPT247",
+          "flavour": "Fruit Punch",
+          "native_options": {
+            "Flavour": "Fruit Punch"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-pre-workout-420g?variant=60943656583502",
+          "source_price_gbp": 28.92,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        },
+        {
+          "source_variant_id": "60943656616270",
+          "native_parent_id": "16093510140238",
+          "source_sku": "OPT249",
+          "flavour": "Tropical",
+          "native_options": {
+            "Flavour": "Tropical"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-pre-workout-420g?variant=60943656616270",
+          "source_price_gbp": 28.92,
+          "in_stock": false,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093571973454",
+      "source_family": "Optimum Nutrition Platinum Creatine 350g",
+      "brand": "Optimum Nutrition",
+      "canonical_product_id": "755",
+      "canonical_family": "Optimum Nutrition Platinum Creatine Plus 350g",
+      "physical_dimensions": {
+        "size": 350,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [
+        {
+          "id": "755",
+          "name": "Optimum Nutrition Platinum Creatine Plus 350g",
+          "is_active": true,
+          "merged_into": null
+        }
+      ],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Optimum-Nutrition/Optimum-Nutrition-Platinum-Creatine-350g/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "99de9c681bbc3e45e58f33174fe6517a56e5e408ce0bfb18830d676586e4ce7c",
+      "rows": [
+        {
+          "source_variant_id": "60943856075086",
+          "native_parent_id": "16093571973454",
+          "source_sku": "OPT252",
+          "flavour": "Pineapple",
+          "native_options": {
+            "Flavour": "Pineapple"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-creatine-350g?variant=60943856075086",
+          "source_price_gbp": 31.04,
+          "in_stock": true,
+          "canonical_variant_id": "884",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "c544d9785cd39cedc89fbd51ce847caa",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943856107854",
+          "native_parent_id": "16093571973454",
+          "source_sku": "OPT253",
+          "flavour": "Orange",
+          "native_options": {
+            "Flavour": "Orange"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/optimum-nutrition-platinum-creatine-350g?variant=60943856107854",
+          "source_price_gbp": 31.04,
+          "in_stock": true,
+          "canonical_variant_id": "883",
+          "status": "EXACT_EXISTING_CANONICAL",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "7d7203dbcb6d0d3698e62c3d725d0283",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16093573611854",
+      "source_family": "Sport Asylum Flavoured Creatine Monohydrate 250g",
+      "brand": "Sport Asylum",
+      "canonical_product_id": null,
+      "canonical_family": "Sport Asylum Flavoured Creatine Monohydrate 250g",
+      "physical_dimensions": {
+        "size": 250,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/Sport-Asylum/Sport-Asylum-Flavoured-Creatine-250g/",
+      "secondary_proof_url": null,
+      "proof_http": 200,
+      "proof_hash": "85dd199ec0dbbb1d19928b320dda72023b6ab8a18f81dc94b1c397e028f61fd1",
+      "rows": [
+        {
+          "source_variant_id": "60943858598222",
+          "native_parent_id": "16093573611854",
+          "source_sku": "SPO021",
+          "flavour": "Tropical Twist",
+          "native_options": {
+            "Flavour": "Tropical Twist"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/sport-asylum-flavoured-creatine-250g?variant=60943858598222",
+          "source_price_gbp": 21.14,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "TRADE_VERIFIED_NEW_PACK",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "05eb8b5f56d0e826cab005cca935c1cb",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "61448234107214",
+          "native_parent_id": "16093573611854",
+          "source_sku": "SPO020",
+          "flavour": "Green Apple",
+          "native_options": {
+            "Flavour": "Green Apple"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/sport-asylum-flavoured-creatine-250g?variant=61448234107214",
+          "source_price_gbp": 21.14,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        }
+      ]
+    },
+    {
+      "native_parent_id": "16054824468814",
+      "source_family": "10X Athletic Protein Bars 12x55g – Peanut Butter, Cookies & Cream & Pistachio",
+      "brand": "10X Athletic",
+      "canonical_product_id": null,
+      "canonical_family": "10X Athletic Protein Bars 12 x 55g",
+      "physical_dimensions": {
+        "size": 55,
+        "unit": "g",
+        "format": "snack",
+        "pack": 12
+      },
+      "known_canonical_candidates": [],
+      "proof_url": "https://www.tropicanawholesale.com/shop-by-brand/10X-Athletic/",
+      "secondary_proof_url": "https://www.10xathletic.com/collections/protein-bars",
+      "proof_http": 200,
+      "proof_hash": "50d2f62da073be8209b440197aa30be9906a8e5974aff6ecf1c963e6da4807c8",
+      "rows": [
+        {
+          "source_variant_id": "60720901652814",
+          "native_parent_id": "16054824468814",
+          "source_sku": "10X044",
+          "flavour": "Chocolate Peanut Butter",
+          "native_options": {
+            "Flavour": "Chocolate Peanut Butter"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/10x044?variant=60720901652814",
+          "source_price_gbp": 24.47,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "TRADE_VERIFIED_NEW_PACK",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true,
+          "plan_fingerprint": "d1397bfcca85133e2be0e5606dc7c210",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60871781679438",
+          "native_parent_id": "16054824468814",
+          "source_sku": "10X045",
+          "flavour": "Cookies & Cream",
+          "native_options": {
+            "Flavour": "Cookies & Cream"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/10x044?variant=60871781679438",
+          "source_price_gbp": 30.35,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "SOURCE_IDENTITY_REVIEW",
+          "reason": "Exact case SKU has Cookie & Cream at the supplier and Cookies & Cream in Shopify. Preserve the difference for exact flavour review."
+        },
+        {
+          "source_variant_id": "60871781712206",
+          "native_parent_id": "16054824468814",
+          "source_sku": "10X047",
+          "flavour": "Milk Chocolate Pistachio",
+          "native_options": {
+            "Flavour": "Milk Chocolate Pistachio"
+          },
+          "direct_url": "https://www.precisionperformancelabs.co.uk/products/10x044?variant=60871781712206",
+          "source_price_gbp": 30.35,
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "status": "SOURCE_BACKED_REQUIRES_LIVE_ANCHOR",
+          "reason": "Native parent and exact supplier SKU corroborate the formulation, saleable physical pack and literal source flavour.",
+          "supplier_verified_dimensions": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "PENDING_EXACT_STOCK_EXECUTION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "offer_id": 4833,
+  "source_variant_id": "60761308561742",
+  "sku": "PER093",
+  "canonical_product_id": 897,
+  "canonical_variant_id": 4411,
+  "raw_options": {
+    "Flavour": "Salted Caramel"
+  },
+  "before": {
+    "in_stock": true,
+    "price": 42.68,
+    "shipping": 2.49,
+    "delivered": 45.17
+  },
+  "after": {
+    "in_stock": false,
+    "price": 42.68,
+    "shipping": 2.49,
+    "delivered": 45.17
+  },
+  "source_file": {
+    "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1223/per093-stock-correction-source.json",
+    "sha256": "6a9cbbca2c236de0d7959262dd76b2235341788c76145f7d89276c4f302259cb"
+  },
+  "dry_run": {
+    "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1223/per093-stock-correction-dry-run.json",
+    "sha256": "e3fe12e9662a4a87e735953f9763058286bdabd4edd772a22ede7b5f1b841d3d"
+  },
+  "plan_fingerprint": "205958940ff16d2d26c9b89c386778af",
+  "source_row_fingerprint": "2b65d3160585b9aa34192c850fc136477e4eddff155d92e7920072a5881a2090",
+  "protected_read_only": "PASS",
+  "delta": {
+    "stock_and_freshness_updates": 1,
+    "canonical_products": 0,
+    "canonical_variants": 0,
+    "offers": 0,
+    "mappings": 0,
+    "history": 0
+  }
+}

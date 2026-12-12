@@ -1,0 +1,219 @@
+{
+  "enrichment": {
+    "status": "PASS",
+    "manifest_sha256": "ed33e6d51f600d10055881c932c4532889f4bedd8ab20bfa841f6cde9c314dd6",
+    "contract_sha256": "27cf6ff8e929c2059046dec5b85ba1286ca4ae0e39c66c8d4d5788fe8b32b162",
+    "checked_at": "2026-12-10T16:08:58.053Z",
+    "exact_variant_ids": [
+      "1225",
+      "1226",
+      "1227",
+      "2771"
+    ],
+    "canonical_override_updates": 4,
+    "canonical_other_fields_changed": 0,
+    "mappings_offers_history_changed": 0,
+    "replay": {
+      "status": "ALREADY_APPLIED",
+      "business_writes": 0,
+      "control_writes": 0,
+      "transaction_rolled_back": true
+    }
+  },
+  "public_pages": [
+    {
+      "id": "1225",
+      "flavour": "Caramel Biscuit",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=1225",
+      "http": 200,
+      "choice_visible": true,
+      "net": true,
+      "servings": true,
+      "protein": true,
+      "selected": "Caramel Biscuit / 16servings Net weight 1.2 kg Verified servings 16 servings Protein per serving 20 g protein per serving Lowest delivered price £23.88 £19.89 product + £3.99 deliv",
+      "selected_offer_id": "1153",
+      "selected_offer_in_stock": true,
+      "delivery_total_gbp": 23.88,
+      "serving_gbp": "1.49",
+      "protein_gbp_per_25g": "1.87",
+      "serving_pricing_matches": true,
+      "protein_pricing_matches": true,
+      "scoped_own_purchase_link": true,
+      "scope_selected_variant": true,
+      "structured_data": {
+        "product_name": "PER4M Protein Pancakes 16 servings",
+        "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings",
+        "offers": "AggregateOffer",
+        "offers_count": 1
+      },
+      "canonical": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings",
+      "snippets": [
+        "ervings 16 servings Protein per serving 20 g protein per serving Lowest deliv",
+        "resh in-stock offer for the selected variant. Every displayed offer has a known de",
+        "s Serving size 75 g Protein per serving 20 g protein per serving £ 1.49 per s",
+        "erving Verified price per serving £19.90 per kg Verified price per kilo",
+        "gram £1.87 per 25 g protein Verified cost per 25 g protei",
+        "wer verified delivered cost per 25 g protein among current offers for the ",
+        "ed-Protein Blend 600g £1.44 per 25 g protein 22.6 % lower than this produc",
+        "ice history History for the selected variant: Caramel Biscuit / 16servings . Curre"
+      ]
+    },
+    {
+      "id": "1226",
+      "flavour": "Chocolate Chip",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=1226",
+      "http": 200,
+      "choice_visible": true,
+      "net": true,
+      "servings": true,
+      "protein": true,
+      "selected": "Chocolate Chip / 16servings Net weight 1.2 kg Verified servings 16 servings Protein per serving 20 g protein per serving Out of stock Price unavailable A current retailer check con",
+      "selected_offer_id": "1154",
+      "selected_offer_in_stock": false,
+      "delivery_total_gbp": null,
+      "serving_gbp": null,
+      "protein_gbp_per_25g": null,
+      "serving_pricing_matches": null,
+      "protein_pricing_matches": null,
+      "scoped_own_purchase_link": false,
+      "scope_selected_variant": false,
+      "structured_data": null,
+      "canonical": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings",
+      "snippets": [
+        "ervings 16 servings Protein per serving 20 g protein per serving Out of stock",
+        "nt available offers for the selected variant ; latest verification 9 December 2026",
+        "s Serving size 75 g Protein per serving 20 g protein per serving Recorded pri",
+        "ice history History for the selected variant: Chocolate Chip / 16servings . Curren"
+      ]
+    },
+    {
+      "id": "1227",
+      "flavour": "Cookies & Cream",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=1227",
+      "http": 200,
+      "choice_visible": true,
+      "net": true,
+      "servings": true,
+      "protein": true,
+      "selected": "Cookies & Cream / 16servings Net weight 1.2 kg Verified servings 16 servings Protein per serving 20 g protein per serving Lowest delivered price £23.88 £19.89 product + £3.99 deliv",
+      "selected_offer_id": "1155",
+      "selected_offer_in_stock": true,
+      "delivery_total_gbp": 23.88,
+      "serving_gbp": "1.49",
+      "protein_gbp_per_25g": "1.87",
+      "serving_pricing_matches": true,
+      "protein_pricing_matches": true,
+      "scoped_own_purchase_link": true,
+      "scope_selected_variant": true,
+      "structured_data": {
+        "product_name": "PER4M Protein Pancakes 16 servings",
+        "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings",
+        "offers": "AggregateOffer",
+        "offers_count": 1
+      },
+      "canonical": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings",
+      "snippets": [
+        "ervings 16 servings Protein per serving 20 g protein per serving Lowest deliv",
+        "resh in-stock offer for the selected variant. Every displayed offer has a known de",
+        "s Serving size 75 g Protein per serving 20 g protein per serving £ 1.49 per s",
+        "erving Verified price per serving £19.90 per kg Verified price per kilo",
+        "gram £1.87 per 25 g protein Verified cost per 25 g protei",
+        "wer verified delivered cost per 25 g protein among current offers for the ",
+        "ed-Protein Blend 600g £1.44 per 25 g protein 22.6 % lower than this produc",
+        "ice history History for the selected variant: Cookies & Cream / 16servings . Curre"
+      ]
+    },
+    {
+      "id": "2771",
+      "flavour": "Blueberry Muffin",
+      "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=2771",
+      "http": 200,
+      "choice_visible": true,
+      "net": true,
+      "servings": true,
+      "protein": true,
+      "selected": "Blueberry Muffin / 16servings Net weight 1.2 kg Verified servings 16 servings Protein per serving 20 g protein per serving Lowest delivered price £23.88 £19.89 product + £3.99 deli",
+      "selected_offer_id": "1119",
+      "selected_offer_in_stock": true,
+      "delivery_total_gbp": 23.88,
+      "serving_gbp": "1.49",
+      "protein_gbp_per_25g": "1.87",
+      "serving_pricing_matches": true,
+      "protein_pricing_matches": true,
+      "scoped_own_purchase_link": true,
+      "scope_selected_variant": true,
+      "structured_data": {
+        "product_name": "PER4M Protein Pancakes 16 servings",
+        "url": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings",
+        "offers": "AggregateOffer",
+        "offers_count": 1
+      },
+      "canonical": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings",
+      "snippets": [
+        "ervings 16 servings Protein per serving 20 g protein per serving Lowest deliv",
+        "resh in-stock offer for the selected variant. Every displayed offer has a known de",
+        "s Serving size 75 g Protein per serving 20 g protein per serving £ 1.49 per s",
+        "erving Verified price per serving £19.90 per kg Verified price per kilo",
+        "gram £1.87 per 25 g protein Verified cost per 25 g protei",
+        "wer verified delivered cost per 25 g protein among current offers for the ",
+        "ed-Protein Blend 600g £1.44 per 25 g protein 22.6 % lower than this produc",
+        "ice history History for the selected variant: Blueberry Muffin / 16servings . Curr"
+      ]
+    }
+  ],
+  "qualification": {
+    "qualifications": {
+      "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1329/pancakes-follow-on-exact-qualification.json",
+      "sha256": "0a969aae14505126dd888ab5cf8d3479ac224b9c05d5bc24261b5b598d319038",
+      "protected": [
+        {
+          "source_variant_id": "60870333628750",
+          "plan_fingerprint": "93f5dcb7676de4b2da7ef5a2bf9d3d59",
+          "valid": true,
+          "reason": null
+        },
+        {
+          "source_variant_id": "60870333595982",
+          "plan_fingerprint": "ad5350efd3184fc38971155b87b2264e",
+          "valid": true,
+          "reason": null
+        },
+        {
+          "source_variant_id": "60943700066638",
+          "plan_fingerprint": "5da864c04a58006a4a98b53c4b20dfb7",
+          "valid": true,
+          "reason": null
+        }
+      ],
+      "holds": []
+    },
+    "publication": {
+      "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1329/pancakes-v2-exact-owner-package.json",
+      "sha256": "2d3cf3dc975c5ab47fe2f01cf25ab1ef23e03e28aaf876a62ee086b4db5b6350",
+      "expected_delta": {
+        "source_rows": 3,
+        "in_stock": 1,
+        "out_of_stock": 2,
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 3,
+        "offers": 3,
+        "initial_history": 3
+      },
+      "batches": [
+        {
+          "profile": "pancakes-v2-exact-paid-1",
+          "dry_run_sha256": "8c82c2e6697427922e94b61034b2b835758902817c522bc7e95dde231dc5a798",
+          "manifest_sha256": "a9b8bb145f5db505f27d79f3c74afd48f82017c34a762311f29ec06078c55718"
+        }
+      ]
+    },
+    "exact_alias_identity": {
+      "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1329/per262-pancakes-exact-alias-identity-review.json",
+      "sha256": "6590e33641c5c59c3ffe1a6263f2315ae94b25acff54e8f013e6f25a009c7d2a",
+      "source_variant_id": "60870333661518"
+    }
+  },
+  "publication_authority": false,
+  "notes": "Three selected peer offers showed £23.88 delivered, £1.49 per serving and £1.87 per 25 g protein. Chocolate Chip purchase link is suppressed while the current peer is out of stock."
+}

@@ -1,0 +1,204 @@
+{
+  "status": "PROTECTED_DRY_RUN_READY_SEPARATE_EXECUTION_APPROVAL_REQUIRED",
+  "production_writes_authorised": false,
+  "manifest_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1306/pancakes-owner-reviewed-execution-manifest.json",
+  "execution_manifest_sha256": "ed33e6d51f600d10055881c932c4532889f4bedd8ab20bfa841f6cde9c314dd6",
+  "reviewed_scope_hash": "3a662ec4c91442898c615cf79efff3b654ab0b27d2982bd9053959e886192646",
+  "guarded_contract_sha256": "27cf6ff8e929c2059046dec5b85ba1286ca4ae0e39c66c8d4d5788fe8b32b162",
+  "labels": {
+    "mode": "REVIEWED_ENRICHMENT_ONLY",
+    "write_authority": false,
+    "approved_proposal_sha256": "d13e92d4a447bbd3de4468fe49bfef53068973ec713b4936639ae58e4af33c54",
+    "manifest_sha256": "ed33e6d51f600d10055881c932c4532889f4bedd8ab20bfa841f6cde9c314dd6",
+    "reviewed_scope_hash": "3a662ec4c91442898c615cf79efff3b654ab0b27d2982bd9053959e886192646",
+    "expected_variant_ids": [
+      "1225",
+      "1226",
+      "1227",
+      "2771"
+    ],
+    "observed_labels": [
+      {
+        "sku": "PER300",
+        "canonical_variant_id": "1225",
+        "manufacturer_exact_page": "https://per4mbetter.com/products/caramel-biscuit-protein-pancakes",
+        "manufacturer_variant": "https://per4mbetter.com/products/protein-pancakes?variant=58240333644158",
+        "manufacturer_label": "https://per4mbetter.com/cdn/shop/files/per4m-caramel-biscuit-protein-pancake-nutritionals_1200x1200.png?v=1749636536",
+        "label_sha256": "2d62d462872dc5141a12f286f746a86f5f327c84846df96f5d6160141c0ce02f",
+        "label_observed": {
+          "serving_size_g": 75,
+          "servings_per_container": 16,
+          "protein_per_serving_g": 20
+        },
+        "saleable_weight_g": 1200,
+        "peer": {
+          "id": "1339",
+          "retailer_id": "10",
+          "product_id": "844",
+          "product_variant_id": "1225",
+          "external_product_id": "10571987353938",
+          "external_variant_id": "52637042082130",
+          "external_sku": "PFM29004",
+          "external_name": "PER4M Protein Pancakes 16 Servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "16 servings",
+            "Flavour": "Caramel Biscuit"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings?variant=52637042082130",
+          "offer_id": "1153",
+          "in_stock": true
+        },
+        "peer_pack_source": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings",
+        "peer_pack_evidence": "Exact flavour binding. The attached seller specifies 16 servings at 75 g per serving, matching manufacturer and exact trade pack.",
+        "trade": {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+          "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+          "sku_excerpt": "ck to expand Tap to expand 1200g / Blueberry Muffin PER260 Best Before Date : 31/07/2028 Sign In To See Prices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / Chocolate Chip PER261 Sign In To See Prices 1200g / Cookies N Cream PER262 Best Bef"
+        },
+        "requires_separate_offer_alias_review": false
+      },
+      {
+        "sku": "PER261",
+        "canonical_variant_id": "1226",
+        "manufacturer_exact_page": "https://per4mbetter.com/products/chocolate-chip-protein-pancakes",
+        "manufacturer_variant": "https://per4mbetter.com/products/protein-pancakes?variant=58240333676926",
+        "manufacturer_label": "https://per4mbetter.com/cdn/shop/files/per4m-chocolate-chip-protein-pancakes-nutritionals_1200x1200.jpg?v=1740135090",
+        "label_sha256": "b7ccc16a6a0a9a7597ef888d26b0287448f0753667ea5616fa15a8c622e1a8f0",
+        "label_observed": {
+          "serving_size_g": 75,
+          "servings_per_container": 16,
+          "protein_per_serving_g": 20
+        },
+        "saleable_weight_g": 1200,
+        "peer": {
+          "id": "1340",
+          "retailer_id": "10",
+          "product_id": "844",
+          "product_variant_id": "1226",
+          "external_product_id": "10571987353938",
+          "external_variant_id": "52637042114898",
+          "external_sku": "PFM29001",
+          "external_name": "PER4M Protein Pancakes 16 Servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "16 servings",
+            "Flavour": "Chocolate Chip"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings?variant=52637042114898",
+          "offer_id": "1154",
+          "in_stock": false
+        },
+        "peer_pack_source": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings",
+        "peer_pack_evidence": "Exact flavour binding. The attached seller specifies 16 servings at 75 g per serving, matching manufacturer and exact trade pack.",
+        "trade": {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+          "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+          "sku_excerpt": "PER260 Best Before Date : 31/07/2028 Sign In To See Prices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / Chocolate Chip PER261 Sign In To See Prices 1200g / Cookies N Cream PER262 Best Before Date : 31/10/2028 Sign In To See Prices Product "
+        },
+        "requires_separate_offer_alias_review": false
+      },
+      {
+        "sku": "PER262",
+        "canonical_variant_id": "1227",
+        "manufacturer_exact_page": "https://per4mbetter.com/products/cookies-creme-protein-pancakes",
+        "manufacturer_variant": "https://per4mbetter.com/products/protein-pancakes?variant=58240333709694",
+        "manufacturer_label": "https://per4mbetter.com/cdn/shop/files/per4m-cookies-creme-protein-pancake-nutritionals_1200x1200.jpg?v=1740135089",
+        "label_sha256": "1e4f754c4649a2faaa246ab802336a666b502a6c0511d25c1052341b0a30bac1",
+        "label_observed": {
+          "serving_size_g": 75,
+          "servings_per_container": 16,
+          "protein_per_serving_g": 20
+        },
+        "saleable_weight_g": 1200,
+        "peer": {
+          "id": "1341",
+          "retailer_id": "10",
+          "product_id": "844",
+          "product_variant_id": "1227",
+          "external_product_id": "10571987353938",
+          "external_variant_id": "52637042147666",
+          "external_sku": "PFM29003",
+          "external_name": "PER4M Protein Pancakes 16 Servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "16 servings",
+            "Flavour": "Cookies & Cream"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings?variant=52637042147666",
+          "offer_id": "1155",
+          "in_stock": true
+        },
+        "peer_pack_source": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings",
+        "peer_pack_evidence": "Exact flavour binding. The attached seller specifies 16 servings at 75 g per serving, matching manufacturer and exact trade pack.",
+        "trade": {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+          "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+          "sku_excerpt": "rices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / Chocolate Chip PER261 Sign In To See Prices 1200g / Cookies N Cream PER262 Best Before Date : 31/10/2028 Sign In To See Prices Product Information Nutritional Information Barcodes Breakfas"
+        },
+        "requires_separate_offer_alias_review": true
+      },
+      {
+        "sku": "PER260",
+        "canonical_variant_id": "2771",
+        "manufacturer_exact_page": "https://per4mbetter.com/products/blueberry-muffin-protein-pancakes",
+        "manufacturer_variant": "https://per4mbetter.com/products/protein-pancakes?variant=58240263881086",
+        "manufacturer_label": "https://per4mbetter.com/cdn/shop/files/per4m-blueberry-muffin-protein-pancakes-nutritionals_1200x1200.jpg?v=1740135090",
+        "label_sha256": "c29f2c2c81cef9a494d3490be968e650a03f3cec7e436bbb3ed2e1c87b5ed433",
+        "label_observed": {
+          "serving_size_g": 75,
+          "servings_per_container": 16,
+          "protein_per_serving_g": 20
+        },
+        "saleable_weight_g": 1200,
+        "peer": {
+          "id": "1305",
+          "retailer_id": "10",
+          "product_id": "844",
+          "product_variant_id": "2771",
+          "external_product_id": "10571987353938",
+          "external_variant_id": "52637042049362",
+          "external_sku": "PFM29002",
+          "external_name": "PER4M Protein Pancakes 16 Servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "16servings",
+            "Flavour": "Blueberry Muffin"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings?variant=52637042049362",
+          "offer_id": "1119",
+          "in_stock": true
+        },
+        "peer_pack_source": "https://jonssupplements.co.uk/products/per4m-protein-pancakes-16-servings",
+        "peer_pack_evidence": "Exact flavour binding. The attached seller specifies 16 servings at 75 g per serving, matching manufacturer and exact trade pack.",
+        "trade": {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+          "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+          "sku_excerpt": "0g Country of origin: European Union + More Details Hover to zoom Tap to expand Click to expand Tap to expand 1200g / Blueberry Muffin PER260 Best Before Date : 31/07/2028 Sign In To See Prices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / "
+        },
+        "requires_separate_offer_alias_review": false
+      }
+    ],
+    "source_verified_at": "2026-12-10T15:18:18.017Z",
+    "canonical_verified_at": "2026-12-10T15:20:25.255Z"
+  },
+  "protected_dry_run": {
+    "status": "READY",
+    "scope": [
+      1225,
+      1226,
+      1227,
+      2771
+    ],
+    "business_writes": 0,
+    "control_writes": 0
+  },
+  "expected_execution_delta": {
+    "existing_variant_overrides": 4,
+    "mappings": 0,
+    "offers": 0,
+    "initial_history": 0,
+    "canonical_rows_created": 0
+  },
+  "after_exact_execution_approval": "Rebind the same guarded contract and rerun a fresh protected dry-run. Independently verify original identities and existing seller bindings, selected 1.2 kg / 16 servings on all four public pages and price-per-serving and protein comparison. PER262 requires separate exact flavour mapping approval. Any offer publication requires separate approval."
+}

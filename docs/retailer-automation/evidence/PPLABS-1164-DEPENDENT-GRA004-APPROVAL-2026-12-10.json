@@ -1,0 +1,68 @@
+{
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "status": "PENDING_OWNER_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "source_capture_at": "2026-12-10T11:03:08.540Z",
+  "source_sha256": "1d816130f0dde22b2bba0a1bfab8a774031cfb0174e7abaf71b50500d70304d9",
+  "exact_identity_review_sha256": "dde22afafc491d180449534adf3e62f77c4ece128791d15213c2190a0f4b98ee",
+  "requires_explicit_new_identity_approval": true,
+  "separate_exact_publication_required": true,
+  "expected_delta": {
+    "source_rows": 1,
+    "in_stock": 1,
+    "out_of_stock": 0,
+    "canonical_products": 0,
+    "canonical_variants": 1,
+    "mappings": 1,
+    "offers": 1,
+    "initial_history": 1
+  },
+  "batches": [
+    {
+      "id": "GRA004-structured-production-bound-dependent-siblings-v2-paid-1",
+      "csv_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/GRA004-structured-production-bound-dependent-siblings-v2-paid-1.csv",
+      "csv_sha256": "37a18072aa985b89a2853f9add498c410e8863a0c102bb1c7051564651ec8a49",
+      "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/GRA004-structured-production-bound-dependent-siblings-v2-paid-1-dry-run.json",
+      "dry_run_sha256": "5befb8ae105348cb55745f68968b4ef8d324d22020ffd007869acc8e13cfe4ad",
+      "manifest_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/GRA004-structured-production-bound-dependent-siblings-v2-paid-1-pending-manifest.json",
+      "manifest_sha256": "c6e2adbc16dd575fc3d35a166f404ba497135a8e8339673bc5630a433d03d035",
+      "run_id": "48a8c037-c708-42b6-b9d9-ab14fc9fbf88",
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "16093562274126",
+          "external_variant_id": "60943837004110",
+          "external_sku": "GRA004",
+          "external_gtin": null,
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/pharma-grade-pump-400g?variant=60943837004110",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/pharma-grade-pump-400g?variant=60943837004110&bg_ref=1MzLuFD8Vv",
+          "product_id": 1613,
+          "product_variant_id": null,
+          "action": "create_variant_on_existing_product",
+          "brand": "Pharma Grade",
+          "category": "Pre Workout",
+          "product_name": "Pharma Grade PUMP 400g",
+          "variant_name": "Sour Gummy / 400g",
+          "flavour": "sour gummy",
+          "size_value": "400",
+          "size_unit": "g",
+          "pack_count": "1",
+          "product_format": "powder",
+          "price": 31.04,
+          "in_stock": true,
+          "source_row_fingerprint": "9c63e720535fb96e4acf23517e5832cba6483e14ce85a820f62d23b56cf0a651",
+          "plan_fingerprint": "e89ee6e74d5d24fb6311f00819004373"
+        }
+      ],
+      "deltas": {
+        "retailers_create": 0,
+        "products_create": 0,
+        "product_variants_create": 1,
+        "retailer_products_create": 1,
+        "offers_create": 1,
+        "price_history_create": 1
+      }
+    }
+  ]
+}

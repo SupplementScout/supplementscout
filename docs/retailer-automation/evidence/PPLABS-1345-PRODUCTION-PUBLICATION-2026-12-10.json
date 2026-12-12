@@ -1,0 +1,434 @@
+{
+  "released_main": "0a6b09e98704a0a7654b7a8a80c6523e64d9e1ae",
+  "production_counts": {
+    "offers": 1345,
+    "in_stock": 1105,
+    "out_of_stock": 240
+  },
+  "ledger": 278,
+  "rpc": {
+    "oid": 425638,
+    "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+  },
+  "pplabs_refresh": {
+    "profiles": 0,
+    "producers": 0
+  },
+  "gorillalpha": {
+    "products": 2,
+    "offers": 52,
+    "bindings": 25,
+    "held_published": 0
+  },
+  "exact_deltas": {
+    "retailers": 0,
+    "products": 0,
+    "variants": 0,
+    "mappings": 11,
+    "offers": 11,
+    "history": 11
+  },
+  "canonical_metadata_mutations": 0,
+  "published": [
+    {
+      "sku": "PER312",
+      "offer_id": "6128",
+      "retailer_product_id": "6315",
+      "price_history_id": "81334",
+      "product_id": "806",
+      "product_variant_id": "2812",
+      "source_variant_id": "60943897493838",
+      "price": "18.32",
+      "shipping": "2.49",
+      "delivered": "20.81"
+    },
+    {
+      "sku": "PER352",
+      "offer_id": "6129",
+      "retailer_product_id": "6316",
+      "price_history_id": "81335",
+      "product_id": "805",
+      "product_variant_id": "2811",
+      "source_variant_id": "60943722611022",
+      "price": "14.09",
+      "shipping": "2.49",
+      "delivered": "16.58"
+    },
+    {
+      "sku": "PER169",
+      "offer_id": "6130",
+      "retailer_product_id": "6317",
+      "price_history_id": "81336",
+      "product_id": "799",
+      "product_variant_id": "2883",
+      "source_variant_id": "60943882781006",
+      "price": "21.14",
+      "shipping": "2.49",
+      "delivered": "23.63"
+    },
+    {
+      "sku": "PER351",
+      "offer_id": "6131",
+      "retailer_product_id": "6318",
+      "price_history_id": "81337",
+      "product_id": "801",
+      "product_variant_id": "2794",
+      "source_variant_id": "60943864201550",
+      "price": "33.74",
+      "shipping": "2.49",
+      "delivered": "36.23"
+    },
+    {
+      "sku": "PER331",
+      "offer_id": "6132",
+      "retailer_product_id": "6319",
+      "price_history_id": "81338",
+      "product_id": "798",
+      "product_variant_id": "2793",
+      "source_variant_id": "60720809869646",
+      "price": "17.61",
+      "shipping": "2.49",
+      "delivered": "20.1"
+    },
+    {
+      "sku": "PER333",
+      "offer_id": "6133",
+      "retailer_product_id": "6320",
+      "price_history_id": "81339",
+      "product_id": "796",
+      "product_variant_id": "2882",
+      "source_variant_id": "60943854698830",
+      "price": "22.94",
+      "shipping": "2.49",
+      "delivered": "25.43"
+    },
+    {
+      "sku": "PER313",
+      "offer_id": "6134",
+      "retailer_product_id": "6321",
+      "price_history_id": "81340",
+      "product_id": "786",
+      "product_variant_id": "2880",
+      "source_variant_id": "60943781364046",
+      "price": "18.32",
+      "shipping": "2.49",
+      "delivered": "20.81"
+    },
+    {
+      "sku": "PER334",
+      "offer_id": "6135",
+      "retailer_product_id": "6322",
+      "price_history_id": "81341",
+      "product_id": "802",
+      "product_variant_id": "2795",
+      "source_variant_id": "60943754264910",
+      "price": "24.29",
+      "shipping": "2.49",
+      "delivered": "26.78"
+    },
+    {
+      "sku": "PER392",
+      "offer_id": "6136",
+      "retailer_product_id": "6323",
+      "price_history_id": "81342",
+      "product_id": "797",
+      "product_variant_id": "2792",
+      "source_variant_id": "60943615820110",
+      "price": "21.14",
+      "shipping": "2.49",
+      "delivered": "23.63"
+    },
+    {
+      "sku": "PER170",
+      "offer_id": "6137",
+      "retailer_product_id": "6324",
+      "price_history_id": "81343",
+      "product_id": "800",
+      "product_variant_id": "2893",
+      "source_variant_id": "60870227525966",
+      "price": "18.32",
+      "shipping": "2.49",
+      "delivered": "20.81"
+    },
+    {
+      "sku": "PER191",
+      "offer_id": "6138",
+      "retailer_product_id": "6325",
+      "price_history_id": "81344",
+      "product_id": "927",
+      "product_variant_id": "2927",
+      "source_variant_id": "60935490011470",
+      "price": "29.69",
+      "shipping": "2.49",
+      "delivered": "32.18"
+    }
+  ],
+  "replay_additional_writes": 0,
+  "publication_index_sha256": "46fdf93297114858afe0408223e1a1514440dba93df1f5549bd44cce6a77aef5",
+  "public_verification": {
+    "status": "PASS",
+    "rows": [
+      {
+        "sku": "PER312",
+        "url": "https://www.supplementscout.co.uk/product/per4m-zinc-and-magnesium-120-capsules?variant=2812",
+        "offer_id": "6128",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6128"
+        ]
+      },
+      {
+        "sku": "PER352",
+        "url": "https://www.supplementscout.co.uk/product/per4m-vitamin-c-60-capsules?variant=2811",
+        "offer_id": "6129",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6129"
+        ]
+      },
+      {
+        "sku": "PER169",
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-omega-3-90-softgels?variant=2883",
+        "offer_id": "6130",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6130"
+        ]
+      },
+      {
+        "sku": "PER351",
+        "url": "https://www.supplementscout.co.uk/product/per4m-high-strength-liver-support-90-capsules?variant=2794",
+        "offer_id": "6131",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6131"
+        ]
+      },
+      {
+        "sku": "PER331",
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-magnesium-bisglycinate-120-capsules?variant=2793",
+        "offer_id": "6132",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6132"
+        ]
+      },
+      {
+        "sku": "PER333",
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-curcumin-60-capsules?variant=2882",
+        "offer_id": "6133",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6133"
+        ]
+      },
+      {
+        "sku": "PER313",
+        "url": "https://www.supplementscout.co.uk/product/per4m-mult-vita-min-30-capsules?variant=2880",
+        "offer_id": "6134",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6134"
+        ]
+      },
+      {
+        "sku": "PER334",
+        "url": "https://www.supplementscout.co.uk/product/per4m-joint-120-capsules?variant=2795",
+        "offer_id": "6135",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6135"
+        ]
+      },
+      {
+        "sku": "PER392",
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-gut-health-30-capsules?variant=2792",
+        "offer_id": "6136",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6136"
+        ]
+      },
+      {
+        "sku": "PER170",
+        "url": "https://www.supplementscout.co.uk/product/per4m-d3-and-k2-120-tablets?variant=2893",
+        "offer_id": "6137",
+        "status": 200,
+        "pack": true,
+        "servings": true,
+        "flavour": null,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6137"
+        ]
+      },
+      {
+        "sku": "PER191",
+        "url": "https://www.supplementscout.co.uk/product/per4m-relax-hot-chocolate-375g?variant=2927",
+        "offer_id": "6138",
+        "status": 200,
+        "pack": true,
+        "servings": null,
+        "flavour": true,
+        "retailer_card": true,
+        "retailer_label": true,
+        "stock": true,
+        "item_price": true,
+        "shipping": true,
+        "delivered": true,
+        "comparison_scope": true,
+        "compared_offer_ids": [
+          "6138"
+        ]
+      }
+    ],
+    "out_of_stock_controls": [
+      {
+        "id": "60761308561742",
+        "slug": "per4m-plant-protein-2kg",
+        "offer_id": "4833",
+        "in_stock": false,
+        "product_variant_id": "4411",
+        "url": "https://www.supplementscout.co.uk/product/per4m-plant-protein-2kg?variant=4411",
+        "status": 200,
+        "purchase_link_suppressed": true,
+        "out_of_stock_indication": true
+      },
+      {
+        "id": "60943700721998",
+        "slug": "per4m-eaa-xtra-420g",
+        "offer_id": "5054",
+        "in_stock": false,
+        "product_variant_id": "1080",
+        "url": "https://www.supplementscout.co.uk/product/per4m-eaa-xtra-420g?variant=1080",
+        "status": 200,
+        "purchase_link_suppressed": true,
+        "out_of_stock_indication": false
+      }
+    ],
+    "affiliate_clicks_generated": 0
+  },
+  "coverage": {
+    "source_parents": 52,
+    "source_variants": 354,
+    "published": 335,
+    "published_available": 250,
+    "source_available": 264,
+    "missing": 19,
+    "missing_available": 14,
+    "canonical_families": 33,
+    "raw_percent": 94.63,
+    "raw_available_percent": 94.7,
+    "supplement_total": 353,
+    "supplement_available_total": 263,
+    "supplement_only_percent": 94.9,
+    "supplement_available_percent": 95.06,
+    "accessories": 1,
+    "permanent_exclusions": 0,
+    "supplements_remaining": 18
+  },
+  "sent_supplier_request": false,
+  "additional_infrastructure_costs": 0,
+  "operational": {
+    "worker": 48502412713,
+    "shared_refresh": 48602451449,
+    "newer_natural_run_observed": false,
+    "ten_reps_source": "EXISTING_HTTP_403_HOLD"
+  }
+}

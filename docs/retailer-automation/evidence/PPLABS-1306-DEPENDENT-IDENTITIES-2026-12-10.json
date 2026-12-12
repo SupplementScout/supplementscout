@@ -1,0 +1,626 @@
+{
+  "retailer_id": 17,
+  "status": "PENDING_SEPARATE_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "source_sha256": "5b2019a95b1e193bfb628d49b1687517a6332633cf88bbd7a7b4431a72e2daf2",
+  "source_captured_at": "2026-12-10T14:45:01.209Z",
+  "prior_preanchor_identity_sha256": "dfbc38cb6c181a3f415b9739beadf6b720e77964a30063216d6ca01e159900ff",
+  "source_families": [
+    {
+      "anchor_sku": "PER182",
+      "anchor_source_variant": "60870315704654",
+      "canonical_product_id": "1633",
+      "anchor_variant_id": "5317",
+      "anchor_offer_id": "6093",
+      "rows": [
+        {
+          "source_variant_id": "60870315442510",
+          "source_sku": "PER174",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Red Velvet Cake",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Red Velvet Cake"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "o See Prices 2kg / Cookies N Creme PER242 Sign In To See Prices 2kg / Jammy Biscuit PER172 Sign In To See Prices 2kg / Red Velvet Cake PER174 Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To See Prices 2kg / Sticky Toffee PER402 Sign In To See"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315442510",
+          "plan_fingerprint": "3b1260eba59594aff731ca389a2b3444",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870315475278",
+          "source_sku": "PER176",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Blueberry Muffin",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Blueberry Muffin"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": " Tap to expand 2kg / Apple Strudel PER241 Sign In To See Prices 2kg / Banana Cream PER175 Sign In To See Prices 2kg / Blueberry Muffin PER176 Sign In To See Prices 2kg / Caramel Biscuit PER178 Sign In To See Prices 2kg / Carrot Cake PER179 Sign In To See "
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315475278",
+          "plan_fingerprint": "5ede1098d085eb970cce0c58282ed7b9",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870315508046",
+          "source_sku": "PER403",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Vanilla Creme",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Vanilla Creme"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To See Prices 2kg / Sticky Toffee PER402 Sign In To See Prices 2kg / Vanilla PER403 Sign In To See Prices 2kg / White Chocolate Hazelnut PER171 Sign In To See Prices Product Information Nutritional"
+            }
+          ],
+          "manufacturer_reference": "https://per4mbetter.com/products/cream-of-rice-vanilla-creme",
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315508046",
+          "plan_fingerprint": "873cf7c21dc8849807d409e6b5218dfa",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870315540814",
+          "source_sku": "PER404",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Salted Caramel",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Salted Caramel"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "To See Prices 2kg / Jammy Biscuit PER172 Sign In To See Prices 2kg / Red Velvet Cake PER174 Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To See Prices 2kg / Sticky Toffee PER402 Sign In To See Prices 2kg / Vanilla PER403 Sign In To See Prices"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315540814",
+          "plan_fingerprint": "80f4fcdaf563566ab7f935f65df54bc0",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870315573582",
+          "source_sku": "PER242",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Cookies N Creme",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Cookies N Creme"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "ces 2kg / Chocolate Peanut Butter PER173 Sign In To See Prices 2kg / Cinnamon Donut PER181 Sign In To See Prices 2kg / Cookies N Creme PER242 Sign In To See Prices 2kg / Jammy Biscuit PER172 Sign In To See Prices 2kg / Red Velvet Cake PER174 Sign In To Se"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315573582",
+          "plan_fingerprint": "dcebcbe10b713a404ec9252819fa0954",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870315606350",
+          "source_sku": "PER402",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Sticky Toffee Pudding",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Sticky Toffee Pudding"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "To See Prices 2kg / Red Velvet Cake PER174 Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To See Prices 2kg / Sticky Toffee PER402 Sign In To See Prices 2kg / Vanilla PER403 Sign In To See Prices 2kg / White Chocolate Hazelnut PER171 Sign In To"
+            }
+          ],
+          "manufacturer_reference": "https://per4mbetter.com/products/cream-of-rice-sticky-toffee-pudding",
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315606350",
+          "plan_fingerprint": "df9d710328784c212262d492e6c56f5d",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870315639118",
+          "source_sku": "PER241",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Apple Strudel",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Apple Strudel"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "ice 2kg Country of origin: European Union + More Details Hover to zoom Tap to expand Click to expand Tap to expand 2kg / Apple Strudel PER241 Sign In To See Prices 2kg / Banana Cream PER175 Sign In To See Prices 2kg / Blueberry Muffin PER176 Sign In To Se"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315639118",
+          "plan_fingerprint": "39c0340002f13da918535c92940d7883",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60870315671886",
+          "source_sku": "PER178",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Caramel Biscuit",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Caramel Biscuit"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "o See Prices 2kg / Banana Cream PER175 Sign In To See Prices 2kg / Blueberry Muffin PER176 Sign In To See Prices 2kg / Caramel Biscuit PER178 Sign In To See Prices 2kg / Carrot Cake PER179 Sign In To See Prices 2kg / Cherry Bakewell PER182 Best Before Dat"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315671886",
+          "plan_fingerprint": "fdda5bd538747d99e644d30329ae2a0c",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60931510567246",
+          "source_sku": "PER179",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Carrot Cake",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Carrot Cake"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "To See Prices 2kg / Blueberry Muffin PER176 Sign In To See Prices 2kg / Caramel Biscuit PER178 Sign In To See Prices 2kg / Carrot Cake PER179 Sign In To See Prices 2kg / Cherry Bakewell PER182 Best Before Date : 30/09/2028 Sign In To See Prices 2kg / Choc"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510567246",
+          "plan_fingerprint": "64d84b493b451d8abfac5b80d67ef7d9",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60931510600014",
+          "source_sku": "PER177",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Chocolate Brownie Batter",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Chocolate Brownie Batter"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": " Sign In To See Prices 2kg / Cherry Bakewell PER182 Best Before Date : 30/09/2028 Sign In To See Prices 2kg / Chocolate Brownie Batter PER177 Sign In To See Prices 2kg / Chocolate Orange PER180 Sign In To See Prices 2kg / Chocolate Peanut Butter PER173 Si"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510600014",
+          "plan_fingerprint": "417c8715a4a95c1464c8e61f77e6faa7",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60931510632782",
+          "source_sku": "PER173",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Chocolate Peanut Butter",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Chocolate Peanut Butter"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "hocolate Brownie Batter PER177 Sign In To See Prices 2kg / Chocolate Orange PER180 Sign In To See Prices 2kg / Chocolate Peanut Butter PER173 Sign In To See Prices 2kg / Cinnamon Donut PER181 Sign In To See Prices 2kg / Cookies N Creme PER242 Sign In To S"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510632782",
+          "plan_fingerprint": "3b997d912a48b1df4466687e40f69b7e",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60931510665550",
+          "source_sku": "PER180",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Chocolate Orange",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Chocolate Orange"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "Best Before Date : 30/09/2028 Sign In To See Prices 2kg / Chocolate Brownie Batter PER177 Sign In To See Prices 2kg / Chocolate Orange PER180 Sign In To See Prices 2kg / Chocolate Peanut Butter PER173 Sign In To See Prices 2kg / Cinnamon Donut PER181 Sign"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510665550",
+          "plan_fingerprint": "6820fef444f67f80e2a0b22f255be967",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60931510698318",
+          "source_sku": "PER172",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Jammy Biscuit",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Jammy Biscuit"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "To See Prices 2kg / Cinnamon Donut PER181 Sign In To See Prices 2kg / Cookies N Creme PER242 Sign In To See Prices 2kg / Jammy Biscuit PER172 Sign In To See Prices 2kg / Red Velvet Cake PER174 Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To S"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510698318",
+          "plan_fingerprint": "49c245196d181c3297179d9dd9c42665",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60931510731086",
+          "source_sku": "PER181",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Cinnamon Donut",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Cinnamon Donut"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": "es 2kg / Chocolate Orange PER180 Sign In To See Prices 2kg / Chocolate Peanut Butter PER173 Sign In To See Prices 2kg / Cinnamon Donut PER181 Sign In To See Prices 2kg / Cookies N Creme PER242 Sign In To See Prices 2kg / Jammy Biscuit PER172 Sign In To Se"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510731086",
+          "plan_fingerprint": "2f006ca53d303250d4633427bcb95f6e",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60931510763854",
+          "source_sku": "PER171",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "White Chocolate Hazelnut",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "White Chocolate Hazelnut"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": " See Prices 2kg / Sticky Toffee PER402 Sign In To See Prices 2kg / Vanilla PER403 Sign In To See Prices 2kg / White Chocolate Hazelnut PER171 Sign In To See Prices Product Information Nutritional Information Barcodes Introducing Per4ms new and improved Cr"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510763854",
+          "plan_fingerprint": "ee503e45a1ccd05df1a16fe1f23b5946",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60931510796622",
+          "source_sku": "PER175",
+          "source_parent": "16080849174862",
+          "anchor_sku": "PER182",
+          "flavour": "Banana Creme",
+          "canonical_product_id": "1633",
+          "native_options": {
+            "Flavour": "Banana Creme"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+              "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+              "sku_excerpt": " Details Hover to zoom Tap to expand Click to expand Tap to expand 2kg / Apple Strudel PER241 Sign In To See Prices 2kg / Banana Cream PER175 Sign In To See Prices 2kg / Blueberry Muffin PER176 Sign In To See Prices 2kg / Caramel Biscuit PER178 Sign In To"
+            }
+          ],
+          "manufacturer_reference": "https://per4mbetter.com/products/banana-creme-cream-of-rice",
+          "physical_dimensions": {
+            "name": "Per4m Cream of Rice 2kg",
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 22.55,
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510796622",
+          "plan_fingerprint": "e8ab03b3fc3648bcd1c29a95ea52d65f",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "anchor_sku": "PER274",
+      "anchor_source_variant": "60870331007310",
+      "canonical_product_id": "1634",
+      "anchor_variant_id": "5318",
+      "anchor_offer_id": "6094",
+      "rows": [
+        {
+          "source_variant_id": "60943640920398",
+          "source_sku": "PER273",
+          "source_parent": "16093507518798",
+          "anchor_sku": "PER274",
+          "flavour": "Pink Lemonade",
+          "canonical_product_id": "1634",
+          "native_options": {
+            "Flavour": "Pink Lemonade"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Hydrate-Advanced-Electrolyte-Shot-12x100ml/",
+              "sha256": "9d3022c8dfa842f0fa797e6087ebba7f644e253c55a11a155451a3377eb2bd94",
+              "sku_excerpt": "f Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 12x100ml / Pink Lemonade PER273 Best Before Date : 31/07/2027 Sign In To See Prices 12x100ml / Raspberry Cherry PER275 Best Before Date : 31/07/2"
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "PER4M Hydrate Advanced Electrolyte Shot 12 x 100ml",
+            "size": 100,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_price": 21.14,
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-hydrate-advanced-electrolyte-shot-12x100ml-1?variant=60943640920398",
+          "plan_fingerprint": "67812bbc4a3219d12fc5f93dc17c99e2",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60973525762382",
+          "source_sku": "PER275",
+          "source_parent": "16093507518798",
+          "anchor_sku": "PER274",
+          "flavour": "Raspberry Cherry",
+          "canonical_product_id": "1634",
+          "native_options": {
+            "Flavour": "Raspberry Cherry"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Hydrate-Advanced-Electrolyte-Shot-12x100ml/",
+              "sha256": "9d3022c8dfa842f0fa797e6087ebba7f644e253c55a11a155451a3377eb2bd94",
+              "sku_excerpt": "o expand Tap to expand 12x100ml / Pink Lemonade PER273 Best Before Date : 31/07/2027 Sign In To See Prices 12x100ml / Raspberry Cherry PER275 Best Before Date : 31/07/2027 Sign In To See Prices 12x100ml / Strawberry Blackcurrant PER274 Best Before Date : "
+            }
+          ],
+          "manufacturer_reference": null,
+          "physical_dimensions": {
+            "name": "PER4M Hydrate Advanced Electrolyte Shot 12 x 100ml",
+            "size": 100,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_price": 21.14,
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-hydrate-advanced-electrolyte-shot-12x100ml-1?variant=60973525762382",
+          "plan_fingerprint": "25bbea3e7a8ae63934ad2b81ce955a9f",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "anchor_sku": "PER431",
+      "anchor_source_variant": "60943615492430",
+      "canonical_product_id": "1635",
+      "anchor_variant_id": "5319",
+      "anchor_offer_id": "6095",
+      "rows": [
+        {
+          "source_variant_id": "60975836037454",
+          "source_sku": "PER433",
+          "source_parent": "16093493952846",
+          "anchor_sku": "PER431",
+          "flavour": "Apple & Mango",
+          "canonical_product_id": "1635",
+          "native_options": {
+            "Flavour": "Apple & Mango"
+          },
+          "supplier": [
+            {
+              "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Collagen-60g/",
+              "sha256": "ac825deca7e5f6b279ed1cd389688e76879c8664c771f0d0b70d9604a3fd8860",
+              "sku_excerpt": "dom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 60g / Apple & Mango PER433 Best Before Date : 31/07/2029 Sign In To See Prices 60g / Raspberry Cherry PER432 Best Before Date : 31/07/2029 S"
+            }
+          ],
+          "manufacturer_reference": "https://per4mbetter.com/products/multi-blend-collagen-mini",
+          "physical_dimensions": {
+            "name": "PER4M Multi-Blend Collagen MINI 60g",
+            "size": 60,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_price": 12.23,
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-60g?variant=60975836037454",
+          "plan_fingerprint": "a10aae442733236c5175b19e86040adf",
+          "protected_readonly_pass": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "status": "PENDING_OWNER_IDENTITY_AND_SEPARATE_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "baseline": {
+    "offers": 1293,
+    "in_stock": 1076,
+    "out_of_stock": 217
+  },
+  "source": {
+    "captured_at": "2026-12-10T13:57:54.353Z",
+    "sha256": "cdd9d629def1ae4bb0941f464f58e0ba7780fece2bba2fcf19eb7b0dfe4a4543"
+  },
+  "per4m_brand": {
+    "raw_variant_count": 354,
+    "native_parents": 52,
+    "published": 288,
+    "published_at_source_available": 226,
+    "source_available": 264,
+    "unpublished": 66,
+    "unpublished_available": 38,
+    "accessories": 1,
+    "permanent_exclusions": 0,
+    "canonical_families_with_pplabs_offers": 26
+  },
+  "per4m_identity": {
+    "file": "PPLABS-1293-PER4M-IDENTITIES-2026-12-10.json",
+    "sha256": "dfbc38cb6c181a3f415b9739beadf6b720e77964a30063216d6ca01e159900ff"
+  },
+  "immediate_per4m_publications": [
+    {
+      "file": "PPLABS-1293-PER4M-EXISTING-APPROVAL-2026-12-10.json",
+      "sha256": "5805b1e7da14787004e69f4e8efec3c5dc44a9306cd9374f4b0a550792948c8d",
+      "expected_delta": {
+        "source_rows": 4,
+        "in_stock": 0,
+        "out_of_stock": 4,
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 4,
+        "offers": 4,
+        "initial_history": 4
+      }
+    },
+    {
+      "file": "PPLABS-1293-PER4M-MISSING-VARIANT-APPROVAL-2026-12-10.json",
+      "sha256": "c9d64b2bd9c106bb813c89153f4e8b1cc53e2d7f1e1b4ef2a9cd5d8746a746e4",
+      "expected_delta": {
+        "source_rows": 1,
+        "in_stock": 1,
+        "out_of_stock": 0,
+        "canonical_products": 0,
+        "canonical_variants": 1,
+        "mappings": 1,
+        "offers": 1,
+        "initial_history": 1
+      }
+    },
+    {
+      "file": "PPLABS-1293-PER4M-PACK-ANCHORS-APPROVAL-2026-12-10.json",
+      "sha256": "939cda550972427abc17cb27d8f43fdb410ca39375f905064324851cfed9182c",
+      "expected_delta": {
+        "source_rows": 4,
+        "in_stock": 4,
+        "out_of_stock": 0,
+        "canonical_products": 4,
+        "canonical_variants": 4,
+        "mappings": 4,
+        "offers": 4,
+        "initial_history": 4
+      }
+    },
+    {
+      "file": "PPLABS-1293-PER4M-COUNT-ANCHORS-APPROVAL-2026-12-10.json",
+      "sha256": "296d892286309b2f9c8db5e3db53303cf0eef04169424ff96903a06d478e401f",
+      "expected_delta": {
+        "source_rows": 2,
+        "in_stock": 2,
+        "out_of_stock": 0,
+        "canonical_products": 2,
+        "canonical_variants": 2,
+        "mappings": 2,
+        "offers": 2,
+        "initial_history": 2
+      }
+    }
+  ],
+  "per4m_ready": 11,
+  "per4m_ready_in_stock": 7,
+  "per4m_conditional_dependency_count": 19,
+  "per4m_conditional_dependency_in_stock": 3,
+  "per4m_conditional_family_bindings": {
+    "PER182": {
+      "proposed_anchor": "60870315704654",
+      "rows": [
+        {
+          "sku": "PER174",
+          "source_variant_id": "60870315442510",
+          "flavour": "Red Velvet Cake",
+          "in_stock": false
+        },
+        {
+          "sku": "PER176",
+          "source_variant_id": "60870315475278",
+          "flavour": "Blueberry Muffin",
+          "in_stock": false
+        },
+        {
+          "sku": "PER403",
+          "source_variant_id": "60870315508046",
+          "flavour": "Vanilla Creme",
+          "in_stock": false
+        },
+        {
+          "sku": "PER404",
+          "source_variant_id": "60870315540814",
+          "flavour": "Salted Caramel",
+          "in_stock": false
+        },
+        {
+          "sku": "PER242",
+          "source_variant_id": "60870315573582",
+          "flavour": "Cookies N Creme",
+          "in_stock": false
+        },
+        {
+          "sku": "PER402",
+          "source_variant_id": "60870315606350",
+          "flavour": "Sticky Toffee Pudding",
+          "in_stock": false
+        },
+        {
+          "sku": "PER241",
+          "source_variant_id": "60870315639118",
+          "flavour": "Apple Strudel",
+          "in_stock": false
+        },
+        {
+          "sku": "PER178",
+          "source_variant_id": "60870315671886",
+          "flavour": "Caramel Biscuit",
+          "in_stock": false
+        },
+        {
+          "sku": "PER179",
+          "source_variant_id": "60931510567246",
+          "flavour": "Carrot Cake",
+          "in_stock": false
+        },
+        {
+          "sku": "PER177",
+          "source_variant_id": "60931510600014",
+          "flavour": "Chocolate Brownie Batter",
+          "in_stock": false
+        },
+        {
+          "sku": "PER173",
+          "source_variant_id": "60931510632782",
+          "flavour": "Chocolate Peanut Butter",
+          "in_stock": false
+        },
+        {
+          "sku": "PER180",
+          "source_variant_id": "60931510665550",
+          "flavour": "Chocolate Orange",
+          "in_stock": false
+        },
+        {
+          "sku": "PER172",
+          "source_variant_id": "60931510698318",
+          "flavour": "Jammy Biscuit",
+          "in_stock": false
+        },
+        {
+          "sku": "PER181",
+          "source_variant_id": "60931510731086",
+          "flavour": "Cinnamon Donut",
+          "in_stock": false
+        },
+        {
+          "sku": "PER171",
+          "source_variant_id": "60931510763854",
+          "flavour": "White Chocolate Hazelnut",
+          "in_stock": false
+        },
+        {
+          "sku": "PER175",
+          "source_variant_id": "60931510796622",
+          "flavour": "Banana Creme",
+          "in_stock": false
+        }
+      ],
+      "needs_production_parent_readback": true
+    },
+    "PER274": {
+      "proposed_anchor": "60870331007310",
+      "rows": [
+        {
+          "sku": "PER273",
+          "source_variant_id": "60943640920398",
+          "flavour": "Pink Lemonade",
+          "in_stock": true
+        },
+        {
+          "sku": "PER275",
+          "source_variant_id": "60973525762382",
+          "flavour": "Raspberry Cherry",
+          "in_stock": true
+        }
+      ],
+      "needs_production_parent_readback": true
+    },
+    "PER431": {
+      "proposed_anchor": "60943615492430",
+      "rows": [
+        {
+          "sku": "PER433",
+          "source_variant_id": "60975836037454",
+          "flavour": "Apple & Mango",
+          "in_stock": true
+        }
+      ],
+      "needs_production_parent_readback": true
+    }
+  },
+  "per4m_alias_identity_only": [
+    {
+      "sku": "PER264",
+      "source_variant_id": "60943581741390",
+      "canonical_product_id": "882",
+      "canonical_variant_id": "1400"
+    }
+  ],
+  "per064_separate_metadata_proposal": {
+    "file": "PPLABS-1293-PER064-METADATA-PROPOSAL-2026-12-10.json",
+    "sha256": "52635dbbc8010a4df3bdf670f21792dab6ac3db7dcd53e63e695e1786a28c642"
+  },
+  "abe_v4_separate_publication": {
+    "file": "PPLABS-1293-ABE-V4-PUBLICATION-APPROVAL-2026-12-10.json",
+    "sha256": "6c31ce76d14f6d8516480fd7707f77b56a3a05313e4ab2eb8791a0adf0c991f2"
+  },
+  "expected_per4m_delta": {
+    "offers": 11,
+    "mappings": 11,
+    "initial_history": 11,
+    "canonical_products": 6,
+    "canonical_variants": 7
+  },
+  "expected_abe_delta": {
+    "mappings": 2,
+    "offers": 2,
+    "initial_history": 2,
+    "products": 0,
+    "variants": 0,
+    "canonical_metadata_updates": 0,
+    "retailers": 0
+  },
+  "publisher_requirements": "Fresh source and before-state evidence and owner authority for the exact seals. Run each original V2 or V4 package individually and confirm independent state, exact public pack and replay. Existing format or alias decisions remain separate."
+}

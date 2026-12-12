@@ -1,0 +1,411 @@
+{
+  "status": "PENDING_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-10T11:53:15.950Z",
+  "source_sha256": "0125bbcea2b07e7ea66cfed33277d4ac76ccc8c4bbb8ad50d0999b7ae1a161dc",
+  "source_families": [
+    {
+      "family": "USN Nine Aminos 330g",
+      "canonical_product_id": "1621",
+      "shopify_parent_id": "16093554508110",
+      "anchor_source_variant": "60943823700302",
+      "anchor_variant_id": "5277",
+      "anchor_offer_id": "6011",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/USN/USN-Nine-Aminos-330g/"
+      ],
+      "size": 330,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943823733070",
+          "canonical_product_id": "1621",
+          "source_sku": "USN271",
+          "flavour": "Jelly Beans",
+          "native_options": {
+            "Flavour": "Jelly Beans"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-nine-aminos-330g?variant=60943823733070",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093554508110",
+          "price_gbp": "24.98",
+          "delivered_gbp": "27.47",
+          "in_stock": true,
+          "plan_fingerprint": "f0a1f5432eaa4b66f67e17cfaab39a70",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943823765838",
+          "canonical_product_id": "1621",
+          "source_sku": "USN273",
+          "flavour": "Mystery",
+          "native_options": {
+            "Flavour": "Mystery"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-nine-aminos-330g?variant=60943823765838",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093554508110",
+          "price_gbp": "24.98",
+          "delivered_gbp": "27.47",
+          "in_stock": true,
+          "plan_fingerprint": "229ba5ff9e5856f4a165e82a889efd9d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943823798606",
+          "canonical_product_id": "1621",
+          "source_sku": "USN270",
+          "flavour": "Pineapple",
+          "native_options": {
+            "Flavour": "Pineapple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-nine-aminos-330g?variant=60943823798606",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093554508110",
+          "price_gbp": "24.98",
+          "delivered_gbp": "27.47",
+          "in_stock": false,
+          "plan_fingerprint": "fcedb9d11a861fbb6050192bf59843ee",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Trained By JP MPS Max 440g",
+      "canonical_product_id": "1622",
+      "shopify_parent_id": "16093490381134",
+      "anchor_source_variant": "60943606219086",
+      "anchor_variant_id": "5278",
+      "anchor_offer_id": "6012",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Trained-By-JP/Trained-By-JP-MPS-Max-440g/"
+      ],
+      "size": 440,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943606251854",
+          "canonical_product_id": "1622",
+          "source_sku": "TBJ091",
+          "flavour": "Peached Iced Tea",
+          "native_options": {
+            "Flavour": "Peached Iced Tea"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-mps-max-440g?variant=60943606251854",
+          "physical_dimensions": {
+            "size": 440,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093490381134",
+          "price_gbp": "35.10",
+          "delivered_gbp": "37.59",
+          "in_stock": true,
+          "plan_fingerprint": "82ace0276bfd44444129b74e1595e6aa",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943606284622",
+          "canonical_product_id": "1622",
+          "source_sku": "TBJ090",
+          "flavour": "Sunny Orange",
+          "native_options": {
+            "Flavour": "Sunny Orange"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-mps-max-440g?variant=60943606284622",
+          "physical_dimensions": {
+            "size": 440,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093490381134",
+          "price_gbp": "35.10",
+          "delivered_gbp": "37.59",
+          "in_stock": true,
+          "plan_fingerprint": "f13e362fe7ad97fd869b558a44e4dd08",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Shred-X Powder 300g",
+      "canonical_product_id": "1623",
+      "shopify_parent_id": "16093607395662",
+      "anchor_source_variant": "60943949889870",
+      "anchor_variant_id": "5279",
+      "anchor_offer_id": "6013",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Shred-X-Powder-300g/"
+      ],
+      "size": 300,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943949922638",
+          "canonical_product_id": "1623",
+          "source_sku": "APP251",
+          "flavour": "Strawberry Kiwi",
+          "native_options": {
+            "Flavour": "Strawberry Kiwi"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-shred-x-powder-300g?variant=60943949922638",
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093607395662",
+          "price_gbp": "31.78",
+          "delivered_gbp": "34.27",
+          "in_stock": true,
+          "plan_fingerprint": "d799d4c2b463e6b19b3b5d4398564428",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943949955406",
+          "canonical_product_id": "1623",
+          "source_sku": "APP250",
+          "flavour": "Sour Gummy Bear",
+          "native_options": {
+            "Flavour": "Sour Gummy Bear"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-shred-x-powder-300g?variant=60943949955406",
+          "physical_dimensions": {
+            "size": 300,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093607395662",
+          "price_gbp": "31.78",
+          "delivered_gbp": "34.27",
+          "in_stock": true,
+          "plan_fingerprint": "f618a7b69af75d9e0bf9324357aafc23",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Body Fuel Energy 12 x 330ml",
+      "canonical_product_id": "1624",
+      "shopify_parent_id": "16091838316878",
+      "anchor_source_variant": "60935490077006",
+      "anchor_variant_id": "5280",
+      "anchor_offer_id": "6014",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Body-Fuel-Energy-Can-12x330ml/"
+      ],
+      "size": 330,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60935490109774",
+          "canonical_product_id": "1624",
+          "source_sku": "APP401",
+          "flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-body-fuel-energy-can-12x330ml?variant=60935490109774",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16091838316878",
+          "price_gbp": "17.71",
+          "delivered_gbp": "20.2",
+          "in_stock": false,
+          "plan_fingerprint": "274645522163ac0a58958c73fe61758c",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60935490142542",
+          "canonical_product_id": "1624",
+          "source_sku": "APP400",
+          "flavour": "Orange",
+          "native_options": {
+            "Flavour": "Orange"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-body-fuel-energy-can-12x330ml?variant=60935490142542",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16091838316878",
+          "price_gbp": "17.71",
+          "delivered_gbp": "20.2",
+          "in_stock": true,
+          "plan_fingerprint": "fd34f6702cc972d9fa63363b748176f3",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "DY Nutrition HIT BCAA 4:1:1 + Glutamine 450g",
+      "canonical_product_id": "1625",
+      "shopify_parent_id": "16093537141070",
+      "anchor_source_variant": "60943721824590",
+      "anchor_variant_id": "5281",
+      "anchor_offer_id": "6015",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Vitamins-and-Minerals/DY-Nutrition-Hit-BCAA-4-1-1-Glutamine-450g/"
+      ],
+      "size": 450,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943721857358",
+          "canonical_product_id": "1625",
+          "source_sku": "DYN031",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-hit-bcaa-4-1-1-glutamine-450g?variant=60943721857358",
+          "physical_dimensions": {
+            "size": 450,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093537141070",
+          "price_gbp": "26.16",
+          "delivered_gbp": "28.65",
+          "in_stock": true,
+          "plan_fingerprint": "55174f5070e96a6032b6847d2c3d2dfc",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943721890126",
+          "canonical_product_id": "1625",
+          "source_sku": "DYN032",
+          "flavour": "Cherry",
+          "native_options": {
+            "Flavour": "Cherry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-hit-bcaa-4-1-1-glutamine-450g?variant=60943721890126",
+          "physical_dimensions": {
+            "size": 450,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093537141070",
+          "price_gbp": "26.16",
+          "delivered_gbp": "28.65",
+          "in_stock": true,
+          "plan_fingerprint": "b1823877376cf1316d86bcde8aa0637f",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "MyProtein Layered Protein Bar 12 x 60g",
+      "canonical_product_id": "1626",
+      "shopify_parent_id": "16093598056782",
+      "anchor_source_variant": "60948262388046",
+      "anchor_variant_id": "5282",
+      "anchor_offer_id": "6016",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Bars/MyProtein-Layered-Bar-12x60g/"
+      ],
+      "size": 60,
+      "unit": "g",
+      "format": "snack",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60943927673166",
+          "canonical_product_id": "1626",
+          "source_sku": "MYP185",
+          "flavour": "Vanilla Birthday Cake",
+          "native_options": {
+            "Flavour": "Vanilla Birthday Cake"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/myprotein-layered-protein-bar-12x60g?variant=60943927673166",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "g",
+            "format": "snack",
+            "pack": 12
+          },
+          "source_parent": "16093598056782",
+          "price_gbp": "25.64",
+          "delivered_gbp": "28.13",
+          "in_stock": false,
+          "plan_fingerprint": "761d8f006e7a7907611eafcb9a37fe7d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60948262420814",
+          "canonical_product_id": "1626",
+          "source_sku": "MYP187",
+          "flavour": "Cookie Crumble",
+          "native_options": {
+            "Flavour": "Cookie Crumble"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/myprotein-layered-protein-bar-12x60g?variant=60948262420814",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "g",
+            "format": "snack",
+            "pack": 12
+          },
+          "source_parent": "16093598056782",
+          "price_gbp": "25.64",
+          "delivered_gbp": "28.13",
+          "in_stock": true,
+          "plan_fingerprint": "3ed0a9df2dccd7774ec8989b0c57bca2",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": []
+}

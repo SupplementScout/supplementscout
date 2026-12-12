@@ -61,6 +61,31 @@ function sizedInput(count, scopeName = `TEST_SCOPE_${count}`) {
   return scenario;
 }
 
+test("PPLabs configuration uses existing tracked-URL preservation and source failure guards", () => {
+  const pplabs = require("../config/retailers/pplabs-shopify.json");
+  const scenario = input();
+  scenario.policy = { ...scenario.policy, ...pplabs.guardrails, store_url: pplabs.retailer.website };
+  for (const target of scenario.targets) {
+    const direct = new URL(target.external_url);
+    const replacement = new URL(direct.pathname + direct.search, pplabs.retailer.website);
+    target.external_url = replacement.href;
+    replacement.searchParams.set(pplabs.affiliate_policy.parameter, pplabs.affiliate_policy.identifier);
+    target.url = replacement.href;
+  }
+  const result = classifyExistingOffers(scenario);
+  assert.equal(result.state, "DRY_RUN_READY");
+  assert.ok(result.rows.every(row => row.action === "VERIFY_NO_CHANGE" && row.changed_fields.url === false));
+  assert.ok(scenario.targets.every(row => !new URL(row.external_url).searchParams.has("bg_ref")));
+  assert.ok(scenario.targets.every(row => new URL(row.url).searchParams.getAll("bg_ref").length === 1));
+  const missing = { ...scenario, sourceVariants: scenario.sourceVariants.slice(1) };
+  assert.equal(classifyExistingOffers(missing).state, "BLOCKED");
+  const unsafeHost = structuredClone(scenario);
+  unsafeHost.targets[0].url = "https://unapproved.test/products/test?variant=1&bg_ref=wrong";
+  assert.equal(classifyExistingOffers(unsafeHost).reason, "INVALID_URL_DOMAIN");
+  assert.equal(pplabs.policy.automatic_publication, false);
+  assert.equal(pplabs.policy.scheduled_activation, false);
+});
+
 test("shared execution partition keeps safe rows and excludes every review row", () => {
   const safe = [{ offer_id: "1", action: "VERIFY_NO_CHANGE" }, { offer_id: "2", action: "UPDATE_PRICE" }];
   const deferred = { offer_id: "3", action: "UPDATE_STOCK" };

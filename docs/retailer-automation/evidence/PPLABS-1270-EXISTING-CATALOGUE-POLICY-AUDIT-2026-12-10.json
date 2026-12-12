@@ -1,0 +1,2215 @@
+{
+  "read_only": true,
+  "as_of": "2026-12-10T12:39:44.964Z",
+  "scope": {
+    "retailers": [
+      {
+        "id": "1",
+        "slug": "gym-high",
+        "name": "GYM HIGH"
+      },
+      {
+        "id": "3",
+        "slug": "whey-okay",
+        "name": "Whey Okay"
+      },
+      {
+        "id": "4",
+        "slug": "discount-supplements",
+        "name": "Discount Supplements"
+      },
+      {
+        "id": "5",
+        "slug": "dolphin-fitness",
+        "name": "Dolphin Fitness"
+      },
+      {
+        "id": "7",
+        "slug": "simply-supplements",
+        "name": "Simply Supplements"
+      },
+      {
+        "id": "8",
+        "slug": "kior-health",
+        "name": "KIOR Health"
+      },
+      {
+        "id": "9",
+        "slug": "fit-house",
+        "name": "Fit House"
+      },
+      {
+        "id": "10",
+        "slug": "jon-s-supplements",
+        "name": "Jon's Supplements"
+      },
+      {
+        "id": "11",
+        "slug": "6-pack-supplements",
+        "name": "6 Pack Supplements"
+      },
+      {
+        "id": "12",
+        "slug": "ebay-uk",
+        "name": "eBay UK"
+      },
+      {
+        "id": "13",
+        "slug": "predators-gear",
+        "name": "Predators Gear"
+      },
+      {
+        "id": "14",
+        "slug": "10-reps",
+        "name": "10 Reps"
+      },
+      {
+        "id": "15",
+        "slug": "gladiator-nutrition",
+        "name": "Gladiator Nutrition"
+      },
+      {
+        "id": "16",
+        "slug": "holland-barrett",
+        "name": "Holland & Barrett"
+      },
+      {
+        "id": "17",
+        "slug": "precision-performance-labs",
+        "name": "Precision Performance Labs"
+      }
+    ],
+    "candidate_products": 12,
+    "variants": 47,
+    "mappings": 71,
+    "refresh_profiles": [
+      {
+        "retailer_id": 4,
+        "retailer_slug": "discount-supplements",
+        "required_manifest_sha256": null
+      },
+      {
+        "retailer_id": 5,
+        "retailer_slug": "dolphin-fitness",
+        "required_manifest_sha256": null
+      },
+      {
+        "retailer_id": 7,
+        "retailer_slug": "simply-supplements",
+        "required_manifest_sha256": null
+      },
+      {
+        "retailer_id": 8,
+        "retailer_slug": "kior-health",
+        "required_manifest_sha256": null
+      },
+      {
+        "retailer_id": 9,
+        "retailer_slug": "fit-house",
+        "required_manifest_sha256": null
+      },
+      {
+        "retailer_id": 14,
+        "retailer_slug": "10-reps",
+        "required_manifest_sha256": null
+      },
+      {
+        "retailer_id": 15,
+        "retailer_slug": "gladiator-nutrition",
+        "required_manifest_sha256": null
+      },
+      {
+        "retailer_id": 16,
+        "retailer_slug": "holland-barrett",
+        "required_manifest_sha256": "6c0ca5ee3bba035671ef587de2b9d08ae0a96402f1364e88e413b71f73cea3b8"
+      }
+    ],
+    "observation_producers": [
+      {
+        "source_importer": "gym-high-reviewed-full-catalogue-v1",
+        "retailer_id": "1",
+        "enabled": true
+      },
+      {
+        "source_importer": "retailer_offer_mixed_batch",
+        "retailer_id": "3",
+        "enabled": false
+      },
+      {
+        "source_importer": "retailer_offer_mixed_batch",
+        "retailer_id": "7",
+        "enabled": false
+      },
+      {
+        "source_importer": "retailer_offer_mixed_batch",
+        "retailer_id": "9",
+        "enabled": true
+      },
+      {
+        "source_importer": "retailer_offer_mixed_batch",
+        "retailer_id": "10",
+        "enabled": true
+      },
+      {
+        "source_importer": "retailer_offer_mixed_batch",
+        "retailer_id": "11",
+        "enabled": false
+      },
+      {
+        "source_importer": "ebay-existing-offer-refresh-exact-237-v1",
+        "retailer_id": "12",
+        "enabled": false
+      }
+    ],
+    "bound": 500,
+    "discovery": "Targeted canonical name/description, variant name, mapped name and existing policy/lot evidence."
+  },
+  "confirmed_live_violations": 0,
+  "proposed_production_delta": 0,
+  "guarded_remediation_package": null,
+  "unresolved_evidence_url": "https://www.tas-cas.org/generated/assets/lists/feb900ba-1137-4b78-a9ff-d68af7869087/11425%20-%2011544%20Award%20FINAL%20%28for%20publ.%29.pdf",
+  "refresh_manifest": {
+    "file": "config/retailers/10reps-approved-offer-manifest.json",
+    "sha256": "5b5c4583fc456a0cc2d1348bcada5e07faa18be3fadd8bafb8de01b9dcf7c4f8"
+  },
+  "public_readback": {
+    "at": "2026-12-10T13:01:54.283Z",
+    "method": "Public HTTP GET only. No outbound click route was called.",
+    "results": [
+      {
+        "scope": "product",
+        "http": 404,
+        "url": "https://www.supplementscout.co.uk/product/7nutrition-melatonin-1mg-60-capsules",
+        "links_to_audit_product_ids": [],
+        "product_id": "951",
+        "visible_name": false,
+        "noindex": true,
+        "structured_data": {
+          "types": [],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [],
+        "related_audit_product_ids": []
+      },
+      {
+        "scope": "product",
+        "http": 404,
+        "url": "https://www.supplementscout.co.uk/product/soma-melatonin-4-mg-100-tablets",
+        "links_to_audit_product_ids": [],
+        "product_id": "999",
+        "visible_name": false,
+        "noindex": true,
+        "structured_data": {
+          "types": [],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [],
+        "related_audit_product_ids": []
+      },
+      {
+        "scope": "product",
+        "http": 404,
+        "url": "https://www.supplementscout.co.uk/product/ultra-nutrio-limitless-nootropic-100-capsules",
+        "links_to_audit_product_ids": [],
+        "product_id": "1114",
+        "visible_name": false,
+        "noindex": true,
+        "structured_data": {
+          "types": [],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [],
+        "related_audit_product_ids": []
+      },
+      {
+        "scope": "product",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/product/gorillalpha-ibiza-juice-pre-workout-480g",
+        "links_to_audit_product_ids": [
+          "1276"
+        ],
+        "product_id": "1276",
+        "visible_name": true,
+        "noindex": false,
+        "structured_data": {
+          "types": [
+            "BreadcrumbList",
+            "ListItem"
+          ],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [
+          "5283"
+        ],
+        "related_audit_product_ids": []
+      },
+      {
+        "scope": "product",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/product/gorillalpha-yeti-juice-pre-workout-480g",
+        "links_to_audit_product_ids": [
+          "1280"
+        ],
+        "product_id": "1280",
+        "visible_name": true,
+        "noindex": false,
+        "structured_data": {
+          "types": [
+            "BreadcrumbList",
+            "ListItem"
+          ],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [
+          "5268"
+        ],
+        "related_audit_product_ids": []
+      },
+      {
+        "scope": "search",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/search?q=Gorillalpha%20Yeti%20Juice",
+        "links_to_audit_product_ids": [
+          "1280"
+        ]
+      },
+      {
+        "scope": "search",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/search?q=Gorillalpha%20Ibiza%20Juice",
+        "links_to_audit_product_ids": [
+          "1276"
+        ]
+      },
+      {
+        "scope": "search",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/search?q=melatonin",
+        "links_to_audit_product_ids": []
+      },
+      {
+        "scope": "suggestions",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/api/search-suggestions?q=melatonin&limit=8",
+        "links_to_audit_product_ids": [],
+        "response_items": null
+      },
+      {
+        "scope": "suggestions",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/api/search-suggestions?q=Gorillalpha%20Yeti%20Juice&limit=8",
+        "links_to_audit_product_ids": [
+          "1280"
+        ],
+        "response_items": null
+      },
+      {
+        "scope": "suggestions",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/api/search-suggestions?q=Gorillalpha%20Ibiza%20Juice&limit=8",
+        "links_to_audit_product_ids": [
+          "1276"
+        ],
+        "response_items": null
+      },
+      {
+        "scope": "category",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/pre-workout",
+        "links_to_audit_product_ids": [
+          "1276",
+          "1280"
+        ]
+      },
+      {
+        "scope": "sitemap",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/sitemap.xml",
+        "links_to_audit_product_ids": [
+          "1276",
+          "1280"
+        ]
+      }
+    ]
+  },
+  "reviewed": [
+    {
+      "product": {
+        "id": "422",
+        "name": "Vital Proteins Collagen Peptides Unflavoured 284g",
+        "slug": "vital-proteins-collagen-peptides-unflavoured-284g",
+        "brand": "Vital Proteins",
+        "category": "Vitamins",
+        "is_active": true,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": null
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/vital-proteins-collagen-peptides-unflavoured-284g",
+      "classification": "NUTRITIONAL",
+      "rule": null,
+      "available_stored": 4,
+      "variants": [
+        {
+          "id": "409",
+          "product_id": "422",
+          "display_name": "Default",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4588",
+          "product_id": "422",
+          "display_name": "Unflavoured / 567 g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4608",
+          "product_id": "422",
+          "display_name": "Unflavoured / 10 g / Pack of 10",
+          "is_active": true,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "435",
+          "product_id": "422",
+          "product_variant_id": "409",
+          "retailer_id": "3",
+          "external_name": "Vital Proteins Collagen Peptides Unflavoured 284g",
+          "external_product_id": "3311",
+          "external_variant_id": "3311",
+          "external_sku": "850502008796",
+          "external_url": "https://wheyokay.com/vital-proteins-collagen-peptides-unflavoured-284g-3311-p.asp",
+          "external_gtin": "850502008796",
+          "offer_id": "426",
+          "in_stock": true,
+          "price": "23.99",
+          "total_price": null,
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "4687",
+          "product_id": "422",
+          "product_variant_id": "409",
+          "retailer_id": "16",
+          "external_name": "Vital Proteins Collagen Peptides Unflavoured 284g",
+          "external_product_id": "051532",
+          "external_variant_id": "051532",
+          "external_sku": "051532",
+          "external_url": "https://www.hollandandbarrett.com/shop/product/vital-proteins-collagen-peptides-unflavoured-60051532",
+          "external_gtin": "0850502008796",
+          "offer_id": "4500",
+          "in_stock": true,
+          "price": "22.49",
+          "total_price": "25.98",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "4772",
+          "product_id": "422",
+          "product_variant_id": "4588",
+          "retailer_id": "16",
+          "external_name": "Vital Proteins Collagen Peptides Unflavoured 284g",
+          "external_product_id": "051533",
+          "external_variant_id": "051533",
+          "external_sku": "051533",
+          "external_url": "https://www.hollandandbarrett.com/shop/product/vital-proteins-collagen-peptides-unflavoured-6100148487",
+          "external_gtin": "0850005892007",
+          "offer_id": "4585",
+          "in_stock": true,
+          "price": "37.49",
+          "total_price": "37.49",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "4793",
+          "product_id": "422",
+          "product_variant_id": "4608",
+          "retailer_id": "16",
+          "external_name": "Vital Proteins Collagen Peptides Unflavoured 284g",
+          "external_product_id": "062565",
+          "external_variant_id": "062565",
+          "external_sku": "062565",
+          "external_url": "https://www.hollandandbarrett.com/shop/product/vital-proteins-collagen-peptides-10-sachets-60062565",
+          "external_gtin": "8445290113221",
+          "offer_id": "4606",
+          "in_stock": true,
+          "price": "14.85",
+          "total_price": "18.34",
+          "in_10_reps_approved_manifest": false
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "681",
+        "name": "Doctor's Best Pure Collagen Peptides 417g",
+        "slug": "doctors-best-pure-collagen-peptides-417g",
+        "brand": "Doctor's Best",
+        "category": "Health Supplements",
+        "is_active": true,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": null
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/doctors-best-pure-collagen-peptides-417g",
+      "classification": "NUTRITIONAL",
+      "rule": null,
+      "available_stored": 1,
+      "variants": [
+        {
+          "id": "539",
+          "product_id": "681",
+          "display_name": "Default",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "2990",
+          "product_id": "681",
+          "display_name": "417g",
+          "is_active": true,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "701",
+          "product_id": "681",
+          "product_variant_id": "2990",
+          "retailer_id": "9",
+          "external_name": "Doctor's Best Pure Collagen Peptides 417g",
+          "external_product_id": "10034753143024",
+          "external_variant_id": "49768736948464",
+          "external_sku": null,
+          "external_url": "https://fithouse.uk/products/doctors-best-pure-collagen-peptides-417g?variant=49768736948464",
+          "external_gtin": null,
+          "offer_id": "699",
+          "in_stock": true,
+          "price": "44.99",
+          "total_price": "48.98",
+          "in_10_reps_approved_manifest": false
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "720",
+        "name": "Now Foods Collagen Peptides Powder 227g",
+        "slug": "now-foods-collagen-peptides-powder-227g",
+        "brand": "NOW Foods",
+        "category": "Health Supplements",
+        "is_active": true,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": null
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/now-foods-collagen-peptides-powder-227g",
+      "classification": "NUTRITIONAL",
+      "rule": null,
+      "available_stored": 2,
+      "variants": [
+        {
+          "id": "599",
+          "product_id": "720",
+          "display_name": "Default",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "2995",
+          "product_id": "720",
+          "display_name": "227g",
+          "is_active": true,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "801",
+          "product_id": "720",
+          "product_variant_id": "2995",
+          "retailer_id": "9",
+          "external_name": "Now Foods Collagen Peptides Powder 227g",
+          "external_product_id": "8493491585264",
+          "external_variant_id": "45060053762288",
+          "external_sku": null,
+          "external_url": "https://fithouse.uk/products/now-foods-collagen-peptides-powder-227g?variant=45060053762288",
+          "external_gtin": null,
+          "offer_id": "739",
+          "in_stock": true,
+          "price": "19.99",
+          "total_price": "23.98",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "2836",
+          "product_id": "720",
+          "product_variant_id": "2995",
+          "retailer_id": "12",
+          "external_name": "Now Foods Collagen Peptides Powder 227g",
+          "external_product_id": "388955605779",
+          "external_variant_id": "v1|388955605779|0",
+          "external_sku": null,
+          "external_url": "https://www.ebay.co.uk/itm/388955605779",
+          "external_gtin": null,
+          "offer_id": "2650",
+          "in_stock": true,
+          "price": "19.15",
+          "total_price": "19.15",
+          "in_10_reps_approved_manifest": false
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "865",
+        "name": "CNP Peptide Whey Protein Blend 2.27kg",
+        "slug": "cnp-peptide-whey-protein-blend-2-27kg",
+        "brand": "CNP",
+        "category": "Whey Protein",
+        "is_active": true,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": null
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/cnp-peptide-whey-protein-blend-2-27kg",
+      "classification": "NUTRITIONAL",
+      "rule": null,
+      "available_stored": 4,
+      "variants": [
+        {
+          "id": "1307",
+          "product_id": "865",
+          "display_name": "Chocolate / 2270g",
+          "is_active": true,
+          "gtin": "5060547316106"
+        },
+        {
+          "id": "1308",
+          "product_id": "865",
+          "display_name": "Vanilla / 2270g",
+          "is_active": true,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "1421",
+          "product_id": "865",
+          "product_variant_id": "1307",
+          "retailer_id": "10",
+          "external_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "external_product_id": "10022927696210",
+          "external_variant_id": "51004526035282",
+          "external_sku": "CNP05033",
+          "external_url": "https://jonssupplements.co.uk/products/cnp-peptide-whey-protein-blend-2-27kg?variant=51004526035282",
+          "external_gtin": null,
+          "offer_id": "1235",
+          "in_stock": true,
+          "price": "65.99",
+          "total_price": "69.98",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "1422",
+          "product_id": "865",
+          "product_variant_id": "1308",
+          "retailer_id": "10",
+          "external_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "external_product_id": "10022927696210",
+          "external_variant_id": "50572896108882",
+          "external_sku": "CNP05032",
+          "external_url": "https://jonssupplements.co.uk/products/cnp-peptide-whey-protein-blend-2-27kg?variant=50572896108882",
+          "external_gtin": null,
+          "offer_id": "1236",
+          "in_stock": true,
+          "price": "65.99",
+          "total_price": "69.98",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "2746",
+          "product_id": "865",
+          "product_variant_id": "1307",
+          "retailer_id": "12",
+          "external_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "external_product_id": "234804379561",
+          "external_variant_id": "v1|234804379561|534609926235",
+          "external_sku": null,
+          "external_url": "https://www.ebay.co.uk/itm/234804379561?var=534609926235",
+          "external_gtin": null,
+          "offer_id": "2561",
+          "in_stock": true,
+          "price": "69.99",
+          "total_price": "73.49",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "2747",
+          "product_id": "865",
+          "product_variant_id": "1308",
+          "retailer_id": "12",
+          "external_name": "CNP Peptide Whey Protein Blend 2.27kg",
+          "external_product_id": "234804379561",
+          "external_variant_id": "v1|234804379561|534609926237",
+          "external_sku": null,
+          "external_url": "https://www.ebay.co.uk/itm/234804379561?var=534609926237",
+          "external_gtin": null,
+          "offer_id": "2562",
+          "in_stock": true,
+          "price": "69.99",
+          "total_price": "73.49",
+          "in_10_reps_approved_manifest": false
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "951",
+        "name": "7Nutrition Melatonin 1mg 60 Capsules",
+        "slug": "7nutrition-melatonin-1mg-60-capsules",
+        "brand": "7Nutrition",
+        "category": "Health Supplements",
+        "is_active": false,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": "OWNER_EXCLUDED"
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/7nutrition-melatonin-1mg-60-capsules",
+      "classification": "HARD_EXCLUDED_ALREADY_WITHDRAWN",
+      "rule": {
+        "state": "EXCLUDE",
+        "code": "EXCLUDE_MELATONIN",
+        "reason": "prohibited catalogue type: melatonin (all doses)"
+      },
+      "available_stored": 1,
+      "variants": [
+        {
+          "id": "1853",
+          "product_id": "951",
+          "display_name": "Default",
+          "is_active": false,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "2082",
+          "product_id": "951",
+          "product_variant_id": "1853",
+          "retailer_id": "9",
+          "external_name": "7Nutrition Melatonin 1mg 60 Capsules",
+          "external_product_id": "8291615637744",
+          "external_variant_id": "44147305251056",
+          "external_sku": null,
+          "external_url": "https://fithouse.uk/products/7-nutrition-melatonin-1mg-60-vege-caps?variant=44147305251056",
+          "external_gtin": null,
+          "offer_id": "1896",
+          "in_stock": false,
+          "price": "8.99",
+          "total_price": "12.98",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "2170",
+          "product_id": "951",
+          "product_variant_id": "1853",
+          "retailer_id": "11",
+          "external_name": "7Nutrition Melatonin 1mg 60 Capsules",
+          "external_product_id": "4110",
+          "external_variant_id": "4110",
+          "external_sku": "5904067876767",
+          "external_url": "https://6pack-supplements.co.uk/product/melatonin-4mg-60-caps-7nutrition/",
+          "external_gtin": "5904067876767",
+          "offer_id": "1984",
+          "in_stock": true,
+          "price": "9.99",
+          "total_price": "14.98",
+          "in_10_reps_approved_manifest": false
+        }
+      ],
+      "public_result": {
+        "scope": "product",
+        "http": 404,
+        "url": "https://www.supplementscout.co.uk/product/7nutrition-melatonin-1mg-60-capsules",
+        "links_to_audit_product_ids": [],
+        "product_id": "951",
+        "visible_name": false,
+        "noindex": true,
+        "structured_data": {
+          "types": [],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [],
+        "related_audit_product_ids": []
+      }
+    },
+    {
+      "product": {
+        "id": "999",
+        "name": "Soma Melatonin 4 mg - 100 Tablets",
+        "slug": "soma-melatonin-4-mg-100-tablets",
+        "brand": "Soma",
+        "category": "Health Supplements",
+        "is_active": false,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": "OWNER_EXCLUDED"
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/soma-melatonin-4-mg-100-tablets",
+      "classification": "HARD_EXCLUDED_ALREADY_WITHDRAWN",
+      "rule": {
+        "state": "EXCLUDE",
+        "code": "EXCLUDE_MELATONIN",
+        "reason": "prohibited catalogue type: melatonin (all doses)"
+      },
+      "available_stored": 0,
+      "variants": [
+        {
+          "id": "1960",
+          "product_id": "999",
+          "display_name": "Default",
+          "is_active": false,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "2151",
+          "product_id": "999",
+          "product_variant_id": "1960",
+          "retailer_id": "9",
+          "external_name": "Soma Melatonin 4 mg - 100 Tablets",
+          "external_product_id": "9623362011376",
+          "external_variant_id": "47984607690992",
+          "external_sku": null,
+          "external_url": "https://fithouse.uk/products/soma-melatonin-4-mg-100-tablets?variant=47984607690992",
+          "external_gtin": null,
+          "offer_id": "1965",
+          "in_stock": false,
+          "price": "11.99",
+          "total_price": "15.98",
+          "in_10_reps_approved_manifest": false
+        }
+      ],
+      "public_result": {
+        "scope": "product",
+        "http": 404,
+        "url": "https://www.supplementscout.co.uk/product/soma-melatonin-4-mg-100-tablets",
+        "links_to_audit_product_ids": [],
+        "product_id": "999",
+        "visible_name": false,
+        "noindex": true,
+        "structured_data": {
+          "types": [],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [],
+        "related_audit_product_ids": []
+      }
+    },
+    {
+      "product": {
+        "id": "1002",
+        "name": "Swanson Collagen Peptides Unflavoured 28 Servings",
+        "slug": "swanson-collagen-peptides-unflavoured-28-servings",
+        "brand": "Swanson",
+        "category": "Health Supplements",
+        "is_active": true,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": null
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/swanson-collagen-peptides-unflavoured-28-servings",
+      "classification": "NUTRITIONAL",
+      "rule": null,
+      "available_stored": 0,
+      "variants": [
+        {
+          "id": "1963",
+          "product_id": "1002",
+          "display_name": "Default",
+          "is_active": true,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "2119",
+          "product_id": "1002",
+          "product_variant_id": "1963",
+          "retailer_id": "9",
+          "external_name": "Swanson Collagen Peptides Unflavoured 28 Servings",
+          "external_product_id": "8964644765936",
+          "external_variant_id": "46442695885040",
+          "external_sku": null,
+          "external_url": "https://fithouse.uk/products/swanson-collagen-peptides-unflavored-28-servings?variant=46442695885040",
+          "external_gtin": null,
+          "offer_id": "1933",
+          "in_stock": false,
+          "price": "34.99",
+          "total_price": "38.98",
+          "in_10_reps_approved_manifest": false
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "1114",
+        "name": "Ultra Nutrio Limitless Nootropic 100 Capsules",
+        "slug": "ultra-nutrio-limitless-nootropic-100-capsules",
+        "brand": "Ultra Nutrio",
+        "category": "Nootropics",
+        "is_active": false,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": "OWNER_DEFERRED"
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/ultra-nutrio-limitless-nootropic-100-capsules",
+      "classification": "OWNER_DEFERRED_ALREADY_WITHDRAWN",
+      "rule": {
+        "state": "DEFER",
+        "code": "DEFER_OWNER_NAMED_PRODUCT",
+        "reason": "catalogue policy deferred: Limitless Nootropic requires owner review"
+      },
+      "available_stored": 1,
+      "variants": [
+        {
+          "id": "2414",
+          "product_id": "1114",
+          "display_name": "Default",
+          "is_active": false,
+          "gtin": null
+        },
+        {
+          "id": "2415",
+          "product_id": "1114",
+          "display_name": "Unflavoured / 100 capsules",
+          "is_active": false,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "2582",
+          "product_id": "1114",
+          "product_variant_id": "2415",
+          "retailer_id": "11",
+          "external_name": "Ultra Nutrio Limitless Nootropic 100 Capsules",
+          "external_product_id": "29928",
+          "external_variant_id": "29928",
+          "external_sku": "5070002542469-1-1-1",
+          "external_url": "https://6pack-supplements.co.uk/product/limitlesss-nootropic-brain-booster-100-caps-ultra-nutrio/",
+          "external_gtin": null,
+          "offer_id": "2396",
+          "in_stock": true,
+          "price": "49.99",
+          "total_price": "54.98",
+          "in_10_reps_approved_manifest": false
+        }
+      ],
+      "public_result": {
+        "scope": "product",
+        "http": 404,
+        "url": "https://www.supplementscout.co.uk/product/ultra-nutrio-limitless-nootropic-100-capsules",
+        "links_to_audit_product_ids": [],
+        "product_id": "1114",
+        "visible_name": false,
+        "noindex": true,
+        "structured_data": {
+          "types": [],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [],
+        "related_audit_product_ids": []
+      }
+    },
+    {
+      "product": {
+        "id": "1221",
+        "name": "Applied Nutrition Collagen Peptides 300g",
+        "slug": "applied-nutrition-collagen-peptides-300g",
+        "brand": "Applied Nutrition",
+        "category": "Health Supplements",
+        "is_active": true,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": null
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/applied-nutrition-collagen-peptides-300g",
+      "classification": "NUTRITIONAL",
+      "rule": null,
+      "available_stored": 2,
+      "variants": [
+        {
+          "id": "3643",
+          "product_id": "1221",
+          "display_name": "Default",
+          "is_active": true,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "3594",
+          "product_id": "1221",
+          "product_variant_id": "3643",
+          "retailer_id": "14",
+          "external_name": "Applied Nutrition Collagen Peptides 300g",
+          "external_product_id": "10693",
+          "external_variant_id": "10693",
+          "external_sku": "APP073",
+          "external_url": "https://www.10reps.co.uk/product/applied-nutrition-collagen-peptides-300g/",
+          "external_gtin": null,
+          "offer_id": "3407",
+          "in_stock": true,
+          "price": "16.99",
+          "total_price": "20.98",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "4693",
+          "product_id": "1221",
+          "product_variant_id": "3643",
+          "retailer_id": "16",
+          "external_name": "Applied Nutrition Collagen Peptides 300g",
+          "external_product_id": "046438",
+          "external_variant_id": "046438",
+          "external_sku": "046438",
+          "external_url": "https://www.hollandandbarrett.com/shop/product/applied-nutrition-collagen-peptides-60046438",
+          "external_gtin": "0634158939372",
+          "offer_id": "4506",
+          "in_stock": true,
+          "price": "20",
+          "total_price": "23.49",
+          "in_10_reps_approved_manifest": false
+        }
+      ]
+    },
+    {
+      "product": {
+        "id": "1276",
+        "name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+        "slug": "gorillalpha-ibiza-juice-pre-workout-480g",
+        "brand": "Gorillalpha",
+        "category": "Pre Workout",
+        "is_active": true,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": null
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/gorillalpha-ibiza-juice-pre-workout-480g",
+      "classification": "UNRESOLVED_CURRENT_LOT",
+      "rule": null,
+      "available_stored": 14,
+      "variants": [
+        {
+          "id": "3756",
+          "product_id": "1276",
+          "display_name": "Cherry",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3883",
+          "product_id": "1276",
+          "display_name": "Ibiza Soda Pop / 480g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3884",
+          "product_id": "1276",
+          "display_name": "Peach Daquiri / 480g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3885",
+          "product_id": "1276",
+          "display_name": "Strawberry Coconut / 480g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3992",
+          "product_id": "1276",
+          "display_name": "Cherry Cola",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3993",
+          "product_id": "1276",
+          "display_name": "Grape Soda",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3994",
+          "product_id": "1276",
+          "display_name": "Ibiza Juice Blue Strawberry Lemonade",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3995",
+          "product_id": "1276",
+          "display_name": "Pineapple Strawberry",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4879",
+          "product_id": "1276",
+          "display_name": "Paradise Krush / 480g",
+          "is_active": true,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "3707",
+          "product_id": "1276",
+          "product_variant_id": "3756",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+          "external_product_id": "9803",
+          "external_variant_id": "9805",
+          "external_sku": "GOR006",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-ibiza-juice/?attribute_flavours=Cherry",
+          "external_gtin": null,
+          "offer_id": "3520",
+          "in_stock": true,
+          "price": "29.99",
+          "total_price": "33.98",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3834",
+          "product_id": "1276",
+          "product_variant_id": "3883",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+          "external_product_id": "9803",
+          "external_variant_id": "9809",
+          "external_sku": "GOR022",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-ibiza-juice/?attribute_flavours=Ibiza%20Soda%20Pop",
+          "external_gtin": null,
+          "offer_id": "3647",
+          "in_stock": true,
+          "price": "29.99",
+          "total_price": "33.98",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3835",
+          "product_id": "1276",
+          "product_variant_id": "3884",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+          "external_product_id": "9803",
+          "external_variant_id": "9812",
+          "external_sku": "GOR021",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-ibiza-juice/?attribute_flavours=Peach%20Daquiri",
+          "external_gtin": null,
+          "offer_id": "3648",
+          "in_stock": true,
+          "price": "29.99",
+          "total_price": "33.98",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3836",
+          "product_id": "1276",
+          "product_variant_id": "3885",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+          "external_product_id": "9803",
+          "external_variant_id": "9814",
+          "external_sku": "GOR070",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-ibiza-juice/?attribute_flavours=Strawberry%20Coconut",
+          "external_gtin": null,
+          "offer_id": "3649",
+          "in_stock": true,
+          "price": "29.99",
+          "total_price": "33.98",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3945",
+          "product_id": "1276",
+          "product_variant_id": "3992",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+          "external_product_id": "9803",
+          "external_variant_id": "9806",
+          "external_sku": "GOR068",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-ibiza-juice/?attribute_flavours=Cherry%20Cola",
+          "external_gtin": null,
+          "offer_id": "3758",
+          "in_stock": true,
+          "price": "29.99",
+          "total_price": "33.98",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3946",
+          "product_id": "1276",
+          "product_variant_id": "3993",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+          "external_product_id": "9803",
+          "external_variant_id": "9807",
+          "external_sku": "GOR013",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-ibiza-juice/?attribute_flavours=Grape%20Soda",
+          "external_gtin": null,
+          "offer_id": "3759",
+          "in_stock": true,
+          "price": "29.99",
+          "total_price": "33.98",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3947",
+          "product_id": "1276",
+          "product_variant_id": "3994",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+          "external_product_id": "9803",
+          "external_variant_id": "9808",
+          "external_sku": "GOR009",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-ibiza-juice/?attribute_flavours=Ibiza%20Juice%20Blue%20Strawberry%20Lemonade",
+          "external_gtin": null,
+          "offer_id": "3760",
+          "in_stock": true,
+          "price": "29.99",
+          "total_price": "33.98",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3948",
+          "product_id": "1276",
+          "product_variant_id": "3995",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Ibiza Juice Pre-Workout 480g",
+          "external_product_id": "9803",
+          "external_variant_id": "9813",
+          "external_sku": "GOR069",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-ibiza-juice/?attribute_flavours=Pineapple%20Strawberry",
+          "external_gtin": null,
+          "offer_id": "3761",
+          "in_stock": true,
+          "price": "29.99",
+          "total_price": "33.98",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "5465",
+          "product_id": "1276",
+          "product_variant_id": "3756",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Ibiza Juice 480g",
+          "external_product_id": "16055866458446",
+          "external_variant_id": "60729814548814",
+          "external_sku": "GOR006",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814548814",
+          "external_gtin": null,
+          "offer_id": "5278",
+          "in_stock": false,
+          "price": "36.79",
+          "total_price": "39.28",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5466",
+          "product_id": "1276",
+          "product_variant_id": "3994",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Ibiza Juice 480g",
+          "external_product_id": "16055866458446",
+          "external_variant_id": "60729814647118",
+          "external_sku": "GOR009",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814647118",
+          "external_gtin": null,
+          "offer_id": "5279",
+          "in_stock": false,
+          "price": "36.79",
+          "total_price": "39.28",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5467",
+          "product_id": "1276",
+          "product_variant_id": "3993",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Ibiza Juice 480g",
+          "external_product_id": "16055866458446",
+          "external_variant_id": "60729814679886",
+          "external_sku": "GOR013",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814679886",
+          "external_gtin": null,
+          "offer_id": "5280",
+          "in_stock": false,
+          "price": "36.79",
+          "total_price": "39.28",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5468",
+          "product_id": "1276",
+          "product_variant_id": "3884",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Ibiza Juice 480g",
+          "external_product_id": "16055866458446",
+          "external_variant_id": "60729814712654",
+          "external_sku": "GOR021",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814712654",
+          "external_gtin": null,
+          "offer_id": "5281",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5469",
+          "product_id": "1276",
+          "product_variant_id": "3883",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Ibiza Juice 480g",
+          "external_product_id": "16055866458446",
+          "external_variant_id": "60729814745422",
+          "external_sku": "GOR022",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814745422",
+          "external_gtin": null,
+          "offer_id": "5282",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5470",
+          "product_id": "1276",
+          "product_variant_id": "3992",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Ibiza Juice 480g",
+          "external_product_id": "16055866458446",
+          "external_variant_id": "60729814942030",
+          "external_sku": "GOR068",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814942030",
+          "external_gtin": null,
+          "offer_id": "5283",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5471",
+          "product_id": "1276",
+          "product_variant_id": "3995",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Ibiza Juice 480g",
+          "external_product_id": "16055866458446",
+          "external_variant_id": "60729814974798",
+          "external_sku": "GOR069",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814974798",
+          "external_gtin": null,
+          "offer_id": "5284",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5472",
+          "product_id": "1276",
+          "product_variant_id": "3885",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Ibiza Juice 480g",
+          "external_product_id": "16055866458446",
+          "external_variant_id": "60729815007566",
+          "external_sku": "GOR070",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729815007566",
+          "external_gtin": null,
+          "offer_id": "5285",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5714",
+          "product_id": "1276",
+          "product_variant_id": "4879",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Ibiza Juice 480g",
+          "external_product_id": "16055866458446",
+          "external_variant_id": "60729814581582",
+          "external_sku": "GOR007",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor031?variant=60729814581582",
+          "external_gtin": null,
+          "offer_id": "5527",
+          "in_stock": true,
+          "price": "36.79",
+          "total_price": "39.28",
+          "in_10_reps_approved_manifest": false
+        }
+      ],
+      "public_result": {
+        "scope": "product",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/product/gorillalpha-ibiza-juice-pre-workout-480g",
+        "links_to_audit_product_ids": [
+          "1276"
+        ],
+        "product_id": "1276",
+        "visible_name": true,
+        "noindex": false,
+        "structured_data": {
+          "types": [
+            "BreadcrumbList",
+            "ListItem"
+          ],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [
+          "5283"
+        ],
+        "related_audit_product_ids": []
+      }
+    },
+    {
+      "product": {
+        "id": "1280",
+        "name": "Gorillalpha Yeti Juice Pre Workout 480g",
+        "slug": "gorillalpha-yeti-juice-pre-workout-480g",
+        "brand": "Gorillalpha",
+        "category": "Pre Workout",
+        "is_active": true,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": null
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/gorillalpha-yeti-juice-pre-workout-480g",
+      "classification": "UNRESOLVED_CURRENT_LOT",
+      "rule": null,
+      "available_stored": 24,
+      "variants": [
+        {
+          "id": "3760",
+          "product_id": "1280",
+          "display_name": "Coconut Cola",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3855",
+          "product_id": "1280",
+          "display_name": "Absolute Energy / 480g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3856",
+          "product_id": "1280",
+          "display_name": "Ultimate Energy / 480g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3996",
+          "product_id": "1280",
+          "display_name": "Apple Bubble Gum",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3997",
+          "product_id": "1280",
+          "display_name": "Apple Candy",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3998",
+          "product_id": "1280",
+          "display_name": "Bubble Gum Blast",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "3999",
+          "product_id": "1280",
+          "display_name": "Caribbean Crush",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4000",
+          "product_id": "1280",
+          "display_name": "Cherry Bomb Lemonade",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4001",
+          "product_id": "1280",
+          "display_name": "Jungle Juice",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4002",
+          "product_id": "1280",
+          "display_name": "Mango Passionfruit",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4003",
+          "product_id": "1280",
+          "display_name": "Orange Mango",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4004",
+          "product_id": "1280",
+          "display_name": "Passion Fruit",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4005",
+          "product_id": "1280",
+          "display_name": "Strawberry Laces",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4006",
+          "product_id": "1280",
+          "display_name": "Ultimate Hulk Juice",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4007",
+          "product_id": "1280",
+          "display_name": "Ultimate Juice",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4008",
+          "product_id": "1280",
+          "display_name": "Ultimate Lemonade",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4009",
+          "product_id": "1280",
+          "display_name": "Ultimate Raspberry",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "4882",
+          "product_id": "1280",
+          "display_name": "Tooty Fruity / 480g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "5148",
+          "product_id": "1280",
+          "display_name": "Fizzy Cola / 480g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "5149",
+          "product_id": "1280",
+          "display_name": "Cherry Raspberry / 480g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "5150",
+          "product_id": "1280",
+          "display_name": "Blue Slushy Crush / 480g",
+          "is_active": true,
+          "gtin": null
+        },
+        {
+          "id": "5151",
+          "product_id": "1280",
+          "display_name": "Pumping Iron / 480g",
+          "is_active": true,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "3711",
+          "product_id": "1280",
+          "product_variant_id": "3760",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7637",
+          "external_sku": "GOR072",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Coconut%20Cola",
+          "external_gtin": null,
+          "offer_id": "3524",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3806",
+          "product_id": "1280",
+          "product_variant_id": "3855",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "10182",
+          "external_sku": "GOR076",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Absolute%20Energy",
+          "external_gtin": null,
+          "offer_id": "3619",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3807",
+          "product_id": "1280",
+          "product_variant_id": "3856",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "10183",
+          "external_sku": "GOR075",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Ultimate%20Energy",
+          "external_gtin": null,
+          "offer_id": "3620",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3949",
+          "product_id": "1280",
+          "product_variant_id": "3996",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "5612",
+          "external_sku": "GOR028",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Apple%20Bubble%20Gum",
+          "external_gtin": null,
+          "offer_id": "3762",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3950",
+          "product_id": "1280",
+          "product_variant_id": "3997",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7632",
+          "external_sku": "GOR025",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Apple%20Candy",
+          "external_gtin": null,
+          "offer_id": "3763",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3951",
+          "product_id": "1280",
+          "product_variant_id": "3998",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "10181",
+          "external_sku": "GOR019",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Bubble%20Gum%20Blast",
+          "external_gtin": null,
+          "offer_id": "3764",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3952",
+          "product_id": "1280",
+          "product_variant_id": "3999",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7634",
+          "external_sku": "GOR046",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Caribbean%20Crush",
+          "external_gtin": null,
+          "offer_id": "3765",
+          "in_stock": false,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3953",
+          "product_id": "1280",
+          "product_variant_id": "4000",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7635",
+          "external_sku": "GOR010",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Cherry%20Bomb%20Lemonade",
+          "external_gtin": null,
+          "offer_id": "3766",
+          "in_stock": false,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3954",
+          "product_id": "1280",
+          "product_variant_id": "4001",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7640",
+          "external_sku": "GOR003",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Jungle%20Juice",
+          "external_gtin": null,
+          "offer_id": "3767",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3955",
+          "product_id": "1280",
+          "product_variant_id": "4002",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7641",
+          "external_sku": "GOR045",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Mango%20Passionfruit",
+          "external_gtin": null,
+          "offer_id": "3768",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3956",
+          "product_id": "1280",
+          "product_variant_id": "4003",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7642",
+          "external_sku": "GOR047",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Orange%20Mango",
+          "external_gtin": null,
+          "offer_id": "3769",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3957",
+          "product_id": "1280",
+          "product_variant_id": "4004",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7643",
+          "external_sku": "GOR005",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Passion%20Fruit",
+          "external_gtin": null,
+          "offer_id": "3770",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3958",
+          "product_id": "1280",
+          "product_variant_id": "4005",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7645",
+          "external_sku": "GOR044",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Strawberry%20Laces",
+          "external_gtin": null,
+          "offer_id": "3771",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3959",
+          "product_id": "1280",
+          "product_variant_id": "4006",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7647",
+          "external_sku": "GOR065",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Ultimate%20Hulk%20Juice",
+          "external_gtin": null,
+          "offer_id": "3772",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3960",
+          "product_id": "1280",
+          "product_variant_id": "4007",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7649",
+          "external_sku": "GOR024",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Ultimate%20Juice",
+          "external_gtin": null,
+          "offer_id": "3773",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3961",
+          "product_id": "1280",
+          "product_variant_id": "4008",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "7650",
+          "external_sku": "GOR020",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Ultimate%20Lemonade",
+          "external_gtin": null,
+          "offer_id": "3774",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "3962",
+          "product_id": "1280",
+          "product_variant_id": "4009",
+          "retailer_id": "14",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "5607",
+          "external_variant_id": "5614",
+          "external_sku": "GOR023",
+          "external_url": "https://www.10reps.co.uk/product/gorillalpha-yeti-juice-pre-workout/?attribute_flavours=Ultimate%20Raspberry",
+          "external_gtin": null,
+          "offer_id": "3775",
+          "in_stock": true,
+          "price": "31.25",
+          "total_price": "35.24",
+          "in_10_reps_approved_manifest": true
+        },
+        {
+          "mapping_id": "5452",
+          "product_id": "1280",
+          "product_variant_id": "3997",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159614798",
+          "external_sku": "GOR025",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159614798",
+          "external_gtin": null,
+          "offer_id": "5265",
+          "in_stock": true,
+          "price": "36.79",
+          "total_price": "39.28",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5453",
+          "product_id": "1280",
+          "product_variant_id": "4006",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159647566",
+          "external_sku": "GOR065",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159647566",
+          "external_gtin": null,
+          "offer_id": "5266",
+          "in_stock": false,
+          "price": "36.79",
+          "total_price": "39.28",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5454",
+          "product_id": "1280",
+          "product_variant_id": "4001",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159680334",
+          "external_sku": "GOR003",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159680334",
+          "external_gtin": null,
+          "offer_id": "5267",
+          "in_stock": false,
+          "price": "36.79",
+          "total_price": "39.28",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5455",
+          "product_id": "1280",
+          "product_variant_id": "3855",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729806815566",
+          "external_sku": "GOR076",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729806815566",
+          "external_gtin": null,
+          "offer_id": "5268",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5456",
+          "product_id": "1280",
+          "product_variant_id": "4009",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159713102",
+          "external_sku": "GOR023",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159713102",
+          "external_gtin": null,
+          "offer_id": "5269",
+          "in_stock": false,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5457",
+          "product_id": "1280",
+          "product_variant_id": "4000",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729806979406",
+          "external_sku": "GOR010",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729806979406",
+          "external_gtin": null,
+          "offer_id": "5270",
+          "in_stock": false,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5458",
+          "product_id": "1280",
+          "product_variant_id": "3760",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159778638",
+          "external_sku": "GOR072",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159778638",
+          "external_gtin": null,
+          "offer_id": "5271",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5459",
+          "product_id": "1280",
+          "product_variant_id": "3996",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159844174",
+          "external_sku": "GOR028",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159844174",
+          "external_gtin": null,
+          "offer_id": "5272",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5460",
+          "product_id": "1280",
+          "product_variant_id": "4004",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159876942",
+          "external_sku": "GOR005",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159876942",
+          "external_gtin": null,
+          "offer_id": "5273",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5461",
+          "product_id": "1280",
+          "product_variant_id": "3999",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729807077710",
+          "external_sku": "GOR046",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729807077710",
+          "external_gtin": null,
+          "offer_id": "5274",
+          "in_stock": false,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5462",
+          "product_id": "1280",
+          "product_variant_id": "3856",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159909710",
+          "external_sku": "GOR075",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159909710",
+          "external_gtin": null,
+          "offer_id": "5275",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5463",
+          "product_id": "1280",
+          "product_variant_id": "4007",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159942478",
+          "external_sku": "GOR024",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159942478",
+          "external_gtin": null,
+          "offer_id": "5276",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5464",
+          "product_id": "1280",
+          "product_variant_id": "4005",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729159975246",
+          "external_sku": "GOR044",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729159975246",
+          "external_gtin": null,
+          "offer_id": "5277",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "5717",
+          "product_id": "1280",
+          "product_variant_id": "4882",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729807110478",
+          "external_sku": "GOR002",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729807110478",
+          "external_gtin": null,
+          "offer_id": "5530",
+          "in_stock": true,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "6042",
+          "product_id": "1280",
+          "product_variant_id": "5148",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729806750030",
+          "external_sku": "GOR011",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729806750030",
+          "external_gtin": null,
+          "offer_id": "5855",
+          "in_stock": false,
+          "price": "36.79",
+          "total_price": "39.28",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "6043",
+          "product_id": "1280",
+          "product_variant_id": "5149",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729806782798",
+          "external_sku": "GOR074",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729806782798",
+          "external_gtin": null,
+          "offer_id": "5856",
+          "in_stock": false,
+          "price": "36.79",
+          "total_price": "39.28",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "6044",
+          "product_id": "1280",
+          "product_variant_id": "5150",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729806848334",
+          "external_sku": "GOR004",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729806848334",
+          "external_gtin": null,
+          "offer_id": "5857",
+          "in_stock": false,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        },
+        {
+          "mapping_id": "6045",
+          "product_id": "1280",
+          "product_variant_id": "5151",
+          "retailer_id": "17",
+          "external_name": "Gorillalpha Yeti Juice Pre Workout 480g",
+          "external_product_id": "16054328623438",
+          "external_variant_id": "60729806946638",
+          "external_sku": "GOR012",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/gor025?variant=60729806946638",
+          "external_gtin": null,
+          "offer_id": "5858",
+          "in_stock": false,
+          "price": "35.99",
+          "total_price": "38.48",
+          "in_10_reps_approved_manifest": false
+        }
+      ],
+      "public_result": {
+        "scope": "product",
+        "http": 200,
+        "url": "https://www.supplementscout.co.uk/product/gorillalpha-yeti-juice-pre-workout-480g",
+        "links_to_audit_product_ids": [
+          "1280"
+        ],
+        "product_id": "1280",
+        "visible_name": true,
+        "noindex": false,
+        "structured_data": {
+          "types": [
+            "BreadcrumbList",
+            "ListItem"
+          ],
+          "offer_types": []
+        },
+        "rendered_purchase_offer_ids": [
+          "5268"
+        ],
+        "related_audit_product_ids": []
+      }
+    },
+    {
+      "product": {
+        "id": "1343",
+        "name": "Swanson Marine Collagen Peptides 400mg Capsules",
+        "slug": "swanson-marine-collagen-peptides-400mg-capsules",
+        "brand": "Swanson",
+        "category": "Health Supplements",
+        "is_active": true,
+        "merged_into_product_id": null,
+        "owner_withdrawal_state": null
+      },
+      "public_url": "https://www.supplementscout.co.uk/product/swanson-marine-collagen-peptides-400mg-capsules",
+      "classification": "NUTRITIONAL",
+      "rule": null,
+      "available_stored": 1,
+      "variants": [
+        {
+          "id": "3948",
+          "product_id": "1343",
+          "display_name": "Default",
+          "is_active": true,
+          "gtin": null
+        }
+      ],
+      "listings": [
+        {
+          "mapping_id": "3899",
+          "product_id": "1343",
+          "product_variant_id": "3948",
+          "retailer_id": "14",
+          "external_name": "Swanson Marine Collagen Peptides 400mg Capsules",
+          "external_product_id": "3073",
+          "external_variant_id": "3073",
+          "external_sku": null,
+          "external_url": "https://www.10reps.co.uk/product/swanson-marine-collagen-peptides/",
+          "external_gtin": null,
+          "offer_id": "3712",
+          "in_stock": true,
+          "price": "8.99",
+          "total_price": "12.98",
+          "in_10_reps_approved_manifest": true
+        }
+      ]
+    }
+  ],
+  "limitations": "This is targeted identity screening. Supplier ingredients and exact current lots are not uniformly available across retailers. Public structured-page checks found breadcrumbs only for the two live unresolved products. Checked related links on the targeted product pages. No separate public AI catalogue identified. No outbound redirects were invoked."
+}

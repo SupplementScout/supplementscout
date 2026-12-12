@@ -1,0 +1,1705 @@
+{
+  "schema_version": 1,
+  "kind": "pplabs-448-production-and-next-expansion",
+  "date": "2026-12-09",
+  "retailer_id": 17,
+  "execution_commit": "35f7df4fec4ff596e9b4d03a980f625eec92a424",
+  "starting_offers": 321,
+  "final_counts": {
+    "mappings": 448,
+    "offers": 448,
+    "initial_history": 448,
+    "in_stock": 369,
+    "out_of_stock": 79
+  },
+  "exact_production_delta": {
+    "canonical_products": 2,
+    "canonical_variants": 7,
+    "mappings": 127,
+    "offers": 127,
+    "initial_history": 127,
+    "retailers": 0,
+    "existing_canonical_metadata_updates": 0
+  },
+  "source": {
+    "captured_at": "2026-12-09T17:21:01.581Z",
+    "sha256": "3edf8294687c49798e59c116ba83a3d19d744c0c0accadf0f5b002c020e61006",
+    "products": 1080,
+    "variants": 2684,
+    "unpublished": 2236,
+    "coverage_percent": 16.69
+  },
+  "approval_package_sha256": {
+    "A": "1eae3ca363a3f8911fa1717b0a9efc78835bd7fe0b1da365d9fb246e89c9e1bd",
+    "CB": "8168ad1a024e4d15716653dc07d97f9ccfef4c3a61037e6d79b2d49e3fb4cb49",
+    "D": "7eb99ab89db77008375d0620af65b01887630f2d0ca1f351d54161d132142929",
+    "E": "97896f6ec407dd8decf4171226685ceea9ada588efb6d19a942598371dc45aea",
+    "S": "1796e3ed4d4095a230180972425e33739a68f1be8dfbe13cdc458326cba838f0"
+  },
+  "batches": [
+    {
+      "profile": "flavours-v4-paid-1",
+      "package_group": "A",
+      "status": "PASS",
+      "requested": 9,
+      "verified_at": "2026-12-09T17:24:55.674Z",
+      "new_offers": 9,
+      "held_source_ids": [],
+      "public": [
+        {
+          "shopify_variant_id": "60726810345806",
+          "canonical_product_id": "1175",
+          "canonical_variant_id": "3500",
+          "offer_id": "5115",
+          "mapping_id": "5302",
+          "initial_history_id": "79486",
+          "delivered_gbp": "29.84",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726810444110",
+          "canonical_product_id": "1175",
+          "canonical_variant_id": "3503",
+          "offer_id": "5116",
+          "mapping_id": "5303",
+          "initial_history_id": "79487",
+          "delivered_gbp": "29.84",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726810673486",
+          "canonical_product_id": "1175",
+          "canonical_variant_id": "3508",
+          "offer_id": "5117",
+          "mapping_id": "5304",
+          "initial_history_id": "79488",
+          "delivered_gbp": "29.84",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726810706254",
+          "canonical_product_id": "1175",
+          "canonical_variant_id": "3509",
+          "offer_id": "5118",
+          "mapping_id": "5305",
+          "initial_history_id": "79489",
+          "delivered_gbp": "29.84",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726810804558",
+          "canonical_product_id": "1175",
+          "canonical_variant_id": "3485",
+          "offer_id": "5119",
+          "mapping_id": "5306",
+          "initial_history_id": "79490",
+          "delivered_gbp": "29.84",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60755102794062",
+          "canonical_product_id": "1175",
+          "canonical_variant_id": "3487",
+          "offer_id": "5120",
+          "mapping_id": "5307",
+          "initial_history_id": "79491",
+          "delivered_gbp": "29.84",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60796738404686",
+          "canonical_product_id": "1429",
+          "canonical_variant_id": "4495",
+          "offer_id": "5121",
+          "mapping_id": "5308",
+          "initial_history_id": "79492",
+          "delivered_gbp": "44.33",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60796738437454",
+          "canonical_product_id": "1429",
+          "canonical_variant_id": "4492",
+          "offer_id": "5122",
+          "mapping_id": "5309",
+          "initial_history_id": "79493",
+          "delivered_gbp": "44.33",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60796738371918",
+          "canonical_product_id": "1429",
+          "canonical_variant_id": "4493",
+          "offer_id": "5123",
+          "mapping_id": "5310",
+          "initial_history_id": "79494",
+          "delivered_gbp": "44.33",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        }
+      ]
+    },
+    {
+      "profile": "myprotein-v2-paid-1",
+      "package_group": "A",
+      "status": "PASS",
+      "requested": 3,
+      "verified_at": "2026-12-09T17:25:38.902Z",
+      "new_offers": 3,
+      "held_source_ids": [],
+      "public": [
+        {
+          "shopify_variant_id": "60943667724622",
+          "canonical_product_id": "1353",
+          "canonical_variant_id": "3977",
+          "offer_id": "5124",
+          "mapping_id": "5311",
+          "initial_history_id": "79495",
+          "delivered_gbp": "23.63",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60943667757390",
+          "canonical_product_id": "1353",
+          "canonical_variant_id": "3978",
+          "offer_id": "5125",
+          "mapping_id": "5312",
+          "initial_history_id": "79496",
+          "delivered_gbp": "23.63",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60943667790158",
+          "canonical_product_id": "1353",
+          "canonical_variant_id": "3976",
+          "offer_id": "5126",
+          "mapping_id": "5313",
+          "initial_history_id": "79497",
+          "delivered_gbp": "23.63",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        }
+      ]
+    },
+    {
+      "profile": "brand-cohorts-v2-paid-1",
+      "package_group": "A",
+      "status": "PASS",
+      "requested": 20,
+      "verified_at": "2026-12-09T17:26:52.126Z",
+      "new_offers": 20,
+      "held_source_ids": [],
+      "public": [
+        {
+          "shopify_variant_id": "60943739289934",
+          "canonical_product_id": "889",
+          "canonical_variant_id": "1462",
+          "offer_id": "5127",
+          "mapping_id": "5314",
+          "initial_history_id": "79498",
+          "delivered_gbp": "30.66",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60943739388238",
+          "canonical_product_id": "889",
+          "canonical_variant_id": "1460",
+          "offer_id": "5128",
+          "mapping_id": "5315",
+          "initial_history_id": "79499",
+          "delivered_gbp": "30.66",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60870321373518",
+          "canonical_product_id": "901",
+          "canonical_variant_id": "1491",
+          "offer_id": "5129",
+          "mapping_id": "5316",
+          "initial_history_id": "79500",
+          "delivered_gbp": "39.62",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60870321406286",
+          "canonical_product_id": "901",
+          "canonical_variant_id": "1493",
+          "offer_id": "5130",
+          "mapping_id": "5317",
+          "initial_history_id": "79501",
+          "delivered_gbp": "39.62",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60943952609614",
+          "canonical_product_id": "890",
+          "canonical_variant_id": "1467",
+          "offer_id": "5131",
+          "mapping_id": "5318",
+          "initial_history_id": "79502",
+          "delivered_gbp": "44.39",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60870337397070",
+          "canonical_product_id": "890",
+          "canonical_variant_id": "1466",
+          "offer_id": "5132",
+          "mapping_id": "5319",
+          "initial_history_id": "79503",
+          "delivered_gbp": "44.39",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60870337429838",
+          "canonical_product_id": "890",
+          "canonical_variant_id": "1464",
+          "offer_id": "5133",
+          "mapping_id": "5320",
+          "initial_history_id": "79504",
+          "delivered_gbp": "44.39",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60870337462606",
+          "canonical_product_id": "890",
+          "canonical_variant_id": "1465",
+          "offer_id": "5134",
+          "mapping_id": "5321",
+          "initial_history_id": "79505",
+          "delivered_gbp": "44.39",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60943683092814",
+          "canonical_product_id": "855",
+          "canonical_variant_id": "1260",
+          "offer_id": "5135",
+          "mapping_id": "5322",
+          "initial_history_id": "79506",
+          "delivered_gbp": "35.27",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60943683125582",
+          "canonical_product_id": "855",
+          "canonical_variant_id": "1279",
+          "offer_id": "5136",
+          "mapping_id": "5323",
+          "initial_history_id": "79507",
+          "delivered_gbp": "35.27",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60943830122830",
+          "canonical_product_id": "869",
+          "canonical_variant_id": "1323",
+          "offer_id": "5137",
+          "mapping_id": "5324",
+          "initial_history_id": "79508",
+          "delivered_gbp": "37.37",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "61447869464910",
+          "canonical_product_id": "869",
+          "canonical_variant_id": "1324",
+          "offer_id": "5138",
+          "mapping_id": "5325",
+          "initial_history_id": "79509",
+          "delivered_gbp": "37.37",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60943832777038",
+          "canonical_product_id": "900",
+          "canonical_variant_id": "1489",
+          "offer_id": "5139",
+          "mapping_id": "5326",
+          "initial_history_id": "79510",
+          "delivered_gbp": "49.73",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "61448642462030",
+          "canonical_product_id": "900",
+          "canonical_variant_id": "1490",
+          "offer_id": "5140",
+          "mapping_id": "5327",
+          "initial_history_id": "79511",
+          "delivered_gbp": "49.73",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60943699345742",
+          "canonical_product_id": "858",
+          "canonical_variant_id": "1283",
+          "offer_id": "5141",
+          "mapping_id": "5328",
+          "initial_history_id": "79512",
+          "delivered_gbp": "25.04",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60726496690510",
+          "canonical_product_id": "745",
+          "canonical_variant_id": "1268",
+          "offer_id": "5142",
+          "mapping_id": "5329",
+          "initial_history_id": "79513",
+          "delivered_gbp": "23.92",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60726496887118",
+          "canonical_product_id": "745",
+          "canonical_variant_id": "820",
+          "offer_id": "5143",
+          "mapping_id": "5330",
+          "initial_history_id": "79514",
+          "delivered_gbp": "23.92",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60726496919886",
+          "canonical_product_id": "745",
+          "canonical_variant_id": "2254",
+          "offer_id": "5144",
+          "mapping_id": "5331",
+          "initial_history_id": "79515",
+          "delivered_gbp": "23.92",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60726496952654",
+          "canonical_product_id": "745",
+          "canonical_variant_id": "822",
+          "offer_id": "5145",
+          "mapping_id": "5332",
+          "initial_history_id": "79516",
+          "delivered_gbp": "23.92",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309587278",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4437",
+          "offer_id": "5146",
+          "mapping_id": "5333",
+          "initial_history_id": "79517",
+          "delivered_gbp": "23.95",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        }
+      ]
+    },
+    {
+      "profile": "brand-cohorts-v2-paid-2",
+      "package_group": "A",
+      "status": "PASS",
+      "requested": 10,
+      "verified_at": "2026-12-09T17:27:48.087Z",
+      "new_offers": 10,
+      "held_source_ids": [],
+      "public": [
+        {
+          "shopify_variant_id": "60738309620046",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4476",
+          "offer_id": "5147",
+          "mapping_id": "5334",
+          "initial_history_id": "79518",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309685582",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4526",
+          "offer_id": "5148",
+          "mapping_id": "5335",
+          "initial_history_id": "79519",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309751118",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4473",
+          "offer_id": "5149",
+          "mapping_id": "5336",
+          "initial_history_id": "79520",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309783886",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4475",
+          "offer_id": "5150",
+          "mapping_id": "5337",
+          "initial_history_id": "79521",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309816654",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4478",
+          "offer_id": "5151",
+          "mapping_id": "5338",
+          "initial_history_id": "79522",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309849422",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4471",
+          "offer_id": "5152",
+          "mapping_id": "5339",
+          "initial_history_id": "79523",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309882190",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4469",
+          "offer_id": "5153",
+          "mapping_id": "5340",
+          "initial_history_id": "79524",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309914958",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4472",
+          "offer_id": "5154",
+          "mapping_id": "5341",
+          "initial_history_id": "79525",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309947726",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4477",
+          "offer_id": "5155",
+          "mapping_id": "5342",
+          "initial_history_id": "79526",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60738309980494",
+          "canonical_product_id": "1425",
+          "canonical_variant_id": "4470",
+          "offer_id": "5156",
+          "mapping_id": "5343",
+          "initial_history_id": "79527",
+          "delivered_gbp": "23.50",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        }
+      ]
+    },
+    {
+      "profile": "per4m-next-wave-v2-paid-1",
+      "package_group": "CB",
+      "status": "PASS",
+      "requested": 20,
+      "verified_at": "2026-12-09T17:29:13.415Z",
+      "new_offers": 20,
+      "held_source_ids": [],
+      "public": [
+        {
+          "shopify_variant_id": "60726795862350",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3556",
+          "offer_id": "5157",
+          "mapping_id": "5344",
+          "initial_history_id": "79528",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726795895118",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3557",
+          "offer_id": "5158",
+          "mapping_id": "5345",
+          "initial_history_id": "79529",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726795927886",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "1948",
+          "offer_id": "5159",
+          "mapping_id": "5346",
+          "initial_history_id": "79530",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726795960654",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3559",
+          "offer_id": "5160",
+          "mapping_id": "5347",
+          "initial_history_id": "79531",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726795993422",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3561",
+          "offer_id": "5161",
+          "mapping_id": "5348",
+          "initial_history_id": "79532",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796026190",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3562",
+          "offer_id": "5162",
+          "mapping_id": "5349",
+          "initial_history_id": "79533",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796058958",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3563",
+          "offer_id": "5163",
+          "mapping_id": "5350",
+          "initial_history_id": "79534",
+          "delivered_gbp": "59.48",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60726796091726",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "1950",
+          "offer_id": "5164",
+          "mapping_id": "5351",
+          "initial_history_id": "79535",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796124494",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3551",
+          "offer_id": "5165",
+          "mapping_id": "5352",
+          "initial_history_id": "79536",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796190030",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3565",
+          "offer_id": "5166",
+          "mapping_id": "5353",
+          "initial_history_id": "79537",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796222798",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3566",
+          "offer_id": "5167",
+          "mapping_id": "5354",
+          "initial_history_id": "79538",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796255566",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3567",
+          "offer_id": "5168",
+          "mapping_id": "5355",
+          "initial_history_id": "79539",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796288334",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "1951",
+          "offer_id": "5169",
+          "mapping_id": "5356",
+          "initial_history_id": "79540",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796321102",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3570",
+          "offer_id": "5170",
+          "mapping_id": "5357",
+          "initial_history_id": "79541",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796353870",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3569",
+          "offer_id": "5171",
+          "mapping_id": "5358",
+          "initial_history_id": "79542",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796386638",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3571",
+          "offer_id": "5172",
+          "mapping_id": "5359",
+          "initial_history_id": "79543",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796419406",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3572",
+          "offer_id": "5173",
+          "mapping_id": "5360",
+          "initial_history_id": "79544",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796452174",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3573",
+          "offer_id": "5174",
+          "mapping_id": "5361",
+          "initial_history_id": "79545",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796484942",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3552",
+          "offer_id": "5175",
+          "mapping_id": "5362",
+          "initial_history_id": "79546",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796517710",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "1953",
+          "offer_id": "5176",
+          "mapping_id": "5363",
+          "initial_history_id": "79547",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        }
+      ]
+    },
+    {
+      "profile": "per4m-next-wave-v2-paid-2",
+      "package_group": "CB",
+      "status": "PASS",
+      "requested": 20,
+      "verified_at": "2026-12-09T17:30:52.672Z",
+      "new_offers": 20,
+      "held_source_ids": [],
+      "public": [
+        {
+          "shopify_variant_id": "60726796550478",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3574",
+          "offer_id": "5177",
+          "mapping_id": "5364",
+          "initial_history_id": "79548",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796583246",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3576",
+          "offer_id": "5178",
+          "mapping_id": "5365",
+          "initial_history_id": "79549",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796648782",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3580",
+          "offer_id": "5179",
+          "mapping_id": "5366",
+          "initial_history_id": "79550",
+          "delivered_gbp": "59.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796681550",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3582",
+          "offer_id": "5180",
+          "mapping_id": "5367",
+          "initial_history_id": "79551",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796714318",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3583",
+          "offer_id": "5181",
+          "mapping_id": "5368",
+          "initial_history_id": "79552",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796747086",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3584",
+          "offer_id": "5182",
+          "mapping_id": "5369",
+          "initial_history_id": "79553",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796779854",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "1954",
+          "offer_id": "5183",
+          "mapping_id": "5370",
+          "initial_history_id": "79554",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796812622",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3585",
+          "offer_id": "5184",
+          "mapping_id": "5371",
+          "initial_history_id": "79555",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796845390",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "1955",
+          "offer_id": "5185",
+          "mapping_id": "5372",
+          "initial_history_id": "79556",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796878158",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3587",
+          "offer_id": "5186",
+          "mapping_id": "5373",
+          "initial_history_id": "79557",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60726796910926",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "1956",
+          "offer_id": "5187",
+          "mapping_id": "5374",
+          "initial_history_id": "79558",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60761426395470",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3579",
+          "offer_id": "5188",
+          "mapping_id": "5375",
+          "initial_history_id": "79559",
+          "delivered_gbp": "61.48",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60761426428238",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3586",
+          "offer_id": "5189",
+          "mapping_id": "5376",
+          "initial_history_id": "79560",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60761426461006",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3577",
+          "offer_id": "5190",
+          "mapping_id": "5377",
+          "initial_history_id": "79561",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60793468125518",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3554",
+          "offer_id": "5191",
+          "mapping_id": "5378",
+          "initial_history_id": "79562",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60793468158286",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3558",
+          "offer_id": "5192",
+          "mapping_id": "5379",
+          "initial_history_id": "79563",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60793468256590",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3575",
+          "offer_id": "5193",
+          "mapping_id": "5380",
+          "initial_history_id": "79564",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60793468322126",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3581",
+          "offer_id": "5194",
+          "mapping_id": "5381",
+          "initial_history_id": "79565",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60793468354894",
+          "canonical_product_id": "995",
+          "canonical_variant_id": "3560",
+          "offer_id": "5195",
+          "mapping_id": "5382",
+          "initial_history_id": "79566",
+          "delivered_gbp": "61.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739547982",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4017",
+          "offer_id": "5196",
+          "mapping_id": "5383",
+          "initial_history_id": "79567",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        }
+      ]
+    },
+    {
+      "profile": "per4m-next-wave-v2-paid-3",
+      "package_group": "CB",
+      "status": "PASS",
+      "requested": 20,
+      "verified_at": "2026-12-09T17:32:19.483Z",
+      "new_offers": 20,
+      "held_source_ids": [],
+      "public": [
+        {
+          "shopify_variant_id": "60727739580750",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4018",
+          "offer_id": "5197",
+          "mapping_id": "5384",
+          "initial_history_id": "79568",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739613518",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4019",
+          "offer_id": "5198",
+          "mapping_id": "5385",
+          "initial_history_id": "79569",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739646286",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4020",
+          "offer_id": "5199",
+          "mapping_id": "5386",
+          "initial_history_id": "79570",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739679054",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4022",
+          "offer_id": "5200",
+          "mapping_id": "5387",
+          "initial_history_id": "79571",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739711822",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4023",
+          "offer_id": "5201",
+          "mapping_id": "5388",
+          "initial_history_id": "79572",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739744590",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4026",
+          "offer_id": "5202",
+          "mapping_id": "5389",
+          "initial_history_id": "79573",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739777358",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4027",
+          "offer_id": "5203",
+          "mapping_id": "5390",
+          "initial_history_id": "79574",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739810126",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4028",
+          "offer_id": "5204",
+          "mapping_id": "5391",
+          "initial_history_id": "79575",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739842894",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4029",
+          "offer_id": "5205",
+          "mapping_id": "5392",
+          "initial_history_id": "79576",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739875662",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4031",
+          "offer_id": "5206",
+          "mapping_id": "5393",
+          "initial_history_id": "79577",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739908430",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4033",
+          "offer_id": "5207",
+          "mapping_id": "5394",
+          "initial_history_id": "79578",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739941198",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4034",
+          "offer_id": "5208",
+          "mapping_id": "5395",
+          "initial_history_id": "79579",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727739973966",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4035",
+          "offer_id": "5209",
+          "mapping_id": "5396",
+          "initial_history_id": "79580",
+          "delivered_gbp": "42.48",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60727740006734",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4014",
+          "offer_id": "5210",
+          "mapping_id": "5397",
+          "initial_history_id": "79581",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727740039502",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4036",
+          "offer_id": "5211",
+          "mapping_id": "5398",
+          "initial_history_id": "79582",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727740072270",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4037",
+          "offer_id": "5212",
+          "mapping_id": "5399",
+          "initial_history_id": "79583",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727740105038",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4038",
+          "offer_id": "5213",
+          "mapping_id": "5400",
+          "initial_history_id": "79584",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727740137806",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4039",
+          "offer_id": "5214",
+          "mapping_id": "5401",
+          "initial_history_id": "79585",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727740236110",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4042",
+          "offer_id": "5215",
+          "mapping_id": "5402",
+          "initial_history_id": "79586",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727740268878",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4043",
+          "offer_id": "5216",
+          "mapping_id": "5403",
+          "initial_history_id": "79587",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        }
+      ]
+    },
+    {
+      "profile": "pplabs-v2-reviewed-creation-paid",
+      "package_group": "D",
+      "status": "PASS",
+      "requested": 7,
+      "verified_at": "2026-12-09T17:33:09.881Z",
+      "new_offers": 7,
+      "held_source_ids": [],
+      "public": [
+        {
+          "shopify_variant_id": "60746178593102",
+          "canonical_product_id": "1533",
+          "canonical_variant_id": "4711",
+          "offer_id": "5217",
+          "mapping_id": "5404",
+          "initial_history_id": "79588",
+          "delivered_gbp": "21.60",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60943616278862",
+          "canonical_product_id": "1534",
+          "canonical_variant_id": "4712",
+          "offer_id": "5218",
+          "mapping_id": "5405",
+          "initial_history_id": "79589",
+          "delivered_gbp": "52.43",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727025860942",
+          "canonical_product_id": "1370",
+          "canonical_variant_id": "4713",
+          "offer_id": "5219",
+          "mapping_id": "5406",
+          "initial_history_id": "79590",
+          "delivered_gbp": "53.54",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727026352462",
+          "canonical_product_id": "1370",
+          "canonical_variant_id": "4714",
+          "offer_id": "5220",
+          "mapping_id": "5407",
+          "initial_history_id": "79591",
+          "delivered_gbp": "53.54",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727026417998",
+          "canonical_product_id": "1370",
+          "canonical_variant_id": "4715",
+          "offer_id": "5221",
+          "mapping_id": "5408",
+          "initial_history_id": "79592",
+          "delivered_gbp": "53.54",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727026549070",
+          "canonical_product_id": "1370",
+          "canonical_variant_id": "4716",
+          "offer_id": "5222",
+          "mapping_id": "5409",
+          "initial_history_id": "79593",
+          "delivered_gbp": "53.54",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60596931395918",
+          "canonical_product_id": "1244",
+          "canonical_variant_id": "4717",
+          "offer_id": "5223",
+          "mapping_id": "5410",
+          "initial_history_id": "79594",
+          "delivered_gbp": "29.25",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        }
+      ]
+    },
+    {
+      "profile": "per4m-next-wave-v2-paid-4",
+      "package_group": "CB",
+      "status": "PARTIAL_ONE_MATERIAL_DRIFT",
+      "requested": 19,
+      "verified_at": "2026-12-09T17:36:17.505Z",
+      "new_offers": 18,
+      "held_source_ids": [
+        "60793476743502"
+      ],
+      "public": [
+        {
+          "shopify_variant_id": "60727740301646",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4044",
+          "offer_id": "5224",
+          "mapping_id": "5411",
+          "initial_history_id": "79595",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727740334414",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4045",
+          "offer_id": "5225",
+          "mapping_id": "5412",
+          "initial_history_id": "79596",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727740367182",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4046",
+          "offer_id": "5226",
+          "mapping_id": "5413",
+          "initial_history_id": "79597",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60727740399950",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4048",
+          "offer_id": "5227",
+          "mapping_id": "5414",
+          "initial_history_id": "79598",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60793476579662",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4047",
+          "offer_id": "5228",
+          "mapping_id": "5415",
+          "initial_history_id": "79599",
+          "delivered_gbp": "42.48",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60793476645198",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4032",
+          "offer_id": "5229",
+          "mapping_id": "5416",
+          "initial_history_id": "79600",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60793476677966",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4024",
+          "offer_id": "5230",
+          "mapping_id": "5417",
+          "initial_history_id": "79601",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60793476841806",
+          "canonical_product_id": "1369",
+          "canonical_variant_id": "4030",
+          "offer_id": "5231",
+          "mapping_id": "5418",
+          "initial_history_id": "79602",
+          "delivered_gbp": "42.48",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60729258115406",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3454",
+          "offer_id": "5232",
+          "mapping_id": "5419",
+          "initial_history_id": "79603",
+          "delivered_gbp": "36.32",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60729258148174",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3457",
+          "offer_id": "5233",
+          "mapping_id": "5420",
+          "initial_history_id": "79604",
+          "delivered_gbp": "36.32",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60729258180942",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3450",
+          "offer_id": "5234",
+          "mapping_id": "5421",
+          "initial_history_id": "79605",
+          "delivered_gbp": "36.32",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60729258213710",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3449",
+          "offer_id": "5235",
+          "mapping_id": "5422",
+          "initial_history_id": "79606",
+          "delivered_gbp": "36.32",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60729258246478",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3278",
+          "offer_id": "5236",
+          "mapping_id": "5423",
+          "initial_history_id": "79607",
+          "delivered_gbp": "36.32",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60729258279246",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3452",
+          "offer_id": "5237",
+          "mapping_id": "5424",
+          "initial_history_id": "79608",
+          "delivered_gbp": "36.32",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        },
+        {
+          "shopify_variant_id": "60729258312014",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3453",
+          "offer_id": "5238",
+          "mapping_id": "5425",
+          "initial_history_id": "79609",
+          "delivered_gbp": "36.32",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60729258344782",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3451",
+          "offer_id": "5239",
+          "mapping_id": "5426",
+          "initial_history_id": "79610",
+          "delivered_gbp": "36.32",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60729258410318",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3455",
+          "offer_id": "5240",
+          "mapping_id": "5427",
+          "initial_history_id": "79611",
+          "delivered_gbp": "36.32",
+          "in_stock": false,
+          "public_status": "EXPECTED_OUT_OF_STOCK_SUPPRESSION"
+        },
+        {
+          "shopify_variant_id": "60729258475854",
+          "canonical_product_id": "1172",
+          "canonical_variant_id": "3459",
+          "offer_id": "5241",
+          "mapping_id": "5428",
+          "initial_history_id": "79612",
+          "delivered_gbp": "36.32",
+          "in_stock": true,
+          "public_status": "PUBLIC_PRESENT"
+        }
+      ]
+    }
+  ],
+  "stock_drift_hold": {
+    "source_variant_id": "60793476743502",
+    "name": "PER4M Whey Advanced Protein 900g Cereal Milk",
+    "canonical_variant_id": "4021",
+    "sealed_stock": true,
+    "fresh_stock": false
+  },
+  "verification": {
+    "independent_readback_at": "2026-12-09T17:36:17.505Z",
+    "final_production_readback_sha256": "9a504b7fe959c56d13a7758503b42f11242f73948ec662d19a940f96b9aab355",
+    "public_readback_sha256": "f04fef303fda37bb6f61f4b3131042372e83309e5211c0cbf502a395c0b52407",
+    "public_verified": 127,
+    "purchasable": 109,
+    "out_of_stock_suppressed": 18,
+    "replay_rejections_without_writes": 127,
+    "affiliate_destinations_requested": 0,
+    "preexisting_321_commercial_drift": 0
+  },
+  "anchors": [
+    {
+      "shopify_variant_id": "60746178593102",
+      "canonical_product_id": "1533",
+      "canonical_variant_id": "4711",
+      "offer_id": "5217"
+    },
+    {
+      "shopify_variant_id": "60943616278862",
+      "canonical_product_id": "1534",
+      "canonical_variant_id": "4712",
+      "offer_id": "5218"
+    }
+  ],
+  "additional_creation_qualification": {
+    "isolated_sha256": "47b2278791eb722bc16647fc7125c2b77666d732d9806c268b3f7272b8b07a9a",
+    "isolated_rows": 10,
+    "matched_function_bodies": 64,
+    "vyomax": {
+      "format": "bar",
+      "unit_g": 100,
+      "pack_count": 12,
+      "source_parent_count": 4
+    },
+    "live_writes": 0
+  },
+  "next_owner_decisions": {
+    "six_dependent_siblings": {
+      "sha256": "2b92b67aca6a9a93c1b22b4bdecda9023dc828b25248cc960585869c9cea83fd",
+      "deltas": {
+        "source_rows": 6,
+        "in_stock": 4,
+        "out_of_stock": 2,
+        "canonical_products": 0,
+        "canonical_variants": 6,
+        "mappings": 6,
+        "offers": 6,
+        "initial_history": 6
+      },
+      "batches": [
+        {
+          "profile": "six-production-bound-nxt-siblings-v2-paid-1",
+          "dry_run_sha256": "e363df0f2a7efcf5d0e5f102c5a81f60f43e54520a4b7a3b34a6fd64b558cebf",
+          "manifest_sha256": "d54324d3bc971138454419266e2570e90a77bac1369ef128a334657e89c8474d"
+        }
+      ]
+    },
+    "corrected_cereal_milk": {
+      "sha256": "779b0909f63835962b6711a9751c33dd714a8061f77a41481a996a4e0725c72c",
+      "deltas": {
+        "source_rows": 1,
+        "in_stock": 0,
+        "out_of_stock": 1,
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 1,
+        "offers": 1,
+        "initial_history": 1
+      },
+      "batches": [
+        {
+          "profile": "per4m-cereal-milk-refreshed-v2-paid-1",
+          "dry_run_sha256": "0a8f6f90a22ae9ecd4d89a483682544d45274e19fe12266094808461c9691851",
+          "manifest_sha256": "6ed4fc57bb470baf68c3f36407c66319b41554c22182ffc404ee6c0c9adada91"
+        }
+      ]
+    },
+    "nxt_professional_and_vyomax_anchors": {
+      "sha256": "bc706f782d3f286c49133dd07f624d61e1a9709476bb5bba46d7df82609a4959",
+      "deltas": {
+        "source_rows": 2,
+        "in_stock": 2,
+        "out_of_stock": 0,
+        "canonical_products": 2,
+        "canonical_variants": 2,
+        "mappings": 2,
+        "offers": 2,
+        "initial_history": 2
+      },
+      "batches": [
+        {
+          "profile": "additional-professional-and-vyomax-v2-anchors-paid-1",
+          "dry_run_sha256": "2f195fa8f7c59df8dde6b55bc067347c6908066be03be3596f9cc51a7345633f",
+          "manifest_sha256": "9d4e0299fc9a1db884648e2f0a36f1ffc9e44200dea4409637eb4f7affd08ff1"
+        }
+      ]
+    },
+    "next_bulk_existing_targets": {
+      "sha256": "333a0e15346398d85136861c85bbe4db7b54f0c40d969d47fd6d0727dda081bc",
+      "deltas": {
+        "source_rows": 51,
+        "in_stock": 40,
+        "out_of_stock": 11,
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 51,
+        "offers": 51,
+        "initial_history": 51
+      },
+      "batches": [
+        {
+          "profile": "next-bulk-existing-targets-v2-paid-1",
+          "dry_run_sha256": "cea4e4c7083720708dedfdfdbce97e491eda84588dffa5aaa5dd9dca043a299d",
+          "manifest_sha256": "b12702b0b37f35e4b2888737c1d1ae9a31ac04c8f4baec5507dec670968cd517"
+        },
+        {
+          "profile": "next-bulk-existing-targets-v2-paid-2",
+          "dry_run_sha256": "dffaa4143da56b57665154ed245b950fb073a4b32f7333eb5a06e16d67ac5ee7",
+          "manifest_sha256": "8c1c3427bdc790bfedb2f073a52710e2d3beb922e645734e0543b3a97bda4976"
+        },
+        {
+          "profile": "next-bulk-existing-targets-v2-paid-3",
+          "dry_run_sha256": "6ff45dabad3e9bdcebcac968eb8ef3b67e816242f8b9884e22cebb61bee83241",
+          "manifest_sha256": "53c4879ecb656978663e40fa2c00e934bcdb6198a1ed8920ac7525a0917d83ae"
+        }
+      ]
+    },
+    "grouped_identity_decisions": {
+      "sha256": "1bb362807ca0259995c93ad5941ecbafacfdaff6ec78a33bde4f9a006952e3ca",
+      "scope": {
+        "exact": {
+          "rows": 51,
+          "in_stock": 40,
+          "out_of_stock": 11
+        },
+        "alias": {
+          "rows": 15,
+          "in_stock": 10,
+          "out_of_stock": 5
+        },
+        "missing_variant": {
+          "rows": 15,
+          "in_stock": 13,
+          "out_of_stock": 2
+        },
+        "missing_family": {
+          "rows": 38,
+          "in_stock": 36,
+          "out_of_stock": 2
+        }
+      }
+    }
+  },
+  "refresh": {
+    "scheduled_activation": false,
+    "registered_parent_profiles": 0,
+    "enabled_observation_producers": 0
+  }
+}

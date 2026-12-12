@@ -1,0 +1,1227 @@
+{
+  "approvals_created": 0,
+  "database_writes": 0,
+  "source_captured_at": "2026-12-10T15:18:18.017Z",
+  "current_metadata_read_at": "2026-12-10T15:29:27.892Z",
+  "newly_publishable": 0,
+  "decisions": [
+    {
+      "sku": "PER312",
+      "product_id": "806",
+      "variant_id": "2812",
+      "source_variant_id": "60943897493838",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER312",
+        "source_variant_id": "60943897493838",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-zma-120-caps?variant=60943897493838",
+        "source_body_sha256": "03f90749c5e8acc6113e01c7a3060338d1c7f6308cbfacfa594797b1a64e1703",
+        "raw_shopify_options": {
+          "Size": "120 Caps"
+        },
+        "source_title": "Per4m ZMA 120 Caps",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-ZMA/",
+            "sha256": "fa01c8d45593ad61036b2a2e304d29fcbe0b8e2581fdc671b4f3c13bc3b4f1bd",
+            "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER312 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Zinc, Ma"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/zinc-magnesium-capsules",
+          "variants": [
+            {
+              "id": "56833799946622",
+              "sku": "PFZMA001",
+              "title": "60 servings"
+            }
+          ],
+          "body_sha256": "442c9bcce9a81eaa34099c1143971e281f32946cee2d7e34826f148b973efb3a"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 120,
+        "unit": "capsule",
+        "servings": 60,
+        "units_per_serving": 2
+      },
+      "canonical_mappings": [
+        {
+          "id": "1267",
+          "retailer_id": "10",
+          "product_id": "806",
+          "product_variant_id": "2812",
+          "external_product_id": "10913242218834",
+          "external_variant_id": "53896170176850",
+          "external_sku": "PFNZMA001",
+          "external_name": "Per4m Zinc & Magnesium 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-zinc-magnesium-120-capsules?variant=53896170176850",
+          "offer_id": "1081",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 120 capsule"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 120 Caps"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-zinc-and-magnesium-120-capsules?variant=2812",
+        "http": 200,
+        "heading": "Per4m Zinc & Magnesium 60 servings",
+        "selected_summary": "60 Servings Lowest delivered price £17.48 £13.49 product + £3.99 delivery Jon&#x27;s Supplements Price checked 9 December 2026 1 i",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER352",
+      "product_id": "805",
+      "variant_id": "2811",
+      "source_variant_id": "60943722611022",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER352",
+        "source_variant_id": "60943722611022",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-vitamin-c-60-caps?variant=60943722611022",
+        "source_body_sha256": "bf440da6b592a97ba5dfc8e9cb1f52e41ca73abdd0497761dd15d54788c2b456",
+        "raw_shopify_options": {
+          "Size": "60 Caps"
+        },
+        "source_title": "Per4m Vitamin C 60 Caps",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Vitamin-C-60-Caps/",
+            "sha256": "9c4928890899f6027e9ab204b8adc16b2438038a47dcbf99c8240de2a72b4db5",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 60 Caps PER352 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes PER4MBET"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/high-strength-vitamin-c-60-caps",
+          "variants": [
+            {
+              "id": "56833770815870",
+              "sku": "PFVITC002",
+              "title": "60 servings"
+            }
+          ],
+          "body_sha256": "d3670d3f47687f0ed2bfb64d75e681e000b72d9f74f0e5ee6387106f2c83a12c"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 60,
+        "unit": "capsule",
+        "servings": 60,
+        "units_per_serving": 1
+      },
+      "canonical_mappings": [
+        {
+          "id": "1266",
+          "retailer_id": "10",
+          "product_id": "805",
+          "product_variant_id": "2811",
+          "external_product_id": "10913496858962",
+          "external_variant_id": "53896547369298",
+          "external_sku": "PFVITC002",
+          "external_name": "Per4m Vitamin C 60 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-vitamin-c-60-capsules?variant=53896547369298",
+          "offer_id": "1080",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 60 capsule"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 60 Caps"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-vitamin-c-60-capsules?variant=2811",
+        "http": 200,
+        "heading": "Per4m Vitamin C 60 servings",
+        "selected_summary": "60 Servings Lowest delivered price £13.48 £9.49 product + £3.99 delivery Jon&#x27;s Supplements Price checked 9 December 2026 1 in",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER169",
+      "product_id": "799",
+      "variant_id": "2883",
+      "source_variant_id": "60943882781006",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER169",
+        "source_variant_id": "60943882781006",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-omega-3-90-softgels?variant=60943882781006",
+        "source_body_sha256": "00ee79e6772439600990514081ea407c091794bcc0e1557f924555f3caed626a",
+        "raw_shopify_options": {
+          "Size": "90 Softgels"
+        },
+        "source_title": "PER4M Advanced Omega-3 90 Softgels",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Omega-3/",
+            "sha256": "92cb3b2a17b0aaa527bc72eaf0dbb24f2677a88699349a54a64f7e444df0375d",
+            "sku_excerpt": "ted Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 90 Softgels PER169 Best Before Date : 31/10/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Advanced"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/advanced-omega-3-softgels",
+          "variants": [
+            {
+              "id": "56834098364798",
+              "sku": "PFOMEGA002",
+              "title": "90 servings"
+            }
+          ],
+          "body_sha256": "e297aa241ec64a43917e3804f28986211887dcb0fb3e7de9484049cd2c6909cc"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 90,
+        "unit": "softgel",
+        "servings": 90,
+        "units_per_serving": 1
+      },
+      "canonical_mappings": [
+        {
+          "id": "1260",
+          "retailer_id": "10",
+          "product_id": "799",
+          "product_variant_id": "2883",
+          "external_product_id": "10913474249042",
+          "external_variant_id": "53896520597842",
+          "external_sku": "PFOMEGA002",
+          "external_name": "Per4m Advanced Omega 3 | 90 Softgels",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-omega-3-90-softgels?variant=53896520597842",
+          "offer_id": "1074",
+          "in_stock": true
+        },
+        {
+          "id": "2812",
+          "retailer_id": "12",
+          "product_id": "799",
+          "product_variant_id": "2883",
+          "external_product_id": "327060632207",
+          "external_variant_id": "v1|327060632207|0",
+          "external_sku": null,
+          "external_name": "Per4m Advanced Omega 3 | 90 Softgels",
+          "external_gtin": "5060660084463",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327060632207",
+          "offer_id": "2626",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 90 softgel"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 90 Softgels"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-omega-3-90-softgels?variant=2883",
+        "http": 200,
+        "heading": "Per4m Advanced Omega 3 | 90 Softgels 90 servings",
+        "selected_summary": "90 Servings Lowest delivered price £16.49 £16.49 product + free delivery eBay UK Price checked 9 December 2026 2 in-stock offer s ",
+        "exact_pack_in_heading_or_selection": true,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER351",
+      "product_id": "801",
+      "variant_id": "2794",
+      "source_variant_id": "60943864201550",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER351",
+        "source_variant_id": "60943864201550",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-liver-support-90-caps?variant=60943864201550",
+        "source_body_sha256": "75d9e4b9937df61202cc6e717cd98e991980278a0b80f6ef14b52b9109574c92",
+        "raw_shopify_options": {
+          "Size": "90 Caps"
+        },
+        "source_title": "Per4m Liver Support 90 Caps",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Liver-Support-90-Caps/",
+            "sha256": "a8024fedf6ac334410c3ddb8a407a902110d6fd0fc89ffb8ba8d038f73f31af3",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 90 Caps PER351 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Support "
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/liver-support-90-caps",
+          "variants": [
+            {
+              "id": "56833770717566",
+              "sku": "PFLIVERS001",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "3ece4b477416f243c98729942ca060d4a18dbac11b5aa40eacca62dea72df86b"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 90,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 3
+      },
+      "canonical_mappings": [
+        {
+          "id": "1262",
+          "retailer_id": "10",
+          "product_id": "801",
+          "product_variant_id": "2794",
+          "external_product_id": "10913543487826",
+          "external_variant_id": "53896878227794",
+          "external_sku": "PFLIVERS001",
+          "external_name": "Per4m High Strength Liver Support | 90 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-high-strength-liver-support-90-capsules?variant=53896878227794",
+          "offer_id": "1076",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 90 capsule"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 90 Caps"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-high-strength-liver-support-90-capsules?variant=2794",
+        "http": 200,
+        "heading": "Per4m High Strength Liver Support | 30 servings",
+        "selected_summary": "30 Servings Lowest delivered price £36.98 £32.99 product + £3.99 delivery Jon&#x27;s Supplements Price checked 9 December 2026 1 i",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER331",
+      "product_id": "798",
+      "variant_id": "2793",
+      "source_variant_id": "60720809869646",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER331",
+        "source_variant_id": "60720809869646",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per331?variant=60720809869646",
+        "source_body_sha256": "067f534dd512b834a7919ea45882854addedfa2bc84b9c105ebb92367eeb2893",
+        "raw_shopify_options": {},
+        "source_title": "Per4m Magnesium 120 Caps",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Magnesium/",
+            "sha256": "74f5467642bdf9da3f86404fb34a1327bc1e54362485aff1a60cf4746747f8ce",
+            "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER331 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes No produ"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/advanced-magnesium-capsules",
+          "variants": [
+            {
+              "id": "56833788084606",
+              "sku": "PFMAGCAP001",
+              "title": "60 servings"
+            }
+          ],
+          "body_sha256": "e1ab891ccdeae1a9bd849fedd53a6f64507af2b564aa24314a6b97d2ae7b044c"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 120,
+        "unit": "capsule",
+        "servings": 60,
+        "units_per_serving": 2
+      },
+      "canonical_mappings": [
+        {
+          "id": "1259",
+          "retailer_id": "10",
+          "product_id": "798",
+          "product_variant_id": "2793",
+          "external_product_id": "10913523073362",
+          "external_variant_id": "53896643969362",
+          "external_sku": "PFMAGCAP00",
+          "external_name": "Per4m Advanced Magnesium Bisglycinate 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-magnesium-bisglycinate-120-capsules?variant=53896643969362",
+          "offer_id": "1073",
+          "in_stock": true
+        },
+        {
+          "id": "3096",
+          "retailer_id": "14",
+          "product_id": "798",
+          "product_variant_id": "2793",
+          "external_product_id": "8034",
+          "external_variant_id": "8034",
+          "external_sku": "PER331",
+          "external_name": "Per4m Advanced Magnesium Bisglycinate 120 Capsules",
+          "external_gtin": null,
+          "external_options": {
+            "Source Pack Size": "120 Capsules",
+            "Canonical Variant": "60 Servings"
+          },
+          "external_url": "https://www.10reps.co.uk/product/per4m-advanced-magnesium-bisglycinate/",
+          "offer_id": "2909",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 120 capsule"
+        },
+        {
+          "method": "V4 independent unit count",
+          "comparison": {
+            "compatible": false,
+            "ambiguous": false,
+            "reasons": [
+              "size conflict"
+            ],
+            "warnings": [],
+            "rowIdentity": {
+              "flavour": null,
+              "size": {
+                "value": "0.0015",
+                "unit": "g",
+                "dimension": "mass"
+              },
+              "packCount": 1,
+              "productFormat": "capsule"
+            },
+            "productIdentity": {
+              "flavour": null,
+              "size": {
+                "value": "60",
+                "unit": "servings",
+                "dimension": "count"
+              },
+              "packCount": 1,
+              "productFormat": "capsule"
+            }
+          },
+          "status": "PROTECTED_READ_ONLY_BLOCK",
+          "reason": "invalid reviewed catalogue plan metadata"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-magnesium-bisglycinate-120-capsules?variant=2793",
+        "http": 200,
+        "heading": "Per4m Advanced Magnesium Bisglycinate 60 servings",
+        "selected_summary": "60 Servings Lowest delivered price £16.98 £12.99 product + £3.99 delivery Jon&#x27;s Supplements Price checked 9 December 2026 1 i",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER394",
+      "product_id": "803",
+      "variant_id": "2809",
+      "source_variant_id": "60943921283406",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER394",
+        "source_variant_id": "60943921283406",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-krill-oil-120-softgels?variant=60943921283406",
+        "source_body_sha256": "e8db05b21a616cdf33379c9f3667648b3eb6a98f48801999733b37d8bba4d3ca",
+        "raw_shopify_options": {
+          "Size": "120 Softgels"
+        },
+        "source_title": "PER4M Krill Oil Omega-3 & Astaxanthin 120 Softgels",
+        "trade": [],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/krill-oil-softgels",
+          "variants": [
+            {
+              "id": "56663730749822",
+              "sku": "PFKRILL001",
+              "title": "Default Title"
+            }
+          ],
+          "body_sha256": "203e8c29c929371697d92c7a9f161186070d6ac3b36094f9cfc412b5117aa747"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 120,
+        "unit": "softgel",
+        "servings": 60,
+        "units_per_serving": 2
+      },
+      "canonical_mappings": [
+        {
+          "id": "1264",
+          "retailer_id": "10",
+          "product_id": "803",
+          "product_variant_id": "2809",
+          "external_product_id": "10692814438738",
+          "external_variant_id": "53092453548370",
+          "external_sku": "PFM49001",
+          "external_name": "Per4m Krill Oil Softgels 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-krill-oil-softgels-120-capsules?variant=53092453548370",
+          "offer_id": "1078",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 120 softgel"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 120 Softgels"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-krill-oil-softgels-120-capsules?variant=2809",
+        "http": 200,
+        "heading": "Per4m Krill Oil Softgels 60 servings",
+        "selected_summary": "60 Servings Lowest delivered price £21.98 £17.99 product + £3.99 delivery Jon&#x27;s Supplements Price checked 9 December 2026 1 i",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": false
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER333",
+      "product_id": "796",
+      "variant_id": "2882",
+      "source_variant_id": "60943854698830",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER333",
+        "source_variant_id": "60943854698830",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-curcumin-60-caps?variant=60943854698830",
+        "source_body_sha256": "580d4c94340a99a6a7c8ea64fc7a68eb43a8f213ff2ce6617f8a339854bed2c6",
+        "raw_shopify_options": {
+          "Size": "60 Caps"
+        },
+        "source_title": "PER4M Curcumin 60 Capsules",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Curcumin/",
+            "sha256": "6a47fabb1a5b71f5543d66d7a8157bc3079b7c03fd717fe6f62e20eb658a3334",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 60 Caps PER333 Best Before Date : 31/07/2027 Sign In To See Prices Product Information Nutritional Information Barcodes No produ"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/advanced-curcumin-capsules",
+          "variants": [
+            {
+              "id": "56833786315134",
+              "sku": "PFCURCAP001",
+              "title": "60 servings"
+            }
+          ],
+          "body_sha256": "f606eddf53e1fbd1f32650279b6020499559b958bc2967fc039fb6428d9b1242"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 60,
+        "unit": "capsule",
+        "servings": 60,
+        "units_per_serving": 1
+      },
+      "canonical_mappings": [
+        {
+          "id": "1257",
+          "retailer_id": "10",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "external_product_id": "10913951220050",
+          "external_variant_id": "53898992058706",
+          "external_sku": "PFCURCAP00",
+          "external_name": "Per4m Advanced Curcumin | 60 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-curcumin-60-capsules?variant=53898992058706",
+          "offer_id": "1071",
+          "in_stock": true
+        },
+        {
+          "id": "2811",
+          "retailer_id": "12",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "external_product_id": "327060659620",
+          "external_variant_id": "v1|327060659620|0",
+          "external_sku": null,
+          "external_name": "Per4m Advanced Curcumin | 60 Capsules",
+          "external_gtin": "5061097260673",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327060659620",
+          "offer_id": "2625",
+          "in_stock": true
+        },
+        {
+          "id": "3097",
+          "retailer_id": "14",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "external_product_id": "10310",
+          "external_variant_id": "10310",
+          "external_sku": "PER333",
+          "external_name": "Per4m Advanced Curcumin 60 Capsules",
+          "external_gtin": null,
+          "external_options": {
+            "Source Pack Size": "60 Capsules",
+            "Canonical Variant": "60 Servings"
+          },
+          "external_url": "https://www.10reps.co.uk/product/per4m-advanced-curcumin-60-capsules/",
+          "offer_id": "2910",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 60 capsule"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 60 Caps"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-curcumin-60-capsules?variant=2882",
+        "http": 200,
+        "heading": "Per4m Advanced Curcumin | 60 servings",
+        "selected_summary": "60 Servings Lowest delivered price £18.99 £18.99 product + free delivery eBay UK Price checked 9 December 2026 2 in-stock offer s ",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER313",
+      "product_id": "786",
+      "variant_id": "2880",
+      "source_variant_id": "60943781364046",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER313",
+        "source_variant_id": "60943781364046",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-multi-vitamins-30-caps?variant=60943781364046",
+        "source_body_sha256": "ef3fc11b1915f1ea3bc559d2f40b19d979f2de5042608083d0f70970c03ff176",
+        "raw_shopify_options": {
+          "Size": "30 Caps"
+        },
+        "source_title": "PER4M Multi-Vitamins 30 Capsules",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Multi-Vitamins/",
+            "sha256": "301417e83f2543e214d891d7057ced136fe2ee9c91970c82dae53fae650a81ed",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 30 Caps PER313 Best Before Date : 31/10/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Multivit"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/multivitamin-capsules",
+          "variants": [
+            {
+              "id": "56833794376062",
+              "sku": "PFMULT010",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "bf72097ae8d2b8ac23c9131e86872df3245bd832741ddc365bb8b1b99a9b16dd"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 30,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 1
+      },
+      "canonical_mappings": [
+        {
+          "id": "1178",
+          "retailer_id": "10",
+          "product_id": "786",
+          "product_variant_id": "2880",
+          "external_product_id": "10913416249682",
+          "external_variant_id": "53896427798866",
+          "external_sku": "PFMMULT010",
+          "external_name": "Per4m Mult Vita+Min 30 Capsules",
+          "external_gtin": "5060660089758",
+          "external_options": null,
+          "external_url": "https://jonssupplements.co.uk/products/per4m-mult-vita-min-multivitamins-30-capsules?variant=53896427798866",
+          "offer_id": "992",
+          "in_stock": true
+        },
+        {
+          "id": "2913",
+          "retailer_id": "12",
+          "product_id": "786",
+          "product_variant_id": "2880",
+          "external_product_id": "327060618170",
+          "external_variant_id": "v1|327060618170|0",
+          "external_sku": null,
+          "external_name": "Per4m Mult Vita+Min 30 Capsules",
+          "external_gtin": "5060660089758",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327060618170?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8jNsmmL4cGyIq4TNJOQYyg--CDmvTCBT8ngSUZOoproOxpwzMt%2B8g%2FU67ivi7lqILWhGDkVOOlN3PxGG3NZtwNp%2BK4dtHYwNGHY%2BVqQ4UqMwqKNtTBWY4L8sHgilbRto3x3vWFZd5fJd2bDYeRt%2BO%2BVbLWPUTvvjA5biC3cbfaF1%2FiDjiRSu7Z4VZ7KihBeHs%3D",
+          "offer_id": "2727",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 30 capsule"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 30 Caps"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-mult-vita-min-30-capsules?variant=2880",
+        "http": 200,
+        "heading": "Per4m Mult Vita+Min 30 servings",
+        "selected_summary": "30 Servings Lowest delivered price £14.49 £14.49 product + free delivery eBay UK Price checked 9 December 2026 2 in-stock offer s ",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER334",
+      "product_id": "802",
+      "variant_id": "2795",
+      "source_variant_id": "60943754264910",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER334",
+        "source_variant_id": "60943754264910",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-joint-120-caps?variant=60943754264910",
+        "source_body_sha256": "ad0aac3d747bf799cff30f5385ae1b8934debf5789e36f09e8ba9c19b1dca96f",
+        "raw_shopify_options": {
+          "Size": "120 Caps"
+        },
+        "source_title": "PER4M Joint 120 Capsules",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Joint/",
+            "sha256": "5274da04739e01cd548d9b2569a1b0ec995cff3a326b2dd47912cefe425d21d8",
+            "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER334 Best Before Date : 31/08/2029 Sign In To See Prices Product Information Nutritional Information Barcodes No produ"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/joint-care-capsules",
+          "variants": [
+            {
+              "id": "56833786741118",
+              "sku": "PFJOINT001",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "000b69ea84ae5e03346b302ee5cdbcdc0df21147ccb72b07477f8cbea4318eae"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 120,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 4
+      },
+      "canonical_mappings": [
+        {
+          "id": "1263",
+          "retailer_id": "10",
+          "product_id": "802",
+          "product_variant_id": "2795",
+          "external_product_id": "10913642774866",
+          "external_variant_id": "53897083978066",
+          "external_sku": "PFJOINT001",
+          "external_name": "Per4m Joint 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-joint-120-capsules?variant=53897083978066",
+          "offer_id": "1077",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 120 capsule"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 120 Caps"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-joint-120-capsules?variant=2795",
+        "http": 200,
+        "heading": "Per4m Joint 30 servings",
+        "selected_summary": "30 Servings Lowest delivered price £25.48 £21.49 product + £3.99 delivery Jon&#x27;s Supplements Price checked 9 December 2026 1 i",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER332",
+      "product_id": "791",
+      "variant_id": "2881",
+      "source_variant_id": "60943629812046",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER332",
+        "source_variant_id": "60943629812046",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-90-caps?variant=60943629812046",
+        "source_body_sha256": "f8337158bf6881b52b2e993d7d3cf9d7583531b87495229bbf4579cc292b378a",
+        "raw_shopify_options": {
+          "Size": "90 Caps"
+        },
+        "source_title": "Per4m Creatine 90 Caps",
+        "trade": [],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/creatine-capsules",
+          "variants": [
+            {
+              "id": "56833786118526",
+              "sku": "PFCREACAP001",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "9916b03e11cda6f0117fe3e95604b4719129f71b1fc214b0e89d07270762b020"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 90,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 3
+      },
+      "canonical_mappings": [
+        {
+          "id": "1252",
+          "retailer_id": "10",
+          "product_id": "791",
+          "product_variant_id": "2881",
+          "external_product_id": "10913998405970",
+          "external_variant_id": "53899052319058",
+          "external_sku": "PFCREACAP0",
+          "external_name": "Per4m Creatine Capsules | 30 Servings",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-creatine-capsules-30-servings?variant=53899052319058",
+          "offer_id": "1066",
+          "in_stock": true
+        },
+        {
+          "id": "2810",
+          "retailer_id": "12",
+          "product_id": "791",
+          "product_variant_id": "2881",
+          "external_product_id": "327069519328",
+          "external_variant_id": "v1|327069519328|0",
+          "external_sku": null,
+          "external_name": "Per4m Creatine Capsules | 30 Servings",
+          "external_gtin": "5061097260697",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327069519328",
+          "offer_id": "2624",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 90 capsule"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 90 Caps"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-creatine-capsules-30-servings?variant=2881",
+        "http": 200,
+        "heading": "Per4m Creatine Capsules | 30 servings",
+        "selected_summary": "30 Servings Verified servings 30 servings Creatine per serving 3 g creatine per serving Lowest delivered price £12.99 £12.99 produ",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": false
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER392",
+      "product_id": "797",
+      "variant_id": "2792",
+      "source_variant_id": "60943615820110",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER392",
+        "source_variant_id": "60943615820110",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-gut-health-30-caps?variant=60943615820110",
+        "source_body_sha256": "cd66cd6ef0ee3d998e99d61c1d1c0e3590233eec3e994a4d1a154850aba25fbd",
+        "raw_shopify_options": {
+          "Size": "30 Caps"
+        },
+        "source_title": "PER4M Gut Health 30 Capsules",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Gut-Health-30-Caps/",
+            "sha256": "6ba6ac16465b5053419dcd2e5774841f84ebadd837b430f881cb3ec5d57e5054",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 30 Caps PER392 Best Before Date : 31/08/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Gut Heal"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/gut-health-capsules",
+          "variants": [
+            {
+              "id": "56833736343934",
+              "sku": "PFGUTH001",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "a74b8779343bebbcd4bc4031320595df8098b8378f29a637477e0ba644091ccc"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 30,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 1
+      },
+      "canonical_mappings": [
+        {
+          "id": "1258",
+          "retailer_id": "10",
+          "product_id": "797",
+          "product_variant_id": "2792",
+          "external_product_id": "10913655718226",
+          "external_variant_id": "53897141911890",
+          "external_sku": "PFGUTH001",
+          "external_name": "Per4m Advanced Gut Health | 30 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-gut-health-30-capsules?variant=53897141911890",
+          "offer_id": "1072",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 30 capsule"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 30 Caps"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-advanced-gut-health-30-capsules?variant=2792",
+        "http": 200,
+        "heading": "Per4m Advanced Gut Health | 30 servings",
+        "selected_summary": "30 Servings Lowest delivered price £20.98 £16.99 product + £3.99 delivery Jon&#x27;s Supplements Price checked 9 December 2026 1 i",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER170",
+      "product_id": "800",
+      "variant_id": "2893",
+      "source_variant_id": "60870227525966",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER170",
+        "source_variant_id": "60870227525966",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-d3-plus-k2-120-tabs?variant=60870227525966",
+        "source_body_sha256": "686eb6529e36edc7cc5bc6e53b66b92e1b4ece40f42af1ac2a357832ef7f7dad",
+        "raw_shopify_options": {
+          "Size": "120 Tabs"
+        },
+        "source_title": "Per4m D3 Plus K2 120 Tabs",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-D3-Plus-K2/",
+            "sha256": "664df17e56cb46e1f95a5abf7eda4cc5da1d8c2ac23950c23c2e6654c11dd4a5",
+            "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Tabs PER170 Best Before Date : 30/04/2029 Sign In To See Prices Product Information Nutritional Information Barcodes D3 Plus "
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/vitamin-d3-plus-k2-tablets",
+          "variants": [
+            {
+              "id": "56834098004350",
+              "sku": "PFD3K2001",
+              "title": "120 servings"
+            }
+          ],
+          "body_sha256": "b621ea7cb2792eb69129d7eebe244a94300f02233f57ac1e79058cd86a0dc594"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 120,
+        "unit": "tablet",
+        "servings": 120,
+        "units_per_serving": 1
+      },
+      "canonical_mappings": [
+        {
+          "id": "1261",
+          "retailer_id": "10",
+          "product_id": "800",
+          "product_variant_id": "2893",
+          "external_product_id": "10913901936978",
+          "external_variant_id": "53898924458322",
+          "external_sku": "PFD3K2001",
+          "external_name": "Per4m D3 & K2 120 Tablets",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-d3-k2-120-tablets?variant=53898924458322",
+          "offer_id": "1075",
+          "in_stock": true
+        },
+        {
+          "id": "2813",
+          "retailer_id": "12",
+          "product_id": "800",
+          "product_variant_id": "2893",
+          "external_product_id": "327062344315",
+          "external_variant_id": "v1|327062344315|0",
+          "external_sku": null,
+          "external_name": "Per4m D3 & K2 120 Tablets",
+          "external_gtin": "5060660084265",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327062344315",
+          "offer_id": "2627",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 source physical count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 120 tablet"
+        },
+        {
+          "method": "V4 independent unit count",
+          "status": "LOCAL_VALIDATION_BLOCK",
+          "reason": "invalid size evidence: 120 Tabs"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-d3-and-k2-120-tablets?variant=2893",
+        "http": 200,
+        "heading": "Per4m D3 & K2 120 servings",
+        "selected_summary": "120 Servings Lowest delivered price £16.98 £12.99 product + £3.99 delivery Jon&#x27;s Supplements Price checked 9 December 2026 1 ",
+        "exact_pack_in_heading_or_selection": false,
+        "public_pack_fact": true
+      },
+      "disposition": "HELD"
+    },
+    {
+      "sku": "PER191",
+      "product_id": "927",
+      "variant_id": "2927",
+      "source_variant_id": "60935490011470",
+      "formulation_or_count_evidence": {
+        "source_sku": "PER191",
+        "source_variant_id": "60935490011470",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-relax-stress-support-375g?variant=60935490011470",
+        "source_body_sha256": "8af35022e79181d66c00e0d9000691777e56bbe36418ae061eae8b4e3b222cf1",
+        "raw_shopify_options": {
+          "Flavour": "Chocolate"
+        },
+        "source_title": "PER4M Relax Stress Support 375g",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Relax-Stress-Support-375g/",
+            "sha256": "38a9af66ff47cfc08c336fa70a5673f680ac36d9edf8683e26bce6a93b5eec9a",
+            "sku_excerpt": "ingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 375g / Chocolate PER191 Best Before Date : 31/05/2028 Sign In To See Prices Product Information Nutritional Information Barcodes PER4M RE"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/relax-hot-chocolate",
+          "variants": [
+            {
+              "id": "56833871053182",
+              "sku": "PFMSTRESS001",
+              "title": "375g"
+            }
+          ],
+          "body_sha256": "204433ef2246aef79e95f20c44314985fd7b9e30b7638a03ee2c685bbddfdd09"
+        }
+      },
+      "physical_pack": {
+        "physical_amount": 375,
+        "unit": "g",
+        "servings": 25,
+        "units_per_serving": 15
+      },
+      "canonical_mappings": [
+        {
+          "id": "1649",
+          "retailer_id": "10",
+          "product_id": "927",
+          "product_variant_id": "2927",
+          "external_product_id": "10571983323474",
+          "external_variant_id": "52637027303762",
+          "external_sku": "PFM20001",
+          "external_name": "PER4M Relax Hot Chocolate 375g",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-relax-hot-chocolate-stress-support-375g?variant=52637027303762",
+          "offer_id": "1463",
+          "in_stock": true
+        },
+        {
+          "id": "2816",
+          "retailer_id": "12",
+          "product_id": "927",
+          "product_variant_id": "2927",
+          "external_product_id": "326818790418",
+          "external_variant_id": "v1|326818790418|0",
+          "external_sku": null,
+          "external_name": "PER4M Relax Hot Chocolate 375g",
+          "external_gtin": "5060660085620",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/326818790418",
+          "offer_id": "2630",
+          "in_stock": true
+        }
+      ],
+      "attempts": [
+        {
+          "method": "V2 Hot Chocolate existing 375 g",
+          "comparison": {
+            "compatible": false,
+            "ambiguous": false,
+            "reasons": [
+              "format conflict"
+            ],
+            "warnings": [],
+            "rowIdentity": {
+              "flavour": "chocolate",
+              "size": {
+                "value": "375",
+                "unit": "g",
+                "dimension": "mass"
+              },
+              "packCount": 1,
+              "productFormat": "liquid"
+            },
+            "productIdentity": {
+              "flavour": "chocolate",
+              "size": {
+                "value": "375",
+                "unit": "g",
+                "dimension": "mass"
+              },
+              "packCount": 1,
+              "productFormat": "powder"
+            }
+          },
+          "status": "PROTECTED_READ_ONLY_PASS",
+          "plan_fingerprint": "afc99701fde3eab2fab13d1630dd3a7e"
+        }
+      ],
+      "public": {
+        "url": "https://www.supplementscout.co.uk/product/per4m-relax-hot-chocolate-375g?variant=2927",
+        "http": 200,
+        "heading": "PER4M Relax Hot Chocolate 375g",
+        "selected_summary": "375g Net weight 375 g Lowest delivered price £28.99 £28.99 product + free delivery eBay UK Price checked 9 December 2026 2 in-stoc",
+        "exact_pack_in_heading_or_selection": true,
+        "public_pack_fact": true
+      },
+      "disposition": "PROTECTED_V2_AND_PUBLIC_PACK_PASS_PENDING_SEPARATE_IDENTITY_AND_PUBLICATION",
+      "normalisation": "Directions describe the prepared liquid. The saleable product is powdered. The exact manufacturer and native source formulation were independently validated before preparing the truthful structured powder evidence."
+    }
+  ],
+  "newly_publishable_pending_owner_approval": 1,
+  "remaining_size_holds": [
+    "PER039",
+    "PER147"
+  ],
+  "reviewed_minimal_extension": {
+    "status": "DESIGN_ONLY_REQUIRES_SEPARATE_MIGRATION_AND_RELEASE_AUTHORITY",
+    "current_contracts": [
+      "Existing V2 pack correction fills only a null format and supports powder and capsule",
+      "Existing verified-data V1 importer has apply disabled",
+      "Existing guarded nutrition candidate system already supports verified weight and servings per variant, and can be reused where exact evidence meets its required review",
+      "Existing V3 projection validates evidence and preserves canonical dimensions. It does not write verified physical counts.",
+      "V4 physical count evidence is distinct from structural weight and volume. Current exact Shopify size options with physical counts fail standard size parsing for the probed rows."
+    ],
+    "proposed": "Extend the existing reviewed variant metadata contract for one exact variant to accept the bounded pair physical unit count and type in its existing variant override, and reuse the existing verified serving fields. Keep exact before state, evidence fingerprint, installed role separation and atomic readback. Teach the existing selected pack presentation to disclose the independently verified count while preserving structural servings and comparison grouping. This needs guarded contract support before runtime changes can solve these rows. No new importer or storage.",
+    "regression_scope": [
+      "One 120 capsule, 60 serving pack keeps both facts",
+      "Exact 60 capsules and 60 servings remains two independent facts",
+      "Softgel and tablet stay distinct",
+      "A conflicting existing retailer pack or unverified source fails closed",
+      "Structural serving identity and flavour survive unchanged",
+      "Native raw Shopify Size survives unchanged",
+      "Other selected variants cannot inherit the count",
+      "Preview verifies displayed exact units and approved prices",
+      "Unauthorized, stale or replayed execution creates zero writes"
+    ],
+    "release_requirements": "Separate exact approval of shared contract change and migration, isolated database rollback and replay checks, eligible existing stage verification, and protected production rollout. No development or production migration performed in this scope."
+  }
+}

@@ -1,0 +1,854 @@
+{
+  "status": "PENDING_OWNER_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_sha256": "d0d810c0a2731d6a435f2cdd299bbced50c48a90cde51cf5855f696b817d9d9d",
+  "source_captured_at": "2026-12-09T19:36:30.917Z",
+  "canonical_readback_at": "2026-12-09T19:46:34.880Z",
+  "families": [
+    {
+      "source_parent": "16080852615502",
+      "raw_source_family": "Neutonic Productivity Drink – 12 × 330ml",
+      "canonical_family": "Neutonic Productivity Drink 12 x 330ml",
+      "canonical_product_id": null,
+      "physical_pack": "12 x 330ml caffeinated ready-to-drink cans",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Neutonic/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60870325240142",
+          "source_sku": "NEU004",
+          "source_flavour": "Citrus",
+          "canonical_flavour": "Citrus",
+          "native_options": {
+            "Flavour": "Citrus"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/neutonic-12x330ml?variant=60870325240142",
+          "source_price": "28.99",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "61961551315278",
+          "source_sku": "NEU002",
+          "source_flavour": "Tropical Ice",
+          "canonical_flavour": "Tropical Ice",
+          "native_options": {
+            "Flavour": "Tropical Ice"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/neutonic-12x330ml?variant=61961551315278",
+          "source_price": "28.99",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "61961551348046",
+          "source_sku": "NEU005",
+          "source_flavour": "Strawberry Lemonade",
+          "canonical_flavour": "Strawberry Lemonade",
+          "native_options": {
+            "Flavour": "Strawberry Lemonade"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/neutonic-12x330ml?variant=61961551348046",
+          "source_price": "28.99",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "61961551380814",
+          "source_sku": "NEU003",
+          "source_flavour": "Blue Raspberry",
+          "canonical_flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/neutonic-12x330ml?variant=61961551380814",
+          "source_price": "28.99",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "61961551413582",
+          "source_sku": "NEU001",
+          "source_flavour": "Orange Sunrise",
+          "canonical_flavour": "Orange Sunrise",
+          "native_options": {
+            "Flavour": "Orange Sunrise"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/neutonic-12x330ml?variant=61961551413582",
+          "source_price": "28.99",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "9be12c8248d31f45ab25c0730e4e8ec8",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "61961551446350",
+          "source_sku": "NEU013",
+          "source_flavour": "White Peach",
+          "canonical_flavour": "White Peach",
+          "native_options": {
+            "Flavour": "White Peach"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/neutonic-12x330ml?variant=61961551446350",
+          "source_price": "28.99",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16059565637966",
+      "raw_source_family": "Grenade Protein Shake 8x330ml",
+      "canonical_family": "Grenade Protein Shake 8 x 330ml",
+      "canonical_product_id": null,
+      "physical_pack": "8 x 330ml bottles; canonical 107 is a single-size listing",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-category/Ready-To-Drinks/Grenade-Protein-Shake-8x330ml-Strawberries-Cream/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60752645128526",
+          "source_sku": "GRE117",
+          "source_flavour": "Strawberries & Cream",
+          "canonical_flavour": "Strawberries & Cream",
+          "native_options": {
+            "Flavour": "Strawberries & Cream"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/grenade-protein-shake-8x330ml?variant=60752645128526",
+          "source_price": "25.60",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60752645161294",
+          "source_sku": "GRE118",
+          "source_flavour": "White Chocolate",
+          "canonical_flavour": "White Chocolate",
+          "native_options": {
+            "Flavour": "White Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/grenade-protein-shake-8x330ml?variant=60752645161294",
+          "source_price": "25.60",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60752645194062",
+          "source_sku": "GRE116",
+          "source_flavour": "Salted Caramel",
+          "canonical_flavour": "Salted Caramel",
+          "native_options": {
+            "Flavour": "Salted Caramel"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/grenade-protein-shake-8x330ml?variant=60752645194062",
+          "source_price": "25.60",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60752645226830",
+          "source_sku": "GRE115",
+          "source_flavour": "Fudge Brownie",
+          "canonical_flavour": "Fudge Brownie",
+          "native_options": {
+            "Flavour": "Fudge Brownie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/grenade-protein-shake-8x330ml?variant=60752645226830",
+          "source_price": "25.60",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60752645259598",
+          "source_sku": "GRE114",
+          "source_flavour": "Cookies & Cream",
+          "canonical_flavour": "Cookies & Cream",
+          "native_options": {
+            "Flavour": "Cookies & Cream"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/grenade-protein-shake-8x330ml?variant=60752645259598",
+          "source_price": "25.60",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "58cf5aebad172084ce44aaa5a96803d5",
+          "protected_readonly_pass": true
+        }
+      ]
+    },
+    {
+      "source_parent": "16093511713102",
+      "raw_source_family": "10X Athletic EAA 450g",
+      "canonical_family": "10X Athletic EAA 450g",
+      "canonical_product_id": null,
+      "physical_pack": "One 450g tub; EAA with electrolytes",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/10X-Athletic/10X-Athletic-EAA-450g/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60943664087374",
+          "source_sku": "10X031",
+          "source_flavour": "Tangerine",
+          "canonical_flavour": "Tangerine",
+          "native_options": {
+            "Flavour": "Tangerine"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-eaa-450g?variant=60943664087374",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 450,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "88ad94809c3327972052c213c2f62220",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943664120142",
+          "source_sku": "10X034",
+          "source_flavour": "Peacherine",
+          "canonical_flavour": "Peacherine",
+          "native_options": {
+            "Flavour": "Peacherine"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-eaa-450g?variant=60943664120142",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 450,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943664152910",
+          "source_sku": "10X030",
+          "source_flavour": "Appletize",
+          "canonical_flavour": "Appletize",
+          "native_options": {
+            "Flavour": "Appletize"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-eaa-450g?variant=60943664152910",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 450,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943664185678",
+          "source_sku": "10X032",
+          "source_flavour": "Watermalone",
+          "canonical_flavour": "Watermalone",
+          "native_options": {
+            "Flavour": "Watermalone"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-eaa-450g?variant=60943664185678",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 450,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943664218446",
+          "source_sku": "10X033",
+          "source_flavour": "Lemonaze",
+          "canonical_flavour": "Lemonaze",
+          "native_options": {
+            "Flavour": "Lemonaze"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/10x-athletic-eaa-450g?variant=60943664218446",
+          "source_price": "33.74",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 450,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16093545791822",
+      "raw_source_family": "DY Nutrition Hit BCAA 10:1:1 400g",
+      "canonical_family": "DY Nutrition HIT BCAA 10:1:1 400g",
+      "canonical_product_id": null,
+      "physical_pack": "Single 400g tub; the 10:1:1 line is distinct from the 4:1:1 450g release",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/DY-Nutrition/DY-Nutrition-Hit-BCAA-10-1-1-400g/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60943779889486",
+          "source_sku": "DYN025",
+          "source_flavour": "Mango",
+          "canonical_flavour": "Mango",
+          "native_options": {
+            "Flavour": "Mango"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-hit-bcaa-10-1-1-400g?variant=60943779889486",
+          "source_price": "26.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 400,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "a5025e58434f90be215dcef300f0215c",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943779922254",
+          "source_sku": "DYN023",
+          "source_flavour": "Strawberry",
+          "canonical_flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-hit-bcaa-10-1-1-400g?variant=60943779922254",
+          "source_price": "26.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 400,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943779955022",
+          "source_sku": "DYN026",
+          "source_flavour": "Peach",
+          "canonical_flavour": "Peach",
+          "native_options": {
+            "Flavour": "Peach"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-hit-bcaa-10-1-1-400g?variant=60943779955022",
+          "source_price": "26.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 400,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943779987790",
+          "source_sku": "DYN024",
+          "source_flavour": "Orange",
+          "canonical_flavour": "Orange",
+          "native_options": {
+            "Flavour": "Orange"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-hit-bcaa-10-1-1-400g?variant=60943779987790",
+          "source_price": "26.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 400,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943780020558",
+          "source_sku": "DYN027",
+          "source_flavour": "Pineapple",
+          "canonical_flavour": "Pineapple",
+          "native_options": {
+            "Flavour": "Pineapple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/dy-nutrition-hit-bcaa-10-1-1-400g?variant=60943780020558",
+          "source_price": "26.16",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 400,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16093498114382",
+      "raw_source_family": "NXT Nutrition TNT Nuclear Shots 12x60ml",
+      "canonical_family": "NXT Nutrition TNT Nuclear Shots 12 x 60ml",
+      "canonical_product_id": null,
+      "physical_pack": "12 x 60ml caffeinated shots; powder ranges distinct",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-brand/NXT-Nutrition/NXT-Nutrition-TNT-Nuclear-Shots-12x60ml/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60943622996302",
+          "source_sku": "NXT016",
+          "source_flavour": "Kiwi Lime",
+          "canonical_flavour": "Kiwi Lime",
+          "native_options": {
+            "Flavour": "Kiwi Lime"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-tnt-nuclear-shots-12x60ml?variant=60943622996302",
+          "source_price": "22.55",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943623029070",
+          "source_sku": "NXT015",
+          "source_flavour": "Ice Burst",
+          "canonical_flavour": "Ice Burst",
+          "native_options": {
+            "Flavour": "Ice Burst"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-tnt-nuclear-shots-12x60ml?variant=60943623029070",
+          "source_price": "22.55",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "HELD",
+          "reason": "Existing mapping, approved reservation or explicit identity hold"
+        },
+        {
+          "source_variant_id": "60943623061838",
+          "source_sku": "NXT014",
+          "source_flavour": "Blue Raspberry",
+          "canonical_flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-tnt-nuclear-shots-12x60ml?variant=60943623061838",
+          "source_price": "22.55",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "d6df902362b8cdb740ea27a42e50be9d",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "60943623094606",
+          "source_sku": "NXT020",
+          "source_flavour": "Strawberry",
+          "canonical_flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-tnt-nuclear-shots-12x60ml?variant=60943623094606",
+          "source_price": "22.55",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943623127374",
+          "source_sku": "NXT019",
+          "source_flavour": "Pineapple",
+          "canonical_flavour": "Pineapple",
+          "native_options": {
+            "Flavour": "Pineapple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-tnt-nuclear-shots-12x60ml?variant=60943623127374",
+          "source_price": "22.55",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "60943623160142",
+          "source_sku": "NXT018",
+          "source_flavour": "Orange",
+          "canonical_flavour": "Orange",
+          "native_options": {
+            "Flavour": "Orange"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-tnt-nuclear-shots-12x60ml?variant=60943623160142",
+          "source_price": "22.55",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16174433108302",
+      "raw_source_family": "Per4m Creatine Sherbet Sticks – 20 Sticks",
+      "canonical_family": "PER4M Creatine Sherbet Sticks 20 x 6.1g",
+      "canonical_product_id": null,
+      "physical_pack": "20 sachets of 6.1g, containing 5g creatine each; distinct from the tubs",
+      "proof": [
+        "https://www.tropicanawholesale.com/monthly-offers/Per4m-Creatine-Sherbet-Sticks-20x6-1g-Peach-Sweets/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "61291222958414",
+          "source_sku": "PER476",
+          "source_flavour": "Peach Sweets",
+          "canonical_flavour": "Peach Sweets",
+          "native_options": {
+            "Flavour": "Peach Sweets"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-sticks-20x6-1g?variant=61291222958414",
+          "source_price": "21.14",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 6.1,
+            "unit": "g",
+            "format": "powder",
+            "pack": 20
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "61291222991182",
+          "source_sku": "PER474",
+          "source_flavour": "Cherry Fizz",
+          "canonical_flavour": "Cherry Fizz",
+          "native_options": {
+            "Flavour": "Cherry Fizz"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-sticks-20x6-1g?variant=61291222991182",
+          "source_price": "21.14",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 6.1,
+            "unit": "g",
+            "format": "powder",
+            "pack": 20
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "61291223023950",
+          "source_sku": "PER473",
+          "source_flavour": "Original",
+          "canonical_flavour": "Original",
+          "native_options": {
+            "Flavour": "Original"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-sticks-20x6-1g?variant=61291223023950",
+          "source_price": "21.14",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 6.1,
+            "unit": "g",
+            "format": "powder",
+            "pack": 20
+          },
+          "decision": "NEW_PACK_ANCHOR",
+          "plan_fingerprint": "45a4a08067d85f2ed832a41a2ffa23db",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "61291223056718",
+          "source_sku": "PER477",
+          "source_flavour": "Rainbow Candy",
+          "canonical_flavour": "Rainbow Candy",
+          "native_options": {
+            "Flavour": "Rainbow Candy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-sticks-20x6-1g?variant=61291223056718",
+          "source_price": "21.14",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 6.1,
+            "unit": "g",
+            "format": "powder",
+            "pack": 20
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        },
+        {
+          "source_variant_id": "61310225678670",
+          "source_sku": "PER475",
+          "source_flavour": "Fizzy Bubblegum Bottles",
+          "canonical_flavour": "Fizzy Bubblegum Bottles",
+          "native_options": {
+            "Flavour": "Fizzy Bubblegum Bottles"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-sherbet-sticks-20x6-1g?variant=61310225678670",
+          "source_price": "21.14",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 6.1,
+            "unit": "g",
+            "format": "powder",
+            "pack": 20
+          },
+          "decision": "EVIDENCE_BACKED_REQUIRES_LIVE_ANCHOR"
+        }
+      ]
+    },
+    {
+      "source_parent": "16093521215822",
+      "raw_source_family": "GHOST Clear Whey Isolate – 640–710g (Flavour & Size Options)",
+      "canonical_family": "Ghost Clear Whey 640g",
+      "canonical_product_id": "1228",
+      "physical_pack": "640g flavours only. Preserve all native option text.",
+      "proof": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Powders/Ghost-Clear-Whey-640g/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60943686566222",
+          "source_sku": "GH0087",
+          "source_flavour": "Orange Cream – 640g",
+          "canonical_flavour": "Orange Cream",
+          "native_options": {
+            "Flavour & Size": "Orange Cream – 640g"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ghost-clear-whey-640g?variant=60943686566222",
+          "source_price": "48.59",
+          "in_stock": true,
+          "canonical_variant_id": "3691",
+          "physical_dimensions": {
+            "size": 640,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "c76dba53b29083c679d281cffc93d1ae",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "61749838971214",
+          "source_sku": "GH0086",
+          "source_flavour": "Blue Raspberry – 640g",
+          "canonical_flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour & Size": "Blue Raspberry – 640g"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ghost-clear-whey-640g?variant=61749838971214",
+          "source_price": "48.59",
+          "in_stock": true,
+          "canonical_variant_id": "3650",
+          "physical_dimensions": {
+            "size": 640,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "EXACT_EXISTING",
+          "plan_fingerprint": "bced4a0b78df7b933b97a020ffc93c33",
+          "protected_readonly_pass": true
+        },
+        {
+          "source_variant_id": "61749848080718",
+          "source_sku": "GH0088",
+          "source_flavour": "Strawberry Watermelon – 700g",
+          "canonical_flavour": "Strawberry Watermelon – 700g",
+          "native_options": {
+            "Flavour & Size": "Strawberry Watermelon – 700g"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ghost-clear-whey-640g?variant=61749848080718",
+          "source_price": "48.59",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 640,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "HELD",
+          "reason": "Physical pack outside exact 640g review"
+        },
+        {
+          "source_variant_id": "61749859582286",
+          "source_sku": "GH0123",
+          "source_flavour": "Blue Raspberry – 710g",
+          "canonical_flavour": "Blue Raspberry – 710g",
+          "native_options": {
+            "Flavour & Size": "Blue Raspberry – 710g"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ghost-clear-whey-640g?variant=61749859582286",
+          "source_price": "50.34",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 640,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "HELD",
+          "reason": "Physical pack outside exact 640g review"
+        },
+        {
+          "source_variant_id": "61749859615054",
+          "source_sku": "GH0124",
+          "source_flavour": "Rainbow Candy Sour Strips – 710g",
+          "canonical_flavour": "Rainbow Candy Sour Strips – 710g",
+          "native_options": {
+            "Flavour & Size": "Rainbow Candy Sour Strips – 710g"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ghost-clear-whey-640g?variant=61749859615054",
+          "source_price": "50.34",
+          "in_stock": true,
+          "canonical_variant_id": null,
+          "physical_dimensions": {
+            "size": 640,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "decision": "HELD",
+          "reason": "Physical pack outside exact 640g review"
+        }
+      ]
+    }
+  ]
+}

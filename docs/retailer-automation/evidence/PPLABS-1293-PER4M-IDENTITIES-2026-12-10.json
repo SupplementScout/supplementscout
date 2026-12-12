@@ -1,0 +1,1901 @@
+{
+  "status": "PENDING_OWNER_IDENTITY_AND_EXACT_PUBLICATION",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_captured_at": "2026-12-10T13:57:54.353Z",
+  "source_sha256": "cdd9d629def1ae4bb0941f464f58e0ba7780fece2bba2fcf19eb7b0dfe4a4543",
+  "canonical_readback_at": "2026-12-10T14:05:52.812Z",
+  "rows": [
+    {
+      "source_parent_id": "16093586915662",
+      "source_variant_id": "60943897493838",
+      "source_name": "Per4m ZMA 120 Caps",
+      "source_sku": "PER312",
+      "shopify_variant_title": "120 Caps",
+      "native_options": {
+        "Size": "120 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-zma-120-caps?variant=60943897493838",
+      "in_stock": true,
+      "commercial_price": 18.32,
+      "source_formulation_sha256": "03f90749c5e8acc6113e01c7a3060338d1c7f6308cbfacfa594797b1a64e1703",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-ZMA/",
+          "sha256": "fa01c8d45593ad61036b2a2e304d29fcbe0b8e2581fdc671b4f3c13bc3b4f1bd",
+          "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER312 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Zinc, Ma"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 120 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "806",
+      "canonical_variant_id": "2812"
+    },
+    {
+      "source_parent_id": "16093574725966",
+      "source_variant_id": "60943860531534",
+      "source_name": "Per4m KSM-66 Ashwagandha 60 Caps",
+      "source_sku": "PER168",
+      "shopify_variant_title": "60 Caps",
+      "native_options": {
+        "Size": "60 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-ksm-66-ashwaghanda-60-caps?variant=60943860531534",
+      "in_stock": true,
+      "commercial_price": 21.14,
+      "source_formulation_sha256": "0fda6c4f65abe2f972daa9121552a39228e87f7d079cd697012b02a51dda3b60",
+      "supplier": [],
+      "status": "NEW_PACK_ANCHOR",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "manufacturer_reference": "https://per4mbetter.com/products/ksm-66-ashwagandha-capsules",
+      "physical_dimensions": {
+        "name": "PER4M KSM-66 Ashwagandha 60 Capsules",
+        "size": 60,
+        "unit": "capsules",
+        "format": "capsule",
+        "pack": 1
+      },
+      "plan_fingerprint": "81a186060e8b663bb721762417333392",
+      "candidate_kind": "NEW_PACK_ANCHOR",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16093537403214",
+      "source_variant_id": "60943722611022",
+      "source_name": "Per4m Vitamin C 60 Caps",
+      "source_sku": "PER352",
+      "shopify_variant_title": "60 Caps",
+      "native_options": {
+        "Size": "60 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-vitamin-c-60-caps?variant=60943722611022",
+      "in_stock": true,
+      "commercial_price": 14.09,
+      "source_formulation_sha256": "bf440da6b592a97ba5dfc8e9cb1f52e41ca73abdd0497761dd15d54788c2b456",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Vitamin-C-60-Caps/",
+          "sha256": "9c4928890899f6027e9ab204b8adc16b2438038a47dcbf99c8240de2a72b4db5",
+          "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 60 Caps PER352 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes PER4MBET"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 60 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "805",
+      "canonical_variant_id": "2811"
+    },
+    {
+      "source_parent_id": "16093475864910",
+      "source_variant_id": "60943560737102",
+      "source_name": "Per4m Glutamine 400g",
+      "source_sku": "PER285",
+      "shopify_variant_title": "Unflavoured",
+      "native_options": {
+        "Flavour": "Unflavoured"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-glutamine-400g?variant=60943560737102",
+      "in_stock": true,
+      "commercial_price": 21.14,
+      "source_formulation_sha256": "63a63c539fcd9cde2e6f2d1a820f339cea27a85b73b02c702900999e064c1890",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Glutamine-400g/",
+          "sha256": "3bb8ff961357559aab0a2b4198e018a88217d3c02c5f013672a1038090094ada",
+          "sku_excerpt": "gdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 400g / Unflavoured PER285 Best Before Date : 31/08/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Per4m Gl"
+        }
+      ],
+      "status": "NEW_PACK_ANCHOR",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "manufacturer_reference": "https://per4mbetter.com/products/per4m-glutamine",
+      "physical_dimensions": {
+        "name": "PER4M Glutamine 400g",
+        "size": 400,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "plan_fingerprint": "6cd01d6f20c4d57a04993b46a5fa6e3c",
+      "candidate_kind": "NEW_PACK_ANCHOR",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16093583016270",
+      "source_variant_id": "60943882781006",
+      "source_name": "PER4M Advanced Omega-3 90 Softgels",
+      "source_sku": "PER169",
+      "shopify_variant_title": "90 Softgels",
+      "native_options": {
+        "Size": "90 Softgels"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-omega-3-90-softgels?variant=60943882781006",
+      "in_stock": true,
+      "commercial_price": 21.14,
+      "source_formulation_sha256": "00ee79e6772439600990514081ea407c091794bcc0e1557f924555f3caed626a",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Omega-3/",
+          "sha256": "92cb3b2a17b0aaa527bc72eaf0dbb24f2677a88699349a54a64f7e444df0375d",
+          "sku_excerpt": "ted Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 90 Softgels PER169 Best Before Date : 31/10/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Advanced"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 90 softgels. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "799",
+      "canonical_variant_id": "2883"
+    },
+    {
+      "source_parent_id": "16093575676238",
+      "source_variant_id": "60943864201550",
+      "source_name": "Per4m Liver Support 90 Caps",
+      "source_sku": "PER351",
+      "shopify_variant_title": "90 Caps",
+      "native_options": {
+        "Size": "90 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-liver-support-90-caps?variant=60943864201550",
+      "in_stock": true,
+      "commercial_price": 33.74,
+      "source_formulation_sha256": "75d9e4b9937df61202cc6e717cd98e991980278a0b80f6ef14b52b9109574c92",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Liver-Support-90-Caps/",
+          "sha256": "a8024fedf6ac334410c3ddb8a407a902110d6fd0fc89ffb8ba8d038f73f31af3",
+          "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 90 Caps PER351 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Support "
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 90 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "801",
+      "canonical_variant_id": "2794"
+    },
+    {
+      "source_parent_id": "16093541695822",
+      "source_variant_id": "60943752954190",
+      "source_name": "PER4M Sleep 120 Capsules",
+      "source_sku": "PER311",
+      "shopify_variant_title": "120 Caps",
+      "native_options": {
+        "Size": "120 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-sleep-120-caps?variant=60943752954190",
+      "in_stock": true,
+      "commercial_price": 26.99,
+      "source_formulation_sha256": "6dc01a618fa62016d915c817e5f30ddde49c7b6ba4863133a8a986ccbf9cad61",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Sleep/",
+          "sha256": "ae75153943e0601dc8b8300763d38c78716d47022366f563b26a13b0a1c4184c",
+          "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER311 Best Before Date : 31/08/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Sleep su"
+        }
+      ],
+      "status": "NEW_PACK_ANCHOR",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "manufacturer_reference": "https://per4mbetter.com/products/sleep-capsules",
+      "physical_dimensions": {
+        "name": "PER4M Sleep 120 Capsules",
+        "size": 120,
+        "unit": "capsules",
+        "format": "capsule",
+        "pack": 1
+      },
+      "plan_fingerprint": "4e7325d43bbd1bdbe4a4baaf16fe9721",
+      "candidate_kind": "NEW_PACK_ANCHOR",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16054811656526",
+      "source_variant_id": "60720809869646",
+      "source_name": "Per4m Magnesium 120 Caps",
+      "source_sku": "PER331",
+      "shopify_variant_title": "Default Title",
+      "native_options": {},
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per331?variant=60720809869646",
+      "in_stock": true,
+      "commercial_price": 17.61,
+      "source_formulation_sha256": "067f534dd512b834a7919ea45882854addedfa2bc84b9c105ebb92367eeb2893",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Magnesium/",
+          "sha256": "74f5467642bdf9da3f86404fb34a1327bc1e54362485aff1a60cf4746747f8ce",
+          "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER331 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes No produ"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 120 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "798",
+      "canonical_variant_id": "2793"
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60870315442510",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER174",
+      "shopify_variant_title": "Red Velvet Cake",
+      "native_options": {
+        "Flavour": "Red Velvet Cake"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315442510",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "o See Prices 2kg / Cookies N Creme PER242 Sign In To See Prices 2kg / Jammy Biscuit PER172 Sign In To See Prices 2kg / Red Velvet Cake PER174 Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To See Prices 2kg / Sticky Toffee PER402 Sign In To See"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60870315475278",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER176",
+      "shopify_variant_title": "Blueberry Muffin",
+      "native_options": {
+        "Flavour": "Blueberry Muffin"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315475278",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": " Tap to expand 2kg / Apple Strudel PER241 Sign In To See Prices 2kg / Banana Cream PER175 Sign In To See Prices 2kg / Blueberry Muffin PER176 Sign In To See Prices 2kg / Caramel Biscuit PER178 Sign In To See Prices 2kg / Carrot Cake PER179 Sign In To See "
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60870315508046",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER403",
+      "shopify_variant_title": "Vanilla Creme",
+      "native_options": {
+        "Flavour": "Vanilla Creme"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315508046",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To See Prices 2kg / Sticky Toffee PER402 Sign In To See Prices 2kg / Vanilla PER403 Sign In To See Prices 2kg / White Chocolate Hazelnut PER171 Sign In To See Prices Product Information Nutritional"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "manufacturer_reference": "https://per4mbetter.com/products/cream-of-rice-vanilla-creme",
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60870315540814",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER404",
+      "shopify_variant_title": "Salted Caramel",
+      "native_options": {
+        "Flavour": "Salted Caramel"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315540814",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "To See Prices 2kg / Jammy Biscuit PER172 Sign In To See Prices 2kg / Red Velvet Cake PER174 Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To See Prices 2kg / Sticky Toffee PER402 Sign In To See Prices 2kg / Vanilla PER403 Sign In To See Prices"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60870315573582",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER242",
+      "shopify_variant_title": "Cookies N Creme",
+      "native_options": {
+        "Flavour": "Cookies N Creme"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315573582",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "ces 2kg / Chocolate Peanut Butter PER173 Sign In To See Prices 2kg / Cinnamon Donut PER181 Sign In To See Prices 2kg / Cookies N Creme PER242 Sign In To See Prices 2kg / Jammy Biscuit PER172 Sign In To See Prices 2kg / Red Velvet Cake PER174 Sign In To Se"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60870315606350",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER402",
+      "shopify_variant_title": "Sticky Toffee Pudding",
+      "native_options": {
+        "Flavour": "Sticky Toffee Pudding"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315606350",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "To See Prices 2kg / Red Velvet Cake PER174 Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To See Prices 2kg / Sticky Toffee PER402 Sign In To See Prices 2kg / Vanilla PER403 Sign In To See Prices 2kg / White Chocolate Hazelnut PER171 Sign In To"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "manufacturer_reference": "https://per4mbetter.com/products/cream-of-rice-sticky-toffee-pudding",
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60870315639118",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER241",
+      "shopify_variant_title": "Apple Strudel",
+      "native_options": {
+        "Flavour": "Apple Strudel"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315639118",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "ice 2kg Country of origin: European Union + More Details Hover to zoom Tap to expand Click to expand Tap to expand 2kg / Apple Strudel PER241 Sign In To See Prices 2kg / Banana Cream PER175 Sign In To See Prices 2kg / Blueberry Muffin PER176 Sign In To Se"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60870315671886",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER178",
+      "shopify_variant_title": "Caramel Biscuit",
+      "native_options": {
+        "Flavour": "Caramel Biscuit"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315671886",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "o See Prices 2kg / Banana Cream PER175 Sign In To See Prices 2kg / Blueberry Muffin PER176 Sign In To See Prices 2kg / Caramel Biscuit PER178 Sign In To See Prices 2kg / Carrot Cake PER179 Sign In To See Prices 2kg / Cherry Bakewell PER182 Best Before Dat"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60870315704654",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER182",
+      "shopify_variant_title": "Cherry Bakewell",
+      "native_options": {
+        "Flavour": "Cherry Bakewell"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60870315704654",
+      "in_stock": true,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": " To See Prices 2kg / Caramel Biscuit PER178 Sign In To See Prices 2kg / Carrot Cake PER179 Sign In To See Prices 2kg / Cherry Bakewell PER182 Best Before Date : 30/09/2028 Sign In To See Prices 2kg / Chocolate Brownie Batter PER177 Sign In To See Prices 2"
+        }
+      ],
+      "status": "NEW_PACK_ANCHOR",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "plan_fingerprint": "b0ba63c428573c6f226938d38914e96b",
+      "candidate_kind": "NEW_PACK_ANCHOR",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60931510567246",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER179",
+      "shopify_variant_title": "Carrot Cake",
+      "native_options": {
+        "Flavour": "Carrot Cake"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510567246",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "To See Prices 2kg / Blueberry Muffin PER176 Sign In To See Prices 2kg / Caramel Biscuit PER178 Sign In To See Prices 2kg / Carrot Cake PER179 Sign In To See Prices 2kg / Cherry Bakewell PER182 Best Before Date : 30/09/2028 Sign In To See Prices 2kg / Choc"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60931510600014",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER177",
+      "shopify_variant_title": "Chocolate Brownie Batter",
+      "native_options": {
+        "Flavour": "Chocolate Brownie Batter"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510600014",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": " Sign In To See Prices 2kg / Cherry Bakewell PER182 Best Before Date : 30/09/2028 Sign In To See Prices 2kg / Chocolate Brownie Batter PER177 Sign In To See Prices 2kg / Chocolate Orange PER180 Sign In To See Prices 2kg / Chocolate Peanut Butter PER173 Si"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60931510632782",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER173",
+      "shopify_variant_title": "Chocolate Peanut Butter",
+      "native_options": {
+        "Flavour": "Chocolate Peanut Butter"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510632782",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "hocolate Brownie Batter PER177 Sign In To See Prices 2kg / Chocolate Orange PER180 Sign In To See Prices 2kg / Chocolate Peanut Butter PER173 Sign In To See Prices 2kg / Cinnamon Donut PER181 Sign In To See Prices 2kg / Cookies N Creme PER242 Sign In To S"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60931510665550",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER180",
+      "shopify_variant_title": "Chocolate Orange",
+      "native_options": {
+        "Flavour": "Chocolate Orange"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510665550",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "Best Before Date : 30/09/2028 Sign In To See Prices 2kg / Chocolate Brownie Batter PER177 Sign In To See Prices 2kg / Chocolate Orange PER180 Sign In To See Prices 2kg / Chocolate Peanut Butter PER173 Sign In To See Prices 2kg / Cinnamon Donut PER181 Sign"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60931510698318",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER172",
+      "shopify_variant_title": "Jammy Biscuit",
+      "native_options": {
+        "Flavour": "Jammy Biscuit"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510698318",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "To See Prices 2kg / Cinnamon Donut PER181 Sign In To See Prices 2kg / Cookies N Creme PER242 Sign In To See Prices 2kg / Jammy Biscuit PER172 Sign In To See Prices 2kg / Red Velvet Cake PER174 Sign In To See Prices 2kg / Salted Caramel PER404 Sign In To S"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60931510731086",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER181",
+      "shopify_variant_title": "Cinnamon Donut",
+      "native_options": {
+        "Flavour": "Cinnamon Donut"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510731086",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": "es 2kg / Chocolate Orange PER180 Sign In To See Prices 2kg / Chocolate Peanut Butter PER173 Sign In To See Prices 2kg / Cinnamon Donut PER181 Sign In To See Prices 2kg / Cookies N Creme PER242 Sign In To See Prices 2kg / Jammy Biscuit PER172 Sign In To Se"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60931510763854",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER171",
+      "shopify_variant_title": "White Chocolate Hazelnut",
+      "native_options": {
+        "Flavour": "White Chocolate Hazelnut"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510763854",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": " See Prices 2kg / Sticky Toffee PER402 Sign In To See Prices 2kg / Vanilla PER403 Sign In To See Prices 2kg / White Chocolate Hazelnut PER171 Sign In To See Prices Product Information Nutritional Information Barcodes Introducing Per4ms new and improved Cr"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16080849174862",
+      "source_variant_id": "60931510796622",
+      "source_name": "Per4m Cream of Rice 2kg",
+      "source_sku": "PER175",
+      "shopify_variant_title": "Banana Creme",
+      "native_options": {
+        "Flavour": "Banana Creme"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-cream-of-rice-2kg?variant=60931510796622",
+      "in_stock": false,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "2ccce9e97c40fa49b4e940dd41c225945e3044a8e34906064d5e3645c6ec2e26",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Cream-of-Rice-2kg/",
+          "sha256": "0185d1ed7c4c481ff4267b5a2ac7144535b40cc61c1600e0c7d131159690b74b",
+          "sku_excerpt": " Details Hover to zoom Tap to expand Click to expand Tap to expand 2kg / Apple Strudel PER241 Sign In To See Prices 2kg / Banana Cream PER175 Sign In To See Prices 2kg / Blueberry Muffin PER176 Sign In To See Prices 2kg / Caramel Biscuit PER178 Sign In To"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 2kg flavour and trade SKU verified. Bind to the live Cherry Bakewell anchor after explicit approval and production readback.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "manufacturer_reference": "https://per4mbetter.com/products/banana-creme-cream-of-rice",
+      "anchor_sku": "PER182",
+      "physical_dimensions": {
+        "name": "Per4m Cream of Rice 2kg",
+        "size": 2000,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16093595402574",
+      "source_variant_id": "60943921283406",
+      "source_name": "PER4M Krill Oil Omega-3 & Astaxanthin 120 Softgels",
+      "source_sku": "PER394",
+      "shopify_variant_title": "120 Softgels",
+      "native_options": {
+        "Size": "120 Softgels"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-krill-oil-120-softgels?variant=60943921283406",
+      "in_stock": true,
+      "commercial_price": 22.94,
+      "source_formulation_sha256": "e8db05b21a616cdf33379c9f3667648b3eb6a98f48801999733b37d8bba4d3ca",
+      "supplier": [],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 120 softgels. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "803",
+      "canonical_variant_id": "2809"
+    },
+    {
+      "source_parent_id": "16091838251342",
+      "source_variant_id": "60935490011470",
+      "source_name": "PER4M Relax Stress Support 375g",
+      "source_sku": "PER191",
+      "shopify_variant_title": "Chocolate",
+      "native_options": {
+        "Flavour": "Chocolate"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-relax-stress-support-375g?variant=60935490011470",
+      "in_stock": true,
+      "commercial_price": 29.69,
+      "source_formulation_sha256": "8af35022e79181d66c00e0d9000691777e56bbe36418ae061eae8b4e3b222cf1",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Relax-Stress-Support-375g/",
+          "sha256": "38a9af66ff47cfc08c336fa70a5673f680ac36d9edf8683e26bce6a93b5eec9a",
+          "sku_excerpt": "ingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 375g / Chocolate PER191 Best Before Date : 31/05/2028 Sign In To See Prices Product Information Nutritional Information Barcodes PER4M RE"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "Exact Chocolate hot drink powder 375g. Existing 2927 is a 375g choice with null format and flavour. Review exact metadata instead of creating a second powder variant.",
+      "canonical_product_id": "927",
+      "canonical_variant_id": "2927"
+    },
+    {
+      "source_parent_id": "16080855204174",
+      "source_variant_id": "60870331007310",
+      "source_name": "Per4m Hydrate Advanced Electrolyte Shot 12x100ml",
+      "source_sku": "PER274",
+      "shopify_variant_title": "Strawberry Blackcurrant",
+      "native_options": {
+        "Flavour": "Strawberry Blackcurrant"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-hydrate-advanced-electrolyte-shot-12x100ml?variant=60870331007310",
+      "in_stock": true,
+      "commercial_price": 21.14,
+      "source_formulation_sha256": "78d0159155edf57d917db4b7215a5ca69c0e73bda4ea42c25b5fe4d8e4155022",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Hydrate-Advanced-Electrolyte-Shot-12x100ml/",
+          "sha256": "9d3022c8dfa842f0fa797e6087ebba7f644e253c55a11a155451a3377eb2bd94",
+          "sku_excerpt": "o See Prices 12x100ml / Raspberry Cherry PER275 Best Before Date : 31/07/2027 Sign In To See Prices 12x100ml / Strawberry Blackcurrant PER274 Best Before Date : 31/07/2027 Sign In To See Prices Product Information Nutritional Information Barcodes A conven"
+        }
+      ],
+      "status": "NEW_PACK_ANCHOR",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "physical_dimensions": {
+        "name": "PER4M Hydrate Advanced Electrolyte Shot 12 x 100ml",
+        "size": 100,
+        "unit": "ml",
+        "format": "liquid",
+        "pack": 12
+      },
+      "plan_fingerprint": "a91ffc2a4142fd4bfb95709f7f9ab9fb",
+      "candidate_kind": "NEW_PACK_ANCHOR",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16061301719374",
+      "source_variant_id": "60761308430670",
+      "source_name": "Per4m Plant Protein 2kg",
+      "source_sku": "PER090",
+      "shopify_variant_title": "Chocotella/Choconut",
+      "native_options": {
+        "Flavour": "Chocotella/Choconut"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-plant-protein-2kg?variant=60761308430670",
+      "in_stock": true,
+      "commercial_price": 42.68,
+      "source_formulation_sha256": "fabcf01a542f868e1128b1588b6bd0dd5f0bd6f26da626a30895513c44017097",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Plant-Protein-2kg/",
+          "sha256": "25370504d182743f2fb19a824ba4c2cd3e24ea22cee67ccf7f2e29a3c7398ab7",
+          "sku_excerpt": "2028 Sign In To See Prices 2kg / Chocolate Orange PER091 Best Before Date : 31/10/2028 Sign In To See Prices 2kg / Chocotella/Choconut PER090 Best Before Date : 31/10/2028 Sign In To See Prices 2kg / Double Chocolate PER088 Best Before Date : 31/10/2028 S"
+        }
+      ],
+      "status": "FLAVOUR_IDENTITY_CONFLICT",
+      "reason": "Exact 2kg SKU uses Chocotella/Choconut. Canonical 1481 and 4413 are separate active candidates; exact barcode or pack mapping is needed.",
+      "canonical_product_id": "897",
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16093606281550",
+      "source_variant_id": "60943947137358",
+      "source_name": "PER4M Liquid Chalk 250ml",
+      "source_sku": "PER148",
+      "shopify_variant_title": "250ml",
+      "native_options": {
+        "Size": "250ml"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-liquid-chalk-250ml?variant=60943947137358",
+      "in_stock": true,
+      "commercial_price": 14.09,
+      "source_formulation_sha256": "22b50b1e709288ee33202a4000e0f95b5b448123508b098ac86159eca8a9da2e",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Liquid-Chalk-250ml/",
+          "sha256": "a23f6bf8a675120b3b36b09fa90c47f9bd2040e0171cdcbd2fff68536ef64f3b",
+          "sku_excerpt": "n: United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 250ml PER148 Sign In To See Prices Product Information Nutritional Information Barcodes Liquid Chalk - Advanced Grip Soultion "
+        }
+      ],
+      "status": "ACCESSORY_PRIORITY_HOLD",
+      "reason": "Liquid chalk is a grip accessory.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16093593731406",
+      "source_variant_id": "60943918137678",
+      "source_name": "Per4m Creatine 150g",
+      "source_sku": "PER147",
+      "shopify_variant_title": "Unflavoured",
+      "native_options": {
+        "Flavour": "Unflavoured"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-150g?variant=60943918137678",
+      "in_stock": true,
+      "commercial_price": 14.09,
+      "source_formulation_sha256": "539446902a2a3dd385912782365f0750edb93336ea85e156676e23ff11f8ac66",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Creatine-150g/",
+          "sha256": "1c462ddb2ab57d1e11b1707219c4874d0eaa6c468882b2321436039fad4e8373",
+          "sku_excerpt": "gdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 150g / Unflavoured PER147 Best Before Date : 30/09/2028 Sign In To See Prices Product Information Nutritional Information Barcodes Creatine"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The 150g powder and 50 servings are verified. Canonical 2989 displays the correct net weight but neither it nor its peer explicitly binds Unflavoured. Require reviewed flavour evidence and binding.",
+      "canonical_product_id": "680",
+      "canonical_variant_id": "2989"
+    },
+    {
+      "source_parent_id": "16093571154254",
+      "source_variant_id": "60943854698830",
+      "source_name": "PER4M Curcumin 60 Capsules",
+      "source_sku": "PER333",
+      "shopify_variant_title": "60 Caps",
+      "native_options": {
+        "Size": "60 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-curcumin-60-caps?variant=60943854698830",
+      "in_stock": true,
+      "commercial_price": 22.94,
+      "source_formulation_sha256": "580d4c94340a99a6a7c8ea64fc7a68eb43a8f213ff2ce6617f8a339854bed2c6",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Curcumin/",
+          "sha256": "6a47fabb1a5b71f5543d66d7a8157bc3079b7c03fd717fe6f62e20eb658a3334",
+          "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 60 Caps PER333 Best Before Date : 31/07/2027 Sign In To See Prices Product Information Nutritional Information Barcodes No produ"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 60 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "796",
+      "canonical_variant_id": "2882"
+    },
+    {
+      "source_parent_id": "16093546479950",
+      "source_variant_id": "60943781364046",
+      "source_name": "PER4M Multi-Vitamins 30 Capsules",
+      "source_sku": "PER313",
+      "shopify_variant_title": "30 Caps",
+      "native_options": {
+        "Size": "30 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-multi-vitamins-30-caps?variant=60943781364046",
+      "in_stock": true,
+      "commercial_price": 18.32,
+      "source_formulation_sha256": "ef3fc11b1915f1ea3bc559d2f40b19d979f2de5042608083d0f70970c03ff176",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Multi-Vitamins/",
+          "sha256": "301417e83f2543e214d891d7057ced136fe2ee9c91970c82dae53fae650a81ed",
+          "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 30 Caps PER313 Best Before Date : 31/10/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Multivit"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 30 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "786",
+      "canonical_variant_id": "2880"
+    },
+    {
+      "source_parent_id": "16093541990734",
+      "source_variant_id": "60943754264910",
+      "source_name": "PER4M Joint 120 Capsules",
+      "source_sku": "PER334",
+      "shopify_variant_title": "120 Caps",
+      "native_options": {
+        "Size": "120 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-joint-120-caps?variant=60943754264910",
+      "in_stock": true,
+      "commercial_price": 24.29,
+      "source_formulation_sha256": "ad0aac3d747bf799cff30f5385ae1b8934debf5789e36f09e8ba9c19b1dca96f",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Joint/",
+          "sha256": "5274da04739e01cd548d9b2569a1b0ec995cff3a326b2dd47912cefe425d21d8",
+          "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER334 Best Before Date : 31/08/2029 Sign In To See Prices Product Information Nutritional Information Barcodes No produ"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 120 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "802",
+      "canonical_variant_id": "2795"
+    },
+    {
+      "source_parent_id": "16093507518798",
+      "source_variant_id": "60943640920398",
+      "source_name": "PER4M Hydrate Advanced Electrolyte Shot 12 x 100ml",
+      "source_sku": "PER273",
+      "shopify_variant_title": "Pink Lemonade",
+      "native_options": {
+        "Flavour": "Pink Lemonade"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-hydrate-advanced-electrolyte-shot-12x100ml-1?variant=60943640920398",
+      "in_stock": true,
+      "commercial_price": 21.14,
+      "source_formulation_sha256": "ac9f9df45f73bb84706b7274aeb5414c2eaee9ae76f89d3194b6aa01d25f9c12",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Hydrate-Advanced-Electrolyte-Shot-12x100ml/",
+          "sha256": "9d3022c8dfa842f0fa797e6087ebba7f644e253c55a11a155451a3377eb2bd94",
+          "sku_excerpt": "f Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 12x100ml / Pink Lemonade PER273 Best Before Date : 31/07/2027 Sign In To See Prices 12x100ml / Raspberry Cherry PER275 Best Before Date : 31/07/2"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 12-bottle electrolyte case verified. Bind to the future Strawberry Blackcurrant anchor.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER274",
+      "physical_dimensions": {
+        "name": "PER4M Hydrate Advanced Electrolyte Shot 12 x 100ml",
+        "size": 100,
+        "unit": "ml",
+        "format": "liquid",
+        "pack": 12
+      }
+    },
+    {
+      "source_parent_id": "16093507518798",
+      "source_variant_id": "60973525762382",
+      "source_name": "PER4M Hydrate Advanced Electrolyte Shot 12 x 100ml",
+      "source_sku": "PER275",
+      "shopify_variant_title": "Raspberry Cherry",
+      "native_options": {
+        "Flavour": "Raspberry Cherry"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-hydrate-advanced-electrolyte-shot-12x100ml-1?variant=60973525762382",
+      "in_stock": true,
+      "commercial_price": 21.14,
+      "source_formulation_sha256": "ac9f9df45f73bb84706b7274aeb5414c2eaee9ae76f89d3194b6aa01d25f9c12",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Hydrate-Advanced-Electrolyte-Shot-12x100ml/",
+          "sha256": "9d3022c8dfa842f0fa797e6087ebba7f644e253c55a11a155451a3377eb2bd94",
+          "sku_excerpt": "o expand Tap to expand 12x100ml / Pink Lemonade PER273 Best Before Date : 31/07/2027 Sign In To See Prices 12x100ml / Raspberry Cherry PER275 Best Before Date : 31/07/2027 Sign In To See Prices 12x100ml / Strawberry Blackcurrant PER274 Best Before Date : "
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Exact 12-bottle electrolyte case verified. Bind to the future Strawberry Blackcurrant anchor.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "anchor_sku": "PER274",
+      "physical_dimensions": {
+        "name": "PER4M Hydrate Advanced Electrolyte Shot 12 x 100ml",
+        "size": 100,
+        "unit": "ml",
+        "format": "liquid",
+        "pack": 12
+      }
+    },
+    {
+      "source_parent_id": "16093501849934",
+      "source_variant_id": "60943629812046",
+      "source_name": "Per4m Creatine 90 Caps",
+      "source_sku": "PER332",
+      "shopify_variant_title": "90 Caps",
+      "native_options": {
+        "Size": "90 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-90-caps?variant=60943629812046",
+      "in_stock": true,
+      "commercial_price": 16.2,
+      "source_formulation_sha256": "f8337158bf6881b52b2e993d7d3cf9d7583531b87495229bbf4579cc292b378a",
+      "supplier": [],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 90 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "791",
+      "canonical_variant_id": "2881"
+    },
+    {
+      "source_parent_id": "16093501522254",
+      "source_variant_id": "60943629353294",
+      "source_name": "PER4M Multi-Blend Collagen 301g / 360g",
+      "source_sku": "PER428",
+      "shopify_variant_title": "Strawberry Blackcurrant",
+      "native_options": {
+        "Flavour": "Strawberry Blackcurrant"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-301g?variant=60943629353294",
+      "in_stock": true,
+      "commercial_price": 28.34,
+      "source_formulation_sha256": "52e18c9051918e33f65c5b727b44abdf826a5e56b8978dd56be95ffb560f0be1",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Collagen-301g/",
+          "sha256": "a924cc59de39e3977a8eebbcba6d50a0e19202c2ee367c82e4dfec7b5bf390bd",
+          "sku_excerpt": "est Before Date : 30/06/2029 Sign In To See Prices 301g / Raspberry Cherry PER429 Sign In To See Prices 301g / Strawberry Blackcurrant PER428 Best Before Date : 31/07/2029 Sign In To See Prices 301g / Unflavoured PER427 Sign In To See Prices Product Infor"
+        }
+      ],
+      "status": "PHYSICAL_PACK_CONFLICT",
+      "reason": "PPLabs and manufacturer show Strawberry Blackcurrant 360g, but the distributor binds the exact merchant SKU to 301g. Need current SKU-linked pack photo or GTIN. Preserve the 301g canonical variants.",
+      "canonical_product_id": "1291",
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16093501522254",
+      "source_variant_id": "60943629386062",
+      "source_name": "PER4M Multi-Blend Collagen 301g / 360g",
+      "source_sku": "PER430",
+      "shopify_variant_title": "Apple & Mango",
+      "native_options": {
+        "Flavour": "Apple & Mango"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-301g?variant=60943629386062",
+      "in_stock": true,
+      "commercial_price": 28.34,
+      "source_formulation_sha256": "52e18c9051918e33f65c5b727b44abdf826a5e56b8978dd56be95ffb560f0be1",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Collagen-301g/",
+          "sha256": "a924cc59de39e3977a8eebbcba6d50a0e19202c2ee367c82e4dfec7b5bf390bd",
+          "sku_excerpt": "om of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 301g / Apple & Mango PER430 Best Before Date : 30/06/2029 Sign In To See Prices 301g / Raspberry Cherry PER429 Sign In To See Prices 301g / S"
+        }
+      ],
+      "status": "PHYSICAL_PACK_CONFLICT",
+      "reason": "PPLabs and manufacturer show Apple & Mango 360g, but the distributor binds the exact merchant SKU to 301g. Need current SKU-linked pack photo or GTIN. Preserve the 301g canonical variants.",
+      "canonical_product_id": "1291",
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16093501522254",
+      "source_variant_id": "60973538804046",
+      "source_name": "PER4M Multi-Blend Collagen 301g / 360g",
+      "source_sku": "PER427",
+      "shopify_variant_title": "Unflavoured",
+      "native_options": {
+        "Flavour": "Unflavoured"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-301g?variant=60973538804046",
+      "in_stock": false,
+      "commercial_price": 28.34,
+      "source_formulation_sha256": "52e18c9051918e33f65c5b727b44abdf826a5e56b8978dd56be95ffb560f0be1",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Collagen-301g/",
+          "sha256": "a924cc59de39e3977a8eebbcba6d50a0e19202c2ee367c82e4dfec7b5bf390bd",
+          "sku_excerpt": "429 Sign In To See Prices 301g / Strawberry Blackcurrant PER428 Best Before Date : 31/07/2029 Sign In To See Prices 301g / Unflavoured PER427 Sign In To See Prices Product Information Nutritional Information Barcodes Finally - a super-mixable collagen pow"
+        }
+      ],
+      "status": "EXACT_EXISTING",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": "1291",
+      "canonical_variant_id": "3905",
+      "physical_dimensions": {
+        "name": "Per4m Multi-Blend Collagen 301g",
+        "size": 301,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "plan_fingerprint": "7dc800c23c457e46cf6ae5e253133470",
+      "candidate_kind": "EXACT_EXISTING",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16093501522254",
+      "source_variant_id": "60973538836814",
+      "source_name": "PER4M Multi-Blend Collagen 301g / 360g",
+      "source_sku": "PER429",
+      "shopify_variant_title": "Raspberry Cherry",
+      "native_options": {
+        "Flavour": "Raspberry Cherry"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-301g?variant=60973538836814",
+      "in_stock": false,
+      "commercial_price": 28.34,
+      "source_formulation_sha256": "52e18c9051918e33f65c5b727b44abdf826a5e56b8978dd56be95ffb560f0be1",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Collagen-301g/",
+          "sha256": "a924cc59de39e3977a8eebbcba6d50a0e19202c2ee367c82e4dfec7b5bf390bd",
+          "sku_excerpt": " Click to expand Tap to expand 301g / Apple & Mango PER430 Best Before Date : 30/06/2029 Sign In To See Prices 301g / Raspberry Cherry PER429 Sign In To See Prices 301g / Strawberry Blackcurrant PER428 Best Before Date : 31/07/2029 Sign In To See Prices 3"
+        }
+      ],
+      "status": "PHYSICAL_PACK_CONFLICT",
+      "reason": "PPLabs and manufacturer show Raspberry Cherry 360g, but the distributor binds the exact merchant SKU to 301g. Need current SKU-linked pack photo or GTIN. Preserve the 301g canonical variants.",
+      "canonical_product_id": "1291",
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16093494182222",
+      "source_variant_id": "60943615820110",
+      "source_name": "PER4M Gut Health 30 Capsules",
+      "source_sku": "PER392",
+      "shopify_variant_title": "30 Caps",
+      "native_options": {
+        "Size": "30 Caps"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-gut-health-30-caps?variant=60943615820110",
+      "in_stock": true,
+      "commercial_price": 21.14,
+      "source_formulation_sha256": "cd66cd6ef0ee3d998e99d61c1d1c0e3590233eec3e994a4d1a154850aba25fbd",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Gut-Health-30-Caps/",
+          "sha256": "6ba6ac16465b5053419dcd2e5774841f84ebadd837b430f881cb3ec5d57e5054",
+          "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 30 Caps PER392 Best Before Date : 31/08/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Gut Heal"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 30 capsules. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "797",
+      "canonical_variant_id": "2792"
+    },
+    {
+      "source_parent_id": "16093493952846",
+      "source_variant_id": "60943615492430",
+      "source_name": "PER4M Multi-Blend Collagen 60g",
+      "source_sku": "PER431",
+      "shopify_variant_title": "Strawberry Blackcurrant",
+      "native_options": {
+        "Flavour": "Strawberry Blackcurrant"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-60g?variant=60943615492430",
+      "in_stock": true,
+      "commercial_price": 11.97,
+      "source_formulation_sha256": "e7c397ff8507ac5606133d90ae4802bed413bfc46c43c6f03d449dc13674c9a5",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Collagen-60g/",
+          "sha256": "ac825deca7e5f6b279ed1cd389688e76879c8664c771f0d0b70d9604a3fd8860",
+          "sku_excerpt": " Sign In To See Prices 60g / Raspberry Cherry PER432 Best Before Date : 31/07/2029 Sign In To See Prices 60g / Strawberry Blackcurrant PER431 Best Before Date : 31/07/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Finally "
+        }
+      ],
+      "status": "NEW_PACK_ANCHOR",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "manufacturer_reference": "https://per4mbetter.com/products/multi-blend-collagen-mini",
+      "physical_dimensions": {
+        "name": "PER4M Multi-Blend Collagen MINI 60g",
+        "size": 60,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "plan_fingerprint": "b7f278261176bfa246cc4ab80eb97a08",
+      "candidate_kind": "NEW_PACK_ANCHOR",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16093493952846",
+      "source_variant_id": "60975836037454",
+      "source_name": "PER4M Multi-Blend Collagen 60g",
+      "source_sku": "PER433",
+      "shopify_variant_title": "Apple & Mango",
+      "native_options": {
+        "Flavour": "Apple & Mango"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-collagen-60g?variant=60975836037454",
+      "in_stock": true,
+      "commercial_price": 12.23,
+      "source_formulation_sha256": "e7c397ff8507ac5606133d90ae4802bed413bfc46c43c6f03d449dc13674c9a5",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Collagen-60g/",
+          "sha256": "ac825deca7e5f6b279ed1cd389688e76879c8664c771f0d0b70d9604a3fd8860",
+          "sku_excerpt": "dom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 60g / Apple & Mango PER433 Best Before Date : 31/07/2029 Sign In To See Prices 60g / Raspberry Cherry PER432 Best Before Date : 31/07/2029 S"
+        }
+      ],
+      "status": "SOURCE_VERIFIED_DEPENDS_ON_ANCHOR",
+      "reason": "Manufacturer and exact supplier corroborate Apple & Mango MINI 60g. Bind to the future MINI anchor.",
+      "canonical_product_id": null,
+      "canonical_variant_id": null,
+      "manufacturer_reference": "https://per4mbetter.com/products/multi-blend-collagen-mini",
+      "anchor_sku": "PER431",
+      "physical_dimensions": {
+        "name": "PER4M Multi-Blend Collagen MINI 60g",
+        "size": 60,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      }
+    },
+    {
+      "source_parent_id": "16093481107790",
+      "source_variant_id": "60943581544782",
+      "source_name": "Per4m Energy Pre Workout 390g",
+      "source_sku": "PER272",
+      "shopify_variant_title": "Gummy Worms",
+      "native_options": {
+        "Flavour": "Gummy Worms"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-390g?variant=60943581544782",
+      "in_stock": false,
+      "commercial_price": 22.94,
+      "source_formulation_sha256": "d09bc4e3484405e2e7f82dc6c8444d327080b206cb451cda4d700c6da573d88b",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Energy-Pre-Workout-390g/",
+          "sha256": "19d733a5599aaf4cc8ee729c4d4c848de71a155172fd11bdda8ad41698a9637c",
+          "sku_excerpt": "263 Best Before Date : 31/12/2028 Sign In To See Prices 390g / Fizzy Bubblegum Bottles PER267 Sign In To See Prices 390g / Gummy Worms PER272 Sign In To See Prices 390g / Lemon Sherbet Fizz PER268 Sign In To See Prices 390g / Peach Sweets PER264 Sign In T"
+        }
+      ],
+      "status": "EXACT_EXISTING",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": "882",
+      "canonical_variant_id": "1398",
+      "physical_dimensions": {
+        "name": "PER4M Energy Pre Workout 390g",
+        "size": 390,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "plan_fingerprint": "7fec5bd0637891b6cf37b7f9800debb1",
+      "candidate_kind": "EXACT_EXISTING",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16093481107790",
+      "source_variant_id": "60943581741390",
+      "source_name": "Per4m Energy Pre Workout 390g",
+      "source_sku": "PER264",
+      "shopify_variant_title": "Peach Sweets",
+      "native_options": {
+        "Flavour": "Peach Sweets"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-390g?variant=60943581741390",
+      "in_stock": false,
+      "commercial_price": 22.94,
+      "source_formulation_sha256": "d09bc4e3484405e2e7f82dc6c8444d327080b206cb451cda4d700c6da573d88b",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Energy-Pre-Workout-390g/",
+          "sha256": "19d733a5599aaf4cc8ee729c4d4c848de71a155172fd11bdda8ad41698a9637c",
+          "sku_excerpt": " See Prices 390g / Gummy Worms PER272 Sign In To See Prices 390g / Lemon Sherbet Fizz PER268 Sign In To See Prices 390g / Peach Sweets PER264 Sign In To See Prices 390g / Pineapple Rings PER271 Sign In To See Prices 390g / Raspberry Cherry PER265 Sign In "
+        }
+      ],
+      "status": "V4_EXACT_IDENTITY_PENDING",
+      "reason": "Exact trade SKU and weight support a spelling-only alias. Owner identity approval is required.",
+      "canonical_product_id": "882",
+      "canonical_variant_id": "1400",
+      "canonical_flavour": "Pech Sweets"
+    },
+    {
+      "source_parent_id": "16093476553038",
+      "source_variant_id": "60943562342734",
+      "source_name": "Per4m Amino Burn 240g",
+      "source_sku": "PER038",
+      "shopify_variant_title": "Strawberry Lime Twist",
+      "native_options": {
+        "Flavour": "Strawberry Lime Twist"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-amino-burn-240g?variant=60943562342734",
+      "in_stock": true,
+      "commercial_price": 22.56,
+      "source_formulation_sha256": "197516bdac8f8a7fedb395d77a1659b4acaa07abc2385c4dcdc2493c984858fe",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Amino-Burn-240g/",
+          "sha256": "991d565974843b84d88dc8ab1a8f863bb861568b217d10b8d0c231ba3de19dcc",
+          "sku_excerpt": "R040 Best Before Date : 31/07/2028 Sign In To See Prices 240g / Mango Orange PER039 Sign In To See Prices 240g / Strawberry Lime Twist PER038 Best Before Date : 31/07/2028 Sign In To See Prices Product Information Nutritional Information Barcodes Amino Bu"
+        }
+      ],
+      "status": "FLAVOUR_REVIEW",
+      "reason": "Exact 240g SKU verified. The existing target label omits Twist. Confirm exact same recipe before owner alias approval.",
+      "canonical_product_id": "782",
+      "canonical_variant_id": "1253",
+      "canonical_flavour": "Strawberry Lime"
+    },
+    {
+      "source_parent_id": "16093476553038",
+      "source_variant_id": "60943562375502",
+      "source_name": "Per4m Amino Burn 240g",
+      "source_sku": "PER039",
+      "shopify_variant_title": "Mango Orange",
+      "native_options": {
+        "Flavour": "Mango Orange"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-amino-burn-240g?variant=60943562375502",
+      "in_stock": false,
+      "commercial_price": 22.56,
+      "source_formulation_sha256": "197516bdac8f8a7fedb395d77a1659b4acaa07abc2385c4dcdc2493c984858fe",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Amino-Burn-240g/",
+          "sha256": "991d565974843b84d88dc8ab1a8f863bb861568b217d10b8d0c231ba3de19dcc",
+          "sku_excerpt": "lick to expand Tap to expand 240g / Lemon Lime Popsicle PER040 Best Before Date : 31/07/2028 Sign In To See Prices 240g / Mango Orange PER039 Sign In To See Prices 240g / Strawberry Lime Twist PER038 Best Before Date : 31/07/2028 Sign In To See Prices Pro"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "Exact 240g Mango Orange trade SKU. Candidate 987 stores 30 servings. The existing variant needs exact package-to-serving reconciliation before any change.",
+      "canonical_product_id": "782",
+      "canonical_variant_id": "987"
+    },
+    {
+      "source_parent_id": "16093490512206",
+      "source_variant_id": "60975603024206",
+      "source_name": "PER4M PRE 570g",
+      "source_sku": "PER188",
+      "shopify_variant_title": "Gummy Worms",
+      "native_options": {
+        "Flavour": "Gummy Worms"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-pre-570g?variant=60975603024206",
+      "in_stock": false,
+      "commercial_price": 32.39,
+      "source_formulation_sha256": "06a6b840a90c0de1a1bb2365a8f48e5a4ab0eca02820e9f82001f75f032d6081",
+      "supplier": [],
+      "status": "EXACT_EXISTING",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": "789",
+      "canonical_variant_id": "3592",
+      "physical_dimensions": {
+        "name": "Per4m Pre-Workout Stim 570g",
+        "size": 570,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "plan_fingerprint": "978a2bf7f075bc9498f008e2b91c8391",
+      "candidate_kind": "EXACT_EXISTING",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16080853303630",
+      "source_variant_id": "60870327075150",
+      "source_name": "Per4m Plant Protein 900–908g",
+      "source_sku": "PER019",
+      "shopify_variant_title": "Vanilla",
+      "native_options": {
+        "Flavour": "Vanilla"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-plant-protein-900g?variant=60870327075150",
+      "in_stock": false,
+      "commercial_price": 24.29,
+      "source_formulation_sha256": "b92a3891819cd99352d05645deb51f4a54455ec5c17a33e4793f23694e3bff52",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Plant-Protein-900g/",
+          "sha256": "c660bb77f94cfad867d50c33da5bcbad87c35cec6821a944e3867794969bb04f",
+          "sku_excerpt": "Pudding PER414 Best Before Date : 31/10/2028 Sign In To See Prices 900g / Strawberry Cr me PER117 Sign In To See Prices 900g / Vanilla PER019 Sign In To See Prices Product Information Nutritional Information Barcodes PER4M Plant PROTEIN100% Plant Sources "
+        }
+      ],
+      "status": "FLAVOUR_REVIEW",
+      "reason": "Exact 900g SKU verified. Verify that the 900g Vanilla and Vanilla Creme labels are the same recipe before any owner alias approval.",
+      "canonical_product_id": "1010",
+      "canonical_variant_id": "2084",
+      "canonical_flavour": "Vanilla Creme"
+    },
+    {
+      "source_parent_id": "16080853303630",
+      "source_variant_id": "60870327107918",
+      "source_name": "Per4m Plant Protein 900–908g",
+      "source_sku": "PER117",
+      "shopify_variant_title": "Strawberry Creme",
+      "native_options": {
+        "Flavour": "Strawberry Creme"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-plant-protein-900g?variant=60870327107918",
+      "in_stock": false,
+      "commercial_price": 24.29,
+      "source_formulation_sha256": "b92a3891819cd99352d05645deb51f4a54455ec5c17a33e4793f23694e3bff52",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Plant-Protein-900g/",
+          "sha256": "c660bb77f94cfad867d50c33da5bcbad87c35cec6821a944e3867794969bb04f",
+          "sku_excerpt": " Sign In To See Prices 900g / Sticky Toffee Pudding PER414 Best Before Date : 31/10/2028 Sign In To See Prices 900g / Strawberry Cr me PER117 Sign In To See Prices 900g / Vanilla PER019 Sign In To See Prices Product Information Nutritional Information Bar"
+        }
+      ],
+      "status": "EXACT_EXISTING",
+      "reason": "Exact native product, physical pack and flavour corroborated. Protected validation required.",
+      "canonical_product_id": "1010",
+      "canonical_variant_id": "2090",
+      "physical_dimensions": {
+        "name": "PER4M Plant Advanced Vegan Protein 900g",
+        "size": 900,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "plan_fingerprint": "9bba20fc7033d6bdba6c21e8b116e8a0",
+      "candidate_kind": "EXACT_EXISTING",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16080853303630",
+      "source_variant_id": "61488386474318",
+      "source_name": "Per4m Plant Protein 900–908g",
+      "source_sku": "PER033",
+      "shopify_variant_title": "Chocolate Orange",
+      "native_options": {
+        "Flavour": "Chocolate Orange"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-plant-protein-900g?variant=61488386474318",
+      "in_stock": true,
+      "commercial_price": 25.37,
+      "source_formulation_sha256": "b92a3891819cd99352d05645deb51f4a54455ec5c17a33e4793f23694e3bff52",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Plant-Protein-900g/",
+          "sha256": "c660bb77f94cfad867d50c33da5bcbad87c35cec6821a944e3867794969bb04f",
+          "sku_excerpt": "s Hover to zoom Tap to expand Click to expand Tap to expand 900g / Chocolate Mint PER034 Sign In To See Prices 900g / Chocolate Orange PER033 Best Before Date : 31/10/2028 Sign In To See Prices 900g / Chocotella PER032 Best Before Date : 31/10/2028 Sign I"
+        }
+      ],
+      "status": "PHYSICAL_PACK_CONFLICT",
+      "reason": "PPLabs explicitly assigns this SKU 908g. Trade SKU is 900g. Obtain current PER033 pack-label photograph and barcode.",
+      "canonical_product_id": "31",
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16080836591950",
+      "source_variant_id": "60870227525966",
+      "source_name": "Per4m D3 Plus K2 120 Tabs",
+      "source_sku": "PER170",
+      "shopify_variant_title": "120 Tabs",
+      "native_options": {
+        "Size": "120 Tabs"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-d3-plus-k2-120-tabs?variant=60870227525966",
+      "in_stock": true,
+      "commercial_price": 18.32,
+      "source_formulation_sha256": "686eb6529e36edc7cc5bc6e53b66b92e1b4ece40f42af1ac2a357832ef7f7dad",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-D3-Plus-K2/",
+          "sha256": "664df17e56cb46e1f95a5abf7eda4cc5da1d8c2ac23950c23c2e6654c11dd4a5",
+          "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Tabs PER170 Best Before Date : 30/04/2029 Sign In To See Prices Product Information Nutritional Information Barcodes D3 Plus "
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "The exact source pack is 120 tablets. The existing variant stores serving-count or incomplete format evidence. Review package count, exact formulation and current public presentation on this identity before any mapping or metadata change.",
+      "canonical_product_id": "800",
+      "canonical_variant_id": "2893"
+    },
+    {
+      "source_parent_id": "16080856908110",
+      "source_variant_id": "60870333595982",
+      "source_name": "Per4m Protein Pancakes 1.2kg",
+      "source_sku": "PER261",
+      "shopify_variant_title": "Chocolate Chip",
+      "native_options": {
+        "Flavour": "Chocolate Chip"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333595982",
+      "in_stock": false,
+      "commercial_price": 26.21,
+      "source_formulation_sha256": "9f29e30ca9fd416a9f2b3d9984395b8ab8e2200cd1ca24748de0ac218f7ea54f",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+          "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+          "sku_excerpt": "PER260 Best Before Date : 31/07/2028 Sign In To See Prices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / Chocolate Chip PER261 Sign In To See Prices 1200g / Cookies N Cream PER262 Best Before Date : 31/10/2028 Sign In To See Prices Product "
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants.",
+      "canonical_product_id": "844",
+      "canonical_variant_id": "1226"
+    },
+    {
+      "source_parent_id": "16080856908110",
+      "source_variant_id": "60870333628750",
+      "source_name": "Per4m Protein Pancakes 1.2kg",
+      "source_sku": "PER300",
+      "shopify_variant_title": "Caramel Biscuit",
+      "native_options": {
+        "Flavour": "Caramel Biscuit"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333628750",
+      "in_stock": false,
+      "commercial_price": 26.21,
+      "source_formulation_sha256": "9f29e30ca9fd416a9f2b3d9984395b8ab8e2200cd1ca24748de0ac218f7ea54f",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+          "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+          "sku_excerpt": "ck to expand Tap to expand 1200g / Blueberry Muffin PER260 Best Before Date : 31/07/2028 Sign In To See Prices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / Chocolate Chip PER261 Sign In To See Prices 1200g / Cookies N Cream PER262 Best Bef"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants.",
+      "canonical_product_id": "844",
+      "canonical_variant_id": "1225"
+    },
+    {
+      "source_parent_id": "16080856908110",
+      "source_variant_id": "60870333661518",
+      "source_name": "Per4m Protein Pancakes 1.2kg",
+      "source_sku": "PER262",
+      "shopify_variant_title": "Cookies N Cream",
+      "native_options": {
+        "Flavour": "Cookies N Cream"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333661518",
+      "in_stock": true,
+      "commercial_price": 26.21,
+      "source_formulation_sha256": "9f29e30ca9fd416a9f2b3d9984395b8ab8e2200cd1ca24748de0ac218f7ea54f",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+          "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+          "sku_excerpt": "rices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / Chocolate Chip PER261 Sign In To See Prices 1200g / Cookies N Cream PER262 Best Before Date : 31/10/2028 Sign In To See Prices Product Information Nutritional Information Barcodes Breakfas"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants.",
+      "canonical_product_id": "844",
+      "canonical_variant_id": "1227"
+    },
+    {
+      "source_parent_id": "16080856908110",
+      "source_variant_id": "60943700066638",
+      "source_name": "Per4m Protein Pancakes 1.2kg",
+      "source_sku": "PER260",
+      "shopify_variant_title": "Blueberry Muffin",
+      "native_options": {
+        "Flavour": "Blueberry Muffin"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60943700066638",
+      "in_stock": true,
+      "commercial_price": 25.64,
+      "source_formulation_sha256": "9f29e30ca9fd416a9f2b3d9984395b8ab8e2200cd1ca24748de0ac218f7ea54f",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Protein-Pancakes-1200g/",
+          "sha256": "273ec8749eb529b45f790d778bcabf4aa1b35fb908b28ec9a4d42951c0fd4552",
+          "sku_excerpt": "0g Country of origin: European Union + More Details Hover to zoom Tap to expand Click to expand Tap to expand 1200g / Blueberry Muffin PER260 Best Before Date : 31/07/2028 Sign In To See Prices 1200g / Caramel Biscuit PER300 Sign In To See Prices 1200g / "
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "Trade and manufacturer corroborate 16 servings and 1.2kg. The selected existing public variant exposes only 16 servings with no 1.2kg physical weight. Exact physical pack presentation must be resolved on the existing variants.",
+      "canonical_product_id": "844",
+      "canonical_variant_id": "2771"
+    },
+    {
+      "source_parent_id": "16059565441358",
+      "source_variant_id": "60752644145486",
+      "source_name": "Per4m Energy Pre Workout Shot 12x100ml",
+      "source_sku": "PER360",
+      "shopify_variant_title": "Gummy Worms",
+      "native_options": {
+        "Flavour": "Gummy Worms"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-shot-12x100ml?variant=60752644145486",
+      "in_stock": true,
+      "commercial_price": 22.55,
+      "source_formulation_sha256": "c7a68cc2a5dd92274e1bd11bff5a2037787dc8b2902e40968e038f9613c5d28f",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Energy-Pre-Workout-Shot-12x100ml/",
+          "sha256": "7f05b4257c71eef3dc29ef9ed5d80a81eeb4ddeb37885d4a2f50fc9ed7916b25",
+          "sku_excerpt": " In To See Prices 12x100ml / Fizzy Bubblegum Bottles PER358 Best Before Date : 30/04/2027 Sign In To See Prices 12x100ml / Gummy Worms PER360 Best Before Date : 30/04/2027 Sign In To See Prices 12x100ml / Rainbow Candy PER359 Best Before Date : 30/04/2027"
+        }
+      ],
+      "status": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+      "reason": "Resolved prior pack/formulation hold with exact PER360 case SKU, native Gummy Worms panel, 350mg per 100ml bottle and existing exact same-parent case variants. Single-bottle targets remain separate.",
+      "canonical_product_id": "1566",
+      "canonical_variant_id": null,
+      "physical_dimensions": {
+        "name": "PER4M Energy Pre Workout Shots 12 x 100ml",
+        "size": 100,
+        "unit": "ml",
+        "format": "liquid",
+        "pack": 12
+      },
+      "plan_fingerprint": "caea0966115360983222b4d0634fa9f3",
+      "candidate_kind": "MISSING_VARIANT_ON_EXISTING_FAMILY",
+      "protected_readonly_pass": true
+    },
+    {
+      "source_parent_id": "16057173999950",
+      "source_variant_id": "60739629089102",
+      "source_name": "Per4m Isolate Zero 900g",
+      "source_sku": "PER064",
+      "shopify_variant_title": "Choc Brownie Batter",
+      "native_options": {
+        "Flavour": "Choc Brownie Batter"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629089102",
+      "in_stock": true,
+      "commercial_price": 44.84,
+      "source_formulation_sha256": "212188b1d1e212ccddbe2f1f2a00f76792897b8858c57173cfcc66adc63ad849",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/",
+          "sha256": "7a0503426611238f91bb1c6c3b154c7c5a0c2f1240a0be2938d1e47e4134f6f7",
+          "sku_excerpt": "09/2028 Sign In To See Prices 900g / Cereal Milk PER087 Best Before Date : 31/08/2028 Sign In To See Prices 900g / Choc Brownie Batter PER064 Best Before Date : 30/11/2028 Sign In To See Prices 900g / Chocolate Creme PER012 Best Before Date : 30/11/2028 S"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "Trade confirms Choc Brownie Batter 900g powder. Existing peer and canonical label corroborate Chocolate Brownie Batter. Existing 991 has null format. Proposed exact format review preserves every other field.",
+      "canonical_product_id": "328",
+      "canonical_variant_id": "991"
+    },
+    {
+      "source_parent_id": "16057173999950",
+      "source_variant_id": "60739629121870",
+      "source_name": "Per4m Isolate Zero 900g",
+      "source_sku": "PER086",
+      "shopify_variant_title": "Strawberry",
+      "native_options": {
+        "Flavour": "Strawberry"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629121870",
+      "in_stock": false,
+      "commercial_price": 44.84,
+      "source_formulation_sha256": "212188b1d1e212ccddbe2f1f2a00f76792897b8858c57173cfcc66adc63ad849",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/",
+          "sha256": "7a0503426611238f91bb1c6c3b154c7c5a0c2f1240a0be2938d1e47e4134f6f7",
+          "sku_excerpt": "e : 30/11/2028 Sign In To See Prices 900g / Sticky Toffee PER348 Best Before Date : 30/09/2028 Sign In To See Prices 900g / Strawberry PER086 Sign In To See Prices 900g / Tiramisu PER238 Sign In To See Prices 900g / Vanilla PER014 Sign In To See Prices 90"
+        }
+      ],
+      "status": "FLAVOUR_OR_FORMULATION_CONFLICT",
+      "reason": "The trade SKU names Strawberry, while target 1970 and current canonical peer name Strawberry Creme. Exact 900g label or matching barcode is needed.",
+      "canonical_product_id": "328",
+      "canonical_variant_id": "1970"
+    },
+    {
+      "source_parent_id": "16057173999950",
+      "source_variant_id": "60739629547854",
+      "source_name": "Per4m Isolate Zero 900g",
+      "source_sku": "PER283",
+      "shopify_variant_title": "Chocolate Eggs'plosion (Limited Edition)",
+      "native_options": {
+        "Flavour": "Chocolate Eggs'plosion (Limited Edition)"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629547854",
+      "in_stock": true,
+      "commercial_price": 44.84,
+      "source_formulation_sha256": "212188b1d1e212ccddbe2f1f2a00f76792897b8858c57173cfcc66adc63ad849",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/",
+          "sha256": "7a0503426611238f91bb1c6c3b154c7c5a0c2f1240a0be2938d1e47e4134f6f7",
+          "sku_excerpt": "ices 900g / Chocolate Creme PER012 Best Before Date : 30/11/2028 Sign In To See Prices 900g / Chocolate Eggs'plosion (Limited Edition) PER283 Best Before Date : 31/07/2028 Sign In To See Prices 900g / Chocolate Peanut Butter PER239 Best Before Date : 30/0"
+        }
+      ],
+      "status": "PHYSICAL_PACK_CONFLICT",
+      "reason": "Current trade 900g agrees with listing. The previously conflicting limited-edition physical label remains unverified. Need current tub photo and GTIN.",
+      "canonical_product_id": "328",
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16057173999950",
+      "source_variant_id": "60739629678926",
+      "source_name": "Per4m Isolate Zero 900g",
+      "source_sku": "PER014",
+      "shopify_variant_title": "Vanilla",
+      "native_options": {
+        "Flavour": "Vanilla"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629678926",
+      "in_stock": false,
+      "commercial_price": 44.84,
+      "source_formulation_sha256": "212188b1d1e212ccddbe2f1f2a00f76792897b8858c57173cfcc66adc63ad849",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/",
+          "sha256": "7a0503426611238f91bb1c6c3b154c7c5a0c2f1240a0be2938d1e47e4134f6f7",
+          "sku_excerpt": "/2028 Sign In To See Prices 900g / Strawberry PER086 Sign In To See Prices 900g / Tiramisu PER238 Sign In To See Prices 900g / Vanilla PER014 Sign In To See Prices 900g / White Chocolate PER013 Best Before Date : 31/08/2028 Sign In To See Prices 900g / Wh"
+        }
+      ],
+      "status": "MISSING_LEGACY_DIMENSION",
+      "reason": "Trade verifies 900g Vanilla. Existing 992 is Vanilla Creme and has null format. Need variant-specific label to establish alias first, then exact powder metadata.",
+      "canonical_product_id": "328",
+      "canonical_variant_id": "992"
+    },
+    {
+      "source_parent_id": "16055544873294",
+      "source_variant_id": "60726796157262",
+      "source_name": "Per4m Advanced Whey Protein 2.01kg – 44 Flavours",
+      "source_sku": "PER200",
+      "shopify_variant_title": "Chocolate Mochaccino",
+      "native_options": {
+        "Flavour": "Chocolate Mochaccino"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per069?variant=60726796157262",
+      "in_stock": true,
+      "commercial_price": 56.99,
+      "source_formulation_sha256": "42eefefac0fbb28a71b59f4f08d36cffd28dc1c0044d8d41b45a314355981aa9",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Advanced-Whey-Protein-2-01kg/",
+          "sha256": "6b08ca33b96ba1404aa7dbc9fdb3a8570b4d3e9febcd434fa4274108e8adadfb",
+          "sku_excerpt": "8kg / Chocolate Eggs'plosion (Limited Edition) PER282 Best Before Date : 31/07/2028 Sign In To See Prices 1.8kg / Chocolate Mochaccino PER200 Best Before Date : 30/09/2028 Sign In To See Prices 1.8kg / Chocolate Orange PER055 Best Before Date : 30/09/2028"
+        }
+      ],
+      "status": "PHYSICAL_PACK_CONFLICT",
+      "reason": "Current PPLabs parent says 2.01kg. Trade places this exact Mochaccino SKU under 1.8kg. Need label and GTIN for the exact PPLabs saleable tub.",
+      "canonical_product_id": "995",
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16055544873294",
+      "source_variant_id": "60793468191054",
+      "source_name": "Per4m Advanced Whey Protein 2.01kg – 44 Flavours",
+      "source_sku": "PER282",
+      "shopify_variant_title": "Chocolate Eggs'plosion (Limited Edition)",
+      "native_options": {
+        "Flavour": "Chocolate Eggs'plosion (Limited Edition)"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per069?variant=60793468191054",
+      "in_stock": true,
+      "commercial_price": 58.99,
+      "source_formulation_sha256": "42eefefac0fbb28a71b59f4f08d36cffd28dc1c0044d8d41b45a314355981aa9",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Advanced-Whey-Protein-2-01kg/",
+          "sha256": "6b08ca33b96ba1404aa7dbc9fdb3a8570b4d3e9febcd434fa4274108e8adadfb",
+          "sku_excerpt": " 1.8kg / Chocolate Caramel PER425 Best Before Date : 30/09/2028 Sign In To See Prices 1.8kg / Chocolate Eggs'plosion (Limited Edition) PER282 Best Before Date : 31/07/2028 Sign In To See Prices 1.8kg / Chocolate Mochaccino PER200 Best Before Date : 30/09/"
+        }
+      ],
+      "status": "PHYSICAL_PACK_CONFLICT",
+      "reason": "PPLabs 2.01kg and exact wholesale SKU 1.8kg conflict. Need current SKU label and GTIN.",
+      "canonical_product_id": "995",
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16055633281358",
+      "source_variant_id": "60793476874574",
+      "source_name": "Per4m Advanced Whey Protein 900g – 45 Flavours",
+      "source_sku": "PER281",
+      "shopify_variant_title": "Chocolate Egg'splosion (Limited Edition)",
+      "native_options": {
+        "Flavour": "Chocolate Egg'splosion (Limited Edition)"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per121?variant=60793476874574",
+      "in_stock": true,
+      "commercial_price": 39.99,
+      "source_formulation_sha256": "5c4f37c93d5264aa33185f7a158e452d8c83eab17c98d55c07a89e1cbe876247",
+      "supplier": [],
+      "status": "PHYSICAL_PACK_CONFLICT",
+      "reason": "Preserve historical Chocolate Egg'splosion hypothesis. Exact SKU needs current 900g retail pack photo, barcode and formulation.",
+      "canonical_product_id": "1369",
+      "canonical_variant_id": null
+    },
+    {
+      "source_parent_id": "16053982724430",
+      "source_variant_id": "60734774640974",
+      "source_name": "Per4m Isolate Zero 2kg",
+      "source_sku": "PER284",
+      "shopify_variant_title": "Chocolate Eggs'plosion (Limited Edition)",
+      "native_options": {
+        "Flavour": "Chocolate Eggs'plosion (Limited Edition)"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per081?variant=60734774640974",
+      "in_stock": true,
+      "commercial_price": 78.65,
+      "source_formulation_sha256": "3bb50f0a0bfe8c71da5970614493858e16dac88f67dd951d4f4a12d555b1317e",
+      "supplier": [
+        {
+          "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-2kg/",
+          "sha256": "c9bc97f0bc8171f262f87098c0a3b4f309cd6094276d58777fee6affa4a1d8e4",
+          "sku_excerpt": "Prices 2kg / Chocolate Creme PER081 Best Before Date : 30/11/2028 Sign In To See Prices 2kg / Chocolate Eggs'plosion (Limited Edition) PER284 Best Before Date : 31/08/2028 Sign In To See Prices 2kg / Chocolate Peanut Butter PER236 Best Before Date : 31/08"
+        }
+      ],
+      "status": "PHYSICAL_PACK_CONFLICT",
+      "reason": "Current trade 2kg agrees with listing. The previously conflicting limited-edition physical label remains unverified. Need current tub photo and GTIN.",
+      "canonical_product_id": "1170",
+      "canonical_variant_id": null
+    }
+  ]
+}

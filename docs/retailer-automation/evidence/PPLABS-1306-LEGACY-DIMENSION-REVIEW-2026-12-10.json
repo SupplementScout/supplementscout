@@ -1,0 +1,2803 @@
+{
+  "identity_status": "PENDING_REVIEW",
+  "production_write_authority": false,
+  "readback_at": "2026-12-10T14:51:04.879Z",
+  "scope": [
+    {
+      "sku": "PER064",
+      "product_id": "328",
+      "variant_id": "991",
+      "product_name": "Per4m Isolate Zero 900g",
+      "variant_name": "Chocolate Brownie batter / 900g",
+      "pack_facts": {
+        "physical_amount": 900,
+        "unit": "g",
+        "servings": null,
+        "units_per_serving": null
+      },
+      "current_product_fields": {
+        "product_format": null,
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "991",
+        "product_id": "328",
+        "display_name": "Chocolate Brownie batter / 900g",
+        "flavour_label": "Chocolate Brownie batter",
+        "size_value": "900",
+        "size_unit": "g",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER064",
+        "source_variant_id": "60739629089102",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629089102",
+        "source_body_sha256": "212188b1d1e212ccddbe2f1f2a00f76792897b8858c57173cfcc66adc63ad849",
+        "raw_shopify_options": {
+          "Flavour": "Choc Brownie Batter"
+        },
+        "source_title": "Per4m Isolate Zero 900g",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/",
+            "sha256": "7a0503426611238f91bb1c6c3b154c7c5a0c2f1240a0be2938d1e47e4134f6f7",
+            "sku_excerpt": "09/2028 Sign In To See Prices 900g / Cereal Milk PER087 Best Before Date : 31/08/2028 Sign In To See Prices 900g / Choc Brownie Batter PER064 Best Before Date : 30/11/2028 Sign In To See Prices 900g / Chocolate Creme PER012 Best Before Date : 30/11/2028 S"
+          }
+        ],
+        "manufacturer": null,
+        "owner_identity_decision_sha256": "52635dbbc8010a4df3bdf670f21792dab6ac3db7dcd53e63e695e1786a28c642"
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1135",
+          "retailer_id": "9",
+          "product_id": "328",
+          "product_variant_id": "991",
+          "external_product_id": "8640456491248",
+          "external_variant_id": "45643095507184",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "Chcolate Brownie batter",
+            "option2": null,
+            "option3": null
+          },
+          "external_url": "https://fithouse.uk/products/per4m-isolate-zero-900g?variant=45643095507184",
+          "offer_id": "949",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1133",
+          "retailer_id": "9",
+          "product_id": "328",
+          "product_variant_id": "989",
+          "external_product_id": "8640456491248",
+          "external_variant_id": "46876330983664",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "Caramel Biscuit",
+            "option2": null,
+            "option3": null
+          },
+          "external_url": "https://fithouse.uk/products/per4m-isolate-zero-900g?variant=46876330983664",
+          "offer_id": "947",
+          "in_stock": false
+        },
+        {
+          "id": "5272",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "989",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629187406",
+          "external_sku": "PER124",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Caramel Biscuit"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629187406",
+          "offer_id": "5085",
+          "in_stock": false
+        },
+        {
+          "id": "1134",
+          "retailer_id": "9",
+          "product_id": "328",
+          "product_variant_id": "990",
+          "external_product_id": "8640456491248",
+          "external_variant_id": "45643095605488",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "Cereal Milk",
+            "option2": null,
+            "option3": null
+          },
+          "external_url": "https://fithouse.uk/products/per4m-isolate-zero-900g?variant=45643095605488",
+          "offer_id": "948",
+          "in_stock": true
+        },
+        {
+          "id": "5118",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "990",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629154638",
+          "external_sku": "PER087",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Cereal Milk"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629154638",
+          "offer_id": "4931",
+          "in_stock": true
+        },
+        {
+          "id": "1135",
+          "retailer_id": "9",
+          "product_id": "328",
+          "product_variant_id": "991",
+          "external_product_id": "8640456491248",
+          "external_variant_id": "45643095507184",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "Chcolate Brownie batter",
+            "option2": null,
+            "option3": null
+          },
+          "external_url": "https://fithouse.uk/products/per4m-isolate-zero-900g?variant=45643095507184",
+          "offer_id": "949",
+          "in_stock": true
+        },
+        {
+          "id": "1136",
+          "retailer_id": "9",
+          "product_id": "328",
+          "product_variant_id": "992",
+          "external_product_id": "8640456491248",
+          "external_variant_id": "46876330950896",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "Vanila Creme",
+            "option2": null,
+            "option3": null
+          },
+          "external_url": "https://fithouse.uk/products/per4m-isolate-zero-900g?variant=46876330950896",
+          "offer_id": "950",
+          "in_stock": true
+        },
+        {
+          "id": "274",
+          "retailer_id": "3",
+          "product_id": "328",
+          "product_variant_id": "1061",
+          "external_product_id": "2215",
+          "external_variant_id": "2216",
+          "external_sku": "8030908005274",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": "8030908005274",
+          "external_options": {
+            "Flavour": "Double Chocolate"
+          },
+          "external_url": "https://wheyokay.com/per4m-isolate-zero-900g-2215-p.asp",
+          "offer_id": "332",
+          "in_stock": true
+        },
+        {
+          "id": "2018",
+          "retailer_id": "3",
+          "product_id": "328",
+          "product_variant_id": "1825",
+          "external_product_id": "2215",
+          "external_variant_id": "2217",
+          "external_sku": "8030908005304",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": "8030908005304",
+          "external_options": {
+            "Flavour": "Salted Caramel"
+          },
+          "external_url": "https://wheyokay.com/per4m-isolate-zero-900g-2215-p.asp",
+          "offer_id": "1832",
+          "in_stock": true
+        },
+        {
+          "id": "2109",
+          "retailer_id": "9",
+          "product_id": "328",
+          "product_variant_id": "1825",
+          "external_product_id": "8640456491248",
+          "external_variant_id": "45643095539952",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "flavour": "Salted Caramel"
+          },
+          "external_url": "https://fithouse.uk/products/per4m-isolate-zero-900g?variant=45643095539952",
+          "offer_id": "1923",
+          "in_stock": false
+        },
+        {
+          "id": "2851",
+          "retailer_id": "12",
+          "product_id": "328",
+          "product_variant_id": "1825",
+          "external_product_id": "237003103152",
+          "external_variant_id": "v1|237003103152|537411952150",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "900g",
+            "Flavour": "Salted Caramel"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/237003103152?var=537411952150",
+          "offer_id": "2665",
+          "in_stock": true
+        },
+        {
+          "id": "5119",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "1825",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629285710",
+          "external_sku": "PER011",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Salted Caramel"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629285710",
+          "offer_id": "4932",
+          "in_stock": true
+        },
+        {
+          "id": "2019",
+          "retailer_id": "3",
+          "product_id": "328",
+          "product_variant_id": "1826",
+          "external_product_id": "2215",
+          "external_variant_id": "2219",
+          "external_sku": "8030908005298",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": "8030908005298",
+          "external_options": {
+            "Flavour": "White Chocolate"
+          },
+          "external_url": "https://wheyokay.com/per4m-isolate-zero-900g-2215-p.asp",
+          "offer_id": "1833",
+          "in_stock": true
+        },
+        {
+          "id": "2852",
+          "retailer_id": "12",
+          "product_id": "328",
+          "product_variant_id": "1826",
+          "external_product_id": "237003103152",
+          "external_variant_id": "v1|237003103152|537411952155",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "900g",
+            "Flavour": "White Chocolate"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/237003103152?var=537411952155",
+          "offer_id": "2666",
+          "in_stock": true
+        },
+        {
+          "id": "5120",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "1826",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629416782",
+          "external_sku": "PER013",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "White Chocolate"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629416782",
+          "offer_id": "4933",
+          "in_stock": true
+        },
+        {
+          "id": "2111",
+          "retailer_id": "9",
+          "product_id": "328",
+          "product_variant_id": "1969",
+          "external_product_id": "8640456491248",
+          "external_variant_id": "47464460976368",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "flavour": "Dubai Chocolate"
+          },
+          "external_url": "https://fithouse.uk/products/per4m-isolate-zero-900g?variant=47464460976368",
+          "offer_id": "1925",
+          "in_stock": false
+        },
+        {
+          "id": "5121",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "1969",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629515086",
+          "external_sku": "PER276",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Dubai Chocolate"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629515086",
+          "offer_id": "4934",
+          "in_stock": true
+        },
+        {
+          "id": "2110",
+          "retailer_id": "9",
+          "product_id": "328",
+          "product_variant_id": "1970",
+          "external_product_id": "8640456491248",
+          "external_variant_id": "45643095572720",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "flavour": "Strawberry Creme"
+          },
+          "external_url": "https://fithouse.uk/products/per4m-isolate-zero-900g?variant=45643095572720",
+          "offer_id": "1924",
+          "in_stock": false
+        },
+        {
+          "id": "2651",
+          "retailer_id": "11",
+          "product_id": "328",
+          "product_variant_id": "1970",
+          "external_product_id": "32547",
+          "external_variant_id": "32571",
+          "external_sku": null,
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://6pack-supplements.co.uk/product/isolate-zero-100-whey-protein-isolate-powder-per4m/",
+          "offer_id": "2465",
+          "in_stock": true
+        },
+        {
+          "id": "5728",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4893",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629056334",
+          "external_sku": "PER125",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Red Velvet"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629056334",
+          "offer_id": "5541",
+          "in_stock": false
+        },
+        {
+          "id": "5729",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4894",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629220174",
+          "external_sku": "PER239",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Chocolate Peanut Butter"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629220174",
+          "offer_id": "5542",
+          "in_stock": true
+        },
+        {
+          "id": "5730",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4895",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629252942",
+          "external_sku": "PER354",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Banana"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629252942",
+          "offer_id": "5543",
+          "in_stock": false
+        },
+        {
+          "id": "5731",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4896",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629318478",
+          "external_sku": "PER238",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Tiramisu"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629318478",
+          "offer_id": "5544",
+          "in_stock": false
+        },
+        {
+          "id": "5732",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4897",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629351246",
+          "external_sku": "PER353",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Cookie Dough"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629351246",
+          "offer_id": "5545",
+          "in_stock": false
+        },
+        {
+          "id": "5733",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4898",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629384014",
+          "external_sku": "PER348",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Sticky Toffee"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629384014",
+          "offer_id": "5546",
+          "in_stock": true
+        },
+        {
+          "id": "5734",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4899",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629449550",
+          "external_sku": "PER240",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Cinnamon Donut"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629449550",
+          "offer_id": "5547",
+          "in_stock": false
+        },
+        {
+          "id": "5735",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4900",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629482318",
+          "external_sku": "PER286",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Baklava"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629482318",
+          "offer_id": "5548",
+          "in_stock": true
+        },
+        {
+          "id": "5736",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4901",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629613390",
+          "external_sku": "PER126",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "White Chocolate Hazlenut"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629613390",
+          "offer_id": "5549",
+          "in_stock": false
+        },
+        {
+          "id": "5737",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "4902",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629646158",
+          "external_sku": "PER127",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Carrot Cake"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629646158",
+          "offer_id": "5550",
+          "in_stock": true
+        },
+        {
+          "id": "6273",
+          "retailer_id": "17",
+          "product_id": "328",
+          "product_variant_id": "5314",
+          "external_product_id": "16057173999950",
+          "external_variant_id": "60739629580622",
+          "external_sku": "PER012",
+          "external_name": "Per4m Isolate Zero 900g",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Chocolate Creme"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629580622",
+          "offer_id": "6086",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_METADATA_IDENTITY_APPROVED",
+      "proposed_dimensions": null,
+      "dimensions_qualification": "NO_DIMENSION_WRITE_REQUIRED",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0
+      },
+      "format": {
+        "operation": {
+          "table": "product_variants",
+          "product_id": "328",
+          "product_variant_id": "991",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "powder"
+        },
+        "prepared_sha256": "b6b78c1ae4c0141af4a6404c1e36d25a1ac41a5e4171b6b063f25827fc061bec",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per064-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per064-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "879f63c39dcd519569a6f24eb555be3664a9cb7ae783f3096b08edd940d3a586"
+      }
+    },
+    {
+      "sku": "PER312",
+      "product_id": "806",
+      "variant_id": "2812",
+      "product_name": "Per4m Zinc & Magnesium 120 Capsules",
+      "variant_name": "60 Servings",
+      "pack_facts": {
+        "physical_amount": 120,
+        "unit": "capsule",
+        "servings": 60,
+        "units_per_serving": 2
+      },
+      "current_product_fields": {
+        "product_format": "capsule",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2812",
+        "product_id": "806",
+        "display_name": "60 Servings",
+        "flavour_label": null,
+        "size_value": "60",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER312",
+        "source_variant_id": "60943897493838",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-zma-120-caps?variant=60943897493838",
+        "source_body_sha256": "03f90749c5e8acc6113e01c7a3060338d1c7f6308cbfacfa594797b1a64e1703",
+        "raw_shopify_options": {
+          "Size": "120 Caps"
+        },
+        "source_title": "Per4m ZMA 120 Caps",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-ZMA/",
+            "sha256": "fa01c8d45593ad61036b2a2e304d29fcbe0b8e2581fdc671b4f3c13bc3b4f1bd",
+            "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER312 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Zinc, Ma"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/zinc-magnesium-capsules",
+          "variants": [
+            {
+              "id": "56833799946622",
+              "sku": "PFZMA001",
+              "title": "60 servings"
+            }
+          ],
+          "body_sha256": "442c9bcce9a81eaa34099c1143971e281f32946cee2d7e34826f148b973efb3a"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1267",
+          "retailer_id": "10",
+          "product_id": "806",
+          "product_variant_id": "2812",
+          "external_product_id": "10913242218834",
+          "external_variant_id": "53896170176850",
+          "external_sku": "PFNZMA001",
+          "external_name": "Per4m Zinc & Magnesium 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-zinc-magnesium-120-capsules?variant=53896170176850",
+          "offer_id": "1081",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1267",
+          "retailer_id": "10",
+          "product_id": "806",
+          "product_variant_id": "2812",
+          "external_product_id": "10913242218834",
+          "external_variant_id": "53896170176850",
+          "external_sku": "PFNZMA001",
+          "external_name": "Per4m Zinc & Magnesium 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-zinc-magnesium-120-capsules?variant=53896170176850",
+          "offer_id": "1081",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 120,
+        "unit_type": "capsule",
+        "serving_count_verified": 60
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      },
+      "format": {
+        "operation": {
+          "table": "product_variants",
+          "product_id": "806",
+          "product_variant_id": "2812",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "capsule"
+        },
+        "prepared_sha256": "dab9874f21fead41d22e2b28917efa707c1a37953bde48a9607c23ed788ab5db",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per312-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per312-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "7886178adeee97106d8eaa51f06f9c9cc983627f59295739ad3042fbd7491afa"
+      }
+    },
+    {
+      "sku": "PER352",
+      "product_id": "805",
+      "variant_id": "2811",
+      "product_name": "Per4m Vitamin C 60 Capsules",
+      "variant_name": "60 Servings",
+      "pack_facts": {
+        "physical_amount": 60,
+        "unit": "capsule",
+        "servings": 60,
+        "units_per_serving": 1
+      },
+      "current_product_fields": {
+        "product_format": "capsule",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2811",
+        "product_id": "805",
+        "display_name": "60 Servings",
+        "flavour_label": null,
+        "size_value": "60",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER352",
+        "source_variant_id": "60943722611022",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-vitamin-c-60-caps?variant=60943722611022",
+        "source_body_sha256": "bf440da6b592a97ba5dfc8e9cb1f52e41ca73abdd0497761dd15d54788c2b456",
+        "raw_shopify_options": {
+          "Size": "60 Caps"
+        },
+        "source_title": "Per4m Vitamin C 60 Caps",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Vitamin-C-60-Caps/",
+            "sha256": "9c4928890899f6027e9ab204b8adc16b2438038a47dcbf99c8240de2a72b4db5",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 60 Caps PER352 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes PER4MBET"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/high-strength-vitamin-c-60-caps",
+          "variants": [
+            {
+              "id": "56833770815870",
+              "sku": "PFVITC002",
+              "title": "60 servings"
+            }
+          ],
+          "body_sha256": "d3670d3f47687f0ed2bfb64d75e681e000b72d9f74f0e5ee6387106f2c83a12c"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1266",
+          "retailer_id": "10",
+          "product_id": "805",
+          "product_variant_id": "2811",
+          "external_product_id": "10913496858962",
+          "external_variant_id": "53896547369298",
+          "external_sku": "PFVITC002",
+          "external_name": "Per4m Vitamin C 60 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-vitamin-c-60-capsules?variant=53896547369298",
+          "offer_id": "1080",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1266",
+          "retailer_id": "10",
+          "product_id": "805",
+          "product_variant_id": "2811",
+          "external_product_id": "10913496858962",
+          "external_variant_id": "53896547369298",
+          "external_sku": "PFVITC002",
+          "external_name": "Per4m Vitamin C 60 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-vitamin-c-60-capsules?variant=53896547369298",
+          "offer_id": "1080",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 60,
+        "unit_type": "capsule",
+        "serving_count_verified": 60
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      },
+      "format": {
+        "operation": {
+          "table": "product_variants",
+          "product_id": "805",
+          "product_variant_id": "2811",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "capsule"
+        },
+        "prepared_sha256": "f9a4f6d1426fca8949119c85e6d2964986aafe3f6a9d3d60da31777a3ead583c",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per352-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per352-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "7c6d941d09a6e885f215e2b9c7f8455988efff369005b9f2f4ce096b1d8a94c2"
+      }
+    },
+    {
+      "sku": "PER169",
+      "product_id": "799",
+      "variant_id": "2883",
+      "product_name": "Per4m Advanced Omega 3 | 90 Softgels",
+      "variant_name": "90 Servings",
+      "pack_facts": {
+        "physical_amount": 90,
+        "unit": "softgel",
+        "servings": 90,
+        "units_per_serving": 1
+      },
+      "current_product_fields": {
+        "product_format": "softgel",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2883",
+        "product_id": "799",
+        "display_name": "90 Servings",
+        "flavour_label": null,
+        "size_value": "90",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER169",
+        "source_variant_id": "60943882781006",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-omega-3-90-softgels?variant=60943882781006",
+        "source_body_sha256": "00ee79e6772439600990514081ea407c091794bcc0e1557f924555f3caed626a",
+        "raw_shopify_options": {
+          "Size": "90 Softgels"
+        },
+        "source_title": "PER4M Advanced Omega-3 90 Softgels",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Omega-3/",
+            "sha256": "92cb3b2a17b0aaa527bc72eaf0dbb24f2677a88699349a54a64f7e444df0375d",
+            "sku_excerpt": "ted Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 90 Softgels PER169 Best Before Date : 31/10/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Advanced"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/advanced-omega-3-softgels",
+          "variants": [
+            {
+              "id": "56834098364798",
+              "sku": "PFOMEGA002",
+              "title": "90 servings"
+            }
+          ],
+          "body_sha256": "e297aa241ec64a43917e3804f28986211887dcb0fb3e7de9484049cd2c6909cc"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1260",
+          "retailer_id": "10",
+          "product_id": "799",
+          "product_variant_id": "2883",
+          "external_product_id": "10913474249042",
+          "external_variant_id": "53896520597842",
+          "external_sku": "PFOMEGA002",
+          "external_name": "Per4m Advanced Omega 3 | 90 Softgels",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-omega-3-90-softgels?variant=53896520597842",
+          "offer_id": "1074",
+          "in_stock": true
+        },
+        {
+          "id": "2812",
+          "retailer_id": "12",
+          "product_id": "799",
+          "product_variant_id": "2883",
+          "external_product_id": "327060632207",
+          "external_variant_id": "v1|327060632207|0",
+          "external_sku": null,
+          "external_name": "Per4m Advanced Omega 3 | 90 Softgels",
+          "external_gtin": "5060660084463",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327060632207",
+          "offer_id": "2626",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1260",
+          "retailer_id": "10",
+          "product_id": "799",
+          "product_variant_id": "2883",
+          "external_product_id": "10913474249042",
+          "external_variant_id": "53896520597842",
+          "external_sku": "PFOMEGA002",
+          "external_name": "Per4m Advanced Omega 3 | 90 Softgels",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-omega-3-90-softgels?variant=53896520597842",
+          "offer_id": "1074",
+          "in_stock": true
+        },
+        {
+          "id": "2812",
+          "retailer_id": "12",
+          "product_id": "799",
+          "product_variant_id": "2883",
+          "external_product_id": "327060632207",
+          "external_variant_id": "v1|327060632207|0",
+          "external_sku": null,
+          "external_name": "Per4m Advanced Omega 3 | 90 Softgels",
+          "external_gtin": "5060660084463",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327060632207",
+          "offer_id": "2626",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 90,
+        "unit_type": "softgel",
+        "serving_count_verified": 90
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      }
+    },
+    {
+      "sku": "PER351",
+      "product_id": "801",
+      "variant_id": "2794",
+      "product_name": "Per4m High Strength Liver Support | 90 Capsules",
+      "variant_name": "30 Servings",
+      "pack_facts": {
+        "physical_amount": 90,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 3
+      },
+      "current_product_fields": {
+        "product_format": "capsule",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2794",
+        "product_id": "801",
+        "display_name": "30 Servings",
+        "flavour_label": null,
+        "size_value": "30",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": "capsule",
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER351",
+        "source_variant_id": "60943864201550",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-liver-support-90-caps?variant=60943864201550",
+        "source_body_sha256": "75d9e4b9937df61202cc6e717cd98e991980278a0b80f6ef14b52b9109574c92",
+        "raw_shopify_options": {
+          "Size": "90 Caps"
+        },
+        "source_title": "Per4m Liver Support 90 Caps",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Liver-Support-90-Caps/",
+            "sha256": "a8024fedf6ac334410c3ddb8a407a902110d6fd0fc89ffb8ba8d038f73f31af3",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 90 Caps PER351 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Support "
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/liver-support-90-caps",
+          "variants": [
+            {
+              "id": "56833770717566",
+              "sku": "PFLIVERS001",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "3ece4b477416f243c98729942ca060d4a18dbac11b5aa40eacca62dea72df86b"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1262",
+          "retailer_id": "10",
+          "product_id": "801",
+          "product_variant_id": "2794",
+          "external_product_id": "10913543487826",
+          "external_variant_id": "53896878227794",
+          "external_sku": "PFLIVERS001",
+          "external_name": "Per4m High Strength Liver Support | 90 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-high-strength-liver-support-90-capsules?variant=53896878227794",
+          "offer_id": "1076",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1262",
+          "retailer_id": "10",
+          "product_id": "801",
+          "product_variant_id": "2794",
+          "external_product_id": "10913543487826",
+          "external_variant_id": "53896878227794",
+          "external_sku": "PFLIVERS001",
+          "external_name": "Per4m High Strength Liver Support | 90 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-high-strength-liver-support-90-capsules?variant=53896878227794",
+          "offer_id": "1076",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 90,
+        "unit_type": "capsule",
+        "serving_count_verified": 30
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      }
+    },
+    {
+      "sku": "PER331",
+      "product_id": "798",
+      "variant_id": "2793",
+      "product_name": "Per4m Advanced Magnesium Bisglycinate 120 Capsules",
+      "variant_name": "60 Servings",
+      "pack_facts": {
+        "physical_amount": 120,
+        "unit": "capsule",
+        "servings": 60,
+        "units_per_serving": 2
+      },
+      "current_product_fields": {
+        "product_format": "capsule",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2793",
+        "product_id": "798",
+        "display_name": "60 Servings",
+        "flavour_label": null,
+        "size_value": "60",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": "capsule",
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER331",
+        "source_variant_id": "60720809869646",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per331?variant=60720809869646",
+        "source_body_sha256": "067f534dd512b834a7919ea45882854addedfa2bc84b9c105ebb92367eeb2893",
+        "raw_shopify_options": {},
+        "source_title": "Per4m Magnesium 120 Caps",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Magnesium/",
+            "sha256": "74f5467642bdf9da3f86404fb34a1327bc1e54362485aff1a60cf4746747f8ce",
+            "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER331 Best Before Date : 30/11/2029 Sign In To See Prices Product Information Nutritional Information Barcodes No produ"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/advanced-magnesium-capsules",
+          "variants": [
+            {
+              "id": "56833788084606",
+              "sku": "PFMAGCAP001",
+              "title": "60 servings"
+            }
+          ],
+          "body_sha256": "e1ab891ccdeae1a9bd849fedd53a6f64507af2b564aa24314a6b97d2ae7b044c"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1259",
+          "retailer_id": "10",
+          "product_id": "798",
+          "product_variant_id": "2793",
+          "external_product_id": "10913523073362",
+          "external_variant_id": "53896643969362",
+          "external_sku": "PFMAGCAP00",
+          "external_name": "Per4m Advanced Magnesium Bisglycinate 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-magnesium-bisglycinate-120-capsules?variant=53896643969362",
+          "offer_id": "1073",
+          "in_stock": true
+        },
+        {
+          "id": "3096",
+          "retailer_id": "14",
+          "product_id": "798",
+          "product_variant_id": "2793",
+          "external_product_id": "8034",
+          "external_variant_id": "8034",
+          "external_sku": "PER331",
+          "external_name": "Per4m Advanced Magnesium Bisglycinate 120 Capsules",
+          "external_gtin": null,
+          "external_options": {
+            "Source Pack Size": "120 Capsules",
+            "Canonical Variant": "60 Servings"
+          },
+          "external_url": "https://www.10reps.co.uk/product/per4m-advanced-magnesium-bisglycinate/",
+          "offer_id": "2909",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1259",
+          "retailer_id": "10",
+          "product_id": "798",
+          "product_variant_id": "2793",
+          "external_product_id": "10913523073362",
+          "external_variant_id": "53896643969362",
+          "external_sku": "PFMAGCAP00",
+          "external_name": "Per4m Advanced Magnesium Bisglycinate 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-magnesium-bisglycinate-120-capsules?variant=53896643969362",
+          "offer_id": "1073",
+          "in_stock": true
+        },
+        {
+          "id": "3096",
+          "retailer_id": "14",
+          "product_id": "798",
+          "product_variant_id": "2793",
+          "external_product_id": "8034",
+          "external_variant_id": "8034",
+          "external_sku": "PER331",
+          "external_name": "Per4m Advanced Magnesium Bisglycinate 120 Capsules",
+          "external_gtin": null,
+          "external_options": {
+            "Source Pack Size": "120 Capsules",
+            "Canonical Variant": "60 Servings"
+          },
+          "external_url": "https://www.10reps.co.uk/product/per4m-advanced-magnesium-bisglycinate/",
+          "offer_id": "2909",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 120,
+        "unit_type": "capsule",
+        "serving_count_verified": 60
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      }
+    },
+    {
+      "sku": "PER394",
+      "product_id": "803",
+      "variant_id": "2809",
+      "product_name": "Per4m Krill Oil Softgels 120 Capsules",
+      "variant_name": "60 Servings",
+      "pack_facts": {
+        "physical_amount": 120,
+        "unit": "softgel",
+        "servings": 60,
+        "units_per_serving": 2
+      },
+      "current_product_fields": {
+        "product_format": "softgel",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2809",
+        "product_id": "803",
+        "display_name": "60 Servings",
+        "flavour_label": null,
+        "size_value": "60",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER394",
+        "source_variant_id": "60943921283406",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-krill-oil-120-softgels?variant=60943921283406",
+        "source_body_sha256": "e8db05b21a616cdf33379c9f3667648b3eb6a98f48801999733b37d8bba4d3ca",
+        "raw_shopify_options": {
+          "Size": "120 Softgels"
+        },
+        "source_title": "PER4M Krill Oil Omega-3 & Astaxanthin 120 Softgels",
+        "trade": [],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/krill-oil-softgels",
+          "variants": [
+            {
+              "id": "56663730749822",
+              "sku": "PFKRILL001",
+              "title": "Default Title"
+            }
+          ],
+          "body_sha256": "203e8c29c929371697d92c7a9f161186070d6ac3b36094f9cfc412b5117aa747"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1264",
+          "retailer_id": "10",
+          "product_id": "803",
+          "product_variant_id": "2809",
+          "external_product_id": "10692814438738",
+          "external_variant_id": "53092453548370",
+          "external_sku": "PFM49001",
+          "external_name": "Per4m Krill Oil Softgels 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-krill-oil-softgels-120-capsules?variant=53092453548370",
+          "offer_id": "1078",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1264",
+          "retailer_id": "10",
+          "product_id": "803",
+          "product_variant_id": "2809",
+          "external_product_id": "10692814438738",
+          "external_variant_id": "53092453548370",
+          "external_sku": "PFM49001",
+          "external_name": "Per4m Krill Oil Softgels 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-krill-oil-softgels-120-capsules?variant=53092453548370",
+          "offer_id": "1078",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_MANUFACTURER_PACK_CROSSWALK_REQUIRED",
+      "proposed_dimensions": {
+        "unit_count": 120,
+        "unit_type": "softgel",
+        "serving_count_verified": 60
+      },
+      "dimensions_qualification": "EVIDENCE_HOLD",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      }
+    },
+    {
+      "sku": "PER333",
+      "product_id": "796",
+      "variant_id": "2882",
+      "product_name": "Per4m Advanced Curcumin | 60 Capsules",
+      "variant_name": "60 Servings",
+      "pack_facts": {
+        "physical_amount": 60,
+        "unit": "capsule",
+        "servings": 60,
+        "units_per_serving": 1
+      },
+      "current_product_fields": {
+        "product_format": "capsule",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2882",
+        "product_id": "796",
+        "display_name": "60 Servings",
+        "flavour_label": null,
+        "size_value": "60",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER333",
+        "source_variant_id": "60943854698830",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-curcumin-60-caps?variant=60943854698830",
+        "source_body_sha256": "580d4c94340a99a6a7c8ea64fc7a68eb43a8f213ff2ce6617f8a339854bed2c6",
+        "raw_shopify_options": {
+          "Size": "60 Caps"
+        },
+        "source_title": "PER4M Curcumin 60 Capsules",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Curcumin/",
+            "sha256": "6a47fabb1a5b71f5543d66d7a8157bc3079b7c03fd717fe6f62e20eb658a3334",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 60 Caps PER333 Best Before Date : 31/07/2027 Sign In To See Prices Product Information Nutritional Information Barcodes No produ"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/advanced-curcumin-capsules",
+          "variants": [
+            {
+              "id": "56833786315134",
+              "sku": "PFCURCAP001",
+              "title": "60 servings"
+            }
+          ],
+          "body_sha256": "f606eddf53e1fbd1f32650279b6020499559b958bc2967fc039fb6428d9b1242"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1257",
+          "retailer_id": "10",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "external_product_id": "10913951220050",
+          "external_variant_id": "53898992058706",
+          "external_sku": "PFCURCAP00",
+          "external_name": "Per4m Advanced Curcumin | 60 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-curcumin-60-capsules?variant=53898992058706",
+          "offer_id": "1071",
+          "in_stock": true
+        },
+        {
+          "id": "2811",
+          "retailer_id": "12",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "external_product_id": "327060659620",
+          "external_variant_id": "v1|327060659620|0",
+          "external_sku": null,
+          "external_name": "Per4m Advanced Curcumin | 60 Capsules",
+          "external_gtin": "5061097260673",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327060659620",
+          "offer_id": "2625",
+          "in_stock": true
+        },
+        {
+          "id": "3097",
+          "retailer_id": "14",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "external_product_id": "10310",
+          "external_variant_id": "10310",
+          "external_sku": "PER333",
+          "external_name": "Per4m Advanced Curcumin 60 Capsules",
+          "external_gtin": null,
+          "external_options": {
+            "Source Pack Size": "60 Capsules",
+            "Canonical Variant": "60 Servings"
+          },
+          "external_url": "https://www.10reps.co.uk/product/per4m-advanced-curcumin-60-capsules/",
+          "offer_id": "2910",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1257",
+          "retailer_id": "10",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "external_product_id": "10913951220050",
+          "external_variant_id": "53898992058706",
+          "external_sku": "PFCURCAP00",
+          "external_name": "Per4m Advanced Curcumin | 60 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-curcumin-60-capsules?variant=53898992058706",
+          "offer_id": "1071",
+          "in_stock": true
+        },
+        {
+          "id": "2811",
+          "retailer_id": "12",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "external_product_id": "327060659620",
+          "external_variant_id": "v1|327060659620|0",
+          "external_sku": null,
+          "external_name": "Per4m Advanced Curcumin | 60 Capsules",
+          "external_gtin": "5061097260673",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327060659620",
+          "offer_id": "2625",
+          "in_stock": true
+        },
+        {
+          "id": "3097",
+          "retailer_id": "14",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "external_product_id": "10310",
+          "external_variant_id": "10310",
+          "external_sku": "PER333",
+          "external_name": "Per4m Advanced Curcumin 60 Capsules",
+          "external_gtin": null,
+          "external_options": {
+            "Source Pack Size": "60 Capsules",
+            "Canonical Variant": "60 Servings"
+          },
+          "external_url": "https://www.10reps.co.uk/product/per4m-advanced-curcumin-60-capsules/",
+          "offer_id": "2910",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 60,
+        "unit_type": "capsule",
+        "serving_count_verified": 60
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      },
+      "format": {
+        "operation": {
+          "table": "product_variants",
+          "product_id": "796",
+          "product_variant_id": "2882",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "capsule"
+        },
+        "prepared_sha256": "b997abe0cbf7e48cf4422591fed1f1e7a395c6fe147064e07b67d290931ad20e",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per333-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per333-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "55b512d7d4c0bd880a9381a3a667d1db4322bae33e415f5fc404248ad54fcef6"
+      }
+    },
+    {
+      "sku": "PER313",
+      "product_id": "786",
+      "variant_id": "2880",
+      "product_name": "Per4m Mult Vita+Min 30 Capsules",
+      "variant_name": "30 Servings",
+      "pack_facts": {
+        "physical_amount": 30,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 1
+      },
+      "current_product_fields": {
+        "product_format": "capsule",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": 30,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2880",
+        "product_id": "786",
+        "display_name": "30 Servings",
+        "flavour_label": null,
+        "size_value": "30",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER313",
+        "source_variant_id": "60943781364046",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-multi-vitamins-30-caps?variant=60943781364046",
+        "source_body_sha256": "ef3fc11b1915f1ea3bc559d2f40b19d979f2de5042608083d0f70970c03ff176",
+        "raw_shopify_options": {
+          "Size": "30 Caps"
+        },
+        "source_title": "PER4M Multi-Vitamins 30 Capsules",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Multi-Vitamins/",
+            "sha256": "301417e83f2543e214d891d7057ced136fe2ee9c91970c82dae53fae650a81ed",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 30 Caps PER313 Best Before Date : 31/10/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Multivit"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/multivitamin-capsules",
+          "variants": [
+            {
+              "id": "56833794376062",
+              "sku": "PFMULT010",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "bf72097ae8d2b8ac23c9131e86872df3245bd832741ddc365bb8b1b99a9b16dd"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1178",
+          "retailer_id": "10",
+          "product_id": "786",
+          "product_variant_id": "2880",
+          "external_product_id": "10913416249682",
+          "external_variant_id": "53896427798866",
+          "external_sku": "PFMMULT010",
+          "external_name": "Per4m Mult Vita+Min 30 Capsules",
+          "external_gtin": "5060660089758",
+          "external_options": null,
+          "external_url": "https://jonssupplements.co.uk/products/per4m-mult-vita-min-multivitamins-30-capsules?variant=53896427798866",
+          "offer_id": "992",
+          "in_stock": true
+        },
+        {
+          "id": "2913",
+          "retailer_id": "12",
+          "product_id": "786",
+          "product_variant_id": "2880",
+          "external_product_id": "327060618170",
+          "external_variant_id": "v1|327060618170|0",
+          "external_sku": null,
+          "external_name": "Per4m Mult Vita+Min 30 Capsules",
+          "external_gtin": "5060660089758",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327060618170?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8jNsmmL4cGyIq4TNJOQYyg--CDmvTCBT8ngSUZOoproOxpwzMt%2B8g%2FU67ivi7lqILWhGDkVOOlN3PxGG3NZtwNp%2BK4dtHYwNGHY%2BVqQ4UqMwqKNtTBWY4L8sHgilbRto3x3vWFZd5fJd2bDYeRt%2BO%2BVbLWPUTvvjA5biC3cbfaF1%2FiDjiRSu7Z4VZ7KihBeHs%3D",
+          "offer_id": "2727",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1178",
+          "retailer_id": "10",
+          "product_id": "786",
+          "product_variant_id": "2880",
+          "external_product_id": "10913416249682",
+          "external_variant_id": "53896427798866",
+          "external_sku": "PFMMULT010",
+          "external_name": "Per4m Mult Vita+Min 30 Capsules",
+          "external_gtin": "5060660089758",
+          "external_options": null,
+          "external_url": "https://jonssupplements.co.uk/products/per4m-mult-vita-min-multivitamins-30-capsules?variant=53896427798866",
+          "offer_id": "992",
+          "in_stock": true
+        },
+        {
+          "id": "2913",
+          "retailer_id": "12",
+          "product_id": "786",
+          "product_variant_id": "2880",
+          "external_product_id": "327060618170",
+          "external_variant_id": "v1|327060618170|0",
+          "external_sku": null,
+          "external_name": "Per4m Mult Vita+Min 30 Capsules",
+          "external_gtin": "5060660089758",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327060618170?amdata=enc%3AAQALAAAAoCHNgUiiE%2FjQhlDTaMiAde8jNsmmL4cGyIq4TNJOQYyg--CDmvTCBT8ngSUZOoproOxpwzMt%2B8g%2FU67ivi7lqILWhGDkVOOlN3PxGG3NZtwNp%2BK4dtHYwNGHY%2BVqQ4UqMwqKNtTBWY4L8sHgilbRto3x3vWFZd5fJd2bDYeRt%2BO%2BVbLWPUTvvjA5biC3cbfaF1%2FiDjiRSu7Z4VZ7KihBeHs%3D",
+          "offer_id": "2727",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 30,
+        "unit_type": "capsule",
+        "serving_count_verified": 30
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      },
+      "format": {
+        "operation": {
+          "table": "product_variants",
+          "product_id": "786",
+          "product_variant_id": "2880",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "capsule"
+        },
+        "prepared_sha256": "dfb49c33535c83f455a25bd3c7c293bb0b31224f993e1b2c651123234515e990",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per313-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per313-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "6d9dbf60550c817cd210747f51c30d4b6d0129c413779564866f8e7c335d82f2"
+      }
+    },
+    {
+      "sku": "PER334",
+      "product_id": "802",
+      "variant_id": "2795",
+      "product_name": "Per4m Joint 120 Capsules",
+      "variant_name": "30 Servings",
+      "pack_facts": {
+        "physical_amount": 120,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 4
+      },
+      "current_product_fields": {
+        "product_format": "capsule",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2795",
+        "product_id": "802",
+        "display_name": "30 Servings",
+        "flavour_label": null,
+        "size_value": "30",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": "capsule",
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER334",
+        "source_variant_id": "60943754264910",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-joint-120-caps?variant=60943754264910",
+        "source_body_sha256": "ad0aac3d747bf799cff30f5385ae1b8934debf5789e36f09e8ba9c19b1dca96f",
+        "raw_shopify_options": {
+          "Size": "120 Caps"
+        },
+        "source_title": "PER4M Joint 120 Capsules",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Joint/",
+            "sha256": "5274da04739e01cd548d9b2569a1b0ec995cff3a326b2dd47912cefe425d21d8",
+            "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Caps PER334 Best Before Date : 31/08/2029 Sign In To See Prices Product Information Nutritional Information Barcodes No produ"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/joint-care-capsules",
+          "variants": [
+            {
+              "id": "56833786741118",
+              "sku": "PFJOINT001",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "000b69ea84ae5e03346b302ee5cdbcdc0df21147ccb72b07477f8cbea4318eae"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1263",
+          "retailer_id": "10",
+          "product_id": "802",
+          "product_variant_id": "2795",
+          "external_product_id": "10913642774866",
+          "external_variant_id": "53897083978066",
+          "external_sku": "PFJOINT001",
+          "external_name": "Per4m Joint 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-joint-120-capsules?variant=53897083978066",
+          "offer_id": "1077",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1263",
+          "retailer_id": "10",
+          "product_id": "802",
+          "product_variant_id": "2795",
+          "external_product_id": "10913642774866",
+          "external_variant_id": "53897083978066",
+          "external_sku": "PFJOINT001",
+          "external_name": "Per4m Joint 120 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-joint-120-capsules?variant=53897083978066",
+          "offer_id": "1077",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 120,
+        "unit_type": "capsule",
+        "serving_count_verified": 30
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      }
+    },
+    {
+      "sku": "PER332",
+      "product_id": "791",
+      "variant_id": "2881",
+      "product_name": "Per4m Creatine Capsules | 30 Servings",
+      "variant_name": "30 Servings",
+      "pack_facts": {
+        "physical_amount": 90,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 3
+      },
+      "current_product_fields": {
+        "product_format": "capsule",
+        "unit_count": 90,
+        "unit_type": "capsule",
+        "net_weight_g": null,
+        "servings": 30,
+        "serving_count_verified": 30,
+        "serving_size_g": null,
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": "3"
+      },
+      "current_variant": {
+        "id": "2881",
+        "product_id": "791",
+        "display_name": "30 Servings",
+        "flavour_label": null,
+        "size_value": "30",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER332",
+        "source_variant_id": "60943629812046",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-90-caps?variant=60943629812046",
+        "source_body_sha256": "f8337158bf6881b52b2e993d7d3cf9d7583531b87495229bbf4579cc292b378a",
+        "raw_shopify_options": {
+          "Size": "90 Caps"
+        },
+        "source_title": "Per4m Creatine 90 Caps",
+        "trade": [],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/creatine-capsules",
+          "variants": [
+            {
+              "id": "56833786118526",
+              "sku": "PFCREACAP001",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "9916b03e11cda6f0117fe3e95604b4719129f71b1fc214b0e89d07270762b020"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1252",
+          "retailer_id": "10",
+          "product_id": "791",
+          "product_variant_id": "2881",
+          "external_product_id": "10913998405970",
+          "external_variant_id": "53899052319058",
+          "external_sku": "PFCREACAP0",
+          "external_name": "Per4m Creatine Capsules | 30 Servings",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-creatine-capsules-30-servings?variant=53899052319058",
+          "offer_id": "1066",
+          "in_stock": true
+        },
+        {
+          "id": "2810",
+          "retailer_id": "12",
+          "product_id": "791",
+          "product_variant_id": "2881",
+          "external_product_id": "327069519328",
+          "external_variant_id": "v1|327069519328|0",
+          "external_sku": null,
+          "external_name": "Per4m Creatine Capsules | 30 Servings",
+          "external_gtin": "5061097260697",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327069519328",
+          "offer_id": "2624",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1252",
+          "retailer_id": "10",
+          "product_id": "791",
+          "product_variant_id": "2881",
+          "external_product_id": "10913998405970",
+          "external_variant_id": "53899052319058",
+          "external_sku": "PFCREACAP0",
+          "external_name": "Per4m Creatine Capsules | 30 Servings",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-creatine-capsules-30-servings?variant=53899052319058",
+          "offer_id": "1066",
+          "in_stock": true
+        },
+        {
+          "id": "2810",
+          "retailer_id": "12",
+          "product_id": "791",
+          "product_variant_id": "2881",
+          "external_product_id": "327069519328",
+          "external_variant_id": "v1|327069519328|0",
+          "external_sku": null,
+          "external_name": "Per4m Creatine Capsules | 30 Servings",
+          "external_gtin": "5061097260697",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327069519328",
+          "offer_id": "2624",
+          "in_stock": true
+        }
+      ],
+      "disposition": "OTHER_SELLER_COUNT_CROSSWALK_REQUIRED",
+      "proposed_dimensions": null,
+      "dimensions_qualification": "NO_DIMENSION_WRITE_REQUIRED",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0
+      }
+    },
+    {
+      "sku": "PER392",
+      "product_id": "797",
+      "variant_id": "2792",
+      "product_name": "Per4m Advanced Gut Health | 30 Capsules",
+      "variant_name": "30 Servings",
+      "pack_facts": {
+        "physical_amount": 30,
+        "unit": "capsule",
+        "servings": 30,
+        "units_per_serving": 1
+      },
+      "current_product_fields": {
+        "product_format": "capsule",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2792",
+        "product_id": "797",
+        "display_name": "30 Servings",
+        "flavour_label": null,
+        "size_value": "30",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": "capsule",
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER392",
+        "source_variant_id": "60943615820110",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-gut-health-30-caps?variant=60943615820110",
+        "source_body_sha256": "cd66cd6ef0ee3d998e99d61c1d1c0e3590233eec3e994a4d1a154850aba25fbd",
+        "raw_shopify_options": {
+          "Size": "30 Caps"
+        },
+        "source_title": "PER4M Gut Health 30 Capsules",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Gut-Health-30-Caps/",
+            "sha256": "6ba6ac16465b5053419dcd2e5774841f84ebadd837b430f881cb3ec5d57e5054",
+            "sku_excerpt": " United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 30 Caps PER392 Best Before Date : 31/08/2029 Sign In To See Prices Product Information Nutritional Information Barcodes Gut Heal"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/gut-health-capsules",
+          "variants": [
+            {
+              "id": "56833736343934",
+              "sku": "PFGUTH001",
+              "title": "30 servings"
+            }
+          ],
+          "body_sha256": "a74b8779343bebbcd4bc4031320595df8098b8378f29a637477e0ba644091ccc"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1258",
+          "retailer_id": "10",
+          "product_id": "797",
+          "product_variant_id": "2792",
+          "external_product_id": "10913655718226",
+          "external_variant_id": "53897141911890",
+          "external_sku": "PFGUTH001",
+          "external_name": "Per4m Advanced Gut Health | 30 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-gut-health-30-capsules?variant=53897141911890",
+          "offer_id": "1072",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1258",
+          "retailer_id": "10",
+          "product_id": "797",
+          "product_variant_id": "2792",
+          "external_product_id": "10913655718226",
+          "external_variant_id": "53897141911890",
+          "external_sku": "PFGUTH001",
+          "external_name": "Per4m Advanced Gut Health | 30 Capsules",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-advanced-gut-health-30-capsules?variant=53897141911890",
+          "offer_id": "1072",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 30,
+        "unit_type": "capsule",
+        "serving_count_verified": 30
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      }
+    },
+    {
+      "sku": "PER170",
+      "product_id": "800",
+      "variant_id": "2893",
+      "product_name": "Per4m D3 & K2 120 Tablets",
+      "variant_name": "120 Servings",
+      "pack_facts": {
+        "physical_amount": 120,
+        "unit": "tablet",
+        "servings": 120,
+        "units_per_serving": 1
+      },
+      "current_product_fields": {
+        "product_format": "tablet",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2893",
+        "product_id": "800",
+        "display_name": "120 Servings",
+        "flavour_label": null,
+        "size_value": "120",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER170",
+        "source_variant_id": "60870227525966",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-d3-plus-k2-120-tabs?variant=60870227525966",
+        "source_body_sha256": "686eb6529e36edc7cc5bc6e53b66b92e1b4ece40f42af1ac2a357832ef7f7dad",
+        "raw_shopify_options": {
+          "Size": "120 Tabs"
+        },
+        "source_title": "Per4m D3 Plus K2 120 Tabs",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-D3-Plus-K2/",
+            "sha256": "664df17e56cb46e1f95a5abf7eda4cc5da1d8c2ac23950c23c2e6654c11dd4a5",
+            "sku_excerpt": "United Kingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 120 Tabs PER170 Best Before Date : 30/04/2029 Sign In To See Prices Product Information Nutritional Information Barcodes D3 Plus "
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/vitamin-d3-plus-k2-tablets",
+          "variants": [
+            {
+              "id": "56834098004350",
+              "sku": "PFD3K2001",
+              "title": "120 servings"
+            }
+          ],
+          "body_sha256": "b621ea7cb2792eb69129d7eebe244a94300f02233f57ac1e79058cd86a0dc594"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1261",
+          "retailer_id": "10",
+          "product_id": "800",
+          "product_variant_id": "2893",
+          "external_product_id": "10913901936978",
+          "external_variant_id": "53898924458322",
+          "external_sku": "PFD3K2001",
+          "external_name": "Per4m D3 & K2 120 Tablets",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-d3-k2-120-tablets?variant=53898924458322",
+          "offer_id": "1075",
+          "in_stock": true
+        },
+        {
+          "id": "2813",
+          "retailer_id": "12",
+          "product_id": "800",
+          "product_variant_id": "2893",
+          "external_product_id": "327062344315",
+          "external_variant_id": "v1|327062344315|0",
+          "external_sku": null,
+          "external_name": "Per4m D3 & K2 120 Tablets",
+          "external_gtin": "5060660084265",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327062344315",
+          "offer_id": "2627",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1261",
+          "retailer_id": "10",
+          "product_id": "800",
+          "product_variant_id": "2893",
+          "external_product_id": "10913901936978",
+          "external_variant_id": "53898924458322",
+          "external_sku": "PFD3K2001",
+          "external_name": "Per4m D3 & K2 120 Tablets",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-d3-k2-120-tablets?variant=53898924458322",
+          "offer_id": "1075",
+          "in_stock": true
+        },
+        {
+          "id": "2813",
+          "retailer_id": "12",
+          "product_id": "800",
+          "product_variant_id": "2893",
+          "external_product_id": "327062344315",
+          "external_variant_id": "v1|327062344315|0",
+          "external_sku": null,
+          "external_name": "Per4m D3 & K2 120 Tablets",
+          "external_gtin": "5060660084265",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/327062344315",
+          "offer_id": "2627",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "unit_count": 120,
+        "unit_type": "tablet",
+        "serving_count_verified": 120
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      }
+    },
+    {
+      "sku": "PER191",
+      "product_id": "927",
+      "variant_id": "2927",
+      "product_name": "PER4M Relax Hot Chocolate 375g",
+      "variant_name": "375g",
+      "pack_facts": {
+        "physical_amount": 375,
+        "unit": "g",
+        "servings": 25,
+        "units_per_serving": 15
+      },
+      "current_product_fields": {
+        "product_format": "powder",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": null,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "2927",
+        "product_id": "927",
+        "display_name": "375g",
+        "flavour_label": null,
+        "size_value": "375",
+        "size_unit": "g",
+        "pack_count": "1",
+        "product_format": null,
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER191",
+        "source_variant_id": "60935490011470",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-relax-stress-support-375g?variant=60935490011470",
+        "source_body_sha256": "8af35022e79181d66c00e0d9000691777e56bbe36418ae061eae8b4e3b222cf1",
+        "raw_shopify_options": {
+          "Flavour": "Chocolate"
+        },
+        "source_title": "PER4M Relax Stress Support 375g",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Relax-Stress-Support-375g/",
+            "sha256": "38a9af66ff47cfc08c336fa70a5673f680ac36d9edf8683e26bce6a93b5eec9a",
+            "sku_excerpt": "ingdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 375g / Chocolate PER191 Best Before Date : 31/05/2028 Sign In To See Prices Product Information Nutritional Information Barcodes PER4M RE"
+          }
+        ],
+        "manufacturer": {
+          "url": "https://per4mbetter.com/products/relax-hot-chocolate",
+          "variants": [
+            {
+              "id": "56833871053182",
+              "sku": "PFMSTRESS001",
+              "title": "375g"
+            }
+          ],
+          "body_sha256": "204433ef2246aef79e95f20c44314985fd7b9e30b7638a03ee2c685bbddfdd09"
+        }
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1649",
+          "retailer_id": "10",
+          "product_id": "927",
+          "product_variant_id": "2927",
+          "external_product_id": "10571983323474",
+          "external_variant_id": "52637027303762",
+          "external_sku": "PFM20001",
+          "external_name": "PER4M Relax Hot Chocolate 375g",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-relax-hot-chocolate-stress-support-375g?variant=52637027303762",
+          "offer_id": "1463",
+          "in_stock": true
+        },
+        {
+          "id": "2816",
+          "retailer_id": "12",
+          "product_id": "927",
+          "product_variant_id": "2927",
+          "external_product_id": "326818790418",
+          "external_variant_id": "v1|326818790418|0",
+          "external_sku": null,
+          "external_name": "PER4M Relax Hot Chocolate 375g",
+          "external_gtin": "5060660085620",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/326818790418",
+          "offer_id": "2630",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1649",
+          "retailer_id": "10",
+          "product_id": "927",
+          "product_variant_id": "2927",
+          "external_product_id": "10571983323474",
+          "external_variant_id": "52637027303762",
+          "external_sku": "PFM20001",
+          "external_name": "PER4M Relax Hot Chocolate 375g",
+          "external_gtin": null,
+          "external_options": {},
+          "external_url": "https://jonssupplements.co.uk/products/per4m-relax-hot-chocolate-stress-support-375g?variant=52637027303762",
+          "offer_id": "1463",
+          "in_stock": true
+        },
+        {
+          "id": "2816",
+          "retailer_id": "12",
+          "product_id": "927",
+          "product_variant_id": "2927",
+          "external_product_id": "326818790418",
+          "external_variant_id": "v1|326818790418|0",
+          "external_sku": null,
+          "external_name": "PER4M Relax Hot Chocolate 375g",
+          "external_gtin": "5060660085620",
+          "external_options": {
+            "Variant": "Default"
+          },
+          "external_url": "https://www.ebay.co.uk/itm/326818790418",
+          "offer_id": "2630",
+          "in_stock": true
+        }
+      ],
+      "disposition": "EXACT_PACK_EVIDENCE_REVIEW_DRAFT",
+      "proposed_dimensions": {
+        "net_weight_g": 375,
+        "serving_count_verified": 25,
+        "serving_size_g": 15
+      },
+      "dimensions_qualification": "REVIEW_DRAFT_NO_INSTALLED_PROTECTED_DIMENSION_WRITE_CONTRACT",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      },
+      "format": {
+        "operation": {
+          "table": "product_variants",
+          "product_id": "927",
+          "product_variant_id": "2927",
+          "field": "product_format",
+          "expected_before": null,
+          "reviewed_after": "powder"
+        },
+        "prepared_sha256": "294034f9b3c56d0ce25cb3636b3ec15bf80a7e472077a13c915be8308e5e88cb",
+        "path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per191-format-prepared-package.json",
+        "preflight_receipt": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per191-format-protected-preflight.json",
+        "expected_delta": {
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 0,
+          "offers": 0,
+          "history": 0,
+          "metadata_variant_rows": 1
+        },
+        "protected_preflight": "PASS",
+        "preflight_business_writes": 0,
+        "preflight_sha256": "fb6add5ad77225139b896fc35069e41c8444015cab4d4f7ce69a8c31fe6da489"
+      }
+    },
+    {
+      "sku": "PER147",
+      "product_id": "680",
+      "variant_id": "2989",
+      "product_name": "PER4M Micronised Creatine 150g",
+      "variant_name": "150g",
+      "pack_facts": {
+        "physical_amount": 150,
+        "unit": "g",
+        "servings": 50,
+        "units_per_serving": 3
+      },
+      "current_product_fields": {
+        "product_format": "powder",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": "150",
+        "servings": null,
+        "serving_count_verified": 50,
+        "serving_size_g": "3",
+        "unit_pricing_verified": true,
+        "nutrition_verified": true,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": "3"
+      },
+      "current_variant": {
+        "id": "2989",
+        "product_id": "680",
+        "display_name": "150g",
+        "flavour_label": null,
+        "size_value": "150",
+        "size_unit": "g",
+        "pack_count": "1",
+        "product_format": "powder",
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER147",
+        "source_variant_id": "60943918137678",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-creatine-150g?variant=60943918137678",
+        "source_body_sha256": "539446902a2a3dd385912782365f0750edb93336ea85e156676e23ff11f8ac66",
+        "raw_shopify_options": {
+          "Flavour": "Unflavoured"
+        },
+        "source_title": "Per4m Creatine 150g",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Creatine-150g/",
+            "sha256": "1c462ddb2ab57d1e11b1707219c4874d0eaa6c468882b2321436039fad4e8373",
+            "sku_excerpt": "gdom of Great Britain and Northern Ireland + More Details Hover to zoom Tap to expand Click to expand Tap to expand 150g / Unflavoured PER147 Best Before Date : 30/09/2028 Sign In To See Prices Product Information Nutritional Information Barcodes Creatine"
+          }
+        ],
+        "manufacturer": null
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "690",
+          "retailer_id": "9",
+          "product_id": "680",
+          "product_variant_id": "2989",
+          "external_product_id": "10028467093744",
+          "external_variant_id": "49744981426416",
+          "external_sku": null,
+          "external_name": "PER4M Micronised Creatine 150g",
+          "external_gtin": null,
+          "external_options": null,
+          "external_url": "https://fithouse.uk/products/per4m-micronised-creatine-150g?variant=49744981426416",
+          "offer_id": "698",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "690",
+          "retailer_id": "9",
+          "product_id": "680",
+          "product_variant_id": "2989",
+          "external_product_id": "10028467093744",
+          "external_variant_id": "49744981426416",
+          "external_sku": null,
+          "external_name": "PER4M Micronised Creatine 150g",
+          "external_gtin": null,
+          "external_options": null,
+          "external_url": "https://fithouse.uk/products/per4m-micronised-creatine-150g?variant=49744981426416",
+          "offer_id": "698",
+          "in_stock": true
+        }
+      ],
+      "disposition": "DIMENSIONS_ALREADY_VERIFIED_EXACT_FLAVOUR_REVIEW_REQUIRED",
+      "proposed_dimensions": null,
+      "dimensions_qualification": "NO_DIMENSION_WRITE_REQUIRED",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0
+      }
+    },
+    {
+      "sku": "PER039",
+      "product_id": "782",
+      "variant_id": "987",
+      "product_name": "PER4M Amino Burn 30 servings",
+      "variant_name": "MANGO ORANGE / 30 servings",
+      "pack_facts": {
+        "physical_amount": 240,
+        "unit": "g",
+        "servings": 30,
+        "units_per_serving": 8
+      },
+      "current_product_fields": {
+        "product_format": "powder",
+        "unit_count": null,
+        "unit_type": null,
+        "net_weight_g": null,
+        "servings": 30,
+        "serving_count_verified": null,
+        "serving_size_g": null,
+        "unit_pricing_verified": false,
+        "nutrition_verified": false,
+        "protein_per_serving_g": null,
+        "creatine_per_serving_g": null
+      },
+      "current_variant": {
+        "id": "987",
+        "product_id": "782",
+        "display_name": "MANGO ORANGE / 30 servings",
+        "flavour_label": "MANGO ORANGE",
+        "size_value": "30",
+        "size_unit": "servings",
+        "pack_count": "1",
+        "product_format": "powder",
+        "is_active": true,
+        "nutrition_override": {}
+      },
+      "source": {
+        "source_sku": "PER039",
+        "source_variant_id": "60943562375502",
+        "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-amino-burn-240g?variant=60943562375502",
+        "source_body_sha256": "197516bdac8f8a7fedb395d77a1659b4acaa07abc2385c4dcdc2493c984858fe",
+        "raw_shopify_options": {
+          "Flavour": "Mango Orange"
+        },
+        "source_title": "Per4m Amino Burn 240g",
+        "trade": [
+          {
+            "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Amino-Burn-240g/",
+            "sha256": "991d565974843b84d88dc8ab1a8f863bb861568b217d10b8d0c231ba3de19dcc",
+            "sku_excerpt": "lick to expand Tap to expand 240g / Lemon Lime Popsicle PER040 Best Before Date : 31/07/2028 Sign In To See Prices 240g / Mango Orange PER039 Sign In To See Prices 240g / Strawberry Lime Twist PER038 Best Before Date : 31/07/2028 Sign In To See Prices Pro"
+          }
+        ],
+        "manufacturer": null,
+        "corroboration": [
+          "https://www.dolphinfitness.co.uk/en/per4m-amino-burn-240g/260551/mango-orange",
+          "https://nutricircle.co.uk/products/per4m-amino-burn-mango-orange-240g"
+        ]
+      },
+      "affected_variant_mappings": [
+        {
+          "id": "1155",
+          "retailer_id": "9",
+          "product_id": "782",
+          "product_variant_id": "987",
+          "external_product_id": "9347422978288",
+          "external_variant_id": "47199447482608",
+          "external_sku": null,
+          "external_name": "PER4M Amino Burn 30 servings",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "MANGO ORANGE",
+            "option2": null,
+            "option3": null
+          },
+          "external_url": "https://fithouse.uk/products/per4m-amino-burn-advanced-energy-focus-formula?variant=47199447482608",
+          "offer_id": "969",
+          "in_stock": true
+        }
+      ],
+      "affected_product_mappings": [
+        {
+          "id": "1153",
+          "retailer_id": "9",
+          "product_id": "782",
+          "product_variant_id": "986",
+          "external_product_id": "9347422978288",
+          "external_variant_id": "47199447548144",
+          "external_sku": null,
+          "external_name": "PER4M Amino Burn 30 servings",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "LEMON LIME POPSICLE",
+            "option2": null,
+            "option3": null
+          },
+          "external_url": "https://fithouse.uk/products/per4m-amino-burn-advanced-energy-focus-formula?variant=47199447548144",
+          "offer_id": "967",
+          "in_stock": false
+        },
+        {
+          "id": "1155",
+          "retailer_id": "9",
+          "product_id": "782",
+          "product_variant_id": "987",
+          "external_product_id": "9347422978288",
+          "external_variant_id": "47199447482608",
+          "external_sku": null,
+          "external_name": "PER4M Amino Burn 30 servings",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "MANGO ORANGE",
+            "option2": null,
+            "option3": null
+          },
+          "external_url": "https://fithouse.uk/products/per4m-amino-burn-advanced-energy-focus-formula?variant=47199447482608",
+          "offer_id": "969",
+          "in_stock": true
+        },
+        {
+          "id": "1164",
+          "retailer_id": "9",
+          "product_id": "782",
+          "product_variant_id": "988",
+          "external_product_id": "9347422978288",
+          "external_variant_id": "47199447515376",
+          "external_sku": null,
+          "external_name": "PER4M Amino Burn 30 servings",
+          "external_gtin": null,
+          "external_options": {
+            "option1": "STRAWBERRY LIME",
+            "option2": null,
+            "option3": null
+          },
+          "external_url": "https://fithouse.uk/products/per4m-amino-burn-advanced-energy-focus-formula?variant=47199447515376",
+          "offer_id": "978",
+          "in_stock": true
+        },
+        {
+          "id": "1366",
+          "retailer_id": "10",
+          "product_id": "782",
+          "product_variant_id": "1252",
+          "external_product_id": "10914301608274",
+          "external_variant_id": "53899532566866",
+          "external_sku": "PFBURN003",
+          "external_name": "PER4M Amino Burn 30 servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "240g",
+            "Flavour": "Lemon Lime Popsicle"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-amino-burn-240g?variant=53899532566866",
+          "offer_id": "1180",
+          "in_stock": true
+        },
+        {
+          "id": "6247",
+          "retailer_id": "17",
+          "product_id": "782",
+          "product_variant_id": "1252",
+          "external_product_id": "16093476553038",
+          "external_variant_id": "60943562408270",
+          "external_sku": "PER040",
+          "external_name": "PER4M Amino Burn 30 servings",
+          "external_gtin": null,
+          "external_options": {
+            "Flavour": "Lemon Lime Popsicle"
+          },
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-amino-burn-240g?variant=60943562408270",
+          "offer_id": "6060",
+          "in_stock": true
+        },
+        {
+          "id": "1367",
+          "retailer_id": "10",
+          "product_id": "782",
+          "product_variant_id": "1253",
+          "external_product_id": "10914301608274",
+          "external_variant_id": "53899532599634",
+          "external_sku": "PFBURN001",
+          "external_name": "PER4M Amino Burn 30 servings",
+          "external_gtin": null,
+          "external_options": {
+            "Size": "240g",
+            "Flavour": "Strawberry Lime"
+          },
+          "external_url": "https://jonssupplements.co.uk/products/per4m-amino-burn-240g?variant=53899532599634",
+          "offer_id": "1181",
+          "in_stock": true
+        }
+      ],
+      "disposition": "ATTACHED_FITHOUSE_PACK_LABEL_OR_GTIN_REQUIRED",
+      "proposed_dimensions": {
+        "net_weight_g": 240,
+        "serving_count_verified": 30,
+        "serving_size_g": 8
+      },
+      "dimensions_qualification": "EVIDENCE_HOLD",
+      "proposed_dimension_delta": {
+        "canonical_products": 0,
+        "canonical_variants": 0,
+        "mappings": 0,
+        "offers": 0,
+        "history": 0,
+        "metadata_product_rows": 1
+      }
+    }
+  ],
+  "product_dimension_execution_status": "The verified-product-data V1 import validates candidates and disables apply. The guarded pack-correction V1 only replaces an existing non-null weight and V2 only fills a null format. Variant nutrition requires verified protein or creatine and does not support physical counts. Keep each current before-state and other retailer pack binding."
+}

@@ -1,0 +1,168 @@
+{
+  "checkpoint": {
+    "offers": 1330,
+    "in_stock": 1092,
+    "out_of_stock": 238
+  },
+  "production_retailer_id": 17,
+  "main_commit": "6c6b115982f9cfcf37cc6faae67214f5100af356",
+  "source": {
+    "sha256": "14ebb872edd2829a03026a120e4b36387b6b36f95d1912ac608e5ae5dc99dc70",
+    "captured_at": "2026-12-10T16:01:34.649Z",
+    "parents": 1081,
+    "variants": 2681
+  },
+  "delta": {
+    "mappings": 1,
+    "offers": 1,
+    "initial_price_history": 1,
+    "products": 0,
+    "canonical_variants": 0,
+    "retailers": 0,
+    "existing_variant_nutrition_overrides": 4,
+    "other_canonical_metadata": 0
+  },
+  "per064": {
+    "package_sha256": "e206b35fa7395415c4f350f9c9cd149b5dc69c5a21096fa3fc2335db2f96b0ce",
+    "readback_at": "2026-12-10T16:05:17.971Z",
+    "row": {
+      "plan_fingerprint": "263db80e31da6c53bc4f5c5c8416e0a3",
+      "product_id": "328",
+      "product_variant_id": "991",
+      "retailer_product_id": "6310",
+      "offer_id": "6123",
+      "price_history_id": "81043",
+      "external_variant_id": "60739629089102",
+      "product_name": "Per4m Isolate Zero 900g",
+      "variant_name": "Chocolate Brownie batter / 900g",
+      "price": "44.84",
+      "shipping_cost": "2.49",
+      "total_price": "47.33",
+      "in_stock": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629089102&bg_ref=1MzLuFD8Vv",
+      "artifact_sha256": "b36f170a06ba96a7a82c613e362b8d1b0daa9668110d8b07fa552b7b9afd9979",
+      "source_row_fingerprint": "7c5e8594fee5a75959c0ce216ad07c6147c6fc2be07966de2cac3f38d1b4fa14",
+      "plan_kind": "manual",
+      "source_options": {
+        "Flavour": "Choc Brownie Batter"
+      },
+      "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629089102",
+      "canonical_slug": "per4m-isolate-zero-900g",
+      "kind": "existing",
+      "canonical_product_action": "existing",
+      "replay": "REJECTED_ZERO_WRITES"
+    },
+    "public": {
+      "offer_id": "6123",
+      "external_variant_id": "60739629089102",
+      "canonical_variant_id": "991",
+      "page": "https://www.supplementscout.co.uk/product/per4m-isolate-zero-900g?variant=991",
+      "http": 200,
+      "heading": "Per4m Isolate Zero 900g",
+      "selected": "Chocolate Brownie batter / 900g Net weight 900 g Lowest delivered price £47.33 £44.84 product + £2.49 delivery Precision Performance Labs Price checked 10 Decem",
+      "flavour_visible": true,
+      "size": 900,
+      "unit": "g",
+      "pack": 1,
+      "visible_unit_size": true,
+      "visible_pack": true,
+      "in_stock": true,
+      "exact_purchase_link_present": true,
+      "selected_retailer_card_values": {
+        "Product": "£44.84",
+        "Delivery": "£2.49",
+        "Total": "£47.33"
+      },
+      "exact_comparison_scope": true,
+      "delivered_gbp": 47.33,
+      "delivered_gbp_visible": true,
+      "affiliate_destination_verified": true,
+      "physical_grams_separately_visible": null,
+      "pass": true
+    }
+  },
+  "per191": {
+    "package_sha256": "365cc980cc59539b471b698fac2440b3497c05354b27e88ae7077671185bb4c9",
+    "status": "BLOCKED_AT_APPLY",
+    "reason": "variant evidence flavour mismatch",
+    "proof": true,
+    "plan_fingerprint": "b06423c6d7038dd206ffbdddf2b44533",
+    "canonical_product": 927,
+    "canonical_variant": 2927,
+    "shopify_variant": "60935490011470",
+    "canonical_flavour": null,
+    "approved_native_flavour": "Chocolate",
+    "reconciliation_at": "2026-12-10T16:25:40.600Z",
+    "unconsumed_approval_expiry": "2026-12-10T16:20:38.928Z",
+    "active_approval": false,
+    "next": "Review exact canonical Chocolate flavour metadata and attached retailer identities under separate owner authority before fresh V2 execution qualification."
+  },
+  "preservation": {
+    "as_of": "2026-12-10T16:21:49.281Z",
+    "counts": {
+      "offers": 1330,
+      "in_stock": 1092,
+      "out_of_stock": 238
+    },
+    "freeze": {
+      "registered": 0,
+      "enabled": 0,
+      "unexpired": 0
+    },
+    "ledger": 277,
+    "rpc": {
+      "oid": 425638,
+      "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+    },
+    "legacy_variant_991": {
+      "id": "991",
+      "product_id": "328",
+      "display_name": "Chocolate Brownie batter / 900g",
+      "flavour_code": "chocolate brownie batter",
+      "flavour_label": "Chocolate Brownie batter",
+      "size_value": "900",
+      "size_unit": "g",
+      "pack_count": 1,
+      "product_format": "powder",
+      "is_active": true,
+      "is_default": false,
+      "gtin": null
+    },
+    "owner_choice": "PRESERVE_LIVE_EXISTING_RECORDS_AND_CURRENT_REFRESH_SCOPE",
+    "current_lots": "UNRESOLVED",
+    "historical_evidence_ref": "PPLABS-1283-GORILLALPHA-PRECAUTION-PROPOSAL-2026-12-10.json",
+    "verified_unchanged": {
+      "products": 2,
+      "canonical_variants": 31,
+      "retailer_mappings": 52,
+      "offer_rows": 52,
+      "approved_10reps_bindings": 25
+    },
+    "approved_10reps_manifest": {
+      "path": "config/retailers/10reps-approved-offer-manifest.json",
+      "sha256": "5b5c4583fc456a0cc2d1348bcada5e07faa18be3fadd8bafb8de01b9dcf7c4f8"
+    },
+    "write_scope_excluded_existing_gorillalpha_history": true,
+    "held_unpublished_skus": [
+      "GOR001",
+      "GOR066",
+      "GOR071",
+      "GOR067"
+    ],
+    "supplier_request_sent": false,
+    "public_pages": [
+      {
+        "id": "1276",
+        "url": "https://www.supplementscout.co.uk/product/gorillalpha-ibiza-juice-pre-workout-480g",
+        "status": 200,
+        "purchase_links_present": true
+      },
+      {
+        "id": "1280",
+        "url": "https://www.supplementscout.co.uk/product/gorillalpha-yeti-juice-pre-workout-480g",
+        "status": 200,
+        "purchase_links_present": true
+      }
+    ]
+  }
+}

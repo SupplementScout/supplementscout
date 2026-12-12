@@ -1,0 +1,1204 @@
+{
+  "status": "PENDING_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-10T11:03:08.540Z",
+  "source_sha256": "1d816130f0dde22b2bba0a1bfab8a774031cfb0174e7abaf71b50500d70304d9",
+  "source_families": [
+    {
+      "family": "Trained By JP Performance Fuel Intra Workout 1kg",
+      "canonical_product_id": "1597",
+      "shopify_parent_id": "16093589602638",
+      "anchor_source_variant": "60943906439502",
+      "anchor_variant_id": "5210",
+      "anchor_offer_id": "5933",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Trained-By-JP/Trained-By-JP-Performance-Fuel-Intra-Workout-1kg/"
+      ],
+      "size": 1000,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943906472270",
+          "canonical_product_id": "1597",
+          "source_sku": "TBJ066",
+          "flavour": "Berry Burst",
+          "native_options": {
+            "Flavour": "Berry Burst"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-performance-fuel-intra-workout-1kg?variant=60943906472270",
+          "physical_dimensions": {
+            "size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093589602638",
+          "price_gbp": "35.44",
+          "delivered_gbp": "37.93",
+          "in_stock": true,
+          "plan_fingerprint": "f30ec2786767cdf162b7b6e352df1241",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943906505038",
+          "canonical_product_id": "1597",
+          "source_sku": "TBJ064",
+          "flavour": "Pina Colada",
+          "native_options": {
+            "Flavour": "Pina Colada"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/trained-by-jp-performance-fuel-intra-workout-1kg?variant=60943906505038",
+          "physical_dimensions": {
+            "size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093589602638",
+          "price_gbp": "35.44",
+          "delivered_gbp": "37.93",
+          "in_stock": true,
+          "plan_fingerprint": "8080323c22703a16fb7fa1f8e24b3804",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Endurance Recovery 1.5kg",
+      "canonical_product_id": "1598",
+      "shopify_parent_id": "16093554409806",
+      "anchor_source_variant": "60943823536462",
+      "anchor_variant_id": "5211",
+      "anchor_offer_id": "5934",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Endurance-Recovery-1-5kg/"
+      ],
+      "size": 1500,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943823569230",
+          "canonical_product_id": "1598",
+          "source_sku": "APP284",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-endurance-recovery-1-5kg?variant=60943823569230",
+          "physical_dimensions": {
+            "size": 1500,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093554409806",
+          "price_gbp": "24.56",
+          "delivered_gbp": "27.05",
+          "in_stock": true,
+          "plan_fingerprint": "776ca370a4f40e5720ab858e8af6b467",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943823601998",
+          "canonical_product_id": "1598",
+          "source_sku": "APP286",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-endurance-recovery-1-5kg?variant=60943823601998",
+          "physical_dimensions": {
+            "size": 1500,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093554409806",
+          "price_gbp": "24.56",
+          "delivered_gbp": "27.05",
+          "in_stock": true,
+          "plan_fingerprint": "8921360b52a646c2f3fa0422a7bfec40",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "USN Diet Fuel Ultralean 2kg",
+      "canonical_product_id": "1599",
+      "shopify_parent_id": "16080854614350",
+      "anchor_source_variant": "60870329893198",
+      "anchor_variant_id": "5212",
+      "anchor_offer_id": "5935",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/USN/USN-Diet-Fuel-Ultralean-2kg/"
+      ],
+      "size": 2000,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60870329925966",
+          "canonical_product_id": "1599",
+          "source_sku": "USN063",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-diet-fuel-ultralean-2kg?variant=60870329925966",
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080854614350",
+          "price_gbp": "51.58",
+          "delivered_gbp": "54.07",
+          "in_stock": true,
+          "plan_fingerprint": "477be32fc5fffa01d1c91c27f8b4a47c",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870329958734",
+          "canonical_product_id": "1599",
+          "source_sku": "USN062",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/usn-diet-fuel-ultralean-2kg?variant=60870329958734",
+          "physical_dimensions": {
+            "size": 2000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080854614350",
+          "price_gbp": "51.58",
+          "delivered_gbp": "54.07",
+          "in_stock": true,
+          "plan_fingerprint": "9da712db8f964b29073478c9434eb0fd",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Protein Crunch Bar 12 x 62g",
+      "canonical_product_id": "1600",
+      "shopify_parent_id": "16093495198030",
+      "anchor_source_variant": "60943617392974",
+      "anchor_variant_id": "5213",
+      "anchor_offer_id": "5936",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Protein-Crunch-Bar-12x62g/"
+      ],
+      "size": 62,
+      "unit": "g",
+      "format": "bar",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60943617425742",
+          "canonical_product_id": "1600",
+          "source_sku": "APP301",
+          "flavour": "Milk Chocolate Caramel",
+          "native_options": {
+            "Flavour": "Milk Chocolate Caramel"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-crunch-bar-12x62g?variant=60943617425742",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16093495198030",
+          "price_gbp": "24.80",
+          "delivered_gbp": "27.29",
+          "in_stock": true,
+          "plan_fingerprint": "7df8e90e8031180101cecff4490ad1ab",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943617458510",
+          "canonical_product_id": "1600",
+          "source_sku": "APP302",
+          "flavour": "Milk Chocolate Peanut",
+          "native_options": {
+            "Flavour": "Milk Chocolate Peanut"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-crunch-bar-12x62g?variant=60943617458510",
+          "physical_dimensions": {
+            "size": 62,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16093495198030",
+          "price_gbp": "24.80",
+          "delivered_gbp": "27.29",
+          "in_stock": true,
+          "plan_fingerprint": "7c43cf38386ba31eb84037f025d20aff",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Warrior Creatine Protein Bars 12 x 75g",
+      "canonical_product_id": "1601",
+      "shopify_parent_id": "16054760440142",
+      "anchor_source_variant": "60720079733070",
+      "anchor_variant_id": "5214",
+      "anchor_offer_id": "5937",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Warrior/Warrior-Creatine-Bars-12x75g/"
+      ],
+      "size": 75,
+      "unit": "g",
+      "format": "bar",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60879806693710",
+          "canonical_product_id": "1601",
+          "source_sku": "WAR172",
+          "flavour": "Chocolate Orange",
+          "native_options": {
+            "Flavour": "Chocolate Orange"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/war173?variant=60879806693710",
+          "physical_dimensions": {
+            "size": 75,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16054760440142",
+          "price_gbp": "18.33",
+          "delivered_gbp": "20.82",
+          "in_stock": true,
+          "plan_fingerprint": "db8036c95ad4732c2a5c0e8fd87679fd",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60879806726478",
+          "canonical_product_id": "1601",
+          "source_sku": "WAR174",
+          "flavour": "Salted Caramel Brownie",
+          "native_options": {
+            "Flavour": "Salted Caramel Brownie"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/war173?variant=60879806726478",
+          "physical_dimensions": {
+            "size": 75,
+            "unit": "g",
+            "format": "bar",
+            "pack": 12
+          },
+          "source_parent": "16054760440142",
+          "price_gbp": "18.33",
+          "delivered_gbp": "20.82",
+          "in_stock": true,
+          "plan_fingerprint": "c50c08b891ccca3412cada2002bc8189",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "QNT Delicious Whey Shake Tetra 12 x 330ml",
+      "canonical_product_id": "1602",
+      "shopify_parent_id": "16080860250446",
+      "anchor_source_variant": "60870342574414",
+      "anchor_variant_id": "5215",
+      "anchor_offer_id": "5938",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Ready-To-Drinks/QNT-Delicious-Whey-Shake-Tetra-12x330ml/"
+      ],
+      "size": 330,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60870342607182",
+          "canonical_product_id": "1602",
+          "source_sku": "QNT009",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/qnt-delicious-whey-shake-tetra-12x330ml?variant=60870342607182",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16080860250446",
+          "price_gbp": "30.24",
+          "delivered_gbp": "32.73",
+          "in_stock": true,
+          "plan_fingerprint": "6d5275a953af695531091d257ff7e8ee",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60881540284750",
+          "canonical_product_id": "1602",
+          "source_sku": "QNT008",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/qnt-delicious-whey-shake-tetra-12x330ml?variant=60881540284750",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16080860250446",
+          "price_gbp": "30.24",
+          "delivered_gbp": "32.73",
+          "in_stock": true,
+          "plan_fingerprint": "7449e182518d65b78a04a2d15cc6ab5d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Conteh Sports The Stim 255g",
+      "canonical_product_id": "1603",
+      "shopify_parent_id": "16080851042638",
+      "anchor_source_variant": "60870321668430",
+      "anchor_variant_id": "5216",
+      "anchor_offer_id": "5939",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Conteh-Sports/Conteh-Sports-The-Stim-255g/"
+      ],
+      "size": 255,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60870321701198",
+          "canonical_product_id": "1603",
+          "source_sku": "CON055",
+          "flavour": "Tropical",
+          "native_options": {
+            "Flavour": "Tropical"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/conteh-sports-the-stim-255g?variant=60870321701198",
+          "physical_dimensions": {
+            "size": 255,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080851042638",
+          "price_gbp": "23.94",
+          "delivered_gbp": "26.43",
+          "in_stock": true,
+          "plan_fingerprint": "00139ee8950a328262d562e5413e648e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870321733966",
+          "canonical_product_id": "1603",
+          "source_sku": "CON054",
+          "flavour": "Strawberry Bubblegum",
+          "native_options": {
+            "Flavour": "Strawberry Bubblegum"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/conteh-sports-the-stim-255g?variant=60870321733966",
+          "physical_dimensions": {
+            "size": 255,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080851042638",
+          "price_gbp": "23.94",
+          "delivered_gbp": "26.43",
+          "in_stock": true,
+          "plan_fingerprint": "f9b2553a5d3cc2cb3e94f1573b70a818",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Mountain Joe's Protein Brownie 10 x 60g",
+      "canonical_product_id": "1604",
+      "shopify_parent_id": "16080857399630",
+      "anchor_source_variant": "60870334415182",
+      "anchor_variant_id": "5217",
+      "anchor_offer_id": "5940",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Mountain-Joes/Mountain-Joe-s-Protein-Brownie-10x60g/"
+      ],
+      "size": 60,
+      "unit": "g",
+      "format": "snack",
+      "pack": 10,
+      "rows": [
+        {
+          "source_variant_id": "60870334447950",
+          "canonical_product_id": "1604",
+          "source_sku": "MOU005",
+          "flavour": "Chocolate Caramel",
+          "native_options": {
+            "Flavour": "Chocolate Caramel"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/mountain-joes-protein-brownie-10x60g?variant=60870334447950",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "g",
+            "format": "snack",
+            "pack": 10
+          },
+          "source_parent": "16080857399630",
+          "price_gbp": "22.55",
+          "delivered_gbp": "25.04",
+          "in_stock": true,
+          "plan_fingerprint": "2dcd057430cf9c5ce25e2b361c49b3a8",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870334480718",
+          "canonical_product_id": "1604",
+          "source_sku": "MOU015",
+          "flavour": "Chocolate Peanut",
+          "native_options": {
+            "Flavour": "Chocolate Peanut"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/mountain-joes-protein-brownie-10x60g?variant=60870334480718",
+          "physical_dimensions": {
+            "size": 60,
+            "unit": "g",
+            "format": "snack",
+            "pack": 10
+          },
+          "source_parent": "16080857399630",
+          "price_gbp": "22.55",
+          "delivered_gbp": "25.04",
+          "in_stock": true,
+          "plan_fingerprint": "6a0c3b8662a89a6087403324027004ea",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Misfits Plant-Based Protein Bar 15 x 50g",
+      "canonical_product_id": "1605",
+      "shopify_parent_id": "16093482680654",
+      "anchor_source_variant": "60943589146958",
+      "anchor_variant_id": "5218",
+      "anchor_offer_id": "5941",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Misfits/Misfits-Plant-Based-Protein-Bar-15x50g/"
+      ],
+      "size": 50,
+      "unit": "g",
+      "format": "bar",
+      "pack": 15,
+      "rows": [
+        {
+          "source_variant_id": "60943589179726",
+          "canonical_product_id": "1605",
+          "source_sku": "MIS014",
+          "flavour": "Peanut Butter Fudge",
+          "native_options": {
+            "Flavour": "Peanut Butter Fudge"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/misfits-plant-based-protein-bar-15x50g?variant=60943589179726",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "g",
+            "format": "bar",
+            "pack": 15
+          },
+          "source_parent": "16093482680654",
+          "price_gbp": "33.59",
+          "delivered_gbp": "36.08",
+          "in_stock": true,
+          "plan_fingerprint": "357ec229ed326b266a29daab10f9c049",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943589212494",
+          "canonical_product_id": "1605",
+          "source_sku": "MIS016",
+          "flavour": "Cookie Dough",
+          "native_options": {
+            "Flavour": "Cookie Dough"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/misfits-plant-based-protein-bar-15x50g?variant=60943589212494",
+          "physical_dimensions": {
+            "size": 50,
+            "unit": "g",
+            "format": "bar",
+            "pack": 15
+          },
+          "source_parent": "16093482680654",
+          "price_gbp": "33.59",
+          "delivered_gbp": "36.08",
+          "in_stock": true,
+          "plan_fingerprint": "eda702ae2897cbf5e2d9c4c332caccce",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "MyProtein Extra Protein Cookie 12 x 75g",
+      "canonical_product_id": "1606",
+      "shopify_parent_id": "16134188761422",
+      "anchor_source_variant": "61148354675022",
+      "anchor_variant_id": "5219",
+      "anchor_offer_id": "5942",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/Black-Friday/MyProtein-Extra-Cookie-12x75g-Cookies-and-Cream/"
+      ],
+      "size": 75,
+      "unit": "g",
+      "format": "snack",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "61148354707790",
+          "canonical_product_id": "1606",
+          "source_sku": "MYP302",
+          "flavour": "Chocolate Orange",
+          "native_options": {
+            "Flavour": "Chocolate Orange"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/myprotein-extra-cookie-12x75g?variant=61148354707790",
+          "physical_dimensions": {
+            "size": 75,
+            "unit": "g",
+            "format": "snack",
+            "pack": 12
+          },
+          "source_parent": "16134188761422",
+          "price_gbp": "28.67",
+          "delivered_gbp": "31.16",
+          "in_stock": true,
+          "plan_fingerprint": "95b3150b35319d21bb3df28c77563a0c",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "61356745097550",
+          "canonical_product_id": "1606",
+          "source_sku": "MYP301",
+          "flavour": "White Chocolate Almond",
+          "native_options": {
+            "Flavour": "White Chocolate Almond"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/myprotein-extra-cookie-12x75g?variant=61356745097550",
+          "physical_dimensions": {
+            "size": 75,
+            "unit": "g",
+            "format": "snack",
+            "pack": 12
+          },
+          "source_parent": "16134188761422",
+          "price_gbp": "28.67",
+          "delivered_gbp": "31.16",
+          "in_stock": true,
+          "plan_fingerprint": "531c375e5d6a538e0a033f971b5507a1",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Hydration+ Electrolyte & Vitamin Powder Sticks 7 x 8g",
+      "canonical_product_id": "1607",
+      "shopify_parent_id": "16057984024910",
+      "anchor_source_variant": "60746140320078",
+      "anchor_variant_id": "5220",
+      "anchor_offer_id": "5943",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Hydration-Electrolyte-Vitamin-Powder-Sticks-7x8g/"
+      ],
+      "size": 8,
+      "unit": "g",
+      "format": "sachet",
+      "pack": 7,
+      "rows": [
+        {
+          "source_variant_id": "60881486807374",
+          "canonical_product_id": "1607",
+          "source_sku": "APP567",
+          "flavour": "Strawberry Raspberry",
+          "native_options": {
+            "Flavour": "Strawberry Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-hydration-electrolyte-vitamin-powder-sticks-7x8g-lemon-and-lime?variant=60881486807374",
+          "physical_dimensions": {
+            "size": 8,
+            "unit": "g",
+            "format": "sachet",
+            "pack": 7
+          },
+          "source_parent": "16057984024910",
+          "price_gbp": "14.39",
+          "delivered_gbp": "16.88",
+          "in_stock": true,
+          "plan_fingerprint": "925b47e9b418672fac8c1bd59a58826c",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60945592090958",
+          "canonical_product_id": "1607",
+          "source_sku": "APP565",
+          "flavour": "Blue Raspberry",
+          "native_options": {
+            "Flavour": "Blue Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-hydration-electrolyte-vitamin-powder-sticks-7x8g-lemon-and-lime?variant=60945592090958",
+          "physical_dimensions": {
+            "size": 8,
+            "unit": "g",
+            "format": "sachet",
+            "pack": 7
+          },
+          "source_parent": "16057984024910",
+          "price_gbp": "14.09",
+          "delivered_gbp": "16.58",
+          "in_stock": true,
+          "plan_fingerprint": "8dc0b3e2fa357d4822ca8c6eba7d2d33",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "NXT Nutrition TNT Nuclear 12 x 330ml",
+      "canonical_product_id": "1608",
+      "shopify_parent_id": "16054836625742",
+      "anchor_source_variant": "60721027645774",
+      "anchor_variant_id": "5221",
+      "anchor_offer_id": "5944",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/NXT-Nutrition/NXT-Nutrition-TNT-Nuclear-12x330ml/"
+      ],
+      "size": 330,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 12,
+      "rows": [
+        {
+          "source_variant_id": "60881529930062",
+          "canonical_product_id": "1608",
+          "source_sku": "NXT203",
+          "flavour": "Lemonade",
+          "native_options": {
+            "Flavour": "Lemonade"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt202?variant=60881529930062",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16054836625742",
+          "price_gbp": "23.97",
+          "delivered_gbp": "26.46",
+          "in_stock": true,
+          "plan_fingerprint": "82a05f2bf3f09222a26145ae7526a02a",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60881537204558",
+          "canonical_product_id": "1608",
+          "source_sku": "NXT201",
+          "flavour": "Cherry Cola",
+          "native_options": {
+            "Flavour": "Cherry Cola"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt202?variant=60881537204558",
+          "physical_dimensions": {
+            "size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 12
+          },
+          "source_parent": "16054836625742",
+          "price_gbp": "23.97",
+          "delivered_gbp": "26.46",
+          "in_stock": true,
+          "plan_fingerprint": "b62bea229f7663e57f6c21923df1c601",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "NXT Nutrition CRE Hydrate 360g",
+      "canonical_product_id": "1609",
+      "shopify_parent_id": "16063798378830",
+      "anchor_source_variant": "60774254051662",
+      "anchor_variant_id": "5222",
+      "anchor_offer_id": "5945",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Hydration/NXT-Nutrition-CRE-Hydrate-360g/"
+      ],
+      "size": 360,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60774254084430",
+          "canonical_product_id": "1609",
+          "source_sku": "NXT170",
+          "flavour": "Pineapple",
+          "native_options": {
+            "Size": "360g",
+            "Flavour": "Pineapple"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-cre-hydrate?variant=60774254084430",
+          "physical_dimensions": {
+            "size": 360,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16063798378830",
+          "price_gbp": "20.81",
+          "delivered_gbp": "23.3",
+          "in_stock": true,
+          "plan_fingerprint": "bdc7307b74b3693d9ebdf41f9fdff30f",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60798166106446",
+          "canonical_product_id": "1609",
+          "source_sku": "NXT172",
+          "flavour": "Unflavoured",
+          "native_options": {
+            "Size": "360g",
+            "Flavour": "Unflavoured"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nxt-nutrition-cre-hydrate?variant=60798166106446",
+          "physical_dimensions": {
+            "size": 360,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16063798378830",
+          "price_gbp": "20.81",
+          "delivered_gbp": "23.3",
+          "in_stock": true,
+          "plan_fingerprint": "e95a1a0a2b80372603c03c07f286c0f7",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "NutriSport 90+ Protein 4 Phase Blend 1kg",
+      "canonical_product_id": "1610",
+      "shopify_parent_id": "16093486973262",
+      "anchor_source_variant": "60943598780750",
+      "anchor_variant_id": "5223",
+      "anchor_offer_id": "5946",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Powders/NutriSport-90-Protein-4-Phase-Blend-1Kg/"
+      ],
+      "size": 1000,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943598747982",
+          "canonical_product_id": "1610",
+          "source_sku": "NSP213",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-4-phase-blend-1kg?variant=60943598747982",
+          "physical_dimensions": {
+            "size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093486973262",
+          "price_gbp": "19.36",
+          "delivered_gbp": "21.85",
+          "in_stock": false,
+          "plan_fingerprint": "60335e88be0517c6eeb05a78880fbc5b",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943598813518",
+          "canonical_product_id": "1610",
+          "source_sku": "NSP212",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-4-phase-blend-1kg?variant=60943598813518",
+          "physical_dimensions": {
+            "size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093486973262",
+          "price_gbp": "19.36",
+          "delivered_gbp": "21.85",
+          "in_stock": false,
+          "plan_fingerprint": "1adfae5d17a56e92aac8cc92d949816d",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943598846286",
+          "canonical_product_id": "1610",
+          "source_sku": "NSP210",
+          "flavour": "Chocolate",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-4-phase-blend-1kg?variant=60943598846286",
+          "physical_dimensions": {
+            "size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093486973262",
+          "price_gbp": "19.36",
+          "delivered_gbp": "21.85",
+          "in_stock": true,
+          "plan_fingerprint": "c6d076422b63ca2a99d0c15f7461a8f5",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943598879054",
+          "canonical_product_id": "1610",
+          "source_sku": "NSP211",
+          "flavour": "Raspberry",
+          "native_options": {
+            "Flavour": "Raspberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/nutrisport-90-protein-4-phase-blend-1kg?variant=60943598879054",
+          "physical_dimensions": {
+            "size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093486973262",
+          "price_gbp": "19.36",
+          "delivered_gbp": "21.85",
+          "in_stock": true,
+          "plan_fingerprint": "35c61579e0ef3e0cc09d559e0c94d021",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "PhD Nutrition Diet Whey 600g",
+      "canonical_product_id": "1611",
+      "shopify_parent_id": "16080854909262",
+      "anchor_source_variant": "60870330384718",
+      "anchor_variant_id": "5224",
+      "anchor_offer_id": "5947",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/PhD-Nutrition/PhD-Nutrition-Diet-Whey-600g/"
+      ],
+      "size": 600,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60870330417486",
+          "canonical_product_id": "1611",
+          "source_sku": "PHD170",
+          "flavour": "Vanilla Creme",
+          "native_options": {
+            "Flavour": "Vanilla Creme"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/phd-nutrition-diet-whey-600g?variant=60870330417486",
+          "physical_dimensions": {
+            "size": 600,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080854909262",
+          "price_gbp": "23.49",
+          "delivered_gbp": "25.98",
+          "in_stock": true,
+          "plan_fingerprint": "b2d9f39e19ec95d0e5fc96eddf4e88f8",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870330450254",
+          "canonical_product_id": "1611",
+          "source_sku": "PHD172",
+          "flavour": "Strawb Delight",
+          "native_options": {
+            "Flavour": "Strawb Delight"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/phd-nutrition-diet-whey-600g?variant=60870330450254",
+          "physical_dimensions": {
+            "size": 600,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080854909262",
+          "price_gbp": "23.49",
+          "delivered_gbp": "25.98",
+          "in_stock": true,
+          "plan_fingerprint": "065688a3778a8b5420d4cf83b8d34349",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "MARCHON Whey Protein 900g",
+      "canonical_product_id": "1612",
+      "shopify_parent_id": "16080854352206",
+      "anchor_source_variant": "60870329401678",
+      "anchor_variant_id": "5225",
+      "anchor_offer_id": "5948",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Marchon-Supplements/Marchon-Supplements-Whey-Protein-900g-Roll-Boys/"
+      ],
+      "size": 900,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60870329434446",
+          "canonical_product_id": "1612",
+          "source_sku": "MCH040",
+          "flavour": "Roll Boys (Cinnamon Roll)",
+          "native_options": {
+            "Flavour": "Roll Boys (Cinnamon Roll)"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/marchon-supplements-whey-protein-900g?variant=60870329434446",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080854352206",
+          "price_gbp": "41.84",
+          "delivered_gbp": "44.33",
+          "in_stock": false,
+          "plan_fingerprint": "b68de03474374652cb1fba4281444f5e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870329467214",
+          "canonical_product_id": "1612",
+          "source_sku": "MCH012",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/marchon-supplements-whey-protein-900g?variant=60870329467214",
+          "physical_dimensions": {
+            "size": 900,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16080854352206",
+          "price_gbp": "41.84",
+          "delivered_gbp": "44.33",
+          "in_stock": true,
+          "plan_fingerprint": "8728e3e187b63038b154f5039deef393",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Pharma Grade PUMP 400g",
+      "canonical_product_id": "1613",
+      "shopify_parent_id": "16093562274126",
+      "anchor_source_variant": "60943836938574",
+      "anchor_variant_id": "5228",
+      "anchor_offer_id": "5956",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Pharma-Grade/Pharma-Grade-PUMP-400g/"
+      ],
+      "size": 400,
+      "unit": "g",
+      "format": "powder",
+      "pack": 1,
+      "rows": [
+        {
+          "source_variant_id": "60943836971342",
+          "canonical_product_id": "1613",
+          "source_sku": "GRA005",
+          "flavour": "Cherry Lime",
+          "native_options": {
+            "Flavour": "Cherry Lime"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/pharma-grade-pump-400g?variant=60943836971342",
+          "physical_dimensions": {
+            "size": 400,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "source_parent": "16093562274126",
+          "price_gbp": "31.04",
+          "delivered_gbp": "33.53",
+          "in_stock": true,
+          "plan_fingerprint": "d96824360e213a79eab6f9e61c0c967a",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943837004110",
+          "canonical_product_id": "1613",
+          "source_sku": "GRA004",
+          "flavour": "Sour Gummy",
+          "native_options": {
+            "Flavour": "Sour Gummy"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/pharma-grade-pump-400g?variant=60943837004110",
+          "physical_dimensions": {
+            "size": 400,
+            "unit": "g",
+            "format": "powder",
+            "pack": 1
+          },
+          "validation_reason": "conflicting variant evidence: product format"
+        }
+      ]
+    },
+    {
+      "family": "UFIT 50g High Protein Milkshake 8 x 500ml",
+      "canonical_product_id": "1614",
+      "shopify_parent_id": "16053995110734",
+      "anchor_source_variant": "60714123886926",
+      "anchor_variant_id": "5229",
+      "anchor_offer_id": "5957",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-RTDs/UFIT-Protein-RTD-8x500ml/"
+      ],
+      "size": 500,
+      "unit": "ml",
+      "format": "liquid",
+      "pack": 8,
+      "rows": [
+        {
+          "source_variant_id": "60871778238798",
+          "canonical_product_id": "1614",
+          "source_sku": "UFT029",
+          "flavour": "Strawberry",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/uft041?variant=60871778238798",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "source_parent": "16053995110734",
+          "price_gbp": "22.96",
+          "delivered_gbp": "25.45",
+          "in_stock": true,
+          "plan_fingerprint": "59f7c6917ec5a8f4acffcd8246c8ee51",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60871778271566",
+          "canonical_product_id": "1614",
+          "source_sku": "UFT031",
+          "flavour": "Vanilla",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/uft041?variant=60871778271566",
+          "physical_dimensions": {
+            "size": 500,
+            "unit": "ml",
+            "format": "liquid",
+            "pack": 8
+          },
+          "source_parent": "16053995110734",
+          "price_gbp": "26.78",
+          "delivered_gbp": "29.27",
+          "in_stock": true,
+          "plan_fingerprint": "a74a7cbeb0fddc8bde49c5d9d74cf5ad",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": [
+    {
+      "source_variant_id": "60943837004110",
+      "canonical_product_id": "1613",
+      "source_sku": "GRA004",
+      "flavour": "Sour Gummy",
+      "native_options": {
+        "Flavour": "Sour Gummy"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/pharma-grade-pump-400g?variant=60943837004110",
+      "physical_dimensions": {
+        "size": 400,
+        "unit": "g",
+        "format": "powder",
+        "pack": 1
+      },
+      "validation_reason": "conflicting variant evidence: product format"
+    }
+  ]
+}

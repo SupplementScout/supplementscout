@@ -1,0 +1,52 @@
+{
+  "status": "PENDING_SEPARATE_METADATA_AND_IDENTITY_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "canonical_product_id": 328,
+  "canonical_variant_id": 991,
+  "before": {
+    "id": "991",
+    "product_id": "328",
+    "display_name": "Chocolate Brownie batter / 900g",
+    "flavour_code": "chocolate brownie batter",
+    "flavour_label": "Chocolate Brownie batter",
+    "size_value": "900",
+    "size_unit": "g",
+    "pack_count": 1,
+    "product_format": null,
+    "is_active": true,
+    "is_default": false,
+    "gtin": null
+  },
+  "proposed_patch": {
+    "product_format": "powder"
+  },
+  "expected_delta": {
+    "canonical_variant_metadata_rows": 1,
+    "mappings": 0,
+    "offers": 0,
+    "history": 0,
+    "canonical_products": 0,
+    "canonical_variants": 0
+  },
+  "source_sku": "PER064",
+  "source_variant_id": "60739629089102",
+  "native_options": {
+    "Flavour": "Choc Brownie Batter"
+  },
+  "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-isolate-zero-900g?variant=60739629089102",
+  "trade": [
+    {
+      "url": "https://www.tropicanawholesale.com/shop-by-brand/Per4m/Per4m-Isolate-Zero-900g/",
+      "sha256": "7a0503426611238f91bb1c6c3b154c7c5a0c2f1240a0be2938d1e47e4134f6f7",
+      "sku_excerpt": "09/2028 Sign In To See Prices 900g / Cereal Milk PER087 Best Before Date : 31/08/2028 Sign In To See Prices 900g / Choc Brownie Batter PER064 Best Before Date : 30/11/2028 Sign In To See Prices 900g / Chocolate Creme PER012 Best Before Date : 30/11/2028 S"
+    }
+  ],
+  "rationale": "Exact PER064 trade pack and verified canonical peer support powder and 900g. The variant has null format. Retain the existing identity. The publication contracts prohibit canonical metadata edits. Existing reviewed physical-size projection evaluates eligible evidence; it does not fill product format. Any approved format change needs its own reviewed operation, independent readback, exact row-specific flavour alias approval and separately sealed publication.",
+  "proposed_alias": {
+    "native": "Choc Brownie Batter",
+    "canonical": "Chocolate Brownie batter",
+    "canonical_product_id": 328,
+    "canonical_variant_id": 991
+  }
+}

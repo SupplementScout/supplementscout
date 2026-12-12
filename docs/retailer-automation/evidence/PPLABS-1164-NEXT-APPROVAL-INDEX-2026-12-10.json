@@ -1,0 +1,212 @@
+{
+  "status": "PENDING_EXACT_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_snapshot": "1d816130f0dde22b2bba0a1bfab8a774031cfb0174e7abaf71b50500d70304d9",
+  "verified_baseline": 1164,
+  "required_sequence": [
+    "Revalidate current source, production before-state and sealed bytes",
+    "Obtain exact approval for all selected scopes",
+    "Execute under existing roles with per-batch single-use approvals and independent readback"
+  ],
+  "fighter_shots": {
+    "rows": 6,
+    "in_stock": 5,
+    "identity_already_approved_sha256": "b3ce51bf935dfa6377a9d086bacf90f2fc02ff7ccf1db8e3b8450c45b757bec8",
+    "approval": {
+      "file": "PPLABS-1164-FIGHTER-SHOTS-SPLIT-APPROVAL-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/fighter-shots-six-exact-split-approval-index.json",
+      "sha256": "d79bce9e2630549849c10dd7d813e09cfb08c856c8ba4f233d401cc5fc16695f",
+      "expected_delta": null
+    },
+    "children": [
+      {
+        "sku": "FIG003",
+        "source_variant_id": "60870228705614",
+        "file": "PPLABS-1164-FIGHTER-SHOTS-FIG003-APPROVAL-2026-12-10.json",
+        "sha256": "1a229aa96a7434295e2ecfc04c28e4e9a46a355c563f88151187f0ca55be908b"
+      },
+      {
+        "sku": "FIG001",
+        "source_variant_id": "60870228738382",
+        "file": "PPLABS-1164-FIGHTER-SHOTS-FIG001-APPROVAL-2026-12-10.json",
+        "sha256": "a05d3b07ff62ef5deaba9d98ca04949fd70f0b626ec3ebf352d2176eeb3ecfc3"
+      },
+      {
+        "sku": "FIG002",
+        "source_variant_id": "60870228771150",
+        "file": "PPLABS-1164-FIGHTER-SHOTS-FIG002-APPROVAL-2026-12-10.json",
+        "sha256": "c57e258c16abadf36b7279efed5fea12d3abec96d2d180f2f79d6cb2b8e5b706"
+      },
+      {
+        "sku": "FIG005",
+        "source_variant_id": "60870228803918",
+        "file": "PPLABS-1164-FIGHTER-SHOTS-FIG005-APPROVAL-2026-12-10.json",
+        "sha256": "daacc4fe9ca6429c38925a476b43723b63835d08ba8ebddb5f558620f93b87d7"
+      },
+      {
+        "sku": "FIG007",
+        "source_variant_id": "60870228836686",
+        "file": "PPLABS-1164-FIGHTER-SHOTS-FIG007-APPROVAL-2026-12-10.json",
+        "sha256": "2dce125bac1732027b6e01dc4270525db1bd5e6bb1ad8dcde49c6a7c7bfbbbdc"
+      },
+      {
+        "sku": "FIG004",
+        "source_variant_id": "60870228869454",
+        "file": "PPLABS-1164-FIGHTER-SHOTS-FIG004-APPROVAL-2026-12-10.json",
+        "sha256": "fac0a4999df0eb2d848b6c5f3de8db656a73c4f85aaa8be8c1fcaf033e053a87"
+      }
+    ],
+    "expected_delta": {
+      "products": 6,
+      "variants": 6,
+      "offers": 6,
+      "mappings": 6,
+      "initial_history": 6
+    }
+  },
+  "anchor_siblings": {
+    "rows": 38,
+    "in_stock": 35,
+    "identity": {
+      "file": "PPLABS-1164-DEPENDENT-IDENTITY-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/38-production-bound-dependent-identities.json",
+      "sha256": "c0d3229f083a493f7e48a31709c1d8508f5e045b594536854846916cb11f16fc",
+      "expected_delta": null
+    },
+    "publication": {
+      "file": "PPLABS-1164-DEPENDENT-APPROVAL-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/38-production-bound-dependent-siblings-v2-owner-package.json",
+      "sha256": "e8977aaa1fc75898ba7af990eb541025578553d865fd9845e9bfea22e54ef498",
+      "expected_delta": {
+        "source_rows": 37,
+        "in_stock": 34,
+        "out_of_stock": 3,
+        "canonical_products": 0,
+        "canonical_variants": 37,
+        "mappings": 37,
+        "offers": 37,
+        "initial_history": 37
+      }
+    },
+    "addendum": {
+      "identity": {
+        "file": "PPLABS-1164-DEPENDENT-GRA004-IDENTITY-2026-12-10.json",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/GRA004-structured-production-bound-dependent-identities.json",
+        "sha256": "dde22afafc491d180449534adf3e62f77c4ece128791d15213c2190a0f4b98ee",
+        "expected_delta": null
+      },
+      "publication": {
+        "file": "PPLABS-1164-DEPENDENT-GRA004-APPROVAL-2026-12-10.json",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/GRA004-structured-production-bound-dependent-siblings-v2-owner-package.json",
+        "sha256": "4f3d43f87da697b198e42b9f16fa018a43f55445be58dbfc02d03ee127bcc7c4",
+        "expected_delta": {
+          "source_rows": 1,
+          "in_stock": 1,
+          "out_of_stock": 0,
+          "canonical_products": 0,
+          "canonical_variants": 1,
+          "mappings": 1,
+          "offers": 1,
+          "initial_history": 1
+        }
+      },
+      "note": "Using the existing importer structured source fields preserves the literal native flavour and independently verified powder format."
+    }
+  },
+  "high_value": {
+    "rows": 15,
+    "in_stock": 14,
+    "identity": {
+      "file": "PPLABS-1164-HIGH-VALUE-IDENTITY-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/ranked-high-value-1164-identity.json",
+      "sha256": "861167a80ffa668ebd121e68325b9fdf7fcfd381bf42f0eba05908f42afecf73",
+      "expected_delta": null
+    },
+    "publications": [
+      {
+        "file": "PPLABS-1164-HIGH-VALUE-EXISTING-TARGETS-APPROVAL-2026-12-10.json",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/ranked-high-value-1164-existing-targets-v2-owner-package.json",
+        "sha256": "eea3d572e6cb473ae20dbe2f8708148d887389f7007e1197b88be2562e04c4de",
+        "expected_delta": {
+          "source_rows": 6,
+          "in_stock": 5,
+          "out_of_stock": 1,
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 6,
+          "offers": 6,
+          "initial_history": 6
+        }
+      },
+      {
+        "file": "PPLABS-1164-HIGH-VALUE-EXISTING-FAMILY-VARIANTS-APPROVAL-2026-12-10.json",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/ranked-high-value-1164-existing-family-variants-v2-owner-package.json",
+        "sha256": "7fc82bf6fb9c69ba97e40ea390871879ecefd54a95af4f5e9ff040d1ebffa74e",
+        "expected_delta": {
+          "source_rows": 3,
+          "in_stock": 3,
+          "out_of_stock": 0,
+          "canonical_products": 0,
+          "canonical_variants": 3,
+          "mappings": 3,
+          "offers": 3,
+          "initial_history": 3
+        }
+      },
+      {
+        "file": "PPLABS-1164-HIGH-VALUE-NEW-FAMILY-ANCHORS-APPROVAL-2026-12-10.json",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/ranked-high-value-1164-new-family-anchors-v2-owner-package.json",
+        "sha256": "11ce3b56fd046a63541de9ac05304ad10d5aa0cd6c4d391d594147e6b76c24a4",
+        "expected_delta": {
+          "source_rows": 6,
+          "in_stock": 6,
+          "out_of_stock": 0,
+          "canonical_products": 6,
+          "canonical_variants": 6,
+          "mappings": 6,
+          "offers": 6,
+          "initial_history": 6
+        }
+      }
+    ]
+  },
+  "conditional_v2_delta": {
+    "offers": 59,
+    "mappings": 59,
+    "initial_history": 59,
+    "canonical_products": 12,
+    "canonical_variants": 53,
+    "retailers": 0
+  },
+  "v4_aliases_separate": {
+    "identity": {
+      "file": "PPLABS-1164-ALIAS-IDENTITY-DECISIONS-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/alias-63-readable-identity-decisions.json",
+      "sha256": "ed5c0a48343a460e0c4fc5fd3bd520e98e91be5dd6919629c3ecc7dbe94cab77",
+      "expected_delta": null
+    },
+    "proposed_scope": {
+      "file": "PPLABS-1164-ALIAS-V4-PROPOSED-PUBLICATION-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1113/alias-v4-proposed-publication-scope.json",
+      "sha256": "88024ffe174158b90d3d34dd2a80828b23bbc7565672add813ceba1dfc7fb86b",
+      "expected_delta": {
+        "mappings": 28,
+        "offers": 28,
+        "initial_history": 28,
+        "canonical_products": 0,
+        "canonical_variants": 0
+      }
+    },
+    "rows": 28,
+    "in_stock": 21,
+    "status": "Owner identity approval required before preparing exact row-bound V4 envelopes, protected qualification and new publication approval",
+    "proposed_delta": {
+      "mappings": 28,
+      "offers": 28,
+      "initial_history": 28,
+      "canonical_products": 0,
+      "canonical_variants": 0
+    }
+  }
+}

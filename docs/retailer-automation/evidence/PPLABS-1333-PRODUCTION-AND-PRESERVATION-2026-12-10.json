@@ -1,0 +1,260 @@
+{
+  "status": "PASS",
+  "counts": {
+    "offers": 1333,
+    "in_stock": 1093,
+    "out_of_stock": 240
+  },
+  "readback_at": "2026-12-10T17:08:09.551Z",
+  "ledger": 277,
+  "rpc": {
+    "oid": 425638,
+    "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+  },
+  "freeze": {
+    "registered": 0,
+    "enabled": 0,
+    "active": 0
+  },
+  "gor": {
+    "products": 2,
+    "offers": 52,
+    "bindings": 25,
+    "held_published": 0
+  },
+  "rows": [
+    {
+      "sku": "PER300",
+      "product_id": "844",
+      "product_variant_id": "1225",
+      "retailer_product_id": "6311",
+      "offer_id": "6124",
+      "price_history_id": "81044",
+      "external_variant_id": "60870333628750",
+      "product_name": "PER4M Protein Pancakes 16 Servings",
+      "variant_name": "Caramel Biscuit / 16servings",
+      "price": "26.21",
+      "shipping_cost": "2.49",
+      "total_price": "28.70",
+      "in_stock": false,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333628750&bg_ref=1MzLuFD8Vv",
+      "source_options": {
+        "Flavour": "Caramel Biscuit"
+      },
+      "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333628750",
+      "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333628750&bg_ref=1MzLuFD8Vv",
+      "canonical_slug": "per4m-protein-pancakes-16-servings",
+      "replay": "REJECTED_ZERO_WRITES"
+    },
+    {
+      "sku": "PER261",
+      "product_id": "844",
+      "product_variant_id": "1226",
+      "retailer_product_id": "6312",
+      "offer_id": "6125",
+      "price_history_id": "81045",
+      "external_variant_id": "60870333595982",
+      "product_name": "PER4M Protein Pancakes 16 Servings",
+      "variant_name": "Chocolate Chip / 16servings",
+      "price": "26.21",
+      "shipping_cost": "2.49",
+      "total_price": "28.70",
+      "in_stock": false,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333595982&bg_ref=1MzLuFD8Vv",
+      "source_options": {
+        "Flavour": "Chocolate Chip"
+      },
+      "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333595982",
+      "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60870333595982&bg_ref=1MzLuFD8Vv",
+      "canonical_slug": "per4m-protein-pancakes-16-servings",
+      "replay": "REJECTED_ZERO_WRITES"
+    },
+    {
+      "sku": "PER260",
+      "product_id": "844",
+      "product_variant_id": "2771",
+      "retailer_product_id": "6313",
+      "offer_id": "6126",
+      "price_history_id": "81046",
+      "external_variant_id": "60943700066638",
+      "product_name": "PER4M Protein Pancakes 16 Servings",
+      "variant_name": "Blueberry Muffin / 16servings",
+      "price": "25.64",
+      "shipping_cost": "2.49",
+      "total_price": "28.13",
+      "in_stock": true,
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60943700066638&bg_ref=1MzLuFD8Vv",
+      "source_options": {
+        "Flavour": "Blueberry Muffin"
+      },
+      "direct_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60943700066638",
+      "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/per4m-protein-pancakes-1200g?variant=60943700066638&bg_ref=1MzLuFD8Vv",
+      "canonical_slug": "per4m-protein-pancakes-16-servings",
+      "replay": "REJECTED_ZERO_WRITES"
+    }
+  ],
+  "exact_scoped_delta": {
+    "mappings": 3,
+    "offers": 3,
+    "initial_history": 3,
+    "canonical_products": 0,
+    "canonical_variants": 0,
+    "canonical_metadata_fields": 0,
+    "retailers": 0
+  },
+  "replay_writes": 0,
+  "source": {
+    "capture": "2026-12-10T16:58:02.138Z",
+    "sha256": "9731850b5ef89d87fd49116449742df94a5e494e85fbabfa75b33293cf4c9dc4",
+    "parents": 1090,
+    "variants": 2694
+  },
+  "public": {
+    "status": "PASS",
+    "rows": [
+      {
+        "offer_id": "6124",
+        "external_variant_id": "60870333628750",
+        "canonical_variant_id": "1225",
+        "page": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=1225",
+        "http": 200,
+        "heading": "PER4M Protein Pancakes 16 servings",
+        "selected": "Caramel Biscuit / 16servings Net weight 1.2 kg Verified servings 16 servings Protein per serving 20 g protein per serving Lowest delivered price £23.88 £19.89 p",
+        "flavour_visible": true,
+        "size": 16,
+        "unit": "servings",
+        "pack": 1,
+        "visible_unit_size": true,
+        "visible_pack": true,
+        "in_stock": false,
+        "exact_purchase_link_present": false,
+        "selected_retailer_card_values": {},
+        "exact_comparison_scope": true,
+        "delivered_gbp": 28.7,
+        "delivered_gbp_visible": false,
+        "affiliate_destination_verified": true,
+        "physical_grams_separately_visible": null,
+        "physical_and_serving_visible": true,
+        "pass": true
+      },
+      {
+        "offer_id": "6125",
+        "external_variant_id": "60870333595982",
+        "canonical_variant_id": "1226",
+        "page": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=1226",
+        "http": 200,
+        "heading": "PER4M Protein Pancakes 16 servings",
+        "selected": "Chocolate Chip / 16servings Net weight 1.2 kg Verified servings 16 servings Protein per serving 20 g protein per serving Out of stock Price unavailable A curren",
+        "flavour_visible": true,
+        "size": 16,
+        "unit": "servings",
+        "pack": 1,
+        "visible_unit_size": true,
+        "visible_pack": true,
+        "in_stock": false,
+        "exact_purchase_link_present": false,
+        "selected_retailer_card_values": {},
+        "exact_comparison_scope": true,
+        "delivered_gbp": 28.7,
+        "delivered_gbp_visible": false,
+        "affiliate_destination_verified": true,
+        "physical_grams_separately_visible": null,
+        "physical_and_serving_visible": true,
+        "pass": true
+      },
+      {
+        "offer_id": "6126",
+        "external_variant_id": "60943700066638",
+        "canonical_variant_id": "2771",
+        "page": "https://www.supplementscout.co.uk/product/per4m-protein-pancakes-16-servings?variant=2771",
+        "http": 200,
+        "heading": "PER4M Protein Pancakes 16 servings",
+        "selected": "Blueberry Muffin / 16servings Net weight 1.2 kg Verified servings 16 servings Protein per serving 20 g protein per serving Lowest delivered price £23.88 £19.89",
+        "flavour_visible": true,
+        "size": 16,
+        "unit": "servings",
+        "pack": 1,
+        "visible_unit_size": true,
+        "visible_pack": true,
+        "in_stock": true,
+        "exact_purchase_link_present": true,
+        "selected_retailer_card_values": {
+          "Product": "£25.64",
+          "Delivery": "£2.49",
+          "Total": "£28.13"
+        },
+        "exact_comparison_scope": true,
+        "delivered_gbp": 28.13,
+        "delivered_gbp_visible": true,
+        "affiliate_destination_verified": true,
+        "physical_grams_separately_visible": null,
+        "physical_and_serving_visible": true,
+        "pass": true
+      }
+    ]
+  },
+  "outer_rehearsal": {
+    "status": "PASS",
+    "production_authority": false,
+    "role_acl_denials": 3,
+    "rows": [
+      {
+        "sku": "PER300",
+        "version": 2,
+        "approval": "CONSUMED",
+        "delta": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "exact_plan_fingerprint": "93f5dcb7676de4b2da7ef5a2bf9d3d59",
+        "existing_physical_size": 1200,
+        "rollback": true
+      },
+      {
+        "sku": "PER261",
+        "version": 2,
+        "approval": "CONSUMED",
+        "delta": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "exact_plan_fingerprint": "ad5350efd3184fc38971155b87b2264e",
+        "existing_physical_size": 1200,
+        "rollback": true
+      },
+      {
+        "sku": "PER260",
+        "version": 2,
+        "approval": "CONSUMED",
+        "delta": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "exact_plan_fingerprint": "5da864c04a58006a4a98b53c4b20dfb7",
+        "existing_physical_size": 1200,
+        "rollback": true
+      },
+      {
+        "sku": "PER262",
+        "version": 4,
+        "approval": "CONSUMED",
+        "delta": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "exact_plan_fingerprint": "5af3514c854cc814102a5e9086800c4c",
+        "existing_physical_size": 1200,
+        "rollback": true
+      }
+    ],
+    "post_rollback": "0:0:0:0"
+  }
+}

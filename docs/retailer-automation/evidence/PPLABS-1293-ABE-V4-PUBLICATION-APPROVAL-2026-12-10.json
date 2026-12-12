@@ -1,0 +1,88 @@
+{
+  "status": "PENDING_EXACT_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "owner_identity_manifest_sha256": "fb2f868ddbdba182a23c3208da97afecfec98fb9ee1257249a8770f4c59a8f91",
+  "identity_approved_at": "2026-12-10T13:57:13.379Z",
+  "source_capture_at": "2026-12-10T13:57:54.353Z",
+  "source_sha256": "cdd9d629def1ae4bb0941f464f58e0ba7780fece2bba2fcf19eb7b0dfe4a4543",
+  "protected_read_only_qualified": 2,
+  "exact_deltas": {
+    "mappings": 2,
+    "offers": 2,
+    "initial_history": 2,
+    "products": 0,
+    "variants": 0,
+    "canonical_metadata_updates": 0,
+    "retailers": 0
+  },
+  "batches": [
+    {
+      "profile": "abe-two-exact-alias-v4-paid-1",
+      "source_file": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1283/abe-two-exact-alias-v4-paid-1-source.json",
+      "source_sha256": "4f5b220528a34619330e3f10bb8f96b2baeb6a3bfe9186ae0a0a027c4ec1b690",
+      "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1283/abe-two-exact-alias-v4-paid-1-dry-run.json",
+      "dry_run_sha256": "dbbc3565739b5b3ff29e206a4137eee3dd42f21aad25fd3c74c345a08bae8b9f",
+      "run_id": "bf2508d8-ec6a-4f8c-949e-578a4d079664",
+      "rows": [
+        {
+          "sku": "APP004",
+          "source_variant_id": "60766286807374",
+          "canonical_product_id": "881",
+          "canonical_variant_id": "1388",
+          "source_flavour": "Energy",
+          "canonical_flavour": "Energy Flavour",
+          "in_stock": true,
+          "status": "PROTECTED_READ_ONLY_PASS",
+          "plan_fingerprint": "e1d1dd0c9f8d5528b265d2a142dd0bfe",
+          "source_row_fingerprint": "f7272a13e38f9c6b565f2f27af11466f12e8ab4d38620f27b34ca6d3f3ad1670",
+          "envelope_sha256": "54a7c253794a602814bdd4f2bf96b0dec7104e653c235b0a9512364ec3ce9319",
+          "raw_options": {
+            "Flavour": "Energy"
+          },
+          "product_name": "ABE All Black Everything Pre-Workout 375g",
+          "pack": [
+            "375",
+            "g",
+            "1",
+            "powder"
+          ],
+          "price": "22.85",
+          "shipping": "2.49",
+          "delivered": "25.34",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766286807374",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766286807374&bg_ref=1MzLuFD8Vv"
+        },
+        {
+          "sku": "APP065",
+          "source_variant_id": "60766287200590",
+          "canonical_product_id": "881",
+          "canonical_variant_id": "1389",
+          "source_flavour": "Strawberry Mojito",
+          "canonical_flavour": "Strwberry Mojito",
+          "in_stock": true,
+          "status": "PROTECTED_READ_ONLY_PASS",
+          "plan_fingerprint": "dc95b025c64bda16d51c4e60da18435d",
+          "source_row_fingerprint": "b790a5d93a12d51dd15adf15f05875c4d0d31492f27c4a3ddc4229bcb34aaf12",
+          "envelope_sha256": "167e4dac39805071752aac73f93353e457f72d1b21522dee877313c637ba366b",
+          "raw_options": {
+            "Flavour": "Strawberry Mojito"
+          },
+          "product_name": "ABE All Black Everything Pre-Workout 375g",
+          "pack": [
+            "375",
+            "g",
+            "1",
+            "powder"
+          ],
+          "price": "22.85",
+          "shipping": "2.49",
+          "delivered": "25.34",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766287200590",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-abe-375g?variant=60766287200590&bg_ref=1MzLuFD8Vv"
+        }
+      ]
+    }
+  ]
+}

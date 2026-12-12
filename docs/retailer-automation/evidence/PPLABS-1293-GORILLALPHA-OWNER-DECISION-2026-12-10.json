@@ -1,0 +1,54 @@
+{
+  "as_of": "2026-12-10T14:15:17.321Z",
+  "counts": {
+    "offers": 1293,
+    "in_stock": 1076,
+    "out_of_stock": 217
+  },
+  "freeze": {
+    "registered": 0,
+    "enabled": 0,
+    "unexpired": 0
+  },
+  "ledger": 277,
+  "rpc": {
+    "oid": 425638,
+    "body_md5": "3398622942dd3149a49ae076d1e8d9fa"
+  },
+  "owner_choice": "PRESERVE_LIVE_EXISTING_RECORDS_AND_CURRENT_REFRESH_SCOPE",
+  "current_lots": "UNRESOLVED",
+  "historical_evidence_ref": "PPLABS-1283-GORILLALPHA-PRECAUTION-PROPOSAL-2026-12-10.json",
+  "verified_unchanged": {
+    "products": 2,
+    "canonical_variants": 31,
+    "retailer_mappings": 52,
+    "offer_rows": 52,
+    "approved_10reps_bindings": 25
+  },
+  "approved_10reps_manifest": {
+    "path": "config/retailers/10reps-approved-offer-manifest.json",
+    "sha256": "5b5c4583fc456a0cc2d1348bcada5e07faa18be3fadd8bafb8de01b9dcf7c4f8"
+  },
+  "write_scope_excluded_existing_gorillalpha_history": true,
+  "held_unpublished_skus": [
+    "GOR001",
+    "GOR066",
+    "GOR071",
+    "GOR067"
+  ],
+  "supplier_request_sent": false,
+  "public_pages": [
+    {
+      "id": "1276",
+      "url": "https://www.supplementscout.co.uk/product/gorillalpha-ibiza-juice-pre-workout-480g",
+      "status": 200,
+      "purchase_links_present": true
+    },
+    {
+      "id": "1280",
+      "url": "https://www.supplementscout.co.uk/product/gorillalpha-yeti-juice-pre-workout-480g",
+      "status": 200,
+      "purchase_links_present": true
+    }
+  ]
+}

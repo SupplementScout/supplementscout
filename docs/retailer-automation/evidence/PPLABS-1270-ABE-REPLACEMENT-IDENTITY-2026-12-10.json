@@ -1,0 +1,28 @@
+{
+  "retailer_id": 17,
+  "reviewed_previous_identity_sha256": "51fee18765c84fd47699bd71b2e64c93192d2318591ce6addaa83274806aa19f",
+  "previous_package_sha256": "dcce9c9bd6cfe482d93f2c5b3b453c5f5ac5d7a4d6f08495692a7009883ff08b",
+  "source_variant_id": "61436726575438",
+  "sku": "APP687",
+  "canonical_product_id": 1308,
+  "pack": {
+    "count": 12,
+    "value": 330,
+    "unit": "ml"
+  },
+  "native_options": {
+    "Flavour": "Slush Puppie Twisted Citrus"
+  },
+  "source_url": "https://www.precisionperformancelabs.co.uk/products/app370?variant=61436726575438",
+  "no_ingredient_policy_conflict": true,
+  "protected_read_only": true,
+  "original_plan_fingerprint": "6441a659cfff129230642c42a8ed434a",
+  "original_source_fingerprint": "696ce5bea0e54a4c80019271227a5827aa4ceaff565ff97e6b319891ed774a65",
+  "supplier": "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-ABE-CARBONATED-CAN-12x330ml-Fruit-Candy/",
+  "held_skus": [
+    "GOR001",
+    "GOR066",
+    "GOR071",
+    "GOR067"
+  ]
+}

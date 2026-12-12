@@ -1,0 +1,233 @@
+{
+  "status": "PENDING_SEPARATE_OWNER_IDENTITY_AND_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_capture_at": "2026-12-10T10:12:31.824Z",
+  "source_sha256": "5dd074709a0d0f0531ca72816ba6d6081443d0e75bf641c7eb1e0dc9e878b48f",
+  "canonical_alternatives": [
+    {
+      "id": "1582",
+      "name": "Fighter Shots 12 x 60ml",
+      "slug": "fighter-shots-12-x-60ml",
+      "brand": "Fighter Shots",
+      "category": "Health Supplements",
+      "product_format": "liquid",
+      "gtin": null,
+      "is_active": true,
+      "merged_into_product_id": null
+    }
+  ],
+  "rows": [
+    {
+      "source_variant_id": "60870228705614",
+      "source_sku": "FIG003",
+      "source_parent": "16080837181774",
+      "native_options": {
+        "Flavour": "Ginger Collagen"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228705614",
+      "price_gbp": "29.69",
+      "in_stock": true,
+      "canonical_name": "Fighter Shots Ginger + Marine Collagen 12 x 60ml",
+      "category": "Health Supplements",
+      "dimensions": {
+        "size": 60,
+        "unit": "ml",
+        "format": "liquid",
+        "pack_count": 12,
+        "total_ml": 720
+      },
+      "reason": "Hydrolysed marine collagen is a distinct active and adds a fish allergen.",
+      "proof": [
+        "https://fightershots.co.uk/products/fighter-shots-100-natural-ginger-marine-collagen-3-000mg-10-x-60ml",
+        "https://www.tropicanawholesale.com/shop-by-category/Immune-Support/Fighter-Shots-12x60ml/"
+      ],
+      "same_native_parent_live_anchor": {
+        "source_variant_id": "60870228672846",
+        "product_id": 1582,
+        "variant_id": "5059",
+        "offer_id": "5759"
+      },
+      "nutrition_values_copied": false,
+      "plan_fingerprint": "5b58eb5d0c8935944c6d9dab21b7da3f",
+      "protected_readonly_pass": true,
+      "blocked_reason": null
+    },
+    {
+      "source_variant_id": "60870228738382",
+      "source_sku": "FIG001",
+      "source_parent": "16080837181774",
+      "native_options": {
+        "Flavour": "Ginger + Turmeric + Carrot"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228738382",
+      "price_gbp": "29.69",
+      "in_stock": true,
+      "canonical_name": "Fighter Shots Carrot + Ginger + Turmeric 12 x 60ml",
+      "category": "Health Supplements",
+      "dimensions": {
+        "size": 60,
+        "unit": "ml",
+        "format": "liquid",
+        "pack_count": 12,
+        "total_ml": 720
+      },
+      "reason": "Carrot and turmeric with ginger and black pepper, a separate honey-free formulation.",
+      "proof": [
+        "https://fightershots.co.uk/products/carrot-ginger-turmeric-shot-1-or-12-x-60ml",
+        "https://www.tropicanawholesale.com/shop-by-category/Immune-Support/Fighter-Shots-12x60ml/"
+      ],
+      "same_native_parent_live_anchor": {
+        "source_variant_id": "60870228672846",
+        "product_id": 1582,
+        "variant_id": "5059",
+        "offer_id": "5759"
+      },
+      "nutrition_values_copied": false,
+      "plan_fingerprint": "13881f55ad5de6c84fca88e6215cb812",
+      "protected_readonly_pass": true,
+      "blocked_reason": null
+    },
+    {
+      "source_variant_id": "60870228771150",
+      "source_sku": "FIG002",
+      "source_parent": "16080837181774",
+      "native_options": {
+        "Flavour": "Ginger"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228771150",
+      "price_gbp": "29.69",
+      "in_stock": true,
+      "canonical_name": "Fighter Shots Original Ginger 12 x 60ml",
+      "category": "Health Supplements",
+      "dimensions": {
+        "size": 60,
+        "unit": "ml",
+        "format": "liquid",
+        "pack_count": 12,
+        "total_ml": 720
+      },
+      "reason": "Ginger, lemon and honey formulation without the beetroot, collagen, added D3 or turmeric used in other products.",
+      "proof": [
+        "https://fightershots.co.uk/en-intl/products/fighter-shots-ginger-100-natural-10-x-60ml",
+        "https://www.tropicanawholesale.com/shop-by-category/Immune-Support/Fighter-Shots-12x60ml/"
+      ],
+      "same_native_parent_live_anchor": {
+        "source_variant_id": "60870228672846",
+        "product_id": 1582,
+        "variant_id": "5059",
+        "offer_id": "5759"
+      },
+      "nutrition_values_copied": false,
+      "plan_fingerprint": "850349392411230f07b8299ed9a9781d",
+      "protected_readonly_pass": true,
+      "blocked_reason": null
+    },
+    {
+      "source_variant_id": "60870228803918",
+      "source_sku": "FIG005",
+      "source_parent": "16080837181774",
+      "native_options": {
+        "Flavour": "Ginger Manuka Honey"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228803918",
+      "price_gbp": "38.34",
+      "in_stock": true,
+      "canonical_name": "Fighter Shots Ginger + Manuka Honey 12 x 60ml",
+      "category": "Health Supplements",
+      "dimensions": {
+        "size": 60,
+        "unit": "ml",
+        "format": "liquid",
+        "pack_count": 12,
+        "total_ml": 720
+      },
+      "reason": "MGO50+ Manuka honey is explicitly part of the named formulation, distinct from the ordinary honey in the base Ginger Shot.",
+      "proof": [
+        "https://fightershots.co.uk/products/ginger-manuka-honey-new-available-from-1st-july-2020",
+        "https://www.tropicanawholesale.com/shop-by-category/Immune-Support/Fighter-Shots-12x60ml/"
+      ],
+      "same_native_parent_live_anchor": {
+        "source_variant_id": "60870228672846",
+        "product_id": 1582,
+        "variant_id": "5059",
+        "offer_id": "5759"
+      },
+      "nutrition_values_copied": false,
+      "plan_fingerprint": "e15ea0c6f08ae533433165d854afdeb2",
+      "protected_readonly_pass": true,
+      "blocked_reason": null
+    },
+    {
+      "source_variant_id": "60870228836686",
+      "source_sku": "FIG007",
+      "source_parent": "16080837181774",
+      "native_options": {
+        "Flavour": "Ginger Pomegranate"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228836686",
+      "price_gbp": "33.48",
+      "in_stock": false,
+      "canonical_name": "Fighter Shots Ginger + Pomegranate + Vitamin D3 12 x 60ml",
+      "category": "Health Supplements",
+      "dimensions": {
+        "size": 60,
+        "unit": "ml",
+        "format": "liquid",
+        "pack_count": 12,
+        "total_ml": 720
+      },
+      "reason": "Pomegranate and added vitamin D3 are identified in both the merchant and manufacturer evidence. Exact ingredient ratios and quantities require label confirmation.",
+      "proof": [
+        "https://fightershots.co.uk/en-intl/products/fighter-shots-ginger-pomegranate-shot-12x60ml-200-of-recommended-intake-of-vitamin-d3-packed-with-vits",
+        "https://www.tropicanawholesale.com/shop-by-category/Immune-Support/Fighter-Shots-12x60ml/"
+      ],
+      "same_native_parent_live_anchor": {
+        "source_variant_id": "60870228672846",
+        "product_id": 1582,
+        "variant_id": "5059",
+        "offer_id": "5759"
+      },
+      "nutrition_values_copied": false,
+      "plan_fingerprint": "ea004564022d2cde6fe8ced9bf76d1d0",
+      "protected_readonly_pass": true,
+      "blocked_reason": null
+    },
+    {
+      "source_variant_id": "60870228869454",
+      "source_sku": "FIG004",
+      "source_parent": "16080837181774",
+      "native_options": {
+        "Flavour": "Ginger Turmeric"
+      },
+      "source_url": "https://www.precisionperformancelabs.co.uk/products/fighter-shots-12x60ml?variant=60870228869454",
+      "price_gbp": "29.69",
+      "in_stock": true,
+      "canonical_name": "Fighter Shots Ginger + Turmeric 12 x 60ml",
+      "category": "Health Supplements",
+      "dimensions": {
+        "size": 60,
+        "unit": "ml",
+        "format": "liquid",
+        "pack_count": 12,
+        "total_ml": 720
+      },
+      "reason": "Turmeric, ginger and honey formulation, distinct from the carrot-based, honey-free formula.",
+      "proof": [
+        "https://fightershots.co.uk/products/fighter-shots-ginger-turmeric-12x-60ml",
+        "https://www.tropicanawholesale.com/shop-by-category/Immune-Support/Fighter-Shots-12x60ml/"
+      ],
+      "same_native_parent_live_anchor": {
+        "source_variant_id": "60870228672846",
+        "product_id": 1582,
+        "variant_id": "5059",
+        "offer_id": "5759"
+      },
+      "nutrition_values_copied": false,
+      "plan_fingerprint": "98b48818b98aea5f3b8bf91b1106f125",
+      "protected_readonly_pass": true,
+      "blocked_reason": null
+    }
+  ],
+  "guard": "Recheck complete source-parent membership, exact pack and each formulation before issuing any production approval."
+}

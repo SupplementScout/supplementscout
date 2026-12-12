@@ -1,0 +1,60 @@
+{
+  "status": "PENDING_EXACT_PUBLICATION_OWNER_APPROVAL",
+  "write_authority": false,
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "owner_identity_manifest_sha256": "dfbc38cb6c181a3f415b9739beadf6b720e77964a30063216d6ca01e159900ff",
+  "identity_approved_at": "2026-12-10T14:44:19.262Z",
+  "source_capture_at": "2026-12-10T14:45:01.209Z",
+  "source_sha256": "5b2019a95b1e193bfb628d49b1687517a6332633cf88bbd7a7b4431a72e2daf2",
+  "protected_read_only_qualified": 1,
+  "exact_deltas": {
+    "mappings": 1,
+    "offers": 1,
+    "initial_history": 1,
+    "products": 0,
+    "variants": 0,
+    "canonical_metadata_updates": 0,
+    "retailers": 0
+  },
+  "batches": [
+    {
+      "profile": "per264-exact-alias-v4-paid-1",
+      "source_file": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per264-exact-alias-v4-paid-1-source.json",
+      "source_sha256": "81e70ff977889a2d3d6d17bf440567c29e5fa5d2cd5e5852db8315ac803a4867",
+      "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1293/per264-exact-alias-v4-paid-1-dry-run.json",
+      "dry_run_sha256": "c85b637b624c8e4bf4a67ac03487104767721f8904de352c73eaba864f0dd201",
+      "run_id": "d0e3ebff-3930-48a1-b4ee-8ee49c5911c8",
+      "rows": [
+        {
+          "sku": "PER264",
+          "source_variant_id": "60943581741390",
+          "canonical_product_id": "882",
+          "canonical_variant_id": "1400",
+          "source_flavour": "Peach Sweets",
+          "canonical_flavour": "Pech Sweets",
+          "in_stock": false,
+          "status": "PROTECTED_READ_ONLY_PASS",
+          "plan_fingerprint": "2bda523db6cada13ad27b9c5dd146859",
+          "source_row_fingerprint": "a73c2aa5dfe641a03a17f4a262961167e88a5f83fd5ebfb27893e2f007c2e4aa",
+          "envelope_sha256": "e018cc9cf71f33b6199dd7d8379c7ed4411e52bc230ea58b6e568e00a44e0d44",
+          "raw_options": {
+            "Flavour": "Peach Sweets"
+          },
+          "product_name": "PER4M Energy Pre Workout 390g",
+          "pack": [
+            "390",
+            "g",
+            "1",
+            "powder"
+          ],
+          "price": "22.94",
+          "shipping": "2.49",
+          "delivered": "25.43",
+          "external_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-390g?variant=60943581741390",
+          "affiliate_url": "https://www.precisionperformancelabs.co.uk/products/per4m-energy-pre-workout-390g?variant=60943581741390&bg_ref=1MzLuFD8Vv"
+        }
+      ]
+    }
+  ]
+}

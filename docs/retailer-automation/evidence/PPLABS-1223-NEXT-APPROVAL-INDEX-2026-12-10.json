@@ -1,0 +1,129 @@
+{
+  "status": "PENDING_OWNER_PUBLICATION_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "baseline_offers": 1223,
+  "source_snapshot_sha256": "0125bbcea2b07e7ea66cfed33277d4ac76ccc8c4bbb8ad50d0999b7ae1a161dc",
+  "ready_offers": 52,
+  "ready_in_stock": 41,
+  "identity_decisions": {
+    "v4_approved_identity_sha256": "ed5c0a48343a460e0c4fc5fd3bd520e98e91be5dd6919629c3ecc7dbe94cab77",
+    "v2_dependents_awaiting_approval": {
+      "file": "PPLABS-1223-DEPENDENT-IDENTITY-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/13-production-bound-dependent-identities.json",
+      "sha256": "d8ea6645409a8e6f6e6846e1585054c2e741ba70ce958993e3042c1900b0e364",
+      "expected_delta": null
+    },
+    "v2_ranked_awaiting_approval": {
+      "file": "PPLABS-1223-RANKED-COMMERCIAL-IDENTITY-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/ranked-commercial-1223-identity.json",
+      "sha256": "51fee18765c84fd47699bd71b2e64c93192d2318591ce6addaa83274806aa19f",
+      "expected_delta": null
+    }
+  },
+  "v4_existing_targets": {
+    "rows": 28,
+    "in_stock": 21,
+    "publication": {
+      "file": "PPLABS-1223-ALIAS-V4-PUBLICATION-APPROVAL-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/exact-alias-v4-owner-publication-package.json",
+      "sha256": "2d5f984781341d9bfc626af779a5624718643c090a47da527e38792c7ac25734",
+      "expected_delta": null
+    },
+    "expected_delta": {
+      "mappings": 28,
+      "offers": 28,
+      "initial_history": 28,
+      "products": 0,
+      "variants": 0,
+      "canonical_metadata_updates": 0,
+      "retailers": 0
+    }
+  },
+  "v2_bound_siblings": {
+    "rows": 13,
+    "in_stock": 10,
+    "publication": {
+      "file": "PPLABS-1223-DEPENDENT-APPROVAL-2026-12-10.json",
+      "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/13-production-bound-dependent-siblings-v2-owner-package.json",
+      "sha256": "c4c046ef7cc911b2ceb1d12ed7dd393f453f558035bb87787093591baa9a5697",
+      "expected_delta": {
+        "source_rows": 13,
+        "in_stock": 10,
+        "out_of_stock": 3,
+        "canonical_products": 0,
+        "canonical_variants": 13,
+        "mappings": 13,
+        "offers": 13,
+        "initial_history": 13
+      }
+    }
+  },
+  "v2_additional_ranked": {
+    "rows": 11,
+    "in_stock": 10,
+    "publications": [
+      {
+        "file": "PPLABS-1223-RANKED-EXISTING-APPROVAL-2026-12-10.json",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/ranked-commercial-1223-existing-targets-v2-owner-package.json",
+        "sha256": "09af25ddb79ab84ee5159db4d8a5000be918f7f28d581968266b88795a61a7e1",
+        "expected_delta": {
+          "source_rows": 4,
+          "in_stock": 4,
+          "out_of_stock": 0,
+          "canonical_products": 0,
+          "canonical_variants": 0,
+          "mappings": 4,
+          "offers": 4,
+          "initial_history": 4
+        }
+      },
+      {
+        "file": "PPLABS-1223-RANKED-MISSING-VARIANTS-APPROVAL-2026-12-10.json",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/ranked-commercial-1223-existing-family-variants-v2-owner-package.json",
+        "sha256": "dcce9c9bd6cfe482d93f2c5b3b453c5f5ac5d7a4d6f08495692a7009883ff08b",
+        "expected_delta": {
+          "source_rows": 5,
+          "in_stock": 4,
+          "out_of_stock": 1,
+          "canonical_products": 0,
+          "canonical_variants": 5,
+          "mappings": 5,
+          "offers": 5,
+          "initial_history": 5
+        }
+      },
+      {
+        "file": "PPLABS-1223-RANKED-ANCHORS-APPROVAL-2026-12-10.json",
+        "local_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1164/ranked-commercial-1223-new-family-anchors-v2-owner-package.json",
+        "sha256": "cb3773eb606cf869c2a4c7bf9727905ffbd026d3bdf6a07036d930afcdab1374",
+        "expected_delta": {
+          "source_rows": 2,
+          "in_stock": 2,
+          "out_of_stock": 0,
+          "canonical_products": 2,
+          "canonical_variants": 2,
+          "mappings": 2,
+          "offers": 2,
+          "initial_history": 2
+        }
+      }
+    ]
+  },
+  "combined_conditional_delta": {
+    "retailers": 0,
+    "canonical_products": 2,
+    "canonical_variants": 20,
+    "mappings": 52,
+    "offers": 52,
+    "initial_history": 52,
+    "canonical_metadata_updates": 0
+  },
+  "maximum_production_total": 1275,
+  "individual_batch_contracts_required": true,
+  "read_only_integrity": {
+    "v2_rows": 24,
+    "v4_rows": 28,
+    "batches": 6
+  }
+}

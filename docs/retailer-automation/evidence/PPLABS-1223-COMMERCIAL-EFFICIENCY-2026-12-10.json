@@ -1,0 +1,69 @@
+{
+  "catalogue_source": {
+    "captured_at": "2026-12-10T11:53:15.950Z",
+    "sha256": "0125bbcea2b07e7ea66cfed33277d4ac76ccc8c4bbb8ad50d0999b7ae1a161dc",
+    "products": 1084,
+    "variants": 2689,
+    "stock": 2218
+  },
+  "published": 1223,
+  "published_coverage_percent": 45.48,
+  "unpublished": 1466,
+  "unpublished_in_stock": 1193,
+  "next_exact_ready_offers": 52,
+  "next_exact_in_stock": 41,
+  "existing_canonical_product_pages_in_exact_scope": 30,
+  "existing_variant_offers": 32,
+  "existing_family_missing_variants": 18,
+  "new_sufficiently_evidenced_packs": 2,
+  "ranked_families_newly_reviewed": 18,
+  "ranked_source_rows_newly_reviewed": 67,
+  "ranked_newly_qualified": 11,
+  "future_dependencies": {
+    "native_parent_count": 2,
+    "rows": 5,
+    "in_stock": 1
+  },
+  "insufficiently_evidenced": {
+    "total": 1238,
+    "in_stock": 998,
+    "prioritized_register_family_count": 484,
+    "prioritized_insufficient_evidence_in_stock": 600
+  },
+  "unresolved_formula_pack_or_barcode_rows": 46,
+  "commercial_holds": {
+    "accessories": 72,
+    "historical_peptide_reviews": 8,
+    "active_peptide_deferrals": 7,
+    "current_hard_policy_exclusions": 0
+  },
+  "direct_label_follow_up": [
+    "Preserve the eight published Naughty Boy Hydration barcode holds and the existing unsent grouped label request.",
+    "Prioritize actual weight and formulation labels for TWP Hustle 520g versus 559g, PER4M Chocolate Orange 900g versus 908g and Optimum Serious Mass 5.45kg versus 5.4kg or 2.73kg versus 2.7kg when owner priorities justify them.",
+    "Naughty Boy Menace 210g Cherry Razz needs exact label binding with the native Default Title preserved.",
+    "Separate Gorillalpha Ibiza Ultimate Energy Vol 1 proof from the standard 480g formula."
+  ],
+  "estimated_remaining_effort": [
+    {
+      "scope": "52 exact ready plans",
+      "effort": "Owner review and fresh guarded qualification. Current identity evidence is complete. Preserves row-specific independent readback."
+    },
+    {
+      "scope": "Five dependent source rows on two pending new families",
+      "effort": "Small follow-on after live anchor IDs and fresh facts. One currently in stock."
+    },
+    {
+      "scope": "Remaining flavour aliases and near exact existing-page targets",
+      "effort": "Moderate. Confirm variant-specific SKU and flavour or formulation panels before extending the alias scope."
+    },
+    {
+      "scope": "New packs in insufficient evidence and physical-pack conflicts",
+      "effort": "High and variable. Requires source-specific and canonical comparison, often current packaging or manufacturer label evidence. Defer ambiguous variants while exact packs remain available."
+    },
+    {
+      "scope": "Accessories, unresolved peptide reviews and isolated unavailable products",
+      "effort": "Low commercial return for immediate supplement expansion. Preserve holds."
+    }
+  ],
+  "methodology": "Carried forward prior matcher and reviewed evidence. Refreshed retailer/source state and reviewed the 18 targeted families only. No new scoring service or full manual rescan."
+}

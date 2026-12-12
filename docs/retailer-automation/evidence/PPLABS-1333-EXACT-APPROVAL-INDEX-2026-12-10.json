@@ -1,0 +1,68 @@
+{
+  "pancakes_publication": {
+    "sha256": "2d3cf3dc975c5ab47fe2f01cf25ab1ef23e03e28aaf876a62ee086b4db5b6350",
+    "status": "CONSUMED_3",
+    "public_readback": "PASS"
+  },
+  "per262": {
+    "file": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1330/per262-v4-exact-publication-package.json",
+    "sha256": "02a028e2a64a2c4cfcc0baee92ba834af90b4538ddaa615e96c8704aeaa52ba4",
+    "canonical": [
+      844,
+      1227
+    ],
+    "external_variant": "60870333661518",
+    "price": 26.21,
+    "shipping": 2.49,
+    "delivered": 28.7
+  },
+  "per191": {
+    "package": {
+      "file": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1330/per191-exact-guarded-metadata-package.json",
+      "sha256": "a1a629b0e78df010c99959ead35f011a98229d17952d9fa818f68ffa88dbd316"
+    },
+    "metadata_delta": {
+      "canonical_variants_updated": 1,
+      "fields": [
+        "flavour_code",
+        "flavour_label"
+      ],
+      "mappings": 0,
+      "offers": 0,
+      "history": 0,
+      "products": 0,
+      "canonical_creations": 0
+    },
+    "affected_existing_mappings": [
+      1649,
+      2816
+    ],
+    "forward_sha256": "c46fd511ce3f24932bf85a3e68f78f2ce1d50d5c99aad09d9d5ae90baeeb3ce6",
+    "rollback_sha256": "a3557d2b15369f29976bdca7403a3587fb50d866ffb20c027bf7a114b6020dff",
+    "isolated_qualification": {
+      "status": "ISOLATED_PASS",
+      "metadata_fields": 2,
+      "variant_updates": 1,
+      "collateral_changes": 0,
+      "replay": "REJECTED",
+      "rollback": "EXACT_BEFORE_STATE_RESTORED",
+      "forward_sha256": "c46fd511ce3f24932bf85a3e68f78f2ce1d50d5c99aad09d9d5ae90baeeb3ce6",
+      "rollback_sha256": "a3557d2b15369f29976bdca7403a3587fb50d866ffb20c027bf7a114b6020dff",
+      "hosted_writes": 0
+    }
+  },
+  "ten_physical": {
+    "file": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-1330/legacy-physical-count-metadata-qualification-package.json",
+    "sha256": "bb5ef99f2bee292810c9f219929a557893a8c30b4077ed75161e8553e438a33d",
+    "status": "ISOLATED_QUALIFIED_RELEASE_BLOCKED",
+    "proposed_delta": {
+      "variant_nutrition_overrides": 10,
+      "existing_review_ledger_rows": 1,
+      "canonical_products": 0,
+      "canonical_variants_created": 0,
+      "retailer_mappings": 0,
+      "offers": 0,
+      "price_history": 0
+    }
+  }
+}

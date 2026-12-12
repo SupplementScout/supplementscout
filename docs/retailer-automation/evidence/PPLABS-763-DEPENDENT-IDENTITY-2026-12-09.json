@@ -1,0 +1,587 @@
+{
+  "target_environment": "PRODUCTION",
+  "retailer_id": 17,
+  "status": "PENDING_EXACT_IDENTITY_AND_PUBLICATION_OWNER_APPROVAL",
+  "source_captured_at": "2026-12-09T19:53:45.509Z",
+  "source_sha256": "4d37a034dce655cb195081b1770a7130ffb72ab06a6673c471e488655beee3c9",
+  "previous_identity_scope_sha256": "2d7e4fd7e4f69cc327f79125f7aa84b8f3c7178784e72a584a32c8dee3c5c6f8",
+  "write_authority": false,
+  "source_families": [
+    {
+      "family": "PER4M Whey Hydrate 1.8kg",
+      "canonical_product_id": "1548",
+      "anchor_variant_id": "4890",
+      "anchor_offer_id": "5538",
+      "anchor_source_variant_id": "60756452049230",
+      "shopify_parent_id": "16054811590990",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-category/Protein-Powders/Per4m-Whey-Hydrate-1-8kg/"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60720809804110",
+          "source_parent_id": "16054811590990",
+          "canonical_product_id": "1548",
+          "source_flavour": "Mango Coconut",
+          "source_sku": "PER323",
+          "native_options": {
+            "Flavour": "Mango Coconut"
+          },
+          "price_gbp": "65.87",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per323?variant=60720809804110",
+          "physical_pack": {
+            "unit_size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "86d422c48bba7663f62ed4e9a2935a20",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60756452081998",
+          "source_parent_id": "16054811590990",
+          "canonical_product_id": "1548",
+          "source_flavour": "Blueberry Peach",
+          "source_sku": "PER321",
+          "native_options": {
+            "Flavour": "Blueberry Peach"
+          },
+          "price_gbp": "65.87",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per323?variant=60756452081998",
+          "physical_pack": {
+            "unit_size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "853a77975c0d6ed976d67378f0c26770",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60756452114766",
+          "source_parent_id": "16054811590990",
+          "canonical_product_id": "1548",
+          "source_flavour": "Raspberry Peach",
+          "source_sku": "PER322",
+          "native_options": {
+            "Flavour": "Raspberry Peach"
+          },
+          "price_gbp": "65.87",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per323?variant=60756452114766",
+          "physical_pack": {
+            "unit_size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "a05527299d4900bc217f1d7e90a0e7e9",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60756452147534",
+          "source_parent_id": "16054811590990",
+          "canonical_product_id": "1548",
+          "source_flavour": "Strawberry Lime Daiquiri",
+          "source_sku": "PER325",
+          "native_options": {
+            "Flavour": "Strawberry Lime Daiquiri"
+          },
+          "price_gbp": "65.87",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per323?variant=60756452147534",
+          "physical_pack": {
+            "unit_size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "20071b4a598ebf81700d39e9adb2017b",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60756452180302",
+          "source_parent_id": "16054811590990",
+          "canonical_product_id": "1548",
+          "source_flavour": "Strawberry Watermelon",
+          "source_sku": "PER320",
+          "native_options": {
+            "Flavour": "Strawberry Watermelon"
+          },
+          "price_gbp": "65.87",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per323?variant=60756452180302",
+          "physical_pack": {
+            "unit_size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "4ef6d5f8353dc8d4aa80f8ddc55911cd",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60756452213070",
+          "source_parent_id": "16054811590990",
+          "canonical_product_id": "1548",
+          "source_flavour": "Orange and Pineapple",
+          "source_sku": "PER326",
+          "native_options": {
+            "Flavour": "Orange and Pineapple"
+          },
+          "price_gbp": "65.87",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/per323?variant=60756452213070",
+          "physical_pack": {
+            "unit_size": 1800,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "3a23598e51f0eb9ed7239d5df329bed6",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "UFIT 25g Protein Milkshake 10 x 330ml",
+      "canonical_product_id": "1549",
+      "anchor_variant_id": "4891",
+      "anchor_offer_id": "5539",
+      "anchor_source_variant_id": "60943563129166",
+      "shopify_parent_id": "16093477011790",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/RTDPalletPromo/UFIT-Protein-RTD-10x330ml/",
+        "https://ufitdrinks.com/collections/all/products/banana-ufit-25g-high-protein-shake-drink-10x330ml"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60943563161934",
+          "source_parent_id": "16093477011790",
+          "canonical_product_id": "1549",
+          "source_flavour": "Chocolate",
+          "source_sku": "UFT023",
+          "native_options": {
+            "Flavour": "Chocolate"
+          },
+          "price_gbp": "23.11",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ufit-protein-rtd-10x330ml?variant=60943563161934",
+          "physical_pack": {
+            "unit_size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack_count": 10
+          },
+          "plan_fingerprint": "e85eaed638b659d31c47c314e287c36e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943563194702",
+          "source_parent_id": "16093477011790",
+          "canonical_product_id": "1549",
+          "source_flavour": "Vanilla",
+          "source_sku": "UFT025",
+          "native_options": {
+            "Flavour": "Vanilla"
+          },
+          "price_gbp": "23.11",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ufit-protein-rtd-10x330ml?variant=60943563194702",
+          "physical_pack": {
+            "unit_size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack_count": 10
+          },
+          "plan_fingerprint": "81ac1cb8a32b29baefe53645814c9149",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943563227470",
+          "source_parent_id": "16093477011790",
+          "canonical_product_id": "1549",
+          "source_flavour": "Strawberry",
+          "source_sku": "UFT022",
+          "native_options": {
+            "Flavour": "Strawberry"
+          },
+          "price_gbp": "23.11",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ufit-protein-rtd-10x330ml?variant=60943563227470",
+          "physical_pack": {
+            "unit_size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack_count": 10
+          },
+          "plan_fingerprint": "94d6e8561daa331900dcc9181ea8c7ef",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943563260238",
+          "source_parent_id": "16093477011790",
+          "canonical_product_id": "1549",
+          "source_flavour": "Banana",
+          "source_sku": "UFT026",
+          "native_options": {
+            "Flavour": "Banana"
+          },
+          "price_gbp": "23.11",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ufit-protein-rtd-10x330ml?variant=60943563260238",
+          "physical_pack": {
+            "unit_size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack_count": 10
+          },
+          "plan_fingerprint": "318f26e996a4ded6ef6eb8fecf3992a1",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943563293006",
+          "source_parent_id": "16093477011790",
+          "canonical_product_id": "1549",
+          "source_flavour": "Salted Caramel",
+          "source_sku": "UFT017",
+          "native_options": {
+            "Flavour": "Salted Caramel"
+          },
+          "price_gbp": "23.11",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ufit-protein-rtd-10x330ml?variant=60943563293006",
+          "physical_pack": {
+            "unit_size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack_count": 10
+          },
+          "plan_fingerprint": "32867ebee92806cd76d76f6e09fbb623",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943563325774",
+          "source_parent_id": "16093477011790",
+          "canonical_product_id": "1549",
+          "source_flavour": "Iced Latte",
+          "source_sku": "UFT024",
+          "native_options": {
+            "Flavour": "Iced Latte"
+          },
+          "price_gbp": "23.11",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/ufit-protein-rtd-10x330ml?variant=60943563325774",
+          "physical_pack": {
+            "unit_size": 330,
+            "unit": "ml",
+            "format": "liquid",
+            "pack_count": 10
+          },
+          "plan_fingerprint": "5c628e62907f5ef9908e1077e06b0502",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    },
+    {
+      "family": "Applied Nutrition Protein Cookie Dough 1kg",
+      "canonical_product_id": "1550",
+      "anchor_variant_id": "4892",
+      "anchor_offer_id": "5540",
+      "anchor_source_variant_id": "60870322815310",
+      "shopify_parent_id": "16080851697998",
+      "source_evidence": [
+        "https://www.tropicanawholesale.com/shop-by-brand/Applied-Nutrition/Applied-Nutrition-Protein-Cookie-Dough-1kg/",
+        "https://appliednutrition.uk/products/protein-cookie-dough"
+      ],
+      "rows": [
+        {
+          "source_variant_id": "60870322848078",
+          "source_parent_id": "16080851697998",
+          "canonical_product_id": "1550",
+          "source_flavour": "Choco Bueno",
+          "source_sku": "APP502",
+          "native_options": {
+            "Flavour": "Choco Bueno"
+          },
+          "price_gbp": "34.28",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-1kg?variant=60870322848078",
+          "physical_pack": {
+            "unit_size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "cdcfcbe7efa2e845d9c7f111e76a3beb",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870322880846",
+          "source_parent_id": "16080851697998",
+          "canonical_product_id": "1550",
+          "source_flavour": "White Choc Pistachio",
+          "source_sku": "APP508",
+          "native_options": {
+            "Flavour": "White Choc Pistachio"
+          },
+          "price_gbp": "34.28",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-1kg?variant=60870322880846",
+          "physical_pack": {
+            "unit_size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "2eb5b3af1e85b1508a8ca9bac707a42b",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870322913614",
+          "source_parent_id": "16080851697998",
+          "canonical_product_id": "1550",
+          "source_flavour": "White Choco Bueno",
+          "source_sku": "APP509",
+          "native_options": {
+            "Flavour": "White Choco Bueno"
+          },
+          "price_gbp": "34.28",
+          "in_stock": false,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-1kg?variant=60870322913614",
+          "physical_pack": {
+            "unit_size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "67dcedda19de8e6387d671a6b42b99f7",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60870322946382",
+          "source_parent_id": "16080851697998",
+          "canonical_product_id": "1550",
+          "source_flavour": "Baklava",
+          "source_sku": "APP501",
+          "native_options": {
+            "Flavour": "Baklava"
+          },
+          "price_gbp": "34.28",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-1kg?variant=60870322946382",
+          "physical_pack": {
+            "unit_size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "f38b1b737187fc7f2c0efd094fcb9950",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60931562275150",
+          "source_parent_id": "16080851697998",
+          "canonical_product_id": "1550",
+          "source_flavour": "White Choc Lemon Drizzle",
+          "source_sku": "APP507",
+          "native_options": {
+            "Flavour": "White Choc Lemon Drizzle"
+          },
+          "price_gbp": "35.04",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-1kg?variant=60931562275150",
+          "physical_pack": {
+            "unit_size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "0caf5ac828a37b9224c9b8f3b227c876",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943595569486",
+          "source_parent_id": "16080851697998",
+          "canonical_product_id": "1550",
+          "source_flavour": "Double Chocolate",
+          "source_sku": "APP503",
+          "native_options": {
+            "Flavour": "Double Chocolate"
+          },
+          "price_gbp": "34.28",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-1kg?variant=60943595569486",
+          "physical_pack": {
+            "unit_size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "6e54eac1c3273bdbb30b1dcafc1a2583",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        },
+        {
+          "source_variant_id": "60943595602254",
+          "source_parent_id": "16080851697998",
+          "canonical_product_id": "1550",
+          "source_flavour": "Toffee Biscuit",
+          "source_sku": "APP505",
+          "native_options": {
+            "Flavour": "Toffee Biscuit"
+          },
+          "price_gbp": "34.28",
+          "in_stock": true,
+          "source_url": "https://www.precisionperformancelabs.co.uk/products/applied-nutrition-protein-cookie-dough-1kg?variant=60943595602254",
+          "physical_pack": {
+            "unit_size": 1000,
+            "unit": "g",
+            "format": "powder",
+            "pack_count": 1
+          },
+          "plan_fingerprint": "2b03a8545a226fc8e431f732b2e0579e",
+          "protected_readonly_pass": true,
+          "validation_reason": null
+        }
+      ]
+    }
+  ],
+  "holds": [],
+  "result": [
+    {
+      "source_variant_id": "60720809804110",
+      "plan_fingerprint": "86d422c48bba7663f62ed4e9a2935a20",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60756452081998",
+      "plan_fingerprint": "853a77975c0d6ed976d67378f0c26770",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60756452114766",
+      "plan_fingerprint": "a05527299d4900bc217f1d7e90a0e7e9",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60756452147534",
+      "plan_fingerprint": "20071b4a598ebf81700d39e9adb2017b",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60756452180302",
+      "plan_fingerprint": "4ef6d5f8353dc8d4aa80f8ddc55911cd",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60756452213070",
+      "plan_fingerprint": "3a23598e51f0eb9ed7239d5df329bed6",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943563161934",
+      "plan_fingerprint": "e85eaed638b659d31c47c314e287c36e",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943563194702",
+      "plan_fingerprint": "81ac1cb8a32b29baefe53645814c9149",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943563227470",
+      "plan_fingerprint": "94d6e8561daa331900dcc9181ea8c7ef",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943563260238",
+      "plan_fingerprint": "318f26e996a4ded6ef6eb8fecf3992a1",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943563293006",
+      "plan_fingerprint": "32867ebee92806cd76d76f6e09fbb623",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943563325774",
+      "plan_fingerprint": "5c628e62907f5ef9908e1077e06b0502",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60870322848078",
+      "plan_fingerprint": "cdcfcbe7efa2e845d9c7f111e76a3beb",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60870322880846",
+      "plan_fingerprint": "2eb5b3af1e85b1508a8ca9bac707a42b",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60870322913614",
+      "plan_fingerprint": "67dcedda19de8e6387d671a6b42b99f7",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60870322946382",
+      "plan_fingerprint": "f38b1b737187fc7f2c0efd094fcb9950",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60931562275150",
+      "plan_fingerprint": "0caf5ac828a37b9224c9b8f3b227c876",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943595569486",
+      "plan_fingerprint": "6e54eac1c3273bdbb30b1dcafc1a2583",
+      "valid": true,
+      "reason": null
+    },
+    {
+      "source_variant_id": "60943595602254",
+      "plan_fingerprint": "2b03a8545a226fc8e431f732b2e0579e",
+      "valid": true,
+      "reason": null
+    }
+  ]
+}

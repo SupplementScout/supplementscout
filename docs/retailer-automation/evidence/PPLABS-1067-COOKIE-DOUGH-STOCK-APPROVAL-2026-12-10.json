@@ -1,0 +1,31 @@
+{
+  "status": "PENDING_EXACT_STOCK_CORRECTION_OWNER_APPROVAL",
+  "write_authority": false,
+  "retailer_id": 17,
+  "source_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-970/cookie-dough-stock-correction-source.json",
+  "source_file_sha256": "35652915237ef0807f5f4c1aa7551f83186a29c51d71ef41d827dfe08e6e4415",
+  "dry_run_path": "tmp/retailer-feeds/pplabs/production-expansion-qualification-20261209/owner-next-970/cookie-dough-stock-correction-dry-run.json",
+  "dry_run_sha256": "4c795711fed4b8f32c6ebca0a463ee0104a5e21f0f71ba272ffd1d95ab9ba551",
+  "expected_delta": {
+    "retailers": 0,
+    "canonical_products": 0,
+    "canonical_variants": 0,
+    "new_offers": 0,
+    "offer_stock_updates": 1,
+    "new_mappings": 0,
+    "price_history": 0
+  },
+  "rows": [
+    {
+      "id": "60739629351246",
+      "offer_id": 5545,
+      "product": "Per4m Isolate Zero 900g",
+      "variant": "Cookie Dough / 900g",
+      "before": true,
+      "after": false,
+      "price": 44.84,
+      "delivered": 47.33,
+      "plan": "f7138eb0bfbb9a2cc6e548071db30366"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "version": 1,
+    "plan_kind": "retailer_identity_bootstrap",
+    "source_artifact_sha256": "ccd6733e5ada21f8c7b00c4315b4d959b491db27a28b708c011b54107559c870",
+    "source_fingerprint": "cc17eda4a2811c2e123d8454b5bf6e54007c3b8bf761950f07c4b4805b84c30f",
+    "plan_fingerprint": "f945526cbee57461db5ef44e28ac5546",
+    "authorization_id": "cdb76a12-fb22-4470-a898-a94d813e0962",
+    "expires_at": "2026-12-09T12:36:25.227Z"
+  },
+  "environment": {
+    "target_environment": "PRODUCTION",
+    "project_ref": "aftboxmrdgyhizicfsfu",
+    "database_identity": "supplementscout-production:aftboxmrdgyhizicfsfu"
+  },
+  "retailer": {
+    "name": "Precision Performance Labs",
+    "normalized_name": "precision performance labs",
+    "slug": "precision-performance-labs",
+    "website_origin": "https://www.precisionperformancelabs.co.uk"
+  },
+  "expected_absent": {
+    "normalized_slug_matches": 0,
+    "normalized_name_matches": 0,
+    "canonical_website_origin_matches": 0
+  },
+  "expected_delta": {
+    "retailers": 1,
+    "products": 0,
+    "product_variants": 0,
+    "retailer_products": 0,
+    "offers": 0,
+    "price_history": 0
+  }
+}
