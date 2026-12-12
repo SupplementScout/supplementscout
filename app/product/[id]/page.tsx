@@ -429,10 +429,10 @@ export default async function ProductPage({
     (!saleablePack || !/^servings?$/.test(saleablePack.unit) ||
       Number(effectiveMetrics.serving_count_verified) === saleablePack.size * saleablePack.count)
     ? effectiveMetrics.serving_count_verified : null;
-  const servingCountFromProduct = servingCount !== null && (
-    productLevelFields.includes("serving_count_verified") ||
-    (product.category === "Pre Workout" && effectiveMetrics.productLevelFields.includes("serving_count_verified"))
-  );
+  const servingCountFromProduct = servingCount !== null &&
+    effectiveMetrics.productLevelFields.includes("serving_count_verified") &&
+    (showsProductLevelFields || product.category === "Pre Workout" ||
+      /^(capsule|tablet|softgel)$/.test(effectiveMetrics.product_format ?? ""));
   const proteinCostUsesProductData = productLevelFields.includes("protein_per_serving_g") ||
     (servingCount === null
       ? productLevelFields.includes("serving_size_g") ||
@@ -454,7 +454,7 @@ export default async function ProductPage({
       cheapestDeliveredPrice,
       product.unit_count,
       product.unit_type,
-      effectiveMetrics.unit_pricing_verified && (legacyDefaultPack ||
+      effectiveMetrics.physicalUnitPricingVerified && (legacyDefaultPack ||
         (saleablePack?.count === 1 && Number(product.unit_count) === saleablePack.size &&
           saleablePack.unit.replace(/s$/, "") === product.unit_type))
     );
