@@ -415,8 +415,11 @@ export default async function ProductPage({
     selectedVariant,
     true
   );
-  const productLevelFields = effectiveMetrics.product_format === "powder" &&
-    /\b(?:protein|whey|casein)\b/i.test(product.category ?? "") ? effectiveMetrics.productLevelFields : [];
+  const isProteinBar = product.category === "Protein Bars";
+  const showsProductLevelFields = isProteinBar || (
+    effectiveMetrics.product_format === "powder" && /\b(?:protein|whey|casein)\b/i.test(product.category ?? "")
+  );
+  const productLevelFields = showsProductLevelFields ? effectiveMetrics.productLevelFields : [];
   const saleablePack = selectedVariantPack(selectedVariant);
   const hasPackDimensions = saleablePack !== null || legacyDefaultPack;
   const totalWeight = saleablePack?.totalWeightG ?? effectiveMetrics.net_weight_g;
@@ -728,7 +731,9 @@ export default async function ProductPage({
               )}
               {showsProductNutrition && (
                 <p className="mt-2 text-sm text-zinc-600">
-                  Some nutrition facts use product-level data and may vary by flavour.
+                  {isProteinBar && effectiveMetrics.nutrition_verified === true && productLevelFields.includes("protein_per_serving_g")
+                    ? "Protein per serving uses product-level data and may vary by flavour."
+                    : "Some nutrition facts use product-level data and may vary by flavour."}
                 </p>
               )}
 
