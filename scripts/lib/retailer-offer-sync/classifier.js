@@ -141,8 +141,8 @@ function guardResult(guard, changed, total, threshold, comparison) {
   return { guard, total, changed, ratio, threshold, comparison, result: blocked ? "BLOCK" : "PASS" };
 }
 
-// Compare a proportionate rule in diagnostics without granting write authority.
-// The current guard, batch limits and sealed publication evidence still apply.
+// Compare a proportionate rule in diagnostics. The current guard and batch
+// limits continue to determine execution.
 function availabilityCalibration(rows, policy) {
   const families = new Map();
   let previouslyAvailable = 0;
@@ -458,7 +458,11 @@ function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapture
   }
   if (usedReviewedPriceIds.size !== reviewedPriceIds.size) return block("REVIEWED_PRICE_SCOPE_MISMATCH", { requested_offer_ids: [...reviewedPriceIds], observed_offer_ids: [...usedReviewedPriceIds] });
   const guardEvidence = buildGuardEvidence(rows, policy, guardScope);
-  const availability = availabilityCalibration(rows, policy);
+  const availability = availabilityCalibration(rows.map(row => ({
+    external_product_id: row.external_product_id,
+    target: row.target,
+    source: byVariant.get(row.external_variant_id)[0],
+  })), policy);
   const massOos = guardEvidence.guards.find((guard) => guard.guard === "MASS_OOS");
   const massChange = guardEvidence.guards.find((guard) => guard.guard === "MASS_CHANGE");
   const massPrice = guardEvidence.guards.find((guard) => guard.guard === "MASS_PRICE");

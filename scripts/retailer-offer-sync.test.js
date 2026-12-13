@@ -106,6 +106,13 @@ test("availability calibration withholds a conclusion when a mapped source varia
   assert.deepEqual(result.availability_calibration, { result: "INCOMPLETE_SCOPE" });
 });
 
+test("availability calibration distinguishes unknown source stock from an explicit OOS observation", () => {
+  const scenario = sizedInput(100);
+  scenario.sourceVariants[0].in_stock = null;
+  const result = classifyExistingOffers(scenario);
+  assert.deepEqual(result.availability_calibration, { result: "INCOMPLETE_SCOPE" });
+});
+
 test("aggregate guard failures isolate only risky rows through the shared review partition", () => {
   const unchanged = { offer_id: "1", action: "VERIFY_NO_CHANGE", changed_fields: { price: false, stock: false }, target: { in_stock: true }, source: { in_stock: true } };
   const newOos = { offer_id: "2", action: "UPDATE_STOCK", changed_fields: { price: false, stock: true }, target: { in_stock: true }, source: { in_stock: false } };

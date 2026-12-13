@@ -308,7 +308,7 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // 8 December: intersect declared registration limits before confirmation;
     // other profiles retain their existing common-price authority.
     // Separate confirmed prices and preserve source ingredient deferrals as review-only evidence.
-    "scripts/lib/retailer-offer-sync/classifier.js": "f3e4fa13a652f21761411d37d07839dd06ea24f4e01437692ceec73eea6df737",
+    "scripts/lib/retailer-offer-sync/classifier.js": "8db96d78b454e021c07b8a337673685c26afcff75c7d4a4bf635127c369037e9",
     "scripts/lib/shopify-snapshot-reader.js": "7db917859d8eb7cc8eedbf9a17518504ded715606ab748fec0a41374b3d734ec",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
