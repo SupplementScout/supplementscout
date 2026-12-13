@@ -307,7 +307,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // The owner catalogue policy now gates approved observations and reviewed plans.
     // 8 December: intersect declared registration limits before confirmation;
     // other profiles retain their existing common-price authority.
-    "scripts/lib/retailer-offer-sync/classifier.js": "5030a35c79d6cb3fa9436b393814353b8808e671101c668856fea2578bd3cf1c",
+    // Recheck residual ordinary changes after separating independently confirmed prices.
+    "scripts/lib/retailer-offer-sync/classifier.js": "3f9d7f29f9be44bb8d02187d32a7ab0fec358354daa496f6413089ca9b659473",
     "scripts/lib/shopify-snapshot-reader.js": "7db917859d8eb7cc8eedbf9a17518504ded715606ab748fec0a41374b3d734ec",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",

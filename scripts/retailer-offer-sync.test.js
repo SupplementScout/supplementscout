@@ -7,7 +7,7 @@ const fixture = require("./test-fixtures/retailer-offer-sync/jons-supplements-26
 const config = require("../config/retailers/jons-supplements-offer-sync.json");
 const { ACTIONS, actionForChanges } = require("./lib/retailer-offer-sync/action-contract");
 const { fingerprint, sortRows } = require("./lib/retailer-offer-sync/artifacts");
-const { classifyExistingOffers, isolateAggregateRiskRows, partitionExecutableRows } = require("./lib/retailer-offer-sync/classifier");
+const { classifyExistingOffers, confirmedPricePolicyFor, isolateAggregateRiskRows, ordinaryPriceOnlyOfferIds, partitionExecutableRows } = require("./lib/retailer-offer-sync/classifier");
 const { canTransition, transition } = require("./lib/retailer-offer-sync/state-machine");
 const { buildDryRun, buildExecutionArtifact, executeApprovedBatch, parseArgs } = require("./retailer-offer-sync");
 const { REQUIRED_COLUMNS, projectCsvRows, readCsvProductFeed, safeFeedUrl } = require("./lib/csv-product-feed-reader");
@@ -113,6 +113,36 @@ test("aggregate isolation preserves an existing identity quarantine without bloc
   assert.deepEqual(result.guard_evidence, input.guard_evidence);
   assert.deepEqual(partitionExecutableRows(result, { approvedOfferIds: ["1", "2"] }).executable_rows, [unchanged]);
   assert.throws(() => isolateAggregateRiskRows({ ...input, quarantined_rows: [{ ...held, target: { in_stock: false } }] }), /AGGREGATE_RISK_ISOLATION_EMPTY/);
+});
+
+test("a confirmed promotion does not hold independent restocks within the ordinary change limit", () => {
+  const policy = confirmedPricePolicyFor({ id: "10", slug: config.retailer_slug });
+  const promotion = (restocks) => {
+    const scenario = sizedInput(26);
+    for (let index = 0; index < 8; index++) {
+      const row = scenario.sourceVariants[index];
+      row.price = (Number(row.price) - 1).toFixed(2);
+    }
+    for (let index = 8; index < 8 + restocks; index++) {
+      scenario.targets[index].in_stock = false;
+      scenario.sourceVariants[index].in_stock = true;
+    }
+    return classifyExistingOffers(scenario);
+  };
+
+  const oneRestock = promotion(1);
+  assert.equal(oneRestock.reason, "MASS_CHANGE");
+  const confirmed = ordinaryPriceOnlyOfferIds(oneRestock, policy);
+  assert.equal(confirmed.length, 8);
+  assert.equal(isolateAggregateRiskRows(oneRestock).rows.some(row => row.action === "UPDATE_STOCK"), false);
+  const safe = isolateAggregateRiskRows(oneRestock, { confirmedPriceOfferIds: confirmed, confirmedPricePolicy: policy });
+  assert.equal(safe.rows.filter(row => row.action === "UPDATE_STOCK").length, 1);
+  assert.equal(safe.quarantined_rows.length, 0);
+
+  const sixRestocks = promotion(6);
+  const held = isolateAggregateRiskRows(sixRestocks, { confirmedPriceOfferIds: confirmed, confirmedPricePolicy: policy });
+  assert.equal(held.rows.filter(row => row.action === "UPDATE_PRICE").length, 8);
+  assert.equal(held.quarantined_rows.filter(row => row.reason === "MASS_CHANGE").length, 6);
 });
 
 test("closed action enum and changed-field bitmap cover all six executable actions", () => {

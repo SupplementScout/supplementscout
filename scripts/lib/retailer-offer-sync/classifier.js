@@ -458,6 +458,16 @@ function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [],
     const row = classification.rows.find(item => String(item.offer_id) === id);
     return !row || !ordinaryPriceOnlyRow(row, confirmedPricePolicy);
   })) throw new Error("CONFIRMED_PRICE_SCOPE_INVALID");
+  const changeGuard = classification.guard_evidence?.guards.find(guard => guard.guard === "MASS_CHANGE");
+  if (confirmed.size > 0 && blockedReasons.has("MASS_CHANGE") && Number.isFinite(changeGuard?.threshold)) {
+    // Confirmed prices execute in dedicated batches. Check the remaining scope
+    // against the same change limit before releasing any of its other changes.
+    const remaining = classification.rows.filter(row => !confirmed.has(String(row.offer_id)));
+    const changed = remaining.filter(row => row.action !== "VERIFY_NO_CHANGE").length;
+    if (guardResult("MASS_CHANGE", changed, remaining.length, changeGuard.threshold, ">").result === "PASS") {
+      blockedReasons.delete("MASS_CHANGE");
+    }
+  }
   const riskReason = (row) => {
     if (blockedReasons.has("MASS_OOS") && Boolean(row.target?.in_stock) && !Boolean(row.source?.in_stock)) return "MASS_OOS";
     if (confirmed.has(String(row.offer_id))) return null;
