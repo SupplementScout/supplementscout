@@ -1,19 +1,27 @@
 # Retailer Automation Consolidation Execution Plan
 
-**13 December 2026 6 Pack release and PPLabs price-policy preparation.** The
-reviewed tree for PR #651 is live at `f709cf784fb0ccfabaf08c9012779930020b8852`.
-Main Quality Gate and Project Guardian passed. The Vercel Production deployment
-is `dpl_EjMdEDwpbpGrzs3V759DGyqJK4bu`. A fresh 6 Pack read-only capture at
-17:23 UTC qualified 269 confirmations and 22 independent price changes, with
-213 offers isolated. All 22 price plans passed the production read-only validator.
-Execution evidence awaits an existing authorised refresh.
+**13 December 2026 6 Pack natural execution — independently reconciled.**
+Scheduled run [49142014134](https://github.com/SupplementScout/supplementscout/actions/runs/49142014134)
+ran with the reviewed PR #651 tree at `f709cf784fb0ccfabaf08c9012779930020b8852`
+and committed 22 price updates and 269 timestamp-only confirmations. The database
+postflight compared actual prices against zero because the execution report
+omitted its expected deltas. The original independent database snapshot and
+the sealed plans reconcile all 291 updates and 22 history rows. A fresh
+read-only idempotency check proposed zero business changes and retained 213
+review rows. The local fix derives report deltas from the same validated plans
+using the existing shared action contract. The natural execution was used
+exactly once.
+PR #651 main checks passed and Vercel Production deployed as
+`dpl_EjMdEDwpbpGrzs3V759DGyqJK4bu`. Before execution the 17:23 UTC read-only
+capture isolated the same 213 offers and the validator accepted all 22 prices.
 
-The prepared PPLabs candidate registers only the existing reviewed SQL as
-production pending. The release retains the 279-entry production ledger binding,
-keeps the migration outside staging, and keeps the runtime confirmed-price
-profile inactive. Apply and receipt-bound closeout require separate exact owner
-approval. The existing PPLabs schedule and catalogue restrictions govern the
-current production run.
+**13 December 2026 PPLabs price-policy preparation.**
+[#652](https://github.com/SupplementScout/supplementscout/pull/652) merged as
+`244947e0fb03b378152aaadff1711b944ea79ae2` with the reviewed tree. It registers
+the existing reviewed SQL as production pending. The 279-entry production
+ledger and staging exclusion leave the runtime confirmed-price profile inactive.
+Apply and receipt-bound closeout require separate exact owner approval.
+The existing PPLabs schedule and catalogue restrictions govern production.
 
 **13 December 2026 shared commercial refresh calibration — CODE RELEASE VERIFIED.**
 [#650](https://github.com/SupplementScout/supplementscout/pull/650) was released
