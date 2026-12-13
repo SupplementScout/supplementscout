@@ -15,6 +15,7 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    "20261213150000_enable_pplabs_confirmed_price_policy",
     "20261211120000_register_pplabs_existing_offer_scope",
     '20261210175500_reviewed_v4_product_physical_count',
     // Disk I/O release is production-only; staging reader/schema remains unchanged.
@@ -286,7 +287,13 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([]),
+  PRODUCTION: Object.freeze([
+    Object.freeze({
+      filename: "20261213150000_enable_pplabs_confirmed_price_policy.sql",
+      sha256: "2a9311d9dd155dfaadbbf224ba204dcc5f384bbf79cd328a2929ef8cd5a60600",
+      preflight_required: true,
+    }),
+  ]),
 });
 
 function migrationIdentifier(filename) {

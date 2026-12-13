@@ -107,7 +107,11 @@ const CURRENT_PRODUCTION_LEDGER_COUNT = 279;
 const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149";
 const REVIEWED_V4_PHYSICAL_COUNT_MIGRATION = "20261210175500_reviewed_v4_product_physical_count";
 const PPLABS_DISABLED_REGISTRATION = "20261211120000_register_pplabs_existing_offer_scope";
-const PRODUCTION_PENDING = Object.freeze([]);
+const PRODUCTION_PENDING = Object.freeze([Object.freeze({
+  filename: "20261213150000_enable_pplabs_confirmed_price_policy.sql",
+  sha256: "2a9311d9dd155dfaadbbf224ba204dcc5f384bbf79cd328a2929ef8cd5a60600",
+  preflight_required: true,
+})]);
 const SHARED_RELEASE_RECEIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/retailer-automation/evidence/SHARED-IMPORT-CONTRACTS-PRODUCTION-273-CLOSEOUT-2026-11-27.json"), "utf8"));
 const SHARED_RELEASE_PENDING = SHARED_RELEASE_RECEIPT.consumed_pending.ordered_filenames.map((filename, index) => ({ filename, sha256: SHARED_RELEASE_RECEIPT.consumed_pending.ordered_sha256[index] }));
 function sharedReleaseInput(sourceDir = SOURCE) { const c = CONTRACTS.PRODUCTION; return { environment: "PRODUCTION", projectRef: c.projectRef, sourceDir, databaseTarget: { target_environment: "PRODUCTION", project_ref: c.projectRef, database_identity: c.databaseIdentity }, remoteLedger: migrationBinding("PRODUCTION").versions.map(id => ({ version: id.slice(0, 14), name: id.slice(15) })) }; }

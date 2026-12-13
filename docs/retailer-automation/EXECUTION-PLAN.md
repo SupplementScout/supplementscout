@@ -1,5 +1,20 @@
 # Retailer Automation Consolidation Execution Plan
 
+**13 December 2026 6 Pack release and PPLabs price-policy preparation.** The
+reviewed tree for PR #651 is live at `f709cf784fb0ccfabaf08c9012779930020b8852`.
+Main Quality Gate and Project Guardian passed. The Vercel Production deployment
+is `dpl_EjMdEDwpbpGrzs3V759DGyqJK4bu`. A fresh 6 Pack read-only capture at
+17:23 UTC qualified 269 confirmations and 22 independent price changes, with
+213 offers isolated. All 22 price plans passed the production read-only validator.
+Execution evidence awaits an existing authorised refresh.
+
+The prepared PPLabs candidate registers only the existing reviewed SQL as
+production pending. The release retains the 279-entry production ledger binding,
+keeps the migration outside staging, and keeps the runtime confirmed-price
+profile inactive. Apply and receipt-bound closeout require separate exact owner
+approval. The existing PPLabs schedule and catalogue restrictions govern the
+current production run.
+
 **13 December 2026 shared commercial refresh calibration — CODE RELEASE VERIFIED.**
 [#650](https://github.com/SupplementScout/supplementscout/pull/650) was released
 as `422f5536e884a71d3613ae1fc45924b1eee819aa` with the approved tree, passing
