@@ -301,7 +301,7 @@ function mappedOfferSourceFingerprint(records,sourceVariants){
   return canonicalHash(records.map(record=>{
     const source=byVariant.get(String(record.mapping.external_variant_id));
     if(!source)return{offer_id:String(record.offer.id),external_product_id:String(record.mapping.external_product_id),external_variant_id:String(record.mapping.external_variant_id),source_absent:true};
-    return{offer_id:String(record.offer.id),external_product_id:String(source.external_product_id),external_variant_id:String(source.external_variant_id),product_handle:source.product_handle||null,price:money(source.price),in_stock:Boolean(source.in_stock),...((config.guardrails.require_source_identity||includeDelivery)?{external_gtin:source.external_gtin??null,shipping_cost:source.shipping_cost??null,total_price:source.total_price??null,validated_in_stock:source.in_stock??null,source_validation:source.source_validation??null}:{})};
+    return{offer_id:String(record.offer.id),external_product_id:String(source.external_product_id),external_variant_id:String(source.external_variant_id),product_handle:source.product_handle||null,price:money(source.price),in_stock:Boolean(source.in_stock),...(source.catalogue_policy_code?{catalogue_policy_code:source.catalogue_policy_code}:{}),...((config.guardrails.require_source_identity||includeDelivery)?{external_gtin:source.external_gtin??null,shipping_cost:source.shipping_cost??null,total_price:source.total_price??null,validated_in_stock:source.in_stock??null,source_validation:source.source_validation??null}:{})};
   }).sort((left,right)=>Number(left.offer_id)-Number(right.offer_id)));
 }
 function diagnosticName(argv,env=process.env){

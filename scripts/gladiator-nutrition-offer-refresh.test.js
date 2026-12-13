@@ -307,8 +307,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // The owner catalogue policy now gates approved observations and reviewed plans.
     // 8 December: intersect declared registration limits before confirmation;
     // other profiles retain their existing common-price authority.
-    // Recheck residual ordinary changes after separating independently confirmed prices.
-    "scripts/lib/retailer-offer-sync/classifier.js": "3f9d7f29f9be44bb8d02187d32a7ab0fec358354daa496f6413089ca9b659473",
+    // Separate confirmed prices and preserve source ingredient deferrals as review-only evidence.
+    "scripts/lib/retailer-offer-sync/classifier.js": "d1cd096b949496314944529a31b7f7795b13d8bd4916900a541d26aa0632a660",
     "scripts/lib/shopify-snapshot-reader.js": "7db917859d8eb7cc8eedbf9a17518504ded715606ab748fec0a41374b3d734ec",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
@@ -509,7 +509,8 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Preserve approval and threshold bindings while verifying mixed-refresh receipts in a repeatable-read transaction.
   // The shared runner binds exact raw formulation only for manifests carrying reviewed evidence.
   // Exact manual confirmations share the sequential capacity and executor.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "ec59c52ee678bdf3636a96153b70c3a37d0abe1818950348fd5a1d17fddde7de");
+  // Include source catalogue decisions in the independent mapped capture comparison.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "000ba3ea7b8f66179d488c3ba2539c4a636e8f36fa5b38ff69c063bbfaf94d8c");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

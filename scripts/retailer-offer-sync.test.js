@@ -145,6 +145,34 @@ test("a confirmed promotion does not hold independent restocks within the ordina
   assert.equal(held.quarantined_rows.filter(row => row.reason === "MASS_CHANGE").length, 6);
 });
 
+test("a source ingredient deferral isolates the exact variants without relaxing exclusions or identity checks", () => {
+  const scenario = sizedInput(26);
+  for (const source of scenario.sourceVariants.slice(0, 2)) {
+    source.catalogue_policy_code = "DEFER_INGREDIENT_REVIEW";
+  }
+  const heldIds = scenario.targets.slice(0, 2).map(row => String(row.offer_id)).sort();
+  assert.equal(classifyExistingOffers(scenario).reason, "CATALOGUE_POLICY_SCOPE_BLOCKED");
+
+  const result = classifyExistingOffers({ ...scenario, quarantineUnsafeRows: true });
+  assert.equal(result.state, "DRY_RUN_READY_WITH_REVIEW");
+  assert.equal(result.rows.length, 24);
+  assert.deepEqual(result.quarantined_rows.map(row => row.offer_id).sort(), heldIds);
+  for (const held of result.quarantined_rows) {
+    assert.equal(held.reason, "CATALOGUE_POLICY_DEFERRED");
+    assert.equal(held.source_record_evidence.catalogue_policy_code, "DEFER_INGREDIENT_REVIEW");
+    assert.deepEqual(held.changed_fields, { price: false, stock: false, url: false, blocked: true });
+  }
+
+  scenario.sourceVariants[0].product_name = "Melatonin";
+  const excluded = classifyExistingOffers({ ...scenario, quarantineUnsafeRows: true });
+  assert.equal(excluded.detail.policy_code, "EXCLUDE_MELATONIN");
+  assert.equal(excluded.reason, "CATALOGUE_POLICY_SCOPE_BLOCKED");
+
+  scenario.sourceVariants[0].product_name = undefined;
+  scenario.sourceVariants[0].external_product_id = "unapproved-parent";
+  assert.equal(classifyExistingOffers({ ...scenario, quarantineUnsafeRows: true }).reason, "IDENTITY_DRIFT");
+});
+
 test("closed action enum and changed-field bitmap cover all six executable actions", () => {
   assert.equal(ACTIONS.length, 8);
   assert.equal(config.target_shopify_identity_groups.flatMap((group) => group.external_variant_ids.map((variant) => `${group.external_product_id}:${variant}`)).length, 26);
