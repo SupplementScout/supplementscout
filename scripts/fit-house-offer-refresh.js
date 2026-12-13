@@ -903,6 +903,7 @@ function classificationDiagnostic(classification){
     state:classification.state,
     reason:classification.reason||null,
     scope:classification.guard_evidence||null,
+    availability_calibration:classification.availability_calibration||null,
     action_counts:rows.reduce((counts,row)=>({...counts,[row.action]:(counts[row.action]||0)+1}),{}),
     changed_row_ids:rows.filter(row=>row.action!=="VERIFY_NO_CHANGE").map(row=>String(row.offer_id)),
     deferred_changed_offer_ids:classification.deferred_changed_offer_ids||[],

@@ -141,6 +141,57 @@ function guardResult(guard, changed, total, threshold, comparison) {
   return { guard, total, changed, ratio, threshold, comparison, result: blocked ? "BLOCK" : "PASS" };
 }
 
+// Compare a proportionate rule in diagnostics without granting write authority.
+// The current guard, batch limits and sealed publication evidence still apply.
+function availabilityCalibration(rows, policy) {
+  const families = new Map();
+  let previouslyAvailable = 0;
+  let newUnavailable = 0;
+  let restocked = 0;
+  let unavailable = 0;
+  if (rows.length === 0 || rows.length !== policy.required_matched_offers) return { result: "INCOMPLETE_SCOPE" };
+  for (const { target, source, external_product_id: familyId } of rows) {
+    if (!familyId || typeof target?.in_stock !== "boolean" || typeof source?.in_stock !== "boolean") {
+      return { result: "INCOMPLETE_SCOPE" };
+    }
+    if (!source.in_stock) unavailable += 1;
+    if (!target.in_stock) {
+      if (source.in_stock) restocked += 1;
+      continue;
+    }
+    const family = families.get(familyId) || { previously_available: 0, newly_unavailable: 0 };
+    previouslyAvailable += 1;
+    family.previously_available += 1;
+    if (!source.in_stock) {
+      newUnavailable += 1;
+      family.newly_unavailable += 1;
+    }
+    families.set(familyId, family);
+  }
+  const netIncrease = newUnavailable - restocked;
+  const reasons = [];
+  const grossThreshold = Math.max(policy.mass_oos_block_count, Math.ceil(previouslyAvailable / 100));
+  if (newUnavailable > 0 && newUnavailable >= grossThreshold) reasons.push("GROSS_OOS");
+  if (newUnavailable > 0 && netIncrease / rows.length > policy.maximum_oos_increase_percentage_points) reasons.push("NET_OOS");
+  if (newUnavailable > 0 && unavailable / rows.length > policy.maximum_total_oos_ratio) reasons.push("TOTAL_OOS");
+  const concentratedFamilies = [...families].filter(([, family]) => family.newly_unavailable >= 2
+    && family.newly_unavailable * 2 >= family.previously_available)
+    .map(([external_product_id, family]) => ({ external_product_id, ...family }));
+  if (concentratedFamilies.length) reasons.push("PRODUCT_FAMILY_OOS");
+  return {
+    result: reasons.length ? "REVIEW" : "PASS",
+    reasons,
+    matched: rows.length,
+    previously_available: previouslyAvailable,
+    newly_unavailable: newUnavailable,
+    restocked,
+    unavailable,
+    net_increase: netIncrease,
+    gross_threshold: grossThreshold,
+    concentrated_families: concentratedFamilies,
+  };
+}
+
 function buildGuardEvidence(rows, policy, guardScope = {}) {
   const scopeName = String(guardScope.name || "RETAILER_OFFER_SYNC").trim();
   if (!scopeName) throw new Error("guard scope name is required");
@@ -244,13 +295,14 @@ function buildGuardEvidence(rows, policy, guardScope = {}) {
   };
 }
 
-function aggregateBlock(reason, detail, rows, guardEvidence) {
+function aggregateBlock(reason, detail, rows, guardEvidence, availability) {
   const expectedDeltas = sumDeltas(rows);
   return {
     ...block(reason, detail),
     rows,
     expected_deltas: expectedDeltas,
     guard_evidence: guardEvidence,
+    availability_calibration: availability,
   };
 }
 
@@ -406,13 +458,14 @@ function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapture
   }
   if (usedReviewedPriceIds.size !== reviewedPriceIds.size) return block("REVIEWED_PRICE_SCOPE_MISMATCH", { requested_offer_ids: [...reviewedPriceIds], observed_offer_ids: [...usedReviewedPriceIds] });
   const guardEvidence = buildGuardEvidence(rows, policy, guardScope);
+  const availability = availabilityCalibration(rows, policy);
   const massOos = guardEvidence.guards.find((guard) => guard.guard === "MASS_OOS");
   const massChange = guardEvidence.guards.find((guard) => guard.guard === "MASS_CHANGE");
   const massPrice = guardEvidence.guards.find((guard) => guard.guard === "MASS_PRICE");
-  if (massOos.result === "BLOCK") return { ...aggregateBlock("MASS_OOS", { new_oos: guardEvidence.new_oos, total_oos: guardEvidence.current_oos, previous_oos: guardEvidence.previous_oos, oos_increase: guardEvidence.oos_increase }, rows, guardEvidence), quarantined_rows: quarantinedRows };
-  if (massChange.result === "BLOCK") return { ...aggregateBlock("MASS_CHANGE", { changed: guardEvidence.changed }, rows, guardEvidence), quarantined_rows: quarantinedRows };
-  if (massPrice.result === "BLOCK") return { ...aggregateBlock("MASS_PRICE", { price_changed: massPrice.changed }, rows, guardEvidence), quarantined_rows: quarantinedRows };
-  const result = { state: quarantinedRows.length ? "DRY_RUN_READY_WITH_REVIEW" : "DRY_RUN_READY", rows, quarantined_rows: quarantinedRows, expected_deltas: sumDeltas(rows), guard_evidence: guardEvidence };
+  if (massOos.result === "BLOCK") return { ...aggregateBlock("MASS_OOS", { new_oos: guardEvidence.new_oos, total_oos: guardEvidence.current_oos, previous_oos: guardEvidence.previous_oos, oos_increase: guardEvidence.oos_increase }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
+  if (massChange.result === "BLOCK") return { ...aggregateBlock("MASS_CHANGE", { changed: guardEvidence.changed }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
+  if (massPrice.result === "BLOCK") return { ...aggregateBlock("MASS_PRICE", { price_changed: massPrice.changed }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
+  const result = { state: quarantinedRows.length ? "DRY_RUN_READY_WITH_REVIEW" : "DRY_RUN_READY", rows, quarantined_rows: quarantinedRows, expected_deltas: sumDeltas(rows), guard_evidence: guardEvidence, availability_calibration: availability };
   return {
     ...result,
     action_manifest_fingerprint: fingerprint({
@@ -500,4 +553,4 @@ function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [],
   };
 }
 
-module.exports = { buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows };
+module.exports = { availabilityCalibration, buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows };

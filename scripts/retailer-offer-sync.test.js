@@ -75,6 +75,37 @@ test("shared execution partition keeps safe rows and excludes every review row",
   assert.throws(() => partitionExecutableRows({ rows: [safe[0], safe[0]], quarantined_rows: [] }), /CLASSIFICATION_EXECUTION_SCOPE_INVALID/);
 });
 
+test("availability calibration uses previously available variants without changing the active guard", () => {
+  const scenario = sizedInput(1200);
+  for (const row of scenario.sourceVariants.slice(-9)) row.in_stock = false;
+  const result = classifyExistingOffers(scenario);
+  assert.equal(result.reason, "MASS_OOS");
+  assert.equal(result.availability_calibration.result, "PASS");
+  assert.equal(result.availability_calibration.gross_threshold, 12);
+  assert.equal(result.availability_calibration.newly_unavailable, 9);
+});
+
+test("availability calibration reports concentrated OOS even when restocks offset it", () => {
+  const scenario = sizedInput(100);
+  const family = scenario.targets[0].external_product_id;
+  const familyRows = scenario.sourceVariants.filter(row => row.external_product_id === family);
+  assert(familyRows.length >= 2);
+  for (const row of familyRows) row.in_stock = false;
+  for (const row of scenario.targets.slice(-familyRows.length)) row.in_stock = false;
+  const result = classifyExistingOffers(scenario);
+  assert.equal(result.availability_calibration.net_increase, 0);
+  assert(result.availability_calibration.reasons.includes("PRODUCT_FAMILY_OOS"));
+  assert.equal(result.availability_calibration.concentrated_families[0].external_product_id, family);
+});
+
+test("availability calibration withholds a conclusion when a mapped source variant is missing", () => {
+  const scenario = sizedInput(100);
+  scenario.sourceVariants.pop();
+  const result = classifyExistingOffers({ ...scenario, quarantineUnsafeRows: true });
+  assert.equal(result.quarantined_rows.length, 1);
+  assert.deepEqual(result.availability_calibration, { result: "INCOMPLETE_SCOPE" });
+});
+
 test("aggregate guard failures isolate only risky rows through the shared review partition", () => {
   const unchanged = { offer_id: "1", action: "VERIFY_NO_CHANGE", changed_fields: { price: false, stock: false }, target: { in_stock: true }, source: { in_stock: true } };
   const newOos = { offer_id: "2", action: "UPDATE_STOCK", changed_fields: { price: false, stock: true }, target: { in_stock: true }, source: { in_stock: false } };
