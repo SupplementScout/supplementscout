@@ -1926,6 +1926,14 @@ test("6 Pack releases only independently confirmed prices during a stock wave th
   const proofRow = artifact.source_rows.find(row => row.row_number === changed[0].row_number).normalized_source_row;
   const activeProof = proofRow.price_confirmation;
   assert.equal(Date.parse(changed[0].price_confirmation_expires_at), Date.parse(activeProof.first_captured_at) + 15 * 60000);
+  const paddedTimestamp = (value) => new Date(value).toISOString().replace(/Z$/, "0Z");
+  artifact.created_at = paddedTimestamp(artifact.created_at);
+  activeProof.first_captured_at = paddedTimestamp(activeProof.first_captured_at);
+  assert.equal(require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest).length, plans.length);
+  const originalFirstCapture = activeProof.first_captured_at;
+  activeProof.first_captured_at = new Date(Date.parse(originalFirstCapture) - 1).toISOString();
+  assert.throws(() => require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest), /confirmation is invalid or expired/);
+  activeProof.first_captured_at = originalFirstCapture;
   activeProof.currency = "USD";
   assert.throws(() => require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest), /confirmation is invalid or expired/);
   activeProof.currency = "GBP";

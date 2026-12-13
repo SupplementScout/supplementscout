@@ -226,7 +226,7 @@ function independentPriceExpiry(proof, plan, source, retailer) {
     target: { ...before, ...identity }, source: { ...after, ...identity },
     changed_fields: { price: true, stock: before.in_stock !== after.in_stock, url: before.url !== after.url } };
   if (!policy || proof.currency !== policy.currency || proof.policy_fingerprint !== policy.policy_fingerprint
-    || proof.offer_id !== row.offer_id || proof.first_captured_at !== plan.meta.source_captured_at
+    || proof.offer_id !== row.offer_id || canonicalTimestamp(proof.first_captured_at) !== canonicalTimestamp(plan.meta.source_captured_at)
     || !(first < second && second <= Date.now() && Date.now() < expires)
     || ![proof.first_source_sha256, proof.second_source_sha256, proof.store_product_sha256, proof.observation_sha256]
       .every(value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value))
@@ -245,6 +245,7 @@ function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwne
     artifact.blocked_rows.length !== 0 ||
     Date.now() - Date.parse(artifact.created_at) > config.guardrails.source_freshness_hours * 3600000
   ) fail("Refresh artifact environment, coverage or freshness mismatch");
+  const capturedAt = canonicalTimestamp(artifact.created_at, "refresh artifact capture");
   const bindingByVariant = new Map(manifest.rows.map((row) => [row.external_variant_id, row]));
   const seen = new Set();
   const snapshots = new Set();
@@ -277,7 +278,7 @@ function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwne
       String(plan.offer.id) !== binding.offer_id ||
       !["noop", "create"].includes(plan.price_history?.action) ||
       !["verify_offer_no_change", "standard_import"].includes(plan.meta?.operation_type) ||
-      plan.meta?.source_captured_at !== artifact.created_at ||
+      canonicalTimestamp(plan.meta?.source_captured_at, "refresh plan capture") !== capturedAt ||
       !/^[0-9a-f]{64}$/.test(plan.meta?.source_snapshot_sha256 || "") ||
       !before || !after ||
       !hasExpectedShipping(before) ||
