@@ -151,6 +151,35 @@ async function syntheticMaintenanceScenario(inputManifest) {
     const evidence=seal({apply,baseline,postflight:checked,idempotency,env});
     require('./automation-reliability-watchdog').validateEbayApplyArtifacts({run:{event:env.GITHUB_EVENT_NAME,head_sha:env.GITHUB_SHA,conclusion:'success'},artifact:{digest:'sha256:'+'a'.repeat(64)},files:[{name:'production-apply.json',json:apply},{name:'production-db-postflight.json',json:checked,sha256:'b'.repeat(64)}]});
     assert.equal(evidence.approved_mapping_count,MEMBERSHIP.count);assert.equal(evidence.idempotency_result,"PASS");assert.equal(checked.freshness_change_count,inputManifest.additions.length);
+    const priceRows = structuredClone(report.semantic_plan_rows);
+    const pricePlan = priceRows.executable[0];
+    const priceId = pricePlan.offer_id;
+    const proposed = (Number(pricePlan.offer.values.price) + 1).toFixed(2);
+    const total = (Number(proposed) + Number(pricePlan.offer.values.shipping_cost)).toFixed(2);
+    Object.assign(pricePlan, { operation_type: "UPDATE_PRICE", importer_operation_type: "standard_import", price_history: { action: "create" } });
+    Object.assign(pricePlan.offer, { action: "update", values: { ...pricePlan.offer.values, price: proposed, total_price: total } });
+    const expected = structuredClone(apply.expected_deltas);
+    expected.logical_field_deltas.offer_price_updates = expected.logical_field_deltas.offer_total_updates = expected.row_count_deltas.price_history = 1;
+    const commercialApply = contract.bindSemanticEvidence({
+      ...apply, classification: { VERIFY_NO_CHANGE: apply.executed_plan_count - 1, UPDATE_PRICE: 1 },
+      expected_deltas: expected, confirmed_price_plans: [pricePlan],
+    }, report.semantic_source_rows, priceRows);
+    const commercialAfter = { ...after, price_history_count: 1, business_price_history_count: 1,
+      rows: after.rows.map(row => row.offer_id === priceId ? { ...row, price: proposed, total_price: total } : row) };
+    const commercialPostflight = postflight.verifyPostflight(baseline, commercialAfter, commercialApply);
+    const commercialReplayPlans = structuredClone(freshPlans);
+    const noop = commercialReplayPlans.executable.find(row => row.offer_id === priceId);
+    Object.assign(noop.offer.values, { price: proposed, total_price: total });
+    Object.assign(noop.before_state.offer, { price: proposed, total_price: total });
+    const commercialReplay = contract.bindSemanticEvidence(report, report.semantic_source_rows, commercialReplayPlans);
+    const commercial = seal({ apply: commercialApply, baseline, postflight: commercialPostflight, idempotency: commercialReplay, env });
+    assert.equal(commercial.actual_deltas.price, 1);
+    assert.equal(commercial.price_history_delta, 1);
+    assert.throws(() => seal({ apply: commercialApply, baseline, postflight: commercialPostflight, idempotency: commercialReplay,
+      env: { ...env, GITHUB_EVENT_NAME: "workflow_dispatch" } }), /unapproved action/);
+    noop.before_state.offer.price = "5.00";
+    assert.throws(() => seal({ apply: commercialApply, baseline, postflight: commercialPostflight,
+      idempotency: contract.bindSemanticEvidence(report, report.semantic_source_rows, commercialReplayPlans), env }), /immutable before or after state/);
     console.log(JSON.stringify({count:MEMBERSHIP.count,executed_synthetic_only:checked.freshness_change_count,review_only:report.review_row_count,real_database_writes:0,network_calls:0}));
   }finally{fs.rmSync(directory,{recursive:true,force:true});}
 }

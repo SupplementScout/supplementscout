@@ -1,5 +1,21 @@
 # Retailer Automation Consolidation Execution Plan
 
+**13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
+Both use the existing common price policy and guarded atomic executor. The
+first natural schedule can qualify matching prices within the original
+15-minute capture window, preserving stock, shipping and exact identity.
+eBay checks exact listings through its native Browse adapter and reconciles
+price and history counts. GYM HIGH audits its exact native catalogue again
+when the existing aggregate price brakes require confirmation. The GYM HIGH
+executor verifies the confirmed offer, mapping and history receipt before
+the transaction commits. The original stock brakes and review scope still
+apply. Production qualification follows a separately approved code release.
+The released GYM HIGH baseline ran naturally in
+[49150237578](https://github.com/SupplementScout/supplementscout/actions/runs/49150237578).
+Postflight recorded 65 freshness confirmations, 49 daily price observations,
+and zero price or stock changes. A separate database read matched all 65.
+Fresh source idempotency kept offer 541 in identity review.
+
 **13 December 2026 6 Pack natural execution — independently reconciled.**
 Scheduled run [49142014134](https://github.com/SupplementScout/supplementscout/actions/runs/49142014134)
 ran with the reviewed PR #651 tree at `f709cf784fb0ccfabaf08c9012779930020b8852`
@@ -8,9 +24,11 @@ postflight compared actual prices against zero because the execution report
 omitted its expected deltas. The original independent database snapshot and
 the sealed plans reconcile all 291 updates and 22 history rows. A fresh
 read-only idempotency check proposed zero business changes and retained 213
-review rows. The local fix derives report deltas from the same validated plans
-using the existing shared action contract. The natural execution was used
-exactly once.
+review rows. [#653](https://github.com/SupplementScout/supplementscout/pull/653)
+released the reporting fix at `bfc4ed8efc1aa6d3ce23dcb176609ca2f26e4755` with
+passing main CI and Vercel Production `dpl_2BHLM5VJJ31hMMD1oVLEaPPmrMNG`.
+The report uses the shared action contract and derives deltas from the same
+validated plans. The natural execution was used exactly once.
 PR #651 main checks passed and Vercel Production deployed as
 `dpl_EjMdEDwpbpGrzs3V759DGyqJK4bu`. Before execution the 17:23 UTC read-only
 capture isolated the same 213 offers and the validator accepted all 22 prices.

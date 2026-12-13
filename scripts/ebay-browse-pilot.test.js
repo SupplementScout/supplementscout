@@ -1054,6 +1054,28 @@ test("eBay refresh plan permits only noop or bounded update of offer 2558", () =
   assert.equal(validatePreparedArtifact(REFRESH_SCOPE, verified, new Date("2026-08-17T10:14:59.000Z")).entry.resolved_plan.offer.id, "2558");
   assert.throws(() => validatePreparedArtifact(REFRESH_SCOPE, { ...verified, artifact: { ...verified.artifact, plans: [{ ...verified.artifact.plans[0], resolved_plan: priced("149.00", "129.00").artifact.plans[0].resolved_plan }] } }, new Date("2026-08-17T10:14:59.000Z")), /Only VERIFY_NO_CHANGE/);
   assert.throws(() => validatePreparedArtifact(REFRESH_SCOPE, verified, new Date("2026-08-17T10:15:01.000Z")), /not fresh/);
+  const { confirmedPricePolicyFor } = require("./lib/retailer-offer-sync/classifier");
+  const policy = confirmedPricePolicyFor({ id: 12, slug: "ebay-uk" }, "production", "atomic-offer");
+  const independent = structuredClone(fresh);
+  const entry = independent.artifact.plans[0];
+  entry.plan_kind = "feed";
+  entry.resolved_plan.meta = { source_captured_at: "2026-08-17T10:00:00Z" };
+  entry.resolved_plan.expected_state.retailer_product = {
+    external_product_id: REFRESH_SCOPE.external_product_id, external_variant_id: REFRESH_SCOPE.external_variant_id,
+  };
+  const proof = { offer_id: REFRESH_SCOPE.offer_id, artifact_sha256: independent.artifactSha256,
+    first_captured_at: "2026-08-17T10:00:00.000Z", second_captured_at: "2026-08-17T10:01:00Z",
+    observation_sha256: "b".repeat(64), policy_fingerprint: policy.policy_fingerprint };
+  const now = new Date("2026-08-17T10:01:30Z");
+  assert.equal(validatePreparedArtifact(REFRESH_SCOPE, independent, now, proof).approval_expires_at, "2026-08-17T10:15:00.000Z");
+  for (const invalid of [
+    { offer_id: "2650" }, { artifact_sha256: "c".repeat(64) }, { policy_fingerprint: "d".repeat(64) },
+    { first_captured_at: "2026-08-17T10:00:00.001Z" }, { second_captured_at: "2026-08-17T10:02:00Z" },
+  ]) assert.throws(() => validatePreparedArtifact(REFRESH_SCOPE, independent, now, { ...proof, ...invalid }), /invalid or expired/);
+  assert.throws(() => validatePreparedArtifact(REFRESH_SCOPE, independent, new Date("2026-08-17T10:15:00Z"), proof), /invalid or expired/);
+  entry.resolved_plan.offer.values.shipping_cost = "1";
+  entry.resolved_plan.offer.values.total_price = "21.95";
+  assert.throws(() => validatePreparedArtifact(REFRESH_SCOPE, independent, now, proof), /invalid or expired/);
 });
 
 test("eBay hard-price isolation is generic and contains no offer-2560 runtime branch", () => {
@@ -1061,6 +1083,57 @@ test("eBay hard-price isolation is generic and contains no offer-2560 runtime br
   assert.doesNotMatch(source, /if\s*\([^)]*offer_id\s*===\s*["']2560["']/);
   assert.doesNotMatch(source, /if\s*\([^)]*offerId\s*===\s*["']2560["']/);
   assert.match(source, /ratio\s*>=\s*HARD_PRICE_RATIO_LIMIT\s*\|\|\s*absolute\s*>=\s*HARD_PRICE_ABSOLUTE_LIMIT/);
+});
+
+test("eBay scheduled execution preserves proof, exact row, receipt and expiry through the existing writer", async t => {
+  const scope = REFRESH_SCOPE;
+  const now = new Date("2026-08-17T10:02:00Z");
+  const capture = "2026-08-17T10:00:00Z";
+  const old = { retailer_product_id: scope.retailer_product_id, price: "19.95", shipping_cost: "0.00",
+    total_price: "19.95", url: scope.affiliate_url, in_stock: true, last_checked_at: "2026-08-16T10:00:00Z" };
+  const mapping = { external_product_id: scope.external_product_id, external_variant_id: scope.external_variant_id, external_url: scope.external_url };
+  const plan = { meta: { source_captured_at: capture },
+    product: { action: "existing", id: scope.product_id }, product_variant: { action: "existing", id: scope.product_variant_id },
+    retailer: { action: "existing", id: scope.retailer_id }, retailer_product: { action: "noop", id: scope.retailer_product_id, values: mapping },
+    offer: { action: "update", id: scope.offer_id, values: { ...old, price: "22.95", total_price: "22.95", last_checked_at: capture } },
+    price_history: { action: "create" }, expected_state: { offer: old, retailer_product: mapping },
+  };
+  const entry = { operation_type: "standard_import", plan_kind: "feed", retailer_id: scope.retailer_id, resolved_plan: plan };
+  const artifact = { artifactSha256: "a".repeat(64), artifact: {
+    environment_marker: "production", created_at: capture, blocked_rows: [], plans: [entry],
+  } };
+  const semantic = buildSemanticPlanRows([{ offer_id: scope.offer_id, action: "UPDATE_PRICE", confirmed_price: true,
+    approved: { entry } }], [], []).executable[0];
+  const { confirmedPricePolicyFor } = require("./lib/retailer-offer-sync/classifier");
+  const policy = confirmedPricePolicyFor({ id: 12, slug: "ebay-uk" }, "production", "atomic-offer");
+  const proof = { offer_id: scope.offer_id, artifact_sha256: artifact.artifactSha256,
+    first_captured_at: capture, second_captured_at: "2026-08-17T10:01:00Z",
+    observation_sha256: "b".repeat(64), policy_fingerprint: policy.policy_fingerprint };
+  const env = { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule",
+    GITHUB_RUN_ATTEMPT: "1", GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_SHA: "c".repeat(40) };
+  const manifest = { commit_sha: env.GITHUB_SHA, review_rows: [], price_confirmations: [proof], confirmed_price_plans: [semantic],
+    source_row_fingerprints: [{ offer_id: scope.offer_id, semantic_fingerprint: proof.observation_sha256 }],
+    plan_row_fingerprints: [{ offer_id: scope.offer_id, semantic_fingerprint: canonicalHash(semantic) }],
+  };
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-independent-price-"));
+  t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
+  const received = [];
+  const dependencies = { outDir, now, env, loadPendingBatch: () => ({ executable: new Set([scope.offer_id]), manifest }),
+    loadDryRunArtifact: () => artifact, executePlan: async item => {
+      received.push(item);
+      return { offer_id: scope.offer_id, price_history_id: "101" };
+    } };
+  const options = { target: "production", mode: "execute-apply" };
+  const result = await runRefresh(options, dependencies);
+  assert.equal(received.length, 1);
+  assert.equal(received[0].approval_expires_at, "2026-08-17T10:15:00.000Z");
+  assert.equal(result.expected_deltas.row_count_deltas.price_history, 1);
+  assert.equal(result.expected_deltas.logical_field_deltas.offer_price_updates, 1);
+  assert.equal(result.expected_deltas.logical_field_deltas.offer_stock_updates, 0);
+  await assert.rejects(runRefresh(options, { ...dependencies, env: { ...env, GITHUB_RUN_ATTEMPT: "2" } }), /scheduled source binding/);
+  manifest.source_row_fingerprints[0].semantic_fingerprint = "d".repeat(64);
+  await assert.rejects(runRefresh(options, dependencies), /scheduled source binding/);
+  assert.equal(received.length, 1);
 });
 
 test("approved eBay price binding canonicalizes decimal scale while rejecting real drift", () => {

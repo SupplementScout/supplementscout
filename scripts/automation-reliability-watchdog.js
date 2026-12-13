@@ -39,7 +39,7 @@ const {
   normalizeConnectionString,
   withPostgresRoleSession,
 } = require("./lib/retailer-offer-sync/production-role-session");
-const { canonicalHash, sortedStrings } = require("./lib/ebay-artifact-bound-contract");
+const { canonicalHash, sortedStrings, validateAppliedPriceDeltas } = require("./lib/ebay-artifact-bound-contract");
 
 const ROOT = path.resolve(__dirname, "..");
 const CONFIG_PATH = path.join(
@@ -925,15 +925,9 @@ function validateEbayApplyArtifacts({ run, artifact, files }) {
   const executionIds = sortedStrings(apply.execution_offer_ids || []);
   const reviewIds = sortedStrings((apply.review_rows || []).map((row) => row.offer_id));
   invariant(executionIds.length === executableCount && new Set(executionIds).size === executableCount && reviewIds.length === reviewCount && new Set(reviewIds).size === reviewCount && executionIds.every((id) => !reviewIds.includes(id)), "eBay apply scope drift");
-  invariant(apply.classification?.VERIFY_NO_CHANGE === executableCount && Object.keys(apply.classification || {}).length === 1, "eBay apply executed a non-freshness action");
-  const logical = apply.expected_deltas?.logical_field_deltas || {};
-  const rows = apply.expected_deltas?.row_count_deltas || {};
-  invariant(logical.last_checked_at_updates === executableCount && ["offer_price_updates","offer_stock_updates","offer_shipping_updates","offer_total_updates","offer_url_updates","mapping_url_updates"].every((field) => logical[field] === 0), "eBay apply expected logical deltas drift");
-  invariant(["products","product_variants","retailer_products","offers","price_history"].every((field) => rows[field] === 0), "eBay apply expected row-count deltas drift");
+  validateAppliedPriceDeltas(apply, postflight, { event: run.event, attempt: run.run_attempt });
   invariant(postflight.result === "PASS" && postflight.approved_mapping_count === MEMBERSHIP.count && postflight.executable_plan_count === executableCount && postflight.freshness_change_count === executableCount && postflight.executed_plan_count === executableCount && postflight.review_row_count === reviewCount && postflight.blocked_row_count === 0, "eBay postflight scope drift");
-  invariant(["price_change_count","stock_change_count","shipping_change_count","total_change_count","offer_url_change_count","mapping_url_change_count","price_history_delta"].every((field) => postflight[field] === 0), "eBay postflight delta drift");
   invariant(/^sha256:[0-9a-f]{64}$/.test(artifact.digest || ""), "eBay apply artifact digest missing");
-  invariant(/^[0-9a-f]{64}$/.test(postflight.postflight_hash || ""), "eBay postflight hash missing");
   return { apply, postflight, verification, postflightFileSha256: postflightFile.sha256 };
 }
 

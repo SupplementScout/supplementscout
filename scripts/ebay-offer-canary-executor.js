@@ -196,8 +196,8 @@ async function roleCall(kind, callback) {
 async function executePlan(item, approvalKind = KIND) {
   const { loaded, entry } = item;
   const approval = await roleCall("approver", async (client) => (await client.query(
-    "select public.approve_product_import_plan($1::jsonb,$2,$3,$4,now()+interval '15 minutes') result",
-    [entry.resolved_plan, loaded.artifactSha256, loaded.artifact.run_id, approvalKind]
+    "select public.approve_product_import_plan($1::jsonb,$2,$3,$4,least(now()+interval '15 minutes',coalesce($5::timestamptz,'infinity'))) result",
+    [entry.resolved_plan, loaded.artifactSha256, loaded.artifact.run_id, approvalKind, item.approval_expires_at ?? null]
   )).rows[0].result);
   if (
     approval?.status !== "approved" || approval.artifact_sha256 !== loaded.artifactSha256 ||
