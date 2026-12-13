@@ -1,6 +1,15 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),test=require('node:test'),vm=require('node:vm'),yaml=require('js-yaml');
 const {createRequire}=require('node:module');
-const engine=require('./fit-house-offer-refresh');
+// The archived Fit House evidence belongs to the Fit House runner, including in the PPLabs job.
+const engine=(()=>{
+ const previousProfile=process.env.RETAILER_REFRESH_PROFILE;
+ process.env.RETAILER_REFRESH_PROFILE='fit-house';
+ try{return require('./fit-house-offer-refresh');}
+ finally{
+  if(previousProfile===undefined)delete process.env.RETAILER_REFRESH_PROFILE;
+  else process.env.RETAILER_REFRESH_PROFILE=previousProfile;
+ }
+})();
 const {enforceExactConfirmationScope,idsHash,loadExactConfirmationScope,loadExactManualConfirmation}=require('./lib/retailer-offer-sync/exact-confirmation-scope');
 const {reconcileApprovedCatalogueScope}=require('./lib/feed-variant-guards');
 const {sealArtifact}=require('./lib/retailer-offer-sync/artifacts');
@@ -62,6 +71,18 @@ test('owner evidence pins original artifact, exact261 IDs,23 exclusions and unch
  assert.equal(idsHash(evidence.execution_offer_ids),'df3f35359365bfadd016b36bbb78098333dc3fb36849e422bd21353ba3bd32fd');
  assert.equal(evidence.execution_count,261);assert.equal(evidence.review_count,23);assert.equal(state.records.length,284);assert.equal(state.historical_records.length,2);
  assert.equal(engine.loadApprovedManifest().sha256,'b25aaafadecb848e08507ba488f34a4b4a84871f67d993d93538eff50600e3b5');
+});
+test('the archived Fit House melatonin rows stay withdrawn and a PPLabs manifest rejects the snapshot',()=>{
+ assert.deepEqual(state.historical_records.map(row=>String(row.offer.id)),['1896','1965']);
+ assert.throws(()=>reconcileApprovedCatalogueScope(pplabsManifest,structuredClone(prior.fit.records)),error=>{
+  assert.equal(error.code,'CATALOGUE_POLICY_SCOPE_BLOCKED');
+  assert.equal(error.stage,'CATALOGUE_POLICY');
+  assert.equal(error.detail.automatic_scope_reduction,false);
+  assert.deepEqual(error.detail.blocked_records.map(({offer_id,code})=>[offer_id,code]),[
+   ['1896','EXCLUDE_MELATONIN'],['1965','EXCLUDE_MELATONIN'],
+  ]);
+  return true;
+ });
 });
 test('exact execution authority preserves the installed SQL business-policy fingerprint,not guard changes',()=>{
  const businessConfig={...config};delete businessConfig.exact_confirmation_scope;delete businessConfig.require_exact_confirmation_scope;
