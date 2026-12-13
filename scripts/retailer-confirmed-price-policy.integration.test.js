@@ -361,25 +361,43 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   assert.notEqual(invoke(request).status,0,"rollback restores rejection of85percent");
 });
 
-test("H&B retained-source native276 replay covers registration approval execution postflight and idempotency", { timeout: 300000 }, async t => {
+test("H&B retained-source native276 replay covers registration approval execution postflight and idempotency", { timeout: 600000 }, async t => {
   const fixture = process.env.HB_NATIVE_REPLAY_FIXTURE;
   const archive = process.env.HB_NATIVE_REPLAY_ARCHIVE;
   if (!fixture || !archive) return t.skip("Retained native-schema276 and failed-run source archives are required for this artifact-bound replay");
   const { restoreNativeReplayFixture, runNativeReplay } = require("./test-fixtures/holland-barrett-native-replay");
-  const outputDirectory = path.join(ROOT, "tmp", "hb-native-replay-" + crypto.randomBytes(5).toString("hex"));
-  const local = await restoreNativeReplayFixture({
-    schemaFile: path.join(fixture, "native-schema.sql"),
-    contextFile: path.join(fixture, "native-context.json"),
-    onContainerCreated: name => t.after(() => run(["rm", "--force", name])),
-  });
-  const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory });
-  assert.equal(replay.summary.result, "PASS");
-  assert(replay.summary.refreshed > 0);
-  assert.equal(replay.summary.refreshed + replay.summary.quarantined, 219);
   const held = require("../docs/retailer-automation/evidence/HB-RECOVERY-BLOCK-2026-12-08.json").classification.violations;
-  for (const row of held) {
-    assert(!replay.preflight.result.execution_offer_ids.includes(row.offer_id));
-    assert(replay.preflight.result.review_rows.some(review => review.offer_id === row.offer_id && review.reason === "HARD_PRICE_ANOMALY"));
+  const proposedProducer = fs.readFileSync(path.join(ROOT, "supabase/proposals/20261213203000_enable_holland_barrett_price_observations.sql"), "utf8");
+  const disableProducer = fs.readFileSync(path.join(ROOT, "supabase/rollbacks/20261213203000_enable_holland_barrett_price_observations_rollback.sql"), "utf8");
+  for (const enableObservations of [false, true]) {
+    await t.test(enableObservations ? "approved refresh records exact variant evidence" : "released baseline", async scenario => {
+      const outputDirectory = path.join(ROOT, "tmp", "hb-native-replay-" + crypto.randomBytes(5).toString("hex"));
+      const local = await restoreNativeReplayFixture({
+        schemaFile: path.join(fixture, "native-schema.sql"),
+        contextFile: path.join(fixture, "native-context.json"),
+        onContainerCreated: name => scenario.after(() => run(["rm", "--force", name])),
+      });
+      const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory,
+        afterSeed: enableObservations ? exec => exec(proposedProducer) : undefined });
+      assert.equal(replay.summary.result, "PASS");
+      assert(replay.summary.refreshed > 0);
+      assert.equal(replay.summary.refreshed + replay.summary.quarantined, 219);
+      for (const row of held) {
+        assert(!replay.preflight.result.execution_offer_ids.includes(row.offer_id));
+        assert(replay.preflight.result.review_rows.some(review => review.offer_id === row.offer_id && review.reason === "HARD_PRICE_ANOMALY"));
+      }
+      if (enableObservations) {
+        const countProven = `select count(*) from public.price_history h join public.price_identity_series s
+          on h.identity_series_id=s.id where s.retailer_id=16 and h.evidence_status='proven'`;
+        const proven = Number(replay.exec(countProven));
+        assert.equal(proven, 75);
+        assert.equal(replay.exec("select public_use from public.price_observation_producers where retailer_id=16"), "blocked");
+        replay.exec(disableProducer);
+        assert.equal(replay.exec("select enabled from public.price_observation_producers where retailer_id=16"), "f");
+        assert.equal(Number(replay.exec(countProven)), proven);
+        scenario.diagnostic(`Proven H&B price observations retained after rollback: ${proven}`);
+      }
+      scenario.diagnostic(JSON.stringify({ outputDirectory, ...replay.summary }));
+    });
   }
-  t.diagnostic(JSON.stringify({ outputDirectory, ...replay.summary }));
 });

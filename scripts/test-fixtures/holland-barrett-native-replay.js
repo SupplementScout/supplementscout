@@ -156,6 +156,7 @@ async function runNativeReplay(options) {
         seed += 'insert into public.' + table + ' select * from jsonb_populate_recordset(null::public.' + table + ',' + literal(JSON.stringify(before.data[table])) + '::jsonb);';
     seed += "set session_replication_role='origin';";
     exec(seed);
+    if (options.afterSeed) await options.afterSeed(exec);
     const pf = require('../retailer-offer-refresh-postflight');
     // Negative control: the old shared qualification must reproduce the actual
     // native registration rejection. No SQL business/security function is mocked.
