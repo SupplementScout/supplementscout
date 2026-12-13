@@ -10,6 +10,7 @@ const {
   sha256,
 } = require("./lib/automation-review-publisher");
 const { bindDurableArtifactContract } = require("./lib/sealed-artifacts");
+const { migrationBinding } = require("./lib/environment-migrations");
 const {
   PROFILES,
   profileFor: publicationProfileFor,
@@ -22,6 +23,7 @@ const RETAILER = PROFILES["fit-house"].retailer;
 // rows that are deliberately excluded from execution, so its availability must
 // not depend on unrelated execution batches finishing successfully.
 const CONTRACT_FILE = "automation-review-source-contract.json";
+const PENDING_EVIDENCE_REFRESH_MIGRATION = "20261213231000_refresh_unchanged_pending_review_evidence";
 const CATALOGUE_TABLES = Object.freeze(["products", "product_variants", "retailer_products", "offers", "price_history"]);
 const HEX64 = /^[0-9a-f]{64}$/;
 
@@ -356,7 +358,11 @@ function buildOutput(source, baseline, rows, options, env = process.env) {
   invariant(!baseline.activeRows.some(row => String(row.retailer_id) === retailer.id
     && rows.some(incoming => incoming.offer_id === String(row.offer_id))
     && !scopedActiveRows.includes(row)), `${profileLabel(profile)} conflicting active review is outside this lifecycle`);
-  const request = buildPublicationRpcRequest(manifest, scopedActiveRows, { catalogueCounts: baseline.catalogueCounts, executionRequests: baseline.executionRequests });
+  const request = buildPublicationRpcRequest(manifest, scopedActiveRows, {
+    catalogueCounts: baseline.catalogueCounts,
+    executionRequests: baseline.executionRequests,
+    allowPendingEvidenceRefresh: migrationBinding("PRODUCTION").versions.includes(PENDING_EVIDENCE_REFRESH_MIGRATION),
+  });
   // The RPC locks/counts all active retailer cards; lifecycle operations only own
   // the profile's review kinds, including when another kind shares an offer.
   request.expected_baseline.active_review_count = baseline.activeRows.length;

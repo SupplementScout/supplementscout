@@ -4187,6 +4187,18 @@ source-release mechanism and its own guarded evidence.
 
 ## RA-STAB-01 — Existing-path production stabilization
 
+**13 December 2026 unchanged Review Queue evidence — local qualification.**
+Natural Discount run [49171665730](https://github.com/SupplementScout/supplementscout/actions/runs/49171665730)
+superseded and recreated 17 pending cards whose proposals were unchanged.
+The shared publisher can refresh those same card IDs when only source provenance
+changes and the replacement capture is newer. The archived replay produces 17
+refreshes instead of 34 create/supersede operations. The existing atomic RPC checks
+the locked prior state and keeps each refresh in the existing review audit trail.
+Disposable PostgreSQL verified exact refresh, tamper rejection, protected owner
+decisions, replay without writes and rollback. Approved decisions retain their
+original bindings. The SQL proposal stays outside the migration inventory and
+the runtime requires a matching applied ledger entry before enabling the change.
+
 **Status:** `VERIFIED_COMPLETE`
 
 **Owner decision:** explicit instruction on 29 September 2026 to stop further
