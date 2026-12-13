@@ -6,10 +6,28 @@ const vm=require('node:vm');
 const {createRequire}=require('node:module');
 const {digest}=require('../lib/partnerize-product-feed-projector');
 const {canonicalTimestamp}=require('../lib/canonical-timestamp');
+const { migrationBinding } = require('../lib/environment-migrations');
+const { migrationLedgerFingerprint } = require('../lib/retailer-snapshot/staging-execution-contract');
+const { migration: historicalMigration } = require('../../docs/retailer-automation/evidence/HB-RECOVERY-BLOCK-2026-12-08.json');
 const config=require('../../config/retailers/holland-barrett-offer-sync.json');
 const manifest=require('../../config/retailers/holland-barrett-existing-offer-manifest.json');
 const ROOT=path.resolve(__dirname,'../..');
 const identities=new Map(manifest.source_identity_baseline.map(row=>[row.external_variant_id,row]));
+
+function historicalMigrationBindings() {
+  const before = migrationBinding('PRODUCTION').versions.filter(version => version < historicalMigration.identifier);
+  const after = [...before, historicalMigration.identifier];
+  const binding = (versions, count, expectedFingerprint) => {
+    const fingerprint = migrationLedgerFingerprint(versions, 'PRODUCTION');
+    assert.equal(versions.length, count);
+    assert.equal(fingerprint, expectedFingerprint);
+    return { versions, fingerprint };
+  };
+  return {
+    before: binding(before, historicalMigration.pre_count, historicalMigration.pre_fingerprint),
+    after: binding(after, historicalMigration.post_count, historicalMigration.post_fingerprint),
+  };
+}
 
 function records() {
   return manifest.rows.map(row => {
@@ -68,4 +86,4 @@ async function build(source = snapshot()) {
   return { engine, state, run: await engine.buildRun("production", state, null, null, true) };
 }
 
-module.exports={records,snapshot,loadEngine,build};
+module.exports={records,snapshot,loadEngine,build,historicalMigrationBindings};

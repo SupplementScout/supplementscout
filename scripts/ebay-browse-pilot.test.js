@@ -11,6 +11,7 @@ const { parse } = require("csv-parse/sync");
 const { DEFAULT_POLICY, assertConfig, browseIdentity, buildReport, evaluateIdentity, evaluateItem, getApplicationToken, resetTokenCache, sellerMatchesCurrentSource } = require("./lib/ebay-browse-pilot");
 const { buildDiscoveryRows, buildItemRefreshInput, buildTitleLeadInput, currentOfferEvidence, parseArgs, parseQuarantinedGtins, readExactItem, sealInput } = require("./ebay-browse-pilot");
 const { hash } = require("./lib/retailer-snapshot/fingerprints");
+const { loadDryRunArtifact, writeDryRunArtifact } = require("./import-products");
 const { CONFIRMATION: REFRESH_CONFIRMATION, SCOPES: REFRESH_SCOPES, SCOPE: REFRESH_SCOPE, actionForPlan: refreshActionForPlan, assertExecutionContext, buildSource: buildRefreshSource, classifyContinuity, initialImporterPlanTargetsExactScope, mappingUpdateIsSerializedNoop, parseArgs: parseRefreshArgs, partitionSourceFailures, rowFromEvaluation, run: runRefresh, validatePlan: validateRefreshPlan, validatePreparedArtifact } = require("./ebay-offer-refresh");
 const { approvalConfirmation, approvedFromEnv, bindSemanticEvidence, buildSemanticPlanRows, buildSemanticSourceRows, canonicalHash, fileSha256, loadAndVerifyContract, stableAffiliateUrl, verifyDatabaseBaseline, verifyFreshReport, writeDryRunContract } = require("./lib/ebay-artifact-bound-contract");
 const { assertApplyResult: assertEbayReviewApplyResult, assertCombinedPriceStockReviewExecution, assertCommercialEvidence, assertDatabaseBeforeState: assertEbayDatabaseBeforeState, assertHardPriceReviewExecution, assertIdempotencyPrepared: assertEbayReviewIdempotency, assertPostflightResult: assertEbayReviewPostflight, expectedDeltas: expectedEbayReviewDeltas, loadControlState: loadEbayControlState } = require("./automation-review-ebay-worker");
@@ -923,8 +924,17 @@ test("eBay per-row preflight isolates identity and commercial review without pol
       plans.set(scope.offer_id, plan);
       return { report: { approvedRows: [{ importPlan: plan }] } };
     },
-    writeDryRunArtifact: (_rows, result) => {
+    writeDryRunArtifact: (rows, result, options) => {
       const plan = result.report.approvedRows[0].importPlan;
+      if (plan.meta?.operation_type === "standard_import") {
+        const written = writeDryRunArtifact(rows, result, options);
+        const loaded = loadDryRunArtifact(options.artifactPath);
+        assert.equal(loaded.artifactSha256, written.artifactSha256);
+        assert.equal(loaded.artifact.plans[0].row_number, "2");
+        assert.equal(loaded.artifact.source_rows[0].status, "planned");
+        assert.equal(loaded.artifact.plans[0].resolved_plan.price_history.action, "create");
+        return loaded;
+      }
       return { artifact: { blocked_rows: [], plans: [{ plan_kind: "manual", retailer_id: "12", resolved_plan: plan }] }, artifactSha256: "a".repeat(64) };
     },
   });

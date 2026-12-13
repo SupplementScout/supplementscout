@@ -179,6 +179,36 @@ test("PostgreSQL validates exact confirmed price-only scope and rejects every wi
   assert.notEqual(sql(`set role retailer_catalogue_production_validator;select ${PRIVATE.slice(0, PRIVATE.indexOf('('))}(${quote(request)},${quote(request.retailer_price_confirmation)});`).status, 0, "private overload is inaccessible to callers");
   const sameSession = sql(`set role retailer_catalogue_production_validator;begin read only;select public.retailer_offer_sync_validate_batch_read_only_internal(${quote(request)});select public.retailer_offer_sync_validate_batch_read_only_internal(${quote(withoutProof)});rollback;`);
   assert.notEqual(sameSession.status, 0, "one confirmation never grants subsequent requests authority");
+  const pplabsForward = "supabase/proposals/20261213150000_enable_pplabs_confirmed_price_policy.sql";
+  const pplabsRollback = "supabase/rollbacks/20261213150000_enable_pplabs_confirmed_price_policy_rollback.sql";
+  const prePplabs = JSON.parse(exec(lineageSql));
+  const pplabs = structuredClone(penceRequest);
+  pplabs.artifact.retailer_id = "17";
+  pplabs.artifact.retailer_slug = "precision-performance-labs";
+  pplabs.retailer_price_confirmation.retailer_id = "17";
+  pplabs.retailer_price_confirmation.retailer_slug = "precision-performance-labs";
+  const pplabsPrice = pplabs.artifact.rows.find(row => row.action === "UPDATE_PRICE");
+  pplabsPrice.atomic_plan.offer.values.price = "7.99";
+  pplabsPrice.atomic_plan.offer.values.total_price = "7.99";
+  pplabs.guardrails.price_anomaly_count = 0;
+  reseal(pplabs, fixture.engine.canonicalHash);
+  assert.notEqual(invoke(pplabs).status, 0, "the installed cohort does not accept PPLabs");
+  exec("insert into public.retailer_catalogue_parent_plans values('10000000-0000-0000-0000-000000000002','PLANNED')");
+  assert.match(sql(fs.readFileSync(path.join(ROOT, pplabsForward), "utf8")).stderr, /PPLABS_CONFIRMED_PRICE_ACTIVE_CONTROL/);
+  assert.deepEqual(JSON.parse(exec(lineageSql)), prePplabs);
+  exec("delete from public.retailer_catalogue_parent_plans");
+  load(pplabsForward);
+  const qualifiedPplabs = invoke(pplabs);
+  assert.equal(qualifiedPplabs.status, 0, qualifiedPplabs.stderr);
+  assert.equal(JSON.parse(qualifiedPplabs.stdout.split("\n").find(row => row.trim().startsWith("{"))).business_writes, 0);
+  assert.equal(invoke(request).status, 0, "existing profiles keep ordinary price authority");
+  const wrongScope = structuredClone(pplabs);
+  wrongScope.retailer_price_confirmation.retailer_slug = "gladiator-nutrition";
+  reseal(wrongScope, fixture.engine.canonicalHash);
+  assert.notEqual(invoke(wrongScope).status, 0);
+  load(pplabsRollback);
+  assert.deepEqual(JSON.parse(exec(lineageSql)), prePplabs, "PPLabs rollback restores the existing function and privileges");
+  assert.notEqual(invoke(pplabs).status, 0);
   assert.equal(exec("select value from public.price_policy_test_sentinel where id=1"), "UNCHANGED");
   assert.equal(exec(`select proacl::text from pg_proc where oid='${PRIVATE}'::regprocedure`), "{postgres=X/postgres}");
   load(ROLLBACK);
@@ -200,15 +230,14 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   waitForStablePostgres(()=>sql("select 1"));
   const load=file=>exec(fs.readFileSync(path.join(ROOT,file),"utf8").replaceAll("\r\n","\n"));
   exec(fixtureSetup());load(BASELINE);load(FORWARD);
-  const {migrationBinding}=require("./lib/environment-migrations");
-  const {migrationLedgerDocument,migrationLedgerFingerprint}=require("./lib/retailer-snapshot/staging-execution-contract");
+  const hb=require("./test-fixtures/holland-barrett");
+  const {migrationLedgerDocument}=require("./lib/retailer-snapshot/staging-execution-contract");
   const {canonicalHash}=require("./fit-house-offer-refresh");
-  const identifier="20261208090000_allow_holland_barrett_partial_source_refresh";
-  const current=migrationBinding("PRODUCTION").versions.filter(x=>x!==identifier);
-  assert.equal(current.length,275);
-  const next=[...current,identifier].sort();
+  const {before,after}=hb.historicalMigrationBindings();
+  const {versions:current,fingerprint:oldFp}=before;
+  const {versions:next,fingerprint:newFp}=after;
+  const identifier=next.at(-1);
   const oldLedger=migrationLedgerDocument(current,"PRODUCTION"),newLedger=migrationLedgerDocument(next,"PRODUCTION");
-  const oldFp=migrationLedgerFingerprint(current,"PRODUCTION"),newFp=migrationLedgerFingerprint(next,"PRODUCTION");
   exec("create table public.hb_policy_test_ledger(value jsonb);insert into public.hb_policy_test_ledger values("+quote(oldLedger)+");create function public.retailer_catalogue_actual_migration_ledger() returns jsonb language sql stable as $$select value from public.hb_policy_test_ledger$$;");
   const initial=fs.readFileSync(path.join(ROOT,"supabase/migrations/20260719100000_add_production_retailer_sync_enablement.sql"),"utf8").replaceAll("\r\n","\n");
   exec("drop function public.retailer_catalogue_assert_migration_ledger(jsonb,text);"); // Replace the transport double only, inside this disposable database.
@@ -228,22 +257,24 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   load("scripts/test-fixtures/retailer-ledger-approval-before-hb.sql");
   exec("create table public.retailers(id bigint primary key,slug text,website text);insert into public.retailers values(16,'holland-barrett','https://www.hollandandbarrett.com'),(15,'gladiator-nutrition','https://gladiatornutrition.co.uk');create table public.offers(id bigint primary key,retailer_id bigint);");
   exec("create function public.retailer_offer_sync_parent_profiles() returns table(retailer_id bigint,retailer_slug text,required_manifest_sha256 text) language sql immutable as $$values(16::bigint,'holland-barrett'::text,'6c0ca5ee3bba035671ef587de2b9d08ae0a96402f1364e88e413b71f73cea3b8'::text)$$;");
-  const hb=require("./test-fixtures/holland-barrett");
   const manifest=require("../config/retailers/holland-barrett-existing-offer-manifest.json");
   exec("insert into public.offers values"+manifest.rows.map(x=>"("+x.offer_id+",16)").join(",")+";");
   const source=hb.snapshot();source.products.length=4258;source.source_variants.length=4258;
   const built=await hb.build(source);
   const request=built.engine.fixtureValidationRequest(built.run,built.run.artifacts[0]);
   // These synthetic packages model old code even after the repository closes ledger276.
-  function bindOldLedger(value){value.artifact.expected_migration_versions=current;value.artifact.expected_migration_fingerprint=oldFp;value.expected_migration_versions=current;value.expected_migration_fingerprint=oldFp;return reseal(value,built.engine.canonicalHash);}
-  bindOldLedger(request);
+  function bindLedger(value,{versions,fingerprint}){value.artifact.expected_migration_versions=versions;value.artifact.expected_migration_fingerprint=fingerprint;value.expected_migration_versions=versions;value.expected_migration_fingerprint=fingerprint;return reseal(value,built.engine.canonicalHash);}
+  bindLedger(request,before);
   const invoke=value=>sql("set role retailer_catalogue_production_validator;begin read only;select public.retailer_offer_sync_validate_batch_read_only_internal("+quote(value)+");rollback;");
   const oldProfile=structuredClone(require("../config/retailers/holland-barrett-offer-sync.json"));
   oldProfile.source_baseline.minimum_count_ratio=.9;oldProfile.guardrails.full_snapshot_minimum_source_count_ratio=.9;
-  const oldEngine=hb.loadEngine(hb.snapshot(),{}, {"../config/retailers/holland-barrett-offer-sync.json":oldProfile});
+  const oldEngine=hb.loadEngine(hb.snapshot(),{}, {
+    "./lib/retailer-offer-sync/mixed-refresh-profiles": { sharedRunnerProfile: () => oldProfile },
+  });
   const oldRun=await oldEngine.buildRun("production",built.state,null,null,true);
-  const oldRequest=bindOldLedger(oldEngine.fixtureValidationRequest(oldRun,oldRun.artifacts[0]));
-  assert.equal(invoke(oldRequest).status,0,"old H&B90 code/contract works before migration");
+  const oldRequest=bindLedger(oldEngine.fixtureValidationRequest(oldRun,oldRun.artifacts[0]),before);
+  const oldValidation=invoke(oldRequest);
+  assert.equal(oldValidation.status,0,"old H&B90 code/contract works before migration: "+oldValidation.stderr);
   assert.notEqual(invoke(request).status,0,"the pre-migration SQL rejects85percent");
   const hbForward="supabase/proposals/"+identifier+".sql",hbRollback="supabase/rollbacks/"+identifier+"_rollback.sql";
   const signatures="('public.retailer_catalogue_assert_migration_ledger(jsonb,text)'::regprocedure,'public.retailer_offer_sync_validate_batch_read_only_unreviewed_interna(jsonb,jsonb)'::regprocedure,'public.retailer_catalogue_assert_migration_ledger_for_child(jsonb,text,uuid)'::regprocedure,'public.retailer_offer_sync_approve_batch_unreviewed_internal(jsonb)'::regprocedure,'public.retailer_catalogue_production_approve_fixture_internal(jsonb)'::regprocedure)";
@@ -284,7 +315,7 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   penceSource.source_variants[0].price="7.99";penceSource.source_variants[0].total_price="11.48";
   const penceEngine=hb.loadEngine(penceSource),penceRun=await penceEngine.buildRun("production",penceState,null,null,true);
   const penceArtifact=penceRun.artifacts.find(x=>x.rows.some(row=>row.action==="UPDATE_PRICE"));
-  const penceRequest=penceEngine.fixtureValidationRequest(penceRun,penceArtifact);
+  const penceRequest=bindLedger(penceEngine.fixtureValidationRequest(penceRun,penceArtifact),after);
   assert.equal(penceRequest.retailer_price_confirmation.kind,"retailer-two-capture-price-confirmation-v3");
   const confirmedPence=invoke(penceRequest);
   assert.equal(confirmedPence.status,0,"confirmed-price H&B85: "+confirmedPence.stderr);
@@ -320,7 +351,7 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   assert.notEqual(invoke(request).status,0,"trusted retailer identity must match");
   exec("update public.retailers set website='https://www.hollandandbarrett.com' where id=16");
   const gla=priceWaveFixture({ordinary:0}),gRun=await gla.engine.buildRun("production",gla.state,null,null,true);
-  const other=gla.engine.fixtureValidationRequest(gRun,gRun.artifacts[0]);
+  const other=bindLedger(gla.engine.fixtureValidationRequest(gRun,gRun.artifacts[0]),after);
   assert.equal(invoke(other).status,0,"old unaffected profile/contract retains behavior");
   other.guardrails.limits.minimum_source_count_ratio="0.85";reseal(other,canonicalHash);assert.notEqual(invoke(other).status,0,"other profiles retain90percent");
   const nextRequest=structuredClone(request);nextRequest.artifact.expected_migration_versions=next;nextRequest.artifact.expected_migration_fingerprint=newFp;nextRequest.expected_migration_versions=next;nextRequest.expected_migration_fingerprint=newFp;reseal(nextRequest,canonicalHash);assert.equal(invoke(nextRequest).status,0,"new276 contract works on276");

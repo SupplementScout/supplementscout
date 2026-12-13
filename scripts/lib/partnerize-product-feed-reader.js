@@ -75,6 +75,7 @@ async function readPartnerizeProductFeed({ feedUrl, feedUrlSha256, storeUrl, rev
       return {
         schema_version: 1, captured_at: now().toISOString(), products: projected.products,
         source_variants: projected.sourceVariants, issues: [], discovered_variant_ids: [],
+        seasonal_price_quotes: projected.seasonalQuotes,
         raw_source_fingerprint: projected.raw_source_fingerprint, semantic_source_fingerprint: projected.semantic_source_fingerprint,
         raw_source_utf8: bytes.toString("utf8"),
         source_diagnostic: {

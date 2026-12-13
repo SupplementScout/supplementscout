@@ -10,6 +10,14 @@
     "unchanged_stock": true,
     "unchanged_shipping": true
   },
+  "retailers_pending_activation": {
+    "17": {
+      "slug": "precision-performance-labs",
+      "adapter": "mixed-batch",
+      "registration_price_policy": "precision-performance-labs-offer-sync",
+      "migration": "20261213150000_enable_pplabs_confirmed_price_policy"
+    }
+  },
   "retailers": {
     "1": { "slug": "gym-high", "adapter": "pending" },
     "3": { "slug": "whey-okay", "adapter": "mixed-batch" },

@@ -75,6 +75,71 @@ test("shared execution partition keeps safe rows and excludes every review row",
   assert.throws(() => partitionExecutableRows({ rows: [safe[0], safe[0]], quarantined_rows: [] }), /CLASSIFICATION_EXECUTION_SCOPE_INVALID/);
 });
 
+test("availability calibration uses previously available variants without changing the active guard", () => {
+  const scenario = sizedInput(1200);
+  for (const row of scenario.sourceVariants.slice(-9)) row.in_stock = false;
+  const result = classifyExistingOffers(scenario);
+  assert.equal(result.reason, "MASS_OOS");
+  assert.equal(result.availability_calibration.result, "PASS");
+  assert.equal(result.availability_calibration.gross_threshold, 12);
+  assert.equal(result.availability_calibration.newly_unavailable, 9);
+});
+
+test("availability calibration reports concentrated OOS even when restocks offset it", () => {
+  const scenario = sizedInput(100);
+  const family = scenario.targets[0].external_product_id;
+  const familyRows = scenario.sourceVariants.filter(row => row.external_product_id === family);
+  assert(familyRows.length >= 2);
+  for (const row of familyRows) row.in_stock = false;
+  for (const row of scenario.targets.slice(-familyRows.length)) row.in_stock = false;
+  const result = classifyExistingOffers(scenario);
+  assert.equal(result.availability_calibration.net_increase, 0);
+  assert(result.availability_calibration.reasons.includes("PRODUCT_FAMILY_OOS"));
+  assert.equal(result.availability_calibration.concentrated_families[0].external_product_id, family);
+});
+
+test("availability calibration withholds a conclusion when a mapped source variant is missing", () => {
+  const scenario = sizedInput(100);
+  scenario.sourceVariants.pop();
+  const result = classifyExistingOffers({ ...scenario, quarantineUnsafeRows: true });
+  assert.equal(result.quarantined_rows.length, 1);
+  assert.deepEqual(result.availability_calibration, { result: "INCOMPLETE_SCOPE" });
+});
+
+test("availability calibration distinguishes unknown source stock from an explicit OOS observation", () => {
+  const scenario = sizedInput(100);
+  scenario.sourceVariants[0].in_stock = null;
+  const result = classifyExistingOffers(scenario);
+  assert.deepEqual(result.availability_calibration, { result: "INCOMPLETE_SCOPE" });
+});
+
+test("confirmed proportional stock releases only independent stock rows from a fixed-count alert", () => {
+  const scenario = sizedInput(1200);
+  const familyId = scenario.sourceVariants[0].external_product_id;
+  const family = scenario.sourceVariants.filter(row => row.external_product_id === familyId);
+  for (const row of [...family, ...scenario.sourceVariants.slice(-5)]) row.in_stock = false;
+  const classified = classifyExistingOffers(scenario);
+  assert.equal(classified.reason, "MASS_OOS");
+  assert.deepEqual(classified.availability_calibration.reasons, ["PRODUCT_FAMILY_OOS"]);
+  assert.equal(isolateAggregateRiskRows(classified).quarantined_rows.length, family.length + 5);
+  const confirmed = isolateAggregateRiskRows(classified, { confirmedProportionalStock: true });
+  assert.equal(confirmed.proportional_stock_offer_ids.length, 5);
+  assert.equal(confirmed.quarantined_rows.length, family.length);
+  assert(confirmed.quarantined_rows.every(row => row.external_product_id === familyId));
+});
+
+test("confirmed proportional stock retains a large gross wave and an incomplete stock scope", () => {
+  const scenario = sizedInput(1200);
+  for (const row of scenario.sourceVariants.slice(-20)) row.in_stock = false;
+  const complete = classifyExistingOffers(scenario);
+  assert(complete.availability_calibration.reasons.includes("GROSS_OOS"));
+  assert.equal(isolateAggregateRiskRows(complete, { confirmedProportionalStock: true }).quarantined_rows.length, 20);
+  scenario.sourceVariants.splice(0, 1);
+  const incomplete = classifyExistingOffers({ ...scenario, quarantineUnsafeRows: true });
+  assert.equal(incomplete.availability_calibration.result, "INCOMPLETE_SCOPE");
+  assert.equal(isolateAggregateRiskRows(incomplete, { confirmedProportionalStock: true }).quarantined_rows.length, 21);
+});
+
 test("aggregate guard failures isolate only risky rows through the shared review partition", () => {
   const unchanged = { offer_id: "1", action: "VERIFY_NO_CHANGE", changed_fields: { price: false, stock: false }, target: { in_stock: true }, source: { in_stock: true } };
   const newOos = { offer_id: "2", action: "UPDATE_STOCK", changed_fields: { price: false, stock: true }, target: { in_stock: true }, source: { in_stock: false } };

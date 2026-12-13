@@ -1,15 +1,18 @@
 const { cataloguePolicyDecision } = require("../feed-variant-guards");
 const { actionForChanges, deltasForChanges, sumDeltas } = require("./action-contract");
 const { fingerprint, sortRows } = require("./artifacts");
+const { migrationBinding } = require("../environment-migrations");
 const confirmedPriceConfiguration = require("../../../config/retailer-confirmed-price-policy.json");
 
 function confirmedPricePolicyFor(retailer, target = "production") {
   if (confirmedPriceConfiguration.enabled !== true || target !== "production") return null;
   const id = String(retailer.retailer_id ?? retailer.id ?? retailer.retailer?.id ?? "");
   if (!Array.isArray(confirmedPriceConfiguration.enabled_retailer_ids)) throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
-  if (!confirmedPriceConfiguration.enabled_retailer_ids.includes(id)) return null;
   const slug = retailer.retailer_slug ?? retailer.slug ?? retailer.retailer?.slug;
-  const profile = confirmedPriceConfiguration.retailers[id];
+  const staged = confirmedPriceConfiguration.retailers_pending_activation?.[id];
+  const profile = confirmedPriceConfiguration.enabled_retailer_ids.includes(id)
+    ? confirmedPriceConfiguration.retailers[id]
+    : staged && migrationBinding("PRODUCTION").versions.includes(staged.migration) ? staged : null;
   if (!profile || profile.adapter !== "mixed-batch") return null;
   const rules = confirmedPriceConfiguration.rules;
   if (confirmedPriceConfiguration.schema_version !== 1 || profile.slug !== slug
@@ -83,6 +86,36 @@ function ordinaryPriceOnlyOfferIds(classification, policy, records = []) {
   return [...selected].filter(id => !heldGroups.has(group(id))).sort((a, b) => Number(a) - Number(b));
 }
 
+function qualifySeasonalPricePair(target, first, second) {
+  if (!first || !second || fingerprint(first) !== fingerprint(second)
+    || target.in_stock !== true || first.currency !== "GBP"
+    || first.external_product_id !== String(target.external_product_id)
+    || first.external_variant_id !== String(target.external_variant_id)
+    || !/^[a-f0-9]{64}$/.test(first.identity_sha256 || "")
+    || first.identity_sha256 !== target.source_identity_sha256) return null;
+  const parsePence = value => /^\d+(?:\.\d{1,2})?$/.test(String(value ?? "")) && Number.isSafeInteger(money(value))
+    ? money(value) : null;
+  const before = parsePence(target.price);
+  const charged = parsePence(first.price);
+  const regular = parsePence(first.regular_price);
+  const sale = first.sale_price === null ? null : parsePence(first.sale_price);
+  const shipping = parsePence(first.shipping_cost);
+  if (!(before > 0 && charged > 0 && regular > 0) || shipping === null
+    || shipping !== parsePence(target.shipping_cost) || before === charged) return null;
+  const discount = before === regular && charged === sale;
+  const returnToRegular = charged === regular && first.sale_price === null;
+  if (!discount && !returnToRegular) return null;
+  const discounted = discount ? charged : before;
+  if (discounted >= regular || BigInt(discounted) * 2n < BigInt(regular)) return null;
+  return {
+    offer_id: String(target.offer_id),
+    kind: discount ? "discount" : "return-to-regular",
+    regular_pence: regular,
+    discount_pence: discounted,
+    quote_sha256: fingerprint(first),
+  };
+}
+
 const EXECUTABLE_ACTIONS = Object.freeze([
   "VERIFY_NO_CHANGE",
   "UPDATE_PRICE",
@@ -139,6 +172,57 @@ function guardResult(guard, changed, total, threshold, comparison) {
   const ratio = total === 0 ? 0 : changed / total;
   const blocked = comparison === ">=" ? ratio >= threshold : ratio > threshold;
   return { guard, total, changed, ratio, threshold, comparison, result: blocked ? "BLOCK" : "PASS" };
+}
+
+// Compare a proportionate rule in diagnostics. The current guard and batch
+// limits continue to determine execution.
+function availabilityCalibration(rows, policy) {
+  const families = new Map();
+  let previouslyAvailable = 0;
+  let newUnavailable = 0;
+  let restocked = 0;
+  let unavailable = 0;
+  if (rows.length === 0 || rows.length !== policy.required_matched_offers) return { result: "INCOMPLETE_SCOPE" };
+  for (const { target, source, external_product_id: familyId } of rows) {
+    if (!familyId || typeof target?.in_stock !== "boolean" || typeof source?.in_stock !== "boolean") {
+      return { result: "INCOMPLETE_SCOPE" };
+    }
+    if (!source.in_stock) unavailable += 1;
+    if (!target.in_stock) {
+      if (source.in_stock) restocked += 1;
+      continue;
+    }
+    const family = families.get(familyId) || { previously_available: 0, newly_unavailable: 0 };
+    previouslyAvailable += 1;
+    family.previously_available += 1;
+    if (!source.in_stock) {
+      newUnavailable += 1;
+      family.newly_unavailable += 1;
+    }
+    families.set(familyId, family);
+  }
+  const netIncrease = newUnavailable - restocked;
+  const reasons = [];
+  const grossThreshold = Math.max(policy.mass_oos_block_count, Math.ceil(previouslyAvailable / 100));
+  if (newUnavailable > 0 && newUnavailable >= grossThreshold) reasons.push("GROSS_OOS");
+  if (newUnavailable > 0 && netIncrease / rows.length > policy.maximum_oos_increase_percentage_points) reasons.push("NET_OOS");
+  if (newUnavailable > 0 && unavailable / rows.length > policy.maximum_total_oos_ratio) reasons.push("TOTAL_OOS");
+  const concentratedFamilies = [...families].filter(([, family]) => family.newly_unavailable >= 2
+    && family.newly_unavailable * 2 >= family.previously_available)
+    .map(([external_product_id, family]) => ({ external_product_id, ...family }));
+  if (concentratedFamilies.length) reasons.push("PRODUCT_FAMILY_OOS");
+  return {
+    result: reasons.length ? "REVIEW" : "PASS",
+    reasons,
+    matched: rows.length,
+    previously_available: previouslyAvailable,
+    newly_unavailable: newUnavailable,
+    restocked,
+    unavailable,
+    net_increase: netIncrease,
+    gross_threshold: grossThreshold,
+    concentrated_families: concentratedFamilies,
+  };
 }
 
 function buildGuardEvidence(rows, policy, guardScope = {}) {
@@ -244,13 +328,14 @@ function buildGuardEvidence(rows, policy, guardScope = {}) {
   };
 }
 
-function aggregateBlock(reason, detail, rows, guardEvidence) {
+function aggregateBlock(reason, detail, rows, guardEvidence, availability) {
   const expectedDeltas = sumDeltas(rows);
   return {
     ...block(reason, detail),
     rows,
     expected_deltas: expectedDeltas,
     guard_evidence: guardEvidence,
+    availability_calibration: availability,
   };
 }
 
@@ -406,13 +491,18 @@ function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapture
   }
   if (usedReviewedPriceIds.size !== reviewedPriceIds.size) return block("REVIEWED_PRICE_SCOPE_MISMATCH", { requested_offer_ids: [...reviewedPriceIds], observed_offer_ids: [...usedReviewedPriceIds] });
   const guardEvidence = buildGuardEvidence(rows, policy, guardScope);
+  const availability = availabilityCalibration(rows.map(row => ({
+    external_product_id: row.external_product_id,
+    target: row.target,
+    source: byVariant.get(row.external_variant_id)[0],
+  })), policy);
   const massOos = guardEvidence.guards.find((guard) => guard.guard === "MASS_OOS");
   const massChange = guardEvidence.guards.find((guard) => guard.guard === "MASS_CHANGE");
   const massPrice = guardEvidence.guards.find((guard) => guard.guard === "MASS_PRICE");
-  if (massOos.result === "BLOCK") return { ...aggregateBlock("MASS_OOS", { new_oos: guardEvidence.new_oos, total_oos: guardEvidence.current_oos, previous_oos: guardEvidence.previous_oos, oos_increase: guardEvidence.oos_increase }, rows, guardEvidence), quarantined_rows: quarantinedRows };
-  if (massChange.result === "BLOCK") return { ...aggregateBlock("MASS_CHANGE", { changed: guardEvidence.changed }, rows, guardEvidence), quarantined_rows: quarantinedRows };
-  if (massPrice.result === "BLOCK") return { ...aggregateBlock("MASS_PRICE", { price_changed: massPrice.changed }, rows, guardEvidence), quarantined_rows: quarantinedRows };
-  const result = { state: quarantinedRows.length ? "DRY_RUN_READY_WITH_REVIEW" : "DRY_RUN_READY", rows, quarantined_rows: quarantinedRows, expected_deltas: sumDeltas(rows), guard_evidence: guardEvidence };
+  if (massOos.result === "BLOCK") return { ...aggregateBlock("MASS_OOS", { new_oos: guardEvidence.new_oos, total_oos: guardEvidence.current_oos, previous_oos: guardEvidence.previous_oos, oos_increase: guardEvidence.oos_increase }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
+  if (massChange.result === "BLOCK") return { ...aggregateBlock("MASS_CHANGE", { changed: guardEvidence.changed }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
+  if (massPrice.result === "BLOCK") return { ...aggregateBlock("MASS_PRICE", { price_changed: massPrice.changed }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
+  const result = { state: quarantinedRows.length ? "DRY_RUN_READY_WITH_REVIEW" : "DRY_RUN_READY", rows, quarantined_rows: quarantinedRows, expected_deltas: sumDeltas(rows), guard_evidence: guardEvidence, availability_calibration: availability };
   return {
     ...result,
     action_manifest_fingerprint: fingerprint({
@@ -451,7 +541,9 @@ function partitionExecutableRows(classification, { approvedOfferIds } = {}) {
   };
 }
 
-function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [], confirmedPricePolicy = null } = {}) {
+function isolateAggregateRiskRows(classification, {
+  confirmedPriceOfferIds = [], confirmedPricePolicy = null, confirmedProportionalStock = false,
+} = {}) {
   const reason = classification?.reason;
   if (!["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"].includes(reason) || !Array.isArray(classification.rows)) {
     throw new Error("AGGREGATE_RISK_ISOLATION_INVALID");
@@ -465,6 +557,17 @@ function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [],
     const row = classification.rows.find(item => String(item.offer_id) === id);
     return !row || !ordinaryPriceOnlyRow(row, confirmedPricePolicy);
   })) throw new Error("CONFIRMED_PRICE_SCOPE_INVALID");
+  const availability = classification.availability_calibration;
+  const proportional = confirmedProportionalStock === true
+    && Array.isArray(availability?.reasons)
+    && ["PASS", "REVIEW"].includes(availability.result)
+    && availability.matched === classification.rows.length
+    && availability.newly_unavailable === classification.guard_evidence?.new_oos
+    && availability.reasons.every(value => value === "PRODUCT_FAMILY_OOS");
+  const affectedFamilies = new Set(proportional
+    ? availability.concentrated_families.map(family => family.external_product_id)
+    : []);
+  const proportionalStockIds = [];
   const changeGuard = classification.guard_evidence?.guards.find(guard => guard.guard === "MASS_CHANGE");
   if (confirmed.size > 0 && blockedReasons.has("MASS_CHANGE") && Number.isFinite(changeGuard?.threshold)) {
     // Confirmed prices execute in dedicated batches. Check the remaining scope
@@ -476,7 +579,13 @@ function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [],
     }
   }
   const riskReason = (row) => {
-    if (blockedReasons.has("MASS_OOS") && Boolean(row.target?.in_stock) && !Boolean(row.source?.in_stock)) return "MASS_OOS";
+    if (blockedReasons.has("MASS_OOS") && Boolean(row.target?.in_stock) && !Boolean(row.source?.in_stock)) {
+      if (!proportional || affectedFamilies.has(row.external_product_id) || row.action !== "UPDATE_STOCK") {
+        return "MASS_OOS";
+      }
+      // The original price/change brakes still govern the independent stock row.
+      if (!blockedReasons.has("MASS_CHANGE")) proportionalStockIds.push(String(row.offer_id));
+    }
     if (confirmed.has(String(row.offer_id))) return null;
     if (blockedReasons.has("MASS_PRICE") && Boolean(row.changed_fields?.price)) return "MASS_PRICE";
     if (blockedReasons.has("MASS_CHANGE") && row.action !== "VERIFY_NO_CHANGE") return "MASS_CHANGE";
@@ -484,7 +593,7 @@ function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [],
   };
   const held = classification.rows.map((row) => ({ row, reason: riskReason(row) })).filter((item) => item.reason);
   // An earlier identity guard may already have quarantined the triggering rows.
-  if (held.length === 0 && confirmed.size === 0
+  if (held.length === 0 && confirmed.size === 0 && proportionalStockIds.length === 0
     && !(classification.quarantined_rows || []).some((row) => riskReason(row))) throw new Error("AGGREGATE_RISK_ISOLATION_EMPTY");
   const heldIds = new Set(held.map(({ row }) => String(row.offer_id)));
   const quarantinedRows = [...(classification.quarantined_rows || []), ...held.map((item) => ({ ...item.row, reason: item.reason }))];
@@ -497,7 +606,8 @@ function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [],
     reason: null,
     rows: classification.rows.filter((row) => !heldIds.has(String(row.offer_id))),
     quarantined_rows: quarantinedRows,
+    ...(proportionalStockIds.length ? { proportional_stock_offer_ids: proportionalStockIds } : {}),
   };
 }
 
-module.exports = { buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows };
+module.exports = { availabilityCalibration, buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows, qualifySeasonalPricePair };

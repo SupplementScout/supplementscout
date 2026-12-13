@@ -1,5 +1,39 @@
 const { createClient } = require("@supabase/supabase-js");
+const fs = require("node:fs");
 const { canonicalTimestamp } = require("./canonical-timestamp");
+
+const REPOSITORY = "SupplementScout/supplementscout";
+const QUEUE_WORKFLOW = ".github/workflows/automation-review-queue-worker.yml";
+const WATCHDOG_WORKFLOW = ".github/workflows/automation-reliability-watchdog.yml";
+
+function isTrustedWatchdogDelivery(env, event) {
+  const run = event?.workflow_run;
+  // A fallback retains its real Actions event and uses only completed
+  // first-attempt natural Watchdog runs from the production repository.
+  return env.GITHUB_RUN_ATTEMPT === "1"
+    && env.GITHUB_WORKFLOW_REF === `${REPOSITORY}/${QUEUE_WORKFLOW}@refs/heads/main`
+    && event?.action === "completed"
+    && event?.repository?.full_name === REPOSITORY
+    && event?.workflow?.path === WATCHDOG_WORKFLOW
+    && run?.repository?.full_name === REPOSITORY
+    && run?.head_repository?.full_name === REPOSITORY
+    && run?.head_branch === "main"
+    && run?.event === "schedule"
+    && run?.run_attempt === 1
+    && run?.status === "completed"
+    && ["success", "failure"].includes(run?.conclusion)
+    && /^[a-f0-9]{40}$/.test(run?.head_sha || "");
+}
+
+function isReviewWorkerDelivery(env) {
+  if (["schedule", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME)) return true;
+  if (env.GITHUB_EVENT_NAME !== "workflow_run" || !env.GITHUB_EVENT_PATH) return false;
+  try {
+    return isTrustedWatchdogDelivery(env, JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, "utf8")));
+  } catch {
+    return false;
+  }
+}
 
 function invariant(condition, code) {
   if (!condition) { const error = new Error(code); error.code = code; throw error; }
@@ -76,4 +110,4 @@ async function loadControlState(client, options, contract, env = process.env) {
   return { review, request: claimedRequest };
 }
 
-module.exports = { checkpoint, claimDispatched, controlClient, invariant, loadControlState };
+module.exports = { checkpoint, claimDispatched, controlClient, invariant, isReviewWorkerDelivery, isTrustedWatchdogDelivery, loadControlState };

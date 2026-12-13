@@ -17,8 +17,7 @@ async function restoreNativeReplayFixture(options) {
     sql(schema);
     // Only isolated attestation rows differ. Every native SQL function is unchanged.
     sql("insert into public.retailer_catalogue_database_targets(target_environment,project_ref,database_identity,database_system_identifier,database_oid,attested_by) select 'PRODUCTION','aftboxmrdgyhizicfsfu','supplementscout-production:aftboxmrdgyhizicfsfu',system_identifier::text,(select oid from pg_database where datname=current_database()),'ISOLATED_REPLAY_FIXTURE' from pg_control_system();insert into public.verified_offer_refresh_targets(target_environment,project_ref,database_system_identifier,database_oid,attested_by) select 'PRODUCTION','aftboxmrdgyhizicfsfu',system_identifier::text,(select oid from pg_database where datname=current_database()),'ISOLATED_REPLAY_FIXTURE' from pg_control_system();");
-    const binding = require('../lib/environment-migrations').migrationBinding('PRODUCTION');
-    assert.equal(binding.versions.length, 276);
+    const binding = require('./holland-barrett').historicalMigrationBindings().after;
     sql('create schema supabase_migrations;create table supabase_migrations.schema_migrations(version text primary key,name text);insert into supabase_migrations.schema_migrations values ' + binding.versions.map(x => { const i = x.indexOf('_'); return "('" + x.slice(0, i) + "','" + x.slice(i + 1) + "')"; }).join(',') + ';');
     return { name, network: 'none', productionCredentials: false };
 }
@@ -107,6 +106,20 @@ async function runNativeReplay(options) {
     for (const role of ['validator', 'approver', 'executor'])
         env['RETAILER_REFRESH_' + role.toUpperCase() + '_DATABASE_URL'] = 'postgres://supplementscout_production_' + role + '_login@isolated/postgres';
     const { canonicalTimestamp } = require('../lib/canonical-timestamp');
+    const { loadEngine, historicalMigrationBindings } = require('./holland-barrett');
+    const binding = historicalMigrationBindings().after;
+    const migrationBinding = environment => {
+        assert.equal(environment, 'PRODUCTION');
+        return binding;
+    };
+    const progress = require('../lib/retailer-offer-sync/sequential-execution-progress');
+    const progressTransport = {
+        ...progress,
+        // The sealed plan is JSON. Marshal it across the VM boundary so strict
+        // receipt checks compare data instead of the prototypes of two realms.
+        applyRefreshChild: (client, child, request) =>
+            progress.applyRefreshChild(client, JSON.parse(JSON.stringify(child)), request),
+    };
     function engine(phase, classifierOverride) {
         const source = structuredClone(rawSource), now = Date.now();
         // Replay clock/transport metadata only; retained source prices, identities,
@@ -114,7 +127,15 @@ async function runNativeReplay(options) {
         source.captured_at = canonicalTimestamp(new Date(now));
         const originalAge = Date.parse(rawSource.captured_at) - Date.parse(rawSource.source_diagnostic.http_last_modified);
         source.source_diagnostic.http_last_modified = canonicalTimestamp(new Date(now - originalAge));
-        return require('./holland-barrett').loadEngine(source, { ...env, RETAILER_REFRESH_PHASE: phase }, { ...(classifierOverride ? { './lib/retailer-offer-sync/classifier': classifierOverride } : {}), 'pg': { Client: LocalClient }, './lib/secure-postgres': { postgresClientConfig: o => o }, 'node:fs': fixtureFs, 'node:child_process': { ...cp, execFileSync: (file, args, options) => file === 'git' && args[0] === 'branch' ? 'main\n' : cp.execFileSync(file, args, options) } });
+        return loadEngine(source, { ...env, RETAILER_REFRESH_PHASE: phase }, {
+            ...(classifierOverride ? { './lib/retailer-offer-sync/classifier': classifierOverride } : {}),
+            './lib/environment-migrations': { migrationBinding },
+            './lib/retailer-offer-sync/sequential-execution-progress': progressTransport,
+            'pg': { Client: LocalClient },
+            './lib/secure-postgres': { postgresClientConfig: o => o },
+            'node:fs': fixtureFs,
+            'node:child_process': { ...cp, execFileSync: (file, args, options) => file === 'git' && args[0] === 'branch' ? 'main\n' : cp.execFileSync(file, args, options) },
+        });
     }
     async function postflight() {
         const c = new LocalClient({ connectionString: env.RETAILER_REFRESH_VALIDATOR_DATABASE_URL });
