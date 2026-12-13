@@ -4,16 +4,16 @@ const { fingerprint, sortRows } = require("./artifacts");
 const { migrationBinding } = require("../environment-migrations");
 const confirmedPriceConfiguration = require("../../../config/retailer-confirmed-price-policy.json");
 
-function confirmedPricePolicyFor(retailer, target = "production") {
+function confirmedPricePolicyFor(retailer, target = "production", adapter = "mixed-batch") {
   if (confirmedPriceConfiguration.enabled !== true || target !== "production") return null;
   const id = String(retailer.retailer_id ?? retailer.id ?? retailer.retailer?.id ?? "");
   if (!Array.isArray(confirmedPriceConfiguration.enabled_retailer_ids)) throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
   const slug = retailer.retailer_slug ?? retailer.slug ?? retailer.retailer?.slug;
   const staged = confirmedPriceConfiguration.retailers_pending_activation?.[id];
-  const profile = confirmedPriceConfiguration.enabled_retailer_ids.includes(id)
+  const profile = adapter === "atomic-offer" || confirmedPriceConfiguration.enabled_retailer_ids.includes(id)
     ? confirmedPriceConfiguration.retailers[id]
     : staged && migrationBinding("PRODUCTION").versions.includes(staged.migration) ? staged : null;
-  if (!profile || profile.adapter !== "mixed-batch") return null;
+  if (!profile || profile.adapter !== adapter) return null;
   const rules = confirmedPriceConfiguration.rules;
   if (confirmedPriceConfiguration.schema_version !== 1 || profile.slug !== slug
     || rules.kind !== "ordinary-price-only-v1" || rules.currency !== "GBP"

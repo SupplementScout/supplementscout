@@ -46,6 +46,24 @@ async function boundedJson(response, maximumBytes) {
   try { return JSON.parse(text); } catch { fail("SOURCE_SCHEMA_MISMATCH", "Store API response is not valid JSON"); }
 }
 
+async function readWooCommerceStoreProduct({ storeUrl, productId, fetchImpl = globalThis.fetch }) {
+  const origin = new URL(storeUrl);
+  const id = String(productId);
+  if (origin.protocol !== "https:" || origin.pathname !== "/" || origin.search || origin.hash
+    || origin.username || origin.password || !/^[1-9]\d*$/.test(id)) {
+    fail("SOURCE_CONFIGURATION", "Store API requires a credential-free HTTPS origin and an exact product ID");
+  }
+  const url = new URL(`/wp-json/wc/store/v1/products/${id}`, origin);
+  const { response } = await boundedSourceFetch(url, { headers: { accept: "application/json" }, redirect: "error" },
+    { fetchImpl, maximumAttempts: 1, timeoutMs: 10000 });
+  if (response.status !== 200 || !response.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    fail("SOURCE_HTTP_ERROR", `Store API product ${id} was unavailable`);
+  }
+  const product = productRow(await boundedJson(response, 500000), origin);
+  if (product.external_product_id !== id) fail("SOURCE_IDENTITY_DRIFT", "Store API returned a different product");
+  return product;
+}
+
 async function readWooCommerceStoreCatalogue({ storeUrl, fetchImpl = globalThis.fetch, maximumPages = 5, maximumProducts = 100, maximumBytesPerPage = 2_000_000, timeoutMs = 20_000, maximumAttempts = 3, retryBaseDelayMs = 250, sleepImpl }) {
   const origin = new URL(storeUrl);
   if (origin.protocol !== "https:" || origin.pathname !== "/" || origin.search || origin.hash || origin.username || origin.password) fail("SOURCE_CONFIGURATION", "storeUrl must be a credential-free HTTPS origin");
@@ -78,4 +96,4 @@ async function readWooCommerceStoreCatalogue({ storeUrl, fetchImpl = globalThis.
   return { captured_at: new Date().toISOString(), declared_total: expectedTotal, products, source_retry: sourceRetry };
 }
 
-module.exports = { WooCommerceStoreApiError, boundedJson, productRow, readWooCommerceStoreCatalogue };
+module.exports = { WooCommerceStoreApiError, boundedJson, productRow, readWooCommerceStoreCatalogue, readWooCommerceStoreProduct };

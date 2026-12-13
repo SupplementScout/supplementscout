@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { readWooCommerceStoreCatalogue } = require("./woocommerce-store-api-reader");
+const { readWooCommerceStoreCatalogue, readWooCommerceStoreProduct } = require("./woocommerce-store-api-reader");
 
 function response(body, headers = {}, status = 200) {
   return { status, headers: { get: (name) => ({ "content-type": "application/json", "x-wp-total": "2", "x-wp-totalpages": "1", ...headers })[name.toLowerCase()] || null }, text: async () => JSON.stringify(body) };
@@ -15,6 +15,20 @@ test("reads a complete bounded WooCommerce Store API catalogue", async () => {
   assert.equal(result.products[1].variations[0].external_variant_id, "21");
   assert.deepEqual(result.products[1].categories, ["Protein & Powder"]);
   assert.deepEqual(result.source_retry, { request_count: 1, retry_count: 0, maximum_attempts_used: 1 });
+});
+
+test("reads one exact Store API product and rejects currency or product identity drift", async () => {
+  const storeUrl = "https://gymhigh.co.uk";
+  const product = await readWooCommerceStoreProduct({ storeUrl, productId: 20, fetchImpl: async (url, options) => {
+    assert.equal(url.href, storeUrl + "/wp-json/wc/store/v1/products/20");
+    assert.equal(options.redirect, "error");
+    return response(variable);
+  } });
+  assert.equal(product.external_product_id, "20");
+  for (const [item, message] of [[simple, /different product/],
+    [{ ...variable, prices: { currency_code: "USD", currency_minor_unit: 2 } }, /GBP/]]) {
+    await assert.rejects(readWooCommerceStoreProduct({ storeUrl, productId: 20, fetchImpl: async () => response(item) }), message);
+  }
 });
 
 test("Store API retries one transient response with bounded evidence", async () => {

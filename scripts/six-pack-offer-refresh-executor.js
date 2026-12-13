@@ -4,7 +4,8 @@ const { canonicalTimestamp, timestampEpochNanoseconds } = require("./lib/canonic
 const { Client } = require("pg");
 const { openPostgresClient, runRoleTransaction } = require("./lib/retailer-offer-sync/production-role-session");
 const { loadDryRunArtifact } = require("./import-products");
-const { loadReviewedMassOosManifest } = require("./six-pack-offer-refresh");
+const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
+const { PRICE_CONFIRMATION_TTL_MS, loadReviewedMassOosManifest } = require("./six-pack-offer-refresh");
 const {
   assertOwnerExecutionContext,
   loadReviewedBatch,
@@ -215,6 +216,27 @@ function validateReviewedMassOosArtifact(artifact, reviewed) {
   return true;
 }
 
+function independentPriceExpiry(proof, plan, source, retailer) {
+  const first = Date.parse(proof.first_captured_at), second = Date.parse(proof.second_captured_at);
+  const expires = first + PRICE_CONFIRMATION_TTL_MS;
+  const policy = confirmedPricePolicyFor(retailer, "production", "atomic-offer");
+  const before = plan.expected_state.offer, after = plan.offer.values;
+  const identity = { external_product_id: source.external_product_id, external_variant_id: source.external_variant_id };
+  const row = { offer_id: String(plan.offer.id), action: "UPDATE_PRICE",
+    target: { ...before, ...identity }, source: { ...after, ...identity },
+    changed_fields: { price: true, stock: before.in_stock !== after.in_stock, url: before.url !== after.url } };
+  if (!policy || proof.currency !== policy.currency || proof.policy_fingerprint !== policy.policy_fingerprint
+    || proof.offer_id !== row.offer_id || proof.first_captured_at !== plan.meta.source_captured_at
+    || !(first < second && second <= Date.now() && Date.now() < expires)
+    || ![proof.first_source_sha256, proof.second_source_sha256, proof.store_product_sha256, proof.observation_sha256]
+      .every(value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value))
+    || before.in_stock !== true || plan.offer.action !== "update" || plan.retailer_product.action !== "noop"
+    || ordinaryPriceOnlyOfferIds({ rows: [row] }, policy).length !== 1) {
+    fail("Independent price confirmation is invalid or expired");
+  }
+  return new Date(expires).toISOString();
+}
+
 function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwner = null) {
   if (
     artifact.environment_marker !== "production" ||
@@ -226,6 +248,7 @@ function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwne
   const bindingByVariant = new Map(manifest.rows.map((row) => [row.external_variant_id, row]));
   const seen = new Set();
   const snapshots = new Set();
+  const validated = [];
   let changedRows = 0;
   let priceChangedRows = 0;
   let newOosRows = 0;
@@ -233,7 +256,8 @@ function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwne
   let previousOosRows = 0;
   for (const entry of artifact.plans) {
     const plan = entry.resolved_plan;
-    const source = artifact.source_rows.find((row) => row.row_number === entry.row_number)?.normalized_source_row?.source;
+    const normalized = artifact.source_rows.find((row) => row.row_number === entry.row_number)?.normalized_source_row;
+    const source = normalized?.source;
     const binding = bindingByVariant.get(String(source?.external_variant_id));
     const before = plan.expected_state?.offer;
     const after = plan.offer?.values;
@@ -286,6 +310,12 @@ function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwne
     if (plan.offer.action === "verify_no_change" && changed) fail("No-change plan contains a business-field change");
     if (plan.offer.action === "update" && !changed) fail("Update plan does not contain a business-field change");
     validateOperationContract(plan);
+    if (normalized.price_confirmation) {
+      if (reviewed || reviewedOwner) fail("Independent price evidence is reserved for ordinary refresh");
+      validated.push({ ...entry, price_confirmation_expires_at: independentPriceExpiry(normalized.price_confirmation, plan, source, manifest.retailer) });
+    } else {
+      validated.push(entry);
+    }
     seen.add(binding.external_variant_id);
   }
   const total = artifact.plans.length;
@@ -301,7 +331,7 @@ function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwne
     (!reviewedOwnerApproved && total > 0 && currentOosRows / total > config.guardrails.maximum_total_oos_ratio) ||
     (!reviewedOwnerApproved && total > 0 && (currentOosRows - previousOosRows) / total > config.guardrails.maximum_oos_increase_percentage_points)
   ) fail("Refresh artifact violates independent execution guardrails");
-  return [...artifact.plans].sort((left, right) => Number(left.row_number) - Number(right.row_number));
+  return validated.sort((left, right) => Number(left.row_number) - Number(right.row_number));
 }
 
 function credential(kind) {
@@ -353,8 +383,8 @@ async function validatePlansReadOnly(plans, client) {
 async function executeEntry(entry, artifactSha256, runId, clients, approvalReason) {
   const approval = await roleTransaction(clients.approver, "approver", async (client) => {
     const response = await client.query(
-      "select public.approve_product_import_plan($1::jsonb,$2,$3,$4,now()+interval '15 minutes') result",
-      [entry.resolved_plan, artifactSha256, runId, approvalReason]
+      "select public.approve_product_import_plan($1::jsonb,$2,$3,$4,least(now()+interval '15 minutes',coalesce($5::timestamptz,'infinity'))) result",
+      [entry.resolved_plan, artifactSha256, runId, approvalReason, entry.price_confirmation_expires_at ?? null]
     );
     return response.rows[0].result;
   });

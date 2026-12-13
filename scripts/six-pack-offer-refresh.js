@@ -4,8 +4,9 @@ const path = require("node:path");
 const dotenv = require("dotenv");
 const { createClient } = require("@supabase/supabase-js");
 const { canonicalJson } = require("./lib/canonical-json");
-const { buildGuardEvidence, classifyExistingOffers } = require("./lib/retailer-offer-sync/classifier");
+const { buildGuardEvidence, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
 const { buildExistingOfferUpdatePlan } = require("./lib/retailer-offer-sync/existing-offer-plan");
+const { readWooCommerceStoreProduct } = require("./lib/woocommerce-store-api-reader");
 const {
   readWooCommerceProductPage,
   isPermanentSourceError,
@@ -29,6 +30,8 @@ const config = require("../config/retailers/six-pack-supplements-woocommerce.jso
 
 const ROOT = path.resolve(__dirname, "..");
 const PROJECT_REF = "aftboxmrdgyhizicfsfu";
+const MAXIMUM_PRICE_CONFIRMATION_PRODUCTS = 10;
+const PRICE_CONFIRMATION_TTL_MS = 15 * 60000;
 
 function fail(message, code = "REFRESH_BLOCKED") {
   const error = new Error(message);
@@ -423,12 +426,18 @@ function parseArgs(argv) {
   return out;
 }
 
-function isolateAggregateChanges(classification, policy, guardScope) {
+function isolateAggregateChanges(classification, policy, guardScope, confirmedPriceIds = []) {
   if (!["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"].includes(classification.reason)) return classification;
+  const confirmed = new Set(confirmedPriceIds);
+  const isIndependentPrice = (row) => row.action === "UPDATE_PRICE" && confirmed.has(String(row.offer_id));
+  if (confirmed.size) {
+    const proposed = classification.rows.filter(row => row.action === "VERIFY_NO_CHANGE" || isIndependentPrice(row));
+    if (buildGuardEvidence(proposed, policy, guardScope).guards.some(guard => guard.result !== "PASS")) confirmed.clear();
+  }
   const safeRows = [];
   const quarantinedRows = [...(classification.quarantined_rows || [])];
   for (const row of classification.rows || []) {
-    if (row.action === "VERIFY_NO_CHANGE") {
+    if (row.action === "VERIFY_NO_CHANGE" || isIndependentPrice(row)) {
       safeRows.push(row);
       continue;
     }
@@ -974,6 +983,55 @@ function targetFor(record) {
   };
 }
 
+async function confirmIndependentPrices(classification, records, sourceRows, liveByProduct, readLive, readStoreProduct) {
+  if (classification.reason !== "MASS_OOS" || !readStoreProduct) return [];
+  const policy = confirmedPricePolicyFor({ id: config.automation.retailer_id, slug: config.retailer.slug }, "production", "atomic-offer");
+  const eligible = new Set(ordinaryPriceOnlyOfferIds(classification, policy, records));
+  const candidates = classification.rows.filter(row => row.action === "UPDATE_PRICE" && row.target.in_stock === true
+    && eligible.has(String(row.offer_id)));
+  const byProduct = Map.groupBy(candidates, row => String(row.external_product_id));
+  if (!byProduct.size || byProduct.size > MAXIMUM_PRICE_CONFIRMATION_PRODUCTS) return [];
+  const recordsByOffer = new Map(records.map(record => [String(record.offer.id), record]));
+  const sourcesByVariant = new Map(sourceRows.map(row => [String(row.external_variant_id), row]));
+  const proofs = [];
+  for (const [productId, rows] of byProduct) {
+    const first = liveByProduct.get(productId);
+    const firstAt = Date.parse(first?.captured_at);
+    if (!(firstAt <= Date.now() && Date.now() - firstAt < PRICE_CONFIRMATION_TTL_MS)) continue;
+    let store, second;
+    try {
+      store = await readStoreProduct(productId);
+      if (store.external_product_id !== productId || store.permalink !== first.canonical_url) continue;
+      second = await readLive(productId, { capturedAt: new Date().toISOString(), maximumAttempts: 1 });
+    } catch {
+      continue;
+    }
+    const secondAt = Date.parse(second.captured_at);
+    if (!(secondAt > firstAt && secondAt <= Date.now() && Date.now() - firstAt < PRICE_CONFIRMATION_TTL_MS)
+      || second.canonical_url !== first.canonical_url ||
+      ![first, second].every(capture => capture.source_provenance?.body_complete === true
+        && capture.source_provenance.http_status === 200 && /^[a-f0-9]{64}$/.test(capture.html_sha256)
+        && capture.source_provenance.html_sha256 === capture.html_sha256)) continue;
+    const variants = new Set(store.type === "simple" ? [productId] : store.variations.map(row => row.external_variant_id));
+    const storeFingerprint = canonicalHash(store);
+    for (const row of rows) {
+      const variantId = String(row.external_variant_id);
+      if (!variants.has(variantId)) continue;
+      try {
+        const observed = liveSourceFor(recordsByOffer.get(String(row.offer_id)), second);
+        const observedFingerprint = canonicalHash(observed);
+        if (observedFingerprint !== canonicalHash(sourcesByVariant.get(variantId))) continue;
+        proofs.push({ offer_id: String(row.offer_id), first_source_sha256: first.html_sha256, second_source_sha256: second.html_sha256,
+          first_captured_at: first.captured_at, second_captured_at: second.captured_at, observation_sha256: observedFingerprint,
+          store_product_sha256: storeFingerprint, currency: policy.currency, policy_fingerprint: policy.policy_fingerprint });
+      } catch {
+        // The conflicting observation cannot qualify this offer.
+      }
+    }
+  }
+  return proofs;
+}
+
 function sourceErrorEvidence(error, productId) {
   const detail = error?.detail && typeof error.detail === "object" ? error.detail : {};
   const safeToken = (value, fallback = null) => (
@@ -1272,9 +1330,10 @@ function verificationRecord(record, source, snapshotFingerprint, capturedAt) {
   };
 }
 
-function buildArtifactRows(records, sourceRows, classification, snapshotFingerprint, capturedAt) {
+function buildArtifactRows(records, sourceRows, classification, snapshotFingerprint, capturedAt, confirmedPrices = []) {
   const recordByOffer = new Map(records.map((record) => [String(record.offer.id), record]));
   const sourceByVariant = new Map(sourceRows.map((source) => [String(source.external_variant_id), source]));
+  const proofByOffer = new Map(confirmedPrices.map(proof => [proof.offer_id, proof]));
   return classification.rows.map((classified, index) => {
     const record = recordByOffer.get(String(classified.offer_id));
     const source = sourceByVariant.get(String(classified.external_variant_id));
@@ -1299,6 +1358,7 @@ function buildArtifactRows(records, sourceRows, classification, snapshotFingerpr
         source,
         sourceCapturedAt: capturedAt,
         sourceSnapshotFingerprint: snapshotFingerprint,
+        priceConfirmation: proofByOffer.get(String(classified.offer_id)),
       });
       if (
         built.changed.price !== classified.changed_fields.price ||
@@ -1325,17 +1385,19 @@ async function run(options, dependencies = {}) {
   const state = { ...physicalState, ...reconcileApprovedCatalogueScope(approved.manifest, physicalState.records) };
   assertCataloguePolicyAllowsRecords(state.records);
   const capturedAt = new Date().toISOString();
-  const readLive = dependencies.readLive || ((productId) => readWooCommerceProductPage({
+  const readLive = dependencies.readLive || ((productId, capture) => readWooCommerceProductPage({
     storeUrl: config.retailer.website,
     productId,
-    capturedAt,
-    maximumAttempts: 5,
+    capturedAt: capture.capturedAt,
+    maximumAttempts: capture.maximumAttempts ?? 5,
     retryBaseDelayMs: 1_000,
     parseProductPage: (html, context) => ({ ...parseSixPackProductPage(html, context),
       source_provenance: context.sourceDocument,
       technical_document_identity: productDocumentIdentity(html, context)
         ? { product_id: String(context.productId), canonical_url: context.canonicalUrl, html_sha256: sha256(html) } : null }),
   }));
+  const readStoreProduct = dependencies.readStoreProduct || (dependencies.readLive ? null
+    : productId => readWooCommerceStoreProduct({ storeUrl: config.retailer.website, productId }));
   const liveByProduct = new Map();
   const isolatedSourceFailures = new Map();
   const fatalSourceFailures = new Map();
@@ -1454,7 +1516,7 @@ async function run(options, dependencies = {}) {
     reportNormalizationFailure(error, true);
     throw error;
   }
-  const snapshotFingerprint = sha256({
+  const snapshot = {
     captured_at: capturedAt,
     pages: [...liveByProduct.values()].map((row) => ({
       external_product_id: row.external_product_id,
@@ -1464,7 +1526,7 @@ async function run(options, dependencies = {}) {
     rows: sourceRows,
     source_failures: sourceFailures,
     ...(normalizationReviews.length ? { normalization_reviews: normalizationReviews } : {}),
-  });
+  };
   const guardScope = { name: "SIX_PACK_APPROVED_MANIFEST", retailer: config.retailer.name };
   const policy = {
     ...config.guardrails,
@@ -1495,8 +1557,11 @@ async function run(options, dependencies = {}) {
   const ownerAuthorization = authorizeReviewedOwnerBatch(
     massOosAuthorization.classification, state.records, sourceRows, approved, reviewedOwner, capturedAt
   );
+  const priceProofs = options.isolateUnsafe && !reviewed && !reviewedOwner
+    ? await confirmIndependentPrices(ownerAuthorization.classification, state.records, sourceRows, liveByProduct, readLive, readStoreProduct)
+    : [];
   let classification = options.isolateUnsafe && !reviewedOwner
-    ? isolateAggregateChanges(ownerAuthorization.classification, policy, guardScope)
+    ? isolateAggregateChanges(ownerAuthorization.classification, policy, guardScope, priceProofs.map(proof => proof.offer_id))
     : ownerAuthorization.classification;
   classification = isolateDefaultVariantConflicts(
     classification,
@@ -1505,6 +1570,10 @@ async function run(options, dependencies = {}) {
     guardScope,
     options.isolateUnsafe && !reviewedOwner
   );
+  const executableOfferIds = new Set((classification.rows || []).map(row => String(row.offer_id)));
+  const confirmedPrices = priceProofs.filter(proof => executableOfferIds.has(proof.offer_id));
+  if (confirmedPrices.length) snapshot.confirmed_price_evidence = confirmedPrices;
+  const snapshotFingerprint = sha256(snapshot);
   const sourceByVariant = new Map(sourceRows.map((row) => [String(row.external_variant_id), row]));
   const sourceFailureByProduct = new Map(sourceFailures.map((failure) => [failure.product_id,
     failure.source_document ? { ...failure, source_document: { ...failure.source_document, html: undefined } } : failure]));
@@ -1571,6 +1640,7 @@ async function run(options, dependencies = {}) {
     block_reason: classification.reason || null,
     guard_evidence: classification.guard_evidence || null,
     full_scope_guard_evidence: classification.full_scope_guard_evidence || classification.guard_evidence || null,
+    ...(confirmedPrices.length ? { confirmed_price_evidence: confirmedPrices } : {}),
     reviewed_mass_oos: massOosAuthorization.review,
     reviewed_owner_approval: ownerAuthorization.review,
     review_rows: reviewRows,
@@ -1596,7 +1666,7 @@ async function run(options, dependencies = {}) {
     fs.writeFileSync(options.report, `${JSON.stringify(report, null, 2)}\n`);
     fail("Post-apply source/state is not idempotent", "IDEMPOTENCY_FAILED");
   }
-  const approvedRows = buildArtifactRows(state.records, sourceRows, classification, snapshotFingerprint, capturedAt);
+  const approvedRows = buildArtifactRows(state.records, sourceRows, classification, snapshotFingerprint, capturedAt, confirmedPrices);
   const sourceRecords = approvedRows.map((row) => row.row);
   const result = {
     successful: 0,
@@ -1641,6 +1711,7 @@ function main(options = parseArgs(process.argv.slice(2)), dependencies) {
 if (require.main === module) main();
 
 module.exports = {
+  PRICE_CONFIRMATION_TTL_MS,
   approvedSourceFailureDisposition,
   authorizeReviewedOwnerBatch,
   authorizeReviewedMassOos,

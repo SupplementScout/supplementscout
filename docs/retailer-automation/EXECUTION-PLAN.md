@@ -1,8 +1,11 @@
 # Retailer Automation Consolidation Execution Plan
 
-**13 December 2026 shared commercial refresh calibration — PRE-RELEASE.** Draft
-[#650](https://github.com/SupplementScout/supplementscout/pull/650) contains the
-stock calibration and historical H&B fixture repair. The functional candidate
+**13 December 2026 shared commercial refresh calibration — CODE RELEASE VERIFIED.**
+[#650](https://github.com/SupplementScout/supplementscout/pull/650) was released
+as `422f5536e884a71d3613ae1fc45924b1eee819aa` with the approved tree, passing
+main CI and Vercel Production deployment `dpl_BbMNGRMHeJ1CokmvUw3qDA9Q5CB9`.
+Production ledger 279 matches the code and excludes the proposed PPLabs migration.
+The release
 reuses the Review Queue worker for delayed schedule delivery and measures routine
 queue capacity with the existing Supabase Metrics API. It binds eBay commercial
 plans to their actual source row, applies proportional stock isolation only to
@@ -14,6 +17,14 @@ price changes. These observations have limited validity and confer no execution
 approval. Historic H&B returns lack a durable verified regular-price anchor.
 Seasonal execution and common price activation for 6 Pack, GYM HIGH and eBay
 remain pending. No production recovery or migration was performed in this phase.
+
+**13 December 2026 6 Pack independent prices — LOCAL QUALIFICATION.** The existing
+WooCommerce reader and atomic executor can isolate ordinary, twice-observed price
+changes during a stock hold. The Store API confirms GBP and variant membership.
+The common price limits and existing independent aggregate and SQL checks still
+apply. The sealed source row binds the proof and limits the existing approval
+expiry. A retained scope backtest reconciles 269 confirmations, 22 independent
+price changes and 213 held rows. Production activation awaits exact release approval.
 
 **11 December 2026 PPLabs twice-daily activation preparation.** The manual
 1,315-row freshness execution and replay are complete. The prepared 09:17 and

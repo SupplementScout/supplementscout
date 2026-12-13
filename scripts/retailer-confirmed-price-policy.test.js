@@ -11,6 +11,10 @@ test("approved activation grants only the prepared adapters bounded price author
   assert.equal(classifierFixture(false).classifier.confirmedPricePolicyFor({ id: 15, slug: "gladiator-nutrition" }), null);
   const { classifier } = classifierFixture();
   for (const id of [1, 11, 12, 13]) assert.equal(classifier.confirmedPricePolicyFor({ id, slug: config.retailers[id]?.slug }), null);
+  const sixPack = { id: 11, slug: config.retailers["11"].slug };
+  assert.equal(classifier.confirmedPricePolicyFor(sixPack, "production", "atomic-offer").policy_fingerprint,
+    classifier.confirmedPricePolicyFor({ id: 15, slug: "gladiator-nutrition" }).policy_fingerprint);
+  assert.equal(classifier.confirmedPricePolicyFor(sixPack, "staging", "atomic-offer"), null);
   assert.equal(classifier.confirmedPricePolicyFor({ id: 15, slug: "gladiator-nutrition" }, "staging"), null);
   assert.throws(() => classifier.confirmedPricePolicyFor({ id: 15, slug: "wrong" }), /POLICY_INVALID/);
   assert.equal(config.rules.maximum_relative_change_basis_points, 5000);
