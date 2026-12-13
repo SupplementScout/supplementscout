@@ -179,7 +179,7 @@ test("PostgreSQL validates exact confirmed price-only scope and rejects every wi
   assert.notEqual(sql(`set role retailer_catalogue_production_validator;select ${PRIVATE.slice(0, PRIVATE.indexOf('('))}(${quote(request)},${quote(request.retailer_price_confirmation)});`).status, 0, "private overload is inaccessible to callers");
   const sameSession = sql(`set role retailer_catalogue_production_validator;begin read only;select public.retailer_offer_sync_validate_batch_read_only_internal(${quote(request)});select public.retailer_offer_sync_validate_batch_read_only_internal(${quote(withoutProof)});rollback;`);
   assert.notEqual(sameSession.status, 0, "one confirmation never grants subsequent requests authority");
-  const pplabsForward = "supabase/proposals/20261213150000_enable_pplabs_confirmed_price_policy.sql";
+  const pplabsForward = "supabase/migrations/20261213150000_enable_pplabs_confirmed_price_policy.sql";
   const pplabsRollback = "supabase/rollbacks/20261213150000_enable_pplabs_confirmed_price_policy_rollback.sql";
   const prePplabs = JSON.parse(exec(lineageSql));
   const pplabs = structuredClone(penceRequest);

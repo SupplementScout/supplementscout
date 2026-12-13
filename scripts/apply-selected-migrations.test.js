@@ -21,6 +21,7 @@ const { CONTRACTS } = require("./supabase-migration-selector");
 const {
   PENDING_MIGRATIONS,
   derivePostApplyMigrationBinding,
+  migrationBinding,
 } = require("./lib/environment-migrations");
 
 // Historical sealed selection: retained after the production receipt consumes it.
@@ -50,6 +51,25 @@ function ledgerRows(identifiers) {
     return { version: identifier.slice(0, split), name: identifier.slice(split + 1) };
   });
 }
+
+test("PPLabs confirmed prices remain inactive while the migration is production-only pending", () => {
+  const identifier = "20261213150000_enable_pplabs_confirmed_price_policy";
+  const filename = `${identifier}.sql`;
+  const digest = "2a9311d9dd155dfaadbbf224ba204dcc5f384bbf79cd328a2929ef8cd5a60600";
+  const derivation = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(derivation, CONTRACTS.PRODUCTION);
+  assert.deepEqual(CONTRACTS.PRODUCTION.pending, [{ filename, sha256: digest, preflight_required: true }]);
+  assert.equal(CONTRACTS.STAGING.excluded[filename], digest);
+  assert.equal(derivation.pre_ledger_count, 279);
+  assert.equal(derivation.pre_ledger_fingerprint, "5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149");
+  assert.equal(derivation.post_ledger_count, 280);
+  assert.equal(derivation.post_ledger_fingerprint, "994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2");
+  assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
+  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+  const profile = require("../config/retailers/precision-performance-labs-offer-sync.json");
+  const { confirmedPricePolicyFor } = require("./lib/retailer-offer-sync/classifier");
+  assert.equal(confirmedPricePolicyFor(profile, "production"), null);
+});
 
 test("rehearsal cannot receive an apply confirmation", () => {
   const parsed = parseArgs([
