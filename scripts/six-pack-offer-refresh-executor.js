@@ -423,7 +423,9 @@ async function executeEntry(entry, artifactSha256, runId, clients, approvalReaso
 
 async function executeApprovedPlans(plans, execute) {
   const rows = [];
-  for (const entry of plans) rows.push(await execute(entry));
+  const executionOrder = plans.toSorted((left, right) =>
+    Number(Boolean(right.price_confirmation_expires_at)) - Number(Boolean(left.price_confirmation_expires_at)));
+  for (const entry of executionOrder) rows.push(await execute(entry));
   if (rows.length !== plans.length) fail("Not every verified refresh plan was executed");
   return rows;
 }

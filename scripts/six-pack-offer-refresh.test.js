@@ -1916,7 +1916,11 @@ test("6 Pack releases only independently confirmed prices during a stock wave th
   assert.deepEqual(new Set(report.review_rows.map(row => row.offer_id)),
     new Set([priceDrift, wrongCurrency, wrongProduct, unavailable, unavailableWithPrice].map(row => row.offer_id)));
   const artifact = loadDryRunArtifact(output.artifact).artifact;
-  const plans = require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest);
+  const { validateArtifactScope, executeApprovedPlans } = require("./six-pack-offer-refresh-executor");
+  const plans = validateArtifactScope(artifact, manifest);
+  const ordered = await executeApprovedPlans(plans, async entry => entry);
+  const expiring = plans.filter(entry => entry.price_confirmation_expires_at);
+  assert.deepEqual(ordered.slice(0, expiring.length), expiring);
   const changed = plans.filter(entry => entry.operation_type === "standard_import");
   assert.equal(changed.length, 1);
   assert.equal(changed[0].resolved_plan.offer.id, confirmed.offer_id);
@@ -1939,6 +1943,67 @@ test("6 Pack releases only independently confirmed prices during a stock wave th
   activeProof.currency = "GBP";
   activeProof.second_captured_at = activeProof.first_captured_at;
   assert.throws(() => require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest), /confirmation is invalid or expired/);
+});
+
+test("6 Pack advances a bounded price wave and independently verifies only committed offers", async () => {
+  const promoted = manifest.rows.slice(0, Math.ceil(manifest.rows.length * 0.22));
+  const source = fixture(new Map(promoted.map(row => [row.external_variant_id, 10.25 + manifest.rows.indexOf(row)])));
+  const storeRequests = [];
+  const readLive = async (id, capture) => {
+    const live = source.byProduct.get(id);
+    return { ...live, captured_at: capture.capturedAt,
+      source_provenance: { body_complete: true, http_status: 200, html_sha256: live.html_sha256 } };
+  };
+  const output = paths();
+  const { report } = await run({ target: "production", ...output, isolateUnsafe: true }, {
+    state: source.state, readLive,
+    readStoreProduct: async (id) => {
+      storeRequests.push(id);
+      if (storeRequests.length === 1) throw new Error("Source did not confirm GBP");
+      const live = source.byProduct.get(id);
+      return { external_product_id: id, permalink: live.canonical_url,
+        type: live.product_offer ? "simple" : "variable", variations: live.variations };
+    },
+  });
+  assert.equal(report.result, "PASS_WITH_REVIEW");
+  assert.equal(storeRequests.length, 10);
+  assert(report.confirmed_price_evidence.length > 0);
+  assert(report.full_scope_guard_evidence.guards.some(guard => guard.guard === "MASS_PRICE" && guard.result === "BLOCK"));
+  assert(report.guard_evidence.guards.every(guard => guard.result === "PASS"));
+  assert(report.review_rows.some(row => /^MASS_(CHANGE|PRICE)$/.test(row.reason)));
+
+  const { artifact, artifactSha256 } = loadDryRunArtifact(output.artifact);
+  const plans = require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest);
+  const records = new Map(source.state.records.map(record => [String(record.offer.id), record]));
+  const receiptRows = plans.map(({ resolved_plan: plan }) => {
+    Object.assign(records.get(plan.offer.id).offer, plan.offer.values);
+    return { offer_id: plan.offer.id, approval_id: crypto.randomUUID(), consumed_at: new Date().toISOString() };
+  });
+  const receiptPath = output.report.replace(/\.json$/, "-receipt.json");
+  fs.writeFileSync(receiptPath, JSON.stringify({ schema_version: 1, kind: "six-pack-approved-offer-refresh-execution",
+    result: "PASS", target_project_ref: report.target_project_ref, manifest_sha256: report.manifest_sha256,
+    artifact_sha256: artifactSha256, blocked_row_count: 0, completed_at: new Date().toISOString(),
+    executed_plan_count: plans.length, executable_plan_count: plans.length,
+    execution_offer_ids: receiptRows.map(row => row.offer_id), rows: receiptRows }));
+
+  const check = () => run({ target: "production", ...paths(), isolateUnsafe: true, requireNoChange: true, verifyExecution: receiptPath }, {
+    state: source.state, readLive, readStoreProduct: () => assert.fail("A post-apply check must not start a second price qualification"),
+  });
+  const idempotency = await check();
+  assert.equal(idempotency.report.verified_execution.verified_offer_count, plans.length);
+  assert.equal(idempotency.report.action_counts.UPDATE_PRICE, undefined);
+  assert(idempotency.report.review_row_count > 0);
+  assert.equal(idempotency.report.database_writes, 0);
+
+  const appliedPrice = plans.find(entry => entry.price_confirmation_expires_at).resolved_plan;
+  Object.assign(records.get(appliedPrice.offer.id).offer, appliedPrice.expected_state.offer);
+  await assert.rejects(check, /Post-apply source\/state is not idempotent/);
+
+  const unreadableReceipt = output.report.replace(/\.json$/, "-invalid-receipt.json");
+  fs.writeFileSync(unreadableReceipt, "null");
+  await assert.rejects(run({ target: "production", ...paths(), isolateUnsafe: true, requireNoChange: true,
+    verifyExecution: unreadableReceipt }, { get state() { assert.fail("An invalid receipt must fail before reading state"); } }),
+  { code: "IDEMPOTENCY_RECEIPT_INVALID" });
 });
 
 test("reviewed MASS_OOS fails closed on semantic source drift", async () => {

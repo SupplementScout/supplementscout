@@ -32,6 +32,7 @@ const ROOT = path.resolve(__dirname, "..");
 const PROJECT_REF = "aftboxmrdgyhizicfsfu";
 const MAXIMUM_PRICE_CONFIRMATION_PRODUCTS = 10;
 const PRICE_CONFIRMATION_TTL_MS = 15 * 60000;
+const AGGREGATE_GUARDS = new Set(["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"]);
 
 function fail(message, code = "REFRESH_BLOCKED") {
   const error = new Error(message);
@@ -395,7 +396,7 @@ function shippingForPrice(price) {
 
 function parseArgs(argv) {
   const out = {};
-  const allowed = new Set(["target", "artifact", "report", "require-no-change", "reviewed-mass-oos", "reviewed-batch", "isolate-unsafe"]);
+  const allowed = new Set(["target", "artifact", "report", "require-no-change", "verify-execution", "reviewed-mass-oos", "reviewed-batch", "isolate-unsafe"]);
   for (const argument of argv) {
     const match = argument.match(/^--([^=]+)=(.*)$/);
     if (!match || !allowed.has(match[1]) || out[match[1]] !== undefined) fail(`Invalid argument ${argument}`, "INVALID_ARGUMENT");
@@ -414,6 +415,14 @@ function parseArgs(argv) {
   }
   out.reviewedMassOosSelector = out["reviewed-mass-oos"] || null;
   out.reviewedBatchFingerprint = out["reviewed-batch"] || null;
+  out.verifyExecution = out["verify-execution"] ? path.resolve(out["verify-execution"]) : null;
+  if (out.verifyExecution) {
+    const relative = path.relative(path.join(ROOT, "tmp"), out.verifyExecution);
+    if (!out.requireNoChange || out.reviewedMassOosSelector || out.reviewedBatchFingerprint || !relative
+        || relative.startsWith("..") || path.isAbsolute(relative) || [out.artifact, out.report].includes(out.verifyExecution)) {
+      fail("--verify-execution requires an ordinary no-change check and a separate receipt inside repository tmp", "INVALID_ARGUMENT");
+    }
+  }
   if (out.reviewedMassOosSelector && out.reviewedBatchFingerprint) fail("Reviewed selectors are mutually exclusive", "INVALID_ARGUMENT");
   out.isolateUnsafe = out["isolate-unsafe"] === "true";
   if (out["isolate-unsafe"] !== undefined && !["true", "false"].includes(out["isolate-unsafe"])) {
@@ -426,9 +435,44 @@ function parseArgs(argv) {
   return out;
 }
 
+function loadIdempotencyScope(receiptPath, approved) {
+  let receipt;
+  try {
+    receipt = JSON.parse(fs.readFileSync(receiptPath, "utf8"));
+  } catch {
+    fail("The ordinary execution receipt is unreadable", "IDEMPOTENCY_RECEIPT_INVALID");
+  }
+  const ids = Array.isArray(receipt?.execution_offer_ids) ? new Set(receipt.execution_offer_ids) : new Set();
+  const approvedIds = new Set(approved.manifest.rows.map(row => row.offer_id));
+  const receiptAge = Date.now() - Date.parse(receipt?.completed_at);
+  if (receipt?.kind !== "six-pack-approved-offer-refresh-execution" || receipt.schema_version !== 1 || receipt.result !== "PASS"
+      || receipt.target_project_ref !== PROJECT_REF || receipt.manifest_sha256 !== approved.sha256
+      || !/^[a-f0-9]{64}$/.test(receipt.artifact_sha256 || "") || receipt.blocked_row_count !== 0
+      || receipt.reviewed_mass_oos || receipt.reviewed_owner_approval
+      || !(receiptAge >= 0 && receiptAge <= config.guardrails.source_freshness_hours * 3600000)
+      || !Array.isArray(receipt.execution_offer_ids)
+      || ids.size !== receipt.executed_plan_count || ids.size !== receipt.executable_plan_count
+      || ids.size !== receipt.execution_offer_ids?.length || !Array.isArray(receipt.rows) || ids.size !== receipt.rows.length
+      || [...ids].some(id => !approvedIds.has(id)) || new Set(receipt.rows.map(row => String(row?.offer_id))).size !== ids.size
+      || receipt.rows.some(row => !ids.has(String(row?.offer_id)) || !row.approval_id || !row.consumed_at)) {
+    fail("The ordinary execution receipt cannot bind the fresh verification", "IDEMPOTENCY_RECEIPT_INVALID");
+  }
+  return { ids, artifactSha256: receipt.artifact_sha256 };
+}
+
+function independentPriceCapacity(classification, policy) {
+  const unchanged = classification.rows.filter(row => row.action === "VERIFY_NO_CHANGE").length;
+  const changeRatio = policy.maximum_changed_record_ratio;
+  const priceRatio = policy.mass_price_change_block_ratio;
+  return Math.max(0, Math.min(
+    Math.floor(unchanged * changeRatio / (1 - changeRatio)),
+    Math.ceil(unchanged * priceRatio / (1 - priceRatio)) - 1,
+  ));
+}
+
 function isolateAggregateChanges(classification, policy, guardScope, confirmedPriceIds = []) {
-  if (!["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"].includes(classification.reason)) return classification;
-  const confirmed = new Set(confirmedPriceIds);
+  if (!AGGREGATE_GUARDS.has(classification.reason)) return classification;
+  const confirmed = new Set(confirmedPriceIds.slice(0, independentPriceCapacity(classification, policy)));
   const isIndependentPrice = (row) => row.action === "UPDATE_PRICE" && confirmed.has(String(row.offer_id));
   if (confirmed.size) {
     const proposed = classification.rows.filter(row => row.action === "VERIFY_NO_CHANGE" || isIndependentPrice(row));
@@ -983,18 +1027,22 @@ function targetFor(record) {
   };
 }
 
-async function confirmIndependentPrices(classification, records, sourceRows, liveByProduct, readLive, readStoreProduct) {
-  if (classification.reason !== "MASS_OOS" || !readStoreProduct) return [];
+async function confirmIndependentPrices(classification, records, sourceRows, liveByProduct, readLive, readStoreProduct, capturedAt) {
+  if (!AGGREGATE_GUARDS.has(classification.reason) || !readStoreProduct) return [];
   const policy = confirmedPricePolicyFor({ id: config.automation.retailer_id, slug: config.retailer.slug }, "production", "atomic-offer");
   const eligible = new Set(ordinaryPriceOnlyOfferIds(classification, policy, records));
   const candidates = classification.rows.filter(row => row.action === "UPDATE_PRICE" && row.target.in_stock === true
     && eligible.has(String(row.offer_id)));
-  const byProduct = Map.groupBy(candidates, row => String(row.external_product_id));
-  if (!byProduct.size || byProduct.size > MAXIMUM_PRICE_CONFIRMATION_PRODUCTS) return [];
+  const groups = [...Map.groupBy(candidates, row => String(row.external_product_id))];
+  // Advance the bounded capture window even when earlier products stay unverified.
+  const day = Math.floor(Date.parse(capturedAt) / 86400_000);
+  const offset = groups.length > MAXIMUM_PRICE_CONFIRMATION_PRODUCTS
+    ? day * MAXIMUM_PRICE_CONFIRMATION_PRODUCTS % groups.length : 0;
+  const selected = [...groups.slice(offset), ...groups.slice(0, offset)].slice(0, MAXIMUM_PRICE_CONFIRMATION_PRODUCTS);
   const recordsByOffer = new Map(records.map(record => [String(record.offer.id), record]));
   const sourcesByVariant = new Map(sourceRows.map(row => [String(row.external_variant_id), row]));
   const proofs = [];
-  for (const [productId, rows] of byProduct) {
+  for (const [productId, rows] of selected) {
     const first = liveByProduct.get(productId);
     const firstAt = Date.parse(first?.captured_at);
     if (!(firstAt <= Date.now() && Date.now() - firstAt < PRICE_CONFIRMATION_TTL_MS)) continue;
@@ -1377,6 +1425,7 @@ function buildArtifactRows(records, sourceRows, classification, snapshotFingerpr
 
 async function run(options, dependencies = {}) {
   const approved = loadApprovedManifest();
+  const verifiedExecution = options.verifyExecution ? loadIdempotencyScope(options.verifyExecution, approved) : null;
   const reviewed = loadReviewedMassOosManifest(options.reviewedMassOosSelector, approved.manifest);
   const reviewedOwner = options.reviewedBatchFingerprint
     ? loadReviewedBatch(options.reviewedBatchFingerprint, dependencies.reviewedBatchOptions || {})
@@ -1557,8 +1606,9 @@ async function run(options, dependencies = {}) {
   const ownerAuthorization = authorizeReviewedOwnerBatch(
     massOosAuthorization.classification, state.records, sourceRows, approved, reviewedOwner, capturedAt
   );
-  const priceProofs = options.isolateUnsafe && !reviewed && !reviewedOwner
-    ? await confirmIndependentPrices(ownerAuthorization.classification, state.records, sourceRows, liveByProduct, readLive, readStoreProduct)
+  const priceProofs = options.isolateUnsafe && !reviewed && !reviewedOwner && !verifiedExecution
+    && AGGREGATE_GUARDS.has(ownerAuthorization.classification.reason) && independentPriceCapacity(ownerAuthorization.classification, policy) > 0
+    ? await confirmIndependentPrices(ownerAuthorization.classification, state.records, sourceRows, liveByProduct, readLive, readStoreProduct, capturedAt)
     : [];
   let classification = options.isolateUnsafe && !reviewedOwner
     ? isolateAggregateChanges(ownerAuthorization.classification, policy, guardScope, priceProofs.map(proof => proof.offer_id))
@@ -1570,6 +1620,23 @@ async function run(options, dependencies = {}) {
     guardScope,
     options.isolateUnsafe && !reviewedOwner
   );
+  const verifiedIds = new Set((classification.rows || []).filter(row => row.action === "VERIFY_NO_CHANGE").map(row => String(row.offer_id)));
+  const failedVerification = verifiedExecution && [...verifiedExecution.ids].some(id => !verifiedIds.has(id));
+  if (verifiedExecution && !failedVerification) {
+    const unrelatedChanges = (classification.rows || []).filter(row => row.action !== "VERIFY_NO_CHANGE");
+    if (unrelatedChanges.length) {
+      const rows = classification.rows.filter(row => verifiedIds.has(String(row.offer_id)));
+      classification = {
+        ...classification, state: "DRY_RUN_READY_WITH_REVIEW", rows,
+        full_scope_guard_evidence: classification.full_scope_guard_evidence || classification.guard_evidence,
+        guard_evidence: buildGuardEvidence(rows, policy, guardScope),
+        quarantined_rows: [...(classification.quarantined_rows || []), ...unrelatedChanges.map(row => ({
+          ...row, reason: "OUTSIDE_VERIFIED_EXECUTION", original_action: row.action,
+          action: "BLOCK_SOURCE_ANOMALY", changed_fields: { ...row.changed_fields, blocked: true },
+        }))],
+      };
+    }
+  }
   const executableOfferIds = new Set((classification.rows || []).map(row => String(row.offer_id)));
   const confirmedPrices = priceProofs.filter(proof => executableOfferIds.has(proof.offer_id));
   if (confirmedPrices.length) snapshot.confirmed_price_evidence = confirmedPrices;
@@ -1641,6 +1708,8 @@ async function run(options, dependencies = {}) {
     guard_evidence: classification.guard_evidence || null,
     full_scope_guard_evidence: classification.full_scope_guard_evidence || classification.guard_evidence || null,
     ...(confirmedPrices.length ? { confirmed_price_evidence: confirmedPrices } : {}),
+    ...(verifiedExecution ? { verified_execution: { artifact_sha256: verifiedExecution.artifactSha256,
+      verified_offer_count: [...verifiedExecution.ids].filter(id => verifiedIds.has(id)).length } } : {}),
     reviewed_mass_oos: massOosAuthorization.review,
     reviewed_owner_approval: ownerAuthorization.review,
     review_rows: reviewRows,
@@ -1660,7 +1729,7 @@ async function run(options, dependencies = {}) {
   ) {
     fail(`Classifier blocked: ${classification.reason || classification.state}`, classification.reason || "CLASSIFIER_BLOCKED");
   }
-  if (options.requireNoChange && classification.rows.some((row) => row.action !== "VERIFY_NO_CHANGE")) {
+  if (options.requireNoChange && (failedVerification || classification.rows.some((row) => row.action !== "VERIFY_NO_CHANGE"))) {
     report.result = "BLOCK";
     report.block_reason = "IDEMPOTENCY_FAILED";
     fs.writeFileSync(options.report, `${JSON.stringify(report, null, 2)}\n`);
@@ -1704,7 +1773,7 @@ function main(options = parseArgs(process.argv.slice(2)), dependencies) {
     .catch((error) => {
       console.error(`${error.code || "ERROR"}: ${error.message}`);
       // Deterministic source or owner-policy blocks cannot improve by rereading.
-      process.exitCode = isPermanentSourceError(error) || ["CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED"].includes(error.code) ? 2 : 1;
+      process.exitCode = isPermanentSourceError(error) || ["CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"].includes(error.code) ? 2 : 1;
     });
 }
 
