@@ -96,6 +96,14 @@ test("availability calibration reports concentrated OOS even when restocks offse
   assert.equal(result.availability_calibration.net_increase, 0);
   assert(result.availability_calibration.reasons.includes("PRODUCT_FAMILY_OOS"));
   assert.equal(result.availability_calibration.concentrated_families[0].external_product_id, family);
+  assert.equal(result.guard_evidence.guards.find(guard => guard.guard === "MASS_OOS").result, "PASS");
+  scenario.policy.proportional_stock_availability = "confirmed-catalogue-stock-v1";
+  assert.notEqual(classifyExistingOffers(scenario).reason, "MASS_OOS");
+  const optedIn = classifyExistingOffers({ ...scenario, enforceProportionalStock: true });
+  assert.equal(optedIn.reason, "MASS_OOS");
+  const qualified = isolateAggregateRiskRows(optedIn, { confirmedProportionalStock: true });
+  assert(qualified.quarantined_rows.length >= familyRows.length);
+  assert(qualified.rows.some(row => row.action === "UPDATE_STOCK" && row.source.in_stock === true));
 });
 
 test("availability calibration withholds a conclusion when a mapped source variant is missing", () => {

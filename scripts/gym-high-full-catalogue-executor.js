@@ -4,10 +4,13 @@ const { Client } = require("pg");
 const { postgresClientConfig } = require("./lib/secure-postgres");
 const { loadDryRunArtifact } = require("./import-products");
 const { assertApproval, inspectVariants } = require("./gym-high-reviewed-catalogue-bootstrap");
-const { shippingCostForPrice } = require("./gym-high-shipping-policy");
+const { shippingCostForPrice, shippingCostTextForPrice } = require("./gym-high-shipping-policy");
 const { deltasForExistingOfferPlan, sumDeltas } = require("./lib/retailer-offer-sync/action-contract");
 const { fingerprint } = require("./lib/retailer-offer-sync/artifacts");
-const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
+const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, qualifySeasonalPricePair } = require("./lib/retailer-offer-sync/classifier");
+const { readSeasonalPriceEvidence } = require("./lib/retailer-offer-sync/seasonal-price-evidence");
+const { withPostgresRoleSession } = require("./lib/retailer-offer-sync/production-role-session");
+const { VALIDATOR_LOGIN, VALIDATOR_ROLE } = require("./retailer-offer-refresh-postflight");
 const { assertSource } = require("./gym-high-full-catalogue-feed-builder");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -21,7 +24,7 @@ function fail(message) { throw new Error(message); }
 function parseArgs(argv) {
   const out = {};
   for (const argument of argv) {
-    const match = argument.match(/^--(mode|report|artifact|output)=(.*)$/);
+    const match = argument.match(/^--(mode|report|artifact|output|source)=(.*)$/);
     if (!match || out[match[1]] !== undefined) fail(`Invalid argument ${argument}`);
     out[match[1]] = match[2];
   }
@@ -30,6 +33,7 @@ function parseArgs(argv) {
     if (!out[key]) fail(`Required --${key}=<path>`);
     out[key] = path.resolve(out[key]);
   }
+  if (out.source) out.source = path.resolve(out.source);
   const relative = path.relative(path.join(ROOT, "tmp"), out.output);
   if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) fail("Output must be inside repository tmp");
   return out;
@@ -155,40 +159,133 @@ function validateInputs(options, dependencies = {}) {
   return { loaded, plans: plans.sort((a, b) => Number(a.row_number) - Number(b.row_number)) };
 }
 
-function ordinaryPriceCandidates(plans) {
-  const policy = confirmedPricePolicyFor({ id: 1, slug: "gym-high" }, "production", "atomic-offer");
-  const rows = plans.map(({ resolved_plan: plan }) => {
+function existingPriceRows(plans) {
+  return plans.map(({ resolved_plan: plan, plan_fingerprint }) => {
     const before = plan.expected_state.offer, after = plan.offer.values, mapping = plan.expected_state.retailer_product;
     const externalIdentity = { external_product_id: mapping.external_product_id, external_variant_id: mapping.external_variant_id };
-    return { offer_id: String(plan.offer.id), action: plan.offer.action === "update" && plan.retailer_product.action === "noop"
+    return { offer_id: String(plan.offer.id), mapping_id: mapping.id, plan_fingerprint, action: plan.offer.action === "update" && plan.retailer_product.action === "noop"
       && plan.price_history.action === "create" && before.in_stock === true && before.url === after.url ? "UPDATE_PRICE" : "VERIFY_NO_CHANGE",
       target: { ...before, ...externalIdentity }, source: { ...after, ...externalIdentity } };
   });
+}
+
+function ordinaryPriceCandidates(plans) {
+  const policy = confirmedPricePolicyFor({ id: 1, slug: "gym-high" }, "production", "atomic-offer");
+  const rows = existingPriceRows(plans);
   const eligible = new Set(ordinaryPriceOnlyOfferIds({ rows }, policy));
   return rows.filter(row => eligible.has(row.offer_id));
 }
 
-function confirmScheduledPrices(plans, report, source, now) {
+function assertPriceCapture(source, now) {
   const approval = assertApproval(JSON.parse(fs.readFileSync(APPROVAL, "utf8")));
+  return assertSource(approval, source, now);
+}
+
+function seasonalQuotes(source, observed, rows) {
+  const records = source.seasonal_price_quotes || [];
+  const native = new Map(records.map(row =>
+    [String(row.external_product_id) + ":" + row.external_variant_id, row]));
+  if (native.size !== records.length) fail("GYM HIGH seasonal price evidence contains a duplicate variant");
+  const quotes = new Map();
+  for (const row of rows) {
+    const { external_product_id, external_variant_id, url, price } = row.source;
+    const key = String(external_product_id) + ":" + external_variant_id;
+    const live = observed.get(key);
+    const nativeQuote = native.get(key);
+    if (!nativeQuote || live?.in_stock !== true || live.canonical_url !== url ||
+        Number(live.price_gbp) !== Number(price) || Number(nativeQuote.price) !== Number(price)) continue;
+    const shipping = shippingCostTextForPrice(nativeQuote.price);
+    if (Number(shipping) !== Number(row.target.shipping_cost) || Number(shipping) !== Number(row.source.shipping_cost)) continue;
+    quotes.set(row.offer_id, {
+      external_product_id: String(external_product_id), external_variant_id: String(external_variant_id),
+      identity_sha256: fingerprint({ catalogue: source.source_identity_fingerprint, key, mapping_id: row.mapping_id }),
+      currency: "GBP", price: nativeQuote.price, regular_price: nativeQuote.regular_price,
+      sale_price: Number(nativeQuote.price) < Number(nativeQuote.regular_price) ? nativeQuote.price : null,
+      shipping_cost: shipping,
+    });
+  }
+  return quotes;
+}
+
+function seasonalCandidates(plans, report, source, now) {
+  if (!source || !Array.isArray(source.seasonal_price_quotes)) return [];
+  const rows = existingPriceRows(plans).filter(row => row.action === "UPDATE_PRICE" && row.source.in_stock === true &&
+    /^[1-9]\d*$/.test(String(row.mapping_id)) && Math.abs(Number(row.source.price) - Number(row.target.price)) < 20);
+  if (!rows.length) return [];
+  if (source.captured_at !== report.source_captured_at ||
+      source.source_identity_fingerprint !== report.source_identity_fingerprint) fail("GYM HIGH seasonal source does not match preflight");
+  const observed = assertPriceCapture(source, now);
+  const quotes = seasonalQuotes(source, observed, rows);
+  const policy = confirmedPricePolicyFor({ id: 1, slug: "gym-high" }, "production", "atomic-offer");
+  const ordinary = new Set(ordinaryPriceOnlyOfferIds({ rows }, policy));
+  return rows.flatMap(row => {
+    const quote = quotes.get(row.offer_id);
+    if (!quote || ordinary.has(row.offer_id)) return [];
+    const target = { ...row.target, offer_id: row.offer_id, retailer_product_id: String(row.mapping_id),
+      source_identity_sha256: quote.identity_sha256 };
+    return qualifySeasonalPricePair(target, quote, quote) ? [{ row, target, quote }] : [];
+  });
+}
+
+function independentPriceCapture(report, source, now) {
   const before = Date.parse(report.source_captured_at), after = Date.parse(source.captured_at);
   const expires = before + PRICE_CONFIRMATION_TTL_MS;
   if (!(before < after && after <= now.getTime() && now.getTime() < expires)
       || source.source_identity_fingerprint !== report.source_identity_fingerprint) fail("GYM HIGH independent price source is stale or drifted");
-  const observed = assertSource(approval, source, now);
+  return { observed: assertPriceCapture(source, now), expiresAt: new Date(expires).toISOString() };
+}
+
+function confirmScheduledPrices(plans, observed, expiresAt) {
   const candidates = ordinaryPriceCandidates(plans);
   const result = new Map();
   for (const row of candidates) {
     const quote = observed.get(`${row.source.external_product_id}:${row.source.external_variant_id}`);
     if (!quote || quote.in_stock !== true || Number(quote.price_gbp) !== Number(row.source.price)
         || quote.canonical_url !== row.source.url) fail(`GYM HIGH independent price changed for offer ${row.offer_id}`);
-    result.set(row.offer_id, new Date(expires).toISOString());
+    result.set(row.offer_id, expiresAt);
   }
   return result;
 }
 
-function validateScheduledPlans(validated, report, freshSource = null, now = new Date()) {
+async function confirmSeasonalPrices(candidates, first, second, observed, readHistory, now) {
+  if (!candidates.length) return [];
+  const quotes = seasonalQuotes(second, observed, candidates.map(({ row }) => row));
+  const witnesses = candidates.map(({ target, quote }) => qualifySeasonalPricePair(target, quote, quotes.get(target.offer_id))).filter(Boolean);
+  if (!witnesses.length) return [];
+  const proofs = await readHistory(candidates.map(({ target }) => target), witnesses, {
+    first_at: first.captured_at, second_at: second.captured_at,
+    first_source_fingerprint: fingerprint(first), second_source_fingerprint: fingerprint(second),
+  }, now);
+  const byOffer = new Map(witnesses.map(witness => [witness.offer_id, witness]));
+  const plans = new Map(candidates.map(({ row }) => [row.offer_id, row.plan_fingerprint]));
+  return proofs.map(proof => {
+    const witness = byOffer.get(proof.offer_id);
+    if (!witness || proof.quote_sha256 !== witness.quote_sha256) fail("GYM HIGH seasonal history proof scope is invalid");
+    return { ...proof, plan_fingerprint: plans.get(proof.offer_id) };
+  });
+}
+
+function readGymHighSeasonalHistory(targets, witnesses, captures, now) {
+  return withPostgresRoleSession({
+    connectionString: credential("validator"), applicationName: "gym-high-seasonal-price-validator",
+    role: VALIDATOR_ROLE, expectedSessionUser: VALIDATOR_LOGIN, defaultReadOnly: true, readOnly: true,
+  }, client => readSeasonalPriceEvidence(client, 1, targets, witnesses, captures, now)).then(({ result }) => result);
+}
+
+function validateScheduledPlans(validated, report, freshSource = null, now = new Date(), seasonal = {}) {
   if (report.existing_mapping_count !== 66 || report.mapping_create_count !== 0 || report.existing_offer_count !== 66 || report.offer_create_count !== 0) fail("Scheduled refresh cannot create catalogue state");
-  const confirmed = freshSource ? confirmScheduledPrices(validated.plans, report, freshSource, now) : new Map();
+  const independent = freshSource ? independentPriceCapture(report, freshSource, now) : null;
+  const confirmed = independent ? confirmScheduledPrices(validated.plans, independent.observed, independent.expiresAt) : new Map();
+  const seasonalProofs = new Map((seasonal.proofs || []).map(proof => [proof.offer_id, proof.expires_at]));
+  const seasonalOffers = new Map((seasonal.candidates || []).map(({ row }) => [row.offer_id, row.plan_fingerprint]));
+  if (seasonalProofs.size !== (seasonal.proofs || []).length) fail("GYM HIGH seasonal price proof duplicates an offer");
+  for (const proof of seasonal.proofs || []) {
+    if (!independent || !seasonalOffers.has(proof.offer_id) ||
+        proof.plan_fingerprint !== seasonalOffers.get(proof.offer_id) ||
+        proof.expires_at !== independent.expiresAt) fail("GYM HIGH seasonal price scope is invalid");
+    confirmed.set(proof.offer_id, proof.expires_at);
+  }
+  let needsSeasonalConfirmation = false;
   let changed = 0;
   let priceChanged = 0;
   let newOutOfStock = 0;
@@ -207,13 +304,17 @@ function validateScheduledPlans(validated, report, freshSource = null, now = new
     const priceChange = Number(before.price) !== Number(after.price);
     const stockChange = before.in_stock !== after.in_stock;
     const urlChange = before.url !== after.url;
-    const independentlyConfirmed = confirmed.has(String(plan.offer.id));
+    const offerId = String(plan.offer.id);
+    const independentlyConfirmed = confirmed.has(offerId);
     if ((priceChange || stockChange || urlChange) && !independentlyConfirmed) changed += 1;
     if (priceChange) {
       if (!independentlyConfirmed) priceChanged += 1;
       const absolute = Math.abs(Number(after.price) - Number(before.price));
       const ratio = absolute / Math.max(0.01, Number(before.price));
-      if (ratio >= 0.6 || absolute >= 20) fail(`Scheduled refresh hard price anomaly for row ${entry.row_number}`);
+      if (absolute >= 20 || (ratio >= 0.6 && !seasonalProofs.has(offerId))) {
+        if (absolute >= 20 || freshSource || !seasonalOffers.has(offerId)) fail(`Scheduled refresh hard price anomaly for row ${entry.row_number}`);
+        needsSeasonalConfirmation = true;
+      }
     }
     if (before.in_stock === true && after.in_stock === false) newOutOfStock += 1;
     if (before.in_stock === false) previousOutOfStock += 1;
@@ -221,9 +322,11 @@ function validateScheduledPlans(validated, report, freshSource = null, now = new
   }
   const total = validated.plans.length;
   if (newOutOfStock >= 4 || currentOutOfStock / total > 0.35 || (currentOutOfStock - previousOutOfStock) / total > 0.05) fail("Scheduled refresh violates batch anomaly guardrails");
-  if (changed / total > 0.2 || priceChanged / total >= 0.1) {
+  if (needsSeasonalConfirmation || changed / total > 0.2 || priceChanged / total >= 0.1) {
     const error = new Error("Scheduled refresh violates batch anomaly guardrails");
-    if (!freshSource && priceChanged > 0 && ordinaryPriceCandidates(validated.plans).length) error.code = "GYM_HIGH_PRICE_CONFIRMATION_REQUIRED";
+    if (!freshSource && priceChanged > 0 && (seasonalOffers.size || ordinaryPriceCandidates(validated.plans).length)) {
+      error.code = "GYM_HIGH_PRICE_CONFIRMATION_REQUIRED";
+    }
     throw error;
   }
   return confirmed;
@@ -279,12 +382,16 @@ async function run(options) {
   const validated = validateInputs(options);
   const builderReport = JSON.parse(fs.readFileSync(options.report, "utf8"));
   let priceConfirmations = new Map();
+  let seasonalProofs = [];
   let priceCapture = null;
   if (event === "workflow_dispatch" && options.mode === "apply" && process.env.GYM_HIGH_OWNER_CONFIRMATION !== expectedOwnerConfirmation(builderReport)) fail("Manual GYM HIGH apply requires the exact owner confirmation");
   if (event === "schedule") {
     if (options.mode !== "apply") fail("Scheduled GYM HIGH refresh must use guarded apply mode");
+    const first = process.env.GITHUB_RUN_ATTEMPT === "1" && options.source
+      ? JSON.parse(fs.readFileSync(options.source, "utf8")) : null;
+    const candidates = seasonalCandidates(validated.plans, builderReport, first, new Date());
     try {
-      validateScheduledPlans(validated, builderReport);
+      validateScheduledPlans(validated, builderReport, null, new Date(), { candidates });
     } catch (error) {
       const age = Date.now() - Date.parse(builderReport.source_captured_at);
       if (error.code !== "GYM_HIGH_PRICE_CONFIRMATION_REQUIRED" || process.env.GITHUB_RUN_ATTEMPT !== "1"
@@ -292,7 +399,12 @@ async function run(options) {
       const { buildCatalogueAudit } = require("./gym-high-catalogue-audit");
       const { loadScope } = require("./gym-high-source-monitor");
       const source = await buildCatalogueAudit(loadScope());
-      priceConfirmations = validateScheduledPlans(validated, builderReport, source);
+      const now = new Date();
+      if (candidates.length) {
+        const { observed } = independentPriceCapture(builderReport, source, now);
+        seasonalProofs = await confirmSeasonalPrices(candidates, first, source, observed, readGymHighSeasonalHistory, now);
+      }
+      priceConfirmations = validateScheduledPlans(validated, builderReport, source, new Date(), { candidates, proofs: seasonalProofs });
       priceCapture = { captured_at: source.captured_at, sha256: fingerprint(source) };
     }
   }
@@ -321,6 +433,7 @@ async function run(options) {
         independently_confirmed_price_offer_ids: [...priceConfirmations.keys()],
         second_price_capture: priceCapture,
       } : {}),
+      ...(seasonalProofs.length ? { seasonal_price_evidence: seasonalProofs } : {}),
     } : {}),
   };
   fs.mkdirSync(path.dirname(options.output), { recursive: true });
@@ -330,4 +443,5 @@ async function run(options) {
 
 if (require.main === module) run(parseArgs(process.argv.slice(2))).then((report) => console.log(JSON.stringify({ result: report.result, mode: report.mode, validated: report.validated_plan_count, executed: report.executed_plan_count }, null, 2))).catch((error) => { console.error(error.message); process.exitCode = 1; });
 
-module.exports = { parseArgs, validateInputs, validateScheduledPlans, expectedOwnerConfirmation, executeEntry };
+module.exports = { parseArgs, validateInputs, validateScheduledPlans, expectedOwnerConfirmation, executeEntry,
+  seasonalCandidates, confirmSeasonalPrices };

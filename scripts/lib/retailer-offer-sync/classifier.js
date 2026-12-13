@@ -174,8 +174,7 @@ function guardResult(guard, changed, total, threshold, comparison) {
   return { guard, total, changed, ratio, threshold, comparison, result: blocked ? "BLOCK" : "PASS" };
 }
 
-// Compare a proportionate rule in diagnostics. The current guard and batch
-// limits continue to determine execution.
+// Exact source coverage is required for proportional stock qualification.
 function availabilityCalibration(rows, policy) {
   const families = new Map();
   let previouslyAvailable = 0;
@@ -339,7 +338,7 @@ function aggregateBlock(reason, detail, rows, guardEvidence, availability) {
   };
 }
 
-function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapturedAt, now = new Date(), sourceProductCount, previousSourceProductCount, guardScope, reviewedPriceAnomalyOfferIds = [], quarantineUnsafeRows = false }) {
+function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapturedAt, now = new Date(), sourceProductCount, previousSourceProductCount, guardScope, reviewedPriceAnomalyOfferIds = [], quarantineUnsafeRows = false, enforceProportionalStock = false }) {
   const captured = new Date(sourceCapturedAt);
   const age = now.getTime() - captured.getTime();
   if (!Number.isFinite(captured.getTime()) || age > policy.source_freshness_hours * 3600000 || age < -policy.future_clock_skew_minutes * 60000) return block("SOURCE_FRESHNESS");
@@ -499,7 +498,9 @@ function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapture
   const massOos = guardEvidence.guards.find((guard) => guard.guard === "MASS_OOS");
   const massChange = guardEvidence.guards.find((guard) => guard.guard === "MASS_CHANGE");
   const massPrice = guardEvidence.guards.find((guard) => guard.guard === "MASS_PRICE");
-  if (massOos.result === "BLOCK") return { ...aggregateBlock("MASS_OOS", { new_oos: guardEvidence.new_oos, total_oos: guardEvidence.current_oos, previous_oos: guardEvidence.previous_oos, oos_increase: guardEvidence.oos_increase }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
+  const proportionalStockReview = enforceProportionalStock && policy.proportional_stock_availability === "confirmed-catalogue-stock-v1"
+    && availability.result === "REVIEW";
+  if (massOos.result === "BLOCK" || proportionalStockReview) return { ...aggregateBlock("MASS_OOS", { new_oos: guardEvidence.new_oos, total_oos: guardEvidence.current_oos, previous_oos: guardEvidence.previous_oos, oos_increase: guardEvidence.oos_increase }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
   if (massChange.result === "BLOCK") return { ...aggregateBlock("MASS_CHANGE", { changed: guardEvidence.changed }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
   if (massPrice.result === "BLOCK") return { ...aggregateBlock("MASS_PRICE", { price_changed: massPrice.changed }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
   const result = { state: quarantinedRows.length ? "DRY_RUN_READY_WITH_REVIEW" : "DRY_RUN_READY", rows, quarantined_rows: quarantinedRows, expected_deltas: sumDeltas(rows), guard_evidence: guardEvidence, availability_calibration: availability };

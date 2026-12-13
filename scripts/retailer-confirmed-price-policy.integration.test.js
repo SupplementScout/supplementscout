@@ -219,6 +219,111 @@ test("PostgreSQL validates exact confirmed price-only scope and rejects every wi
 });
 
 
+test("PostgreSQL anchors both seasonal price directions to the exact offer and durable series", { timeout: 120000 }, async t => {
+  if (run(["version", "--format", "{{.Server.Version}}"]).status !== 0) return t.skip("Docker is required for this isolated integration test");
+  const container = `ss-seasonal-price-${crypto.randomBytes(5).toString("hex")}`;
+  t.after(() => run(["rm", "--force", container]));
+  const start = run(["run", "--detach", "--rm", "--pull=never", "--network", "none", "--name", container,
+    "-e", "POSTGRES_HOST_AUTH_METHOD=trust", process.env.PRICE_POLICY_TEST_POSTGRES_IMAGE || "postgres:17-alpine"]);
+  assert.equal(start.status, 0, start.stderr);
+  const sql = statement => run(["exec", "-i", container, "psql", "-XqAt", "-v", "ON_ERROR_STOP=1", "-U", "postgres", "-f", "-"], statement);
+  const exec = statement => {
+    const result = sql(statement);
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  waitForStablePostgres(() => sql("select 1"));
+  exec(`
+    create role retailer_catalogue_production_validator nologin noinherit;
+    create table public.retailer_products(id bigint primary key, retailer_id int, product_id bigint,
+      product_variant_id bigint, external_product_id text, external_variant_id text);
+    create table public.offers(id bigint primary key, retailer_id int, retailer_product_id bigint, product_id bigint,
+      product_variant_id bigint, in_stock boolean, last_checked_at timestamptz, price numeric, shipping_cost numeric, total_price numeric);
+    create table public.price_history(id bigint primary key, offer_id bigint, identity_series_id bigint, checked_at timestamptz,
+      price numeric, shipping_cost numeric, total_price numeric, evidence_status text, currency text, in_stock boolean,
+      anomaly_flags text[], source_importer text, source_run_id text, observation_kind text);
+    grant select on public.offers, public.retailer_products, public.price_history to retailer_catalogue_production_validator;
+    insert into public.retailer_products values (2, 7, 3, 4, 'p', 'v');
+    insert into public.offers values (1, 7, 2, 3, 4, true, '2026-12-12T10:00:00Z', 15, 3, 18);
+    insert into public.price_history values
+      (11, 1, 100, '2026-11-12T10:00:00Z', 30, 3, 33, 'proven', 'GBP', true, '{}', 'hb', 'regular-capture', 'daily_confirmation'),
+      (12, 1, 100, '2026-12-12T10:00:00Z', 15, 3, 18, 'proven', 'GBP', true, '{}', 'hb', 'sale-capture', 'delivered_price_changed');
+  `);
+  const { qualifySeasonalPricePair } = require("./lib/retailer-offer-sync/classifier");
+  const { readSeasonalPriceEvidence } = require("./lib/retailer-offer-sync/seasonal-price-evidence");
+  const identity = "a".repeat(64);
+  const target = { offer_id: "1", retailer_product_id: "2", external_product_id: "p", external_variant_id: "v",
+    source_identity_sha256: identity, price: "15.00", shipping_cost: "3.00", in_stock: true, last_checked_at: "2026-12-12T10:00:00Z" };
+  const regular = { external_product_id: "p", external_variant_id: "v", identity_sha256: identity, currency: "GBP",
+    price: "30.00", regular_price: "30.00", sale_price: null, shipping_cost: "3.00" };
+  const captures = { first_at: "2026-12-13T10:00:00Z", second_at: "2026-12-13T10:01:00Z",
+    first_source_fingerprint: "b".repeat(64), second_source_fingerprint: "b".repeat(64) };
+  const client = { async query(statement, [requested, retailerId, firstAt]) {
+    const result = exec(`set role retailer_catalogue_production_validator; begin read only;
+      prepare eligible(jsonb, integer, timestamptz) as
+        select coalesce(jsonb_agg(to_jsonb(e)), '[]') from (${statement}) e;
+      execute eligible(${quote(JSON.parse(requested))}, ${retailerId}, '${firstAt}'); rollback;`);
+    return { rows: JSON.parse(result) };
+  } };
+  const read = (candidate = target, firstQuote = regular, evidence = captures, retailerId = 7,
+    clock = "2026-12-13T10:02:00Z") =>
+    readSeasonalPriceEvidence(client, retailerId, [candidate], [qualifySeasonalPricePair(candidate, firstQuote, firstQuote)], evidence, clock);
+  const [returnEvidence] = await read();
+  assert.equal(returnEvidence.kind, "return-to-regular");
+  assert.equal(returnEvidence.current_history_id, "12");
+  assert.equal(returnEvidence.regular_history_id, "11");
+  assert.equal(returnEvidence.identity_series_id, "100");
+  assert.equal(returnEvidence.expires_at, "2026-12-13T10:15:00.000Z");
+  const { evidence_sha256, ...observation } = returnEvidence;
+  assert.equal(evidence_sha256, require("./lib/retailer-offer-sync/artifacts").fingerprint(observation));
+  assert.deepEqual(await read(target, regular, { ...captures, second_at: captures.first_at }), []);
+  assert.deepEqual(await read(target, regular, { ...captures, second_at: "2026-12-13T10:02:00.001Z" }), []);
+  assert.deepEqual(await read(target, regular, { ...captures, second_source_fingerprint: "missing" }), []);
+  assert.deepEqual(await read(target, regular, captures, 7, "2026-12-13T10:15:00Z"), []);
+  assert.deepEqual(await read(target, regular, captures, 18), []);
+  assert.deepEqual(await read({ ...target, retailer_product_id: "20" }), []);
+  assert.deepEqual(await read({ ...target, last_checked_at: "2026-12-12T10:00:00.001Z" }), []);
+  const previousRegular = exec("select to_jsonb(h) from public.price_history h where id = 11");
+  for (const change of ["identity_series_id = 200", "evidence_status = 'quarantined'", "currency = 'USD'",
+    "shipping_cost = 0, total_price = 30", "source_run_id = 'sale-capture'", "checked_at = '2026-08-01'", "in_stock = false"]) {
+    exec(`update public.price_history set ${change} where id = 11;`);
+    assert.deepEqual(await read(), [], change);
+    exec(`delete from public.price_history where id = 11;
+      insert into public.price_history select * from jsonb_populate_record(null::public.price_history, ${quote(JSON.parse(previousRegular))});`);
+  }
+  exec("update public.retailer_products set external_variant_id = 'rebound' where id = 2;");
+  assert.deepEqual(await read(), []);
+  exec(`update public.retailer_products set external_variant_id = 'v' where id = 2;
+    insert into public.price_history values
+      (13, 1, 200, '2026-12-12T10:00:00Z', 15, 3, 18, 'proven', 'GBP', true, '{}', 'hb', 'other-series', 'daily_confirmation');`);
+  assert.deepEqual(await read(), []);
+  exec(`delete from public.price_history where id = 13;
+    update public.offers set last_checked_at = '2026-11-12T10:00:00Z', price = 30, total_price = 33 where id = 1;`);
+  const [discountEvidence] = await read({ ...target, price: "30.00", last_checked_at: "2026-11-12T10:00:00Z" },
+    { ...regular, price: "15.00", sale_price: "15.00" });
+  assert.equal(discountEvidence.kind, "discount");
+  assert.equal(discountEvidence.current_history_id, "11");
+  assert.equal(discountEvidence.regular_history_id, "11");
+
+  exec(`update public.offers set last_checked_at = '2026-12-12T10:00:00Z', price = 15, shipping_cost = 0, total_price = 15 where id = 1;
+    update public.price_history set shipping_cost = 0, total_price = price;
+    update public.price_history set evidence_status = 'quarantined', anomaly_flags = '{LARGE_PERCENT_CHANGE}' where id = 12;`);
+  const noDeliveryTarget = { ...target, shipping_cost: "0.00" };
+  const noDeliveryQuote = { ...regular, shipping_cost: "0.00" };
+  const [exactHalfPriceReturn] = await read(noDeliveryTarget, noDeliveryQuote);
+  assert.equal(exactHalfPriceReturn.current_history_status, "quarantined");
+  assert.equal(exactHalfPriceReturn.regular_history_id, "11");
+  assert.equal(exec("select evidence_status from public.price_history where id = 12"), "quarantined");
+  for (const otherFlag of ["RAPID_REVERSAL", "IDENTITY_SERIES_RESET", "LARGE_ABSOLUTE_CHANGE", "RETURNED_FROM_OOS"]) {
+    exec(`update public.price_history set anomaly_flags = '{LARGE_PERCENT_CHANGE,${otherFlag}}' where id = 12;`);
+    assert.deepEqual(await read(noDeliveryTarget, noDeliveryQuote), [], otherFlag);
+  }
+  exec(`update public.price_history set anomaly_flags = '{LARGE_PERCENT_CHANGE}' where id = 12;
+    insert into public.price_history values
+      (13, 1, 100, '2026-12-01T10:00:00Z', 25, 0, 25, 'proven', 'GBP', true, '{}', 'hb', 'intervening', 'daily_confirmation');`);
+  assert.deepEqual(await read(noDeliveryTarget, noDeliveryQuote), []);
+});
+
 test("H&B85 policy preserves trusted scope, exact ledger transition and reversible shared validation", {timeout:180000}, async t=>{
   if(run(["version","--format","{{.Server.Version}}"] ).status!==0)return t.skip("Docker is required for this isolated integration test");
   const container="ss-hb-policy-"+crypto.randomBytes(5).toString("hex");

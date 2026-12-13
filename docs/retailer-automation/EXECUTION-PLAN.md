@@ -1,6 +1,53 @@
 # Retailer Automation Consolidation Execution Plan
 
-**13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
+## 13–14 December autonomous operations checkpoint
+
+1. **Commercial safeguards — release candidate.** Combine the qualified GYM HIGH
+   seasonal path and automated proportional stock guard in one review. Ordinary
+   eBay and GYM HIGH prices are already released in
+   [#654](https://github.com/SupplementScout/supplementscout/pull/654) at
+   `4592984e4d04d55476b62d431b249fdb97567a74`. Confirm production behavior from
+   natural runs after this release. Mixed-batch seasonal execution remains gated
+   by exact validator lineage and a qualified observation producer. The
+   permanent 10 Reps source remains blocked upstream by HTTP 403.
+2. **Reliability — natural evidence pending.** Read the PPLabs 21:17 UTC
+   scheduled execution, the first natural eBay and GYM HIGH pricing runs and any
+   Review Queue fallback. Verify postflight and idempotency from retained
+   artifacts. PPLabs migration 20261213150000 remains pending [#652](https://github.com/SupplementScout/supplementscout/pull/652)
+   with separate owner approval and a clear control queue required before apply.
+3. **Resource cost — bounded read-back.** Measure technical approval and
+   execution growth using existing metadata and retained receipts. Keep
+   approval and replay checks authoritative. Any optimization needs a measured
+   baseline and a regression on the existing protected path.
+4. **Onboarding — qualify an existing adapter offline.** Extend the
+   [retailer onboarding runbook](../retailer-onboarding-runbook.md) with a single
+   reusable intake and activation path. Use existing adapters, exact
+   manifests, validators, Review Queue and monitoring evidence.
+
+**13 December 2026 durable seasonal prices — local execution candidate.**
+The existing 90-day price history qualifier now feeds the guarded GYM HIGH
+atomic path for exact priced variants with native regular-price observations.
+The first natural attempt requires two complete GBP captures and a matching
+durable regular price. Approval expires with the first capture. Stock,
+delivery, URL and mapping must agree. The existing £20 ceiling and stock
+guards apply, and the normal receipt and postflight checks remain in use.
+A half-price promotion can return to the identical observed regular price.
+Only the sole price-percentage flag on an exact half-price anchor may qualify
+via its immediate proven predecessor, and the recorder keeps that flag.
+Live producer eligibility and exact release approval precede activation.
+Live H&B and eBay receipts report `PRODUCER_DISABLED`. Only 114 of 219 H&B
+offers pass the current recorder's structural checks. GYM HIGH has an active
+producer and 50 of 66 structurally eligible offers.
+
+**13 December 2026 proportional stock qualification — local candidate.**
+The automated opt-in evaluates gross stock loss and family concentration even
+when restocks offset net loss. The shared isolation path requires two matching
+captures and complete exact coverage before independently releasing stock
+under the proportional rule. Existing profiles keep their policy values and
+exact Review Queue requests keep their original guards. Offline replay covers
+all 14 approved scope sizes.
+
+**13 December 2026 eBay and GYM HIGH ordinary prices — code released.**
 Both use the existing common price policy and guarded atomic executor. The
 first natural schedule can qualify matching prices within the original
 15-minute capture window, preserving stock, shipping and exact identity.
@@ -46,8 +93,7 @@ The existing PPLabs schedule and catalogue restrictions govern production.
 as `422f5536e884a71d3613ae1fc45924b1eee819aa` with the approved tree, passing
 main CI and Vercel Production deployment `dpl_BbMNGRMHeJ1CokmvUw3qDA9Q5CB9`.
 Production ledger 279 matches the code and excludes the proposed PPLabs migration.
-The release
-reuses the Review Queue worker for delayed schedule delivery and measures routine
+The release reuses the Review Queue worker for delayed schedule delivery and measures routine
 queue capacity with the existing Supabase Metrics API. It binds eBay commercial
 plans to their actual source row, applies proportional stock isolation only to
 confirmed complete PPLabs captures and stages PPLabs ordinary price validation

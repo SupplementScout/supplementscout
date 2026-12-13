@@ -12,6 +12,7 @@ const {readCsvProductFeed}=require("./lib/csv-product-feed-reader");
 const {readPartnerizeProductFeed}=require("./lib/partnerize-product-feed-reader");
 const {classifyExistingOffers,confirmedPricePolicyFor,ordinaryPriceOnlyOfferIds,isolateAggregateRiskRows,partitionExecutableRows,qualifySeasonalPricePair}=require("./lib/retailer-offer-sync/classifier");
 const {sealArtifact}=require("./lib/retailer-offer-sync/artifacts");
+const {readSeasonalPriceEvidence}=require("./lib/retailer-offer-sync/seasonal-price-evidence");
 const {buildVerifiedNoChangePlan}=require("./verified-no-change-offer-refresh");
 const {buildExistingOfferUpdatePlan,canonicalIdentityConflict}=require("./lib/retailer-offer-sync/existing-offer-plan");
 const {migrationBinding}=require("./lib/environment-migrations");
@@ -992,9 +993,11 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
   const ordinaryPricePolicy=!reviewed&&!reviewQueueSelection&&isolateUnsafe?confirmedPricePolicyFor(config,target):null;
   if(diagnostic&&ordinaryPricePolicy)diagnostic.confirmed_price_policy=ordinaryPricePolicy;
   const policy=effectiveOfferPolicy(ordinaryPricePolicy);
+  const enforceProportionalStock=!reviewed&&!reviewQueueSelection&&isolateUnsafe
+    &&policy.proportional_stock_availability==="confirmed-catalogue-stock-v1";
   const classifiedRaw=reviewed?.classify
     ? reviewed.classify({targets,sourceVariants:reconciled.sourceVariants,sourceCapturedAt:capturedAt,sourceFingerprint:snapshot.semantic_source_fingerprint})
-    : classifyExistingOffers({targets,sourceVariants:reconciled.sourceVariants,policy,guardScope:{name:config.guard_scope_name,retailer:config.retailer_name},sourceCapturedAt:capturedAt,now:new Date(capturedAt),sourceProductCount:snapshot.products.length,previousSourceProductCount:config.source_baseline.product_count,quarantineUnsafeRows:isolateUnsafe});
+    : classifyExistingOffers({targets,sourceVariants:reconciled.sourceVariants,policy,guardScope:{name:config.guard_scope_name,retailer:config.retailer_name},sourceCapturedAt:capturedAt,now:new Date(capturedAt),sourceProductCount:snapshot.products.length,previousSourceProductCount:config.source_baseline.product_count,quarantineUnsafeRows:isolateUnsafe,enforceProportionalStock});
   const classified=reviewed?classifiedRaw:authorizeOwnerApprovedSixStockOnly(authorizeOwnerApprovedMissingVariant(classifiedRaw,ownerApprovedMissing?{...ownerApprovedMissing,newUnavailableCount:legacyApprovedNewUnavailableCount}:null),ownerApprovedSix,{isolateUnsafe});
   let massOosAuthorization;
   if(auditedMissing){
@@ -1029,10 +1032,22 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
         diagnostic.seasonal_price_witnesses = targets.filter(row => anomalyIds.has(String(row.offer_id)))
           .map(row => qualifySeasonalPricePair(row, firstQuotes.get(row.external_variant_id), secondQuotes.get(row.external_variant_id)))
           .filter(Boolean);
+        if (target === "production" && diagnostic.seasonal_price_witnesses.length) {
+          const captures = { first_at: capturedAt, second_at: secondSnapshot.captured_at,
+            first_source_fingerprint: snapshot.semantic_source_fingerprint,
+            second_source_fingerprint: secondSnapshot.semantic_source_fingerprint };
+          try {
+            const { result } = await roleCall(target, "validator", true, client =>
+              readSeasonalPriceEvidence(client, config.retailer_id, targets, diagnostic.seasonal_price_witnesses, captures));
+            diagnostic.seasonal_price_history = { result: "PASS", qualified: result };
+          } catch (error) {
+            diagnostic.seasonal_price_history = { result: "FAIL", ...safeRetailerCatalogueError(error) };
+          }
+        }
       }
       const reviewedHardPriceIds=ordinaryPricePolicy?hardPriceOfferIds.filter(id=>ordinaryPriceOfferIds.includes(id)):confirmPriceAnomalies?hardPriceOfferIds:[];
       if(reviewedHardPriceIds.length){
-        classification=classifyExistingOffers({targets,sourceVariants:secondReconciled.sourceVariants,policy,guardScope:{name:config.guard_scope_name,retailer:config.retailer_name},sourceCapturedAt:capturedAt,now:new Date(capturedAt),sourceProductCount:secondSnapshot.products.length,previousSourceProductCount:config.source_baseline.product_count,reviewedPriceAnomalyOfferIds:reviewedHardPriceIds,quarantineUnsafeRows:true});
+        classification=classifyExistingOffers({targets,sourceVariants:secondReconciled.sourceVariants,policy,guardScope:{name:config.guard_scope_name,retailer:config.retailer_name},sourceCapturedAt:capturedAt,now:new Date(capturedAt),sourceProductCount:secondSnapshot.products.length,previousSourceProductCount:config.source_baseline.product_count,reviewedPriceAnomalyOfferIds:reviewedHardPriceIds,quarantineUnsafeRows:true,enforceProportionalStock});
         const confirmedObserved=new Set((classification.rows||[]).filter(row=>row.changed_fields.price&&reviewedHardPriceIds.includes(String(row.offer_id))).map(row=>String(row.offer_id)));
         invariant(confirmedObserved.size===reviewedHardPriceIds.length,`confirmed ${config.retailer_name} price scope changed during reclassification`);
       }
@@ -1048,8 +1063,7 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
       if(aggregateReasons.has(classification.reason))classification=isolateAggregateRiskRows(classification,{
         confirmedPriceOfferIds:ordinaryPricePolicy?confirmedPriceOfferIds:[],
         confirmedPricePolicy:ordinaryPricePolicy,
-        confirmedProportionalStock:policy.proportional_stock_availability==="confirmed-catalogue-stock-v1"
-          && !reviewQueueSelection,
+        confirmedProportionalStock:enforceProportionalStock,
       });
     }
   }

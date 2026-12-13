@@ -2,13 +2,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { parseArgs, validateScheduledPlans, expectedOwnerConfirmation, executeEntry } = require("./gym-high-full-catalogue-executor");
+const { parseArgs, validateScheduledPlans, expectedOwnerConfirmation, executeEntry,
+  seasonalCandidates, confirmSeasonalPrices } = require("./gym-high-full-catalogue-executor");
 const { parseArgs: parseRefreshArgs, sameBusinessOffer } = require("./gym-high-refresh-artifact");
 const { UPGRADES } = require("./gym-high-legacy-identity-feed-builder");
 
 const workflow = fs.readFileSync(path.resolve(__dirname, "../.github/workflows/gym-high-full-catalogue-apply.yml"), "utf8");
 
-test("a GYM HIGH price wave needs an independent matching catalogue capture and keeps its stock guards", () => {
+test("a GYM HIGH price wave needs an independent matching catalogue capture and keeps its stock guards", async () => {
   const approved = require("../config/retailers/gym-high-reviewed-full-catalogue-2026-08-01.json");
   const bindings = approved.families.flatMap(family => family.variants.map(variant => ({
     external_product_id: String(family.external_product_id), external_variant_id: String(variant.external_variant_id),
@@ -47,6 +48,40 @@ test("a GYM HIGH price wave needs an independent matching catalogue capture and 
     entry.resolved_plan.offer.values.in_stock = false;
   }
   assert.throws(() => validateScheduledPlans({ plans: lowStock }, report, source, now), /batch anomaly guardrails/);
+
+  const promotionPlans = structuredClone(plans);
+  const promotion = promotionPlans[0];
+  promotion.plan_fingerprint = "exact-seasonal-plan";
+  promotion.resolved_plan.expected_state.retailer_product.id = "101";
+  promotion.resolved_plan.expected_state.offer.price = "15.00";
+  promotion.resolved_plan.expected_state.offer.last_checked_at = "2026-12-12T12:00:00Z";
+  promotion.resolved_plan.offer.values.price = "30.00";
+  const first = { ...structuredClone(source), captured_at: report.source_captured_at,
+    seasonal_price_quotes: [{ ...bindings[0], price: "30.00", regular_price: "30.00" }] };
+  first.rows[0].price_gbp = "30.00";
+  const second = { ...structuredClone(first), captured_at: source.captured_at };
+  const observed = new Map(second.rows.map(row => [row.external_product_id + ":" + row.external_variant_id, row]));
+  const candidates = seasonalCandidates(promotionPlans, report, first, now);
+  assert.equal(candidates.length, 1);
+  assert.throws(() => validateScheduledPlans({ plans: promotionPlans }, report, null, now, { candidates }),
+    { code: "GYM_HIGH_PRICE_CONFIRMATION_REQUIRED" });
+  assert.throws(() => validateScheduledPlans({ plans: promotionPlans }, report, second, now, { candidates }),
+    /hard price anomaly/);
+  const proofs = await confirmSeasonalPrices(candidates, first, second, observed, (targets, witnesses, captures) => {
+    assert.equal(targets[0].retailer_product_id, "101");
+    assert.equal(witnesses[0].kind, "return-to-regular");
+    assert.equal(witnesses[0].regular_pence, 3000);
+    assert.equal(witnesses[0].discount_pence, 1500);
+    assert.equal(captures.second_at, second.captured_at);
+    return [{ ...witnesses[0], expires_at: "2026-12-13T11:15:00.000Z" }];
+  }, now);
+  assert.equal(proofs[0].plan_fingerprint, promotion.plan_fingerprint);
+  assert.equal(validateScheduledPlans({ plans: promotionPlans }, report, second, now, { candidates, proofs }).size, 8);
+  assert.throws(() => validateScheduledPlans({ plans: promotionPlans }, report, second, now, {
+    candidates, proofs: [{ ...proofs[0], plan_fingerprint: "different-plan" }],
+  }), /seasonal price scope is invalid/);
+  second.seasonal_price_quotes[0].regular_price = "33.00";
+  assert.deepEqual(await confirmSeasonalPrices(candidates, first, second, observed, () => assert.fail("unexpected history lookup"), now), []);
 });
 
 test("an incomplete independently confirmed GYM HIGH price receipt rolls back before commit", async () => {
