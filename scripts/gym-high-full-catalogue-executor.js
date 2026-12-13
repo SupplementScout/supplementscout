@@ -6,11 +6,15 @@ const { loadDryRunArtifact } = require("./import-products");
 const { assertApproval, inspectVariants } = require("./gym-high-reviewed-catalogue-bootstrap");
 const { shippingCostForPrice } = require("./gym-high-shipping-policy");
 const { deltasForExistingOfferPlan, sumDeltas } = require("./lib/retailer-offer-sync/action-contract");
+const { fingerprint } = require("./lib/retailer-offer-sync/artifacts");
+const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
+const { assertSource } = require("./gym-high-full-catalogue-feed-builder");
 
 const ROOT = path.resolve(__dirname, "..");
 const PROJECT_REF = "aftboxmrdgyhizicfsfu";
 const APPROVAL_FINGERPRINT = "b5886eda9300b9cfb5319f868ad5b87e7e6b01b0b77d3d7c4ac270681c101919";
 const APPROVAL = path.join(ROOT, "config", "retailers", "gym-high-reviewed-full-catalogue-2026-08-01.json");
+const PRICE_CONFIRMATION_TTL_MS = 15 * 60 * 1000;
 
 function fail(message) { throw new Error(message); }
 
@@ -151,8 +155,40 @@ function validateInputs(options, dependencies = {}) {
   return { loaded, plans: plans.sort((a, b) => Number(a.row_number) - Number(b.row_number)) };
 }
 
-function validateScheduledPlans(validated, report) {
+function ordinaryPriceCandidates(plans) {
+  const policy = confirmedPricePolicyFor({ id: 1, slug: "gym-high" }, "production", "atomic-offer");
+  const rows = plans.map(({ resolved_plan: plan }) => {
+    const before = plan.expected_state.offer, after = plan.offer.values, mapping = plan.expected_state.retailer_product;
+    const externalIdentity = { external_product_id: mapping.external_product_id, external_variant_id: mapping.external_variant_id };
+    return { offer_id: String(plan.offer.id), action: plan.offer.action === "update" && plan.retailer_product.action === "noop"
+      && plan.price_history.action === "create" && before.in_stock === true && before.url === after.url ? "UPDATE_PRICE" : "VERIFY_NO_CHANGE",
+      target: { ...before, ...externalIdentity }, source: { ...after, ...externalIdentity } };
+  });
+  const eligible = new Set(ordinaryPriceOnlyOfferIds({ rows }, policy));
+  return rows.filter(row => eligible.has(row.offer_id));
+}
+
+function confirmScheduledPrices(plans, report, source, now) {
+  const approval = assertApproval(JSON.parse(fs.readFileSync(APPROVAL, "utf8")));
+  const before = Date.parse(report.source_captured_at), after = Date.parse(source.captured_at);
+  const expires = before + PRICE_CONFIRMATION_TTL_MS;
+  if (!(before < after && after <= now.getTime() && now.getTime() < expires)
+      || source.source_identity_fingerprint !== report.source_identity_fingerprint) fail("GYM HIGH independent price source is stale or drifted");
+  const observed = assertSource(approval, source, now);
+  const candidates = ordinaryPriceCandidates(plans);
+  const result = new Map();
+  for (const row of candidates) {
+    const quote = observed.get(`${row.source.external_product_id}:${row.source.external_variant_id}`);
+    if (!quote || quote.in_stock !== true || Number(quote.price_gbp) !== Number(row.source.price)
+        || quote.canonical_url !== row.source.url) fail(`GYM HIGH independent price changed for offer ${row.offer_id}`);
+    result.set(row.offer_id, new Date(expires).toISOString());
+  }
+  return result;
+}
+
+function validateScheduledPlans(validated, report, freshSource = null, now = new Date()) {
   if (report.existing_mapping_count !== 66 || report.mapping_create_count !== 0 || report.existing_offer_count !== 66 || report.offer_create_count !== 0) fail("Scheduled refresh cannot create catalogue state");
+  const confirmed = freshSource ? confirmScheduledPrices(validated.plans, report, freshSource, now) : new Map();
   let changed = 0;
   let priceChanged = 0;
   let newOutOfStock = 0;
@@ -171,9 +207,10 @@ function validateScheduledPlans(validated, report) {
     const priceChange = Number(before.price) !== Number(after.price);
     const stockChange = before.in_stock !== after.in_stock;
     const urlChange = before.url !== after.url;
-    if (priceChange || stockChange || urlChange) changed += 1;
+    const independentlyConfirmed = confirmed.has(String(plan.offer.id));
+    if ((priceChange || stockChange || urlChange) && !independentlyConfirmed) changed += 1;
     if (priceChange) {
-      priceChanged += 1;
+      if (!independentlyConfirmed) priceChanged += 1;
       const absolute = Math.abs(Number(after.price) - Number(before.price));
       const ratio = absolute / Math.max(0.01, Number(before.price));
       if (ratio >= 0.6 || absolute >= 20) fail(`Scheduled refresh hard price anomaly for row ${entry.row_number}`);
@@ -183,20 +220,47 @@ function validateScheduledPlans(validated, report) {
     if (after.in_stock === false) currentOutOfStock += 1;
   }
   const total = validated.plans.length;
-  if (changed / total > 0.2 || priceChanged / total >= 0.1 || newOutOfStock >= 4 || currentOutOfStock / total > 0.35 || (currentOutOfStock - previousOutOfStock) / total > 0.05) fail("Scheduled refresh violates batch anomaly guardrails");
+  if (newOutOfStock >= 4 || currentOutOfStock / total > 0.35 || (currentOutOfStock - previousOutOfStock) / total > 0.05) fail("Scheduled refresh violates batch anomaly guardrails");
+  if (changed / total > 0.2 || priceChanged / total >= 0.1) {
+    const error = new Error("Scheduled refresh violates batch anomaly guardrails");
+    if (!freshSource && priceChanged > 0 && ordinaryPriceCandidates(validated.plans).length) error.code = "GYM_HIGH_PRICE_CONFIRMATION_REQUIRED";
+    throw error;
+  }
+  return confirmed;
 }
 
-async function executeEntry(entry, artifactSha256, runId, clients) {
-  const approval = await roleTransaction(clients.approver, "approver", async (client) => (await client.query(
-    "select public.approve_product_import_plan($1::jsonb,$2,$3,$4,now()+interval '15 minutes') result",
-    [entry.resolved_plan, artifactSha256, runId, "gym-high-reviewed-full-catalogue-v1"]
-  )).rows[0].result);
-  if (approval.status !== "approved" || approval.artifact_sha256 !== artifactSha256 || approval.plan_fingerprint !== entry.plan_fingerprint || approval.source_row_fingerprint !== entry.source_row_fingerprint || approval.run_id !== runId) fail(`Approval mismatch for row ${entry.row_number}`);
-  const result = await roleTransaction(clients.executor, "executor", async (client) => (await client.query(
-    "select public.apply_approved_product_import_plan($1::uuid,$2,$3,$4,$5::bigint,$6,$7) result",
-    [approval.approval_id, artifactSha256, entry.plan_fingerprint, entry.source_row_fingerprint, entry.retailer_id, entry.plan_kind, runId]
-  )).rows[0].result);
-  if (result.approval_status !== "consumed" || result.plan_fingerprint !== entry.plan_fingerprint || result.source_row_fingerprint !== entry.source_row_fingerprint || result.retailer_product_id == null || result.offer_id == null) fail(`Execution mismatch for row ${entry.row_number}`);
+async function executeEntry(entry, artifactSha256, runId, clients, confirmationExpiresAt = null) {
+  const approval = await roleTransaction(clients.approver, "approver", async (client) => {
+    const { rows } = await client.query(
+      "select public.approve_product_import_plan($1::jsonb,$2,$3,$4,least(now()+interval '15 minutes',coalesce($5::timestamptz,'infinity'))) result",
+      [entry.resolved_plan, artifactSha256, runId, "gym-high-reviewed-full-catalogue-v1", confirmationExpiresAt]
+    );
+    const approved = rows[0].result;
+    if (approved.status !== "approved" || approved.artifact_sha256 !== artifactSha256 ||
+        approved.plan_fingerprint !== entry.plan_fingerprint ||
+        approved.source_row_fingerprint !== entry.source_row_fingerprint || approved.run_id !== runId) {
+      fail(`Approval mismatch for row ${entry.row_number}`);
+    }
+    return approved;
+  });
+  const result = await roleTransaction(clients.executor, "executor", async (client) => {
+    const { rows } = await client.query(
+      "select public.apply_approved_product_import_plan($1::uuid,$2,$3,$4,$5::bigint,$6,$7) result",
+      [approval.approval_id, artifactSha256, entry.plan_fingerprint, entry.source_row_fingerprint, entry.retailer_id, entry.plan_kind, runId]
+    );
+    const applied = rows[0].result;
+    if (applied.approval_status !== "consumed" || applied.plan_fingerprint !== entry.plan_fingerprint ||
+        applied.source_row_fingerprint !== entry.source_row_fingerprint ||
+        applied.retailer_product_id == null || applied.offer_id == null) {
+      fail(`Execution mismatch for row ${entry.row_number}`);
+    }
+    if (confirmationExpiresAt && (String(applied.offer_id) !== String(entry.resolved_plan.offer.id) ||
+        String(applied.retailer_product_id) !== String(entry.resolved_plan.expected_state.retailer_product.id) ||
+        applied.price_history_id == null)) {
+      fail(`Confirmed GYM HIGH price receipt is incomplete for row ${entry.row_number}`);
+    }
+    return applied;
+  });
   return { row_number: entry.row_number, approval_id: approval.approval_id, retailer_product_id: String(result.retailer_product_id), offer_id: String(result.offer_id), price_history_id: result.price_history_id == null ? null : String(result.price_history_id) };
 }
 
@@ -214,10 +278,23 @@ async function run(options) {
   if (process.env.GITHUB_ACTIONS !== "true" || process.env.GITHUB_REF !== "refs/heads/main" || process.env.GITHUB_REPOSITORY !== "SupplementScout/supplementscout" || !["workflow_dispatch", "schedule"].includes(event) || process.env.GYM_HIGH_APPROVAL_FINGERPRINT !== APPROVAL_FINGERPRINT) fail("GYM HIGH full-catalogue execution requires the protected GitHub context on main");
   const validated = validateInputs(options);
   const builderReport = JSON.parse(fs.readFileSync(options.report, "utf8"));
+  let priceConfirmations = new Map();
+  let priceCapture = null;
   if (event === "workflow_dispatch" && options.mode === "apply" && process.env.GYM_HIGH_OWNER_CONFIRMATION !== expectedOwnerConfirmation(builderReport)) fail("Manual GYM HIGH apply requires the exact owner confirmation");
   if (event === "schedule") {
     if (options.mode !== "apply") fail("Scheduled GYM HIGH refresh must use guarded apply mode");
-    validateScheduledPlans(validated, builderReport);
+    try {
+      validateScheduledPlans(validated, builderReport);
+    } catch (error) {
+      const age = Date.now() - Date.parse(builderReport.source_captured_at);
+      if (error.code !== "GYM_HIGH_PRICE_CONFIRMATION_REQUIRED" || process.env.GITHUB_RUN_ATTEMPT !== "1"
+          || !(age >= 0 && age < PRICE_CONFIRMATION_TTL_MS)) throw error;
+      const { buildCatalogueAudit } = require("./gym-high-catalogue-audit");
+      const { loadScope } = require("./gym-high-source-monitor");
+      const source = await buildCatalogueAudit(loadScope());
+      priceConfirmations = validateScheduledPlans(validated, builderReport, source);
+      priceCapture = { captured_at: source.captured_at, sha256: fingerprint(source) };
+    }
   }
   const rows = [];
   const clients = {};
@@ -225,7 +302,12 @@ async function run(options) {
     if (options.mode === "apply") {
       clients.approver = await openRoleClient("approver");
       clients.executor = await openRoleClient("executor");
-      for (const entry of validated.plans) rows.push(await executeEntry(entry, validated.loaded.artifactSha256, validated.loaded.artifact.run_id, clients));
+      const ordered = priceConfirmations.size ? [...validated.plans].sort((left, right) =>
+        Number(priceConfirmations.has(String(right.resolved_plan.offer.id))) - Number(priceConfirmations.has(String(left.resolved_plan.offer.id)))) : validated.plans;
+      for (const entry of ordered) {
+        const expiry = priceConfirmations.get(String(entry.resolved_plan.offer.id)) || null;
+        rows.push(await executeEntry(entry, validated.loaded.artifactSha256, validated.loaded.artifact.run_id, clients, expiry));
+      }
     }
   } finally {
     await Promise.allSettled(Object.values(clients).map((client) => client.end()));
@@ -235,6 +317,10 @@ async function run(options) {
     ...(builderReport.kind === "gym-high-guarded-existing-offer-refresh" ? {
       blocked_row_count: 0, execution_offer_ids: rows.length ? validated.plans.map(entry => String(entry.resolved_plan.expected_state.offer.id)) : [],
       expected_deltas: sumDeltas(validated.plans.map(entry => ({ expected_deltas: deltasForExistingOfferPlan(entry.resolved_plan) }))),
+      ...(priceConfirmations.size ? {
+        independently_confirmed_price_offer_ids: [...priceConfirmations.keys()],
+        second_price_capture: priceCapture,
+      } : {}),
     } : {}),
   };
   fs.mkdirSync(path.dirname(options.output), { recursive: true });
@@ -244,4 +330,4 @@ async function run(options) {
 
 if (require.main === module) run(parseArgs(process.argv.slice(2))).then((report) => console.log(JSON.stringify({ result: report.result, mode: report.mode, validated: report.validated_plan_count, executed: report.executed_plan_count }, null, 2))).catch((error) => { console.error(error.message); process.exitCode = 1; });
 
-module.exports = { parseArgs, validateInputs, validateScheduledPlans, expectedOwnerConfirmation };
+module.exports = { parseArgs, validateInputs, validateScheduledPlans, expectedOwnerConfirmation, executeEntry };

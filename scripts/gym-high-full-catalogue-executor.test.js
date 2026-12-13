@@ -2,11 +2,94 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { parseArgs, validateScheduledPlans, expectedOwnerConfirmation } = require("./gym-high-full-catalogue-executor");
+const { parseArgs, validateScheduledPlans, expectedOwnerConfirmation, executeEntry } = require("./gym-high-full-catalogue-executor");
 const { parseArgs: parseRefreshArgs, sameBusinessOffer } = require("./gym-high-refresh-artifact");
 const { UPGRADES } = require("./gym-high-legacy-identity-feed-builder");
 
 const workflow = fs.readFileSync(path.resolve(__dirname, "../.github/workflows/gym-high-full-catalogue-apply.yml"), "utf8");
+
+test("a GYM HIGH price wave needs an independent matching catalogue capture and keeps its stock guards", () => {
+  const approved = require("../config/retailers/gym-high-reviewed-full-catalogue-2026-08-01.json");
+  const bindings = approved.families.flatMap(family => family.variants.map(variant => ({
+    external_product_id: String(family.external_product_id), external_variant_id: String(variant.external_variant_id),
+  })));
+  const url = "https://gymhigh.co.uk/product/exact/";
+  const plans = bindings.map((mapping, index) => {
+    const price = index < 8 ? "12.00" : "10.00";
+    const before = { price: "10.00", shipping_cost: "3.99", url, in_stock: true };
+    return { row_number: index + 2, resolved_plan: { retailer_product: { action: "noop" },
+      offer: { id: String(index + 1), action: index < 8 ? "update" : "verify_no_change", values: { ...before, price } },
+      price_history: { action: index < 8 ? "create" : "noop" },
+      expected_state: { offer: before, retailer_product: mapping } } };
+  });
+  const report = { existing_mapping_count: 66, existing_offer_count: 66, mapping_create_count: 0, offer_create_count: 0,
+    source_captured_at: "2026-12-13T11:00:00Z", source_identity_fingerprint: approved.source_identity_fingerprint };
+  const rows = bindings.map((mapping, index) => ({ ...mapping, price_gbp: plans[index].resolved_plan.offer.values.price,
+    in_stock: true, canonical_url: url }));
+  for (const key of [...approved.excluded_source_rows, ...approved.exception_source_rows]) {
+    const [external_product_id, external_variant_id] = key.split(":");
+    rows.push({ external_product_id, external_variant_id });
+  }
+  const source = { result: "PASS", source_row_count: rows.length, source_identity_fingerprint: approved.source_identity_fingerprint,
+    production_writes: 0, captured_at: "2026-12-13T11:04:00Z", rows };
+  const now = new Date("2026-12-13T11:05:00Z");
+  assert.throws(() => validateScheduledPlans({ plans }, report), { code: "GYM_HIGH_PRICE_CONFIRMATION_REQUIRED" });
+  const confirmation = validateScheduledPlans({ plans }, report, source, now);
+  assert.deepEqual([...confirmation.keys()], ["1","2","3","4","5","6","7","8"]);
+  assert.equal(confirmation.get("1"), "2026-12-13T11:15:00.000Z");
+  assert.throws(() => validateScheduledPlans({ plans }, report, source, new Date("2026-12-13T11:15:00Z")), /stale or drifted/);
+  const wrongPrice = structuredClone(source);
+  wrongPrice.rows[0].price_gbp = "13.00";
+  assert.throws(() => validateScheduledPlans({ plans }, report, wrongPrice, now), /independent price changed/);
+  const lowStock = structuredClone(plans);
+  for (const entry of lowStock.slice(8, 12)) {
+    entry.resolved_plan.offer.action = "update";
+    entry.resolved_plan.offer.values.in_stock = false;
+  }
+  assert.throws(() => validateScheduledPlans({ plans: lowStock }, report, source, now), /batch anomaly guardrails/);
+});
+
+test("an incomplete independently confirmed GYM HIGH price receipt rolls back before commit", async () => {
+  const entry = {
+    row_number: 7, retailer_id: "1", plan_kind: "feed",
+    plan_fingerprint: "plan", source_row_fingerprint: "source",
+    resolved_plan: { offer: { id: "7" }, expected_state: { retailer_product: { id: "17" } } },
+  };
+  const approval = {
+    status: "approved", approval_id: "approval", artifact_sha256: "artifact", run_id: "run",
+    plan_fingerprint: entry.plan_fingerprint, source_row_fingerprint: entry.source_row_fingerprint,
+  };
+  const receipt = {
+    approval_status: "consumed", offer_id: "7", retailer_product_id: "17", price_history_id: "27",
+    plan_fingerprint: entry.plan_fingerprint, source_row_fingerprint: entry.source_row_fingerprint,
+  };
+  const expiresAt = "2026-12-13T11:15:00.000Z";
+  const transactionEnds = [];
+  const approver = {
+    async query(sql, parameters) {
+      if (sql === "select current_user") return { rows: [{ current_user: "retailer_catalogue_production_approver" }] };
+      if (sql.startsWith("select public.approve_product_import_plan")) {
+        assert.equal(parameters[4], expiresAt);
+        return { rows: [{ result: approval }] };
+      }
+    },
+  };
+  const executor = {
+    async query(sql) {
+      if (sql === "select current_user") return { rows: [{ current_user: "retailer_catalogue_production_executor" }] };
+      if (sql.startsWith("select public.apply_approved_product_import_plan")) return { rows: [{ result: receipt }] };
+      if (["commit", "rollback"].includes(sql)) transactionEnds.push(sql);
+    },
+  };
+  const clients = { approver, executor };
+  assert.equal((await executeEntry(entry, "artifact", "run", clients, expiresAt)).price_history_id, "27");
+  receipt.price_history_id = null;
+  await assert.rejects(executeEntry(entry, "artifact", "run", clients, expiresAt), /price receipt is incomplete/);
+  receipt.price_history_id = "27";
+  receipt.retailer_product_id = "18";
+  await assert.rejects(executeEntry(entry, "artifact", "run", clients, expiresAt), /price receipt is incomplete/);
+  assert.deepEqual(transactionEnds, ["commit", "rollback", "rollback"]);
+});
 
 test("owner-approved GYM HIGH control binding points to the live exact 400g variant", () => {
   const approval = require("../config/retailers/gym-high-reviewed-full-catalogue-2026-08-01.json");

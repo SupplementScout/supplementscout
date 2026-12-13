@@ -9,11 +9,14 @@ const { executePlan } = require("./ebay-offer-canary-executor");
 const { buildVerifiedNoChangeDryRun } = require("./verified-no-change-offer-refresh");
 const { buildExistingOfferUpdatePlan } = require("./lib/retailer-offer-sync/existing-offer-plan");
 const { canonicalTimestamp } = require("./lib/canonical-timestamp");
+const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
+const { deltasForExistingOfferPlan, sumDeltas } = require("./lib/retailer-offer-sync/action-contract");
 const {
   approvedFromEnv,
   bindSemanticEvidence,
   buildSemanticPlanRows,
   buildSemanticSourceRows,
+  canonicalHash,
   loadAndVerifyContract,
   verifyFreshReport,
   writeDryRunContract,
@@ -26,6 +29,7 @@ const KIND = "ebay-existing-offer-refresh-exact-237-v1";
 const PROJECT_REF = "aftboxmrdgyhizicfsfu";
 const HARD_PRICE_RATIO_LIMIT = 0.60;
 const HARD_PRICE_ABSOLUTE_LIMIT = 20;
+const PRICE_CONFIRMATION_TTL_MS = 15 * 60 * 1000;
 const MAPPING_VALUE_KEYS = ["external_product_id", "external_variant_id", "external_sku", "external_options", "external_name", "external_slug", "external_gtin", "external_url", "match_method", "match_confidence", "product_variant_id"];
 const EXACT_GTIN_METADATA_GAPS = new Set(["FORMAT_UNPROVEN", "SIZE_UNPROVEN", "UNIT_COUNT_UNPROVEN"]);
 const REVIEWED_MISSING_GTIN_CONTINUITY = new Map([
@@ -199,6 +203,10 @@ function writePendingBatch(report, now, outDir = OUT) {
     source_row_fingerprints: report.source_row_fingerprints,
     plan_row_fingerprints: report.plan_row_fingerprints,
     plan_fingerprint: report.plan_fingerprint,
+    ...(report.price_confirmations?.length ? {
+      price_confirmations: report.price_confirmations,
+      confirmed_price_plans: report.semantic_plan_rows.executable.filter(row => row.operation_type === "UPDATE_PRICE"),
+    } : {}),
   };
   const bytes = Buffer.from(`${JSON.stringify(manifest, null, 2)}\n`);
   const manifestSha256 = sha256(bytes);
@@ -324,13 +332,40 @@ function validatePlan(scope, loaded) {
   return { loaded, entry, priceChange, hardPriceAnomaly: ratio >= HARD_PRICE_RATIO_LIMIT || absolute >= HARD_PRICE_ABSOLUTE_LIMIT };
 }
 
-function validatePreparedArtifact(scope, loaded, now = new Date()) {
+function ordinaryPricePolicy(scope, plan) {
+  const policy = confirmedPricePolicyFor({ id: scope.retailer_id, slug: "ebay-uk" }, "production", "atomic-offer");
+  const identity = { external_product_id: scope.external_product_id, external_variant_id: scope.external_variant_id };
+  const before = plan.expected_state.offer, after = plan.offer.values;
+  const mapping = plan.expected_state.retailer_product;
+  const row = { offer_id: scope.offer_id, action: actionForPlan(plan), target: { ...before, ...identity },
+    source: { ...after, ...identity } };
+  return before.in_stock === true && before.url === after.url
+    && mapping?.external_product_id === scope.external_product_id && mapping.external_variant_id === scope.external_variant_id
+    && plan.offer.action === "update" && plan.retailer_product.action === "noop"
+    && plan.price_history.action === "create" && ordinaryPriceOnlyOfferIds({ rows: [row] }, policy).length === 1 ? policy : null;
+}
+
+function validatePreparedArtifact(scope, loaded, now = new Date(), priceConfirmation = null) {
   if (loaded.artifact.environment_marker !== "production") fail("Prepared refresh artifact target mismatch");
   const createdAt = new Date(loaded.artifact.created_at), ageMs = now.getTime() - createdAt.getTime();
   if (!Number.isFinite(createdAt.getTime()) || ageMs < -120000 || ageMs > 15 * 60 * 1000) fail("Prepared refresh artifact is not fresh");
   const approved = validatePlan(scope, loaded);
   const plan = approved.entry.resolved_plan;
   const before = plan.expected_state.offer, after = plan.offer.values;
+  if (priceConfirmation) {
+    const proof = priceConfirmation;
+    const policy = ordinaryPricePolicy(scope, plan);
+    const first = Date.parse(proof.first_captured_at), second = Date.parse(proof.second_captured_at);
+    const expires = first + PRICE_CONFIRMATION_TTL_MS;
+    if (!policy || approved.hardPriceAnomaly || approved.entry.plan_kind !== "feed"
+        || proof.offer_id !== scope.offer_id || proof.artifact_sha256 !== loaded.artifactSha256
+        || proof.policy_fingerprint !== policy.policy_fingerprint || !/^[a-f0-9]{64}$/.test(proof.observation_sha256 || "")
+        || !(first < second && second <= now.getTime() && now.getTime() < expires)
+        || canonicalTimestamp(proof.first_captured_at) !== canonicalTimestamp(plan.meta?.source_captured_at)) {
+      fail(`Independent eBay price confirmation is invalid or expired for offer ${scope.offer_id}`);
+    }
+    return { ...approved, approval_expires_at: new Date(expires).toISOString() };
+  }
   const verifiedNoChange = ["price", "shipping_cost", "total_price"].every((field) => Number(before[field]) === Number(after[field])) && before.in_stock === after.in_stock && before.url === after.url;
   if (approved.hardPriceAnomaly || plan.offer.action !== "verify_no_change" || plan.price_history.action !== "noop" || !verifiedNoChange) fail(`Only VERIFY_NO_CHANGE may execute automatically for offer ${scope.offer_id}`);
   return approved;
@@ -395,7 +430,7 @@ async function buildSource(scope, config, fetchImpl = fetch, tokenOverride = nul
   const token = tokenOverride || await getApplicationToken(config, fetchImpl);
   const context = [`contextualLocation=country%3DGB%2Czip%3D${encodeURIComponent(config.postcode)}`];
   if (config.campaign_id) context.push(`affiliateCampaignId=${encodeURIComponent(config.campaign_id)}`);
-  const fetched = await boundedSourceFetch(`https://api.ebay.com/buy/browse/v1/item/${encodeURIComponent(scope.external_variant_id)}`, { headers: { Authorization: `Bearer ${token}`, "X-EBAY-C-MARKETPLACE-ID": config.marketplace_id, "X-EBAY-C-ENDUSERCTX": context.join(",") } }, { fetchImpl, ...sourceFetchOptions });
+  const fetched = await boundedSourceFetch(`https://api.ebay.com/buy/browse/v1/item/${encodeURIComponent(scope.external_variant_id)}`, { headers: { Authorization: `Bearer ${token}`, "X-EBAY-C-MARKETPLACE-ID": config.marketplace_id, "X-EBAY-C-ENDUSERCTX": context.join(",") }, cache: "no-store" }, { fetchImpl, ...sourceFetchOptions });
   const response = fetched.response;
   const status = Number(response.status || (response.ok ? 200 : 0));
   if (!response.ok) {
@@ -475,7 +510,10 @@ async function prepareScope(scope, evaluation, mode, dependencies, stamp, approv
 }
 
 async function run(options, dependencies = {}) {
-  assertExecutionContext(options.mode, dependencies.env || process.env);
+  const env = dependencies.env || process.env;
+  assertExecutionContext(options.mode, env);
+  const scheduledPrices = env.GITHUB_EVENT_NAME === "schedule" && env.GITHUB_RUN_ATTEMPT === "1"
+    && env.GITHUB_REPOSITORY === "SupplementScout/supplementscout" && /^[a-f0-9]{40}$/.test(env.GITHUB_SHA || "");
   const outDir = path.resolve(dependencies.outDir || OUT);
   fs.mkdirSync(outDir, { recursive: true });
   const now = dependencies.now || new Date();
@@ -486,8 +524,31 @@ async function run(options, dependencies = {}) {
       approvedInput = approvedFromEnv(dependencies.env || process.env);
       if (batch.manifest.commit_sha !== approvedInput.commitSha || batch.manifest.approved_full_capture_fingerprint !== approvedInput.fullCaptureFingerprint || batch.manifest.approved_executable_source_fingerprint !== approvedInput.executableSourceFingerprint || batch.manifest.approved_review_scope_fingerprint !== approvedInput.reviewScopeFingerprint || batch.manifest.approved_plan_fingerprint !== approvedInput.planFingerprint) fail("Pending batch escaped the approved executable-scope contract");
     }
-    const approved = SCOPES.filter((scope) => batch.executable.has(scope.offer_id)).map((scope) => validatePreparedArtifact(scope, (dependencies.loadDryRunArtifact || loadDryRunArtifact)(pendingArtifact(scope, outDir)), now));
-    for (const item of approved) await (dependencies.executePlan || executePlan)(item, KIND);
+    const confirmations = batch.manifest.price_confirmations || [];
+    const prices = new Map(confirmations.map(proof => [proof.offer_id, proof]));
+    const sourceRows = new Map((batch.manifest.source_row_fingerprints || []).map(row => [row.offer_id, row.semantic_fingerprint]));
+    const planFingerprints = new Map((batch.manifest.plan_row_fingerprints || []).map(row => [row.offer_id, row.semantic_fingerprint]));
+    const pricePlans = batch.manifest.confirmed_price_plans || [];
+    if (prices.size !== confirmations.length || (prices.size && (!scheduledPrices || batch.manifest.commit_sha !== env.GITHUB_SHA))
+        || confirmations.some(proof => !batch.executable.has(proof.offer_id) || sourceRows.get(proof.offer_id) !== proof.observation_sha256)
+        || pricePlans.length !== prices.size || new Set(pricePlans.map(plan => plan.offer_id)).size !== prices.size
+        || pricePlans.some(plan => !prices.has(plan.offer_id) || plan.operation_type !== "UPDATE_PRICE"
+          || canonicalHash(plan) !== planFingerprints.get(plan.offer_id))) {
+      fail("Pending eBay prices escaped their scheduled source binding");
+    }
+    const approved = SCOPES.filter(scope => batch.executable.has(scope.offer_id)).map(scope =>
+      validatePreparedArtifact(scope, (dependencies.loadDryRunArtifact || loadDryRunArtifact)(pendingArtifact(scope, outDir)), now, prices.get(scope.offer_id)));
+    for (const item of approved.filter(entry => entry.approval_expires_at)) {
+      const offerId = String(item.entry.resolved_plan.offer.id);
+      const semantic = buildSemanticPlanRows([{ offer_id: offerId, action: "UPDATE_PRICE", confirmed_price: true, approved: item }], [], []).executable[0];
+      if (canonicalHash(semantic) !== planFingerprints.get(offerId)) fail("Confirmed eBay price plan differs from its pending batch");
+    }
+    const executionOrder = [...approved].sort((left, right) => Number(Boolean(right.approval_expires_at)) - Number(Boolean(left.approval_expires_at)));
+    for (const item of executionOrder) {
+      const result = await (dependencies.executePlan || executePlan)(item, KIND);
+      if (item.approval_expires_at && (String(result?.offer_id) !== String(item.entry.resolved_plan.offer.id)
+          || !/^[1-9][0-9]*$/.test(String(result?.price_history_id || "")))) fail("Confirmed eBay price receipt is incomplete");
+    }
     const report = {
       result: batch.manifest.review_rows.length ? "PASS_WITH_REVIEW" : "PASS",
       mode: options.mode,
@@ -500,15 +561,16 @@ async function run(options, dependencies = {}) {
       execution_offer_ids: [...batch.executable],
       review_rows: batch.manifest.review_rows,
       blocked_rows: [],
-      classification: { VERIFY_NO_CHANGE: approved.length },
-      expected_deltas: {
+      classification: prices.size ? { VERIFY_NO_CHANGE: approved.length - prices.size, UPDATE_PRICE: prices.size } : { VERIFY_NO_CHANGE: approved.length },
+      ...(prices.size ? { confirmed_price_plans: pricePlans } : {}),
+      expected_deltas: prices.size ? sumDeltas(approved.map(item => ({ expected_deltas: deltasForExistingOfferPlan(item.entry.resolved_plan) }))) : {
         logical_field_deltas: { offer_price_updates: 0, offer_stock_updates: 0, offer_shipping_updates: 0, offer_total_updates: 0, offer_url_updates: 0, mapping_url_updates: 0, last_checked_at_updates: approved.length },
         row_count_deltas: { products: 0, product_variants: 0, retailer_products: 0, offers: 0, price_history: 0 },
       },
       scope: { offers: SCOPES.length, executable: approved.length, review: batch.manifest.review_rows.length, blocked: 0, offer_ids: SCOPES.map((scope) => scope.offer_id) },
       executed: approved.length,
       automatic_oos: "blocked",
-      commit_sha: process.env.GITHUB_SHA || null,
+      commit_sha: env.GITHUB_SHA || null,
       manifest_sha256: batch.manifestSha256,
       source_fingerprint: batch.manifest.source_fingerprint,
       full_capture_fingerprint: batch.manifest.full_capture_fingerprint,
@@ -540,7 +602,8 @@ async function run(options, dependencies = {}) {
   for (const scope of SCOPES) {
     try {
       const evaluation = dependencies.evaluations?.get(scope.offer_id) || await buildSource(scope, config, dependencies.fetchImpl || fetch, token, dependencies.sourceFetchOptions);
-      evaluations.push({ ...evaluation, continuity: evaluation.continuity || classifyContinuity(scope, evaluation) });
+      evaluations.push({ ...evaluation, continuity: evaluation.continuity || classifyContinuity(scope, evaluation),
+        captured_at: new Date().toISOString() });
     } catch (error) {
       evaluations.push({
         item_id: scope.external_variant_id,
@@ -571,7 +634,8 @@ async function run(options, dependencies = {}) {
   const prepared = [];
   for (let index = 0; index < SCOPES.length; index += 1) {
     if (!evaluations[index].continuity.eligible) continue;
-    const preparedScope = await prepareScope(SCOPES[index], evaluations[index], options.mode, dependencies, stamp);
+    const preparedScope = await prepareScope(SCOPES[index], evaluations[index], options.mode, dependencies, stamp,
+      scheduledPrices && options.mode === "prepare-apply" ? evaluations[index].captured_at : null);
     prepared.push(preparedScope);
     if (preparedScope.evaluation) evaluations[index] = preparedScope.evaluation;
   }
@@ -583,8 +647,38 @@ async function run(options, dependencies = {}) {
     const plan = approved.entry.resolved_plan;
     return { offer_id: String(plan.offer.id), action: actionForPlan(plan), approved, hard_price_anomaly: approved.hardPriceAnomaly, price_change: approved.priceChange };
   });
-  const executableRows = globalBlocked.length ? [] : preparedRows.filter((row) => row.action === "VERIFY_NO_CHANGE");
-  const commercialReview = preparedRows.filter((row) => row.action !== "VERIFY_NO_CHANGE").map((row) => ({
+  const priceConfirmations = [];
+  if (scheduledPrices && options.mode === "prepare-apply" && globalBlocked.length === 0) {
+    const scopeIndex = new Map(SCOPES.map((scope, index) => [scope.offer_id, index]));
+    for (const row of preparedRows) {
+      if (row.action !== "UPDATE_PRICE") continue;
+      const index = scopeIndex.get(row.offer_id), scope = SCOPES[index], first = evaluations[index];
+      const policy = ordinaryPricePolicy(scope, row.approved.entry.resolved_plan);
+      if (!policy || first.http_metadata?.status !== 200 || first.item_price?.currency !== policy.currency
+          || first.uk_shipping?.currency !== policy.currency || Date.now() - Date.parse(first.captured_at) >= PRICE_CONFIRMATION_TTL_MS) continue;
+      try {
+        const observed = await buildSource(scope, config, dependencies.fetchImpl || fetch, token, { ...dependencies.sourceFetchOptions, maximumAttempts: 1 });
+        const second = { ...observed, continuity: classifyContinuity(scope, observed), captured_at: new Date().toISOString() };
+        const observation = canonicalHash(buildSemanticSourceRows([scope], [first])[0]);
+        if (!second.continuity.eligible || second.http_metadata.status !== 200
+            || observation !== canonicalHash(buildSemanticSourceRows([scope], [second])[0])) continue;
+        const proof = { offer_id: row.offer_id, artifact_sha256: row.approved.loaded.artifactSha256,
+          first_captured_at: first.captured_at, second_captured_at: second.captured_at,
+          observation_sha256: observation, policy_fingerprint: policy.policy_fingerprint };
+        validatePreparedArtifact(scope, row.approved.loaded, new Date(), proof);
+        priceConfirmations.push(proof);
+      } catch (error) {
+        if (error.source_failure_scope === "GLOBAL") {
+          priceConfirmations.length = 0;
+          break;
+        }
+      }
+    }
+  }
+  const priceOfferIds = new Set(priceConfirmations.map(proof => proof.offer_id));
+  for (const row of preparedRows) row.confirmed_price = priceOfferIds.has(row.offer_id);
+  const executableRows = globalBlocked.length ? [] : preparedRows.filter(row => row.action === "VERIFY_NO_CHANGE" || row.confirmed_price);
+  const commercialReview = preparedRows.filter(row => row.action !== "VERIFY_NO_CHANGE" && !row.confirmed_price).map((row) => ({
     offer_id: row.offer_id,
     action: row.action,
     review_type: "COMMERCIAL_CHANGE",
@@ -613,12 +707,13 @@ async function run(options, dependencies = {}) {
     commercial_change_count: commercialReview.length,
     identity_conflict_count: identityReview.length + importerIdentityReview.length,
     source_failure_review_count: sourceFailureReview.length,
-    expected_deltas: {
+    ...(priceConfirmations.length ? { price_confirmations: priceConfirmations } : {}),
+    expected_deltas: priceConfirmations.length ? sumDeltas(executableRows.map(row => ({ expected_deltas: deltasForExistingOfferPlan(row.approved.entry.resolved_plan) }))) : {
       logical_field_deltas: { offer_price_updates: 0, offer_stock_updates: 0, offer_shipping_updates: 0, offer_total_updates: 0, offer_url_updates: 0, mapping_url_updates: 0, last_checked_at_updates: executableRows.length },
       row_count_deltas: { products: 0, product_variants: 0, retailer_products: 0, offers: 0, price_history: 0 },
     },
     executed: 0, automatic_oos: "blocked",
-    commit_sha: process.env.GITHUB_SHA || null,
+    commit_sha: env.GITHUB_SHA || null,
   };
   report = bindSemanticEvidence(report, semanticSourceRows, semanticPlanRows);
   if (options.mode === "prepare-apply" && !globalBlocked.length) {

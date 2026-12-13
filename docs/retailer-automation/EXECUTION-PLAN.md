@@ -1,5 +1,21 @@
 # Retailer Automation Consolidation Execution Plan
 
+**13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
+Both use the existing common price policy and guarded atomic executor. The
+first natural schedule can qualify matching prices within the original
+15-minute capture window, preserving stock, shipping and exact identity.
+eBay checks exact listings through its native Browse adapter and reconciles
+price and history counts. GYM HIGH audits its exact native catalogue again
+when the existing aggregate price brakes require confirmation. The GYM HIGH
+executor verifies the confirmed offer, mapping and history receipt before
+the transaction commits. The original stock brakes and review scope still
+apply. Production qualification follows a separately approved code release.
+The released GYM HIGH baseline ran naturally in
+[49150237578](https://github.com/SupplementScout/supplementscout/actions/runs/49150237578).
+Postflight recorded 65 freshness confirmations, 49 daily price observations,
+and zero price or stock changes. A separate database read matched all 65.
+Fresh source idempotency kept offer 541 in identity review.
+
 **13 December 2026 6 Pack release and PPLabs price-policy preparation.** The
 reviewed tree for PR #651 is live at `f709cf784fb0ccfabaf08c9012779930020b8852`.
 Main Quality Gate and Project Guardian passed. The Vercel Production deployment
