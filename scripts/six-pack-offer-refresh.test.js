@@ -1880,6 +1880,67 @@ test("exact reviewed MASS_OOS selector permits only the two sealed stock transit
   );
 });
 
+test("6 Pack releases only independently confirmed prices during a stock wave through the existing atomic path", async () => {
+  const simple = manifest.rows.filter(row => row.external_product_id === row.external_variant_id);
+  const [confirmed, priceDrift, wrongCurrency, wrongProduct, unavailable, unavailableWithPrice] = simple;
+  const source = fixture(new Map([confirmed, priceDrift, wrongCurrency, wrongProduct, unavailableWithPrice]
+    .map(row => [row.external_variant_id, 10.50 + manifest.rows.indexOf(row)])));
+  source.byProduct.get(unavailable.external_product_id).product_offer.in_stock = false;
+  source.byProduct.get(unavailableWithPrice.external_product_id).product_offer.in_stock = false;
+  const storeRequests = [];
+  const confirmationRequests = [];
+  const output = paths();
+  const { report } = await run({ target: "production", ...output, isolateUnsafe: true }, {
+    state: source.state,
+    readLive: async (id, capture) => {
+      const live = structuredClone(source.byProduct.get(id));
+      if (capture.maximumAttempts === 1) {
+        confirmationRequests.push(id);
+        if (id === priceDrift.external_product_id) live.product_offer.price = "19.75";
+      }
+      return { ...live, captured_at: capture.capturedAt,
+        source_provenance: { body_complete: true, http_status: 200, html_sha256: live.html_sha256 } };
+    },
+    readStoreProduct: async (id) => {
+      storeRequests.push(id);
+      if (id === wrongCurrency.external_product_id) throw new Error("Store API did not confirm GBP");
+      return { external_product_id: id === wrongProduct.external_product_id ? "999" : id,
+        type: "simple", permalink: source.byProduct.get(id).canonical_url };
+    },
+  });
+  assert.equal(report.result, "PASS_WITH_REVIEW");
+  assert.equal(report.database_writes, 0);
+  assert.deepEqual(report.confirmed_price_evidence.map(row => row.offer_id), [confirmed.offer_id]);
+  assert.deepEqual(new Set(storeRequests), new Set([confirmed, priceDrift, wrongCurrency, wrongProduct].map(row => row.external_product_id)));
+  assert.deepEqual(new Set(confirmationRequests), new Set([confirmed, priceDrift].map(row => row.external_product_id)));
+  assert.deepEqual(new Set(report.review_rows.map(row => row.offer_id)),
+    new Set([priceDrift, wrongCurrency, wrongProduct, unavailable, unavailableWithPrice].map(row => row.offer_id)));
+  const artifact = loadDryRunArtifact(output.artifact).artifact;
+  const plans = require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest);
+  const changed = plans.filter(entry => entry.operation_type === "standard_import");
+  assert.equal(changed.length, 1);
+  assert.equal(changed[0].resolved_plan.offer.id, confirmed.offer_id);
+  assert.equal(changed[0].resolved_plan.price_history.action, "create");
+  assert.equal(changed[0].resolved_plan.retailer_product.action, "noop");
+  assert.equal(changed[0].resolved_plan.meta.source_snapshot_sha256, report.source_snapshot_fingerprint);
+  const proofRow = artifact.source_rows.find(row => row.row_number === changed[0].row_number).normalized_source_row;
+  const activeProof = proofRow.price_confirmation;
+  assert.equal(Date.parse(changed[0].price_confirmation_expires_at), Date.parse(activeProof.first_captured_at) + 15 * 60000);
+  const paddedTimestamp = (value) => new Date(value).toISOString().replace(/Z$/, "0Z");
+  artifact.created_at = paddedTimestamp(artifact.created_at);
+  activeProof.first_captured_at = paddedTimestamp(activeProof.first_captured_at);
+  assert.equal(require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest).length, plans.length);
+  const originalFirstCapture = activeProof.first_captured_at;
+  activeProof.first_captured_at = new Date(Date.parse(originalFirstCapture) - 1).toISOString();
+  assert.throws(() => require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest), /confirmation is invalid or expired/);
+  activeProof.first_captured_at = originalFirstCapture;
+  activeProof.currency = "USD";
+  assert.throws(() => require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest), /confirmation is invalid or expired/);
+  activeProof.currency = "GBP";
+  activeProof.second_captured_at = activeProof.first_captured_at;
+  assert.throws(() => require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest), /confirmation is invalid or expired/);
+});
+
 test("reviewed MASS_OOS fails closed on semantic source drift", async () => {
   const source = reviewedMassOosFixture();
   source.byProduct.get("3980").variations.find((row) => row.external_variant_id === "3995").sku = "changed";

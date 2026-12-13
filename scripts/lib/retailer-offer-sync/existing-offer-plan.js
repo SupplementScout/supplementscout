@@ -39,7 +39,8 @@ function buildExistingOfferUpdatePlan(input) {
   const priceChanged=next.price!==state.offer.price||next.shipping_cost!==state.offer.shipping_cost||next.total_price!==state.offer.total_price;
   const stockChanged=next.in_stock!==state.offer.in_stock,urlChanged=next.url!==state.offer.url;
   if (!priceChanged&&!stockChanged&&!urlChanged) throw new Error("standard update requires a changed field");
-  const sourceRecord=normalizeNumbersToDecimalStrings({source_snapshot_sha256:input.sourceSnapshotFingerprint,source_captured_at:capturedAt,source:{external_product_id:String(source.external_product_id),external_variant_id:String(source.external_variant_id),price:next.price,shipping_cost:next.shipping_cost,total_price:next.total_price,in_stock:next.in_stock,url:next.url},target:{product:state.product,retailer:state.retailer,product_variant:state.variant,retailer_product:state.mapping,offer:state.offer}});
+  const sourceRecord=normalizeNumbersToDecimalStrings({source_snapshot_sha256:input.sourceSnapshotFingerprint,source_captured_at:capturedAt,source:{external_product_id:String(source.external_product_id),external_variant_id:String(source.external_variant_id),price:next.price,shipping_cost:next.shipping_cost,total_price:next.total_price,in_stock:next.in_stock,url:next.url},target:{product:state.product,retailer:state.retailer,product_variant:state.variant,retailer_product:state.mapping,offer:state.offer},
+    ...(input.priceConfirmation ? { price_confirmation: input.priceConfirmation } : {}) });
   const plan={
     meta:{version:2,plan_kind:"feed",operation_type:"standard_import",source_row_fingerprint:sourceRowFingerprint(sourceRecord),plan_fingerprint:null,source_snapshot_sha256:input.sourceSnapshotFingerprint,source_captured_at:capturedAt},
     product:{action:"existing",id:state.product.id},
