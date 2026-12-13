@@ -148,6 +148,51 @@ test("confirmed proportional stock retains a large gross wave and an incomplete 
   assert.equal(isolateAggregateRiskRows(incomplete, { confirmedProportionalStock: true }).quarantined_rows.length, 21);
 });
 
+test("confirmed proportional stock isolates exact missing variants and bounds their worst case", () => {
+  const scenario = sizedInput(1339);
+  scenario.policy.proportional_stock_availability = "confirmed-catalogue-stock-v1";
+  for (const index of [30, 31, 32, 33, 34]) {
+    scenario.targets[index].external_product_id = "verified-family";
+    scenario.sourceVariants[index].external_product_id = "verified-family";
+  }
+  for (let index = 100; index < 322; index += 1) {
+    scenario.targets[index].in_stock = false;
+    scenario.sourceVariants[index].in_stock = index < 104;
+  }
+  for (const index of [30, 31, 32, 50, 51, 52, 53, 54, 55]) {
+    scenario.sourceVariants[index].in_stock = false;
+  }
+  const missingIds = new Set([...scenario.targets.slice(110, 126), ...scenario.targets.slice(401, 403)]
+    .map(row => row.external_variant_id));
+  const sourceVariants = scenario.sourceVariants.filter(row => !missingIds.has(row.external_variant_id));
+  const classify = variants => classifyExistingOffers({ ...scenario, sourceVariants: variants,
+    quarantineUnsafeRows: true, enforceProportionalStock: true });
+  const observed = classify(sourceVariants);
+  assert.equal(observed.reason, "MASS_OOS");
+  assert.equal(observed.availability_calibration.worst_case_newly_unavailable, 11);
+  assert.equal(observed.availability_calibration.worst_case_net_increase, 7);
+  assert.equal(observed.availability_calibration.gross_threshold, 12);
+  assert.deepEqual(observed.availability_calibration.reasons, ["PRODUCT_FAMILY_OOS"]);
+  assert.equal(isolateAggregateRiskRows(observed).quarantined_rows.length, 27);
+  const confirmed = isolateAggregateRiskRows(observed, { confirmedProportionalStock: true });
+  assert.deepEqual(confirmed.proportional_stock_offer_ids, scenario.targets.slice(50, 56).map(row => row.offer_id));
+  assert.equal(confirmed.quarantined_rows.filter(row => row.reason === "SOURCE_VARIANT_MISSING").length, 18);
+  assert.equal(confirmed.quarantined_rows.filter(row => row.reason === "MASS_OOS").length, 3);
+
+  // An unobserved member prevents independent execution within its family.
+  scenario.targets[110].external_product_id = scenario.targets[50].external_product_id;
+  const sameFamily = isolateAggregateRiskRows(classify(sourceVariants), { confirmedProportionalStock: true });
+  assert.deepEqual(sameFamily.proportional_stock_offer_ids, scenario.targets.slice(51, 56).map(row => row.offer_id));
+
+  const moreMissing = classify(sourceVariants.filter(row => row.external_variant_id !== scenario.targets[403].external_variant_id));
+  assert(moreMissing.availability_calibration.reasons.includes("GROSS_OOS"));
+  assert.equal(isolateAggregateRiskRows(moreMissing, { confirmedProportionalStock: true }).proportional_stock_offer_ids, undefined);
+
+  const invalidStock = classify(sourceVariants.map((row, index) => index === 30 ? { ...row, in_stock: null } : row));
+  assert.equal(invalidStock.availability_calibration.result, "INCOMPLETE_SCOPE");
+  assert.equal(isolateAggregateRiskRows(invalidStock, { confirmedProportionalStock: true }).proportional_stock_offer_ids, undefined);
+});
+
 test("aggregate guard failures isolate only risky rows through the shared review partition", () => {
   const unchanged = { offer_id: "1", action: "VERIFY_NO_CHANGE", changed_fields: { price: false, stock: false }, target: { in_stock: true }, source: { in_stock: true } };
   const newOos = { offer_id: "2", action: "UPDATE_STOCK", changed_fields: { price: false, stock: true }, target: { in_stock: true }, source: { in_stock: false } };

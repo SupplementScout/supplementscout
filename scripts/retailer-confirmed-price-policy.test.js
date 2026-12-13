@@ -134,6 +134,22 @@ test("delivery is part of both confirmation fingerprints even when the legacy pr
   assert.notEqual(fixture.engine.mappedOfferSourceFingerprint(fixture.state.records, changed), before);
 });
 
+test("proportional stock confirmation binds explicit native availability and exact missing membership", () => {
+  const engine = compile("scripts/fit-house-offer-refresh.js", {},
+    { ...process.env, RETAILER_REFRESH_PROFILE: "precision-performance-labs" },
+    "\nmodule.exports.projectSourceVariants=projectSourceVariants;\n");
+  const records = [{ offer: { id: "3" }, mapping: { external_product_id: "1", external_variant_id: "2" } }];
+  const native = { products: [{ id: "1", variants: [{ id: "2", price: "30.00", available: false }] }] };
+  const observed = engine.projectSourceVariants(native);
+  assert.equal(observed[0].in_stock, false);
+  const expected = engine.mappedOfferSourceFingerprint(records, observed);
+  delete native.products[0].variants[0].available;
+  const unknown = engine.projectSourceVariants(native);
+  assert.equal(unknown[0].in_stock, null);
+  assert.notEqual(engine.mappedOfferSourceFingerprint(records, unknown), expected);
+  assert.notEqual(engine.mappedOfferSourceFingerprint(records, []), expected);
+});
+
 test("validation counts the exact 25 percent boundary in pence, as PostgreSQL does", async () => {
   // Captured H&B offer 4645 changed GBP6.40 -> GBP8.00. Binary pound
   // subtraction produced 0.24999999999999994 and disagreed with SQL numeric.

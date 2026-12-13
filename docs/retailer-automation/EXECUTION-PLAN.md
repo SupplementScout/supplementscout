@@ -54,10 +54,23 @@ producer and 50 of 66 structurally eligible offers.
 **13 December 2026 proportional stock qualification — local candidate.**
 The automated opt-in evaluates gross stock loss and family concentration even
 when restocks offset net loss. The shared isolation path requires two matching
-captures and complete exact coverage before independently releasing stock
-under the proportional rule. Existing profiles keep their policy values and
-exact Review Queue requests keep their original guards. Offline replay covers
-all 14 approved scope sizes.
+healthy captures and an exact manifest partition before independently releasing
+stock. Explicitly absent variants stay in review. Their worst-case contribution
+to gross, net and total OOS must fit the existing limits. New OOS transitions
+in their families remain held. An invalid native availability value cannot
+stand in for an explicit OOS observation or for a missing variant.
+Existing profiles keep their policy values and exact Review Queue requests keep
+their original guards. Offline replay covers all 14 approved scope sizes.
+The retained PPLabs source has 1,321 exact observations and 18 absences,
+including two previously available offers. Worst-case gross OOS is 11 against
+the threshold of 12. Replaying the native capture through the current planner
+selects six additional stock-only offers, with one new OOS in each of six
+children and the installed child limit of three. Three related OOS offers and
+all 18 absences remain held. Losing an exact mapped observation or its explicit
+stock state in the second capture rejects the plan. A simulated reread after
+applying the sealed plans to the offline state proposes zero commercial
+changes and preserves all 21 review offers. The retained source is offline
+evidence.
 
 **13 December 2026 eBay and GYM HIGH ordinary prices — code released.**
 Both use the existing common price policy and guarded atomic executor. The

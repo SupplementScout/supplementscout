@@ -131,6 +131,8 @@ function canonicalVariantUrl(baseUrl, productHandle, variantId) { const url = ne
 function block(reason, detail = {}) { return { state: "BLOCKED", action: reason === "IDENTITY_DRIFT" ? "BLOCK_IDENTITY_DRIFT" : "BLOCK_SOURCE_ANOMALY", reason, detail }; }
 
 function sourceRecordFailure(source, target, policy) {
+  if (policy.proportional_stock_availability === "confirmed-catalogue-stock-v1"
+    && typeof source.in_stock !== "boolean") return "SOURCE_RECORD_INVALID";
   const validation = source.source_validation;
   if (!policy.require_source_identity && validation === undefined) return null;
   if (!validation || validation.status !== "VALID" || !Array.isArray(validation.errors) || validation.errors.length
@@ -174,14 +176,17 @@ function guardResult(guard, changed, total, threshold, comparison) {
   return { guard, total, changed, ratio, threshold, comparison, result: blocked ? "BLOCK" : "PASS" };
 }
 
-// Exact source coverage is required for proportional stock qualification.
-function availabilityCalibration(rows, policy) {
+function availabilityCalibration(rows, policy, missingRows = []) {
   const families = new Map();
   let previouslyAvailable = 0;
   let newUnavailable = 0;
   let restocked = 0;
   let unavailable = 0;
-  if (rows.length === 0 || rows.length !== policy.required_matched_offers) return { result: "INCOMPLETE_SCOPE" };
+  const scopeSize = rows.length + missingRows.length;
+  if (rows.length === 0 || scopeSize !== policy.required_matched_offers
+    || (missingRows.length && !(rows.length / scopeSize >= policy.full_snapshot_minimum_source_count_ratio))) {
+    return { result: "INCOMPLETE_SCOPE" };
+  }
   for (const { target, source, external_product_id: familyId } of rows) {
     if (!familyId || typeof target?.in_stock !== "boolean" || typeof source?.in_stock !== "boolean") {
       return { result: "INCOMPLETE_SCOPE" };
@@ -200,16 +205,35 @@ function availabilityCalibration(rows, policy) {
     }
     families.set(familyId, family);
   }
+  // Missing variants stay in review. Count their worst case only for the
+  // catalogue brakes and withhold new OOS transitions in their own families.
+  let missingPreviouslyAvailable = 0;
+  const incompleteFamilies = new Set();
+  for (const row of missingRows) {
+    if (!row.external_product_id || typeof row.target?.in_stock !== "boolean"
+      || row.reason !== "SOURCE_VARIANT_MISSING" || row.source !== null) {
+      return { result: "INCOMPLETE_SCOPE" };
+    }
+    incompleteFamilies.add(row.external_product_id);
+    if (!row.target.in_stock) continue;
+    missingPreviouslyAvailable += 1;
+    const family = families.get(row.external_product_id);
+    if (family) family.previously_available += 1;
+  }
+  previouslyAvailable += missingPreviouslyAvailable;
   const netIncrease = newUnavailable - restocked;
+  const maximumNewUnavailable = newUnavailable + missingPreviouslyAvailable;
   const reasons = [];
   const grossThreshold = Math.max(policy.mass_oos_block_count, Math.ceil(previouslyAvailable / 100));
-  if (newUnavailable > 0 && newUnavailable >= grossThreshold) reasons.push("GROSS_OOS");
-  if (newUnavailable > 0 && netIncrease / rows.length > policy.maximum_oos_increase_percentage_points) reasons.push("NET_OOS");
-  if (newUnavailable > 0 && unavailable / rows.length > policy.maximum_total_oos_ratio) reasons.push("TOTAL_OOS");
+  if (newUnavailable > 0 && maximumNewUnavailable >= grossThreshold) reasons.push("GROSS_OOS");
+  if (newUnavailable > 0 && (maximumNewUnavailable - restocked) / scopeSize > policy.maximum_oos_increase_percentage_points) reasons.push("NET_OOS");
+  if (newUnavailable > 0 && (unavailable + missingRows.length) / scopeSize > policy.maximum_total_oos_ratio) reasons.push("TOTAL_OOS");
   const concentratedFamilies = [...families].filter(([, family]) => family.newly_unavailable >= 2
     && family.newly_unavailable * 2 >= family.previously_available)
     .map(([external_product_id, family]) => ({ external_product_id, ...family }));
-  if (concentratedFamilies.length) reasons.push("PRODUCT_FAMILY_OOS");
+  if (concentratedFamilies.length || [...incompleteFamilies].some(id => families.get(id)?.newly_unavailable > 0)) {
+    reasons.push("PRODUCT_FAMILY_OOS");
+  }
   return {
     result: reasons.length ? "REVIEW" : "PASS",
     reasons,
@@ -221,6 +245,13 @@ function availabilityCalibration(rows, policy) {
     net_increase: netIncrease,
     gross_threshold: grossThreshold,
     concentrated_families: concentratedFamilies,
+    ...(missingRows.length ? {
+      missing_offer_ids: missingRows.map(row => String(row.offer_id)),
+      incomplete_families: [...incompleteFamilies],
+      worst_case_newly_unavailable: maximumNewUnavailable,
+      worst_case_net_increase: maximumNewUnavailable - restocked,
+      worst_case_unavailable: unavailable + missingRows.length,
+    } : {}),
   };
 }
 
@@ -490,16 +521,16 @@ function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapture
   }
   if (usedReviewedPriceIds.size !== reviewedPriceIds.size) return block("REVIEWED_PRICE_SCOPE_MISMATCH", { requested_offer_ids: [...reviewedPriceIds], observed_offer_ids: [...usedReviewedPriceIds] });
   const guardEvidence = buildGuardEvidence(rows, policy, guardScope);
+  const proportionalEnabled = enforceProportionalStock && policy.proportional_stock_availability === "confirmed-catalogue-stock-v1";
   const availability = availabilityCalibration(rows.map(row => ({
     external_product_id: row.external_product_id,
     target: row.target,
     source: byVariant.get(row.external_variant_id)[0],
-  })), policy);
+  })), policy, proportionalEnabled ? quarantinedRows : []);
   const massOos = guardEvidence.guards.find((guard) => guard.guard === "MASS_OOS");
   const massChange = guardEvidence.guards.find((guard) => guard.guard === "MASS_CHANGE");
   const massPrice = guardEvidence.guards.find((guard) => guard.guard === "MASS_PRICE");
-  const proportionalStockReview = enforceProportionalStock && policy.proportional_stock_availability === "confirmed-catalogue-stock-v1"
-    && availability.result === "REVIEW";
+  const proportionalStockReview = proportionalEnabled && availability.result === "REVIEW";
   if (massOos.result === "BLOCK" || proportionalStockReview) return { ...aggregateBlock("MASS_OOS", { new_oos: guardEvidence.new_oos, total_oos: guardEvidence.current_oos, previous_oos: guardEvidence.previous_oos, oos_increase: guardEvidence.oos_increase }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
   if (massChange.result === "BLOCK") return { ...aggregateBlock("MASS_CHANGE", { changed: guardEvidence.changed }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
   if (massPrice.result === "BLOCK") return { ...aggregateBlock("MASS_PRICE", { price_changed: massPrice.changed }, rows, guardEvidence, availability), quarantined_rows: quarantinedRows };
@@ -559,14 +590,19 @@ function isolateAggregateRiskRows(classification, {
     return !row || !ordinaryPriceOnlyRow(row, confirmedPricePolicy);
   })) throw new Error("CONFIRMED_PRICE_SCOPE_INVALID");
   const availability = classification.availability_calibration;
+  const boundedMissingIds = new Set(availability?.missing_offer_ids || []);
+  const missingRows = classification.quarantined_rows || [];
   const proportional = confirmedProportionalStock === true
     && Array.isArray(availability?.reasons)
     && ["PASS", "REVIEW"].includes(availability.result)
     && availability.matched === classification.rows.length
     && availability.newly_unavailable === classification.guard_evidence?.new_oos
-    && availability.reasons.every(value => value === "PRODUCT_FAMILY_OOS");
+    && availability.reasons.every(value => value === "PRODUCT_FAMILY_OOS")
+    && (!boundedMissingIds.size || (boundedMissingIds.size === missingRows.length
+      && missingRows.every(row => row.reason === "SOURCE_VARIANT_MISSING" && row.source === null
+        && boundedMissingIds.has(String(row.offer_id)))));
   const affectedFamilies = new Set(proportional
-    ? availability.concentrated_families.map(family => family.external_product_id)
+    ? [...availability.concentrated_families.map(family => family.external_product_id), ...(availability.incomplete_families || [])]
     : []);
   const proportionalStockIds = [];
   const changeGuard = classification.guard_evidence?.guards.find(guard => guard.guard === "MASS_CHANGE");
