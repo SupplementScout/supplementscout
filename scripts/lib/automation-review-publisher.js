@@ -162,6 +162,14 @@ function expiredQueuedExecution(active, manifest, requests = []) {
     ? request : null;
 }
 
+function approvedReviewReconciliationConflicts(manifest, activeRows, executionRequests) {
+  const incoming = new Set(manifest.rows.map(rowProblemKey));
+  const observed = new Set(manifest.observed_offer_ids.map(id => `${manifest.retailer_id}:${id}`));
+  return activeRows.filter(row => row.review_status === "APPROVED"
+    && observed.has(activeProblemKey(row)) && !incoming.has(rowProblemKey(row))
+    && !expiredQueuedExecution(row, manifest, executionRequests));
+}
+
 function planPublication(manifestInput, activeRowsInput, options = {}) {
   const manifest = validateManifest(manifestInput, options);
   const activeRows = (activeRowsInput || []).filter((row) => ACTIVE_STATUSES.has(row.review_status));
@@ -479,6 +487,7 @@ async function publishReviewManifest(manifestInput, store, options = {}) {
 
 module.exports = {
   ACTIVE_STATUSES,
+  approvedReviewReconciliationConflicts,
   TERMINAL_STATUSES,
   MAX_BATCH_ROWS,
   activeProblemKey,
