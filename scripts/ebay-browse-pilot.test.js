@@ -16,7 +16,7 @@ const { CONFIRMATION: REFRESH_CONFIRMATION, SCOPES: REFRESH_SCOPES, SCOPE: REFRE
 const { approvalConfirmation, approvedFromEnv, bindSemanticEvidence, buildSemanticPlanRows, buildSemanticSourceRows, canonicalHash, fileSha256, loadAndVerifyContract, stableAffiliateUrl, verifyDatabaseBaseline, verifyFreshReport, writeDryRunContract } = require("./lib/ebay-artifact-bound-contract");
 const { assertApplyResult: assertEbayReviewApplyResult, assertCombinedPriceStockReviewExecution, assertCommercialEvidence, assertDatabaseBeforeState: assertEbayDatabaseBeforeState, assertHardPriceReviewExecution, assertIdempotencyPrepared: assertEbayReviewIdempotency, assertPostflightResult: assertEbayReviewPostflight, expectedDeltas: expectedEbayReviewDeltas, loadControlState: loadEbayControlState } = require("./automation-review-ebay-worker");
 const { downloadAndVerify, writeBaselineDiagnostic } = require("./ebay-artifact-bound-verifier");
-const { CONFIRMATION: CANARY_CONFIRMATION, EXPECTED_SCOPE: CANARY_SCOPE, LIVE_EXPECTATIONS: CANARY_LIVE, parseArgs: parseCanaryArgs, validateLiveSources, validateRollout } = require("./ebay-offer-canary-executor");
+const { CONFIRMATION: CANARY_CONFIRMATION, EXPECTED_SCOPE: CANARY_SCOPE, LIVE_EXPECTATIONS: CANARY_LIVE, parseArgs: parseCanaryArgs, validateLiveSources, validateRollout, withEbayPlanExecutor } = require("./ebay-offer-canary-executor");
 const { CONFIRMATION: BATCH_H_CONFIRMATION, EXPECTED_IDENTITIES: BATCH_H_IDENTITIES, parseArgs: parseBatchHArgs, validateRollout: validateBatchHRollout } = require("./ebay-offer-batch-h-executor");
 const { EXPECTED_IDENTITIES: BATCH_H_RECOVERY_IDENTITIES, validateRollout: validateBatchHRecovery } = require("./ebay-offer-batch-h-recovery-executor");
 const { CONFIRMATION: BATCH_I_CONFIRMATION, EXPECTED_IDENTITIES: BATCH_I_IDENTITIES, parseArgs: parseBatchIArgs, validateRollout: validateBatchIRollout } = require("./ebay-offer-batch-i-executor");
@@ -875,6 +875,55 @@ test("eBay full source outage retains evidence without preparing any database pl
   assert.deepEqual(report.blocked_rows.map((row) => row.offer_id), [outage.offer_id]);
 });
 
+test("eBay batch keeps two connections and separate role transactions without retrying a failed offer", async () => {
+  const connections = new Map();
+  const events = [];
+  const connect = async (kind) => {
+    assert(!connections.has(kind));
+    const queries = [];
+    connections.set(kind, queries);
+    return {
+      async query(sql, params) {
+        queries.push(sql);
+        if (sql.startsWith("select session_user")) return { rows: [{ current_user: `retailer_catalogue_production_${kind}` }] };
+        if (sql.includes("approve_product_import_plan")) {
+          assert.equal(kind, "approver");
+          const id = params[0].offer.id;
+          events.push(`approve:${id}`);
+          return { rows: [{ result: { status: "approved", approval_id: id, artifact_sha256: params[1],
+            plan_fingerprint: `plan-${id}`, source_row_fingerprint: `source-${id}` } }] };
+        }
+        if (sql.includes("apply_approved_product_import_plan")) {
+          assert.equal(kind, "executor");
+          const id = params[0];
+          events.push(`apply:${id}`);
+          if (id === "3") throw new Error("execution rejected");
+          return { rows: [{ result: { approval_status: "consumed", plan_fingerprint: params[2], offer_id: id } }] };
+        }
+        return { rows: [] };
+      },
+      async end() { queries.push("closed"); },
+    };
+  };
+  const item = (id) => ({
+    loaded: { artifactSha256: "sealed-artifact", artifact: { run_id: "run" } },
+    entry: { resolved_plan: { offer: { id } }, plan_fingerprint: `plan-${id}`, source_row_fingerprint: `source-${id}` },
+  });
+
+  await assert.rejects(withEbayPlanExecutor(async execute => {
+    for (const id of ["1", "2", "3", "4"]) assert.equal((await execute(item(id))).offer_id, id);
+  }, connect), /execution rejected/);
+
+  assert.deepEqual(events, ["approve:1", "apply:1", "approve:2", "apply:2", "approve:3", "apply:3"]);
+  for (const [kind, queries] of connections) {
+    assert.equal(queries.filter(query => query === "begin").length, 3);
+    assert.equal(queries.filter(query => query === `set local role retailer_catalogue_production_${kind}`).length, 3);
+    assert.equal(queries.filter(query => query === "commit").length, kind === "approver" ? 3 : 2);
+    assert.equal(queries.filter(query => query === "rollback").length, kind === "approver" ? 0 : 1);
+    assert.equal(queries.at(-1), "closed");
+  }
+});
+
 test("eBay per-row preflight isolates identity and commercial review without polluting production artifacts", async (t) => {
   const conflictId = "2582";
   const commercialId = "2549";
@@ -1668,7 +1717,7 @@ test("eBay fresh revalidation evidence is emitted before verification and pendin
   const evidence = source.indexOf('"fresh-revalidation-candidate.json"');
   const verification = source.indexOf("report = verifyFreshReport(approved, report)");
   const pendingBatch = source.indexOf("const binding = (dependencies.writePendingBatch || writePendingBatch)(report, now, outDir)");
-  const execution = source.indexOf("await (dependencies.executePlan || executePlan)(item, KIND)");
+  const execution = source.indexOf("await withEbayPlanExecutor(applyPlans)");
   assert.ok(evidence > 0 && evidence < verification && verification < pendingBatch);
   assert.ok(execution > 0 && source.indexOf('if (options.mode === "execute-apply")') < execution);
   assert.match(source, /plan_row_fingerprints: batch\.manifest\.plan_row_fingerprints/);
