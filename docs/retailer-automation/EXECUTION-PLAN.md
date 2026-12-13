@@ -1,5 +1,20 @@
 # Retailer Automation Consolidation Execution Plan
 
+**13 December 2026 shared commercial refresh calibration — PRE-RELEASE.** Draft
+[#650](https://github.com/SupplementScout/supplementscout/pull/650) contains the
+stock calibration and historical H&B fixture repair. The functional candidate
+reuses the Review Queue worker for delayed schedule delivery and measures routine
+queue capacity with the existing Supabase Metrics API. It binds eBay commercial
+plans to their actual source row, applies proportional stock isolation only to
+confirmed complete PPLabs captures and stages PPLabs ordinary price validation
+behind the database ledger. The production schedule and writer roles are unchanged.
+
+Read-only production validation qualified 13 PPLabs price changes and nine eBay
+price changes. These observations have limited validity and confer no execution
+approval. Historic H&B returns lack a durable verified regular-price anchor.
+Seasonal execution and common price activation for 6 Pack, GYM HIGH and eBay
+remain pending. No production recovery or migration was performed in this phase.
+
 **11 December 2026 PPLabs twice-daily activation preparation.** The manual
 1,315-row freshness execution and replay are complete. The prepared 09:17 and
 21:17 UTC workflow uses the shared guarded runner and keeps the repository gate

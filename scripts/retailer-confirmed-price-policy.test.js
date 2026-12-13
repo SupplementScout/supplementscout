@@ -17,6 +17,58 @@ test("approved activation grants only the prepared adapters bounded price author
   assert.equal(config.rules.maximum_absolute_change_pence, 2000);
 });
 
+test("PPLabs ordinary price proof activates with its SQL ledger entry and preserves the native price ceiling", () => {
+  const profile = { id: 17, slug: "precision-performance-labs" };
+  assert.equal(classifierFixture().classifier.confirmedPricePolicyFor(profile), null);
+  const classifier = compile("scripts/lib/retailer-offer-sync/classifier.js", {
+    "../environment-migrations": {
+      migrationBinding: () => ({ versions: [config.retailers_pending_activation["17"].migration] }),
+    },
+  });
+  const policy = classifier.confirmedPricePolicyFor(profile);
+  assert.deepEqual(policy.registration_price_limits, {
+    maximum_relative_change_basis_points: 2500, maximum_absolute_change_pence: 2000,
+  });
+  const current = { external_product_id: "p", external_variant_id: "v", price: "20.00", shipping_cost: "2.49", in_stock: true };
+  const rows = ["24.99", "25.00"].map((price, index) => ({
+    offer_id: String(index + 1), action: "UPDATE_PRICE", target: current,
+    source: { ...current, price }, changed_fields: { price: true, stock: false, url: false },
+  }));
+  assert.deepEqual(classifier.ordinaryPriceOnlyOfferIds({ rows }, policy), ["1"]);
+  assert.throws(() => classifier.confirmedPricePolicyFor({ ...profile, slug: "wrong" }), /POLICY_INVALID/);
+  assert.equal(classifier.confirmedPricePolicyFor(profile, "staging"), null);
+});
+
+test("seasonal qualification measures a half-price discount and its double-price return against the same regular price", () => {
+  const { qualifySeasonalPricePair } = require("./lib/retailer-offer-sync/classifier");
+  const identity = "a".repeat(64);
+  const target = {
+    offer_id: "122", external_product_id: "p", external_variant_id: "v",
+    source_identity_sha256: identity, price: "30.00", shipping_cost: "3.49", in_stock: true,
+  };
+  const onSale = {
+    external_product_id: "p", external_variant_id: "v", identity_sha256: identity, currency: "GBP",
+    price: "15.00", regular_price: "30.00", sale_price: "15.00", shipping_cost: "3.49",
+  };
+  const regular = { ...onSale, price: "30.00", sale_price: null };
+  assert.equal(qualifySeasonalPricePair(target, onSale, { ...onSale }).kind, "discount");
+  const discounted = { ...target, price: "15.00" };
+  const returned = qualifySeasonalPricePair(discounted, regular, { ...regular });
+  assert.equal(returned.kind, "return-to-regular");
+  assert.equal(returned.regular_pence, 3000);
+  assert.equal(returned.discount_pence, 1500);
+  assert.equal(qualifySeasonalPricePair({ ...target, price: "14.99" }, regular, regular), null);
+  assert.equal(qualifySeasonalPricePair(discounted, regular, { ...regular, regular_price: "31.00" }), null);
+  for (const override of [
+    { currency: "USD" }, { shipping_cost: "0.00" }, { external_variant_id: "wrong" },
+    { identity_sha256: "b".repeat(64) }, { regular_price: "NaN" },
+  ]) {
+    const wrong = { ...regular, ...override };
+    assert.equal(qualifySeasonalPricePair(discounted, wrong, wrong), null);
+  }
+  assert.equal(qualifySeasonalPricePair({ ...discounted, in_stock: false }, regular, regular), null);
+});
+
 test("legacy captured-wave shape remains held with the new policy disabled", async () => {
   const fixture = priceWaveFixture({ enabled: false, mixed: 36, stockOnly: 8 });
   const run = await fixture.engine.buildRun("production", fixture.state, null, null, true);

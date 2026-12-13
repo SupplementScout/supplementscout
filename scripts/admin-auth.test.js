@@ -976,6 +976,7 @@ test("Review Queue reports immediate and scheduled delivery honestly without pro
 
 test("Automation Review Queue scheduled worker processes the oldest bounded queue batch", async () => {
   const { assertContext, isSafeRevalidation, run, safeErrorCode, selectCompatibleRequests } = require("./automation-review-queue-worker");
+  const checkCapacity = async () => ({ status: "PASS" });
   const env = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule", GITHUB_REF: "refs/heads/main", GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_SERVER_URL: "https://github.com", GITHUB_RUN_ID: "123", GITHUB_SHA: "a".repeat(40), NEXT_PUBLIC_SUPABASE_URL: "https://example.test", SUPABASE_SERVICE_ROLE_KEY: "control" };
   assert.doesNotThrow(() => assertContext(env));
   assert.throws(() => assertContext({ ...env, GITHUB_REF: "refs/heads/other" }), /QUEUE_WORKER_REPOSITORY_INVALID/);
@@ -988,7 +989,7 @@ test("Automation Review Queue scheduled worker processes the oldest bounded queu
   const query = { select: () => query, eq: () => query, order: () => query, limit: async () => ({ data: [request], error: null }) };
   const db = { from: () => query, rpc: async (_name, args) => { checkpoints.push(args); return { data: { status: args.p_new_status }, error: null }; } };
   const reports = [];
-  const result = await run({ env, client: db, persistReport: (report) => reports.push(report), runEbay: async (options) => { calls.push(options); return { result: "PASS", database_writes: 1 }; } });
+  const result = await run({ env, client: db, checkCapacity, persistReport: (report) => reports.push(report), runEbay: async (options) => { calls.push(options); return { result: "PASS", database_writes: 1 }; } });
   assert.equal(result.selection_mode, "scheduled-batch");
   assert.equal(result.processed, 1);
   assert.equal(reports.length, 1);
@@ -999,7 +1000,7 @@ test("Automation Review Queue scheduled worker processes the oldest bounded queu
   const exactFilters = [];
   const exactQuery = { select: () => exactQuery, eq: (field, value) => (exactFilters.push([field, value]), exactQuery), limit: async (value) => (assert.equal(value, 1), { data: [request], error: null }) };
   const exactCalls = [];
-  const exactResult = await run({ env: exactEnv, client: { from: () => exactQuery }, persistReport: () => {}, runEbay: async (options) => { exactCalls.push(options); return { result: "PASS", database_writes: 1 }; } });
+  const exactResult = await run({ env: exactEnv, client: { from: () => exactQuery }, checkCapacity, persistReport: () => {}, runEbay: async (options) => { exactCalls.push(options); return { result: "PASS", database_writes: 1 }; } });
   assert.equal(exactResult.selection_mode, "exact-request");
   assert.equal(exactResult.processed, 1);
   assert.deepEqual(exactFilters, [["status", "QUEUED"], ["id", request.id]]);
@@ -1010,7 +1011,7 @@ test("Automation Review Queue scheduled worker processes the oldest bounded queu
     /QUEUE_WORKER_EXACT_REQUEST_UNAVAILABLE/,
   );
   await assert.rejects(
-    () => run({ env, client: db, persistReport: (report) => reports.push(report), runEbay: async () => { const error = new Error("unsafe upstream detail"); error.databaseWrites = 20; throw error; } }),
+    () => run({ env, client: db, checkCapacity, persistReport: (report) => reports.push(report), runEbay: async () => { const error = new Error("unsafe upstream detail"); error.databaseWrites = 20; throw error; } }),
     (error) => error.message === "QUEUE_WORKER_BATCH_FAILED:1" && error.report.failed[0].error_code === "QUEUE_WORKER_REQUEST_FAILED",
   );
   assert.equal(reports.length, 2);
@@ -1035,6 +1036,7 @@ test("Automation Review Queue scheduled worker processes the oldest bounded queu
   const staleResult = await run({
     env,
     client: { from: () => staleQuery },
+    checkCapacity,
     persistReport: (report) => staleReports.push(report),
     readRequestStatus: async () => "EXPIRED",
     runEbay: async (options) => {
@@ -1060,6 +1062,84 @@ test("Automation Review Queue scheduled worker processes the oldest bounded queu
   ]);
   assert.deepEqual(compatibility.selected.map((item) => item.id), ["fit-1", "ebay-1", "fit-2"]);
   assert.deepEqual(compatibility.deferred.map((item) => item.id), ["ten-1"]);
+});
+
+test("Automation Review Queue scheduled worker defers approved rows before claiming them if capacity is unavailable", async () => {
+  const { run } = require("./automation-review-queue-worker");
+  const env = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule", GITHUB_REF: "refs/heads/main",
+    GITHUB_REPOSITORY: "SupplementScout/supplementscout", NEXT_PUBLIC_SUPABASE_URL: "https://example.test", SUPABASE_SERVICE_ROLE_KEY: "control" };
+  const request = { id: "11111111-1111-4111-8111-111111111111", retailer_slug: "ebay-uk", workflow_name: "automation-review-queue-worker.yml" };
+  const queue = { select: () => queue, eq: () => queue, order: () => queue, limit: async () => ({ data: [request], error: null }) };
+  const result = await run({ env, client: { from: () => queue }, persistReport: () => {},
+    checkCapacity: async () => ({ status: "DEFER", reason: "RESOURCE_HEADROOM_LOW" }),
+    runEbay: async () => assert.fail("worker must leave the request queued") });
+  assert.equal(result.processed, 0);
+  assert.equal(result.database_writes, 0);
+  assert.deepEqual(result.deferred, [request.id]);
+});
+
+test("Automation Review Queue scheduled worker trusts only a naturally delivered main Watchdog and distinguishes missing from queued delivery", async () => {
+  const { isTrustedWatchdogDelivery } = require("./lib/automation-review-worker-control");
+  const { watchdogFallbackDue } = require("./automation-review-queue-worker");
+  const repository = { full_name: "SupplementScout/supplementscout" };
+  const env = { GITHUB_RUN_ATTEMPT: "1", GITHUB_TOKEN: "actions-read",
+    GITHUB_WORKFLOW_REF: "SupplementScout/supplementscout/.github/workflows/automation-review-queue-worker.yml@refs/heads/main" };
+  const event = { action: "completed", repository, workflow: { path: ".github/workflows/automation-reliability-watchdog.yml" },
+    workflow_run: { repository, head_repository: repository, head_branch: "main", event: "schedule",
+      run_attempt: 1, status: "completed", conclusion: "failure", head_sha: "1".repeat(40) } };
+  assert.equal(isTrustedWatchdogDelivery(env, event), true);
+  for (const override of [{ event: "workflow_dispatch" }, { run_attempt: 2 }, { head_branch: "pull/1" }, { head_repository: { full_name: "fork/supplementscout" } }]) {
+    assert.equal(isTrustedWatchdogDelivery(env, { ...event, workflow_run: { ...event.workflow_run, ...override } }), false);
+  }
+  assert.equal(isTrustedWatchdogDelivery({ ...env, GITHUB_RUN_ATTEMPT: "2" }, event), false);
+  assert.equal(isTrustedWatchdogDelivery(env, { ...event, workflow: { path: ".github/workflows/other.yml" } }), false);
+  const now = Date.parse("2026-12-13T13:13:54Z");
+  const run = { event: "schedule", head_branch: "main", status: "completed", created_at: "2026-12-13T01:29:50Z" };
+  const respond = value => async (url, options) => {
+    assert.match(url, /^https:\/\/api\.github\.com\/repos\/SupplementScout\/supplementscout\//);
+    assert.equal(options.redirect, "error");
+    return { ok: true, json: async () => value };
+  };
+  const due = latest => watchdogFallbackDue(env, respond({ total_count: 1, workflow_runs: [latest] }), () => now);
+  assert.equal(await due(run), true);
+  assert.equal(await due({ ...run, status: "queued" }), false);
+  assert.equal(await due({ ...run, created_at: "2026-12-13T12:43:54Z" }), false);
+  await assert.rejects(() => due({ ...run, event: "workflow_dispatch" }), /QUEUE_WORKER_SCHEDULE_EVIDENCE_INVALID/);
+});
+
+test("Automation Review Queue scheduled worker measures resource headroom without accepting stale or broken counters", async () => {
+  const { checkRetailerResourceCapacity } = require("./lib/retailer-resource-capacity");
+  const env = { NEXT_PUBLIC_SUPABASE_URL: "https://aftboxmrdgyhizicfsfu.supabase.co", SUPABASE_SERVICE_ROLE_KEY: "fixture" };
+  const sample = (delta, queued) => [
+    `node_disk_reads_completed_total{device="nvme0n1"} ${100 + delta}`,
+    'node_disk_writes_completed_total{device="nvme0n1"} 50',
+    'node_disk_read_bytes_total{device="nvme0n1"} 500',
+    'node_disk_written_bytes_total{device="nvme0n1"} 250',
+    `node_disk_io_now{device="nvme0n1"} ${queued}`,
+    `node_cpu_seconds_total{cpu="0",mode="idle"} ${1000 + delta}`,
+    'node_cpu_seconds_total{cpu="0",mode="iowait"} 5',
+    'node_memory_MemTotal_bytes 1000',
+    'node_memory_MemAvailable_bytes 500',
+  ].join("\n");
+  const measure = async (delta, queued = 0) => {
+    let elapsed = 0, calls = 0;
+    return checkRetailerResourceCapacity(env, {
+      now: () => elapsed,
+      wait: async ms => { elapsed += ms; },
+      fetchImpl: async (url, options) => {
+        assert.equal(url, env.NEXT_PUBLIC_SUPABASE_URL + "/customer/v1/privileged/metrics");
+        assert.equal(options.redirect, "error");
+        return { ok: true, text: async () => calls++ === 0 ? sample(0, 0) : sample(delta, queued) };
+      },
+    });
+  };
+  assert.equal((await measure(70)).status, "PASS");
+  assert.equal((await measure(70, 1)).reason, "RESOURCE_HEADROOM_LOW");
+  assert.equal((await measure(20000)).reason, "RESOURCE_HEADROOM_LOW");
+  assert.equal((await measure(0)).reason, "RESOURCE_METRICS_INCOMPLETE");
+  assert.equal((await measure(-5)).reason, "RESOURCE_DISK_COUNTER_DISCONTINUITY");
+  assert.equal((await checkRetailerResourceCapacity({ ...env, NEXT_PUBLIC_SUPABASE_URL: "https://example.test" },
+    { fetchImpl: async () => assert.fail("credentials must stay on the production project") })).reason, "RESOURCE_PROJECT_BINDING_MISMATCH");
 });
 
 test("Automation Review Queue refresh publishes only a same-run zero-catalogue-write request", () => {

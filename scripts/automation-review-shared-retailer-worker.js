@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { canonicalJson, normalizeDecimalString } = require("./lib/canonical-json");
-const { checkpoint, controlClient, invariant, loadControlState } = require("./lib/automation-review-worker-control");
+const { checkpoint, controlClient, invariant, isReviewWorkerDelivery, loadControlState } = require("./lib/automation-review-worker-control");
 const { adaptersForWorkerKind } = require("./lib/automation-review-adapter-registry");
 const { prepareAutomationReviewDecision, prepareAutomationReviewIdempotencyTransition } = require("./lib/retailer-offer-sync/automation-review-decision");
 const { run: runPostflight } = require("./retailer-offer-refresh-postflight");
@@ -45,7 +45,7 @@ function parseArgs(argv) {
 }
 
 function assertContext(adapter, env = process.env) {
-  invariant(env.GITHUB_ACTIONS === "true" && ["workflow_dispatch", "schedule"].includes(env.GITHUB_EVENT_NAME)
+  invariant(env.GITHUB_ACTIONS === "true" && isReviewWorkerDelivery(env)
     && env.GITHUB_REF === "refs/heads/main" && env.GITHUB_REPOSITORY === "SupplementScout/supplementscout", "WORKER_CONTEXT_INVALID");
   invariant(env.SUPABASE_SERVICE_ROLE_KEY && env.NEXT_PUBLIC_SUPABASE_URL, "WORKER_CONTROL_CREDENTIAL_MISSING");
   for (const role of ["VALIDATOR", "APPROVER", "EXECUTOR"]) invariant(env[`${adapter.rolePrefix}_${role}_DATABASE_URL`], "WORKER_ROLE_CREDENTIAL_MISSING");

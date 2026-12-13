@@ -87,6 +87,7 @@ function projectPartnerizeRows(bytes, { storeUrl, reviewedIdentities = [] }) {
   invariant(store.protocol === "https:" && store.pathname === "/" && !store.username && !store.password && !store.hash && !store.search, "PARTNERIZE_STORE_ORIGIN_INVALID");
   const seen = new Set();
   const evidenceRows = parsed.map(row => Object.freeze({ ...row }));
+  const seasonalQuotes = [];
   const sourceVariants = evidenceRows.map(row => {
     invariant(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(row.sku) && !seen.has(row.sku), "PARTNERIZE_SOURCE_IDENTITY_INVALID_OR_DUPLICATE");
     seen.add(row.sku);
@@ -117,6 +118,14 @@ function projectPartnerizeRows(bytes, { storeUrl, reviewedIdentities = [] }) {
       observed_identity_sha256: identityHash,
       changed_identity_fields: changed,
     };
+    if (validation.status === "VALID" && validation.identity_status === "VERIFIED" && stock === true) {
+      seasonalQuotes.push({
+        external_product_id: row.sku, external_variant_id: row.sku,
+        identity_sha256: identityHash, currency: "GBP",
+        price: money(selected), regular_price: money(regular),
+        sale_price: money(sale), shipping_cost: money(shipping),
+      });
+    }
     return {
       external_product_id: row.sku, external_variant_id: row.sku, external_sku: row.sku, external_gtin: row.gtin,
       product_handle: link.merchant_url ? new URL(link.merchant_url).pathname.replace(/^\/+|\/+$/g, "") : null,
@@ -129,6 +138,7 @@ function projectPartnerizeRows(bytes, { storeUrl, reviewedIdentities = [] }) {
     products: sourceVariants.map(row => ({ external_product_id: row.external_product_id, variants: [{ external_variant_id: row.external_variant_id }] })),
     sourceVariants,
     evidenceRows: Object.freeze(evidenceRows),
+    seasonalQuotes,
     raw_source_fingerprint: digest(bytes),
     semantic_source_fingerprint: digest(sourceVariants),
   };

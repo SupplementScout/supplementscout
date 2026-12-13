@@ -457,7 +457,7 @@ async function prepareScope(scope, evaluation, mode, dependencies, stamp, approv
       sourceSnapshotFingerprint: snapshotHash,
     });
     artifactRows = [built.record];
-    result = { report: { approvedRows: [{ importPlan: built.plan }] } };
+    result = { report: { approvedRows: [{ rowNumber: 2, row: built.record, importPlan: built.plan }] } };
   }
   const outDir = dependencies.outDir || OUT;
   const artifactPath = mode === "prepare-apply" ? pendingArtifact(scope, outDir) : path.join(outDir, `artifact-${scope.offer_id}-${stamp}.json`);
