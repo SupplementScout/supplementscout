@@ -6,23 +6,35 @@
    seasonal path and automated proportional stock guard in one review. Ordinary
    eBay and GYM HIGH prices are already released in
    [#654](https://github.com/SupplementScout/supplementscout/pull/654) at
-   `4592984e4d04d55476b62d431b249fdb97567a74`. Confirm production behavior from
-   natural runs after this release. Mixed-batch seasonal execution remains gated
-   by exact validator lineage and a qualified observation producer. The
-   permanent 10 Reps source remains blocked upstream by HTTP 403.
+   `4592984e4d04d55476b62d431b249fdb97567a74`. Natural eBay run
+   [49158955376](https://github.com/SupplementScout/supplementscout/actions/runs/49158955376)
+   verified 227 refreshes including nine prices, with fresh idempotency.
+   GYM HIGH awaits a natural confirmed-price case. Seasonal mixed-batch execution
+   remains gated by validator lineage and qualified observations. The H&B producer
+   proposal [#657](https://github.com/SupplementScout/supplementscout/pull/657)
+   and the bounded 6 Pack price wave [#658](https://github.com/SupplementScout/supplementscout/pull/658)
+   await review. The permanent 10 Reps source returns HTTP 403.
 2. **Reliability — natural evidence pending.** Read the PPLabs 21:17 UTC
    scheduled execution, the first natural eBay and GYM HIGH pricing runs and any
    Review Queue fallback. Verify postflight and idempotency from retained
    artifacts. PPLabs migration 20261213150000 remains pending [#652](https://github.com/SupplementScout/supplementscout/pull/652)
    with separate owner approval and a clear control queue required before apply.
+   Whey Okay run [49131236947](https://github.com/SupplementScout/supplementscout/actions/runs/49131236947)
+   committed 575 confirmations. Its report counted four stock changes held in
+   review. The corrected deltas come from the sealed executable plans. The
+   retained postflight and independent production readback agree on 575 refreshes,
+   14 held rows and zero stock or price changes.
 3. **Resource cost — bounded read-back.** Measure technical approval and
    execution growth using existing metadata and retained receipts. Keep
-   approval and replay checks authoritative. Any optimization needs a measured
-   baseline and a regression on the existing protected path.
-4. **Onboarding — qualify an existing adapter offline.** Extend the
-   [retailer onboarding runbook](../retailer-onboarding-runbook.md) with a single
-   reusable intake and activation path. Use existing adapters, exact
-   manifests, validators, Review Queue and monitoring evidence.
+   approval and replay checks authoritative. Draft [#656](https://github.com/SupplementScout/supplementscout/pull/656)
+   reuses eBay metadata and role connections and isolates a protected decision
+   before Review Queue publication. The existing resource guard deferred one
+   approved Fit House request with zero writes in
+   [49145099337](https://github.com/SupplementScout/supplementscout/actions/runs/49145099337).
+4. **Onboarding — offline rehearsal complete.** The existing
+   [retailer onboarding runbook](../retailer-onboarding-runbook.md) is extended
+   in #656. The 96-record rehearsal verified 26 existing and 70 new candidates
+   and two dependency-safe plan previews of 50 and 46 rows.
 
 **13 December 2026 durable seasonal prices — local execution candidate.**
 The existing 90-day price history qualifier now feeds the guarded GYM HIGH

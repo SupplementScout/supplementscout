@@ -335,6 +335,23 @@ test("H&B qualification intersects the existing registration policy using exact 
   }
 });
 
+test("Whey Okay excludes held stock changes from the postflight scope and expected deltas", async t => {
+  const directory = fs.mkdtempSync(path.join(ROOT, "tmp", "whey-aggregate-postflight-"));
+  t.after(() => {
+    assert(path.resolve(directory).startsWith(path.join(ROOT, "tmp") + path.sep));
+    fs.rmSync(directory, { recursive: true, force: true });
+  });
+  const fixture = priceWaveFixture({ profile: "whey-okay", ordinary: 0, stockOnly: 4 });
+  const env = { GITHUB_SHA: "7".repeat(40), WHEY_OKAY_REFRESH_PHASE: "preflight" };
+  await fixture.engine.fixtureDryRun(fixture.state, directory, env);
+  const report = JSON.parse(fs.readFileSync(path.join(directory, "production-preflight-dry-run.json"), "utf8"));
+  assert.equal(report.review_rows.filter(row => row.reason === "MASS_OOS").length, 4);
+  assert.equal(report.expected_deltas.logical_field_deltas.offer_stock_updates, 0);
+  assert.equal(report.expected_deltas.logical_field_deltas.last_checked_at_updates, fixture.state.records.length - 4);
+  assert.equal(report.execution_offer_ids.length, report.executable_plan_count);
+  assert(report.review_rows.every(row => !report.execution_offer_ids.includes(row.offer_id)));
+});
+
 for (const profileKey of ["simply-supplements", "jons-supplements", "whey-okay"]) {
   test(`${profileKey} publishes larger prices through the existing manual review contract without an approval`, async t => {
     const directory = fs.mkdtempSync(path.join(ROOT, "tmp", "confirmed-price-publication-"));
