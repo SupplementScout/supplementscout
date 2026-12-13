@@ -33,6 +33,19 @@ PR #651 main checks passed and Vercel Production deployed as
 `dpl_EjMdEDwpbpGrzs3V759DGyqJK4bu`. Before execution the 17:23 UTC read-only
 capture isolated the same 213 offers and the validator accepted all 22 prices.
 
+**13 December 2026 6 Pack independent restocks — Draft [#658](https://github.com/SupplementScout/supplementscout/pull/658).**
+The retained run isolated 73 newly unavailable offers and one restock. Offer
+`2174` was still out of stock in the database at 21:48 UTC. The bounded native
+read at 21:55 UTC confirmed variant `28831` as available at the same GBP37.99
+and GBP4.99 delivery, with the same approved product URL.
+During a mass OOS alert, the existing bounded confirmation window can qualify
+a stock-only restock after matching native page observations and verifying its
+exact Store API membership. The executor binds the observation and original
+expiry to the standard existing-offer plan. The remaining changes stay subject
+to the same aggregate guards. The receipt-bound idempotency path verifies the
+committed restock alongside other committed rows. The targeted live read did
+not produce an executable batch or alter the production offer.
+
 **13 December 2026 PPLabs price-policy preparation.**
 [#652](https://github.com/SupplementScout/supplementscout/pull/652) merged as
 `244947e0fb03b378152aaadff1711b944ea79ae2` with the reviewed tree. It registers

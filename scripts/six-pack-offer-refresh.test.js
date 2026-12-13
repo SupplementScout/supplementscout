@@ -1956,6 +1956,81 @@ test("6 Pack releases only independently confirmed prices during a stock wave th
   assert.throws(() => require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest), /confirmation is invalid or expired/);
 });
 
+test("6 Pack confirms a pure restock independently during MASS_OOS and preserves the other holds", async () => {
+  const simple = manifest.rows.filter(row => row.external_product_id === row.external_variant_id);
+  const newlyUnavailable = simple.slice(0, 7);
+  const [changedCapture, missingMembership, mixed] = simple.slice(7, 10);
+  const restock = manifest.rows.find(row => row.offer_id === "2174");
+  const source = fixture(new Map([[mixed.external_variant_id, 10.25 + manifest.rows.indexOf(mixed)]]));
+  const records = new Map(source.state.records.map(record => [String(record.offer.id), record]));
+  for (const row of newlyUnavailable) source.byProduct.get(row.external_product_id).product_offer.in_stock = false;
+  for (const row of [restock, changedCapture, missingMembership, mixed]) records.get(row.offer_id).offer.in_stock = false;
+  const requests = [];
+  const readLive = async (id, capture) => {
+    const value = structuredClone(source.byProduct.get(id));
+    if (capture.maximumAttempts === 1) {
+      assert.equal(capture.revalidate, true);
+      if (id === changedCapture.external_product_id) value.product_offer.in_stock = false;
+    }
+    return { ...value, captured_at: capture.capturedAt,
+      source_provenance: { body_complete: true, http_status: 200, html_sha256: value.html_sha256 } };
+  };
+  const output = paths();
+  const { report } = await run({ target: "production", ...output, isolateUnsafe: true }, {
+    state: source.state, readLive,
+    readStoreProduct: async (id) => {
+      requests.push(id);
+      const live = source.byProduct.get(id);
+      const isSimple = live.product_offer && id !== missingMembership.external_product_id;
+      return { external_product_id: id, permalink: live.canonical_url, type: isSimple ? "simple" : "variable",
+        variations: live.variations };
+    },
+  });
+  assert.equal(report.result, "PASS_WITH_REVIEW");
+  assert.equal(report.database_writes, 0);
+  assert.deepEqual(report.confirmed_restock_evidence.map(proof => proof.offer_id), [restock.offer_id]);
+  assert.deepEqual(new Set(requests), new Set([restock, changedCapture, missingMembership].map(row => row.external_product_id)));
+  assert.deepEqual(new Set(report.review_rows.map(row => row.offer_id)),
+    new Set([...newlyUnavailable, changedCapture, missingMembership, mixed].map(row => row.offer_id)));
+  assert.equal(report.full_scope_guard_evidence.guards.find(guard => guard.guard === "MASS_OOS").result, "BLOCK");
+  assert(report.guard_evidence.guards.every(guard => guard.result === "PASS"));
+
+  const { artifact, artifactSha256 } = loadDryRunArtifact(output.artifact);
+  const { validateArtifactScope, executeApprovedPlans } = require("./six-pack-offer-refresh-executor");
+  const plans = validateArtifactScope(artifact, manifest);
+  const restockEntry = plans.find(entry => entry.restock_confirmation_expires_at);
+  assert.equal(restockEntry.resolved_plan.offer.id, restock.offer_id);
+  assert.equal(restockEntry.resolved_plan.price_history.action, "noop");
+  assert.equal(restockEntry.resolved_plan.retailer_product.action, "noop");
+  assert.equal((await executeApprovedPlans(plans, async entry => entry))[0], restockEntry);
+  const tampered = structuredClone(artifact);
+  const tamperedSource = tampered.source_rows.find(row => row.row_number === restockEntry.row_number).normalized_source_row;
+  tamperedSource.restock_confirmation.observation_sha256 = "f".repeat(64);
+  assert.throws(() => validateArtifactScope(tampered, manifest), /Independent restock confirmation is invalid or expired/);
+  const failed = structuredClone(artifact);
+  const altered = failed.source_rows.find(row => row.row_number === restockEntry.row_number).normalized_source_row;
+  altered.restock_confirmation.second_captured_at = altered.restock_confirmation.first_captured_at;
+  assert.throws(() => validateArtifactScope(failed, manifest), /Independent restock confirmation is invalid or expired/);
+
+  const receipts = plans.map(({ resolved_plan: plan }) => {
+    Object.assign(records.get(plan.offer.id).offer, plan.offer.values);
+    return { offer_id: plan.offer.id, approval_id: crypto.randomUUID(), consumed_at: new Date().toISOString() };
+  });
+  const receiptPath = output.report.replace(/\.json$/, "-restock-receipt.json");
+  fs.writeFileSync(receiptPath, JSON.stringify({ schema_version: 1, kind: "six-pack-approved-offer-refresh-execution",
+    result: "PASS", target_project_ref: report.target_project_ref, manifest_sha256: report.manifest_sha256,
+    artifact_sha256: artifactSha256, blocked_row_count: 0, completed_at: new Date().toISOString(),
+    executed_plan_count: plans.length, executable_plan_count: plans.length,
+    execution_offer_ids: receipts.map(row => row.offer_id), rows: receipts }));
+  const { report: idempotency } = await run({ target: "production", ...paths(), isolateUnsafe: true, requireNoChange: true,
+    verifyExecution: receiptPath }, {
+    state: source.state, readLive, readStoreProduct: () => assert.fail("Postflight cannot qualify another restock"),
+  });
+  assert.equal(idempotency.verified_execution.verified_offer_count, plans.length);
+  assert.equal(idempotency.action_counts.UPDATE_STOCK, undefined);
+  assert.equal(idempotency.database_writes, 0);
+});
+
 test("6 Pack advances a bounded price wave and independently verifies only committed offers", async () => {
   const promoted = manifest.rows.slice(0, Math.ceil(manifest.rows.length * 0.22));
   const source = fixture(new Map(promoted.map(row => [row.external_variant_id, 10.25 + manifest.rows.indexOf(row)])));
