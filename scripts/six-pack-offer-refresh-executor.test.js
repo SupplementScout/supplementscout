@@ -4,6 +4,7 @@ const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const test = require("node:test");
 const manifest = require("../config/retailers/six-pack-approved-offer-manifest.json");
+const { ZERO_FIELDS, ZERO_ROWS } = require("./lib/retailer-offer-sync/action-contract");
 const { loadReviewedMassOosManifest } = require("./six-pack-offer-refresh");
 const {
   executeApprovedPlans,
@@ -76,11 +77,14 @@ function artifact() {
         product: { action: "existing", id: row.canonical_product_id },
         product_variant: { action: "existing", id: row.canonical_variant_id },
         retailer: { action: "existing", id: "11" },
-        retailer_product: { action: "noop", id: row.mapping_id },
+        retailer_product: { action: "noop", id: row.mapping_id, values: { external_url: row.clean_offer_url } },
         offer: { action: "verify_no_change", id: row.offer_id, values: { price: "10.00", shipping_cost: "4.99", total_price: "14.99", in_stock: true, url: "https://6pack-supplements.co.uk/product/test/", last_checked_at: createdAt } },
         price_history: { action: "noop" },
         approval: { approved: false, approval_type: "none" },
-        expected_state: { offer: { price: "10.00", shipping_cost: "4.99", total_price: "14.99", in_stock: true, url: "https://6pack-supplements.co.uk/product/test/", last_checked_at: previousCheckedAt } },
+        expected_state: {
+          retailer_product: { external_url: row.clean_offer_url },
+          offer: { price: "10.00", shipping_cost: "4.99", total_price: "14.99", in_stock: true, url: "https://6pack-supplements.co.uk/product/test/", last_checked_at: previousCheckedAt },
+        },
       },
     })),
   };
@@ -141,6 +145,10 @@ test("full approved freshness plan executes every one of the 506 verified rows",
     executed_plan_count: manifest.approved_mapping_count,
     review_row_count: 0,
     blocked_row_count: 0,
+    expected_deltas: {
+      row_count_deltas: ZERO_ROWS,
+      logical_field_deltas: { ...ZERO_FIELDS, last_checked_at_updates: manifest.approved_mapping_count },
+    },
   });
 });
 
@@ -191,6 +199,10 @@ test("executor counts and executes only the 492 approved plans in a reviewed mix
     executed_plan_count: 492,
     review_row_count: 14,
     blocked_row_count: 0,
+    expected_deltas: {
+      row_count_deltas: ZERO_ROWS,
+      logical_field_deltas: { ...ZERO_FIELDS, last_checked_at_updates: 492 },
+    },
   });
   assert.equal(executedOfferIds.length, 492);
   assert.deepEqual(executedOfferIds, mixed.plans.map((entry) => String(entry.resolved_plan.offer.id)));
@@ -247,7 +259,12 @@ test("standard price update requires atomic history and preserves the mapping", 
   plan.offer.values.price = "11.00";
   plan.offer.values.total_price = "15.99";
   plan.price_history.action = "create";
-  assert.equal(validateArtifactScope(value, manifest).length, 506);
+  const plans = validateArtifactScope(value, manifest);
+  assert.equal(plans.length, 506);
+  assert.deepEqual(executionCounts(plans, plans, manifest.approved_mapping_count).expected_deltas, {
+    row_count_deltas: { ...ZERO_ROWS, price_history: 1 },
+    logical_field_deltas: { ...ZERO_FIELDS, last_checked_at_updates: 506, offer_price_updates: 1, offer_total_updates: 1 },
+  });
 
   const missingHistory = artifact();
   missingHistory.plans[0].resolved_plan.meta.operation_type = "standard_import";
