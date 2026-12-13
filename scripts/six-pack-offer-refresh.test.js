@@ -51,6 +51,17 @@ test("owner catalogue block exits 2 and cannot cause a full source retry", () =>
   assert.doesNotMatch(result.stderr, /network forbidden/);
 });
 
+test("an unavailable idempotency receipt exits 2 without rereading production", () => {
+  const missing = paths().report;
+  const code = `require(${JSON.stringify(path.join(__dirname, "six-pack-offer-refresh.js"))}).main(
+    {target:'production',requireNoChange:true,verifyExecution:${JSON.stringify(missing)}},
+    {get state(){throw Error('readback forbidden')}});`;
+  const result = spawnSync(process.execPath, ["-e", code], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(result.status, 2);
+  assert.match(result.stderr, /IDEMPOTENCY_RECEIPT_INVALID/);
+  assert.doesNotMatch(result.stderr, /readback forbidden/);
+});
+
 const unbuyableHtml = fs.readFileSync(path.join(__dirname, "test-fixtures/six-pack-theme-unbuyable-parent.html"), "utf8");
 const unbuyableUrl = "https://6pack-supplements.co.uk/product/skull-labs-angel-dust-pump-pre-workout-fruit-killer-flavor/";
 const unbuyableName = "Skull Labs Angel Dust PUMP Pre-Workout";
