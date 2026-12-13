@@ -845,6 +845,36 @@ test("eBay refresh isolates one source failure per row and keeps a systemic mult
   assert.doesNotMatch(source, /SOURCE_READ_FAILED[\s\S]{0,300}in_stock:\s*false/);
 });
 
+test("eBay full source outage retains evidence without preparing any database plans", async (t) => {
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-source-outage-test-"));
+  t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
+  const outage = REFRESH_SCOPES[0];
+  const evaluations = new Map(REFRESH_SCOPES.map((scope) => [scope.offer_id, {
+    item_id: scope.external_variant_id,
+    decision: "AUTO_ELIGIBLE",
+    continuity: { eligible: true, tier: "test_exact" },
+  }]));
+  evaluations.set(outage.offer_id, {
+    item_id: outage.external_variant_id,
+    decision: "NOT_FOUND",
+    blockers: ["SOURCE_READ_FAILED"],
+    source_error: "SOURCE_READ_FAILED",
+    source_failure_scope: "GLOBAL",
+    http_metadata: { status: 503 },
+    continuity: { eligible: false, tier: "blocked" },
+  });
+
+  const report = await runRefresh({ mode: "dry-run" }, {
+    env: {}, config: {}, token: "test-token", outDir, evaluations,
+    runImportRows: () => assert.fail("An already blocked source must not plan any row"),
+    writeDryRunArtifact: () => assert.fail("An already blocked source must not prepare an artifact"),
+  });
+  assert.equal(report.result, "BLOCK");
+  assert.deepEqual(report.execution_offer_ids, []);
+  assert.equal(report.source_row_fingerprints.length, REFRESH_SCOPES.length);
+  assert.deepEqual(report.blocked_rows.map((row) => row.offer_id), [outage.offer_id]);
+});
+
 test("eBay per-row preflight isolates identity and commercial review without polluting production artifacts", async (t) => {
   const conflictId = "2582";
   const commercialId = "2549";

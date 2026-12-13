@@ -4,7 +4,7 @@ const crypto = require("node:crypto");
 const { isDeepStrictEqual } = require("node:util");
 const { assertConfig, evaluateItem, DEFAULT_POLICY, getApplicationToken } = require("./lib/ebay-browse-pilot");
 const { boundedSourceFetch } = require("./lib/bounded-source-fetch");
-const { loadDryRunArtifact, runImportRows, writeDryRunArtifact } = require("./import-products");
+const { createManualDryRunPlanner, loadDryRunArtifact, runImportRows, writeDryRunArtifact } = require("./import-products");
 const { executePlan } = require("./ebay-offer-canary-executor");
 const { buildVerifiedNoChangeDryRun } = require("./verified-no-change-offer-refresh");
 const { buildExistingOfferUpdatePlan } = require("./lib/retailer-offer-sync/existing-offer-plan");
@@ -631,15 +631,18 @@ async function run(options, dependencies = {}) {
     source_retry: evaluation.source_retry || null,
     http_metadata: evaluation.http_metadata || null,
   }]);
-  const prepared = [];
-  for (let index = 0; index < SCOPES.length; index += 1) {
-    if (!evaluations[index].continuity.eligible) continue;
-    const preparedScope = await prepareScope(SCOPES[index], evaluations[index], options.mode, dependencies, stamp,
-      scheduledPrices && options.mode === "prepare-apply" ? evaluations[index].captured_at : null);
-    prepared.push(preparedScope);
-    if (preparedScope.evaluation) evaluations[index] = preparedScope.evaluation;
-  }
   const { globalBlocked, sourceFailureReview } = partitionSourceFailures(unsafeRows);
+  const prepared = [];
+  if (globalBlocked.length === 0) {
+    const planning = { ...dependencies, runImportRows: dependencies.runImportRows || createManualDryRunPlanner() };
+    for (let index = 0; index < SCOPES.length; index += 1) {
+      if (!evaluations[index].continuity.eligible) continue;
+      const preparedScope = await prepareScope(SCOPES[index], evaluations[index], options.mode, planning, stamp,
+        scheduledPrices && options.mode === "prepare-apply" ? evaluations[index].captured_at : null);
+      prepared.push(preparedScope);
+      if (preparedScope.evaluation) evaluations[index] = preparedScope.evaluation;
+    }
+  }
   const identityReview = unsafeRows.filter((row) => row.source_error !== "SOURCE_READ_FAILED").map((row) => ({ ...row, review_type: "IDENTITY_CONFLICT" }));
   const importerIdentityReview = prepared.flatMap(({ review }) => review && review.review_type !== "POLICY_REVIEW" ? [review] : []);
   const policyReview = prepared.flatMap(({ review }) => review?.review_type === "POLICY_REVIEW" ? [review] : []);
