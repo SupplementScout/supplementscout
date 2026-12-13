@@ -117,6 +117,17 @@ checkpoint below; historical evidence and PR603/604 remain intact. Scheduled
 delivery, Phase A,10Reps and SEO remain outside scope; no further run dispatched.
 Evidence: [qualification consistency](HB-QUALIFICATION-CONSISTENCY-2026-12-08.md).
 
+**13 December 2026 H&B commercial price observations — review proposal.**
+The existing recorder preserves exact evidence for commercial qualification.
+Observations from a producer whose publication is blocked carry a publication
+flag that the existing history readers exclude. Deals has its own release gate.
+The anonymous read policy on the underlying price-history table still permits
+raw row reads. The proposal does not change that policy. It remains outside
+the migration inventory and requires exact owner approval before selection.
+The retained-source PostgreSQL replay reconciled 158 refreshed offers and
+61 held offers in both paths. The 75 proven observations stayed excluded
+from the chart and survived rollback of the exact recorder function.
+
 **8 December 2026 owner-approved H&B source reliability — DEPLOYMENT VERIFIED / RECOVERY BLOCKED:**
 PR603 squash55fca543878e227ae85a71e02b6f3f1e5ce67484 is Production READY
 (dpl_756p37MgnFLuvHgiPf2tTHvKJSKd). Receipt-bound PRODUCTION276/pending0,

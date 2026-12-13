@@ -369,6 +369,11 @@ test("H&B retained-source native276 replay covers registration approval executio
   const held = require("../docs/retailer-automation/evidence/HB-RECOVERY-BLOCK-2026-12-08.json").classification.violations;
   const proposedProducer = fs.readFileSync(path.join(ROOT, "supabase/proposals/20261213203000_enable_holland_barrett_price_observations.sql"), "utf8");
   const disableProducer = fs.readFileSync(path.join(ROOT, "supabase/rollbacks/20261213203000_enable_holland_barrett_price_observations_rollback.sql"), "utf8");
+  const recorderMetadata = `
+    select jsonb_build_object('oid', p.oid, 'owner', p.proowner, 'definer', p.prosecdef,
+      'acl', p.proacl, 'settings', p.proconfig,
+      'body_sha256', encode(sha256(convert_to(p.prosrc, 'UTF8')), 'hex'))
+    from pg_proc p where p.oid = to_regprocedure('public.record_identity_proven_price_observation(bigint,text,text,text,bigint)')`;
   for (const enableObservations of [false, true]) {
     await t.test(enableObservations ? "approved refresh records exact variant evidence" : "released baseline", async scenario => {
       const outputDirectory = path.join(ROOT, "tmp", "hb-native-replay-" + crypto.randomBytes(5).toString("hex"));
@@ -377,8 +382,14 @@ test("H&B retained-source native276 replay covers registration approval executio
         contextFile: path.join(fixture, "native-context.json"),
         onContainerCreated: name => scenario.after(() => run(["rm", "--force", name])),
       });
+      let recorderBefore;
       const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory,
-        afterSeed: enableObservations ? exec => exec(proposedProducer) : undefined });
+        afterSeed: enableObservations ? exec => {
+          recorderBefore = JSON.parse(exec(recorderMetadata));
+          exec(proposedProducer);
+          const recorderAfter = JSON.parse(exec(recorderMetadata));
+          assert.deepEqual(recorderAfter, { ...recorderBefore, body_sha256: "8a7cbf3b4b01b1ee0d210f76519749b944ae0a0c80298f3ad4069845b68b705b" });
+        } : undefined });
       assert.equal(replay.summary.result, "PASS");
       assert(replay.summary.refreshed > 0);
       assert.equal(replay.summary.refreshed + replay.summary.quarantined, 219);
@@ -389,13 +400,18 @@ test("H&B retained-source native276 replay covers registration approval executio
       if (enableObservations) {
         const countProven = `select count(*) from public.price_history h join public.price_identity_series s
           on h.identity_series_id=s.id where s.retailer_id=16 and h.evidence_status='proven'`;
-        const proven = Number(replay.exec(countProven));
-        assert.equal(proven, 75);
+        const internalProven = countProven + " and h.anomaly_flags = array['PUBLICATION_BLOCKED']::text[]";
+        const availableToCharts = countProven + " and h.anomaly_flags = '{}'::text[]";
+        assert.equal(Number(replay.exec(countProven)), 75);
+        assert.equal(Number(replay.exec(internalProven)), 75);
+        assert.equal(Number(replay.exec(availableToCharts)), 0);
         assert.equal(replay.exec("select public_use from public.price_observation_producers where retailer_id=16"), "blocked");
         replay.exec(disableProducer);
         assert.equal(replay.exec("select enabled from public.price_observation_producers where retailer_id=16"), "f");
-        assert.equal(Number(replay.exec(countProven)), proven);
-        scenario.diagnostic(`Proven H&B price observations retained after rollback: ${proven}`);
+        assert.deepEqual(JSON.parse(replay.exec(recorderMetadata)), recorderBefore);
+        assert.equal(Number(replay.exec(internalProven)), 75);
+        assert.equal(Number(replay.exec(availableToCharts)), 0);
+        scenario.diagnostic("75 proven H&B observations retained after exact recorder rollback, zero eligible for public charts");
       }
       scenario.diagnostic(JSON.stringify({ outputDirectory, ...replay.summary }));
     });
