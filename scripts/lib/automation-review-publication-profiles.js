@@ -7,6 +7,7 @@ const sourceProfile = require("../../config/retailers/holland-barrett-offer-sync
 const pplabsProfile = require("../../config/retailers/precision-performance-labs-offer-sync.json");
 const simplySourceProfile = require("../../config/retailers/simply-supplements-offer-sync.json");
 const SOURCE_REVIEW_POLICIES = Object.freeze({
+  CATALOGUE_POLICY_DEFERRED: Object.freeze({ reasonCode: "POLICY_REVIEW", reviewKind: "POLICY_REVIEW", operation: "MANUAL_REVIEW" }),
   CANONICAL_IDENTITY_CONFLICT: Object.freeze({ reasonCode: "IDENTITY_CONFLICT", reviewKind: "IDENTITY_CONFLICT", operation: "MANUAL_REVIEW_IDENTITY" }),
   SOURCE_RECORD_INVALID: Object.freeze({ reasonCode: "SOURCE_FAILURE", reviewKind: "SOURCE_FAILURE", operation: "MANUAL_REVIEW" }),
   SOURCE_IDENTITY_DRIFT: Object.freeze({ reasonCode: "IDENTITY_CONFLICT", reviewKind: "IDENTITY_CONFLICT", operation: "MANUAL_REVIEW_IDENTITY" }),
@@ -154,6 +155,15 @@ function normalizeMissingRows(report, baselineByOffer, label, invariant, reasons
         && review.changed_fields?.price === false && review.changed_fields?.stock === false
         && review.changed_fields?.url === false && review.changed_fields?.blocked === true,
       `${label} canonical review must preserve the catalogue for offer ${offerId}`);
+    }
+    if (review.reason === "CATALOGUE_POLICY_DEFERRED") {
+      invariant(String(review.retailer_product_id) === String(before.mapping_id)
+        && review.source_record_evidence?.catalogue_policy_code === "DEFER_INGREDIENT_REVIEW"
+        && review.action === "BLOCK_SOURCE_ANOMALY" && review.proposed_offer === null
+        && review.new_price === null && review.new_stock === null
+        && review.changed_fields?.price === false && review.changed_fields?.stock === false
+        && review.changed_fields?.url === false && review.changed_fields?.blocked === true,
+      `${label} catalogue deferral must preserve the approved mapping and offer ${offerId}`);
     }
     return {
       offer_id: offerId,
@@ -693,6 +703,12 @@ function profile(values) {
   if (!["AUTOMATIC", "OWNER_AUTHORIZED_ARTIFACT_ONLY"].includes(publicationMode)) throw new Error("Invalid publication mode");
   return Object.freeze({
     ...values,
+    ...(values.reviewType === "mixed" ? {
+      readOnlyReviewPolicies: Object.freeze({
+        ...values.readOnlyReviewPolicies,
+        CATALOGUE_POLICY_DEFERRED: SOURCE_REVIEW_POLICIES.CATALOGUE_POLICY_DEFERRED,
+      }),
+    } : {}),
     publicationMode,
     requireCompleteSourceValidation: publicationMode === "OWNER_AUTHORIZED_ARTIFACT_ONLY" || values.requireCompleteSourceValidation === true,
     postflightProfile: values.postflightProfile || values.retailer.slug,

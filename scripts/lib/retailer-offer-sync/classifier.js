@@ -286,6 +286,8 @@ function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapture
     }
     if (candidates.length !== 1) return block("IDENTITY_DRIFT", { offer_id: target.offer_id, matches: candidates.length });
     const source = candidates[0];
+    if (String(source.external_product_id) !== String(target.external_product_id)) return block("IDENTITY_DRIFT", { offer_id: target.offer_id });
+    if (!policy.ignore_source_sku && identityValue(source.external_sku) !== identityValue(target.external_sku)) return block("IDENTITY_DRIFT", { offer_id: target.offer_id, field: "external_sku" });
     const catalogueDecision = cataloguePolicyDecision({
       product_name: source.product_name || source.title,
       external_name: source.external_name || target.external_name,
@@ -295,11 +297,16 @@ function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapture
       raw_category: source.raw_category,
     });
     const policyCode = catalogueDecision?.code || source.catalogue_policy_code;
-    if (policyCode) return block("CATALOGUE_POLICY_SCOPE_BLOCKED", {
-      offer_id: target.offer_id, policy_code: policyCode,
-    });
-    if (String(source.external_product_id) !== String(target.external_product_id)) return block("IDENTITY_DRIFT", { offer_id: target.offer_id });
-    if (!policy.ignore_source_sku && identityValue(source.external_sku) !== identityValue(target.external_sku)) return block("IDENTITY_DRIFT", { offer_id: target.offer_id, field: "external_sku" });
+    if (policyCode) {
+      if (quarantineUnsafeRows && policyCode === "DEFER_INGREDIENT_REVIEW"
+        && (!source.catalogue_policy_code || source.catalogue_policy_code === policyCode)) {
+        const review = sourceReviewRow(target, source, "CATALOGUE_POLICY_DEFERRED", sourceCapturedAt);
+        review.source_record_evidence.catalogue_policy_code = policyCode;
+        quarantinedRows.push(review);
+        continue;
+      }
+      return block("CATALOGUE_POLICY_SCOPE_BLOCKED", { offer_id: target.offer_id, policy_code: policyCode });
+    }
     const invalidSource = sourceRecordFailure(source, target, policy);
     if (invalidSource) {
       if (!quarantineUnsafeRows) return block(invalidSource, { offer_id: target.offer_id });
@@ -458,6 +465,16 @@ function isolateAggregateRiskRows(classification, { confirmedPriceOfferIds = [],
     const row = classification.rows.find(item => String(item.offer_id) === id);
     return !row || !ordinaryPriceOnlyRow(row, confirmedPricePolicy);
   })) throw new Error("CONFIRMED_PRICE_SCOPE_INVALID");
+  const changeGuard = classification.guard_evidence?.guards.find(guard => guard.guard === "MASS_CHANGE");
+  if (confirmed.size > 0 && blockedReasons.has("MASS_CHANGE") && Number.isFinite(changeGuard?.threshold)) {
+    // Confirmed prices execute in dedicated batches. Check the remaining scope
+    // against the same change limit before releasing any of its other changes.
+    const remaining = classification.rows.filter(row => !confirmed.has(String(row.offer_id)));
+    const changed = remaining.filter(row => row.action !== "VERIFY_NO_CHANGE").length;
+    if (guardResult("MASS_CHANGE", changed, remaining.length, changeGuard.threshold, ">").result === "PASS") {
+      blockedReasons.delete("MASS_CHANGE");
+    }
+  }
   const riskReason = (row) => {
     if (blockedReasons.has("MASS_OOS") && Boolean(row.target?.in_stock) && !Boolean(row.source?.in_stock)) return "MASS_OOS";
     if (confirmed.has(String(row.offer_id))) return null;
