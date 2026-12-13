@@ -5,6 +5,7 @@ const { Client } = require("pg");
 const { openPostgresClient, runRoleTransaction } = require("./lib/retailer-offer-sync/production-role-session");
 const { loadDryRunArtifact } = require("./import-products");
 const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
+const { deltasForExistingOfferPlan, sumDeltas } = require("./lib/retailer-offer-sync/action-contract");
 const { PRICE_CONFIRMATION_TTL_MS, loadReviewedMassOosManifest } = require("./six-pack-offer-refresh");
 const {
   assertOwnerExecutionContext,
@@ -467,6 +468,9 @@ function executionCounts(plans, rows, approvedMappingCount) {
     executed_plan_count: rows.length,
     review_row_count: approvedMappingCount - plans.length,
     blocked_row_count: 0,
+    expected_deltas: sumDeltas(plans.map(({ resolved_plan }) => ({
+      expected_deltas: deltasForExistingOfferPlan(resolved_plan),
+    }))),
   };
 }
 
