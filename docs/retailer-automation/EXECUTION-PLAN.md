@@ -1,23 +1,119 @@
 # Retailer Automation Consolidation Execution Plan
 
-**14 December 2026 PPLabs migration preflight result.** The read-only
-production activity check found no active control at 07:42 UTC. The verifier
-only recognized lowercase SQL keywords and expected an explicit `blockers`
-alias. The sealed PPLabs SQL uses uppercase keywords and yields `coalesce`.
-The verifier now accepts SQL keyword casing and names the single result
-column while preserving the sealed predicate.
-The exact sealed read-only predicate returned an empty blocker set on production
-after #665. The production ledger still has 279 entries. The pending migration
-is `20261213150000_enable_pplabs_confirmed_price_policy.sql`, with forward SHA-256
-`2a9311d9dd155dfaadbbf224ba204dcc5f384bbf79cd328a2929ef8cd5a60600`,
-rollback SHA-256 `0bdf3611fff86d1b8c26143b14127b10edb48eda81e4a8bf7ee4ee1925b3b84d`,
-and selected applicator confirmation `3508251b617e4e8f`. The required production
-ledger moves from 279 entries at
-`5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149` to 280 at
-`994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2`.
-Apply requires separately approved code, exact migration authority, fresh
-production lineage, an empty blocker set and verified capacity. Retain the
-existing application locks and receipt-bound repository closeout.
+## 14 December 2026 autonomous retailer stabilisation checkpoint
+
+The permanent objective is reliable autonomous refresh of all 14 eligible
+integrations and repeatable onboarding through the shared catalogue contracts.
+It includes commercial prices, promotions and reversals, stock, publication,
+resource checks and recovery. Preserve the current schedule, catalogue policy,
+owner approval boundaries and the existing exclusions. PR #615 stays Draft.
+
+### Verified production and next action
+
+The owner renewed exact release approval for final PR #665 HEAD
+`bf0a6075c47598cc56f6db1e1d3024376ffaf580` after the live HEAD was verified.
+PR #665 was squash merged at `f277923f245294fe23cad6dcd1474fb1c072cf6b`.
+The released tree `d05cdbcf152633758da8d413d840dcc7aea1da7a` equals reviewed
+HEAD `bf0a6075c47598cc56f6db1e1d3024376ffaf580`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/9zNErmxpW7S85emp8b7KwuUfm5rm)
+is READY. The [main Guardian check](https://github.com/SupplementScout/supplementscout/actions/runs/49246902888)
+and [main Quality Gate](https://github.com/SupplementScout/supplementscout/actions/runs/49246903135)
+passed at the exact released commit.
+
+The owner approved PR #661 at exact GitHub HEAD
+`8705d98b17e53f69f9239c0ac5fbffbd6e95f3a2`. It squash merged at
+`531d658b0d1257f06e3eb0ff224274b7b8638557` with the identical reviewed tree
+`4f8af558b63db28cf41ef215b3cfacc41d003c1d`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/FnedtMmFFtfgVsPt5qWvxyJUvRDG)
+is READY. The [main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49254191420)
+passed, and the [main Full gate](https://github.com/SupplementScout/supplementscout/actions/runs/49254191693)
+is bound to that same commit. A natural run is required to verify the new
+PPLabs Review Queue artifact binding.
+
+The 09:28 UTC production read found no active migration blockers or newer
+Fit House offer or mapping checks. The Fit House request and its review stay
+FAILED after the original 20 committed offer updates. The next code approvals
+are #666 for the migration reader and #660 before #655 for Fit House. After
+the Fit House stock correction is released, require fresh postflight and
+idempotency and separate exact owner approval before the existing protected
+control-only recovery dispatch.
+
+### Code release sequence
+
+The table records the qualified Draft heads at this checkpoint. For each
+resynchronisation, use the latest successful checks and exact head on the linked
+PR to bind the release decision. Keep a Draft until approval. After each squash
+merge verify the released tree, main CI and Vercel Production before starting
+the next dependent release.
+
+| Order | PR | Recorded exact HEAD | Scope and dependency |
+| --- | --- | --- | --- |
+| Released | [#665](https://github.com/SupplementScout/supplementscout/pull/665) | `bf0a6075c47598cc56f6db1e1d3024376ffaf580` | Committed worker receipts and existing control-only recovery. |
+| Released | [#661](https://github.com/SupplementScout/supplementscout/pull/661) | `8705d98b17e53f69f9239c0ac5fbffbd6e95f3a2` | PPLabs publication binding. Verify scheduled publication on a natural run. |
+| 1 | [#666](https://github.com/SupplementScout/supplementscout/pull/666) | `fcaa991de8d1ba65c1c4b8e53cb2d7d6e354fed8` | Previous qualified HEAD. Bind exact approval to the new head and passing checks after this synchronisation with #661. |
+| 2 | [#660](https://github.com/SupplementScout/supplementscout/pull/660) | `d88e5e401a5ffb68c70d58269ae7bee7685ab13e` | Capture-bound approval expiry before #655, #662 and #663. |
+| 3 | [#655](https://github.com/SupplementScout/supplementscout/pull/655) | `5fe185ffd3cce6804edfdc12e0cc7100e47d7d35` | Proportional stock protection, GYM HIGH seasonal evidence and Fit House idempotency correction. Reconcile the shared proof with #660 and carry forward the released PPLabs binding and worker checks. |
+| 4 | [#659](https://github.com/SupplementScout/supplementscout/pull/659) | `eecf5dc54abffd3243fee409f7a91136d0ad10dc` | Refresh unchanged pending review evidence. Qualify the shared publisher with #656. SQL remains a separate proposal. |
+| 5 | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `88b91932f10fd1e239c0da378e536c7edb859bf9` | Bounded eBay refresh and the 96-row offline onboarding rehearsal. Preserve #659 publisher coverage. |
+| 6 | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `0080c4b2ad91307bef595b27df5542ed1ec5340b` | eBay restocks after #656. Require a genuine natural restock and independent readback. |
+| 7 | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `a9578789b67f9c202baa5fbb35bd57b8d1e32641` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
+| 8 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `65fad114bf3c3a9cdfed2080dc2593757719d9c6` | H&B verified observation producer and native replay fixture. Reconcile shared SQL tests with #655 and #666. |
+| 9 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B common price registration after #660. Preserve #657 fixtures and the shared classifier when retargeting. |
+| 10 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Seasonal Shopify price proof after #655 and #660. Reconcile the shared policy, runner and SQL test changes with #657 and #662. |
+
+After a stack parent is squash merged, retarget the child onto released main
+and verify its effective patch. For #663 omit the already released #660
+changes while retaining the seasonal proof. File overlaps require the union
+of the relevant behavior and tests. Reseal workflow fingerprints to the exact
+resulting workflow bytes.
+
+### Database decisions and completion criteria
+
+The 09:28:46 UTC production read used the exact sealed predicate from the #666
+candidate. It returned zero blockers, zero other active client sessions and
+zero client I/O waits. The installed validator body SHA-256 was
+`74e5aa0789b75d48923d4548d034c81d922b4d7cd8e5fbc1c6efa215ddba9af3`
+with owner `postgres` and its original ACL. The only selected pending
+migration is `20261213150000_enable_pplabs_confirmed_price_policy.sql`.
+
+| Approval input | Exact value |
+| --- | --- |
+| Target | Production project `aftboxmrdgyhizicfsfu` |
+| Forward SHA-256 | `2a9311d9dd155dfaadbbf224ba204dcc5f384bbf79cd328a2929ef8cd5a60600` |
+| Rollback SHA-256 | `0bdf3611fff86d1b8c26143b14127b10edb48eda81e4a8bf7ee4ee1925b3b84d` |
+| Selected applicator confirmation | `3508251b617e4e8f` |
+| Current ledger, 279 entries | `5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149` |
+| Expected ledger, 280 entries | `994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2` |
+
+Apply requires released #666 code, separate exact migration approval, verified
+capacity and a fresh sealed preflight with no conflicts. Use the existing
+applicator with its locks and receipt-bound repository closeout. Other SQL
+files in #657, #659, #662 and #663 remain proposals. The selected PPLabs
+allowlist must precede #663 seasonal SQL. H&B registration accepts the current
+or PPLabs-only proof and also precedes the seasonal SQL.
+
+Read-only and offline qualification is complete only for the evidence recorded
+per adapter. Full completion requires qualified and naturally verified price
+and stock execution, isolated holds, functioning Review Queue and resource
+checks, and verified onboarding through the existing adapter documentation.
+Seasonal reversals in 6 Pack and eBay still require durable regular-price
+evidence. 10 Reps remains dependent on restoration of the existing source.
+The platform remains NO-GO for the 14-day production observation period.
+
+**14 December 2026 PPLabs natural refresh and Review Queue binding.**
+[49188002494](https://github.com/SupplementScout/supplementscout/actions/runs/49188002494)
+committed 1,310 offers with 15 price changes and four restocks. Segment A
+passed independent postflight before Segment B registered. A fresh capture
+proposed zero commercial changes, and independent production readback
+confirmed 1,110 fresh commercial offers, up from 1,093. Eleven approved and
+four excluded commercial offers remained stale. The run held 29 approved
+rows for review and completed without widening the catalogue.
+Review Queue publication rejected the archive because the profile expected
+the local evidence directory name. The candidate now expects the exact
+archive prefix used by the existing schedule. Run, attempt, repository,
+commit, artifact digest and sealed scope checks continue to govern publication.
+The failed publication has no receipt. Verify the released binding on the
+next natural run.
 
 **14 December 2026 Review Queue committed receipts.** Natural Worker run
 [49220528624](https://github.com/SupplementScout/supplementscout/actions/runs/49220528624)
