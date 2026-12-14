@@ -342,7 +342,7 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
       (13, 1, 100, '2026-12-01T10:00:00Z', 25, 0, 25, 'proven', 'GBP', true, '{}', 'hb', 'intervening', 'daily_confirmation');`);
   assert.deepEqual(await read(noDeliveryTarget, noDeliveryQuote), []);
 
-  const proposed = "supabase/proposals/20261214023000_validate_mixed_seasonal_price_evidence.sql";
+  const proposed = "supabase/migrations/20261214023000_validate_mixed_seasonal_price_evidence.sql";
   const rollback = "supabase/rollbacks/20261214023000_validate_mixed_seasonal_price_evidence_rollback.sql";
   const loadSeasonalValidator = file => exec(fs.readFileSync(path.join(ROOT,file),"utf8")
     .split("-- SEASONAL_REGISTRATION_AUTHORITY")[0] + "COMMIT;");
@@ -651,7 +651,7 @@ async function replayHbRegistration(t, confirmedPriceRegistration) {
     'public.register_jons_offer_sync_control_plan(jsonb)'::regprocedure,
     'public.retailer_offer_sync_approve_batch_unreviewed_internal(jsonb)'::regprocedure)`;
   const beforeSeasonal = JSON.parse(nativeSql(seasonalLineage));
-  nativeSql(fs.readFileSync(path.join(ROOT,"supabase/proposals/20261214023000_validate_mixed_seasonal_price_evidence.sql"),"utf8"));
+  nativeSql(fs.readFileSync(path.join(ROOT,"supabase/migrations/20261214023000_validate_mixed_seasonal_price_evidence.sql"),"utf8"));
   const seasonalReadback = JSON.parse(nativeSql(seasonalLineage));
   assert.deepEqual(seasonalReadback.map(({ sha256, ...definition })=>definition),
     beforeSeasonal.map(({ sha256, ...definition })=>definition));
