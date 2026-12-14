@@ -280,6 +280,13 @@ The production validator confirmed 19 of 19 Fit House receipt links in a
 read-only transaction. Natural seasonal apply and independent offer postflight
 for an actual qualifying discount or price reversal remain pending.
 
+**14 December 2026 natural GYM HIGH readback.**
+[Run 49388319367](https://github.com/SupplementScout/supplementscout/actions/runs/49388319367)
+confirmed freshness for 65 of 66 offers with one hold and no price or stock
+changes. Independent postflight passed and recorded 49 daily confirmations.
+The read-only idempotency run found 65 unchanged offers and zero writes.
+Review Queue refreshed one entry with zero catalogue writes.
+
 ### Code release sequence
 
 The table records the qualified Draft heads at this checkpoint. For each
