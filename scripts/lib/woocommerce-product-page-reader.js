@@ -248,11 +248,12 @@ function extractProductOffer(html, options = {}) {
   }
   const availability = String(offer.availability || "").toLowerCase();
   if (!availability) fail("SOURCE_SCHEMA_MISMATCH", "Product JSON-LD offer is missing availability");
+  const limitedAvailability = /^https?:\/\/schema\.org\/limitedavailability$/.test(availability);
   return {
     name: String(product.name || "").trim() || null,
     sku: String(product.sku || "").trim() || null,
     price: price.toFixed(2),
-    in_stock: /instock$/.test(availability) && !/outofstock$/.test(availability),
+    in_stock: limitedAvailability || (/instock$/.test(availability) && !/outofstock$/.test(availability)),
     url: String(offer.url || "").trim() || null,
   };
 }

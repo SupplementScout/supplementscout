@@ -412,6 +412,14 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
   assert.equal(result.business_writes, 0);
   assert.equal(result.control_writes, 0);
   assert.equal(invoke(ordinaryRequest).status, 0);
+  // H&B's producer marks these observations as publication-blocked.
+  exec("update public.price_history set anomaly_flags = '{PUBLICATION_BLOCKED}' where id in (20, 21)");
+  const blockedPublication = invoke(seasonalRequest);
+  assert.equal(blockedPublication.status, 0, blockedPublication.stderr);
+  assert.equal(exec("select count(*) from public.price_history where id in (20, 21) and anomaly_flags = '{PUBLICATION_BLOCKED}'"), "2");
+  exec("update public.price_history set anomaly_flags = '{PUBLICATION_BLOCKED,RAPID_REVERSAL}' where id = 20");
+  assert.notEqual(invoke(seasonalRequest).status, 0, "publication block cannot mask a disqualifying price anomaly");
+  exec("update public.price_history set anomaly_flags = '{}' where id in (20, 21)");
   for (const alteration of [
     { regular_history_id:"999" }, { regular_pence:3100 }, { retailer_product_id:"0" },
     { expires_at:"2026-01-01T00:00:00Z" }, { expires_at:new Date(Date.now()+30*60_000).toISOString() },

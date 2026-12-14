@@ -1066,7 +1066,7 @@ async function confirmIndependentUpdates(classification, records, sourceRows, li
     if (!(firstAt <= Date.now() && Date.now() - firstAt < PRICE_CONFIRMATION_TTL_MS)) continue;
     let store, second;
     try {
-      store = await readStoreProduct(productId);
+      store = await readStoreProduct(productId, rows.filter(isRestock).map(row => row.external_variant_id));
       if (store.external_product_id !== productId || store.permalink !== first.canonical_url) continue;
       second = await readLive(productId, { capturedAt: new Date().toISOString(), maximumAttempts: 1, revalidate: true });
     } catch {
@@ -1091,8 +1091,11 @@ async function confirmIndependentUpdates(classification, records, sourceRows, li
         const proof = { offer_id: String(row.offer_id), first_source_sha256: first.html_sha256, second_source_sha256: second.html_sha256,
           first_captured_at: first.captured_at, second_captured_at: second.captured_at, observation_sha256: observedFingerprint,
           store_product_sha256: storeFingerprint, currency: "GBP" };
+        const availability = store.availability?.[variantId];
         if (row.action === "UPDATE_PRICE") prices.push({ ...proof, policy_fingerprint: policy.policy_fingerprint });
-        else if (observed.in_stock === true && observed.price === money(record.offer.price)
+        else if (availability?.in_stock === true && availability.purchasable === true
+          && availability.price_pence === Math.round(Number(observed.price) * 100)
+          && observed.in_stock === true && observed.price === money(record.offer.price)
           && observed.shipping_cost === money(record.offer.shipping_cost)
           && observed.total_price === money(record.offer.total_price) && observed.url === record.offer.url) {
           restocks.push({ ...proof, observation_sha256: restockObservationFingerprint(observed) });
@@ -1475,7 +1478,9 @@ async function run(options, dependencies = {}) {
         ? { product_id: String(context.productId), canonical_url: context.canonicalUrl, html_sha256: sha256(html) } : null }),
   }));
   const readStoreProduct = dependencies.readStoreProduct || (dependencies.readLive ? null
-    : productId => readWooCommerceStoreProduct({ storeUrl: config.retailer.website, productId }));
+    : (productId, availabilityVariantIds) => readWooCommerceStoreProduct({
+      storeUrl: config.retailer.website, productId, availabilityVariantIds,
+    }));
   const liveByProduct = new Map();
   const isolatedSourceFailures = new Map();
   const fatalSourceFailures = new Map();

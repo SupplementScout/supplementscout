@@ -1959,12 +1959,14 @@ test("6 Pack releases only independently confirmed prices during a stock wave th
 test("6 Pack confirms a pure restock independently during MASS_OOS and preserves the other holds", async () => {
   const simple = manifest.rows.filter(row => row.external_product_id === row.external_variant_id);
   const newlyUnavailable = simple.slice(0, 7);
-  const [changedCapture, missingMembership, mixed] = simple.slice(7, 10);
+  const [changedCapture, missingMembership, mixed, nativeUnavailable, nativePriceDrift] = simple.slice(7, 12);
   const restock = manifest.rows.find(row => row.offer_id === "2174");
   const source = fixture(new Map([[mixed.external_variant_id, 10.25 + manifest.rows.indexOf(mixed)]]));
   const records = new Map(source.state.records.map(record => [String(record.offer.id), record]));
   for (const row of newlyUnavailable) source.byProduct.get(row.external_product_id).product_offer.in_stock = false;
-  for (const row of [restock, changedCapture, missingMembership, mixed]) records.get(row.offer_id).offer.in_stock = false;
+  for (const row of [restock, changedCapture, missingMembership, mixed, nativeUnavailable, nativePriceDrift]) {
+    records.get(row.offer_id).offer.in_stock = false;
+  }
   const requests = [];
   const readLive = async (id, capture) => {
     const value = structuredClone(source.byProduct.get(id));
@@ -1978,20 +1980,29 @@ test("6 Pack confirms a pure restock independently during MASS_OOS and preserves
   const output = paths();
   const { report } = await run({ target: "production", ...output, isolateUnsafe: true }, {
     state: source.state, readLive,
-    readStoreProduct: async (id) => {
+    readStoreProduct: async (id, availabilityVariantIds) => {
       requests.push(id);
       const live = source.byProduct.get(id);
       const isSimple = live.product_offer && id !== missingMembership.external_product_id;
+      assert.equal(availabilityVariantIds.length, 1);
+      const [variantId] = availabilityVariantIds;
+      const offer = live.product_offer || live.variations.find(row => row.external_variant_id === variantId);
+      const pricePence = Math.round(Number(offer.price) * 100);
       return { external_product_id: id, permalink: live.canonical_url, type: isSimple ? "simple" : "variable",
-        variations: live.variations };
+        variations: live.variations, availability: { [variantId]: {
+          price_pence: id === nativePriceDrift.external_product_id ? pricePence + 1 : pricePence,
+          in_stock: id !== nativeUnavailable.external_product_id, purchasable: true,
+        } } };
     },
   });
   assert.equal(report.result, "PASS_WITH_REVIEW");
   assert.equal(report.database_writes, 0);
   assert.deepEqual(report.confirmed_restock_evidence.map(proof => proof.offer_id), [restock.offer_id]);
-  assert.deepEqual(new Set(requests), new Set([restock, changedCapture, missingMembership].map(row => row.external_product_id)));
+  assert.deepEqual(new Set(requests), new Set([restock, changedCapture, missingMembership, nativeUnavailable, nativePriceDrift]
+    .map(row => row.external_product_id)));
   assert.deepEqual(new Set(report.review_rows.map(row => row.offer_id)),
-    new Set([...newlyUnavailable, changedCapture, missingMembership, mixed].map(row => row.offer_id)));
+    new Set([...newlyUnavailable, changedCapture, missingMembership, mixed, nativeUnavailable, nativePriceDrift]
+      .map(row => row.offer_id)));
   assert.equal(report.full_scope_guard_evidence.guards.find(guard => guard.guard === "MASS_OOS").result, "BLOCK");
   assert(report.guard_evidence.guards.every(guard => guard.result === "PASS"));
 
