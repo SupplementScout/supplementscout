@@ -1,5 +1,41 @@
 # Retailer Automation Consolidation Execution Plan
 
+**14 December 2026 Fit House stock decision reconciliation.** After the
+verified [#665](https://github.com/SupplementScout/supplementscout/pull/665)
+release at `f277923f245294fe23cad6dcd1474fb1c072cf6b`, all 20 committed offer
+states still matched the exact Fit House closeout package. The original
+request `a73dbf51-85c7-483a-b707-86a0ba40c3cb` remains FAILED. On the
+released code its idempotency preflight rejected 118 current OOS offers against
+117 expected. The signed prior OOS decision for offer 1889 was dropped when
+the current restock was counted. Source reconciliation also missed the
+transient signed delta. The correction retains contiguous verified decisions
+for the same offer, nets the result against the first verified before-state
+and passes both signed components to source reconciliation. The approved
+stable baseline of 104 and the existing evidence checks remain in force.
+
+At 09:08:48 UTC, the existing planner at
+`c31467b25d64d3847f3b2a63b8d28d85b3c16ae0` used a fresh complete native Shopify
+snapshot of 231 products and 284 current approved database bindings. The two
+historical exclusions remained excluded and all 20 committed terms matched.
+Offer 1889 classified as `VERIFY_NO_CHANGE`, with zero commercial candidates
+in the resulting executable classification. The guarded closeout still
+requires the correction to be released, separate exact owner approval of
+evidence `949d43f71b107cb75a59768b0cf1befae6963ade03982fe38830b14da4ed75bd`,
+and a fresh protected recheck. No closeout or catalogue replay ran.
+
+Synchronised Draft heads with green Full CI and Project Guardian are
+[#661](https://github.com/SupplementScout/supplementscout/pull/661)
+`8705d98b17e53f69f9239c0ac5fbffbd6e95f3a2` and
+[#666](https://github.com/SupplementScout/supplementscout/pull/666)
+`fcaa991de8d1ba65c1c4b8e53cb2d7d6e354fed8`. The release queue and all other
+Draft heads are recorded in the canonical checkpoint included in #661.
+For the SQL sequence, apply the separately approved PPLabs allowlist before
+seasonal validation. H&B registration accepts either the original proof or
+the PPLabs-only proof and must precede #663 seasonal SQL. The seasonal SQL
+recognises the shared expiry installed by H&B registration and preserves it.
+The H&B observation recorder and pending-review publisher have independent
+function lineage and their own application approvals.
+
 ## 13–14 December autonomous operations checkpoint
 
 1. **Commercial safeguards — release candidate.** Combine the qualified GYM HIGH
