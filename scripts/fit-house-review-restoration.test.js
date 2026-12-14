@@ -218,7 +218,9 @@ test('stock identity guard runs before native plan construction and worker row s
   const source = fit.buildRun.toString(), guard = source.indexOf('classification=stockIdentity.guardClassification');
   assert.ok(guard >= 0 && guard < source.indexOf('selectReviewQueueExecutionRows'));
   assert.ok(guard < source.indexOf('buildExistingOfferUpdatePlan'));
-  assert.ok(fit.registrationRequest.toString().startsWith('function registrationRequest(run){stockIdentity.assertNoHeldExecution'));
+  assert.ok(fit.registrationRequest.toString().startsWith(
+    'function registrationRequest(run,validations=[]){stockIdentity.assertNoHeldExecution(config,run.artifacts);',
+  ));
 });
 
 test('publication rejects stale identity provenance even for a variant without flavour', t => {

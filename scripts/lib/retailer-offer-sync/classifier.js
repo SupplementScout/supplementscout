@@ -4,6 +4,18 @@ const { fingerprint, sortRows } = require("./artifacts");
 const { migrationBinding } = require("../environment-migrations");
 const confirmedPriceConfiguration = require("../../../config/retailer-confirmed-price-policy.json");
 
+function confirmedPriceRegistrationAllowed(retailer, versions) {
+  const id = String(retailer.retailer_id ?? retailer.id ?? "");
+  const profile = confirmedPriceConfiguration.retailers[id];
+  const migration = profile?.registration_price_proof_migration;
+  return confirmedPriceConfiguration.enabled === true
+    && confirmedPriceConfiguration.enabled_retailer_ids.includes(id)
+    && profile?.slug === (retailer.retailer_slug ?? retailer.slug)
+    && profile?.adapter === "mixed-batch"
+    && typeof migration === "string"
+    && (versions ?? migrationBinding("PRODUCTION").versions).includes(migration);
+}
+
 function confirmedPricePolicyFor(retailer, target = "production", adapter = "mixed-batch") {
   if (confirmedPriceConfiguration.enabled !== true || target !== "production") return null;
   const id = String(retailer.retailer_id ?? retailer.id ?? retailer.retailer?.id ?? "");
@@ -24,7 +36,7 @@ function confirmedPricePolicyFor(retailer, target = "production", adapter = "mix
     throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
   }
   let registrationLimits;
-  if (profile.registration_price_policy !== undefined) {
+  if (profile.registration_price_policy !== undefined && !confirmedPriceRegistrationAllowed({ id, slug })) {
     if (!/^[a-z][a-z-]+-offer-sync$/.test(profile.registration_price_policy)) throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
     const registration = require(`../../../config/retailers/${profile.registration_price_policy}.json`);
     const relative = registration.policy?.maximum_price_change_ratio * 10000;
@@ -610,4 +622,4 @@ function isolateAggregateRiskRows(classification, {
   };
 }
 
-module.exports = { availabilityCalibration, buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows, qualifySeasonalPricePair };
+module.exports = { availabilityCalibration, buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, confirmedPriceRegistrationAllowed, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows, qualifySeasonalPricePair };

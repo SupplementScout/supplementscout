@@ -361,7 +361,7 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   assert.notEqual(invoke(request).status,0,"rollback restores rejection of85percent");
 });
 
-test("H&B retained-source native276 replay covers registration approval execution postflight and idempotency", { timeout: 300000 }, async t => {
+async function replayHbRegistration(t, confirmedPriceRegistration) {
   const fixture = process.env.HB_NATIVE_REPLAY_FIXTURE;
   const archive = process.env.HB_NATIVE_REPLAY_ARCHIVE;
   if (!fixture || !archive) return t.skip("Retained native-schema276 and failed-run source archives are required for this artifact-bound replay");
@@ -372,14 +372,22 @@ test("H&B retained-source native276 replay covers registration approval executio
     contextFile: path.join(fixture, "native-context.json"),
     onContainerCreated: name => t.after(() => run(["rm", "--force", name])),
   });
-  const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory });
+  const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory, confirmedPriceRegistration });
   assert.equal(replay.summary.result, "PASS");
   assert(replay.summary.refreshed > 0);
   assert.equal(replay.summary.refreshed + replay.summary.quarantined, 219);
   const held = require("../docs/retailer-automation/evidence/HB-RECOVERY-BLOCK-2026-12-08.json").classification.violations;
   for (const row of held) {
-    assert(!replay.preflight.result.execution_offer_ids.includes(row.offer_id));
-    assert(replay.preflight.result.review_rows.some(review => review.offer_id === row.offer_id && review.reason === "HARD_PRICE_ANOMALY"));
+    const widened = replay.summary.confirmedPriceRegistration?.widenedOfferIds.includes(row.offer_id) ?? false;
+    assert.equal(replay.preflight.result.execution_offer_ids.includes(row.offer_id), widened);
+    assert.equal(replay.preflight.result.review_rows.some(review => review.offer_id === row.offer_id && review.reason === "HARD_PRICE_ANOMALY"), !widened);
   }
+  if (confirmedPriceRegistration) assert(replay.summary.confirmedPriceRegistration.widenedOfferIds.every(id => held.some(row => row.offer_id === id)));
   t.diagnostic(JSON.stringify({ outputDirectory, ...replay.summary }));
-});
+}
+
+for (const confirmedPriceRegistration of [false, true]) {
+  const lane = confirmedPriceRegistration ? "proposed" : "installed";
+  test(`H&B retained-source native276 replay covers registration approval execution postflight and idempotency (${lane})`, { timeout: 300000 },
+    t => replayHbRegistration(t, confirmedPriceRegistration));
+}

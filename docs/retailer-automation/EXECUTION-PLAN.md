@@ -1,5 +1,29 @@
 # Retailer Automation Consolidation Execution Plan
 
+**14 December 2026 H&B common confirmed-price registration — proposal.**
+The installed 25% registration limit remains active. The candidate carries the
+existing H&B two-capture proof through registration once the exact database
+ledger entry is installed. The common limits remain strictly below £20 and
+50%. The registrar compares the offer's price and stock with the bound state.
+The existing child approval cannot outlive the first capture, and the executor
+keeps its normal expiry check. Identity, shipping, stock, history, and the
+219-offer manifest retain their existing validation.
+
+In an isolated replay of the retained native PostgreSQL schema and source, the
+installed path refreshed 158 of 219 offers. The proposal refreshed 186 and
+retained 33 for review. SQL rejected a missing proof, a mismatched offer set
+and an extended approval. Independent postflight, idempotency, replay
+protection, Review Queue publication and SQL rollback were verified locally.
+The later [scheduled H&B capture](https://github.com/SupplementScout/supplementscout/actions/runs/49181082241)
+contains 35 holds within the common limits and two £10-to-£20 returns that
+still require durable regular-price evidence.
+
+The unselected SQL proposal `20261214010000_allow_holland_barrett_confirmed_price_registration`
+has SHA-256 `9ab00e522ba00ec74d12f69674f034e7be0a0ef5b2d2337c9b540da9f9be19fc`.
+The rollback SHA-256 is `e17a520d5c97c7ab63ec9cdab359ef167effc0a44be23475655ebc8c255f419d`.
+A separate migration approval and fresh source qualification are required.
+The production migration inventory is unchanged.
+
 **13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
 Both use the existing common price policy and guarded atomic executor. The
 first natural schedule can qualify matching prices within the original
