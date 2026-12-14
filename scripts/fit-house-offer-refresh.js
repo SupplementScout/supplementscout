@@ -24,7 +24,8 @@ const {bindReviewedMixedChangeContract,buildMappedScopeEvidence,buildReviewedMix
 const {bindAutomationReviewDecision,verifyAutomationReviewIdempotencyTransition}=require("./lib/retailer-offer-sync/automation-review-decision");
 const {selectReviewQueueExecutionRows}=require("./lib/automation-review-execution-selection");
 const stockIdentity=require("./lib/fit-house-stock-identity");
-const {createSequentialExecutionProgress,applyRefreshChild,summariseCommittedRefresh}=require("./lib/retailer-offer-sync/sequential-execution-progress");
+const {createSequentialExecutionProgress,applyRefreshChild,summariseCommittedRefresh,
+  confirmedPriceApprovalExpiry,assertConfirmedPriceRegistrationWindow}=require("./lib/retailer-offer-sync/sequential-execution-progress");
 const {scheduledExecutionAllowed,scheduledRowGroups}=require("./lib/retailer-offer-sync/scheduled-execution");
 const {enforceExactConfirmationScope,loadExactConfirmationScope,loadExactManualConfirmation,stateFingerprint,
   MAXIMUM_SEQUENTIAL_CHILDREN,MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,MINIMUM_PARENT_WINDOW_MS}=require("./lib/retailer-offer-sync/exact-confirmation-scope");
@@ -1189,6 +1190,7 @@ async function approveAndExecute(run,registration,validations,registrationEviden
     try{
       if(run.manualConfirmation||run.scheduledSegment)invariant(Date.parse(validations[index]?.request.validation_expires_at)>Date.now(),
         "SEQUENTIAL_CHILD_VALIDATION_EXPIRED");
+      approvalRequest.expires_at=confirmedPriceApprovalExpiry(run,artifact,validations[index],expiresAt);
       approved=await roleCall(run.target,"approver",false,client=>client.query("select public.approve_retailer_offer_sync_batch($1::jsonb) result",[approvalRequest]),run);
     }catch(error){
       const wrapped=controlChildApprovalError(error,registrationEvidence,child,index);
@@ -1314,6 +1316,7 @@ function verifyManualConfirmationPostflight(run, before, after) {
 
 async function executeGuardedParent(run,validations,diagnostic,approvalSha=null) {
   const registration=registrationRequest(run);
+  assertConfirmedPriceRegistrationWindow(run,registration,validations);
   if(run.scheduledSegment||(run.manualConfirmation&&registration.children.length>1)) {
     const label=run.manualConfirmation?"manual-confirmation":"scheduled-refresh";
     write(`production-${label}-${registration.parent_plan_id}-intent.json`,{

@@ -39,6 +39,8 @@ const {
 } = require("./lib/retailer-offer-sync/automation-review-decision");
 const {
   createSequentialExecutionProgress,
+  confirmedPriceApprovalExpiry,
+  assertConfirmedPriceRegistrationWindow,
 } = require("./lib/retailer-offer-sync/sequential-execution-progress");
 const config = require("../config/retailers/whey-okay-offer-sync.json");
 
@@ -1472,6 +1474,7 @@ async function approveAndExecute(run, registration, validations, diagnostic = nu
     };
     let approved;
     try {
+      approvalRequest.expires_at = confirmedPriceApprovalExpiry(run, artifact, validations[index], expiresAt);
       approved = await roleCall(run.target, "approver", false, (client) =>
         client.query(
           "select public.approve_retailer_offer_sync_batch($1::jsonb) result",
@@ -1698,8 +1701,9 @@ async function executeRefresh(args, diagnostic) {
     write(`${artifactPrefix(args.target, args.mode)}-dry-run.json`, base);
     return base;
   }
-  diagnostic.database_writes_attempted = 1;
   const registration = registrationRequest(run);
+  assertConfirmedPriceRegistrationWindow(run, registration, validations);
+  diagnostic.database_writes_attempted = 1;
   const registered = await register(run, registration);
   diagnostic.control_writes_completed = 1 + run.artifacts.length;
   const executions = await approveAndExecute(run, registration, validations, diagnostic);
