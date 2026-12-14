@@ -310,7 +310,7 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // Separate confirmed prices and preserve source ingredient deferrals as review-only evidence.
     // The proportional stock profile bounds missing variants and keeps native availability explicit.
     // A single native quote can screen candidates before the independent two-capture proof.
-    "scripts/lib/retailer-offer-sync/classifier.js": "240a9225f74472750dd1dcc513fc36e577bec9cece80cb2c075df6bae751549f",
+    "scripts/lib/retailer-offer-sync/classifier.js": "47ab5834cb809192f2204ec72d3c8c04e38451152c81dc2f25da22f476449cd3",
     "scripts/lib/shopify-snapshot-reader.js": "c4cebd2a60fb57850a7514c1cde2891245e0d6a5792e621c84bc6f30ac21e44c",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
@@ -519,7 +519,7 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Fit House reconciles consecutive verified stock decisions using the existing approval evidence.
   // Emit availability calibration alongside the existing classifier diagnostics.
   // Keep confirmed price child approvals within the original capture window.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "a6513afb45ec73669af25a691624ee43893eb36697c9b8582b3c142d4954216d");
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "cae6d0ff5a5a91a6cf47d8d3630b47021bccdd8c75eb7a5d039dcbf14176e8c1");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

@@ -538,3 +538,31 @@ test("H&B retained-source native276 replay covers registration approval executio
     });
   }
 });
+
+async function replayHbRegistration(t, confirmedPriceRegistration) {
+  const fixture = process.env.HB_NATIVE_REPLAY_FIXTURE;
+  const archive = process.env.HB_NATIVE_REPLAY_ARCHIVE;
+  if (!fixture || !archive) return t.skip("Retained native-schema276 and failed-run source archives are required for this artifact-bound replay");
+  const { restoreNativeReplayFixture, runNativeReplay } = require("./test-fixtures/holland-barrett-native-replay");
+  const outputDirectory = path.join(ROOT, "tmp", "hb-native-replay-" + crypto.randomBytes(5).toString("hex"));
+  const local = await restoreNativeReplayFixture({
+    schemaFile: path.join(fixture, "native-schema.sql"),
+    contextFile: path.join(fixture, "native-context.json"),
+    onContainerCreated: name => t.after(() => run(["rm", "--force", name])),
+  });
+  const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory, confirmedPriceRegistration });
+  assert.equal(replay.summary.result, "PASS");
+  assert(replay.summary.refreshed > 0);
+  assert.equal(replay.summary.refreshed + replay.summary.quarantined, 219);
+  const held = require("../docs/retailer-automation/evidence/HB-RECOVERY-BLOCK-2026-12-08.json").classification.violations;
+  for (const row of held) {
+    const widened = replay.summary.confirmedPriceRegistration?.widenedOfferIds.includes(row.offer_id) ?? false;
+    assert.equal(replay.preflight.result.execution_offer_ids.includes(row.offer_id), widened);
+    assert.equal(replay.preflight.result.review_rows.some(review => review.offer_id === row.offer_id && review.reason === "HARD_PRICE_ANOMALY"), !widened);
+  }
+  if (confirmedPriceRegistration) assert(replay.summary.confirmedPriceRegistration.widenedOfferIds.every(id => held.some(row => row.offer_id === id)));
+  t.diagnostic(JSON.stringify({ outputDirectory, ...replay.summary }));
+}
+
+test("H&B retained-source native276 replay covers confirmed-price registration (proposed)", { timeout: 300000 },
+  t => replayHbRegistration(t, true));
