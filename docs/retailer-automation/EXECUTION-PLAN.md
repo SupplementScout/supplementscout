@@ -338,6 +338,30 @@ was READY and the public site returned 200. The production verifier reported
 ledger 285 and no pending production migrations.
 
 
+**14 December 2026 natural Jon's after #679.**
+[Run 49399997398](https://github.com/SupplementScout/supplementscout/actions/runs/49399997398)
+was created at 21:42 UTC for the 04:47 UTC schedule. Its job started four
+seconds after creation. Preflight, 459 freshness confirmations, independent
+postflight and zero-write idempotency passed. There were 456 daily
+observations, zero price or stock changes, and 47 held offers.
+Review Queue created four entries and refreshed 43 with no catalogue writes.
+Twenty variants were absent. Two complete matching captures reported 27
+new unavailable variants and no restocks, with no concentrated family.
+The existing proportional backtest still held the wave on its gross
+threshold of four. The separate native product check met HTTP 429 with
+Retry-After 60, so stock corroboration stopped without another product read.
+The 21:49 UTC commercial snapshot reported 2,700 fresh and 2,062 expired
+of 4,762 offers, including 346 fresh and 28 expired for Jon's.
+
+**Shopify Ajax seasonal source.** The routine Jon's cart endpoint returned
+strict JSON with GBP and the text/javascript content type. The existing
+reader discarded it before reaching variant checks. The scoped correction
+accepts that media type on the native Ajax routes and still parses strict
+JSON. The optional capture stops on HTTP 429 and discards its incomplete
+quotes. JSONP, GBP mismatches, wrong variant or SKU, delivery changes and
+nonstandard terms remain ineligible. This change needs a natural seasonal
+price case after release. [Shopify Ajax reference](https://shopify.dev/docs/api/ajax/reference/product)
+
 ### Code release sequence
 
 The table records the qualified Draft heads at this checkpoint. For each

@@ -211,6 +211,7 @@ async function readShopifySeasonalQuotes(snapshot, targets, {
     && target.external_sku && target.external_sku === source.external_sku && !source.catalogue_policy_code);
   if (!candidates.length) return [];
 
+  const rateLimited = Symbol("Shopify Ajax rate limit");
   async function get(path, maximumBytes) {
     const url = new URL(path, origin);
     url.searchParams.set("country", "GB");
@@ -219,7 +220,14 @@ async function readShopifySeasonalQuotes(snapshot, targets, {
       redirect: "error", headers: { accept: "application/json", "cache-control": "no-cache", "user-agent": userAgent },
       signal: AbortSignal.timeout(8_000),
     });
-    if (response.status !== 200 || !isJsonContentType(contentTypeOf(response))
+    if (response.status === 429) {
+      await response.body?.cancel().catch(() => {});
+      return rateLimited;
+    }
+    const contentType = contentTypeOf(response);
+    // Shopify Ajax can label its JSON responses as text/javascript.
+    const ajaxJson = isJsonContentType(contentType) || /^text\/javascript(?:\s*;|$)/.test(contentType);
+    if (response.status !== 200 || !ajaxJson
       || response.redirected || Number(response.headers.get("content-length") || 0) > maximumBytes) {
       await response.body?.cancel();
       return null;
@@ -247,6 +255,7 @@ async function readShopifySeasonalQuotes(snapshot, targets, {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(handle || "")) continue;
     let native;
     try { native = await get(`/products/${handle}.js`, 500_000); } catch { continue; }
+    if (native === rateLimited) return [];
     if (String(native?.id) !== productId || native.handle !== handle
       || native.requires_selling_plan === true || !Array.isArray(native.variants)) continue;
     const byVariant = new Map(native.variants.map(variant => [String(variant.id), variant]));
