@@ -199,7 +199,7 @@ function reviewPublicationProposedStateScenarios(container) {
     const evidenceBefore = psqlFile(container, database, evidenceScenarios, ["expect_pre_upgrade=1"]);
     requireSuccess(evidenceBefore, "reject pending fingerprint replacement before the publisher upgrade");
     assert.match(output(evidenceBefore), /PENDING_REFRESH_PRE_UPGRADE_REJECTED_WITHOUT_WRITES/);
-    requireSuccess(psqlFile(container, database, path.join(root, "supabase/proposals", evidenceStem + ".sql")), "install isolated pending evidence proposal");
+    requireSuccess(psqlFile(container, database, path.join(root, "supabase/migrations", evidenceStem + ".sql")), "install isolated pending evidence migration");
     const refreshedEvidence = psqlFile(container, database, evidenceScenarios);
     requireSuccess(refreshedEvidence, "check pending refresh, exact approval, request bindings and atomicity");
     assert.match(output(refreshedEvidence), /PENDING_REFRESH_POSTGRES_PASS: negative_cases=8 refreshes=2 old_approval_rejected=true replay_writes=0/);
