@@ -310,8 +310,9 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // Separate confirmed prices and preserve source ingredient deferrals as review-only evidence.
     // The proportional stock profile bounds missing variants and keeps native availability explicit.
     // A single native quote can screen candidates before the independent two-capture proof.
-    "scripts/lib/retailer-offer-sync/classifier.js": "a10b8474d51773abcc572ee2ae763db7a4d0380ebd3db5b0b6e0bf8207c8dc05",
-    "scripts/lib/shopify-snapshot-reader.js": "604f20dd0985495dfe028e1563b179129a9f53c792f9e48e28262f1ab7755d30",
+    // Unknown Shopify availability is retained as evidence and held before planning.
+    "scripts/lib/retailer-offer-sync/classifier.js": "8950d4dd953d6f58a827b861f46525038896f53e95493cce0a8b6dfff6e603ce",
+    "scripts/lib/shopify-snapshot-reader.js": "07a5897cc78f28232f9663bb949b2006c94a921c349b03e3b3abacfa8edcc07f",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
     // Phase 14B preserves numeric source options in explicit identity-only v5.
@@ -520,7 +521,8 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Emit availability calibration alongside the existing classifier diagnostics.
   // Keep confirmed price child approvals within the original capture window.
   // Bind exact seasonal history to the capture-bound approval window.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "fc638cda40f778697a1e2a16ae387b9b51446edc302383e32b8a72bf93fb6c09");
+  // Mapped source comparison preserves unknown stock across both captures.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "691a2548f17be657483c08906ee30ec94eef93205e39e84d351c2750174e23ac");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

@@ -566,7 +566,9 @@ execution. The publisher keeps the exact mapping and before-state in a
 non-executable source-failure card. The regression verifies that unaffected
 offers remain eligible and that a real restock in the same catalogue can
 still qualify. The existing proportional stock policy remains opt-in.
-A separately approved release and natural verification are required.
+The existing shared-runner checks seal the three changed source files.
+The executor and SQL validator seals are unchanged. A separately approved
+release and natural verification are required.
 
 The released ledger enables the common bounded ordinary-price policy for
 all 14 eligible profiles. PPLabs retains its stricter registrar ceiling.
