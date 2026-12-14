@@ -94,6 +94,16 @@ is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/act
 and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49279675827)
 passed at the exact release. The public site returned HTTP 200.
 
+The owner approved [PR #664](https://github.com/SupplementScout/supplementscout/pull/664)
+at exact HEAD `9f942b871290cb51ad7e3878cd88804f10a6c486`. It squash merged at
+`917bf4c62f1bcc2d7e0f7c529d252a471a43d0b6` with reviewed tree
+`1e0d55ec4605a0a653ef9c9a9cdc53a93fccf8a5`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/3SdajxFKRf2onk9Re5iAWfPjqoN6)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49283860922)
+and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49283861170)
+passed at the exact release. The public site returned HTTP 200. The next natural eBay restock requires independent
+readback on the released code.
+
 The 11:01 UTC production read used the watchdog's 24-hour commercial
 eligibility predicate for the 14 in-scope retailer IDs. It counted 4,011
 fresh and 751 expired offers among 4,762 candidates, with zero unknown
@@ -148,11 +158,11 @@ the next dependent release.
 | Released | [#655](https://github.com/SupplementScout/supplementscout/pull/655) | `971b9cb9fe6a278a0fc3941346faa72f11c67340` | Proportional stock checks, GYM HIGH seasonal evidence and Fit House idempotency. |
 | Released | [#659](https://github.com/SupplementScout/supplementscout/pull/659) | `f27a1323ee7129e8d963e37f7bf75adb86c51c26` | Shared publisher code for pending-evidence refresh. SQL approval remains separate. |
 | Released | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `a1d3287644c1c9c5540ca9866b12e75c2198c160` | Bounded eBay refresh and the 96-row offline onboarding rehearsal. The #659 publisher safeguards were preserved. |
-| 1 | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `0080c4b2ad91307bef595b27df5542ed1ec5340b` | Head before synchronisation with #656. Verify the current draft before approving eBay restocks and require natural production readback. |
-| 2 | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `a9578789b67f9c202baa5fbb35bd57b8d1e32641` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
-| 3 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `65fad114bf3c3a9cdfed2080dc2593757719d9c6` | H&B verified observation producer and native replay fixture. Reconcile shared SQL tests with #655 and #666. |
-| 4 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B common price registration after #660. Preserve #657 fixtures and the shared classifier when retargeting. |
-| 5 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Seasonal Shopify price proof after #655 and #660. Reconcile the shared policy, runner and SQL test changes with #657 and #662. |
+| Released | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `9f942b871290cb51ad7e3878cd88804f10a6c486` | eBay exact restocks after #656. Require a natural run and independent production readback. |
+| 1 | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `a9578789b67f9c202baa5fbb35bd57b8d1e32641` | Head before synchronisation with #664. Verify the current Draft for bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
+| 2 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `65fad114bf3c3a9cdfed2080dc2593757719d9c6` | H&B verified observation producer and native replay fixture. Reconcile shared SQL tests with #655 and #666. |
+| 3 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B common price registration after #660. Preserve #657 fixtures and the shared classifier when retargeting. |
+| 4 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Seasonal Shopify price proof after #655 and #660. Reconcile the shared policy, runner and SQL test changes with #657 and #662. |
 
 After a stack parent is squash merged, retarget the child onto released main
 and verify its effective patch. For #663 omit the already released #660
@@ -468,6 +478,19 @@ validated plans. The natural execution was used exactly once.
 PR #651 main checks passed and Vercel Production deployed as
 `dpl_EjMdEDwpbpGrzs3V759DGyqJK4bu`. Before execution the 17:23 UTC read-only
 capture isolated the same 213 offers and the validator accepted all 22 prices.
+
+**13 December 2026 6 Pack independent restocks — Draft [#658](https://github.com/SupplementScout/supplementscout/pull/658).**
+The retained run isolated 73 newly unavailable offers and one restock. Offer
+`2174` was still out of stock in the database at 21:48 UTC. The bounded native
+read at 21:55 UTC confirmed variant `28831` as available at the same GBP37.99
+and GBP4.99 delivery, with the same approved product URL.
+During a mass OOS alert, the existing bounded confirmation window can qualify
+a stock-only restock after matching native page observations and verifying its
+exact Store API membership. The executor binds the observation and original
+expiry to the standard existing-offer plan. The remaining changes stay subject
+to the same aggregate guards. The receipt-bound idempotency path verifies the
+committed restock alongside other committed rows. The targeted live read did
+not produce an executable batch or alter the production offer.
 
 **13 December 2026 PPLabs price-policy preparation.**
 [#652](https://github.com/SupplementScout/supplementscout/pull/652) merged as

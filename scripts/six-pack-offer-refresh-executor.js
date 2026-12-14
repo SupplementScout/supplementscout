@@ -6,7 +6,7 @@ const { openPostgresClient, runRoleTransaction } = require("./lib/retailer-offer
 const { loadDryRunArtifact } = require("./import-products");
 const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
 const { deltasForExistingOfferPlan, sumDeltas } = require("./lib/retailer-offer-sync/action-contract");
-const { PRICE_CONFIRMATION_TTL_MS, loadReviewedMassOosManifest } = require("./six-pack-offer-refresh");
+const { PRICE_CONFIRMATION_TTL_MS, loadReviewedMassOosManifest, restockObservationFingerprint } = require("./six-pack-offer-refresh");
 const {
   assertOwnerExecutionContext,
   loadReviewedBatch,
@@ -217,23 +217,30 @@ function validateReviewedMassOosArtifact(artifact, reviewed) {
   return true;
 }
 
-function independentPriceExpiry(proof, plan, source, retailer) {
+function independentConfirmationExpiry(proof, plan, source, retailer, kind) {
   const first = Date.parse(proof.first_captured_at), second = Date.parse(proof.second_captured_at);
   const expires = first + PRICE_CONFIRMATION_TTL_MS;
-  const policy = confirmedPricePolicyFor(retailer, "production", "atomic-offer");
   const before = plan.expected_state.offer, after = plan.offer.values;
-  const identity = { external_product_id: source.external_product_id, external_variant_id: source.external_variant_id };
-  const row = { offer_id: String(plan.offer.id), action: "UPDATE_PRICE",
-    target: { ...before, ...identity }, source: { ...after, ...identity },
-    changed_fields: { price: true, stock: before.in_stock !== after.in_stock, url: before.url !== after.url } };
-  if (!policy || proof.currency !== policy.currency || proof.policy_fingerprint !== policy.policy_fingerprint
-    || proof.offer_id !== row.offer_id || canonicalTimestamp(proof.first_captured_at) !== canonicalTimestamp(plan.meta.source_captured_at)
+  const invalid = () => fail(`Independent ${kind} confirmation is invalid or expired`);
+  if (proof.currency !== "GBP" || proof.offer_id !== String(plan.offer.id)
+    || canonicalTimestamp(proof.first_captured_at) !== canonicalTimestamp(plan.meta.source_captured_at)
     || !(first < second && second <= Date.now() && Date.now() < expires)
     || ![proof.first_source_sha256, proof.second_source_sha256, proof.store_product_sha256, proof.observation_sha256]
       .every(value => typeof value === "string" && /^[a-f0-9]{64}$/.test(value))
-    || before.in_stock !== true || plan.offer.action !== "update" || plan.retailer_product.action !== "noop"
-    || ordinaryPriceOnlyOfferIds({ rows: [row] }, policy).length !== 1) {
-    fail("Independent price confirmation is invalid or expired");
+    || plan.offer.action !== "update" || plan.retailer_product.action !== "noop") invalid();
+  if (kind === "restock") {
+    if (before.in_stock !== false || after.in_stock !== true || plan.price_history.action !== "noop"
+      || !sameCommercialOfferState({ ...before, in_stock: true }, after)
+      || !sameCommercialOfferState(source, after)
+      || proof.observation_sha256 !== restockObservationFingerprint(source)) invalid();
+  } else {
+    const policy = confirmedPricePolicyFor(retailer, "production", "atomic-offer");
+    const identity = { external_product_id: source.external_product_id, external_variant_id: source.external_variant_id };
+    const row = { offer_id: String(plan.offer.id), action: "UPDATE_PRICE",
+      target: { ...before, ...identity }, source: { ...after, ...identity },
+      changed_fields: { price: true, stock: before.in_stock !== after.in_stock, url: before.url !== after.url } };
+    if (!policy || proof.currency !== policy.currency || proof.policy_fingerprint !== policy.policy_fingerprint
+      || before.in_stock !== true || ordinaryPriceOnlyOfferIds({ rows: [row] }, policy).length !== 1) invalid();
   }
   return new Date(expires).toISOString();
 }
@@ -312,9 +319,12 @@ function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwne
     if (plan.offer.action === "verify_no_change" && changed) fail("No-change plan contains a business-field change");
     if (plan.offer.action === "update" && !changed) fail("Update plan does not contain a business-field change");
     validateOperationContract(plan);
-    if (normalized.price_confirmation) {
-      if (reviewed || reviewedOwner) fail("Independent price evidence is reserved for ordinary refresh");
-      validated.push({ ...entry, price_confirmation_expires_at: independentPriceExpiry(normalized.price_confirmation, plan, source, manifest.retailer) });
+    const price = normalized.price_confirmation, restock = normalized.restock_confirmation;
+    if (price || restock) {
+      if (reviewed || reviewedOwner || (price && restock)) fail("Independent confirmation requires one ordinary refresh operation");
+      const expires = independentConfirmationExpiry(price || restock, plan, source, manifest.retailer,
+        price ? "price" : "restock");
+      validated.push({ ...entry, [price ? "price_confirmation_expires_at" : "restock_confirmation_expires_at"]: expires });
     } else {
       validated.push(entry);
     }
@@ -386,7 +396,7 @@ async function executeEntry(entry, artifactSha256, runId, clients, approvalReaso
   const approval = await roleTransaction(clients.approver, "approver", async (client) => {
     const response = await client.query(
       "select public.approve_product_import_plan($1::jsonb,$2,$3,$4,least(now()+interval '15 minutes',coalesce($5::timestamptz,'infinity'))) result",
-      [entry.resolved_plan, artifactSha256, runId, approvalReason, entry.price_confirmation_expires_at ?? null]
+      [entry.resolved_plan, artifactSha256, runId, approvalReason, entry.price_confirmation_expires_at ?? entry.restock_confirmation_expires_at ?? null]
     );
     return response.rows[0].result;
   });
@@ -423,7 +433,10 @@ async function executeEntry(entry, artifactSha256, runId, clients, approvalReaso
 
 async function executeApprovedPlans(plans, execute) {
   const rows = [];
-  for (const entry of plans) rows.push(await execute(entry));
+  const executionOrder = plans.toSorted((left, right) =>
+    Number(Boolean(right.price_confirmation_expires_at || right.restock_confirmation_expires_at))
+    - Number(Boolean(left.price_confirmation_expires_at || left.restock_confirmation_expires_at)));
+  for (const entry of executionOrder) rows.push(await execute(entry));
   if (rows.length !== plans.length) fail("Not every verified refresh plan was executed");
   return rows;
 }

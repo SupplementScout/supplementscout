@@ -147,14 +147,20 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          OPERATION: ${{ inputs.operation || 'automatic' }}
         run: |
+          verification_args=()
+          if [ "$OPERATION" != "reviewed-mass-oos-apply" ]; then
+            verification_args+=(--verify-execution=tmp/six-pack-offer-refresh/production-execution.json)
+          fi
           for attempt in 1 2 3 4 5; do
             node scripts/six-pack-offer-refresh.js \
               --target=production \
               --isolate-unsafe=true \
               --require-no-change=true \
               --artifact=tmp/six-pack-offer-refresh/production-idempotency-artifact.json \
-              --report=tmp/six-pack-offer-refresh/production-idempotency-report.json && break
+              --report=tmp/six-pack-offer-refresh/production-idempotency-report.json \
+              "${verification_args[@]}" && break
             source_status=$?
             # Permanent source contract failures cannot improve by replaying the read.
             test "$source_status" -eq 2 && exit 2
