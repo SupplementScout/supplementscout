@@ -177,24 +177,29 @@ the next dependent release.
 | Released | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `a1d3287644c1c9c5540ca9866b12e75c2198c160` | Bounded eBay refresh and the 96-row offline onboarding rehearsal. The #659 publisher safeguards were preserved. |
 | Released | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `9f942b871290cb51ad7e3878cd88804f10a6c486` | eBay exact restocks after #656. Require a natural run and independent production readback. |
 | Released | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `c5c401bc241b019b4e45b5caf50055f66eff6be9` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
-| Draft source 1 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `03a9e73f8ac0300837b6cb02376b8f712c573dc0` | H&B identity-proven observation and public-chart restrictions. |
-| Draft source 2 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B confirmed-price registration and bounded approval expiry. |
-| Draft source 3 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Fit House and Jon's seasonal Shopify price proof and regular-price reversal. |
-| Draft source 4 | [#668](https://github.com/SupplementScout/supplementscout/pull/668) | `47eccf3cfd14ef730c0dbe6d806eb52c3deb9896` | Registration of the existing publisher SQL as the sole production pending migration. |
+| Released | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `fa7df0c52a46660914cbdc1a4d410475057e6f5d` | Consolidated overnight code and publisher registration from all four reviewed scopes. |
+| Consolidated source | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `03a9e73f8ac0300837b6cb02376b8f712c573dc0` | H&B identity-proven observation and public-chart restrictions. |
+| Superseded by #657 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B confirmed-price registration and bounded approval expiry. |
+| Superseded by #657 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Fit House and Jon's seasonal Shopify price proof and regular-price reversal. |
+| Superseded by #657 | [#668](https://github.com/SupplementScout/supplementscout/pull/668) | `47eccf3cfd14ef730c0dbe6d806eb52c3deb9896` | Selection of the byte-identical publisher SQL and staging exclusion. |
 
-The single overnight release candidate reuses Draft #657 against released
-main `6211a037a4f7db6029ee92a2bc90b52cf34d8199`. Its implementation follows
-#657, #662 and #663, then carries #668's registration. The source Draft heads
-above identify the reviewed inputs. Use the current exact HEAD and required
-checks on #657 for the next owner decision. That approval covers the code and
-publisher registration only. Verify the released tree, main Full CI, Project
-Guardian and Vercel Production before renewing any selected SQL preflight.
+Owner-approved #657 was squash merged at
+`64e2b3249c25c1e939aa18307d21f1845b4363a6` from base
+`6211a037a4f7db6029ee92a2bc90b52cf34d8199` with the identical reviewed tree
+`3535c17ccc3012b87db09bed93055c469ce6062b`. Main
+[Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49298932753),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49298932758)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49298932710)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/CBZnxYtw1XonCkKTmtehfehkG5gb)
+was READY for that SHA and the public HTTPS readback returned 200.
+#662, #663 and #668 are retained as review evidence and must not be merged.
+The next code decision is the receipt-bound publisher closeout on this
+released base. Goal remains paused.
 
-The #659 synchronisation with #655 preserves the publisher, the production
-ledger binding and the SQL proposal. The new pending-evidence path is gated
-by the migration identifier and remains inactive at ledger 280. The
-existing publisher continues to handle the preceding request schemas.
-The candidate retains the released #655 stock reconciliation and #660
+The pending-evidence path opens when the production repository binding includes
+the publisher migration. The existing publisher handles the preceding request
+schemas while the closeout awaits its own release approval.
+The consolidated release retains the #655 stock reconciliation and #660
 capture-bound approval. H&B registration sends its guarded ordinary proof
 only with its ledger entry. Fit House and Jon's seasonal proof keeps its own
 ledger and history gates. The shared classifier, reader and Fit House
@@ -255,13 +260,30 @@ zero active client I/O or lock waits.
 | Current production ledger, 280 | `994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2` |
 | Projected ledger, 281 | `b28ce62d2d5e9f07625bfcb3159a7685d4486825a7dd5add86615bc2ecb8fd61` |
 
-The released verifier finds an empty production pending list. The consolidated
-Draft carries #668's exact SQL and staging exclusion. Its read-only preflight
-found ledger 280 and selected only the publisher migration with zero writes.
+The #657 verifier found ledger 280 and selected only the publisher migration
+with zero writes. The released SQL and staging exclusion match #668 exactly.
 The 13:11 UTC production read matched the recorder, publisher, shared validator,
 H&B, Fit House and Jon's registrar and shared approver bodies and ACLs. It found
 219 H&B offers, 219 mappings, no H&B observation producer, zero active control
 plans or execution requests and no active client I/O or lock waits at capture.
+
+After the exact owner approval, the protected selected-migration applicator
+ran one rollback-only rehearsal and committed the publisher once at 13:45 UTC.
+The final capacity sample showed 4.56 IOPS, about 65.1 kB/s and zero queued
+device operations. The execution window showed zero active parent plans,
+Review Queue execution requests, client I/O or lock waits, and zero conflicting
+advisory locks. The independent read-only postflight at 13:46 UTC verified
+`POST_APPLY_VERIFIED / CLOSEOUT_REQUIRED`, ledger 281, one stored SQL statement
+with the approved forward hash, and unchanged counts of products (1,602),
+variants (4,861), retailer mappings (6,010), offers (6,010) and price history
+(77,017). Publisher OID 51979, owner, restricted ACL and security settings
+matched preflight. The installed publisher body matched the projected SHA
+and the PPLabs confirmed-price validator remained byte-identical.
+The [applicator receipt](evidence/PUBLISHER-PENDING-EVIDENCE-PRODUCTION-281-CLOSEOUT-2026-12-14.json)
+has SHA-256 `22604fa42505faabf7edd7d8498614f41b4797dc15e92b60aaf246c8b48cde88`.
+This closeout consumes that receipt, moves the repository binding to 281 and
+removes the applied migration from production pending. The closeout is
+prepared for separate exact code approval. The migration must not be replayed.
 
 #### Selected migration sequence
 
@@ -276,7 +298,7 @@ registration is in the ledger.
 
 | Step | File | Forward SHA-256 | Rollback SHA-256 | Applicator confirmation | Ledger |
 | --- | --- | --- | --- | --- | --- |
-| Selected in the Draft | `20261213231000_refresh_unchanged_pending_review_evidence.sql` | `d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3` | `d69bc8eb1452156e924133a54297aeda639a9a4fe0df0ab170af1778899d80b3` | `cd8d89b293f02f58` | 280 → 281 |
+| Applied once and independently verified | `20261213231000_refresh_unchanged_pending_review_evidence.sql` | `d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3` | `d69bc8eb1452156e924133a54297aeda639a9a4fe0df0ab170af1778899d80b3` | `cd8d89b293f02f58` | 280 → 281 |
 | Proposal | `20261213203000_enable_holland_barrett_price_observations.sql` | `7051a48e01c53c1a31de75616a621300412e3b7ac92524aead2ac4c989cc1554` | `6602bc0435dc7c7290c7cafb70023affca16f5617ce795bead4fa6b35bf2c42a` | `06a49709eed02fbe` | 281 → 282 |
 | Proposal | `20261214010000_allow_holland_barrett_confirmed_price_registration.sql` | `35a45b872082c7544efd6f9fcc370f3466489e37faefd3b0f85f268d2b91c4b8` | `137ecd3e5964f6dd5fceb8bd285f9c46daad038ffc05f8f07a4efcb5622c9bc8` | `8462c73407018553` | 282 → 283 |
 | Proposal | `20261214023000_validate_mixed_seasonal_price_evidence.sql` | `600865ef9789e3eddb64b4bdf30023a45b046f21649489388bd9c0cfe7c8ca8b` | `b39e27132d0e8d9e7cdeef8b6ea7d2b89c7fbc10bd15c2e17b0a1bc9a47fc5cd` | `2469d3830f75ab38` | 283 → 284 |
@@ -301,7 +323,22 @@ history. The H&B registration and seasonal wrappers put their leading comments
 inside the existing transaction envelope to satisfy the applicator. Their SQL
 statements, scope and rollback behavior are identical to the source Drafts.
 Every application and receipt-bound repository closeout needs its existing
-separate approval. No production SQL is authorised in this Draft.
+separate approval. All three remaining registration packages keep a single
+production pending entry with the exact forward SHA and pin its exclusion
+from staging. Keep each forward under proposals until its exact registration
+review. Use the predecessor's verified closeout as the released base before
+registering the next file.
+
+- H&B observations preflight confirms the 219 exact approved mappings, absent
+  producer, original observation recorder/import lineage, permissions and no
+  conflicting H&B execution. Rollback preserves existing private history.
+- H&B registration preflight confirms the existing H&B registrar, common
+  validator and approver lineage, and the sealed zero-conflict predicate.
+  Capture-bound approval expiry remains part of the registrar contract.
+- Seasonal validation preflight confirms the recorded H&B registration, the
+  shared expiry guard, Fit House and Jon's registrar lineage and the sealed
+  zero-conflict predicate. Require exact producer and source evidence for any
+  subsequent seasonal execution.
 
 Isolated PostgreSQL verified the four forward transitions and reverse rollbacks
 from ledger 280 with fresh function definitions and synthetic catalogue rows.

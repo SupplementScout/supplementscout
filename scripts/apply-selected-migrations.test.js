@@ -33,6 +33,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SOURCE = path.join(ROOT, "supabase", "migrations");
 const PPLABS_CLOSEOUT = require("../docs/retailer-automation/evidence/PPLABS-CONFIRMED-PRICE-PRODUCTION-280-CLOSEOUT-2026-12-14.json");
 const PPLABS_PENDING = PPLABS_CLOSEOUT.repository_updates.find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from;
+const PUBLISHER_CLOSEOUT = require("../docs/retailer-automation/evidence/PUBLISHER-PENDING-EVIDENCE-PRODUCTION-281-CLOSEOUT-2026-12-14.json");
 // A new proposal must not rewrite the inventory behind an already sealed receipt.
 const PRODUCTION_263_FILES = fs.readdirSync(SOURCE).filter(name => name <= REVIEWED_URL_PENDING.filename);
 const HISTORICAL_PENDING = Object.freeze([Object.freeze({
@@ -114,25 +115,41 @@ test("overnight SQL proposals retain the protected applicator's transaction enve
   }
 });
 
-test("publisher evidence refresh selects one sealed production migration without activating it", () => {
+test("publisher evidence refresh matches the sealed production closeout", () => {
   const identifier = "20261213231000_refresh_unchanged_pending_review_evidence";
   const filename = `${identifier}.sql`;
   const digest = "d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3";
+  const pending = PUBLISHER_CLOSEOUT.repository_updates.find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from;
+  const historicalContract = {
+    ...CONTRACTS.PRODUCTION,
+    ledgerCount: PUBLISHER_CLOSEOUT.pre_state.ledger_count,
+    ledgerFingerprint: PUBLISHER_CLOSEOUT.pre_state.ledger_fingerprint,
+    pending,
+  };
+  // The H&B observations proposal sorts earlier but follows this closeout.
+  const historicalFiles = fs.readdirSync(SOURCE).filter(file =>
+    file <= filename && file !== "20261213203000_enable_holland_barrett_price_observations.sql");
+  const historical = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: pending,
+    migrationFiles: historicalFiles,
+  });
   const current = derivePostApplyMigrationBinding("PRODUCTION");
   assertDerivationMatchesContract(current, CONTRACTS.PRODUCTION);
-  assert.equal(current.status, "CLOSEOUT_REQUIRED");
-  assert.deepEqual(CONTRACTS.PRODUCTION.pending, [{ filename, sha256: digest }]);
-  assert.equal(pendingConfirmation(CONTRACTS.PRODUCTION), "cd8d89b293f02f58");
+  assert.equal(current.status, "ALREADY_CLOSED");
+  assert.deepEqual(CONTRACTS.PRODUCTION.pending, []);
+  assert.deepEqual(pending, [{ filename, sha256: digest }]);
+  assert.equal(pendingConfirmation(historicalContract), "cd8d89b293f02f58");
+  assert.deepEqual(repositoryCloseoutEvidence({
+    derivation: historical, contract: historicalContract, projectRef: CONTRACTS.PRODUCTION.projectRef,
+  }), PUBLISHER_CLOSEOUT);
   assert.equal(sha256File(path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`)),
     "d69bc8eb1452156e924133a54297aeda639a9a4fe0df0ab170af1778899d80b3");
-  assert.equal(current.pre_ledger_count, 280);
-  assert.equal(current.pre_ledger_fingerprint, PPLABS_CLOSEOUT.post_state.ledger_fingerprint);
-  assert.equal(current.post_ledger_count, 281);
-  assert.equal(current.post_ledger_fingerprint, "b28ce62d2d5e9f07625bfcb3159a7685d4486825a7dd5add86615bc2ecb8fd61");
+  assert.equal(historical.pre_ledger_fingerprint, PPLABS_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.equal(current.pre_ledger_count, PUBLISHER_CLOSEOUT.post_state.ledger_count);
+  assert.equal(current.pre_ledger_fingerprint, PUBLISHER_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(CONTRACTS.STAGING.excluded[filename], digest);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
-  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
-  assert.ok(current.post_identifiers.includes(identifier));
+  assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
 });
 
 test("rehearsal cannot receive an apply confirmation", () => {

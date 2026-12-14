@@ -103,15 +103,13 @@ const PLANNED_CONTROL_CLOSE_PENDING = Object.freeze({ filename: "20261107190000_
 const QUEUE_READER_PENDING = Object.freeze({filename:"20261119150000_read_automation_review_queue_page.sql",sha256:"062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa"});
 const STAGING_PENDING = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
 const CATALOG_HEALTH_COUNTS_PENDING = Object.freeze({filename:"20261120150000_add_catalog_health_review_counts.sql",sha256:"09d941a26ac97791dde4e5690f97b7cc97ea16630297b1637aa02373c3695072"});
-const CURRENT_PRODUCTION_LEDGER_COUNT = 280;
-const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2";
+const CURRENT_PRODUCTION_LEDGER_COUNT = 281;
+const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "b28ce62d2d5e9f07625bfcb3159a7685d4486825a7dd5add86615bc2ecb8fd61";
 const REVIEWED_V4_PHYSICAL_COUNT_MIGRATION = "20261210175500_reviewed_v4_product_physical_count";
 const PPLABS_DISABLED_REGISTRATION = "20261211120000_register_pplabs_existing_offer_scope";
 const PPLABS_CONFIRMED_PRICE_MIGRATION = "20261213150000_enable_pplabs_confirmed_price_policy";
-const PRODUCTION_PENDING = Object.freeze([{
-  filename: "20261213231000_refresh_unchanged_pending_review_evidence.sql",
-  sha256: "d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3",
-}]);
+const PUBLISHER_EVIDENCE_REFRESH_MIGRATION = "20261213231000_refresh_unchanged_pending_review_evidence";
+const PRODUCTION_PENDING = Object.freeze([]);
 const SHARED_RELEASE_RECEIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/retailer-automation/evidence/SHARED-IMPORT-CONTRACTS-PRODUCTION-273-CLOSEOUT-2026-11-27.json"), "utf8"));
 const SHARED_RELEASE_PENDING = SHARED_RELEASE_RECEIPT.consumed_pending.ordered_filenames.map((filename, index) => ({ filename, sha256: SHARED_RELEASE_RECEIPT.consumed_pending.ordered_sha256[index] }));
 function sharedReleaseInput(sourceDir = SOURCE) { const c = CONTRACTS.PRODUCTION; return { environment: "PRODUCTION", projectRef: c.projectRef, sourceDir, databaseTarget: { target_environment: "PRODUCTION", project_ref: c.projectRef, database_identity: c.databaseIdentity }, remoteLedger: migrationBinding("PRODUCTION").versions.map(id => ({ version: id.slice(0, 14), name: id.slice(15) })) }; }
@@ -1917,6 +1915,7 @@ test("shared production binding includes hard-price and refresh-binding migratio
     CURRENT_PRODUCTION_LEDGER_FINGERPRINT);
   const productionPrerequisiteIdentifiers = [
     ...migrationBinding("PRODUCTION").versions.filter(identifier =>
+      identifier !== PUBLISHER_EVIDENCE_REFRESH_MIGRATION &&
       identifier !== PPLABS_CONFIRMED_PRICE_MIGRATION &&
       identifier !== PPLABS_DISABLED_REGISTRATION &&
       identifier !== REVIEWED_V4_PHYSICAL_COUNT_MIGRATION &&
@@ -1946,6 +1945,7 @@ test("shared production binding includes hard-price and refresh-binding migratio
     "3b833f177f113e8e7e8554806d26a563ac520129beb0567c1210dc00938d1912",
   );
   const productionPostIdentifiers = migrationBinding("PRODUCTION").versions.filter(identifier =>
+    identifier !== PUBLISHER_EVIDENCE_REFRESH_MIGRATION &&
     identifier !== PPLABS_CONFIRMED_PRICE_MIGRATION &&
     identifier !== PPLABS_DISABLED_REGISTRATION &&
     identifier !== REVIEWED_V4_PHYSICAL_COUNT_MIGRATION &&
