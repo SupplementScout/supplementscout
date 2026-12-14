@@ -226,7 +226,7 @@ test("PostgreSQL validates exact confirmed price-only scope and rejects every wi
 });
 
 
-test("PostgreSQL anchors both seasonal price directions to the exact offer and durable series", { timeout: 120000 }, async t => {
+test("PostgreSQL anchors both seasonal price directions to the exact offer and durable series", { timeout: 180000 }, async t => {
   if (run(["version", "--format", "{{.Server.Version}}"]).status !== 0) return t.skip("Docker is required for this isolated integration test");
   const container = `ss-seasonal-price-${crypto.randomBytes(5).toString("hex")}`;
   t.after(() => run(["rm", "--force", container]));
@@ -244,6 +244,7 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
   const load = relative => exec(fs.readFileSync(path.join(ROOT, relative), "utf8").replaceAll("\r\n", "\n"));
   load(BASELINE);
   load(FORWARD);
+  load("supabase/migrations/20261213150000_enable_pplabs_confirmed_price_policy.sql");
   exec(`
     create table public.retailer_products(id bigint primary key, retailer_id int, product_id bigint,
       product_variant_id bigint, external_product_id text, external_variant_id text);
@@ -268,16 +269,21 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
     price: "30.00", regular_price: "30.00", sale_price: null, shipping_cost: "3.00" };
   const captures = { first_at: "2026-12-13T10:00:00Z", second_at: "2026-12-13T10:01:00Z",
     first_source_fingerprint: "b".repeat(64), second_source_fingerprint: "b".repeat(64) };
-  const client = { async query(statement, [requested, retailerId, firstAt]) {
+  const client = { async query(statement, [requested, retailerId, firstAt, older]) {
+    if (retailerId === undefined) {
+      const result = exec(`set role retailer_catalogue_production_validator; begin read only;
+        select public.validate_retailer_offer_sync_batch_read_only(${quote(JSON.parse(requested))}); rollback;`);
+      return { rows: [{ result: JSON.parse(result) }] };
+    }
     const result = exec(`set role retailer_catalogue_production_validator; begin read only;
-      prepare eligible(jsonb, integer, timestamptz) as
+      prepare eligible(jsonb, integer, timestamptz, boolean) as
         select coalesce(jsonb_agg(to_jsonb(e)), '[]') from (${statement}) e;
-      execute eligible(${quote(JSON.parse(requested))}, ${retailerId}, '${firstAt}'); rollback;`);
+      execute eligible(${quote(JSON.parse(requested))}, ${retailerId}, '${firstAt}', ${older}); rollback;`);
     return { rows: JSON.parse(result) };
   } };
   const read = (candidate = target, firstQuote = regular, evidence = captures, retailerId = 7,
-    clock = "2026-12-13T10:02:00Z") =>
-    readSeasonalPriceEvidence(client, retailerId, [candidate], [qualifySeasonalPricePair(candidate, firstQuote, firstQuote)], evidence, clock);
+    clock = "2026-12-13T10:02:00Z", allowReceipts = false) =>
+    readSeasonalPriceEvidence(client, retailerId, [candidate], [qualifySeasonalPricePair(candidate, firstQuote, firstQuote)], evidence, clock, allowReceipts);
   const [returnEvidence] = await read();
   assert.equal(returnEvidence.kind, "return-to-regular");
   assert.equal(returnEvidence.current_history_id, "12");
@@ -356,7 +362,7 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
   const changed = seasonalRequest.artifact.rows.find(row => row.action === "UPDATE_PRICE");
   const before = changed.atomic_plan.expected_state.offer, after = changed.atomic_plan.offer.values;
   const delivery = Number(before.shipping_cost);
-  Object.assign(before, { price: "15.00", total_price: (15 + delivery).toFixed(2) });
+  Object.assign(before, { price: "15.00", total_price: (15 + delivery).toFixed(2), last_checked_at: "2026-12-04T12:00:00.000Z" });
   Object.assign(after, { price: "30.00", total_price: (30 + delivery).toFixed(2) });
   seasonalRequest.guardrails.price_anomaly_count = 1;
   const decimalLiteral = value => "'" + String(value).replaceAll("'", "''") + "'";
@@ -424,6 +430,77 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
     changed.retailer_price_confirmation.seasonal_price_evidence=[{ ...item,evidence_sha256:hash(item) }];
     assert.notEqual(invoke(reseal(changed,hash)).status, 0, JSON.stringify(alteration));
   }
+
+  const receiptMigration = "supabase/migrations/20261214190000_enable_receipt_backed_seasonal_anchors.sql";
+  const receiptRollback = "supabase/rollbacks/20261214190000_enable_receipt_backed_seasonal_anchors_rollback.sql";
+  const wrapper = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261006170000_add_automation_review_owner_decision_validation.sql"), "utf8");
+  exec(wrapper.slice(wrapper.indexOf("create or replace function public.validate_retailer_offer_sync_batch_read_only(p_request jsonb)")).replace(/commit;\s*$/i,""));
+  const parentId = "e13f7709-d777-4401-b09b-ab263431cf19";
+  const childId = "6cf66bbb-617a-402f-bdac-fb69ae88afd4";
+  const runId = "7854ff27-aaa1-49c0-8e55-733518e80e94";
+  const approvalId = "3f529d8b-3000-47d8-bf99-2f48bc260339";
+  const receiptId = "a6d0637c-dffe-442a-8d65-4a337b919d6a";
+  const priorTime = "2026-12-04T09:00:00.000Z";
+  exec(`
+    alter table public.retailer_catalogue_parent_plans add column retailer_id bigint,
+      add column target_environment text, add column source_captured_at timestamptz;
+    create table public.retailer_catalogue_child_plans(id uuid primary key,parent_plan_id uuid,retailer_id bigint,status text);
+    create table public.retailer_catalogue_apply_runs(id uuid primary key,child_plan_id uuid,parent_plan_id uuid,
+      retailer_id bigint,target_environment text,run_type text,status text);
+    create table public.retailer_offer_sync_batch_approvals(id uuid primary key,child_plan_id uuid,consumed_at timestamptz,
+      execution_fingerprint text,artifact_fingerprint text,approved_manifest jsonb);
+    create table public.retailer_catalogue_production_recovery_manifests(id uuid primary key,child_plan_id uuid,
+      status text,recovered_at timestamptz,ownership jsonb,apply_run_id uuid,package_id uuid,execution_fingerprint text,
+      mixed_batch_artifact_fingerprint text,mixed_batch_applied_state jsonb,mixed_batch_before_state jsonb);
+    create function public.retailer_offer_sync_row_state(p_offer_id bigint) returns jsonb language sql stable
+      as $$select jsonb_build_object('offer_id',o.id::text,'retailer_product_id',o.retailer_product_id::text,
+        'price',o.price,'shipping_cost',o.shipping_cost,'total_price',o.total_price,'in_stock',o.in_stock,
+        'offer_url',o.url,'last_checked_at',o.last_checked_at) from public.offers o where o.id=p_offer_id$$;
+    insert into public.retailer_catalogue_parent_plans values ('${parentId}','COMPLETED',${installedRetailer},'PRODUCTION','${before.last_checked_at}');
+    insert into public.retailer_catalogue_child_plans values ('${childId}','${parentId}',${installedRetailer},'APPLIED');
+    insert into public.retailer_catalogue_apply_runs values ('${runId}','${childId}','${parentId}',${installedRetailer},'PRODUCTION','APPLY','SUCCEEDED');
+    insert into public.retailer_offer_sync_batch_approvals values ('${approvalId}','${childId}',now(),'execution','artifact',
+      jsonb_build_object('source_captured_at','${before.last_checked_at}'));
+    insert into public.retailer_catalogue_production_recovery_manifests
+      select '${receiptId}','${childId}','READY',null,'{"kind":"MIXED_EXISTING_OFFER_UPDATE"}','${runId}','${approvalId}','execution','artifact',
+        jsonb_build_array(state),jsonb_build_array(state||jsonb_build_object('last_checked_at','${priorTime}'))
+      from public.retailer_offer_sync_row_state(${ids.offer_id}) state;
+    update public.price_history set checked_at='${priorTime}' where id=21;
+  `);
+  assert.deepEqual(await read(seasonTarget, seasonQuote, seasonCaptures, installedRetailer, new Date()), []);
+  const receiptLineage = exec(lineage);
+  exec("alter default privileges in schema public grant execute on functions to anon,authenticated,service_role");
+  load(receiptMigration);
+  assert.equal(exec(`select bool_or(has_function_privilege(actor,'public.retailer_offer_sync_seasonal_receipts(bigint,jsonb)','EXECUTE'))
+    from unnest(array['anon','authenticated','service_role','retailer_catalogue_production_validator']) roles(actor)`), "f");
+  const probe = () => read(seasonTarget, seasonQuote, seasonCaptures, installedRetailer, new Date(), true);
+  proof.seasonal_price_evidence = await probe();
+  assert.equal(proof.seasonal_price_evidence[0]?.receipt_id, receiptId);
+  assert.equal(proof.seasonal_price_evidence[0].regular_history_id, "20");
+  const receiptRequest = reseal(seasonalRequest, hash);
+  const acceptedReceipt = invoke(receiptRequest);
+  assert.equal(acceptedReceipt.status, 0, acceptedReceipt.stderr);
+  const direct = sql("set role retailer_catalogue_production_validator; select * from public.retailer_offer_sync_seasonal_receipts(15,'[]');");
+  assert.match(direct.stderr, /permission denied/);
+  for (const [breakReceipt, restoreReceipt] of [
+    ["update public.retailer_catalogue_production_recovery_manifests set status='RECOVERED'", "update public.retailer_catalogue_production_recovery_manifests set status='READY'"],
+    ["update public.retailer_offer_sync_batch_approvals set consumed_at=null", "update public.retailer_offer_sync_batch_approvals set consumed_at=now()"],
+    ["update public.retailer_products set external_variant_id='changed'", `update public.retailer_products set external_variant_id=${decimalLiteral(ids.external_variant_id)} where id=${ids.retailer_product_id}`],
+    ["update public.price_history set checked_at=checked_at+interval '1 hour' where id=21", `update public.price_history set checked_at='${priorTime}' where id=21`],
+  ]) {
+    exec(breakReceipt);
+    assert.deepEqual(await probe(), [], breakReceipt);
+    assert.notEqual(invoke(receiptRequest).status, 0, breakReceipt);
+    exec(restoreReceipt);
+  }
+  load(receiptRollback);
+  assert.equal(exec(lineage), receiptLineage);
+  assert.notEqual(invoke(receiptRequest).status, 0);
+  exec(`update public.price_history set checked_at='${before.last_checked_at}' where id=21`);
+  proof.seasonal_price_evidence = await read(seasonTarget, seasonQuote, seasonCaptures, installedRetailer, new Date());
+  reseal(seasonalRequest,hash);
+  assert.equal(invoke(seasonalRequest).status,0);
+
   exec("update public.price_observation_producers set enabled=false");
   assert.notEqual(invoke(seasonalRequest).status, 0, "disabled observation producer");
   exec("update public.price_observation_producers set enabled=true; update public.product_variants set pack_count=2");
