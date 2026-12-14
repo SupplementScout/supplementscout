@@ -666,6 +666,9 @@ only the matching receipt reference. Registration and approval verify that
 reference against the same protected state. The rollback restores the two
 previous function bodies. Normal exact-timestamp evidence, daily history
 deduplication, publication restrictions and current role grants are preserved.
+The proposal removes default grants on the new private helper. A local
+regression fixture replicates the production defaults and verifies that only
+the owner has direct execute access to the helper.
 The runner stays on the installed contract until separate selected migration
 registration, approval and receipt-bound closeout. Verify a qualifying price
 change on a natural run after activation.

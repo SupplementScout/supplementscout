@@ -95,7 +95,9 @@ AS $receipts$
   )
   SELECT offer_id::text,history_id::text,receipt_id::text FROM matches WHERE match_count=1;
 $receipts$;
-REVOKE ALL ON FUNCTION public.retailer_offer_sync_seasonal_receipts(bigint,jsonb) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.retailer_offer_sync_seasonal_receipts(bigint,jsonb)
+  FROM PUBLIC,anon,authenticated,service_role,retailer_catalogue_production_validator,
+    retailer_catalogue_production_approver,retailer_catalogue_production_executor;
 
 DO $install$
 DECLARE
@@ -138,6 +140,11 @@ $entry$;
             ) else current.checked_at=o.last_checked_at end)$new$]
   ];
 BEGIN
+  IF (SELECT proacl::text FROM pg_proc
+      WHERE oid='public.retailer_offer_sync_seasonal_receipts(bigint,jsonb)'::regprocedure)
+      IS DISTINCT FROM '{postgres=X/postgres}' THEN
+    RAISE EXCEPTION 'SEASONAL_RECEIPT_PRIVATE_ACL_MISMATCH';
+  END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_proc WHERE oid=v_dispatch AND proowner='postgres'::regrole
     AND prosecdef AND provolatile='s' AND proconfig=ARRAY['search_path=pg_catalog, public, pg_temp']
     AND proacl::text='{postgres=X/postgres,retailer_catalogue_production_validator=X/postgres}'

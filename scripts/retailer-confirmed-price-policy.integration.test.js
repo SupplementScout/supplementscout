@@ -461,7 +461,10 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
   `);
   assert.deepEqual(await read(seasonTarget, seasonQuote, seasonCaptures, installedRetailer, new Date()), []);
   const receiptLineage = exec(lineage);
+  exec("alter default privileges in schema public grant execute on functions to anon,authenticated,service_role");
   load(receiptProposal);
+  assert.equal(exec(`select bool_or(has_function_privilege(actor,'public.retailer_offer_sync_seasonal_receipts(bigint,jsonb)','EXECUTE'))
+    from unnest(array['anon','authenticated','service_role','retailer_catalogue_production_validator']) roles(actor)`), "f");
   const probe = () => read(seasonTarget, seasonQuote, seasonCaptures, installedRetailer, new Date(), true);
   proof.seasonal_price_evidence = await probe();
   assert.equal(proof.seasonal_price_evidence[0]?.receipt_id, receiptId);
