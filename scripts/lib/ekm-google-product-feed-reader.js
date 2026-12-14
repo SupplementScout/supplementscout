@@ -2,6 +2,7 @@ const crypto = require("node:crypto");
 const { TextDecoder } = require("node:util");
 const { parse } = require("csv-parse/sync");
 const { canonicalJson } = require("./canonical-json");
+const { canonicalTimestamp } = require("./canonical-timestamp");
 
 const REQUIRED_COLUMNS = [
   "id",
@@ -80,6 +81,42 @@ function parseMoney(value, field = "price") {
     throw new EkmFeedError("EKM_MALFORMED_PRICE", `Invalid ${field}: ${text}`);
   }
   return amount.toFixed(2);
+}
+
+function saleBoundary(value, endOfRange) {
+  const match = clean(value).match(/^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2})(?::(\d{2}))?(Z|[+-]\d{2}:?\d{2})?)?$/);
+  if (!match) throw new Error("Invalid sale boundary");
+  const [, date, time, seconds = "00", zone = "Z"] = match;
+  const offset = zone.replace(/^([+-]\d{2})(\d{2})$/, "$1:$2");
+  const boundary = Date.parse(canonicalTimestamp(`${date}T${time || "00:00"}:${seconds}${offset}`));
+  // A date-only end covers the entire UTC calendar day.
+  return boundary + (endOfRange && !time ? 86_400_000 : 0);
+}
+
+function effectivePrice(row, capturedAt) {
+  const regular = parseMoney(row.price);
+  const sale = clean(row.sale_price);
+  const window = clean(row.sale_price_effective_date);
+  if (!sale && !window) return { price: regular };
+  if (!sale) throw new EkmFeedError("EKM_MALFORMED_SALE_WINDOW", "Sale date range has no sale price");
+  const discount = parseMoney(sale, "sale_price");
+  if (Number(discount) >= Number(regular)) {
+    throw new EkmFeedError("EKM_MALFORMED_PRICE", "Sale price must be below the regular price");
+  }
+  if (!window) return { price: discount };
+  let start, end;
+  try {
+    const parts = window.split("/");
+    if (parts.length !== 2) throw new Error("Expected two sale boundaries");
+    start = saleBoundary(parts[0], false);
+    end = saleBoundary(parts[1], true);
+    if (!(start < end) || !Number.isFinite(capturedAt)) throw new Error("Invalid sale window");
+  } catch {
+    throw new EkmFeedError("EKM_MALFORMED_SALE_WINDOW", "Invalid sale price effective date range");
+  }
+  if (capturedAt < start) return { price: regular, price_valid_until: canonicalTimestamp(new Date(start)) };
+  if (capturedAt < end) return { price: discount, price_valid_until: canonicalTimestamp(new Date(end)) };
+  return { price: regular };
 }
 
 function parseAvailability(value) {
@@ -169,6 +206,7 @@ function normalizeWheyOkayUrl(value, expectedVariantId = null) {
 }
 
 function parseFeedText(text, { capturedAt, lastModified, sourceUrl, rawSha256 }) {
+  const captureTime = Date.parse(capturedAt);
   const header = text.replace(/^\uFEFF/, "").split(/\r?\n/, 1)[0].split("\t");
   if (
     header.length !== REQUIRED_COLUMNS.length ||
@@ -210,18 +248,18 @@ function parseFeedText(text, { capturedAt, lastModified, sourceUrl, rawSha256 })
       );
     }
     identities.add(sourceKey);
-    const price = parseMoney(clean(row.sale_price) || row.price, "price");
+    const pricing = effectivePrice(row, captureTime);
     return {
       source_key: sourceKey,
       external_product_id: identity.parent_id,
       external_variant_id: identity.variant_id,
       title: clean(row.title),
       brand: clean(row.brand),
-      price,
+      ...pricing,
       in_stock: parseAvailability(row.availability),
       url: identity.approved_url_identity,
       source_url: identity.source_url,
-      feed_shipping_cost: deriveUkShipping(row.shipping, price),
+      feed_shipping_cost: deriveUkShipping(row.shipping, pricing.price),
       gtin: clean(row.gtin) || null,
       mpn: clean(row.mpn) || null,
     };
@@ -233,6 +271,7 @@ function parseFeedText(text, { capturedAt, lastModified, sourceUrl, rawSha256 })
     in_stock: row.in_stock,
     url: row.url,
     feed_shipping_cost: row.feed_shipping_cost,
+    ...(row.price_valid_until ? { price_valid_until: row.price_valid_until } : {}),
   }));
   return {
     source_url: sourceUrl,

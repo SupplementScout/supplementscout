@@ -76,6 +76,49 @@ test("parent-only EKM rows use the identical parent and variant ID", () => {
   assert.equal(feed.rows[0].source_key, "165:165");
 });
 
+test("EKM switches the sale price and derived delivery at its exact effective boundaries", () => {
+  const text = feedText([{
+    price: "65.00 GBP",
+    sale_price: "45.00 GBP",
+    sale_price_effective_date: "2026-07-24T03:00+0100/2026-07-25T04:30+01:00",
+  }]);
+  for (const [capturedAt, price, shipping, expires] of [
+    ["2026-07-24T01:59:59.999Z", "65.00", "0.00", "2026-07-24T02:00:00Z"],
+    ["2026-07-24T02:00:00Z", "45.00", "3.99", "2026-07-25T03:30:00Z"],
+    ["2026-07-25T03:30:00Z", "65.00", "0.00", undefined],
+  ]) {
+    const { rows: [row] } = parseFeedText(text, { capturedAt });
+    assert.equal(row.price, price);
+    assert.equal(row.feed_shipping_cost, shipping);
+    assert.equal(row.price_valid_until, expires);
+  }
+});
+
+test("EKM uses UTC for date-only sale days and preserves undated sale pricing", () => {
+  const days = feedText([{ sale_price: "8 GBP", sale_price_effective_date: "2026-12-14/2026-12-14" }]);
+  const lastMinute = parseFeedText(days, { capturedAt: "2026-12-14T23:59:30Z" }).rows[0];
+  assert.equal(lastMinute.price, "8.00");
+  assert.equal(lastMinute.price_valid_until, "2026-12-15T00:00:00Z");
+  assert.equal(parseFeedText(days, { capturedAt: "2026-12-15T00:00:00Z" }).rows[0].price, "10.00");
+  const undated = parseFeedText(feedText([{ sale_price: "8 GBP" }]), { capturedAt: "2026-12-14T20:30:00Z" }).rows[0];
+  assert.equal(undated.price, "8.00");
+  assert.equal(undated.price_valid_until, undefined);
+});
+
+test("EKM rejects ambiguous sale windows and invalid regular or sale prices", () => {
+  const capturedAt = "2026-07-24T02:00:00Z";
+  for (const row of [
+    { sale_price: "8 GBP", sale_price_effective_date: "2026-02-30T12:00Z/2026-03-02T14:00Z" },
+    { sale_price: "8 GBP", sale_price_effective_date: "2026-07-24T12:00Z/2026-07-24T10:00Z" },
+    { sale_price_effective_date: "2026-07-24T10:00Z/2026-07-24T12:00Z" },
+  ]) {
+    assert.throws(() => parseFeedText(feedText([row]), { capturedAt }), { code: "EKM_MALFORMED_SALE_WINDOW" });
+  }
+  for (const row of [{ sale_price: "12 GBP" }, { price: "10 EUR", sale_price: "8 GBP" }]) {
+    assert.throws(() => parseFeedText(feedText([row]), { capturedAt }), { code: "EKM_MALFORMED_PRICE" });
+  }
+});
+
 test("malformed schema and duplicate identities fail closed", () => {
   const malformed = feedText().replace("is_bundle", "unexpected");
   assert.throws(
