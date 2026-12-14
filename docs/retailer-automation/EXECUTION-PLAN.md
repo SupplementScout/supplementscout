@@ -285,7 +285,10 @@ for an actual qualifying discount or price reversal remain pending.
 confirmed freshness for 65 of 66 offers with one hold and no price or stock
 changes. Independent postflight passed and recorded 49 daily confirmations.
 The read-only idempotency run found 65 unchanged offers and zero writes.
-Review Queue refreshed one entry with zero catalogue writes.
+Review Queue refreshed one entry with zero catalogue writes. Two retained
+source captures agreed on 41 native price quotes. Four promotions were outside
+the approved catalogue. In the 36 exact approved in-stock matches, 23 had an
+exact current proven anchor. No natural seasonal price write occurred.
 
 **14 December 2026 receipt-bound repository closeout.**
 [PR #680](https://github.com/SupplementScout/supplementscout/pull/680)
@@ -319,7 +322,21 @@ non-executable source-failure card. The regression verifies that unaffected
 offers remain eligible and that a real restock in the same catalogue can
 still qualify. The existing proportional stock policy remains opt-in.
 The existing shared-runner checks seal the three changed source files.
-The executor and SQL validator seals are unchanged. Natural postflight remains required after the controlled code release.
+The executor and SQL validator seals are unchanged. Natural postflight remains required for an actual affected offer.
+
+**14 December 2026 explicit Shopify availability release.**
+[PR #679](https://github.com/SupplementScout/supplementscout/pull/679)
+released head `29fa95043aee4bbe4ad1912b7a4c59c236422eaf` at
+`4bb26cd4c63f5900c261d896652eddfb3895e929` with matching tree
+`4b6b9fdf30823623ab49b6024af387c41a658089`.
+322 focused tests and the isolated PostgreSQL suite passed, including 36
+negative publication cases and rollback.
+[Main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49396408714)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49396408869)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/3r2nXF64JL6P8WbbAd99FYJUvGfB)
+was READY and the public site returned 200. The production verifier reported
+ledger 285 and no pending production migrations.
+
 
 ### Code release sequence
 
@@ -872,7 +889,18 @@ change on a natural run after activation.
 Browse reads agreed for six exact existing listings with previously confirmed
 price changes. All returned GBP prices, verified listing continuity and
 home-delivery availability. None returned a `marketingPrice` object in this
-sample. The stored regular-price series is still required. Keep verified
+sample. The later restricted readback found 19 legacy history rows across
+the six offers. All 19 lacked currency, availability and identity-series
+evidence. All six current timestamps had a legacy row, but none was an
+eligible anchor. The existing readback bound membership version 3 at 322
+offers. It found 317 exact native matches, 310 of them in stock, and five
+review-only legacy bindings. The snapshot counted 468 raw history rows and
+zero daily confirmations. The disabled recorder contract still names the
+older Exact-237 continuity scope. Qualify the current approved scope and a
+genuine native seasonal price case before proposing any activation. Preserve
+the configured publication block, the existing anonymous SELECT boundary
+and applicable [API licence limits](https://developer.ebay.com/join/api-license-agreement).
+Keep verified
 ordinary prices on the existing path and qualify a genuine promotion before
 enabling seasonal treatment for eBay.
 
