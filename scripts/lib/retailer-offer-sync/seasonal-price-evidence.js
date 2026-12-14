@@ -1,5 +1,6 @@
 const { compareTimestamps, timestampEpochNanoseconds } = require("../canonical-timestamp");
 const { fingerprint } = require("./artifacts");
+const { qualifySeasonalPricePair, qualifySeasonalPriceQuote } = require("./classifier");
 
 // Match the existing two-capture validator's 15-minute source window.
 const CONFIRMED_PRICE_WINDOW_NS = 15n * 60n * 1_000_000_000n;
@@ -109,4 +110,45 @@ async function readSeasonalPriceEvidence(client, retailerId, targets, witnesses,
   return sealQualifiedAnchors(anchors, witnesses, window);
 }
 
-module.exports = { bindSeasonalPriceEvidence, readSeasonalPriceAnchors, readSeasonalPriceEvidence };
+async function prepareSeasonalPriceConfirmation({
+  snapshot, rows, readQuotes, readHistory, retailerId, needsConfirmation, nativeIdentity = false,
+}) {
+  if (!rows.length) return null;
+  const firstQuotes = new Map((await readQuotes(snapshot, rows)).map(quote => [quote.external_variant_id, quote]));
+  const targets = rows.flatMap(({ target, source }) => {
+    const quote = firstQuotes.get(target.external_variant_id);
+    if (!quote || Number(source.price) !== Number(quote.price)) return [];
+    return [nativeIdentity ? { ...target, source_identity_sha256: quote.identity_sha256 } : target];
+  });
+  const provisional = targets.map(target => qualifySeasonalPriceQuote(target, firstQuotes.get(target.external_variant_id))).filter(Boolean);
+  if (!provisional.length) return null;
+  const classified = new Set(provisional.map(candidate => candidate.offer_id));
+  const eligible = targets.filter(row => classified.has(String(row.offer_id)));
+  const anchors = needsConfirmation ? null : await readHistory(client =>
+    readSeasonalPriceAnchors(client, retailerId, eligible, provisional, snapshot.captured_at));
+  return { snapshot, rows, targets: eligible, firstQuotes, anchors, readQuotes, readHistory, retailerId };
+}
+
+async function confirmSeasonalPrices(prepared, secondSnapshot, secondSourceVariants) {
+  if (!prepared) return { witnesses: [], evidence: [] };
+  const { snapshot, rows, targets, firstQuotes, anchors, readQuotes, readHistory, retailerId } = prepared;
+  const anchorIds = new Set((anchors || []).map(anchor => anchor.offer_id));
+  const eligible = anchors ? targets.filter(target => anchorIds.has(String(target.offer_id))) : targets;
+  if (!eligible.length) return { witnesses: [], evidence: [] };
+  const offerIds = new Set(eligible.map(target => String(target.offer_id)));
+  const byVariant = new Map(secondSourceVariants.map(row => [String(row.external_variant_id),row]));
+  const secondRows = rows.filter(row => offerIds.has(String(row.offer_id)) && byVariant.has(row.target.external_variant_id))
+    .map(row => ({ target:row.target,source:byVariant.get(row.target.external_variant_id) }));
+  const secondQuotes = new Map((await readQuotes(secondSnapshot, secondRows)).map(quote => [quote.external_variant_id, quote]));
+  const witnesses = eligible.map(target =>
+    qualifySeasonalPricePair(target, firstQuotes.get(target.external_variant_id), secondQuotes.get(target.external_variant_id))).filter(Boolean);
+  const captures = {
+    first_at: snapshot.captured_at, second_at: secondSnapshot.captured_at,
+    first_source_fingerprint: snapshot.semantic_source_fingerprint, second_source_fingerprint: secondSnapshot.semantic_source_fingerprint,
+  };
+  const evidence = anchors ? bindSeasonalPriceEvidence(anchors, witnesses, captures)
+    : witnesses.length ? await readHistory(client => readSeasonalPriceEvidence(client, retailerId, eligible, witnesses, captures)) : [];
+  return { witnesses, evidence };
+}
+
+module.exports = { bindSeasonalPriceEvidence, confirmSeasonalPrices, prepareSeasonalPriceConfirmation, readSeasonalPriceAnchors, readSeasonalPriceEvidence };

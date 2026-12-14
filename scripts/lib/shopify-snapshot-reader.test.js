@@ -71,7 +71,8 @@ test("Shopify seasonal quotes require exact GBP variant data and the ordinary si
   const target = { ...identity, offer_id: "300", price: "30.00", shipping_cost: "3.99", in_stock: true };
   const source = { ...target, price: "15.00" };
   const snapshot = {
-    store_origin: "https://example.myshopify.com", market_country: "GB", source_diagnostic: { pagination_completed: true },
+    store_origin: "https://example.myshopify.com", market_country: "GB", captured_at: "2026-12-13T09:00:00Z",
+    source_diagnostic: { pagination_completed: true },
     products: [{ id: 10, handle: "sample", variants: [
       { id: 20, sku: "V-20", title: "Vanilla", option1: "Vanilla", grams: 500, available: true, price: "15.00", compare_at_price: "30.00" },
     ] }],
@@ -85,6 +86,7 @@ test("Shopify seasonal quotes require exact GBP variant data and the ordinary si
     const quotes = await readShopifySeasonalQuotes(catalogue, [{ target, source: row }], { fetchImpl: async (url, options) => {
       assert.equal(url.origin, snapshot.store_origin);
       assert.equal(url.searchParams.get("country"), "GB");
+      assert.equal(url.searchParams.get("_ss_no_cache"), catalogue.captured_at);
       assert.equal(options.redirect, "error");
       calls.push(url.pathname);
       return new Response(JSON.stringify(url.pathname === "/cart.js" ? { currency } : product),
