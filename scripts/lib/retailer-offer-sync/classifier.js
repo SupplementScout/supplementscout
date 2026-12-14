@@ -4,6 +4,18 @@ const { fingerprint, sortRows } = require("./artifacts");
 const { migrationBinding } = require("../environment-migrations");
 const confirmedPriceConfiguration = require("../../../config/retailer-confirmed-price-policy.json");
 
+function confirmedPriceRegistrationAllowed(retailer, versions) {
+  const id = String(retailer.retailer_id ?? retailer.id ?? "");
+  const profile = confirmedPriceConfiguration.retailers[id];
+  const migration = profile?.registration_price_proof_migration;
+  return confirmedPriceConfiguration.enabled === true
+    && confirmedPriceConfiguration.enabled_retailer_ids.includes(id)
+    && profile?.slug === (retailer.retailer_slug ?? retailer.slug)
+    && profile?.adapter === "mixed-batch"
+    && typeof migration === "string"
+    && (versions ?? migrationBinding("PRODUCTION").versions).includes(migration);
+}
+
 function confirmedPricePolicyFor(retailer, target = "production", adapter = "mixed-batch") {
   if (confirmedPriceConfiguration.enabled !== true || target !== "production") return null;
   const id = String(retailer.retailer_id ?? retailer.id ?? retailer.retailer?.id ?? "");
@@ -24,7 +36,7 @@ function confirmedPricePolicyFor(retailer, target = "production", adapter = "mix
     throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
   }
   let registrationLimits;
-  if (profile.registration_price_policy !== undefined) {
+  if (profile.registration_price_policy !== undefined && !confirmedPriceRegistrationAllowed({ id, slug })) {
     if (!/^[a-z][a-z-]+-offer-sync$/.test(profile.registration_price_policy)) throw new Error("CONFIRMED_PRICE_POLICY_INVALID");
     const registration = require(`../../../config/retailers/${profile.registration_price_policy}.json`);
     const relative = registration.policy?.maximum_price_change_ratio * 10000;
@@ -40,7 +52,15 @@ function confirmedPricePolicyFor(retailer, target = "production", adapter = "mix
     ...(registrationLimits ? { registration_price_limits: registrationLimits } : {}) };
 }
 
-function ordinaryPriceOnlyRow(row, policy) {
+function confirmedSeasonalPricesAllowed(retailer, target, versions) {
+  const id = String(retailer.retailer_id ?? retailer.id ?? "");
+  const profile = confirmedPriceConfiguration.retailers[id];
+  const migration = profile?.seasonal_price_migration;
+  return Boolean(typeof migration === "string" && confirmedPricePolicyFor(retailer, target)
+    && (versions ?? migrationBinding("PRODUCTION").versions).includes(migration));
+}
+
+function confirmedPriceOnlyRow(row, policy, seasonal = null) {
   if (!policy) return false;
   const { policy_fingerprint, registration_price_limits: registrationLimits, ...rules } = policy;
   if (policy_fingerprint !== fingerprint(confirmedPriceConfiguration.rules)
@@ -66,14 +86,32 @@ function ordinaryPriceOnlyRow(row, policy) {
     registrationLimits?.maximum_relative_change_basis_points ?? policy.maximum_relative_change_basis_points);
   const absolute = Math.min(policy.maximum_absolute_change_pence,
     registrationLimits?.maximum_absolute_change_pence ?? policy.maximum_absolute_change_pence);
-  const difference = Math.abs(money(after.price) - money(before.price));
-  return difference > 0 && difference < absolute
-    && BigInt(difference) * 10000n < BigInt(money(before.price)) * BigInt(relative);
+  const previous = money(before.price), current = money(after.price);
+  const difference = Math.abs(current - previous);
+  if (difference === 0 || difference >= absolute) return false;
+  if (BigInt(difference) * 10000n < BigInt(previous) * BigInt(relative)) return true;
+  if (!seasonal || seasonal.offer_id !== String(row.offer_id) || before.in_stock !== true
+    || seasonal.external_product_id !== String(before.external_product_id)
+    || seasonal.external_variant_id !== String(before.external_variant_id)
+    || String(seasonal.retailer_product_id) !== String(row.retailer_product_id)
+    || !decimal(seasonal.shipping_cost) || money(seasonal.shipping_cost) !== money(before.shipping_cost)) return false;
+  const { evidence_sha256, kind, regular_pence: regular, discount_pence: discount, ...rest } = seasonal;
+  if (!Number.isSafeInteger(discount) || !Number.isSafeInteger(regular)
+    || discount <= 0 || regular <= discount || BigInt(discount) * 2n < BigInt(regular)
+    || evidence_sha256 !== fingerprint({ ...rest, kind, regular_pence: regular, discount_pence: discount })) return false;
+  return (kind === "discount" && previous === regular && current === discount)
+    || (kind === "return-to-regular" && previous === discount && current === regular);
 }
 
 function ordinaryPriceOnlyOfferIds(classification, policy, records = []) {
+  return confirmedPriceOnlyOfferIds(classification, policy, records);
+}
+
+function confirmedPriceOnlyOfferIds(classification, policy, records = [], seasonalEvidence = []) {
   const rows = [...(classification.rows || []), ...(classification.quarantined_rows || [])];
-  const eligible = rows.filter(row => ordinaryPriceOnlyRow(row, policy));
+  const seasonal = new Map(seasonalEvidence.map(proof => [proof.offer_id, proof]));
+  if (seasonal.size !== seasonalEvidence.length) throw new Error("CONFIRMED_PRICE_SCOPE_DUPLICATE");
+  const eligible = rows.filter(row => confirmedPriceOnlyRow(row, policy, seasonal.get(String(row.offer_id))));
   const selected = new Set(eligible.map(row => String(row.offer_id)));
   if (selected.size !== eligible.length) throw new Error("CONFIRMED_PRICE_SCOPE_DUPLICATE");
   const recordById = new Map(records.map(record => [String(record.offer.id), record]));
@@ -579,7 +617,7 @@ function partitionExecutableRows(classification, { approvedOfferIds } = {}) {
 }
 
 function isolateAggregateRiskRows(classification, {
-  confirmedPriceOfferIds = [], confirmedPricePolicy = null, confirmedProportionalStock = false,
+  confirmedPriceOfferIds = [], confirmedPricePolicy = null, confirmedProportionalStock = false, seasonalPriceEvidence = [],
 } = {}) {
   const reason = classification?.reason;
   if (!["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"].includes(reason) || !Array.isArray(classification.rows)) {
@@ -590,9 +628,10 @@ function isolateAggregateRiskRows(classification, {
     if (["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"].includes(guard?.guard) && guard.result === "BLOCK") blockedReasons.add(guard.guard);
   }
   const confirmed = new Set(confirmedPriceOfferIds.map(String));
+  const seasonal = new Map(seasonalPriceEvidence.map(proof => [proof.offer_id, proof]));
   if (confirmed.size !== confirmedPriceOfferIds.length || [...confirmed].some(id => {
     const row = classification.rows.find(item => String(item.offer_id) === id);
-    return !row || !ordinaryPriceOnlyRow(row, confirmedPricePolicy);
+    return !row || !confirmedPriceOnlyRow(row, confirmedPricePolicy, seasonal.get(id));
   })) throw new Error("CONFIRMED_PRICE_SCOPE_INVALID");
   const availability = classification.availability_calibration;
   const boundedMissingIds = new Set(availability?.missing_offer_ids || []);
@@ -652,4 +691,4 @@ function isolateAggregateRiskRows(classification, {
   };
 }
 
-module.exports = { availabilityCalibration, buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows, qualifySeasonalPricePair, qualifySeasonalPriceQuote };
+module.exports = { availabilityCalibration, buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPriceOnlyOfferIds, confirmedPricePolicyFor, confirmedPriceRegistrationAllowed, confirmedSeasonalPricesAllowed, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows, qualifySeasonalPricePair, qualifySeasonalPriceQuote };

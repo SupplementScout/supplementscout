@@ -104,6 +104,15 @@ and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/ru
 passed at the exact release. The public site returned HTTP 200. The next natural eBay restock requires independent
 readback on the released code.
 
+The owner approved [PR #658](https://github.com/SupplementScout/supplementscout/pull/658)
+at exact HEAD `c5c401bc241b019b4e45b5caf50055f66eff6be9`. It squash merged at
+`6211a037a4f7db6029ee92a2bc90b52cf34d8199` with the identical reviewed tree
+`33fb407e740b694b7ee981ffeaa79adedd52e642`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/GESi1pDToraTgb5ZCgiFKpfDtgTh)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49288284240)
+and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49288284079)
+passed at the exact release, and the public site returned HTTP 200.
+
 The 11:01 UTC production read used the watchdog's 24-hour commercial
 eligibility predicate for the 14 in-scope retailer IDs. It counted 4,011
 fresh and 751 expired offers among 4,762 candidates, with zero unknown
@@ -130,6 +139,8 @@ It records postflight `048a53c3720d385313a651b0d042cdafe92341b23e0b93d402b02b194
 idempotency PASS and zero catalogue writes. The request's count of 20
 writes belongs to the original execution `49220528624`. Fit House recovery
 is complete and the original updates must never be replayed.
+A later production read on the #658 release reconfirmed EXECUTED,
+idempotency PASS and exactly one control recovery receipt.
 
 The retained [Watchdog run](https://github.com/SupplementScout/supplementscout/actions/runs/49237659170)
 measured 410.9 minutes since GitHub created the last PPLabs run at 00:53:35
@@ -139,6 +150,12 @@ corresponding new queued, running or completed run after the 09:17 slot at
 the 11:31 UTC check. The last-run check at 12:02 UTC was unchanged. The earlier
 run reached independent postflight and idempotency, then failed Review Queue publication on the earlier artifact
 binding. Verify publication on the next natural PPLabs run.
+The latest available eBay schedule `49158955376` passed apply, postflight
+and idempotency. Its Review Queue job failed. The latest available 6 Pack
+schedule `49142014134` passed dry-run and apply, then failed the reporting
+postflight on earlier code. The completed offer writes in that run were
+reconciled under #653. A natural run of released #658 is still needed for
+production verification.
 
 ### Code release sequence
 
@@ -159,27 +176,30 @@ the next dependent release.
 | Released | [#659](https://github.com/SupplementScout/supplementscout/pull/659) | `f27a1323ee7129e8d963e37f7bf75adb86c51c26` | Shared publisher code for pending-evidence refresh. SQL approval remains separate. |
 | Released | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `a1d3287644c1c9c5540ca9866b12e75c2198c160` | Bounded eBay refresh and the 96-row offline onboarding rehearsal. The #659 publisher safeguards were preserved. |
 | Released | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `9f942b871290cb51ad7e3878cd88804f10a6c486` | eBay exact restocks after #656. Require a natural run and independent production readback. |
-| 1 | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `a9578789b67f9c202baa5fbb35bd57b8d1e32641` | Head before synchronisation with #664. Verify the current Draft for bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
-| 2 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `65fad114bf3c3a9cdfed2080dc2593757719d9c6` | H&B verified observation producer and native replay fixture. Reconcile shared SQL tests with #655 and #666. |
-| 3 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B common price registration after #660. Preserve #657 fixtures and the shared classifier when retargeting. |
-| 4 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Seasonal Shopify price proof after #655 and #660. Reconcile the shared policy, runner and SQL test changes with #657 and #662. |
+| Released | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `c5c401bc241b019b4e45b5caf50055f66eff6be9` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
+| Draft source 1 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `03a9e73f8ac0300837b6cb02376b8f712c573dc0` | H&B identity-proven observation and public-chart restrictions. |
+| Draft source 2 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B confirmed-price registration and bounded approval expiry. |
+| Draft source 3 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Fit House and Jon's seasonal Shopify price proof and regular-price reversal. |
+| Draft source 4 | [#668](https://github.com/SupplementScout/supplementscout/pull/668) | `47eccf3cfd14ef730c0dbe6d806eb52c3deb9896` | Registration of the existing publisher SQL as the sole production pending migration. |
 
-After a stack parent is squash merged, retarget the child onto released main
-and verify its effective patch. For #663 omit the already released #660
-changes while retaining the seasonal proof. File overlaps require the union
-of the relevant behavior and tests. Reseal workflow fingerprints to the exact
-resulting workflow bytes.
+The single overnight release candidate reuses Draft #657 against released
+main `6211a037a4f7db6029ee92a2bc90b52cf34d8199`. Its implementation follows
+#657, #662 and #663, then carries #668's registration. The source Draft heads
+above identify the reviewed inputs. Use the current exact HEAD and required
+checks on #657 for the next owner decision. That approval covers the code and
+publisher registration only. Verify the released tree, main Full CI, Project
+Guardian and Vercel Production before renewing any selected SQL preflight.
 
 The #659 synchronisation with #655 preserves the publisher, the production
 ledger binding and the SQL proposal. The new pending-evidence path is gated
 by the migration identifier and remains inactive at ledger 280. The
 existing publisher continues to handle the preceding request schemas.
-Virtual merges qualify #656 after #659 and isolate the #664 checkpoint
-overlap. #662 over #657
-needs the common confirmed-price SQL fixtures combined. #663 over #655 needs
-the checkpoint and Gladiator workflow pin reconciled. Preserve the shared
-classifier, Fit House runner and SQL behavior from #662 in the final #663
-composition. Recheck each Draft on its actual released base.
+The candidate retains the released #655 stock reconciliation and #660
+capture-bound approval. H&B registration sends its guarded ordinary proof
+only with its ledger entry. Fit House and Jon's seasonal proof keeps its own
+ledger and history gates. The shared classifier, reader and Fit House
+fingerprints are bound to the combined source. The original Drafts serve as
+review evidence for the consolidated candidate.
 
 ### Database decisions and completion criteria
 
@@ -212,8 +232,8 @@ read-only verifier found no pending migrations, and the 10:31 UTC read matched
 the installed validator body and restricted permissions. Verify confirmed
 prices and publication on a natural PPLabs run with the existing 09:17 and
 21:17 UTC schedule.
-Other SQL files in #657, #659, #662 and #663 remain separate proposals. The
-PPLabs ledger closeout and H&B registration precede #663 seasonal SQL.
+H&B observation, H&B registration and the seasonal validator remain in
+proposals. The verified PPLabs closeout at 280 precedes this sequence.
 
 #### Separate publisher migration approval evidence
 
@@ -235,14 +255,61 @@ zero active client I/O or lock waits.
 | Current production ledger, 280 | `994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2` |
 | Projected ledger, 281 | `b28ce62d2d5e9f07625bfcb3159a7685d4486825a7dd5add86615bc2ecb8fd61` |
 
-The released verifier finds an empty production pending list. Local commit
-`9933612e21732203302fcd30fe69fadbb483495b` prepares the existing SQL for
-selection on production only, preserving every byte of the reviewed proposal
-and pinning its staging exclusion. The selected confirmation for this exact
-local candidate is `cd8d89b293f02f58`. Before apply, release the selection
-through its own exact review, renew the production preflight and obtain
-separate exact approval for SQL application. The existing publisher retains
-its production permissions and the live ledger stays at 280 until then.
+The released verifier finds an empty production pending list. The consolidated
+Draft carries #668's exact SQL and staging exclusion. Its read-only preflight
+found ledger 280 and selected only the publisher migration with zero writes.
+The 13:11 UTC production read matched the recorder, publisher, shared validator,
+H&B, Fit House and Jon's registrar and shared approver bodies and ACLs. It found
+219 H&B offers, 219 mappings, no H&B observation producer, zero active control
+plans or execution requests and no active client I/O or lock waits at capture.
+
+#### Selected migration sequence
+
+Production project `aftboxmrdgyhizicfsfu`. Close each applied selection against
+its independent receipt before registering the next proposal. The publisher is
+first because this release selects it alone. The ledger binding orders
+identifiers deterministically, so the earlier timestamp on the observations
+proposal can be added after the publisher without changing their SQL.
+The H&B registration owns the shared approval expiry change. The seasonal
+migration and its rollback leave that shared function intact when the H&B
+registration is in the ledger.
+
+| Step | File | Forward SHA-256 | Rollback SHA-256 | Applicator confirmation | Ledger |
+| --- | --- | --- | --- | --- | --- |
+| Selected in the Draft | `20261213231000_refresh_unchanged_pending_review_evidence.sql` | `d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3` | `d69bc8eb1452156e924133a54297aeda639a9a4fe0df0ab170af1778899d80b3` | `cd8d89b293f02f58` | 280 → 281 |
+| Proposal | `20261213203000_enable_holland_barrett_price_observations.sql` | `7051a48e01c53c1a31de75616a621300412e3b7ac92524aead2ac4c989cc1554` | `6602bc0435dc7c7290c7cafb70023affca16f5617ce795bead4fa6b35bf2c42a` | `06a49709eed02fbe` | 281 → 282 |
+| Proposal | `20261214010000_allow_holland_barrett_confirmed_price_registration.sql` | `35a45b872082c7544efd6f9fcc370f3466489e37faefd3b0f85f268d2b91c4b8` | `137ecd3e5964f6dd5fceb8bd285f9c46daad038ffc05f8f07a4efcb5622c9bc8` | `8462c73407018553` | 282 → 283 |
+| Proposal | `20261214023000_validate_mixed_seasonal_price_evidence.sql` | `600865ef9789e3eddb64b4bdf30023a45b046f21649489388bd9c0cfe7c8ca8b` | `b39e27132d0e8d9e7cdeef8b6ea7d2b89c7fbc10bd15c2e17b0a1bc9a47fc5cd` | `2469d3830f75ab38` | 283 → 284 |
+
+| Ledger count | Production ledger SHA-256 |
+| --- | --- |
+| 280 | `994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2` |
+| 281 | `b28ce62d2d5e9f07625bfcb3159a7685d4486825a7dd5add86615bc2ecb8fd61` |
+| 282 | `db8f297d5f0c8040c9a1e744d1d5e042cac85f6b9910fa0f005d8c2a77eb4476` |
+| 283 | `e9a25f88be5d1898b078863b50efe81d5383c684bdc5164b698a235eb5072959` |
+| 284 | `27c8481dd5d196508928cd8aa4376ea0ad367035460f2d30d9a1272a62595287` |
+
+The proposal confirmations are projected for one selection per release.
+H&B registration and seasonal selection include `preflight_required: true`
+and their SQL-owned blockers predicate. Renewal of every package requires the
+released exact inventory, project identity, source and rollback hashes,
+function bodies and permissions, execution and Review Queue state, current
+resource capacity and the protected rehearsal approval required at execution.
+For H&B observations, verify 219 exact bindings and an absent producer before
+application. Its rollback disables the producer and preserves accrued private
+history. The H&B registration and seasonal wrappers put their leading comments
+inside the existing transaction envelope to satisfy the applicator. Their SQL
+statements, scope and rollback behavior are identical to the source Drafts.
+Every application and receipt-bound repository closeout needs its existing
+separate approval. No production SQL is authorised in this Draft.
+
+Isolated PostgreSQL verified the four forward transitions and reverse rollbacks
+from ledger 280 with fresh function definitions and synthetic catalogue rows.
+It preserved function ACLs, ownership and identities, rejected active execution
+conflicts, kept the H&B approval expiry during the seasonal rollback and
+preserved catalogue row counts. The existing isolated publisher and
+confirmed-price regressions also passed. Protected historical replay inputs
+were excluded from this qualification.
 
 Read-only and offline qualification is complete only for the evidence recorded
 per adapter. Full completion requires qualified and naturally verified price
@@ -289,6 +356,33 @@ the PPLabs-only proof and must precede #663 seasonal SQL. The seasonal SQL
 recognises the shared expiry installed by H&B registration and preserves it.
 The H&B observation recorder and pending-review publisher have independent
 function lineage and their own application approvals.
+
+**14 December 2026 mixed seasonal prices — Fit House and Jon's candidate.**
+The shared refresh uses native Shopify GBP quotes and the existing durable
+price observations for exact seasonal discounts and returns. Two identical
+captures bind the variant, SKU, price, availability and delivery. SQL checks
+the exact offer, immutable history series, variant and pack before registration.
+Child approval expires within 15 minutes of the first capture. The existing
+catalogue, stock and absolute price guards apply. Both profiles use the same
+source proof, history validator and approval deadline.
+
+Local tests qualified a half-price discount and the corresponding 100% price
+increase back to regular price. Quote drift, a missing price anchor, a changed
+pack, foreign currency and expired evidence were rejected. The full proposal
+and rollback also ran against the retained native PostgreSQL schema and
+preserved all function grants. The H&B rehearsal still refreshed 158 offers
+and held 61 under the installed policy. Production has 167 current proven
+Fit House anchors across 167 eligible in-stock exact variants and 360 Jon's
+anchors across 374. A sampled Jon's variant matched its stored £29.99 and the
+native £39.99 comparison price. These checks measure available history and
+source support. A seasonal change still requires its own fresh exact evidence.
+
+The SQL stays in proposals. Use the exact forward and rollback hashes in the
+selected migration sequence above.
+Version `20261214023000_validate_mixed_seasonal_price_evidence` must be approved and recorded separately before
+the profile can execute a seasonal change. Apply pending price proposals in
+their existing ledger order. The production migration inventory remains at
+the currently released baseline.
 
 ## 13â€“14 December autonomous operations checkpoint
 
@@ -434,6 +528,29 @@ The two retained reads of eight exact listings contained no qualified
 restocks. One row also showed changed commercial terms. Production restock
 verification remains pending a separate code release and a natural run.
 
+**14 December 2026 H&B common confirmed-price registration — proposal.**
+The installed 25% registration limit remains active. The candidate carries the
+existing H&B two-capture proof through registration once the exact database
+ledger entry is installed. The common limits remain strictly below £20 and
+50%. The registrar compares the offer's price and stock with the bound state.
+The existing child approval cannot outlive the first capture, and the executor
+keeps its normal expiry check. Identity, shipping, stock, history, and the
+219-offer manifest retain their existing validation.
+
+In an isolated replay of the retained native PostgreSQL schema and source, the
+installed path refreshed 158 of 219 offers. The proposal refreshed 186 and
+retained 33 for review. SQL rejected a missing proof, a mismatched offer set
+and an extended approval. Independent postflight, idempotency, replay
+protection, Review Queue publication and SQL rollback were verified locally.
+The later [scheduled H&B capture](https://github.com/SupplementScout/supplementscout/actions/runs/49181082241)
+contains 35 holds within the common limits and two £10-to-£20 returns that
+still require durable regular-price evidence.
+
+The SQL proposal `20261214010000_allow_holland_barrett_confirmed_price_registration`
+remains unselected. Use the exact hashes in the selected migration sequence above.
+A separate migration approval and fresh source qualification are required.
+The production migration inventory is unchanged.
+
 **13 December 2026 eBay and GYM HIGH ordinary prices â€” code released.**
 Both use the existing common price policy and guarded atomic executor. The
 first natural schedule can qualify matching prices within the original
@@ -574,6 +691,17 @@ unchanged6Pack offers ageing past24h; at a single clock the H&B gain is1798 to19
 checkpoint below; historical evidence and PR603/604 remain intact. Scheduled
 delivery, Phase A,10Reps and SEO remain outside scope; no further run dispatched.
 Evidence: [qualification consistency](HB-QUALIFICATION-CONSISTENCY-2026-12-08.md).
+
+**13 December 2026 H&B commercial price observations — review proposal.**
+The existing recorder preserves exact evidence for commercial qualification.
+Observations from a producer whose publication is blocked carry a publication
+flag that the existing history readers exclude. Deals has its own release gate.
+The anonymous read policy on the underlying price-history table still permits
+raw row reads. The proposal does not change that policy. It remains outside
+the migration inventory and requires exact owner approval before selection.
+The retained-source PostgreSQL replay reconciled 158 refreshed offers and
+61 held offers in both paths. The 75 proven observations stayed excluded
+from the chart and survived rollback of the exact recorder function.
 
 **8 December 2026 owner-approved H&B source reliability â€” DEPLOYMENT VERIFIED / RECOVERY BLOCKED:**
 PR603 squash55fca543878e227ae85a71e02b6f3f1e5ce67484 is Production READY

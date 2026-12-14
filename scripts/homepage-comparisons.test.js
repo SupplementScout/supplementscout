@@ -309,6 +309,10 @@ test("history requires a proven exact current-check anchor and never mixes ident
   const otherSeries = { ...previous, identity_series_id: "2", price: 5, total_price: 7 };
   assert.deepEqual(presentation.buildHomepageHistory(row, [otherSeries, record, previous]), [{ date: previousDate.slice(0, 10), price: 25 }, { date: record.checked_at.slice(0, 10), price: 22 }]);
   assert.deepEqual(presentation.buildHomepageHistory(row, [previous, otherSeries]), []);
+  const internal = { ...record, anomaly_flags: ["PUBLICATION_BLOCKED"] };
+  assert.deepEqual(presentation.buildHomepageHistory(row, [internal, previous]), []);
+  assert.deepEqual(presentation.buildHomepageHistory(row, [record, { ...previous, anomaly_flags: internal.anomaly_flags }]),
+    [{ date: record.checked_at.slice(0, 10), price: 22 }]);
   for (const invalid of [{ evidence_status: null }, { anomaly_flags: ["identity_changed"] }, { currency: "USD" }, { in_stock: false }, { offer_id: "2" }, { shipping_cost: null }, { identity_series_id: null }, { total_price: 1 }, { price: 19, total_price: 21 }]) {
     assert.deepEqual(presentation.buildHomepageHistory(row, [{ ...record, ...invalid }]), []);
   }

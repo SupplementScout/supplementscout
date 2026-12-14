@@ -240,18 +240,21 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
     return result.stdout.trim();
   };
   waitForStablePostgres(() => sql("select 1"));
+  exec(fixtureSetup());
+  const load = relative => exec(fs.readFileSync(path.join(ROOT, relative), "utf8").replaceAll("\r\n", "\n"));
+  load(BASELINE);
+  load(FORWARD);
   exec(`
-    create role retailer_catalogue_production_validator nologin noinherit;
     create table public.retailer_products(id bigint primary key, retailer_id int, product_id bigint,
       product_variant_id bigint, external_product_id text, external_variant_id text);
     create table public.offers(id bigint primary key, retailer_id int, retailer_product_id bigint, product_id bigint,
-      product_variant_id bigint, in_stock boolean, last_checked_at timestamptz, price numeric, shipping_cost numeric, total_price numeric);
+      product_variant_id bigint, in_stock boolean, last_checked_at timestamptz, price numeric, shipping_cost numeric, total_price numeric, url text);
     create table public.price_history(id bigint primary key, offer_id bigint, identity_series_id bigint, checked_at timestamptz,
       price numeric, shipping_cost numeric, total_price numeric, evidence_status text, currency text, in_stock boolean,
       anomaly_flags text[], source_importer text, source_run_id text, observation_kind text);
     grant select on public.offers, public.retailer_products, public.price_history to retailer_catalogue_production_validator;
     insert into public.retailer_products values (2, 7, 3, 4, 'p', 'v');
-    insert into public.offers values (1, 7, 2, 3, 4, true, '2026-12-12T10:00:00Z', 15, 3, 18);
+    insert into public.offers values (1, 7, 2, 3, 4, true, '2026-12-12T10:00:00Z', 15, 3, 18, null);
     insert into public.price_history values
       (11, 1, 100, '2026-11-12T10:00:00Z', 30, 3, 33, 'proven', 'GBP', true, '{}', 'hb', 'regular-capture', 'daily_confirmation'),
       (12, 1, 100, '2026-12-12T10:00:00Z', 15, 3, 18, 'proven', 'GBP', true, '{}', 'hb', 'sale-capture', 'delivered_price_changed');
@@ -338,6 +341,91 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
     insert into public.price_history values
       (13, 1, 100, '2026-12-01T10:00:00Z', 25, 0, 25, 'proven', 'GBP', true, '{}', 'hb', 'intervening', 'daily_confirmation');`);
   assert.deepEqual(await read(noDeliveryTarget, noDeliveryQuote), []);
+
+  const proposed = "supabase/proposals/20261214023000_validate_mixed_seasonal_price_evidence.sql";
+  const rollback = "supabase/rollbacks/20261214023000_validate_mixed_seasonal_price_evidence_rollback.sql";
+  const loadSeasonalValidator = file => exec(fs.readFileSync(path.join(ROOT,file),"utf8")
+    .split("-- SEASONAL_REGISTRATION_AUTHORITY")[0] + "COMMIT;");
+  const lineage = "select prosrc from pg_proc where oid='public.require_retailer_price_confirmation(jsonb,text,text)'::regprocedure";
+  const beforeProposal = exec(lineage);
+  const fixture = priceWaveFixture({ ordinary: 1, proposed: "33.00" });
+  const prepared = await fixture.engine.buildRun("production", fixture.state, null, null, true);
+  const priceArtifact = prepared.artifacts.find(artifact => artifact.rows.some(row => row.action === "UPDATE_PRICE"));
+  const ordinaryRequest = fixture.engine.fixtureValidationRequest(prepared, priceArtifact);
+  const seasonalRequest = structuredClone(ordinaryRequest);
+  const changed = seasonalRequest.artifact.rows.find(row => row.action === "UPDATE_PRICE");
+  const before = changed.atomic_plan.expected_state.offer, after = changed.atomic_plan.offer.values;
+  const delivery = Number(before.shipping_cost);
+  Object.assign(before, { price: "15.00", total_price: (15 + delivery).toFixed(2) });
+  Object.assign(after, { price: "30.00", total_price: (30 + delivery).toFixed(2) });
+  seasonalRequest.guardrails.price_anomaly_count = 1;
+  const decimalLiteral = value => "'" + String(value).replaceAll("'", "''") + "'";
+  const ids = { offer_id: String(changed.offer_id), retailer_product_id: String(changed.retailer_product_id),
+    external_product_id: String(changed.external_product_id), external_variant_id: String(changed.external_variant_id) };
+  const seasonTarget = { ...target, ...ids, last_checked_at: before.last_checked_at, shipping_cost: before.shipping_cost };
+  const seasonQuote = { ...regular, external_product_id: ids.external_product_id,
+    external_variant_id: ids.external_variant_id, shipping_cost: before.shipping_cost };
+  const proof = seasonalRequest.retailer_price_confirmation;
+  const seasonCaptures = { first_at: changed.atomic_plan.meta.source_captured_at, second_at: proof.second_captured_at,
+    first_source_fingerprint: proof.first_source_fingerprint, second_source_fingerprint: proof.second_source_fingerprint };
+  const installedRetailer = seasonalRequest.artifact.retailer_id;
+  exec(`create table public.price_observation_producers(retailer_id bigint,retailer_slug text,
+    source_importer text,enabled boolean,technically_capable boolean);
+    create table public.price_identity_series(id bigint primary key,offer_id bigint,retailer_id bigint,retailer_product_id bigint,
+      product_id bigint,product_variant_id bigint,external_product_id text,external_variant_id text,currency text,
+      size_value numeric,size_unit text,pack_count int,product_format text,flavour text);
+    create table public.products(id bigint primary key,is_active boolean,merged_into_product_id bigint,owner_withdrawal_state text,product_format text);
+    create table public.product_variants(id bigint primary key,product_id bigint,is_active boolean,size_value numeric,size_unit text,
+      pack_count int,product_format text,flavour_code text,flavour_label text);
+    insert into public.price_observation_producers values (${installedRetailer},'gladiator-nutrition','retailer_offer_mixed_batch',true,true);
+    insert into public.products values (${before.product_id},true,null,null,'powder');
+    insert into public.product_variants values (${before.product_variant_id},${before.product_id},true,500,'g',1,'powder',null,'Vanilla');
+    insert into public.price_identity_series values (200,${ids.offer_id},${installedRetailer},${ids.retailer_product_id},
+      ${before.product_id},${before.product_variant_id},${decimalLiteral(ids.external_product_id)},${decimalLiteral(ids.external_variant_id)},
+      'GBP',500,'g',1,'powder','Vanilla');
+    insert into public.retailer_products values (${ids.retailer_product_id},${installedRetailer},${before.product_id},${before.product_variant_id},
+      ${decimalLiteral(ids.external_product_id)},${decimalLiteral(ids.external_variant_id)});
+    insert into public.offers values (${ids.offer_id},${installedRetailer},${ids.retailer_product_id},${before.product_id},${before.product_variant_id},true,
+      ${decimalLiteral(before.last_checked_at)},15,${delivery},${before.total_price},${decimalLiteral(before.url)});
+    insert into public.price_history values
+      (20,${ids.offer_id},200,${decimalLiteral(before.last_checked_at)}::timestamptz-interval '1 day',30,${delivery},${after.total_price},
+       'proven','GBP',true,'{}','retailer_offer_mixed_batch','verified-regular','daily_confirmation'),
+      (21,${ids.offer_id},200,${decimalLiteral(before.last_checked_at)},15,${delivery},${before.total_price},
+       'proven','GBP',true,'{}','retailer_offer_mixed_batch','verified-promotion','delivered_price_changed');`);
+  proof.seasonal_price_evidence = await read(seasonTarget, seasonQuote, seasonCaptures, installedRetailer, new Date());
+  assert.equal(proof.seasonal_price_evidence.length, 1);
+  const hash = fixture.engine.canonicalHash;
+  reseal(seasonalRequest, hash);
+  const invoke = request => sql(`set role retailer_catalogue_production_validator;begin read only;
+    select public.retailer_offer_sync_validate_batch_read_only_internal(${quote(request)});rollback;`);
+  assert.notEqual(invoke(seasonalRequest).status, 0, "installed proof keeps the common price limit");
+  loadSeasonalValidator(proposed);
+  const accepted = invoke(seasonalRequest);
+  assert.equal(accepted.status, 0, accepted.stderr);
+  const result = JSON.parse(accepted.stdout.split("\n").find(row => row.trim().startsWith("{")));
+  assert.equal(result.business_writes, 0);
+  assert.equal(result.control_writes, 0);
+  assert.equal(invoke(ordinaryRequest).status, 0);
+  for (const alteration of [
+    { regular_history_id:"999" }, { regular_pence:3100 }, { retailer_product_id:"0" },
+    { expires_at:"2026-01-01T00:00:00Z" }, { expires_at:new Date(Date.now()+30*60_000).toISOString() },
+  ]) {
+    const changed = structuredClone(seasonalRequest);
+    const item = { ...changed.retailer_price_confirmation.seasonal_price_evidence[0], ...alteration };
+    delete item.evidence_sha256;
+    changed.retailer_price_confirmation.seasonal_price_evidence=[{ ...item,evidence_sha256:hash(item) }];
+    assert.notEqual(invoke(reseal(changed,hash)).status, 0, JSON.stringify(alteration));
+  }
+  exec("update public.price_observation_producers set enabled=false");
+  assert.notEqual(invoke(seasonalRequest).status, 0, "disabled observation producer");
+  exec("update public.price_observation_producers set enabled=true; update public.product_variants set pack_count=2");
+  assert.notEqual(invoke(seasonalRequest).status, 0, "product repackaged after the archived price");
+  exec("update public.product_variants set pack_count=1; update public.price_history set identity_series_id=201 where id=20");
+  assert.notEqual(invoke(seasonalRequest).status, 0, "price history from another identity");
+  assert.equal(exec(`select price from public.offers where id=${ids.offer_id}`), "15");
+  loadSeasonalValidator(rollback);
+  assert.equal(exec(lineage),beforeProposal);
+  assert.notEqual(invoke(seasonalRequest).status, 0, "rollback restores the common threshold");
 });
 
 test("H&B85 policy preserves trusted scope, exact ledger transition and reversible shared validation", {timeout:180000}, async t=>{
@@ -482,7 +570,64 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   assert.notEqual(invoke(request).status,0,"rollback restores rejection of85percent");
 });
 
-test("H&B retained-source native276 replay covers registration approval execution postflight and idempotency", { timeout: 300000 }, async t => {
+test("H&B retained-source native276 replay covers registration approval execution postflight and idempotency", { timeout: 600000 }, async t => {
+  const fixture = process.env.HB_NATIVE_REPLAY_FIXTURE;
+  const archive = process.env.HB_NATIVE_REPLAY_ARCHIVE;
+  if (!fixture || !archive) return t.skip("Retained native-schema276 and failed-run source archives are required for this artifact-bound replay");
+  const { restoreNativeReplayFixture, runNativeReplay } = require("./test-fixtures/holland-barrett-native-replay");
+  const held = require("../docs/retailer-automation/evidence/HB-RECOVERY-BLOCK-2026-12-08.json").classification.violations;
+  const proposedProducer = fs.readFileSync(path.join(ROOT, "supabase/proposals/20261213203000_enable_holland_barrett_price_observations.sql"), "utf8");
+  const disableProducer = fs.readFileSync(path.join(ROOT, "supabase/rollbacks/20261213203000_enable_holland_barrett_price_observations_rollback.sql"), "utf8");
+  const recorderMetadata = `
+    select jsonb_build_object('oid', p.oid, 'owner', p.proowner, 'definer', p.prosecdef,
+      'acl', p.proacl, 'settings', p.proconfig,
+      'body_sha256', encode(sha256(convert_to(p.prosrc, 'UTF8')), 'hex'))
+    from pg_proc p where p.oid = to_regprocedure('public.record_identity_proven_price_observation(bigint,text,text,text,bigint)')`;
+  for (const enableObservations of [false, true]) {
+    await t.test(enableObservations ? "approved refresh records exact variant evidence" : "released baseline", async scenario => {
+      const outputDirectory = path.join(ROOT, "tmp", "hb-native-replay-" + crypto.randomBytes(5).toString("hex"));
+      const local = await restoreNativeReplayFixture({
+        schemaFile: path.join(fixture, "native-schema.sql"),
+        contextFile: path.join(fixture, "native-context.json"),
+        onContainerCreated: name => scenario.after(() => run(["rm", "--force", name])),
+      });
+      let recorderBefore;
+      const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory,
+        afterSeed: enableObservations ? exec => {
+          recorderBefore = JSON.parse(exec(recorderMetadata));
+          exec(proposedProducer);
+          const recorderAfter = JSON.parse(exec(recorderMetadata));
+          assert.deepEqual(recorderAfter, { ...recorderBefore, body_sha256: "8a7cbf3b4b01b1ee0d210f76519749b944ae0a0c80298f3ad4069845b68b705b" });
+        } : undefined });
+      assert.equal(replay.summary.result, "PASS");
+      assert(replay.summary.refreshed > 0);
+      assert.equal(replay.summary.refreshed + replay.summary.quarantined, 219);
+      for (const row of held) {
+        assert(!replay.preflight.result.execution_offer_ids.includes(row.offer_id));
+        assert(replay.preflight.result.review_rows.some(review => review.offer_id === row.offer_id && review.reason === "HARD_PRICE_ANOMALY"));
+      }
+      if (enableObservations) {
+        const countProven = `select count(*) from public.price_history h join public.price_identity_series s
+          on h.identity_series_id=s.id where s.retailer_id=16 and h.evidence_status='proven'`;
+        const internalProven = countProven + " and h.anomaly_flags = array['PUBLICATION_BLOCKED']::text[]";
+        const availableToCharts = countProven + " and h.anomaly_flags = '{}'::text[]";
+        assert.equal(Number(replay.exec(countProven)), 75);
+        assert.equal(Number(replay.exec(internalProven)), 75);
+        assert.equal(Number(replay.exec(availableToCharts)), 0);
+        assert.equal(replay.exec("select public_use from public.price_observation_producers where retailer_id=16"), "blocked");
+        replay.exec(disableProducer);
+        assert.equal(replay.exec("select enabled from public.price_observation_producers where retailer_id=16"), "f");
+        assert.deepEqual(JSON.parse(replay.exec(recorderMetadata)), recorderBefore);
+        assert.equal(Number(replay.exec(internalProven)), 75);
+        assert.equal(Number(replay.exec(availableToCharts)), 0);
+        scenario.diagnostic("75 proven H&B observations retained after exact recorder rollback, zero eligible for public charts");
+      }
+      scenario.diagnostic(JSON.stringify({ outputDirectory, ...replay.summary }));
+    });
+  }
+});
+
+async function replayHbRegistration(t, confirmedPriceRegistration) {
   const fixture = process.env.HB_NATIVE_REPLAY_FIXTURE;
   const archive = process.env.HB_NATIVE_REPLAY_ARCHIVE;
   if (!fixture || !archive) return t.skip("Retained native-schema276 and failed-run source archives are required for this artifact-bound replay");
@@ -493,14 +638,39 @@ test("H&B retained-source native276 replay covers registration approval executio
     contextFile: path.join(fixture, "native-context.json"),
     onContainerCreated: name => t.after(() => run(["rm", "--force", name])),
   });
-  const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory });
+  const nativeSql = statement => {
+    const result = run(["exec","-i",local.name,"psql","-XqAt","-v","ON_ERROR_STOP=1","-U","postgres","-d","postgres","-f","-"],statement);
+    assert.equal(result.status,0,result.stderr);
+    return result.stdout.trim();
+  };
+  const seasonalLineage = `select jsonb_agg(jsonb_build_object('signature',p.oid::regprocedure::text,
+    'sha256',encode(sha256(convert_to(p.prosrc,'UTF8')),'hex'),'owner',pg_get_userbyid(p.proowner),'acl',p.proacl,'config',p.proconfig)
+    order by p.oid::regprocedure::text) from pg_proc p where p.oid in (
+    'public.require_retailer_price_confirmation(jsonb,text,text)'::regprocedure,
+    'public.register_fit_house_offer_sync_control_plan(jsonb)'::regprocedure,
+    'public.register_jons_offer_sync_control_plan(jsonb)'::regprocedure,
+    'public.retailer_offer_sync_approve_batch_unreviewed_internal(jsonb)'::regprocedure)`;
+  const beforeSeasonal = JSON.parse(nativeSql(seasonalLineage));
+  nativeSql(fs.readFileSync(path.join(ROOT,"supabase/proposals/20261214023000_validate_mixed_seasonal_price_evidence.sql"),"utf8"));
+  const seasonalReadback = JSON.parse(nativeSql(seasonalLineage));
+  assert.deepEqual(seasonalReadback.map(({ sha256, ...definition })=>definition),
+    beforeSeasonal.map(({ sha256, ...definition })=>definition));
+  assert(seasonalReadback.every((definition,index)=>definition.sha256!==beforeSeasonal[index].sha256));
+  nativeSql(fs.readFileSync(path.join(ROOT,"supabase/rollbacks/20261214023000_validate_mixed_seasonal_price_evidence_rollback.sql"),"utf8"));
+  assert.deepEqual(JSON.parse(nativeSql(seasonalLineage)),beforeSeasonal,"native rollback restores all bodies and permissions");
+  const replay = await runNativeReplay({ container: local.name, archiveDirectory: archive, outputDirectory, confirmedPriceRegistration });
   assert.equal(replay.summary.result, "PASS");
   assert(replay.summary.refreshed > 0);
   assert.equal(replay.summary.refreshed + replay.summary.quarantined, 219);
   const held = require("../docs/retailer-automation/evidence/HB-RECOVERY-BLOCK-2026-12-08.json").classification.violations;
   for (const row of held) {
-    assert(!replay.preflight.result.execution_offer_ids.includes(row.offer_id));
-    assert(replay.preflight.result.review_rows.some(review => review.offer_id === row.offer_id && review.reason === "HARD_PRICE_ANOMALY"));
+    const widened = replay.summary.confirmedPriceRegistration?.widenedOfferIds.includes(row.offer_id) ?? false;
+    assert.equal(replay.preflight.result.execution_offer_ids.includes(row.offer_id), widened);
+    assert.equal(replay.preflight.result.review_rows.some(review => review.offer_id === row.offer_id && review.reason === "HARD_PRICE_ANOMALY"), !widened);
   }
+  if (confirmedPriceRegistration) assert(replay.summary.confirmedPriceRegistration.widenedOfferIds.every(id => held.some(row => row.offer_id === id)));
   t.diagnostic(JSON.stringify({ outputDirectory, ...replay.summary }));
-});
+}
+
+test("H&B retained-source native276 replay covers confirmed-price registration (proposed)", { timeout: 300000 },
+  t => replayHbRegistration(t, true));
