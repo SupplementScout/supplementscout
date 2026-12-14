@@ -43,7 +43,8 @@
       "slug": "holland-barrett",
       "adapter": "mixed-batch",
       "registration_price_policy": "holland-barrett-offer-sync",
-      "registration_price_proof_migration": "20261214010000_allow_holland_barrett_confirmed_price_registration"
+      "registration_price_proof_migration": "20261214010000_allow_holland_barrett_confirmed_price_registration",
+      "seasonal_price_migration": "20261214023000_validate_mixed_seasonal_price_evidence"
     }
   }
 }
