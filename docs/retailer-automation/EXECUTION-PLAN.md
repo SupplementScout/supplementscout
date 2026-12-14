@@ -1,5 +1,18 @@
 # Retailer Automation Consolidation Execution Plan
 
+**14 December 2026 eBay exact restocks.** The first scheduled attempt
+can qualify a stock-only return for an existing listing with two matching
+native Browse reads that both say `IN_STOCK` for home delivery. Both reads
+verify the exact listing, GTIN, business seller, GBP price and delivery terms.
+The existing atomic executor consumes the approval within the source freshness
+window. Independent postflight checks one stock change and zero price history
+changes per restock. A fresh read-only replay confirms the same listing and
+requires no commercial update. The source and database regression tests
+exercise failed deliveries, absent availability, commercial drift and replay.
+The two retained reads of eight exact listings contained no qualified
+restocks. One row also showed changed commercial terms. Production restock
+verification remains pending a separate code release and a natural run.
+
 **13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
 Both use the existing common price policy and guarded atomic executor. The
 first natural schedule can qualify matching prices within the original
