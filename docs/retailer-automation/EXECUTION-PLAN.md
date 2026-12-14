@@ -29,6 +29,8 @@ Synchronised Draft heads with green Full CI and Project Guardian are
 [#666](https://github.com/SupplementScout/supplementscout/pull/666)
 `fcaa991de8d1ba65c1c4b8e53cb2d7d6e354fed8`. The release queue and all other
 Draft heads are recorded in the canonical checkpoint included in #661.
+After these PPLabs priorities, the next Fit House code prerequisites are #660
+and then #655. The eBay and 6 Pack steps do not gate Fit House closeout.
 For the SQL sequence, apply the separately approved PPLabs allowlist before
 seasonal validation. H&B registration accepts either the original proof or
 the PPLabs-only proof and must precede #663 seasonal SQL. The seasonal SQL
@@ -126,6 +128,30 @@ stock state in the second capture rejects the plan. A simulated reread after
 applying the sealed plans to the offline state proposes zero commercial
 changes and preserves all 21 review offers. The retained source is offline
 evidence.
+
+**14 December 2026 Review Queue committed receipts.** Natural Worker run
+[49220528624](https://github.com/SupplementScout/supplementscout/actions/runs/49220528624)
+passed the bounded Supabase resource check and committed one Fit House
+restock and 19 timestamp-only confirmations. The queue worker omitted the
+committed-child evidence from its postflight report. The existing postflight
+correctly rejected that report. An offline replay using the original before
+and after snapshots and the consumed approval reconciled exactly 20 offers,
+one stock change, zero commercial history changes and 20 daily observations.
+The worker now passes the existing guarded receipts to the unchanged
+postflight and requires fresh idempotency before marking a request executed.
+The original request remains failed in the control ledger. The candidate
+extends the existing control-only recovery to this precise missing-receipt
+failure. An explicitly supplied owner-approved evidence digest binds the
+original three artifacts, the consumed approval and all 20 planned offer
+states. It reproduces the independent historical postflight and then
+requires the existing live postflight and fresh source idempotency before
+the control-only RPC. Candidate evidence for request
+`a73dbf51-85c7-483a-b707-86a0ba40c3cb` has canonical JSON SHA-256
+`949d43f71b107cb75a59768b0cf1befae6963ade03982fe38830b14da4ed75bd`.
+The natural [fallback](https://github.com/SupplementScout/supplementscout/actions/runs/49238164133)
+reached the owner audit and performed zero writes. The receipt code is released
+in #665. Exact control closeout requires the stock reconciliation correction
+and a separate owner decision backed by current evidence.
 
 **13 December 2026 eBay and GYM HIGH ordinary prices — code released.**
 Both use the existing common price policy and guarded atomic executor. The

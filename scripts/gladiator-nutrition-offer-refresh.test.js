@@ -515,7 +515,8 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Seasonal history is evidence-only in mixed refresh. Exact reviewed stock keeps its existing path.
   // The opted-in stock profile preserves explicit availability across both captures.
   // Seasonal-only evidence reuses the mapped-source comparison and retains the existing review boundary.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "d48693cff88f2d7f9baf12e6d30bbc752eb27087c1fa5a509e3701277ba30359");
+  // Fit House reconciles consecutive verified stock decisions using the existing approval evidence.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "7331fca500ce070badb6acdd30983ad0ec8800959b95003d6cf47f9fde0438c7");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
@@ -555,8 +556,8 @@ test("Gladiator scheduled and manual review evidence use the existing shared que
   assert.match(queueJob, /uses: \.\/\.github\/actions\/publish-automation-review-queue/);
   assert.doesNotMatch(queueJob, /--mode=apply|register_gladiator|APPROVER_DATABASE_URL|EXECUTOR_DATABASE_URL/);
   assert.doesNotMatch(queueJob, /approve_automation_review|PENDING\s*(?:->|→)\s*APPROVED/);
-  // Only disabled H&B credential bindings were added to the existing worker steps.
-  assert.equal(sha256Text(path.join(ROOT, ".github/workflows/automation-review-queue-worker.yml")), "9da517acc301fb7016520dbb68c5026a2729dfee1f47b8d9331394e32d4e9af5");
+  // The reviewed shared worker accepts an exact digest only for manual control recovery.
+  assert.equal(sha256Text(path.join(ROOT, ".github/workflows/automation-review-queue-worker.yml")), "61591d336e7041b2c18643fbec66cba21ac090a1d0bc9603240738400a78b988");
 });
 
 test("registration migration is a thin exact-scope boundary and rollback is lineage-guarded", () => {
