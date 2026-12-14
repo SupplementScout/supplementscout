@@ -132,57 +132,59 @@ test("seasonal qualification measures a half-price discount and its double-price
 });
 
 test("shared refresh seals only the seasonal rows with matching native quotes and durable anchors", async () => {
-  for (const [before, after, kind, fault] of [
-    ["15.00","30.00","return-to-regular",null],
-    ["30.00","15.00","discount",null],
-    ["15.00","30.00","return-to-regular","quote drift"],
-    ["15.00","30.00","return-to-regular","missing anchor"],
-  ]) {
-    const identity = "a".repeat(64);
-    const fixture = priceWaveFixture({
-      ordinary: 1, proposed: after,
-      mutate(records) {
-        const offer = records[0].offer;
-        offer.price = before;
-        offer.total_price = (Number(before)+Number(offer.shipping_cost)).toFixed(2);
-      },
-      seasonal(readCount, rows) {
-        return rows.map(({ target, source }) => ({
-          external_product_id:target.external_product_id,external_variant_id:target.external_variant_id,
-          price:source.price,shipping_cost:source.shipping_cost,currency:"GBP",identity_sha256:identity,
-          regular_price:fault==="quote drift" && readCount===2 ? "31.00" : "30.00",
-          sale_price:kind==="discount" ? after : null,
-        }));
-      },
-    });
-    fixture.engine.fixtureRoleCall(async (target, role, readOnly, callback) => {
-      assert.equal(target,"production");
-      assert.equal(role,"validator");
-      assert.equal(readOnly,true);
-      return { result:await callback({ async query(_, [scope]) {
-        const [witness] = JSON.parse(scope);
-        assert.equal(witness.offer_id,"900001");
-        assert.equal(witness.kind,kind);
-        return { rows:fault==="missing anchor" ? [] : [{
-          offer_id:witness.offer_id,identity_series_id:"3",current_history_id:"4",
-          current_history_status:"proven",regular_history_id:kind==="discount" ? "4" : "2",
-          regular_checked_at:"2026-12-01T00:00:00Z",
-        }] };
-      } }) };
-    });
-    const diagnostic = fixture.engine.diagnosticTemplate(["--target=production","--mode=dry-run","--isolate-unsafe=true"]);
-    const run = await fixture.engine.buildRun("production",fixture.state,diagnostic,null,true);
-    const batches = run.artifacts.map(artifact => ({ request:fixture.engine.fixtureValidationRequest(run,artifact) }));
-    const approved = batches.filter(entry => entry.request.retailer_price_confirmation?.seasonal_price_evidence?.length);
-    const registration = fixture.engine.registrationRequest(run,batches);
-    assert.equal(approved.length,fault ? 0 : 1,fault ?? kind);
-    assert.equal(registration.children.filter(child=>child.retailer_price_confirmation).length,fault ? 0 : 1);
-    const selected = run.artifacts.flatMap(artifact=>artifact.rows).some(row=>row.offer_id==="900001");
-    assert.equal(selected,!fault,fault ?? kind);
-    if (!fault) {
-      assert.equal(fixture.reads(),2);
-      assert.equal(approved[0].request.retailer_price_confirmation.seasonal_price_evidence[0].kind,kind);
-      assert.deepEqual(approved[0].request.retailer_price_confirmation.confirmed_offer_ids,["900001"]);
+  for (const profile of ["gladiator-nutrition","jons-supplements"]) {
+    for (const [before, after, kind, fault] of [
+      ["15.00","30.00","return-to-regular",null],
+      ["30.00","15.00","discount",null],
+      ["15.00","30.00","return-to-regular","quote drift"],
+      ["15.00","30.00","return-to-regular","missing anchor"],
+    ]) {
+      const identity = "a".repeat(64);
+      const fixture = priceWaveFixture({
+        profile, ordinary: 1, proposed: after,
+        mutate(records) {
+          const offer = records[0].offer;
+          offer.price = before;
+          offer.total_price = (Number(before)+Number(offer.shipping_cost)).toFixed(2);
+        },
+        seasonal(readCount, rows) {
+          return rows.map(({ target, source }) => ({
+            external_product_id:target.external_product_id,external_variant_id:target.external_variant_id,
+            price:source.price,shipping_cost:source.shipping_cost,currency:"GBP",identity_sha256:identity,
+            regular_price:fault==="quote drift" && readCount===2 ? "31.00" : "30.00",
+            sale_price:kind==="discount" ? after : null,
+          }));
+        },
+      });
+      fixture.engine.fixtureRoleCall(async (target, role, readOnly, callback) => {
+        assert.equal(target,"production");
+        assert.equal(role,"validator");
+        assert.equal(readOnly,true);
+        return { result:await callback({ async query(_, [scope]) {
+          const [witness] = JSON.parse(scope);
+          assert.equal(witness.offer_id,"900001");
+          assert.equal(witness.kind,kind);
+          return { rows:fault==="missing anchor" ? [] : [{
+            offer_id:witness.offer_id,identity_series_id:"3",current_history_id:"4",
+            current_history_status:"proven",regular_history_id:kind==="discount" ? "4" : "2",
+            regular_checked_at:"2026-12-01T00:00:00Z",
+          }] };
+        } }) };
+      });
+      const diagnostic = fixture.engine.diagnosticTemplate(["--target=production","--mode=dry-run","--isolate-unsafe=true"]);
+      const run = await fixture.engine.buildRun("production",fixture.state,diagnostic,null,true);
+      const batches = run.artifacts.map(artifact => ({ request:fixture.engine.fixtureValidationRequest(run,artifact) }));
+      const approved = batches.filter(entry => entry.request.retailer_price_confirmation?.seasonal_price_evidence?.length);
+      const registration = fixture.engine.registrationRequest(run,batches);
+      assert.equal(approved.length,fault ? 0 : 1,fault ?? kind);
+      assert.equal(registration.children.filter(child=>child.retailer_price_confirmation).length,fault ? 0 : 1);
+      const selected = run.artifacts.flatMap(artifact=>artifact.rows).some(row=>row.offer_id==="900001");
+      assert.equal(selected,!fault,fault ?? kind);
+      if (!fault) {
+        assert.equal(fixture.reads(),2);
+        assert.equal(approved[0].request.retailer_price_confirmation.seasonal_price_evidence[0].kind,kind);
+        assert.deepEqual(approved[0].request.retailer_price_confirmation.confirmed_offer_ids,["900001"]);
+      }
     }
   }
 });

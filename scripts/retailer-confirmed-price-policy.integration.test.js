@@ -584,6 +584,7 @@ test("H&B retained-source native276 replay covers registration approval executio
     order by p.oid::regprocedure::text) from pg_proc p where p.oid in (
     'public.require_retailer_price_confirmation(jsonb,text,text)'::regprocedure,
     'public.register_fit_house_offer_sync_control_plan(jsonb)'::regprocedure,
+    'public.register_jons_offer_sync_control_plan(jsonb)'::regprocedure,
     'public.retailer_offer_sync_approve_batch_unreviewed_internal(jsonb)'::regprocedure)`;
   const beforeSeasonal = JSON.parse(nativeSql(seasonalLineage));
   nativeSql(fs.readFileSync(path.join(ROOT,"supabase/proposals/20261214023000_validate_mixed_seasonal_price_evidence.sql"),"utf8"));

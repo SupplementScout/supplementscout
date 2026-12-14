@@ -7,6 +7,23 @@ function invariant(value, message) {
   if (!value) throw new Error(message);
 }
 
+function priceConfirmationForChild(confirmation, artifact, fingerprint) {
+  if (!confirmation) return null;
+  const confirmed = new Set(confirmation.confirmed_offer_ids);
+  const ids = artifact.rows.map(row => String(row.offer_id)).filter(id => confirmed.has(id));
+  if (!ids.length) return null;
+  const { seasonal_price_evidence, ...bindings } = confirmation;
+  const evidence = (seasonal_price_evidence ?? []).filter(row => ids.includes(row.offer_id));
+  const proof = { ...bindings, confirmed_offer_ids: ids,
+    ...(evidence.length ? { seasonal_price_evidence:evidence } : {}), proof_fingerprint:null };
+  return { ...proof, proof_fingerprint:fingerprint(proof) };
+}
+
+function bindSeasonalRegistration(child, validation) {
+  const proof = validation?.request?.retailer_price_confirmation;
+  return proof?.seasonal_price_evidence?.length ? { ...child, retailer_price_confirmation:proof } : child;
+}
+
 function confirmedPriceApprovalExpiry(run, artifact, validation, requestedExpiry, now = Date.now()) {
   const proof = run.automaticPriceConfirmation;
   if (proof?.kind !== ORDINARY_PRICE_CONFIRMATION) return requestedExpiry;
@@ -194,4 +211,4 @@ function summariseCommittedRefresh(children, executions, expected) {
 }
 
 module.exports = { createSequentialExecutionProgress, applyRefreshChild, summariseCommittedRefresh,
-  confirmedPriceApprovalExpiry, assertConfirmedPriceRegistrationWindow };
+  confirmedPriceApprovalExpiry, assertConfirmedPriceRegistrationWindow, priceConfirmationForChild, bindSeasonalRegistration };

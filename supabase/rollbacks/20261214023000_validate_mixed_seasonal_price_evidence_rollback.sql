@@ -246,6 +246,32 @@ BEGIN
   v_price_request jsonb;$before$, $after$  v_child jsonb;
   v_artifact jsonb;$after$]
       ]),
+    ('public.register_jons_offer_sync_control_plan(jsonb)'::regprocedure,
+      '2a98991b005e586bd4b6db0a3a87fbd7532400c3f86244a15ab19caf61ccfdb7', 'f59124802571874a0e2be8f984bbc62c1a91ab3f543d26f3caaed99b0e38b1ea',
+      '{postgres=X/postgres,retailer_catalogue_production_validator=X/postgres}',false,
+      ARRAY[
+      ARRAY[$before$        'artifact_fingerprint',v_artifact->>'artifact_fingerprint')
+        || case when v_child ? 'retailer_price_confirmation' then jsonb_build_object(
+          'confirmed_price_proof_fingerprint',v_child#>>'{retailer_price_confirmation,proof_fingerprint}',
+          'confirmed_price_expires_at',v_source_captured_at+interval '15 minutes') else '{}'::jsonb end));$before$, $after$        'artifact_fingerprint',v_artifact->>'artifact_fingerprint')));$after$],
+      ARRAY[$before$    if v_child ? 'retailer_price_confirmation' then
+      if v_child#>>'{retailer_price_confirmation,kind}' is distinct from 'retailer-two-capture-price-confirmation-v3'
+        or jsonb_typeof(v_child#>'{retailer_price_confirmation,seasonal_price_evidence}') is distinct from 'array'
+        or jsonb_array_length(v_child#>'{retailer_price_confirmation,seasonal_price_evidence}')<1 then
+        perform public.retailer_catalogue_raise('RSBI_GUARDRAIL_EXCEEDED','Invalid seasonal registration scope');
+      end if;
+      v_price_request:=jsonb_build_object('artifact',v_artifact,'retailer_price_confirmation',v_child->'retailer_price_confirmation','package_fingerprint',null);
+      v_price_request:=jsonb_set(v_price_request,'{package_fingerprint}',to_jsonb(public.retailer_catalogue_sha256_json(v_price_request)),false);
+      perform public.require_retailer_price_confirmation(v_price_request,v_artifact->>'retailer_id',v_artifact->>'retailer_slug');
+    end if;
+    if v_child_index=0 then$before$, $after$    if v_child_index=0 then$after$],
+      ARRAY[$before$    if not public.atomic_import_has_exact_keys(v_child,array['child_plan_id','artifact'])
+      and not public.atomic_import_has_exact_keys(v_child,array['child_plan_id','artifact','retailer_price_confirmation']) then$before$, $after$    if not public.atomic_import_has_exact_keys(v_child,array['child_plan_id','artifact']) then$after$],
+      ARRAY[$before$  v_child jsonb;
+  v_artifact jsonb;
+  v_price_request jsonb;$before$, $after$  v_child jsonb;
+  v_artifact jsonb;$after$]
+      ]),
     ('public.retailer_offer_sync_approve_batch_unreviewed_internal(jsonb)'::regprocedure,
       case when v_shared_expiry_installed then '88b616f35a0ce2c096ebd30726f848fbe6defb02a34607c791aab12f6dc49dc8' else '88b616f35a0ce2c096ebd30726f848fbe6defb02a34607c791aab12f6dc49dc8' end,
       'ff414f7c342270b06d456a10f2bbe729998c266d35e7e92d72a616715831c84e',
