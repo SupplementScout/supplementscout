@@ -7,8 +7,9 @@ integrations and repeatable onboarding through the shared catalogue contracts.
 It includes commercial prices, promotions and reversals, stock, publication,
 resource checks and recovery. Preserve the current schedule, catalogue policy,
 owner approval boundaries and the existing exclusions. PR #615 stays Draft.
-The overnight package is closed. The Goal remains paused until the owner
-authorizes the next implementation task.
+The overnight package is closed. The owner resumed the same Goal with
+read-only production verification, isolated engineering and standard Draft CI.
+Release and migration approvals remain separate.
 
 ### Verified production and next action
 
@@ -183,6 +184,34 @@ zero price or stock changes and 218 daily observations. Idempotency made
 zero writes. Review Queue refreshed 22 existing items with zero catalogue
 writes. The 10 Reps job reported HTTP 403 after three attempts, before any
 database write. The permanent endpoint still requires retailer recovery.
+
+At 19:09–19:11 UTC, the 6 Pack Store API and two independent product
+page reads agreed that exact variant 28831 (offer 2174) was purchasable at
+£37.99 with £4.99 delivery. Four variants of the same parent (2765) were
+unavailable. A bounded production read found 2174 still out of stock and
+all four siblings still listed in stock. Keep the sibling losses in the
+existing stock review. Draft #677 requires the existing independent restock
+path to match the exact variant's Store API stock, purchasability and GBP
+price. It reuses the parent request for simple products and can read one
+bounded batch of candidate variations per selected parent. The current
+price path remains available when exact availability is missing. Verify
+the release on a natural run and reconcile fresh source, application and
+postflight through the existing contracts. [WooCommerce Store Products API](https://developer.woocommerce.com/docs/apis/store-api/resources-endpoints/products/)
+
+The 18:13 UTC Watchdog read counted 3036 fresh and 1726 expired commercial
+offers across the 14 eligible integrations. The next natural PPLabs run
+still needs independent postflight and Review Queue verification. Watchdog
+and worker runs are separate from GitHub schedule delivery. Whey Okay's
+late run was created at 17:28 UTC for its 02:17 slot and entered the
+runner immediately. Schedule delivery and the postflight fix therefore
+have separate production outcomes. [GitHub schedule delivery](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows#scheduled-workflows-running-at-unexpected-times)
+
+The existing Supabase capacity check passed during the natural 6 Pack
+source preflight at 19:17–19:18 UTC. It measured 4.83 IOPS, 296 kB/s,
+zero queued disk operations, 0.077% CPU I/O wait and 51.9% available memory.
+This is project-wide headroom. The approved execution queue was empty at
+the bounded read, so the released worker still needs a natural invocation
+with eligible work to verify processing and capacity reuse together.
 
 ### Code release sequence
 
