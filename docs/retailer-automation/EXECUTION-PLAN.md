@@ -60,6 +60,16 @@ for later review. Missing history or an unsuccessful optional capture keeps
 the affected offers in review. The existing mixed-batch execution policy
 continues to govern every offer.
 
+The scheduled GYM HIGH candidate now holds exact in-stock rows with a price
+change of at least £20 and unchanged delivery, mapping and URL before sealing
+the executable artifact. It uses the existing manual Review Queue card for
+each held offer. The executor retains the same ceiling for all remaining rows.
+The offline replay of run [49150237578](https://github.com/SupplementScout/supplementscout/actions/runs/49150237578)
+preserved 65 executable rows and one review. Adding one exact £20 anomaly to
+that evidence yielded 64 executable rows and two reviews. A price and stock
+change still hit the global guard. The sealed rows and review IDs stayed
+identical on an independent build. The owner-approved manual scope stays exact.
+
 **13 December 2026 proportional stock qualification — local candidate.**
 The automated opt-in evaluates gross stock loss and family concentration even
 when restocks offset net loss. The shared isolation path requires two matching

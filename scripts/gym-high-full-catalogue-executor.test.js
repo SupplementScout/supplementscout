@@ -1,10 +1,12 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const { parseArgs, validateScheduledPlans, expectedOwnerConfirmation, executeEntry,
-  seasonalCandidates, confirmSeasonalPrices } = require("./gym-high-full-catalogue-executor");
-const { parseArgs: parseRefreshArgs, sameBusinessOffer } = require("./gym-high-refresh-artifact");
+  seasonalCandidates, confirmSeasonalPrices, validateInputs } = require("./gym-high-full-catalogue-executor");
+const { parseArgs: parseRefreshArgs, sameBusinessOffer, scheduledPriceReview, buildRefreshArtifact } = require("./gym-high-refresh-artifact");
+const { PROFILES } = require("./lib/automation-review-publication-profiles");
 const { UPGRADES } = require("./gym-high-legacy-identity-feed-builder");
 
 const workflow = fs.readFileSync(path.resolve(__dirname, "../.github/workflows/gym-high-full-catalogue-apply.yml"), "utf8");
@@ -217,6 +219,107 @@ function scheduledPlan(overrides = {}) {
     },
   };
 }
+
+test("an exact hard price anomaly can be held without affecting other GYM HIGH offers", () => {
+  const entry = scheduledPlan({ price: "32.10" });
+  const plan = entry.resolved_plan;
+  plan.offer.id = "1";
+  Object.assign(plan.expected_state.offer, { id: "1", price: "12.10" });
+  Object.assign(plan.expected_state.retailer_product, { id: "111", external_product_id: "31", external_variant_id: "32" });
+  plan.retailer_product.action = "noop";
+  plan.price_history = { action: "create" };
+  entry.source_row_fingerprint = "a".repeat(64);
+  const capturedAt = "2026-12-13T04:13:00Z";
+  const review = scheduledPriceReview(entry, capturedAt);
+  assert.equal(review.reason, "HARD_PRICE_ANOMALY");
+  assert.deepEqual(review.external_variant_ids, ["32"]);
+  assert.equal(review.source_record_evidence.observed_offer.price, "32.10");
+  assert.equal(scheduledPriceReview(scheduledPlan({ price: "32.10" }), capturedAt), null);
+  for (const override of [{ price: "32.09" }, { in_stock: false }, { shipping_cost: "0" }, { url: "https://gymhigh.co.uk/product/other/" }]) {
+    const modified = structuredClone(entry);
+    Object.assign(modified.resolved_plan.offer.values, override);
+    assert.equal(scheduledPriceReview(modified, capturedAt), null);
+  }
+
+  const expected = { existing_mapping_count: 66, existing_offer_count: 66, mapping_create_count: 0, offer_create_count: 0 };
+  const otherPlans = Array.from({ length: 65 }, () => scheduledPlan());
+  assert.throws(() => validateScheduledPlans({ plans: [entry, ...otherPlans] }, expected), /hard price anomaly/);
+  assert.doesNotThrow(() => validateScheduledPlans({ plans: otherPlans }, expected));
+  for (const changed of otherPlans.slice(0, 4)) changed.resolved_plan.offer.values.in_stock = false;
+  assert.throws(() => validateScheduledPlans({ plans: otherPlans }, expected), /batch anomaly guardrails/);
+
+  const profile = PROFILES["gym-high"];
+  const executionIds = Array.from({ length: 65 }, (_, index) => String(index + 2));
+  const baselineByOffer = new Map(executionIds.map(id => [id, {}]));
+  baselineByOffer.set("1", { ...plan.expected_state.offer, ...plan.expected_state.retailer_product, mapping_id: "111" });
+  const report = { source_captured_at: capturedAt, executable_row_count: 65, execution_offer_ids: executionIds, review_rows: [review] };
+  const context = { report, baselineByOffer, invariant: (condition, message) => assert.ok(condition, message), sortedIds: ids => [...ids].sort() };
+  const partition = profile.validate(profile, context);
+  assert.equal(partition.executionIds.length, 65);
+  const card = profile.reviewCard({}, partition.changedRows[0]);
+  assert.equal(card.operationType, "MANUAL_REVIEW");
+  assert.equal(card.proposedState.automatic_action, false);
+  review.source_record_evidence.observed_offer.shipping_cost = "0";
+  assert.throws(() => profile.validate(profile, context), /price review evidence is invalid/);
+});
+
+test("removing the first source row preserves the sealed plan and source fingerprint for the next offer", t => {
+  const approval = require("../config/retailers/gym-high-reviewed-full-catalogue-2026-08-01.json");
+  const scope = approval.families.flatMap(family => family.variants.map(variant => ({ family, variant })))
+    .map(({ family, variant }, index) => ({ family, variant, offer_id: String(index + 1), mapping_id: String(index + 100),
+      external_product_id: String(family.external_product_id), external_variant_id: String(variant.external_variant_id) }));
+  const executable = scope.filter(row => row.variant.product_variant_id).slice(0, 2);
+  assert.equal(executable.length, 2);
+  const url = "https://gymhigh.co.uk/product/exact/";
+  const records = executable.map(({ family, variant, ...identity }, index) => {
+    const rowNumber = String(index + 2);
+    const changed = index === 0;
+    const product = { id: String(family.product_id), name: family.expected_name, is_active: true };
+    const productVariant = { id: String(variant.product_variant_id), product_id: product.id, is_active: true };
+    const retailer = { id: "1", name: "GYM HIGH", slug: "gym-high", website: "https://gymhigh.co.uk" };
+    const mapping = { id: identity.mapping_id, product_id: product.id, product_variant_id: productVariant.id, retailer_id: "1",
+      external_product_id: identity.external_product_id, external_variant_id: identity.external_variant_id, external_url: url };
+    const offer = { id: identity.offer_id, product_id: product.id, product_variant_id: productVariant.id,
+      retailer_id: "1", retailer_product_id: mapping.id, price: "12.10", shipping_cost: "3.99", total_price: "16.09",
+      in_stock: true, url, last_checked_at: "2026-12-10T00:00:00Z" };
+    const after = changed ? { ...offer, price: "32.10", total_price: "36.09" } : offer;
+    const source = { ...identity, product_id: product.id, product_variant_id: productVariant.id, product_name: product.name,
+      retailer_name: retailer.name, retailer_website: retailer.website, shipping_known: "true", shipping_cost: "3.99",
+      price: after.price, is_for_sale: "true" };
+    const plan = { product: { action: "existing", id: product.id }, product_variant: { action: "existing", id: productVariant.id },
+      retailer: { action: "existing", id: "1" }, retailer_product: { action: "noop" },
+      offer: { action: changed ? "update" : "noop", id: offer.id, values: after }, price_history: { action: changed ? "create" : "noop" },
+      expected_state: { product, product_variant: productVariant, retailer, retailer_product: mapping, offer } };
+    return { source: { row_number: rowNumber, normalized_source_row: source }, entry: { row_number: rowNumber, retailer_id: "1",
+      plan_kind: "feed", operation_type: "standard_import", source_row_fingerprint: "a".repeat(64), resolved_plan: plan } };
+  });
+  const reviewRows = scope.filter(row => !executable.includes(row)).map(row => ({
+    offer_id: row.offer_id, external_product_id: row.external_product_id, external_variant_id: row.external_variant_id,
+    external_variant_ids: [row.external_variant_id], reason: "SOURCE_IDENTITY_DRIFT",
+  }));
+  const report = { kind: "gym-high-reviewed-full-catalogue-feed", result: "PASS_WITH_REVIEW", database_writes: 0,
+    target_project_ref: "aftboxmrdgyhizicfsfu", approval_fingerprint: approval.approval_fingerprint,
+    source_identity_fingerprint: approval.source_identity_fingerprint,
+    source_captured_at: new Date(Date.now() - 60_000).toISOString().replace(/\.\d{3}Z$/, ".123Z"),
+    approved_row_count: 66, executable_row_count: 2, row_artifact_count: 2, review_row_count: 64, review_rows: reviewRows,
+    approved_scope_rows: scope, existing_mapping_count: 66, mapping_create_count: 0, existing_offer_count: 66, offer_create_count: 0,
+    csv_sha256: "b".repeat(64) };
+  const loaded = { artifact: { environment_marker: "local", source_file_sha256: report.csv_sha256, blocked_rows: [],
+    source_rows: records.map(row => row.source), plans: records.map(row => row.entry) } };
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "gym-price-partition-"));
+  t.after(() => {
+    for (const file of fs.readdirSync(directory)) fs.unlinkSync(path.join(directory, file));
+    fs.rmdirSync(directory);
+  });
+  const output = path.join(directory, "refresh-artifact.json"), outputReport = path.join(directory, "refresh-report.json");
+  const result = buildRefreshArtifact({ output, "output-report": outputReport, scheduled: true }, { report, loaded });
+  assert.equal(result.review_row_count, 65);
+  assert.deepEqual(result.execution_offer_ids, [executable[1].offer_id]);
+  const sealed = validateInputs({ artifact: output, report: outputReport });
+  assert.equal(sealed.plans[0].row_number, "2");
+  assert.equal(sealed.plans[0].resolved_plan.offer.id, executable[1].offer_id);
+  assert.equal(sealed.plans[0].operation_type, "verify_offer_no_change");
+});
 
 test("scheduled guard allows existing no-change rows and blocks creates or price anomalies", () => {
   const complete = { existing_mapping_count: 66, mapping_create_count: 0, existing_offer_count: 66, offer_create_count: 0 };

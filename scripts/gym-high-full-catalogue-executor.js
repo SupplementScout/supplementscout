@@ -21,6 +21,10 @@ const PRICE_CONFIRMATION_TTL_MS = 15 * 60 * 1000;
 
 function fail(message) { throw new Error(message); }
 
+function hasHardAbsolutePriceChange(before, after) {
+  return Math.abs(Math.round(Number(after) * 100) - Math.round(Number(before) * 100)) >= 2000;
+}
+
 function parseArgs(argv) {
   const out = {};
   for (const argument of argv) {
@@ -210,7 +214,7 @@ function seasonalQuotes(source, observed, rows) {
 function seasonalCandidates(plans, report, source, now) {
   if (!source || !Array.isArray(source.seasonal_price_quotes)) return [];
   const rows = existingPriceRows(plans).filter(row => row.action === "UPDATE_PRICE" && row.source.in_stock === true &&
-    /^[1-9]\d*$/.test(String(row.mapping_id)) && Math.abs(Number(row.source.price) - Number(row.target.price)) < 20);
+    /^[1-9]\d*$/.test(String(row.mapping_id)) && !hasHardAbsolutePriceChange(row.target.price, row.source.price));
   if (!rows.length) return [];
   if (source.captured_at !== report.source_captured_at ||
       source.source_identity_fingerprint !== report.source_identity_fingerprint) fail("GYM HIGH seasonal source does not match preflight");
@@ -311,8 +315,9 @@ function validateScheduledPlans(validated, report, freshSource = null, now = new
       if (!independentlyConfirmed) priceChanged += 1;
       const absolute = Math.abs(Number(after.price) - Number(before.price));
       const ratio = absolute / Math.max(0.01, Number(before.price));
-      if (absolute >= 20 || (ratio >= 0.6 && !seasonalProofs.has(offerId))) {
-        if (absolute >= 20 || freshSource || !seasonalOffers.has(offerId)) fail(`Scheduled refresh hard price anomaly for row ${entry.row_number}`);
+      const hardAbsolute = hasHardAbsolutePriceChange(before.price, after.price);
+      if (hardAbsolute || (ratio >= 0.6 && !seasonalProofs.has(offerId))) {
+        if (hardAbsolute || freshSource || !seasonalOffers.has(offerId)) fail(`Scheduled refresh hard price anomaly for row ${entry.row_number}`);
         needsSeasonalConfirmation = true;
       }
     }
@@ -444,4 +449,4 @@ async function run(options) {
 if (require.main === module) run(parseArgs(process.argv.slice(2))).then((report) => console.log(JSON.stringify({ result: report.result, mode: report.mode, validated: report.validated_plan_count, executed: report.executed_plan_count }, null, 2))).catch((error) => { console.error(error.message); process.exitCode = 1; });
 
 module.exports = { parseArgs, validateInputs, validateScheduledPlans, expectedOwnerConfirmation, executeEntry,
-  seasonalCandidates, confirmSeasonalPrices };
+  seasonalCandidates, confirmSeasonalPrices, hasHardAbsolutePriceChange };
