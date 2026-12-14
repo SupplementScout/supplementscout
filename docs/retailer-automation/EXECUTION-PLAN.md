@@ -213,6 +213,18 @@ This is project-wide headroom. The approved execution queue was empty at
 the bounded read, so the released worker still needs a natural invocation
 with eligible work to verify processing and capacity reuse together.
 
+The [19:14 UTC natural 6 Pack run](https://github.com/SupplementScout/supplementscout/actions/runs/49370033084)
+completed source capture with 504 approved bindings, 291 freshness
+confirmations, one confirmed restock (offer 2174) and 212 held rows. Queue
+source binding rejected the restock's `.16Z` plan timestamp against the
+report's `.160Z`. The apply, postflight and idempotency jobs were skipped.
+Independent production readback found zero offer writes since run creation.
+Draft #677 compares the capture instants with the existing exact timestamp
+normalizer and still checks the source fingerprint. The retained files pass
+the source validator in read-only mode with the same 292/212 partition.
+The regression rejects one-nanosecond drift and a changed fingerprint.
+A fresh natural run with independent readback is required after release.
+
 ### Code release sequence
 
 The table records the qualified Draft heads at this checkpoint. For each
