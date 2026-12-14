@@ -1,0 +1,69 @@
+{
+  "kind": "automation-review-committed-receipt-recovery-v1",
+  "execution_request_id": "a73dbf51-85c7-483a-b707-86a0ba40c3cb",
+  "review_id": "15678",
+  "retailer_id": "9",
+  "original_run_id": "49220528624",
+  "original_commit_sha": "4592984e4d04d55476b62d431b249fdb97567a74",
+  "review_fingerprint": "e67f47262fcfe5acec026189880fa0739aaa8a2886b249aff96469f3c488b9ef",
+  "plan_fingerprint": "07942d5624cfd0c38182538e503945cf400287c6056232add77019ec6f5e7884",
+  "baseline_hash": "fa656c52587460d439dbf56862ffc23a6b3d113c9fdc700af1918e8bc78fc744",
+  "original_sha256": {
+    "baseline": "3c8df431c0c2221a372b511bf48f5cfa404a69e237dccc452cc535b2499f3f63",
+    "execution": "1ca713ecd39d34e1d9fcefac2495955c1679d91ecf624db8c7fdd3b2aee1d0b7",
+    "postflight": "92dbbdc076fc698b89abfc5fd900e622fc934a6924a20d4ab2a1c57b84717253"
+  },
+  "receipt": {
+    "run_id": "6567a84b-3acd-436e-8f1e-5a5bab3a8439",
+    "status": "APPLIED",
+    "child_plan_id": "a421655a-0caa-4c6d-9081-6020c5661b1e",
+    "business_writes": 20,
+    "expected_deltas": {
+      "row_count_deltas": {
+        "offers": 0,
+        "products": 0,
+        "price_history": 0,
+        "product_variants": 0,
+        "retailer_products": 0
+      },
+      "logical_field_deltas": {
+        "offer_url_updates": 0,
+        "mapping_url_updates": 0,
+        "offer_price_updates": 0,
+        "offer_stock_updates": 1,
+        "offer_total_updates": 0,
+        "offer_shipping_updates": 0,
+        "last_checked_at_updates": 20,
+        "mapping_updated_at_updates": 0
+      }
+    },
+    "price_history_delta": 0,
+    "recovery_manifest_id": "00914843-4349-4ad0-98cb-d50a1db149ee",
+    "execution_fingerprint": "4c56df70bab6ed4b06f559db7a3123dd99f213bef6dab185cfe81c35972efa15",
+    "row_approvals_created": 20,
+    "row_approvals_consumed": 20,
+    "actual_migration_fingerprint": "5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149"
+  },
+  "offer_fingerprints": {
+    "690": "ef88b572fcb1311ca6ab333843ef35f9ed0593e06fa207dd064d14b6c14e3843",
+    "691": "95b81032b52764d0e65e25b1334874a8dd6ed75422fb35f7c15a9c4907f60b0e",
+    "693": "20daa85f3b8fc4119402f8b25fcc614a219276a4b601138e5256a4c7e9a89872",
+    "694": "9ddba89bac83b160b2c83b58b7fd72154ac1061c83ccdd107d24efdd3f5b128d",
+    "696": "d90c5bc11a7b7c5d5fe163e8ee8333cdbf7ee49de641b0c41d9fa07814fc7124",
+    "697": "d08624d243a269a0e0f797b1b7f03f852811a7940deafb7ca4575360453f22ce",
+    "699": "b45e3fc1fd4d830504ab3346ff4b5e53d13e2ec6ab39d59a83104dd7f01458d0",
+    "700": "d6dbb650b5f9ed7b806d20540b0189d440267cfbcfe788cdb46a6dc0783cec42",
+    "701": "cfbc81bba54b4e861cd3db7a5ba7ae85318166c5137bdf8fdb562b56ffab8bbe",
+    "702": "bc8a4344a9fc2ba2e86715e68d81e628e00e7999f7bd8645180885dc43a44429",
+    "703": "6fc403506b8dc7fd45504c9d56e6bbb2ac39bed183218d77cdc788ef960aec84",
+    "704": "5d09c54ca1bdf896623ed2572cfb441afe1c50bf72526bed3b995664c2c24087",
+    "706": "6555dcbf0066073e12f19178157c4b8a0e2e184e448c4f83b958ee4d7613c427",
+    "707": "15c8927938d6756ce038e3c1103f03e3c85bdc8e18fe7cce0820f75a09e498a6",
+    "708": "81a1191b33831916b5f4276dcbc511c5299a0843fe61985747fe716fa4657702",
+    "709": "d58254dec3dffa66537c5d3bfdc81b4e37ca2fce6c1590e00cd80288a47e66e8",
+    "710": "17862ea9a165f93987f9b68607b46655e032af6950da15b4fdf3ae6bbab85c4e",
+    "711": "82062600c54064b2cacec360adb507fd4508dfe0de813a4fcd14f94b45d4b0be",
+    "714": "03010f237a759d46a9d0d3d8751926a10363d31515368892e4534f92cb776c73",
+    "1889": "7241c0fc33bb0f817002dd501f69aa2d84c8f13cefe1bd60c611ce1a6da27101"
+  }
+}

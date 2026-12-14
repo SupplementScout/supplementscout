@@ -551,8 +551,8 @@ test("Gladiator scheduled and manual review evidence use the existing shared que
   assert.match(queueJob, /uses: \.\/\.github\/actions\/publish-automation-review-queue/);
   assert.doesNotMatch(queueJob, /--mode=apply|register_gladiator|APPROVER_DATABASE_URL|EXECUTOR_DATABASE_URL/);
   assert.doesNotMatch(queueJob, /approve_automation_review|PENDING\s*(?:->|→)\s*APPROVED/);
-  // Only disabled H&B credential bindings were added to the existing worker steps.
-  assert.equal(sha256Text(path.join(ROOT, ".github/workflows/automation-review-queue-worker.yml")), "9da517acc301fb7016520dbb68c5026a2729dfee1f47b8d9331394e32d4e9af5");
+  // The reviewed shared worker accepts an exact digest only for manual control recovery.
+  assert.equal(sha256Text(path.join(ROOT, ".github/workflows/automation-review-queue-worker.yml")), "61591d336e7041b2c18643fbec66cba21ac090a1d0bc9603240738400a78b988");
 });
 
 test("registration migration is a thin exact-scope boundary and rollback is lineage-guarded", () => {
