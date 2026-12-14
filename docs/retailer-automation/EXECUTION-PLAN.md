@@ -1,5 +1,19 @@
 # Retailer Automation Consolidation Execution Plan
 
+**14 December 2026 Review Queue committed receipts.** Natural Worker run
+[49220528624](https://github.com/SupplementScout/supplementscout/actions/runs/49220528624)
+passed the bounded Supabase resource check and committed one Fit House
+restock and 19 timestamp-only confirmations. The queue worker omitted the
+committed-child evidence from its postflight report. The existing postflight
+correctly rejected that report. An offline replay using the original before
+and after snapshots and the consumed approval reconciled exactly 20 offers,
+one stock change, zero commercial history changes and 20 daily observations.
+The worker now passes the existing guarded receipts to the unchanged
+postflight and requires fresh idempotency before marking a request executed.
+The original request remains failed in the control ledger and must never
+be replayed. Its existing closeout requires separate qualification because
+the original postflight artifact records a failure.
+
 **13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
 Both use the existing common price policy and guarded atomic executor. The
 first natural schedule can qualify matching prices within the original

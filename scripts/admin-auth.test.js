@@ -1944,8 +1944,11 @@ test("shared retailer Review Queue selection isolates one stock decision with ex
   assert.throws(() => selectReviewQueueExecutionRows({ rows: [{ ...selected, changed_fields: { stock: true, price: true, url: false, blocked: false } }, ...confirmations] }, selection), /REVIEW_EXECUTION_NOT_ISOLATED_STOCK_CHANGE/);
 });
 
-test("shared retailer Review Queue worker behavior binds and proves Fit House, 10 Reps, Whey Okay and Gladiator stock decisions", async () => {
+test("shared retailer Review Queue worker behavior binds and proves Fit House, 10 Reps, Whey Okay and Gladiator stock decisions", async (t) => {
   const { run } = require("./automation-review-shared-retailer-worker");
+  const { baselineHash, verifyPostflight } = require("./retailer-offer-refresh-postflight");
+  const outDir = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "shared-retailer-review-worker-"));
+  t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
   const retailerIds = { "fit-house": "9", "10-reps": "14", "whey-okay": "3", "gladiator-nutrition": "15" };
   const scenarios = [
     { retailer: "fit-house", url: "https://fithouse.uk/p", rolePrefix: "FIT_HOUSE_SYNC", executionRequestId: "11111111-1111-4111-8111-111111111111" },
@@ -1960,7 +1963,19 @@ test("shared retailer Review Queue worker behavior binds and proves Fit House, 1
     const confirmations = Array.from({ length: 19 }, (_, index) => ({ offer_id: String(index + 1), action: "VERIFY_NO_CHANGE", changed_fields: { stock: false, price: false, url: false }, atomic_plan: { expected_state: { offer: { price: "10.00", in_stock: true } }, offer: { action: "verify_no_change", values: { price: "10.00", in_stock: true } } } }));
     const changed = { offer_id: "900", retailer_product_id: "800", external_product_id: "500", external_variant_id: "400", action: "UPDATE_STOCK", changed_fields: { stock: true, price: false, url: false, blocked: false }, atomic_plan: { expected_state: { offer: { price: "10.00", in_stock: true } }, offer: { action: "update", values: { price: "10.00", in_stock: false } } } };
     const deltas = { row_count_deltas: { products: 0, product_variants: 0, retailer_products: 0, offers: 0, price_history: 0 }, logical_field_deltas: { offer_price_updates: 0, offer_shipping_updates: 0, offer_total_updates: 0, offer_stock_updates: 1, offer_url_updates: 0, mapping_url_updates: 0, mapping_updated_at_updates: 0, last_checked_at_updates: 20 } };
-    const runPlan = { artifacts: [{ rows: [changed, ...confirmations], expected_deltas: deltas }] };
+    const capturedAt = "2030-01-01T00:02:00.000Z";
+    const plannedRows = [changed, ...confirmations];
+    for (const row of plannedRows) {
+      Object.assign(row.atomic_plan.offer.values, {
+        shipping_cost: beforeState.shipping_cost, total_price: beforeState.total_price, url: scenario.url, last_checked_at: capturedAt,
+      });
+      row.atomic_plan.retailer_product = { values: { external_url: scenario.url } };
+    }
+    const runPlan = { artifacts: [{ retailer_id: review.retailer_id, rows: plannedRows, expected_deltas: deltas }] };
+    const child = { child_plan_id: "00000000-0000-4000-8000-000000000001", artifact: runPlan.artifacts[0] };
+    const receipt = { status: "APPLIED", child_plan_id: child.child_plan_id, run_id: "apply-1", recovery_manifest_id: "recovery-1",
+      execution_fingerprint: "a".repeat(64), actual_migration_fingerprint: "b".repeat(64), business_writes: 20,
+      row_approvals_created: 20, row_approvals_consumed: 20, expected_deltas: deltas, price_history_delta: 0 };
     let reads = 0;
     let observedIdempotencyTransition = null;
     const engine = {
@@ -1968,17 +1983,40 @@ test("shared retailer Review Queue worker behavior binds and proves Fit House, 1
       buildReviewQueueRun: async (_target, _state, selection) => selection ? runPlan : null,
       buildIdempotencyRun: async (_target, _state, transition) => { observedIdempotencyTransition = transition; return { classification: { rows: [{ offer_id: "900", action: "VERIFY_NO_CHANGE" }] } }; },
       validate: async () => [{ result: { valid: true } }],
-      registrationRequest: () => ({ children: [{ artifact: runPlan.artifacts[0] }] }),
+      registrationRequest: () => ({ children: [child] }),
       register: async () => ({ result: { status: "REGISTERED" } }),
-      approveAndExecute: async () => [{ result: { status: "APPLIED" } }],
+      approveAndExecute: async () => [{ result: receipt }],
     };
     if (scenario.retailer !== "whey-okay") engine.prepareSequentialParentApproval = async () => ({ status: "APPROVED" });
     const checkpoints = [];
     const client = { rpc: async (_name, args) => { checkpoints.push(args); return { data: { status: args.p_new_status }, error: null }; } };
-    const baseline = { evidence_hash: "c".repeat(64), snapshot: { rows: [{ offer_id: "900", mapping_id: "800", offer_product_id: "700", offer_variant_id: "600", external_product_id: "500", external_variant_id: "400", price: "10.0", shipping_cost: "3.99", total_price: "13.990", in_stock: true, url: scenario.url, external_url: scenario.url }] } };
+    const rows = plannedRows.map((row) => ({
+      offer_id: row.offer_id, retailer_id: review.retailer_id, mapping_id: row === changed ? "800" : row.offer_id,
+      offer_product_id: "700", offer_variant_id: "600", mapping_product_id: "700", mapping_variant_id: "600",
+      external_product_id: "500", external_variant_id: "400", external_sku: null, external_gtin: null, external_options: null,
+      price: "10.0", shipping_cost: "3.99", total_price: "13.990", in_stock: true, url: scenario.url, external_url: scenario.url,
+      last_checked_at: "2029-12-31T00:00:00.000Z",
+    }));
+    const baseline = { result: "PASS", kind: "retailer-offer-refresh-db-baseline",
+      profile: scenario.retailer, snapshot: { rows, row_count: rows.length, price_history_count: 0 } };
+    baseline.evidence_hash = baselineHash(baseline);
+    const after = { ...baseline.snapshot, rows: rows.map((row) => ({ ...row, in_stock: row.offer_id !== "900", last_checked_at: capturedAt })) };
     const env = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule", GITHUB_REF: "refs/heads/main", GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_SERVER_URL: "https://github.com", GITHUB_RUN_ID: "123", GITHUB_SHA: "d".repeat(40), NEXT_PUBLIC_SUPABASE_URL: "https://example.test", SUPABASE_SERVICE_ROLE_KEY: "control", WHEY_OKAY_REFRESH_VALIDATOR_DATABASE_URL: "validator", [`${scenario.rolePrefix}_VALIDATOR_DATABASE_URL`]: "validator", [`${scenario.rolePrefix}_APPROVER_DATABASE_URL`]: "approver", [`${scenario.rolePrefix}_EXECUTOR_DATABASE_URL`]: "executor" };
     const request = { id: scenario.executionRequestId, review_id: 77, retailer_id: review.retailer_id, retailer_slug: scenario.retailer, operation_type: "UPDATE_STOCK", review_fingerprint: review.source_row_fingerprint, plan_fingerprint: review.plan_fingerprint, idempotency_key: "e".repeat(64), requested_by: "authenticated-admin", requested_at: "2030-01-01T00:01:00.000Z", status: "DISPATCHED" };
-    const report = await run({ reviewItemId: "77", executionRequestId: scenario.executionRequestId, retailer: scenario.retailer, reviewFingerprint: review.source_row_fingerprint, reviewPlanFingerprint: review.plan_fingerprint, executionIdempotencyKey: "e".repeat(64), mode: "review-queue" }, { env, client, engine, loadControlState: async () => ({ review, request }), runPostflight: async (options) => options.mode === "baseline" ? baseline : { postflight_hash: "f".repeat(64), freshness_change_count: 20, price_change_count: 0, stock_change_count: 1, shipping_change_count: 0, total_change_count: 0, offer_url_change_count: 0, mapping_url_change_count: 0, price_history_delta: 0 } });
+    const report = await run({ reviewItemId: "77", executionRequestId: scenario.executionRequestId, retailer: scenario.retailer, reviewFingerprint: review.source_row_fingerprint, reviewPlanFingerprint: review.plan_fingerprint, executionIdempotencyKey: "e".repeat(64), mode: "review-queue" }, { env, client, engine, outDir, loadControlState: async () => ({ review, request }),
+      runPostflight: async (options) => {
+        if (options.mode === "baseline") return baseline;
+        const execution = JSON.parse(fs.readFileSync(options.execution, "utf8"));
+        if (scenario.retailer !== "whey-okay") {
+          assert.deepEqual(execution.executions, [receipt]);
+          assert.throws(() => verifyPostflight(baseline, after, { ...execution, transaction_scoped_verification: undefined }),
+            /Missing transaction-scoped refresh evidence/);
+          assert.throws(() => verifyPostflight(baseline, after, { ...execution, executions: [{ ...receipt, business_writes: 19 }] }),
+            /Invalid committed child receipt deltas/);
+        }
+        return verifyPostflight(baseline, after, execution);
+      },
+    });
     assert.equal(report.result, "PASS");
     assert.equal(report.database_writes, 20);
     assert.deepEqual(report.executed_offer_ids, ["900"]);
