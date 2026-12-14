@@ -5,6 +5,60 @@ const test = require("node:test");
 const { ROOT, compile, classifierFixture, priceWaveFixture } = require("./test-fixtures/confirmed-price-policy");
 const config = require("../config/retailer-confirmed-price-policy.json");
 
+test("the mixed price child approval cannot outlive its confirmed capture or sealed validation", async t => {
+  const { assertConfirmedPriceRegistrationWindow, confirmedPriceApprovalExpiry } = require("./lib/retailer-offer-sync/sequential-execution-progress");
+  const now = Date.now();
+  const iso = value => new Date(value).toISOString();
+  const artifact = { rows: [{ offer_id: "1" }], artifact_fingerprint: "a".repeat(64),
+    source_snapshot_fingerprint: "b".repeat(64), source_captured_at: iso(now - 14 * 60_000) };
+  const proof = { kind: "retailer-two-capture-price-confirmation-v3", confirmed_offer_ids: ["1"],
+    policy_fingerprint: "c".repeat(64), first_source_fingerprint: artifact.source_snapshot_fingerprint,
+    second_source_fingerprint: "d".repeat(64), second_captured_at: iso(now - 13 * 60_000) };
+  const run = { target: "production", spec: { environment: "PRODUCTION", ref: "fixture", identity: "fixture" },
+    binding: { versions: [], fingerprint: "e".repeat(64) }, automaticPriceConfirmation: proof };
+  const validation = { request: { artifact_fingerprint: artifact.artifact_fingerprint, validation_expires_at: iso(now + 9 * 60_000),
+    retailer_price_confirmation: proof }, result: { valid: true } };
+  const registration = { expires_at: iso(now + 10 * 60_000), parent_plan_fingerprint: "f".repeat(64), workflow: { run_id: "1" },
+    children: [{ child_plan_id: "fixture-child", artifact }] };
+  const cutoff = iso(now + 60_000);
+  assert.equal(confirmedPriceApprovalExpiry(run, artifact, validation, registration.expires_at, now), cutoff);
+  const earlier = { ...validation, request: { ...validation.request, validation_expires_at: iso(now + 25_000) } };
+  assert.equal(confirmedPriceApprovalExpiry(run, artifact, earlier, registration.expires_at, now), earlier.request.validation_expires_at);
+  assert.equal(confirmedPriceApprovalExpiry(run, { ...artifact, rows: [{ offer_id: "2" }] }, null, registration.expires_at, now), registration.expires_at);
+  assert.throws(() => confirmedPriceApprovalExpiry(run, artifact, validation, registration.expires_at, now + 60_000), /evidence expired/);
+  assert.throws(() => assertConfirmedPriceRegistrationWindow(run, registration, []), /lost its sealed validation/);
+  const wrongPlan = { ...validation, request: { ...validation.request, artifact_fingerprint: "9".repeat(64) } };
+  assert.throws(() => assertConfirmedPriceRegistrationWindow(run, registration, [wrongPlan]), /lost its sealed validation/);
+  const expiredArtifact = { ...artifact, source_captured_at: iso(now - 16 * 60_000) };
+  const expired = { ...registration, children: [{ ...registration.children[0], artifact: expiredArtifact }] };
+  assert.throws(() => assertConfirmedPriceRegistrationWindow(run, expired, [validation]), /evidence expired/);
+
+  for (const adapter of ["fit-house", "jons", "whey-okay"]) {
+    await t.test(adapter, async () => {
+      const engine = compile(`scripts/${adapter}-offer-refresh.js`, {
+        pg: { Client: class { constructor() { throw new Error("Database access is forbidden"); } } },
+      }, null, `
+        module.exports.fixtureApprovalRequests = [];
+        module.exports.fixtureApproveAndExecute = approveAndExecute;
+        roleCall = async (_target, kind, _readOnly, callback) => {
+          if (kind === "approver") {
+            return { result: await callback({ async query(_sql, [request]) {
+              module.exports.fixtureApprovalRequests.push(request);
+              return { rows: [{ result: { status: "APPROVED", approval_id: "fixture-approval" } }] };
+            } }) };
+          }
+          const result = { status: "APPLIED", row_approvals_created: 1 };
+          return { result: { ...result, rows: [{ result }] } };
+        };
+      `);
+      assert.equal((await engine.fixtureApproveAndExecute(run, registration, [validation])).length, 1);
+      assert.equal(engine.fixtureApprovalRequests[0].expires_at, cutoff);
+      await assert.rejects(engine.fixtureApproveAndExecute(run, expired, [validation]));
+      assert.equal(engine.fixtureApprovalRequests.length, 1);
+    });
+  }
+});
+
 test("approved activation grants only the prepared adapters bounded price authority", () => {
   assert.equal(config.enabled, true);
   assert.deepEqual(config.enabled_retailer_ids, Object.entries(config.retailers).filter(([, row]) => row.adapter === "mixed-batch").map(([id]) => id));
@@ -23,12 +77,13 @@ test("approved activation grants only the prepared adapters bounded price author
 
 test("PPLabs ordinary price proof activates with its SQL ledger entry and preserves the native price ceiling", () => {
   const profile = { id: 17, slug: "precision-performance-labs" };
-  assert.equal(classifierFixture().classifier.confirmedPricePolicyFor(profile), null);
-  const classifier = compile("scripts/lib/retailer-offer-sync/classifier.js", {
+  const preMigration = compile("scripts/lib/retailer-offer-sync/classifier.js", {
     "../environment-migrations": {
-      migrationBinding: () => ({ versions: [config.retailers_pending_activation["17"].migration] }),
+      migrationBinding: () => ({ versions: [] }),
     },
   });
+  assert.equal(preMigration.confirmedPricePolicyFor(profile), null);
+  const { classifier } = classifierFixture();
   const policy = classifier.confirmedPricePolicyFor(profile);
   assert.deepEqual(policy.registration_price_limits, {
     maximum_relative_change_basis_points: 2500, maximum_absolute_change_pence: 2000,
@@ -132,6 +187,22 @@ test("delivery is part of both confirmation fingerprints even when the legacy pr
   const before = fixture.engine.mappedOfferSourceFingerprint(fixture.state.records, fixture.variants);
   const changed = structuredClone(fixture.variants); changed[0].shipping_cost = "9.99";
   assert.notEqual(fixture.engine.mappedOfferSourceFingerprint(fixture.state.records, changed), before);
+});
+
+test("proportional stock confirmation binds explicit native availability and exact missing membership", () => {
+  const engine = compile("scripts/fit-house-offer-refresh.js", {},
+    { ...process.env, RETAILER_REFRESH_PROFILE: "precision-performance-labs" },
+    "\nmodule.exports.projectSourceVariants=projectSourceVariants;\n");
+  const records = [{ offer: { id: "3" }, mapping: { external_product_id: "1", external_variant_id: "2" } }];
+  const native = { products: [{ id: "1", variants: [{ id: "2", price: "30.00", available: false }] }] };
+  const observed = engine.projectSourceVariants(native);
+  assert.equal(observed[0].in_stock, false);
+  const expected = engine.mappedOfferSourceFingerprint(records, observed);
+  delete native.products[0].variants[0].available;
+  const unknown = engine.projectSourceVariants(native);
+  assert.equal(unknown[0].in_stock, null);
+  assert.notEqual(engine.mappedOfferSourceFingerprint(records, unknown), expected);
+  assert.notEqual(engine.mappedOfferSourceFingerprint(records, []), expected);
 });
 
 test("validation counts the exact 25 percent boundary in pence, as PostgreSQL does", async () => {
@@ -333,6 +404,23 @@ test("H&B qualification intersects the existing registration policy using exact 
     assert.equal(Boolean(policy.registration_price_limits), id === "16", entry.slug);
     if (id !== "16") assert.equal(classifier.ordinaryPriceOnlyOfferIds({ rows: [row("40.00", "50.00")] }, policy).length, 1, entry.slug);
   }
+});
+
+test("Whey Okay excludes held stock changes from the postflight scope and expected deltas", async t => {
+  const directory = fs.mkdtempSync(path.join(ROOT, "tmp", "whey-aggregate-postflight-"));
+  t.after(() => {
+    assert(path.resolve(directory).startsWith(path.join(ROOT, "tmp") + path.sep));
+    fs.rmSync(directory, { recursive: true, force: true });
+  });
+  const fixture = priceWaveFixture({ profile: "whey-okay", ordinary: 0, stockOnly: 4 });
+  const env = { GITHUB_SHA: "7".repeat(40), WHEY_OKAY_REFRESH_PHASE: "preflight" };
+  await fixture.engine.fixtureDryRun(fixture.state, directory, env);
+  const report = JSON.parse(fs.readFileSync(path.join(directory, "production-preflight-dry-run.json"), "utf8"));
+  assert.equal(report.review_rows.filter(row => row.reason === "MASS_OOS").length, 4);
+  assert.equal(report.expected_deltas.logical_field_deltas.offer_stock_updates, 0);
+  assert.equal(report.expected_deltas.logical_field_deltas.last_checked_at_updates, fixture.state.records.length - 4);
+  assert.equal(report.execution_offer_ids.length, report.executable_plan_count);
+  assert(report.review_rows.every(row => !report.execution_offer_ids.includes(row.offer_id)));
 });
 
 for (const profileKey of ["simply-supplements", "jons-supplements", "whey-okay"]) {

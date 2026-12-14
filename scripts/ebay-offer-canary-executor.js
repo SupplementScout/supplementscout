@@ -1,8 +1,7 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { Client } = require("pg");
-const { postgresClientConfig } = require("./lib/secure-postgres");
+const { openPostgresClient, runRoleTransaction } = require("./lib/retailer-offer-sync/production-role-session");
 const { loadDryRunArtifact } = require("./import-products");
 const { assertConfig, getApplicationToken } = require("./lib/ebay-browse-pilot");
 
@@ -170,32 +169,53 @@ function credential(kind) {
   return parsed.href;
 }
 
-async function roleCall(kind, callback) {
-  const client = new Client(postgresClientConfig({
+function openRoleClient(kind) {
+  return openPostgresClient({
     connectionString: credential(kind),
     applicationName: `ebay-offer-canary-${kind}`,
-  }));
-  await client.connect();
+  });
+}
+
+async function callInRole(client, kind, callback) {
+  const { result } = await runRoleTransaction(client, {
+    role: `retailer_catalogue_production_${kind}`,
+    kind,
+    localSettings: {
+      "app.retailer_catalogue_production_marker": "1",
+      "app.retailer_catalogue_allow": "1",
+    },
+  }, callback);
+  return result;
+}
+
+async function roleCall(kind, callback) {
+  const client = await openRoleClient(kind);
   try {
-    await client.query("begin");
-    await client.query("select set_config('app.retailer_catalogue_production_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)");
-    await client.query(`set role retailer_catalogue_production_${kind}`);
-    const identity = (await client.query("select current_user")).rows[0].current_user;
-    if (identity !== `retailer_catalogue_production_${kind}`) fail(`${kind} role mismatch`);
-    const result = await callback(client);
-    await client.query("commit");
-    return result;
-  } catch (error) {
-    try { await client.query("rollback"); } catch {}
-    throw error;
+    return await callInRole(client, kind, callback);
   } finally {
     await client.end();
   }
 }
 
-async function executePlan(item, approvalKind = KIND) {
+async function withEbayPlanExecutor(callback, connect = openRoleClient) {
+  const approver = await connect("approver");
+  try {
+    const executor = await connect("executor");
+    const clients = { approver, executor };
+    try {
+      return await callback((item, approvalKind) => executePlan(item, approvalKind,
+        (kind, action) => callInRole(clients[kind], kind, action)));
+    } finally {
+      await executor.end();
+    }
+  } finally {
+    await approver.end();
+  }
+}
+
+async function executePlan(item, approvalKind = KIND, callRole = roleCall) {
   const { loaded, entry } = item;
-  const approval = await roleCall("approver", async (client) => (await client.query(
+  const approval = await callRole("approver", async (client) => (await client.query(
     "select public.approve_product_import_plan($1::jsonb,$2,$3,$4,least(now()+interval '15 minutes',coalesce($5::timestamptz,'infinity'))) result",
     [entry.resolved_plan, loaded.artifactSha256, loaded.artifact.run_id, approvalKind, item.approval_expires_at ?? null]
   )).rows[0].result);
@@ -203,7 +223,7 @@ async function executePlan(item, approvalKind = KIND) {
     approval?.status !== "approved" || approval.artifact_sha256 !== loaded.artifactSha256 ||
     approval.plan_fingerprint !== entry.plan_fingerprint || approval.source_row_fingerprint !== entry.source_row_fingerprint
   ) fail("Approval metadata mismatch");
-  const applied = await roleCall("executor", async (client) => (await client.query(
+  const applied = await callRole("executor", async (client) => (await client.query(
     "select public.apply_approved_product_import_plan($1::uuid,$2,$3,$4,$5::bigint,$6,$7) result",
     [approval.approval_id, loaded.artifactSha256, entry.plan_fingerprint, entry.source_row_fingerprint, entry.retailer_id, entry.plan_kind, loaded.artifact.run_id]
   )).rows[0].result);
@@ -251,4 +271,4 @@ if (require.main === module) {
     .catch((error) => { console.error(error.message); process.exit(1); });
 }
 
-module.exports = { CONFIRMATION, EXPECTED_SCOPE, LIVE_EXPECTATIONS, executePlan, parseArgs, validateLiveSources, validateRollout };
+module.exports = { CONFIRMATION, EXPECTED_SCOPE, LIVE_EXPECTATIONS, executePlan, parseArgs, validateLiveSources, validateRollout, withEbayPlanExecutor };

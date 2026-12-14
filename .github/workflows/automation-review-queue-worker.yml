@@ -11,6 +11,10 @@ on:
         description: "Exact failed request UUID; control-only recovery after verified postflight and fresh idempotency"
         required: false
         type: string
+      recovery_evidence_sha256:
+        description: "Owner-approved evidence SHA-256 for recovery when the original report omitted the committed receipt"
+        required: false
+        type: string
       zero_business_closeout_execution_request_id:
         description: "Exact failed request UUID; append verified zero-business-write closeout evidence only"
         required: false
@@ -37,7 +41,7 @@ concurrency:
 
 jobs:
   execute-next-approved-review:
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.run_attempt == '1' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')) || (github.event_name == 'workflow_dispatch' && ((github.event.inputs.execution_request_id != '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id != '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id != '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id != '')))) }}
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || github.event.inputs.recovery_evidence_sha256 == '' || github.event.inputs.recovery_execution_request_id != '') && (github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.run_attempt == '1' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')) || (github.event_name == 'workflow_dispatch' && ((github.event.inputs.execution_request_id != '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id != '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id != '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id != '')))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: production-readonly
@@ -142,6 +146,7 @@ jobs:
           HOLLAND_BARRETT_PARTNERIZE_FEED_URL: ${{ secrets.HOLLAND_BARRETT_PARTNERIZE_FEED_URL }}
           HOLLAND_BARRETT_REFRESH_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
           AUTOMATION_REVIEW_RECOVERY_REQUEST_ID: ${{ github.event.inputs.recovery_execution_request_id }}
+          AUTOMATION_REVIEW_RECOVERY_EVIDENCE_SHA256: ${{ github.event.inputs.recovery_evidence_sha256 }}
         run: node scripts/automation-review-postflight-recovery.js --mode=recover --execution-request-id=${{ github.event.inputs.recovery_execution_request_id }} --artifact-directory=tmp/automation-review-recovery-input
       - name: Audit owner decisions after control closeout
         if: ${{ github.event_name == 'workflow_dispatch' && (github.event.inputs.recovery_execution_request_id != '' || github.event.inputs.zero_business_closeout_execution_request_id != '' || github.event.inputs.cancelled_dispatch_closeout_execution_request_id != '') }}

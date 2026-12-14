@@ -308,14 +308,17 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // 8 December: intersect declared registration limits before confirmation;
     // other profiles retain their existing common-price authority.
     // Separate confirmed prices and preserve source ingredient deferrals as review-only evidence.
-    "scripts/lib/retailer-offer-sync/classifier.js": "f1d5328f4c0dde504bafadeeb1622590ffde546562536c0c6515222ea82a71d5",
-    "scripts/lib/shopify-snapshot-reader.js": "7db917859d8eb7cc8eedbf9a17518504ded715606ab748fec0a41374b3d734ec",
+    // The proportional stock profile bounds missing variants and keeps native availability explicit.
+    // A single native quote can screen candidates before the independent two-capture proof.
+    "scripts/lib/retailer-offer-sync/classifier.js": "240a9225f74472750dd1dcc513fc36e577bec9cece80cb2c075df6bae751549f",
+    "scripts/lib/shopify-snapshot-reader.js": "c4cebd2a60fb57850a7514c1cde2891245e0d6a5792e621c84bc6f30ac21e44c",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
     // Phase 14B preserves numeric source options in explicit identity-only v5.
     // Default v2 and reviewed V2 NEW rejection retain their regression coverage.
     // Exact reviewed Shopify creation image evidence is checked only on its opted-in dry run.
-    "scripts/import-products.js": "649839d3afacf2dfbaa49115690f0d451b0edfb772e5017846c2bbf7cfeb3795",
+    // eBay can reuse retailer metadata within a read-only planning session.
+    "scripts/import-products.js": "9de551390f1c58bb2d9ed79115be539a8cef7ddcdb8d7799f281f3710f3a6f33",
     "supabase/migrations/20260718170000_add_read_only_mixed_batch_validator.sql": "09ece7d68328ee7e383375f6d13f55933e7c18be88137fa0108046d69f121510",
   };
   for (const [relative, expected] of Object.entries(immutable)) assert.equal(sha256Text(path.join(ROOT, relative)), expected, relative);
@@ -510,8 +513,13 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // The shared runner binds exact raw formulation only for manifests carrying reviewed evidence.
   // Exact manual confirmations share the sequential capacity and executor.
   // Include source catalogue decisions in the independent mapped capture comparison.
+  // Seasonal history is evidence-only in mixed refresh. Exact reviewed stock keeps its existing path.
+  // The opted-in stock profile preserves explicit availability across both captures.
+  // Seasonal-only evidence reuses the mapped-source comparison and retains the existing review boundary.
+  // Fit House reconciles consecutive verified stock decisions using the existing approval evidence.
   // Emit availability calibration alongside the existing classifier diagnostics.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "1e69450131459fce7b02707e4de087b5afb920ebca85d50cc0959bdb3c20299d");
+  // Keep confirmed price child approvals within the original capture window.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "a6513afb45ec73669af25a691624ee43893eb36697c9b8582b3c142d4954216d");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
@@ -551,8 +559,8 @@ test("Gladiator scheduled and manual review evidence use the existing shared que
   assert.match(queueJob, /uses: \.\/\.github\/actions\/publish-automation-review-queue/);
   assert.doesNotMatch(queueJob, /--mode=apply|register_gladiator|APPROVER_DATABASE_URL|EXECUTOR_DATABASE_URL/);
   assert.doesNotMatch(queueJob, /approve_automation_review|PENDING\s*(?:->|→)\s*APPROVED/);
-  // Only disabled H&B credential bindings were added to the existing worker steps.
-  assert.equal(sha256Text(path.join(ROOT, ".github/workflows/automation-review-queue-worker.yml")), "9da517acc301fb7016520dbb68c5026a2729dfee1f47b8d9331394e32d4e9af5");
+  // The reviewed shared worker accepts an exact digest only for manual control recovery.
+  assert.equal(sha256Text(path.join(ROOT, ".github/workflows/automation-review-queue-worker.yml")), "61591d336e7041b2c18643fbec66cba21ac090a1d0bc9603240738400a78b988");
 });
 
 test("registration migration is a thin exact-scope boundary and rollback is lineage-guarded", () => {

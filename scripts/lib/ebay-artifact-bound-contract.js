@@ -25,31 +25,40 @@ function withoutTechnicalTimestamps(value) {
     .map(([key, item]) => [key, withoutTechnicalTimestamps(item)]));
 }
 
-function validateAppliedPriceDeltas(apply, postflight, { event, attempt }) {
+function validateAppliedCommercialDeltas(apply, postflight, { event, attempt }) {
   const priceRows = apply.confirmed_price_plans || [];
+  const restockRows = apply.confirmed_restock_plans || [];
   const prices = new Map(priceRows.map(row => [String(row.offer_id), row]));
+  const restocks = new Map(restockRows.map(row => [String(row.offer_id), row]));
+  const commercial = new Map([...prices, ...restocks]);
   const offerIds = new Set((apply.execution_offer_ids || []).map(String));
   const planHashes = new Map((apply.plan_row_fingerprints || []).map(row => [String(row.offer_id), row.semantic_fingerprint]));
-  const count = prices.size;
-  invariant(count === priceRows.length && count === (apply.classification?.UPDATE_PRICE || 0)
-    && apply.classification?.VERIFY_NO_CHANGE === apply.executable_plan_count - count
-    && Object.keys(apply.classification).length === (count ? 2 : 1)
-    && (!count || (event === "schedule" && String(attempt) === "1"))
+  const priceCount = prices.size, restockCount = restocks.size;
+  invariant(priceCount === priceRows.length && priceCount === (apply.classification?.UPDATE_PRICE || 0)
+    && restockCount === restockRows.length && restockCount === (apply.classification?.UPDATE_STOCK || 0)
+    && commercial.size === priceCount + restockCount
+    && apply.classification?.VERIFY_NO_CHANGE === apply.executable_plan_count - commercial.size
+    && Object.keys(apply.classification).length === 1 + Number(priceCount > 0) + Number(restockCount > 0)
+    && (!commercial.size || (event === "schedule" && String(attempt) === "1"))
     && [...prices].every(([id, plan]) => offerIds.has(id) && plan.operation_type === "UPDATE_PRICE"
-      && plan.price_history.action === "create" && canonicalHash(plan) === planHashes.get(id)),
+      && plan.price_history.action === "create" && canonicalHash(plan) === planHashes.get(id))
+    && [...restocks].every(([id, plan]) => offerIds.has(id) && plan.operation_type === "UPDATE_STOCK"
+      && plan.price_history.action === "noop" && plan.before_state.offer.in_stock === false && plan.offer.values.in_stock === true
+      && ["price","shipping_cost","total_price"].every(field => Number(plan.before_state.offer[field]) === Number(plan.offer.values[field]))
+      && plan.before_state.offer.url === plan.offer.values.url && canonicalHash(plan) === planHashes.get(id)),
   "eBay apply contains an unapproved action");
   const logical = apply.expected_deltas?.logical_field_deltas || {};
   const rows = apply.expected_deltas?.row_count_deltas || {};
-  invariant(logical.last_checked_at_updates === apply.executed_plan_count && logical.offer_price_updates === count
-    && logical.offer_total_updates === count && rows.price_history === count
-    && ["offer_stock_updates","offer_shipping_updates","offer_url_updates","mapping_url_updates"].every(field => logical[field] === 0)
+  invariant(logical.last_checked_at_updates === apply.executed_plan_count && logical.offer_price_updates === priceCount
+    && logical.offer_total_updates === priceCount && rows.price_history === priceCount && logical.offer_stock_updates === restockCount
+    && ["offer_shipping_updates","offer_url_updates","mapping_url_updates"].every(field => logical[field] === 0)
     && ["products","product_variants","retailer_products","offers"].every(field => rows[field] === 0), "eBay apply expected deltas drift");
-  invariant(postflight.freshness_change_count === apply.executed_plan_count && postflight.price_change_count === count
-    && postflight.total_change_count === count && postflight.price_history_delta === count
-    && ["stock_change_count","shipping_change_count","offer_url_change_count","mapping_url_change_count"].every(field => postflight[field] === 0),
+  invariant(postflight.freshness_change_count === apply.executed_plan_count && postflight.price_change_count === priceCount
+    && postflight.total_change_count === priceCount && postflight.price_history_delta === priceCount && postflight.stock_change_count === restockCount
+    && ["shipping_change_count","offer_url_change_count","mapping_url_change_count"].every(field => postflight[field] === 0),
   "eBay DB postflight delta drift");
   invariant(/^[0-9a-f]{64}$/.test(postflight.postflight_hash || ""), "eBay postflight hash missing");
-  return prices;
+  return commercial;
 }
 function serializable(value) { return JSON.parse(JSON.stringify(value)); }
 function money(value) {
@@ -87,7 +96,7 @@ function buildSemanticSourceRows(scopes, evaluations) {
 }
 
 function buildSemanticPlanRows(preparedRows, reviewRows, blockedRows) {
-  const executable = preparedRows.filter(row => row.action === "VERIFY_NO_CHANGE" || row.confirmed_price).map((row) => {
+  const executable = preparedRows.filter(row => row.action === "VERIFY_NO_CHANGE" || row.confirmed_price || row.confirmed_restock).map((row) => {
     const entry = row.approved.entry, plan = entry.resolved_plan;
     const after = withoutTechnicalTimestamps(plan.offer.values);
     delete after.last_checked_at;
@@ -345,4 +354,4 @@ function approvedFromEnv(env = process.env) {
   return approved;
 }
 
-module.exports = { CONTRACT_FILE, KIND, MAX_AGE_MS, REPORT_FILE, REPOSITORY, WORKFLOW, approvalConfirmation, approvedFromEnv, bindSemanticEvidence, buildSemanticPlanRows, buildSemanticSourceRows, canonicalHash, fileSha256, inventoryJsonFiles, inventoryMappingRows, loadAndVerifyContract, money, sha256, sortedStrings, stableAffiliateUrl, validateAppliedPriceDeltas, verifyDatabaseBaseline, verifyFreshReport, withoutTechnicalTimestamps, writeDryRunContract };
+module.exports = { CONTRACT_FILE, KIND, MAX_AGE_MS, REPORT_FILE, REPOSITORY, WORKFLOW, approvalConfirmation, approvedFromEnv, bindSemanticEvidence, buildSemanticPlanRows, buildSemanticSourceRows, canonicalHash, fileSha256, inventoryJsonFiles, inventoryMappingRows, loadAndVerifyContract, money, sha256, sortedStrings, stableAffiliateUrl, validateAppliedCommercialDeltas, verifyDatabaseBaseline, verifyFreshReport, withoutTechnicalTimestamps, writeDryRunContract };

@@ -7,7 +7,7 @@ const {
   MAPPING_KEYS, OFFER_KEYS, PRODUCT_KEYS, RETAILER_KEYS, VARIANT_KEYS,
   buildVerifiedNoChangePlan,
 } = require("./verified-no-change-offer-refresh");
-const { validateInputs } = require("./gym-high-full-catalogue-executor");
+const { hasHardAbsolutePriceChange, validateInputs } = require("./gym-high-full-catalogue-executor");
 
 const ROOT = path.resolve(__dirname, "..");
 const PROJECT_REF = "aftboxmrdgyhizicfsfu";
@@ -38,6 +38,29 @@ function exactState(value, keys) {
   return Object.fromEntries(keys.map((key) => [key, value[key] ?? null]));
 }
 
+function scheduledPriceReview(entry, capturedAt) {
+  const { resolved_plan: plan } = entry;
+  const { offer: before, retailer_product: mapping } = plan.expected_state;
+  const after = plan.offer.values;
+  if (plan.offer.action !== "update" || plan.retailer_product.action !== "noop" || plan.price_history.action !== "create" ||
+      String(plan.offer.id) !== String(before.id) || before.in_stock !== true || after.in_stock !== true ||
+      before.url !== after.url || before.shipping_cost == null || after.shipping_cost == null ||
+      Number(before.shipping_cost) !== Number(after.shipping_cost) || !hasHardAbsolutePriceChange(before.price, after.price)) return null;
+  return {
+    offer_id: String(before.id),
+    retailer_product_id: String(mapping.id),
+    external_product_id: String(mapping.external_product_id),
+    external_variant_id: String(mapping.external_variant_id),
+    external_variant_ids: [String(mapping.external_variant_id)],
+    reason: "HARD_PRICE_ANOMALY",
+    source_captured_at: capturedAt,
+    source_record_evidence: {
+      observed_offer: exactState(after, ["price", "in_stock", "url", "shipping_cost"]),
+      source_row_fingerprint: entry.source_row_fingerprint,
+    },
+  };
+}
+
 function buildRefreshArtifact(options, dependencies = {}) {
   const originalReport = dependencies.report || JSON.parse(fs.readFileSync(options.report, "utf8"));
   const originalLoaded = dependencies.loaded || loadDryRunArtifact(options.artifact);
@@ -46,6 +69,7 @@ function buildRefreshArtifact(options, dependencies = {}) {
   if (builderReport.source_identity_fingerprint == null || builderReport.source_captured_at == null) fail("Source evidence is incomplete");
 
   const approvedRows = [];
+  const reviewRows = [...(builderReport.review_rows || [])];
   let verifiedNoChangeCount = 0;
   let standardChangeCount = 0;
   for (const entry of validated.plans) {
@@ -82,7 +106,7 @@ function buildRefreshArtifact(options, dependencies = {}) {
         targetProjectRef: PROJECT_REF,
         sourceSnapshotSha256s: new Set([builderReport.source_identity_fingerprint]),
       });
-      approvedRows.push({ row: built.record, rowNumber: Number(entry.row_number), importPlan: built.plan });
+      approvedRows.push({ row: built.record, rowNumber: approvedRows.length + 2, importPlan: built.plan });
       verifiedNoChangeCount += 1;
     } else {
       const beforeShipping = plan.expected_state.offer.shipping_cost == null ? null : Number(plan.expected_state.offer.shipping_cost);
@@ -91,9 +115,24 @@ function buildRefreshArtifact(options, dependencies = {}) {
       if (plan.offer.action !== "update" || plan.product.action !== "existing" || plan.product_variant.action !== "existing" || plan.retailer_product.action === "create" || plan.price_history.action === "create" && !deliveredPriceChanged) {
         fail(`Changed row ${entry.row_number} is outside the existing-offer refresh contract`);
       }
-      approvedRows.push({ row: sourceRow, rowNumber: Number(entry.row_number), importPlan: plan });
+      const review = options.scheduled ? scheduledPriceReview(entry, builderReport.source_captured_at) : null;
+      if (review) {
+        reviewRows.push(review);
+        continue;
+      }
+      approvedRows.push({ row: sourceRow, rowNumber: approvedRows.length + 2, importPlan: plan });
       standardChangeCount += 1;
     }
+  }
+  const executionOfferIds = approvedRows.map(item => String(item.importPlan.expected_state.offer.id));
+  if (reviewRows.length !== (builderReport.review_row_count || 0)) {
+    const scope = builderReport.approved_scope_rows;
+    if (!Array.isArray(scope) || scope.length !== builderReport.approved_row_count || scope.some(row => !row.offer_id)) {
+      fail("Approved scheduled price partition identities are missing");
+    }
+    const partition = partitionExecutableRows({ rows: executionOfferIds.map(offer_id => ({ offer_id })), quarantined_rows: reviewRows },
+      { approvedOfferIds: scope.map(row => row.offer_id) });
+    if (partition.executable_rows.length !== executionOfferIds.length) fail("Scheduled price review overlaps the executable scope");
   }
   const rows = approvedRows.map((item) => item.row);
   const result = { planned: rows.length, skipped: 0, blockedRows: [], report: { approvedRows, blockedRows: [] } };
@@ -112,7 +151,7 @@ function buildRefreshArtifact(options, dependencies = {}) {
   const report = {
     schema_version: 1,
     kind: "gym-high-guarded-existing-offer-refresh",
-    result: (builderReport.review_row_count || 0) > 0 ? "PASS_WITH_REVIEW" : "PASS",
+    result: reviewRows.length > 0 ? "PASS_WITH_REVIEW" : "PASS",
     database_writes: 0,
     target_project_ref: PROJECT_REF,
     approval_fingerprint: builderReport.approval_fingerprint,
@@ -120,8 +159,8 @@ function buildRefreshArtifact(options, dependencies = {}) {
     source_captured_at: builderReport.source_captured_at,
     approved_row_count: 66,
     executable_row_count: approvedRows.length,
-    review_row_count: builderReport.review_row_count || 0,
-    review_rows: builderReport.review_rows || [],
+    review_row_count: reviewRows.length,
+    review_rows: reviewRows,
     existing_mapping_count: builderReport.existing_mapping_count,
     mapping_create_count: builderReport.mapping_create_count,
     existing_offer_count: builderReport.existing_offer_count,
@@ -132,7 +171,7 @@ function buildRefreshArtifact(options, dependencies = {}) {
     mode: "dry-run", target: "production", approved_mapping_count: builderReport.approved_row_count,
     executable_plan_count: approvedRows.length,
     executed_plan_count: 0, blocked_row_count: 0,
-    execution_offer_ids: approvedRows.map(item => String(item.importPlan.expected_state.offer.id)),
+    execution_offer_ids: executionOfferIds,
     artifact_sha256: written.artifactSha256,
     source_file_sha256: written.artifact.source_file_sha256,
   };
@@ -142,7 +181,10 @@ function buildRefreshArtifact(options, dependencies = {}) {
 }
 
 if (require.main === module) {
-  try { console.log(JSON.stringify(buildRefreshArtifact(parseArgs(process.argv.slice(2))), null, 2)); }
+  try {
+    const options = { ...parseArgs(process.argv.slice(2)), scheduled: process.env.GITHUB_EVENT_NAME === "schedule" };
+    console.log(JSON.stringify(buildRefreshArtifact(options), null, 2));
+  }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
 
@@ -188,4 +230,4 @@ function partitionImporterRows(report, loaded) {
       source_rows: artifact.source_rows.filter(row => plannedNumbers.has(String(row.row_number))) } } };
 }
 
-module.exports = { buildRefreshArtifact, partitionImporterRows, parseArgs, sameBusinessOffer };
+module.exports = { buildRefreshArtifact, partitionImporterRows, parseArgs, sameBusinessOffer, scheduledPriceReview };

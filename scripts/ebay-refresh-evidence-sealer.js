@@ -1,7 +1,7 @@
 const { MEMBERSHIP, bindMembership, assertArtifactMembership, assertMembershipRows } = require("./lib/ebay-membership");
 const fs = require("node:fs");
 const path = require("node:path");
-const { canonicalHash, sortedStrings, validateAppliedPriceDeltas } = require("./lib/ebay-artifact-bound-contract");
+const { canonicalHash, sortedStrings, validateAppliedCommercialDeltas } = require("./lib/ebay-artifact-bound-contract");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "tmp", "ebay-offer-refresh");
@@ -16,8 +16,9 @@ function seal({ apply, baseline, postflight, idempotency, env = process.env }) {
   }
   invariant(/^[0-9a-f]{40}$/.test(env.GITHUB_SHA || ""), "Correlated eBay evidence requires the workflow commit SHA");
   invariant(["PASS", "PASS_WITH_REVIEW"].includes(apply.result) && apply.approved_mapping_count === MEMBERSHIP.count && apply.executable_plan_count > 0 && apply.executed_plan_count === apply.executable_plan_count && apply.review_row_count + apply.executable_plan_count === MEMBERSHIP.count && apply.blocked_row_count === 0, "eBay apply contract drift");
-  const pricePlans = validateAppliedPriceDeltas(apply, postflight, { event: env.GITHUB_EVENT_NAME, attempt: env.GITHUB_RUN_ATTEMPT });
-  const priceCount = pricePlans.size;
+  const commercialPlans = validateAppliedCommercialDeltas(apply, postflight, { event: env.GITHUB_EVENT_NAME, attempt: env.GITHUB_RUN_ATTEMPT });
+  const priceCount = apply.classification.UPDATE_PRICE || 0;
+  const restockCount = apply.classification.UPDATE_STOCK || 0;
   invariant(apply.commit_sha === env.GITHUB_SHA && /^[0-9a-f]{64}$/.test(apply.manifest_sha256 || "") && ["full_capture_fingerprint","executable_source_fingerprint","review_scope_fingerprint","plan_fingerprint"].every((field) => /^[0-9a-f]{64}$/.test(apply[field] || "")), "eBay apply correlation binding missing");
   if (env.GITHUB_EVENT_NAME === "workflow_dispatch") invariant(/^[1-9][0-9]*$/.test(apply.approved_dry_run_id || "") && /^[1-9][0-9]*$/.test(apply.approved_artifact_id || "") && apply.approved_commit_sha === env.GITHUB_SHA && /^[0-9a-f]{64}$/.test(apply.approved_manifest_sha256 || "") && /^[0-9a-f]{64}$/.test(apply.approved_report_sha256 || ""), "eBay approved dry-run correlation binding missing");
   invariant(postflight.result === "PASS" && postflight.approved_mapping_count === MEMBERSHIP.count && postflight.executable_plan_count === apply.executable_plan_count && postflight.executed_plan_count === apply.executed_plan_count && postflight.review_row_count === apply.review_row_count && postflight.blocked_row_count === 0, "eBay DB postflight scope drift");
@@ -27,7 +28,8 @@ function seal({ apply, baseline, postflight, idempotency, env = process.env }) {
   const demotedIds = approvedIds.filter((offerId) => !idempotencyIds.has(offerId));
   invariant(approvedIds.every((offerId) => idempotencyIds.has(offerId) ? idempotency.classifications?.[offerId] === "VERIFY_NO_CHANGE" : idempotencyReviewIds.has(offerId)), "eBay idempotency approved executable scope contains drift without review isolation");
   const retainedIds = approvedIds.filter((offerId) => idempotencyIds.has(offerId));
-  invariant([...pricePlans.keys()].every(id => approvedIds.includes(id) && idempotencyIds.has(id)), "eBay confirmed price is missing fresh idempotency evidence");
+  invariant([...commercialPlans.keys()].every(id => approvedIds.includes(id) && idempotencyIds.has(id)), "eBay confirmed commercial change is missing fresh idempotency evidence");
+  const availability = new Map((idempotency.source || []).map(row => [String(row.offer_id), row.shipping_availability_status]));
   const sourceMap = new Map(idempotency.semantic_source_rows.map((row) => [String(row.offer_id), row]));
   const expectedSourceFingerprints = new Map((apply.source_row_fingerprints || []).map((row) => [String(row.offer_id), row.semantic_fingerprint]));
   invariant(expectedSourceFingerprints.size === MEMBERSHIP.count && retainedIds.every((id) => sourceMap.has(id) && canonicalHash(sourceMap.get(id)) === expectedSourceFingerprints.get(id)), "eBay idempotency retained executable source drift");
@@ -39,16 +41,17 @@ function seal({ apply, baseline, postflight, idempotency, env = process.env }) {
   const restoredPlans = retainedIds.map((id) => {
     const freshPlan = planMap.get(id), before = baselineMap.get(id);
     invariant(freshPlan?.before_state?.offer && before?.last_checked_at, `eBay idempotency plan or baseline missing for offer ${id}`);
-    const pricePlan = pricePlans.get(id);
-    if (pricePlan) {
-      const observed = freshPlan.before_state.offer, planned = pricePlan.offer.values;
-      invariant(pricePlan.operation_type === "UPDATE_PRICE" && pricePlan.price_history.action === "create"
-        && canonicalHash(pricePlan) === expectedPlanFingerprints.get(id)
+    const commercialPlan = commercialPlans.get(id);
+    if (commercialPlan) {
+      const observed = freshPlan.before_state.offer, planned = commercialPlan.offer.values;
+      const restock = commercialPlan.operation_type === "UPDATE_STOCK";
+      invariant((!restock || availability.get(id) === "IN_STOCK")
+        && canonicalHash(commercialPlan) === expectedPlanFingerprints.get(id)
         && ["price", "shipping_cost", "total_price"].every(field => Number(observed[field]) === Number(planned[field])
-          && Number(before[field]) === Number(pricePlan.before_state.offer[field]))
-        && ["in_stock", "url"].every(field => observed[field] === planned[field] && before[field] === pricePlan.before_state.offer[field]),
-      `eBay confirmed price differs from the immutable before or after state for offer ${id}`);
-      return pricePlan;
+          && Number(before[field]) === Number(commercialPlan.before_state.offer[field]))
+        && ["in_stock", "url"].every(field => observed[field] === planned[field] && before[field] === commercialPlan.before_state.offer[field]),
+      `eBay confirmed commercial change differs from the immutable before or after state for offer ${id}`);
+      return commercialPlan;
     }
     const restored = JSON.parse(JSON.stringify(freshPlan));
     restored.before_state.offer.last_checked_at = before.last_checked_at;
@@ -95,7 +98,7 @@ function seal({ apply, baseline, postflight, idempotency, env = process.env }) {
     execution_offer_ids: apply.execution_offer_ids.map(String),
     review_rows: apply.review_rows,
     expected_deltas: apply.expected_deltas,
-    actual_deltas: { freshness: apply.executed_plan_count, price: priceCount, stock: 0, shipping: 0, total: priceCount, offer_url: 0, mapping_url: 0, price_history: priceCount },
+    actual_deltas: { freshness: apply.executed_plan_count, price: priceCount, stock: restockCount, shipping: 0, total: priceCount, offer_url: 0, mapping_url: 0, price_history: priceCount },
     price_history_delta: priceCount,
     database_writes: apply.executed_plan_count,
     idempotency_result: "PASS",

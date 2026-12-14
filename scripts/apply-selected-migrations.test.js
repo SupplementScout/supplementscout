@@ -11,6 +11,7 @@ const {
   appliedPendingIdentifiers,
   assertDerivationMatchesContract,
   expectedCatalogueCounts,
+  repositoryCloseoutEvidence,
   repositoryCloseoutForAttempt,
   validatePostApplyReadback,
   writeRepositoryCloseoutEvidence,
@@ -29,6 +30,8 @@ const WITHDRAWAL_PENDING = Object.freeze({ filename: "20261109120000_add_owner_w
 const REVIEWED_URL_PENDING = Object.freeze({ filename: "20261110170000_align_reviewed_catalogue_affiliate_url_contract.sql", sha256: "97940786dca72e5176b359a2d3811c8fb382320463b0f14664b126005f9af5d0" });
 const ROOT = path.resolve(__dirname, "..");
 const SOURCE = path.join(ROOT, "supabase", "migrations");
+const PPLABS_CLOSEOUT = require("../docs/retailer-automation/evidence/PPLABS-CONFIRMED-PRICE-PRODUCTION-280-CLOSEOUT-2026-12-14.json");
+const PPLABS_PENDING = PPLABS_CLOSEOUT.repository_updates.find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from;
 // A new proposal must not rewrite the inventory behind an already sealed receipt.
 const PRODUCTION_263_FILES = fs.readdirSync(SOURCE).filter(name => name <= REVIEWED_URL_PENDING.filename);
 const HISTORICAL_PENDING = Object.freeze([Object.freeze({
@@ -52,23 +55,40 @@ function ledgerRows(identifiers) {
   });
 }
 
-test("PPLabs confirmed prices remain inactive while the migration is production-only pending", () => {
+test("PPLabs confirmed prices are bound to the sealed production closeout", () => {
   const identifier = "20261213150000_enable_pplabs_confirmed_price_policy";
   const filename = `${identifier}.sql`;
   const digest = "2a9311d9dd155dfaadbbf224ba204dcc5f384bbf79cd328a2929ef8cd5a60600";
-  const derivation = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(derivation, CONTRACTS.PRODUCTION);
-  assert.deepEqual(CONTRACTS.PRODUCTION.pending, [{ filename, sha256: digest, preflight_required: true }]);
+  const historical = derivePostApplyMigrationBinding("PRODUCTION", { pendingMigrations: PPLABS_PENDING });
+  const historicalContract = {
+    ...CONTRACTS.PRODUCTION,
+    ledgerCount: PPLABS_CLOSEOUT.pre_state.ledger_count,
+    ledgerFingerprint: PPLABS_CLOSEOUT.pre_state.ledger_fingerprint,
+    pending: PPLABS_PENDING,
+  };
+  assert.deepEqual(PPLABS_PENDING, [{ filename, sha256: digest, preflight_required: true }]);
+  assert.equal(pendingConfirmation(historicalContract), "3508251b617e4e8f");
+  assert.deepEqual(repositoryCloseoutEvidence({
+    derivation: historical, contract: historicalContract, projectRef: CONTRACTS.PRODUCTION.projectRef,
+  }), PPLABS_CLOSEOUT);
+  const current = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(current, CONTRACTS.PRODUCTION);
+  assert.equal(current.status, "ALREADY_CLOSED");
+  assert.deepEqual(CONTRACTS.PRODUCTION.pending, []);
+  assert.equal(current.pre_ledger_count, PPLABS_CLOSEOUT.post_state.ledger_count);
+  assert.equal(current.pre_ledger_fingerprint, PPLABS_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(CONTRACTS.STAGING.excluded[filename], digest);
-  assert.equal(derivation.pre_ledger_count, 279);
-  assert.equal(derivation.pre_ledger_fingerprint, "5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149");
-  assert.equal(derivation.post_ledger_count, 280);
-  assert.equal(derivation.post_ledger_fingerprint, "994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2");
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
-  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+  assert.ok(migrationBinding("PRODUCTION").versions.includes(identifier));
   const profile = require("../config/retailers/precision-performance-labs-offer-sync.json");
   const { confirmedPricePolicyFor } = require("./lib/retailer-offer-sync/classifier");
-  assert.equal(confirmedPricePolicyFor(profile, "production"), null);
+  const production = confirmedPricePolicyFor(profile, "production");
+  assert.equal(production.kind, "ordinary-price-only-v1");
+  assert.deepEqual(production.registration_price_limits, {
+    maximum_relative_change_basis_points: 2500,
+    maximum_absolute_change_pence: 2000,
+  });
+  assert.equal(confirmedPricePolicyFor(profile, "staging"), null);
 });
 
 test("rehearsal cannot receive an apply confirmation", () => {
@@ -467,11 +487,16 @@ test("preflight verifier is an explicit read-only mode; apply and unrecognized a
 
 test("preflight and applicator share exactly the sealed migration SELECT, with structured blockers", async () => {
   const { selectedMigrationPreflightSql, verifySelectedMigrationPreflight } = require("./lib/selected-migration-preflight");
+  const [pplabs] = PPLABS_PENDING;
+  const source = fs.readFileSync(path.join(SOURCE, pplabs.filename), "utf8").replaceAll("\r\n", "\n");
+  const pplabsPredicate = source.split("-- SELECTED_MIGRATION_PREFLIGHT_BEGIN")[1].split("-- SELECTED_MIGRATION_PREFLIGHT_END")[0].trim();
+  assert.equal(selectedMigrationPreflightSql(pplabs, SOURCE),
+    `SELECT blockers FROM (\n${pplabsPredicate.replace(/\bINTO v_selected_preflight_blockers\b/g, "").slice(0, -1)}\n) AS selected_preflight(blockers);`);
   const pending=[WITHDRAWAL_PENDING];
   const query=selectedMigrationPreflightSql(pending[0],SOURCE);
   const sql=fs.readFileSync(path.join(SOURCE,pending[0].filename),"utf8").replaceAll("\r\n","\n");
   const embedded=sql.split("-- SELECTED_MIGRATION_PREFLIGHT_BEGIN")[1].split("-- SELECTED_MIGRATION_PREFLIGHT_END")[0].trim();
-  assert.equal(query,embedded.replace(/\binto v_selected_preflight_blockers\b/g,""));
+  assert.equal(query,`SELECT blockers FROM (\n${embedded.replace(/\binto v_selected_preflight_blockers\b/g,"").slice(0,-1)}\n) AS selected_preflight(blockers);`);
   assert.doesNotMatch(query,/\b(insert|update|delete|execute|grant|alter|create)\b/i);
   assert.doesNotMatch(query,/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/);
   const seen=[];
