@@ -1648,6 +1648,8 @@ async function executeRefresh(args, diagnostic) {
     batches: validations.length,
   });
   const classification = classificationCounts(run.classification.rows);
+  const executionRows = run.artifacts.flatMap(artifact => artifact.rows);
+  const expectedDeltas = sumDeltas(executionRows);
   const base = {
     result: reviewRows.length ? "PASS_WITH_REVIEW" : "PASS",
     mode: args.mode,
@@ -1671,7 +1673,8 @@ async function executeRefresh(args, diagnostic) {
     },
     classification,
     review_rows: reviewRows,
-    expected_deltas: run.classification.expected_deltas,
+    execution_offer_ids: executionRows.map(row => String(row.offer_id)),
+    expected_deltas: expectedDeltas,
     discovery: {
       new_rows: run.discovery.new_rows.length,
       missing_rows: run.discovery.missing_rows.length,
@@ -1729,9 +1732,7 @@ async function executeRefresh(args, diagnostic) {
   );
   const historyDelta =
     Number(after.counts.price_history) - Number(before.counts.price_history);
-  const expectedHistory = Number(
-    run.classification.expected_deltas.row_count_deltas.price_history,
-  );
+  const expectedHistory = Number(expectedDeltas.row_count_deltas.price_history);
   invariant(historyDelta === expectedHistory, "price-history delta mismatch");
   diagnostic.database_after = after.counts;
   diagnostic.database_writes_completed = executions.length;

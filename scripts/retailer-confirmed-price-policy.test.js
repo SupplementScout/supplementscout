@@ -189,6 +189,22 @@ test("delivery is part of both confirmation fingerprints even when the legacy pr
   assert.notEqual(fixture.engine.mappedOfferSourceFingerprint(fixture.state.records, changed), before);
 });
 
+test("proportional stock confirmation binds explicit native availability and exact missing membership", () => {
+  const engine = compile("scripts/fit-house-offer-refresh.js", {},
+    { ...process.env, RETAILER_REFRESH_PROFILE: "precision-performance-labs" },
+    "\nmodule.exports.projectSourceVariants=projectSourceVariants;\n");
+  const records = [{ offer: { id: "3" }, mapping: { external_product_id: "1", external_variant_id: "2" } }];
+  const native = { products: [{ id: "1", variants: [{ id: "2", price: "30.00", available: false }] }] };
+  const observed = engine.projectSourceVariants(native);
+  assert.equal(observed[0].in_stock, false);
+  const expected = engine.mappedOfferSourceFingerprint(records, observed);
+  delete native.products[0].variants[0].available;
+  const unknown = engine.projectSourceVariants(native);
+  assert.equal(unknown[0].in_stock, null);
+  assert.notEqual(engine.mappedOfferSourceFingerprint(records, unknown), expected);
+  assert.notEqual(engine.mappedOfferSourceFingerprint(records, []), expected);
+});
+
 test("validation counts the exact 25 percent boundary in pence, as PostgreSQL does", async () => {
   // Captured H&B offer 4645 changed GBP6.40 -> GBP8.00. Binary pound
   // subtraction produced 0.24999999999999994 and disagreed with SQL numeric.
@@ -388,6 +404,23 @@ test("H&B qualification intersects the existing registration policy using exact 
     assert.equal(Boolean(policy.registration_price_limits), id === "16", entry.slug);
     if (id !== "16") assert.equal(classifier.ordinaryPriceOnlyOfferIds({ rows: [row("40.00", "50.00")] }, policy).length, 1, entry.slug);
   }
+});
+
+test("Whey Okay excludes held stock changes from the postflight scope and expected deltas", async t => {
+  const directory = fs.mkdtempSync(path.join(ROOT, "tmp", "whey-aggregate-postflight-"));
+  t.after(() => {
+    assert(path.resolve(directory).startsWith(path.join(ROOT, "tmp") + path.sep));
+    fs.rmSync(directory, { recursive: true, force: true });
+  });
+  const fixture = priceWaveFixture({ profile: "whey-okay", ordinary: 0, stockOnly: 4 });
+  const env = { GITHUB_SHA: "7".repeat(40), WHEY_OKAY_REFRESH_PHASE: "preflight" };
+  await fixture.engine.fixtureDryRun(fixture.state, directory, env);
+  const report = JSON.parse(fs.readFileSync(path.join(directory, "production-preflight-dry-run.json"), "utf8"));
+  assert.equal(report.review_rows.filter(row => row.reason === "MASS_OOS").length, 4);
+  assert.equal(report.expected_deltas.logical_field_deltas.offer_stock_updates, 0);
+  assert.equal(report.expected_deltas.logical_field_deltas.last_checked_at_updates, fixture.state.records.length - 4);
+  assert.equal(report.execution_offer_ids.length, report.executable_plan_count);
+  assert(report.review_rows.every(row => !report.execution_offer_ids.includes(row.offer_id)));
 });
 
 for (const profileKey of ["simply-supplements", "jons-supplements", "whey-okay"]) {
