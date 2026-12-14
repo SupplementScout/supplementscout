@@ -318,7 +318,7 @@ registration is in the ledger.
 | --- | --- | --- | --- | --- | --- |
 | Applied once and independently verified | `20261213231000_refresh_unchanged_pending_review_evidence.sql` | `d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3` | `d69bc8eb1452156e924133a54297aeda639a9a4fe0df0ab170af1778899d80b3` | `cd8d89b293f02f58` | 280 → 281 |
 | Applied once and independently verified | `20261213203000_enable_holland_barrett_price_observations.sql` | `7051a48e01c53c1a31de75616a621300412e3b7ac92524aead2ac4c989cc1554` | `6602bc0435dc7c7290c7cafb70023affca16f5617ce795bead4fa6b35bf2c42a` | `06a49709eed02fbe` | 281 → 282 |
-| Proposal | `20261214010000_allow_holland_barrett_confirmed_price_registration.sql` | `35a45b872082c7544efd6f9fcc370f3466489e37faefd3b0f85f268d2b91c4b8` | `137ecd3e5964f6dd5fceb8bd285f9c46daad038ffc05f8f07a4efcb5622c9bc8` | `8462c73407018553` | 282 → 283 |
+| Registration prepared locally after closeout `6871166affda1e2acca83f4e8c482f62c59186aa` | `20261214010000_allow_holland_barrett_confirmed_price_registration.sql` | `35a45b872082c7544efd6f9fcc370f3466489e37faefd3b0f85f268d2b91c4b8` | `137ecd3e5964f6dd5fceb8bd285f9c46daad038ffc05f8f07a4efcb5622c9bc8` | `8462c73407018553` | 282 → 283 |
 | Proposal | `20261214023000_validate_mixed_seasonal_price_evidence.sql` | `600865ef9789e3eddb64b4bdf30023a45b046f21649489388bd9c0cfe7c8ca8b` | `b39e27132d0e8d9e7cdeef8b6ea7d2b89c7fbc10bd15c2e17b0a1bc9a47fc5cd` | `2469d3830f75ab38` | 283 → 284 |
 
 | Ledger count | Production ledger SHA-256 |
@@ -346,9 +346,9 @@ statements, scope and rollback behavior are identical to the source Drafts.
 Every application and receipt-bound repository closeout needs its existing
 separate approval. All three remaining registration packages keep a single
 production pending entry with the exact forward SHA and pin its exclusion
-from staging. H&B confirmed-price registration and seasonal validation remain
-under proposals until their exact registration review. Use the predecessor's
-verified closeout as the released base before registering the next file.
+from staging. Seasonal validation remains under proposals. Retarget this
+registration after the predecessor's receipt-bound closeout is released,
+then obtain its own exact code release and selected SQL approvals.
 
 - At 14:08 UTC, the production read matched all 219 H&B mapping and offer
   identities to the approved manifest
@@ -632,10 +632,10 @@ The later [scheduled H&B capture](https://github.com/SupplementScout/supplements
 contains 35 holds within the common limits and two £10-to-£20 returns that
 still require durable regular-price evidence.
 
-The SQL proposal `20261214010000_allow_holland_barrett_confirmed_price_registration`
-remains unselected. Use the exact hashes in the selected migration sequence above.
-A separate migration approval and fresh source qualification are required.
-The production migration inventory is unchanged.
+The local registration candidate selects `20261214010000_allow_holland_barrett_confirmed_price_registration`.
+Use the exact hashes in the selected migration sequence above. Release the
+predecessor's closeout first. SQL execution and fresh commercial source
+qualification retain their separate approval and verification requirements.
 
 **13 December 2026 eBay and GYM HIGH ordinary prices â€” code released.**
 Both use the existing common price policy and guarded atomic executor. The
