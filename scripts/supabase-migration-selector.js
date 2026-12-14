@@ -501,9 +501,9 @@ const CONTRACTS = Object.freeze({
     projectRefEnvironmentKey: "SUPPLEMENTSCOUT_PRODUCTION_PROJECT_REF",
     databaseUrlEnvironmentKey: "SUPPLEMENTSCOUT_PRODUCTION_OWNER_DATABASE_URL",
     requiredDatabaseUser: "postgres",
-    ledgerCount: 282,
+    ledgerCount: 283,
     ledgerFingerprint:
-      "db8f297d5f0c8040c9a1e744d1d5e042cac85f6b9910fa0f005d8c2a77eb4476",
+      "e9a25f88be5d1898b078863b50efe81d5383c684bdc5164b698a235eb5072959",
     appliedExcluded: APPLIED_EXCLUSIONS.PRODUCTION,
     excluded: Object.freeze({
       "20261109100000_add_owner_catalogue_withdrawal_lifecycle.sql":
