@@ -173,32 +173,106 @@ function sourceHealth(snapshot,sourceVariants){
 }
 function approvedStableOosBaseline(){const isFitHouse=config.retailer_id===9&&config.retailer_slug==="fit-house";if(!isFitHouse){invariant(config.approved_stable_oos_baseline===undefined,`${config.retailer_name} must not define the Fit House stable OOS baseline`);return null}const baseline=config.approved_stable_oos_baseline;invariant(baseline&&baseline.retailer_id===9&&baseline.approved_mapping_count===286&&baseline.count===104&&baseline.maximum_new_oos_count===3&&baseline.require_total_oos_not_above_previous===true&&baseline.authority==="owner-approved-chat-2026-09-09-fit-house-944-and-39-monitored-offers"&&baseline.reviewed_manifest_sha256==="3bcac846d086c8bc71ce9c5bf5bf8e135f704f8e6eed543d03ab7bbaae0d578c","Fit House approved stable OOS baseline contract mismatch");return baseline}
 function appliedAutomationReviewStockDelta(state,transition){if(!transition)return 0;const verified=verifyAutomationReviewIdempotencyTransition(transition);invariant(verified.retailer_id===String(config.retailer_id)&&verified.retailer_slug===config.retailer_slug,"AUTOMATION_REVIEW_IDEMPOTENCY_RETAILER_DRIFT");const record=state.records.find(candidate=>String(candidate.offer.id)===verified.offer_id);invariant(record&&record.offer.in_stock===verified.after_in_stock,"AUTOMATION_REVIEW_IDEMPOTENCY_AFTER_STATE_DRIFT");return verified.before_in_stock&&!verified.after_in_stock?1:-1}
-function durableAutomationReviewStockTransitions(state){
-  if(config.retailer_id!==9)return[];
-  const reviews=new Map((state.automationReviews||[]).map(review=>[String(review.id),review]));
-  const records=new Map(state.records.map(record=>[String(record.offer.id),record]));
-  const legacy=new Set(loadOwnerApprovedSixAbsentManifest().manifest.rows.map(row=>row.offer_id));
-  const allowed=new Map();
-  for(const execution of state.automationReviewExecutions||[]){
-    const review=reviews.get(String(execution.review_id)),offerId=String(review?.offer_id||"");
-    const exact=review&&review.review_status==="EXECUTED"&&review.operation_type==="UPDATE_STOCK"
-      &&review.source_row_fingerprint===execution.review_fingerprint&&review.plan_fingerprint===execution.plan_fingerprint
-      &&typeof review.before_state?.in_stock==="boolean"&&typeof review.proposed_state?.in_stock==="boolean"
-      &&review.before_state.in_stock!==review.proposed_state.in_stock
-      &&execution.status==="EXECUTED"&&execution.retailer_id===9&&execution.operation_type==="UPDATE_STOCK"
-      &&/^[0-9a-f]{64}$/.test(String(execution.postflight_hash||""))&&execution.idempotency_result==="PASS"
-      &&["POSTFLIGHT_PASSED","IDEMPOTENCY_PASSED","VERIFIED_POSTFLIGHT_RECOVERY"].includes(execution.last_checkpoint)
-      &&Array.isArray(execution.executed_offer_ids)&&execution.executed_offer_ids.map(String).includes(offerId)
-      &&Array.isArray(execution.failed_offer_ids)&&execution.failed_offer_ids.length===0
-      &&Array.isArray(execution.remaining_offer_ids)&&execution.remaining_offer_ids.length===0
-      &&Number(execution.actual_deltas?.stock)===1&&Number(execution.database_writes)>=1
-      &&Number.isFinite(Date.parse(execution.completed_at||""))
-      &&records.get(offerId)?.offer.in_stock===review.proposed_state.in_stock;
-    if(exact&&!legacy.has(offerId))allowed.set(offerId,{offer_id:offerId,before_in_stock:review.before_state.in_stock,after_in_stock:review.proposed_state.in_stock,oos_delta:review.before_state.in_stock&&!review.proposed_state.in_stock?1:-1});
+function durableAutomationReviewStockTransitions(state, idempotencyTransition = null) {
+  if (config.retailer_id !== 9) return [];
+  const reviews = new Map((state.automationReviews || []).map(review => [String(review.id), review]));
+  const records = new Map(state.records.map(record => [String(record.offer.id), record]));
+  const legacy = new Set(loadOwnerApprovedSixAbsentManifest().manifest.rows.map(row => row.offer_id));
+  const byOffer = new Map();
+  for (const execution of state.automationReviewExecutions || []) {
+    const review = reviews.get(String(execution.review_id)), offerId = String(review?.offer_id || "");
+    const completedAt = Date.parse(execution.completed_at || "");
+    const exact = review && review.review_status === "EXECUTED" && review.operation_type === "UPDATE_STOCK"
+      && review.source_row_fingerprint === execution.review_fingerprint && review.plan_fingerprint === execution.plan_fingerprint
+      && typeof review.before_state?.in_stock === "boolean" && typeof review.proposed_state?.in_stock === "boolean"
+      && review.before_state.in_stock !== review.proposed_state.in_stock
+      && execution.status === "EXECUTED" && execution.retailer_id === 9 && execution.operation_type === "UPDATE_STOCK"
+      && /^[0-9a-f]{64}$/.test(String(execution.postflight_hash || "")) && execution.idempotency_result === "PASS"
+      && ["POSTFLIGHT_PASSED", "IDEMPOTENCY_PASSED", "VERIFIED_POSTFLIGHT_RECOVERY"].includes(execution.last_checkpoint)
+      && Array.isArray(execution.executed_offer_ids) && execution.executed_offer_ids.map(String).includes(offerId)
+      && Array.isArray(execution.failed_offer_ids) && execution.failed_offer_ids.length === 0
+      && Array.isArray(execution.remaining_offer_ids) && execution.remaining_offer_ids.length === 0
+      && Number(execution.actual_deltas?.stock) === 1 && Number(execution.database_writes) >= 1
+      && Number.isFinite(completedAt) && records.has(offerId);
+    if (!exact || legacy.has(offerId)) continue;
+    const history = byOffer.get(offerId) || [];
+    history.push({ review, execution, completedAt });
+    byOffer.set(offerId, history);
   }
-  return[...allowed.values()].sort((left,right)=>Number(left.offer_id)-Number(right.offer_id));
+
+  const allowed = [];
+  for (const [offerId, history] of byOffer) {
+    history.sort((left, right) => left.completedAt - right.completedAt);
+    const first = history[0], latest = history.at(-1);
+    const transition = idempotencyTransition?.offer_id === offerId ? idempotencyTransition : null;
+    const alreadyRecorded = transition && latest.execution.id === transition.execution_request_id;
+    if (alreadyRecorded) {
+      const exactDecision = String(latest.review.id) === transition.review_id
+        && latest.review.source_row_fingerprint === transition.review_fingerprint
+        && latest.review.plan_fingerprint === transition.plan_fingerprint
+        && latest.review.before_state.in_stock === transition.before_in_stock
+        && latest.review.proposed_state.in_stock === transition.after_in_stock;
+      if (!exactDecision) throw new RefreshError(
+        "DURABLE_REVIEW_STOCK_BINDING_DRIFT", "Verified stock decision does not match the idempotency transition", "STATE_GUARD", { offer_id: offerId },
+      );
+    }
+    // A pending idempotency check observes the new stock, while the prior durable
+    // history must still end at the approved transition's before-state.
+    const expectedStock = transition && !alreadyRecorded ? transition.before_in_stock : records.get(offerId).offer.in_stock;
+    const after = latest.review.proposed_state.in_stock;
+    if (after !== expectedStock) continue;
+    for (let index = 1; index < history.length; index += 1) {
+      const previous = history[index - 1], current = history[index];
+      if (previous.completedAt >= current.completedAt
+        || previous.review.proposed_state.in_stock !== current.review.before_state.in_stock) {
+        throw new RefreshError(
+          "DURABLE_REVIEW_STOCK_SEQUENCE_INVALID", "Verified stock decisions are not a continuous sequence", "STATE_GUARD", { offer_id: offerId },
+        );
+      }
+    }
+    const before = first.review.before_state.in_stock;
+    allowed.push({ offer_id: offerId, before_in_stock: before, after_in_stock: after, oos_delta: Number(!after) - Number(!before) });
+  }
+  return allowed.sort((left, right) => Number(left.offer_id) - Number(right.offer_id));
 }
-function applyApprovedStableOosBaselineGuard(state,diagnostic=null,idempotencyTransition=null){const baseline=approvedStableOosBaseline();if(!baseline)return null;const databaseOosCount=state.records.filter(record=>!record.offer.in_stock).length,durableReviewTransitions=durableAutomationReviewStockTransitions(state),durableReviewOfferIds=durableReviewTransitions.map(row=>row.offer_id),durableReviewStockDelta=durableReviewTransitions.reduce((sum,row)=>sum+row.oos_delta,0);let reviewStockDelta=appliedAutomationReviewStockDelta(state,idempotencyTransition);if(idempotencyTransition){const verified=verifyAutomationReviewIdempotencyTransition(idempotencyTransition);if(durableReviewOfferIds.includes(verified.offer_id))reviewStockDelta=0}if(databaseOosCount>baseline.count){const reviewed=loadOwnerApprovedSixAbsentManifest(),byOffer=new Map(state.records.map(record=>[String(record.offer.id),record])),applied=reviewed.manifest.approved_offer_ids.filter(id=>byOffer.get(id)?.offer.in_stock===false).length,expectedOosCount=baseline.count+applied+durableReviewStockDelta+reviewStockDelta;if(databaseOosCount!==expectedOosCount)throw new RefreshError("STABLE_OOS_BASELINE_EXCEEDED",`Fit House current OOS count ${databaseOosCount} exceeds approved stable baseline ${baseline.count}`,"STATE_GUARD",{current_oos_count:databaseOosCount,approved_stable_oos_count:baseline.count,expected_oos_count:expectedOosCount,durable_review_stock_transitions:durableReviewTransitions,applied_review_stock_delta:reviewStockDelta,authority:baseline.authority,reviewed_manifest_sha256:baseline.reviewed_manifest_sha256})}const result={guard:"FIT_HOUSE_APPROVED_STABLE_OOS_BASELINE",result:"PASS",current_oos_count:databaseOosCount,maximum_approved_oos_count:baseline.count+6+durableReviewStockDelta+reviewStockDelta,durable_automation_review_stock_transitions:durableReviewTransitions,durable_automation_review_stock_delta:durableReviewStockDelta,applied_automation_review_stock_delta:reviewStockDelta,authority:baseline.authority,reviewed_manifest_sha256:baseline.reviewed_manifest_sha256};if(diagnostic)diagnostic.guard_results.push(result);return result}
+
+function applyApprovedStableOosBaselineGuard(state, diagnostic = null, idempotencyTransition = null) {
+  const baseline = approvedStableOosBaseline();
+  if (!baseline) return null;
+  const databaseOosCount = state.records.filter(record => !record.offer.in_stock).length;
+  const transition = idempotencyTransition ? verifyAutomationReviewIdempotencyTransition(idempotencyTransition) : null;
+  let reviewStockDelta = appliedAutomationReviewStockDelta(state, transition);
+  const durableReviewTransitions = durableAutomationReviewStockTransitions(state, transition);
+  const durableReviewStockDelta = durableReviewTransitions.reduce((sum, row) => sum + row.oos_delta, 0);
+  if (transition && durableReviewTransitions.some(row => row.offer_id === transition.offer_id
+    && row.after_in_stock === transition.after_in_stock)) {
+    reviewStockDelta = 0;
+  }
+  if (databaseOosCount > baseline.count) {
+    const reviewed = loadOwnerApprovedSixAbsentManifest();
+    const byOffer = new Map(state.records.map(record => [String(record.offer.id), record]));
+    const applied = reviewed.manifest.approved_offer_ids.filter(id => byOffer.get(id)?.offer.in_stock === false).length;
+    const expectedOosCount = baseline.count + applied + durableReviewStockDelta + reviewStockDelta;
+    if (databaseOosCount !== expectedOosCount) {
+      throw new RefreshError(
+        "STABLE_OOS_BASELINE_EXCEEDED",
+        `Fit House current OOS count ${databaseOosCount} exceeds approved stable baseline ${baseline.count}`,
+        "STATE_GUARD",
+        { current_oos_count: databaseOosCount, approved_stable_oos_count: baseline.count, expected_oos_count: expectedOosCount,
+          durable_review_stock_transitions: durableReviewTransitions, applied_review_stock_delta: reviewStockDelta,
+          authority: baseline.authority, reviewed_manifest_sha256: baseline.reviewed_manifest_sha256 },
+      );
+    }
+  }
+  const result = {
+    guard: "FIT_HOUSE_APPROVED_STABLE_OOS_BASELINE", result: "PASS", current_oos_count: databaseOosCount,
+    maximum_approved_oos_count: baseline.count + 6 + durableReviewStockDelta + reviewStockDelta,
+    durable_automation_review_stock_transitions: durableReviewTransitions, durable_automation_review_stock_delta: durableReviewStockDelta,
+    applied_review_stock_delta: reviewStockDelta, authority: baseline.authority, reviewed_manifest_sha256: baseline.reviewed_manifest_sha256,
+  };
+  if (diagnostic) diagnostic.guard_results.push(result);
+  return result;
+}
 function reviewedShopifyFormulationEvidence(manifest, scopeSegment = null, records = []) {
   const entries = manifest.source_formulation_evidence;
   if (entries === undefined) return new Map();
@@ -871,7 +945,7 @@ async function readVerifiedAutomationReviewStockTransitionEvidence(client,retail
 async function readState(target){
   const spec=TARGETS[target],url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY,approved=loadApprovedManifest(),exactRows=config.manifest_mode==="row_manifest"&&approved.manifest.rows.every(row=>row.mapping_id&&row.offer_id)?(approved.manifest.historical_withdrawn_rows?catalogueScopeBindings(approved.manifest):approved.manifest.rows):null;const productColumns="id,name,is_active,merged_into_product_id,product_format"+(approved.manifest.historical_withdrawn_rows?",owner_withdrawal_state,owner_withdrawal_reason,owner_withdrawn_at":"");let retailers,products,variants,mappings,offers,history,authoritativeCounts=null,automationReviews=[],automationReviewExecutions=[];
   if(!config.scheduled_execution&&url&&key&&new URL(url).hostname.split(".")[0]===spec.ref){const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});[retailers,products,variants,mappings,offers,history,automationReviews,automationReviewExecutions]=await Promise.all([
-      all(client,"retailers","id,name,slug,website",q=>q.eq("id",config.retailer_id)),all(client,"products",productColumns),all(client,"product_variants","id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,is_active,is_default"),all(client,"retailer_products","id,retailer_id,product_id,product_variant_id,external_product_id,external_variant_id,external_sku,external_options,external_name,external_slug,external_gtin,external_url,match_method,match_confidence,updated_at",q=>q.eq("retailer_id",config.retailer_id)),all(client,"offers","id,product_id,retailer_id,product_variant_id,retailer_product_id,price,shipping_cost,total_price,in_stock,url,last_checked_at",q=>q.eq("retailer_id",config.retailer_id)),all(client,"price_history","id"),config.retailer_id===9?all(client,"product_match_review_queue","id,offer_id,review_status,operation_type,source_row_fingerprint,plan_fingerprint,before_state,proposed_state",q=>q.eq("retailer_id",config.retailer_id).eq("review_status","EXECUTED")):Promise.resolve([]),config.retailer_id===9?all(client,"automation_review_execution_requests","review_id,retailer_id,operation_type,review_fingerprint,plan_fingerprint,status,postflight_hash,executed_offer_ids,failed_offer_ids,remaining_offer_ids,actual_deltas,database_writes,idempotency_result,last_checkpoint,completed_at",q=>q.eq("retailer_id",config.retailer_id).eq("status","EXECUTED")):Promise.resolve([])]);
+      all(client,"retailers","id,name,slug,website",q=>q.eq("id",config.retailer_id)),all(client,"products",productColumns),all(client,"product_variants","id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,is_active,is_default"),all(client,"retailer_products","id,retailer_id,product_id,product_variant_id,external_product_id,external_variant_id,external_sku,external_options,external_name,external_slug,external_gtin,external_url,match_method,match_confidence,updated_at",q=>q.eq("retailer_id",config.retailer_id)),all(client,"offers","id,product_id,retailer_id,product_variant_id,retailer_product_id,price,shipping_cost,total_price,in_stock,url,last_checked_at",q=>q.eq("retailer_id",config.retailer_id)),all(client,"price_history","id"),config.retailer_id===9?all(client,"product_match_review_queue","id,offer_id,review_status,operation_type,source_row_fingerprint,plan_fingerprint,before_state,proposed_state",q=>q.eq("retailer_id",config.retailer_id).eq("review_status","EXECUTED")):Promise.resolve([]),config.retailer_id===9?all(client,"automation_review_execution_requests","id,review_id,retailer_id,operation_type,review_fingerprint,plan_fingerprint,status,postflight_hash,executed_offer_ids,failed_offer_ids,remaining_offer_ids,actual_deltas,database_writes,idempotency_result,last_checkpoint,completed_at",q=>q.eq("retailer_id",config.retailer_id).eq("status","EXECUTED")):Promise.resolve([])]);
   }else{const connection=roleCredential(target,"validator");const client=new Client(postgresClientConfig({connectionString:connection,applicationName:`${config.retailer_slug}-offer-refresh-${target}-read`,connectionTimeoutMillis:DATABASE_CONNECTION_TIMEOUT_MS,queryTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,statementTimeoutMs:DATABASE_QUERY_TIMEOUT_MS,keepAlive:true,defaultReadOnly:true}));await client.connect();try{await client.query("begin read only");await client.query(`select set_config('app.retailer_catalogue_${target}_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)`);await client.query(`set role retailer_catalogue_${target}_validator`);invariant((await client.query("select current_user,current_setting('transaction_read_only') ro")).rows[0].current_user===`retailer_catalogue_${target}_validator`,"read role mismatch");if(exactRows&&(target==="staging"||config.scheduled_execution)){const state=await readRowManifestState(client,{targetEnvironment:spec.environment,targetProjectRef:spec.ref,retailer:{id:config.retailer_id,slug:config.retailer_slug},rows:exactRows});retailers=[state.retailer];products=state.products;variants=state.product_variants;mappings=state.retailer_products;offers=state.offers;history=state.price_history;authoritativeCounts={products:Number(state.counts.products),variants:Number(state.counts.product_variants),history:Number(state.counts.price_history)}}else [retailers,products,variants,mappings,offers,history]=await Promise.all([
         client.query("select id,name,slug,website from public.retailers where id=$1",[config.retailer_id]).then(r=>r.rows),client.query(`select ${productColumns} from public.products`).then(r=>r.rows),client.query("select id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,is_active,is_default from public.product_variants").then(r=>r.rows),client.query("select id,retailer_id,product_id,product_variant_id,external_product_id,external_variant_id,external_sku,external_options,external_name,external_slug,external_gtin,external_url,match_method,match_confidence,to_char(updated_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') updated_at from public.retailer_products where retailer_id=$1",[config.retailer_id]).then(r=>r.rows),client.query("select id,product_id,retailer_id,product_variant_id,retailer_product_id,price,shipping_cost,total_price,in_stock,url,to_char(last_checked_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') last_checked_at from public.offers where retailer_id=$1",[config.retailer_id]).then(r=>r.rows),client.query("select id from public.price_history").then(r=>r.rows)]);const evidence=await readVerifiedAutomationReviewStockTransitionEvidence(client,config.retailer_id);automationReviews=evidence.automationReviews;automationReviewExecutions=evidence.automationReviewExecutions;await client.query("rollback")}finally{await client.end()}}
   invariant(retailers.length===1&&retailers[0].slug===config.retailer_slug&&retailers[0].website===config.store_url,`${config.retailer_name} retailer mismatch`);
