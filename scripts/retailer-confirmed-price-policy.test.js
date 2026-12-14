@@ -77,12 +77,13 @@ test("approved activation grants only the prepared adapters bounded price author
 
 test("PPLabs ordinary price proof activates with its SQL ledger entry and preserves the native price ceiling", () => {
   const profile = { id: 17, slug: "precision-performance-labs" };
-  assert.equal(classifierFixture().classifier.confirmedPricePolicyFor(profile), null);
-  const classifier = compile("scripts/lib/retailer-offer-sync/classifier.js", {
+  const preMigration = compile("scripts/lib/retailer-offer-sync/classifier.js", {
     "../environment-migrations": {
-      migrationBinding: () => ({ versions: [config.retailers_pending_activation["17"].migration] }),
+      migrationBinding: () => ({ versions: [] }),
     },
   });
+  assert.equal(preMigration.confirmedPricePolicyFor(profile), null);
+  const { classifier } = classifierFixture();
   const policy = classifier.confirmedPricePolicyFor(profile);
   assert.deepEqual(policy.registration_price_limits, {
     maximum_relative_change_basis_points: 2500, maximum_absolute_change_pence: 2000,
