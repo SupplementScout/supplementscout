@@ -1215,6 +1215,99 @@ test("eBay scheduled execution preserves proof, exact row, receipt and expiry th
   assert.equal(received.length, 1);
 });
 
+test("eBay schedules exact restocks after independent native delivery observations", async t => {
+  const scope = REFRESH_SCOPE;
+  const env = { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule",
+    GITHUB_RUN_ATTEMPT: "1", GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_SHA: "c".repeat(40) };
+  const config = { marketplace_id: "EBAY_GB", postcode: "SW1A 1AA" };
+  const shipping = { deliveryOptions: ["SHIP_TO_HOME"], estimatedAvailabilityStatus: "IN_STOCK" };
+  const available = item({
+    itemId: scope.external_variant_id, legacyItemId: scope.external_product_id,
+    gtin: scope.gtin, brand: scope.brand, title: "Trec Nutrition Creatine Monohydrate Taurine Unflavoured 400g Powder",
+    localizedAspects: [{ name: "Flavour", value: "Unflavoured" }, { name: "Size", value: "400g" }, { name: "Formulation", value: "Powder" }],
+    itemWebUrl: scope.direct_url, itemAffiliateWebUrl: scope.affiliate_url,
+    price: { value: scope.price, currency: "GBP" }, shippingOptions: [{ shippingCost: { value: scope.shipping_cost, currency: "GBP" } }],
+    seller: { ...item().seller, username: scope.seller_username || item().seller.username },
+    estimatedAvailabilities: [shipping],
+  });
+  const mapping = { id: scope.retailer_product_id, retailer_id: "12", product_id: scope.product_id,
+    product_variant_id: scope.product_variant_id, external_product_id: scope.external_product_id,
+    external_variant_id: scope.external_variant_id, external_url: scope.external_url,
+    updated_at: "2026-08-16T10:00:00Z" };
+  const before = { id: scope.offer_id, retailer_id: "12", product_id: scope.product_id, product_variant_id: scope.product_variant_id,
+    retailer_product_id: mapping.id, price: scope.price, shipping_cost: scope.shipping_cost,
+    total_price: (Number(scope.price) + Number(scope.shipping_cost)).toFixed(2), in_stock: false, url: scope.affiliate_url, last_checked_at: "2026-08-16T10:00:00Z" };
+  const plan = { product: { action: "existing", id: scope.product_id },
+    product_variant: { action: "existing", id: scope.product_variant_id }, retailer: { action: "existing", id: "12" },
+    retailer_product: { action: "noop", id: mapping.id }, offer: { action: "update", id: scope.offer_id },
+    price_history: { action: "noop" }, expected_state: {
+      product: { id: scope.product_id, name: scope.product_name, is_active: true, product_format: scope.product_format },
+      product_variant: { id: scope.product_variant_id, product_id: scope.product_id, is_active: true, product_format: scope.product_format },
+      retailer: { id: "12", slug: "ebay-uk", name: "eBay UK", website: "https://www.ebay.co.uk" },
+      retailer_product: mapping, offer: before,
+    } };
+  const response = value => ({ status: 200, ok: true, json: async () => value });
+  const first = await buildRefreshSource(scope, config, async () => response(available), "test-token");
+  assert.equal(classifyContinuity(scope, first).tier, "live_exact_gtin");
+  const evaluations = new Map(REFRESH_SCOPES.map(row => [row.offer_id, row === scope ? first : {
+    continuity: { eligible: false, tier: "blocked" }, item_id: row.external_variant_id, blockers: ["GTIN_MISMATCH"], review_reasons: [],
+  }]));
+  const prepare = async (testContext, second) => {
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-confirmed-restock-"));
+    testContext.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
+    let independentReads = 0;
+    const report = await runRefresh({ target: "production", mode: "prepare-apply" }, { outDir, env, config, token: "test-token", evaluations,
+      runImportRows: async () => ({ report: { approvedRows: [{ importPlan: plan }] } }),
+      fetchImpl: async (url, options) => {
+        assert.equal(decodeURIComponent(new URL(url).pathname.split("/").at(-1)), scope.external_variant_id);
+        assert.equal(options.cache, "no-store");
+        independentReads++;
+        await new Promise(resolve => setTimeout(resolve, 5));
+        return second;
+      },
+    });
+    assert.equal(independentReads, 1);
+    return { report, outDir };
+  };
+  const { report, outDir } = await prepare(t, response(available));
+  assert.deepEqual(report.execution_offer_ids, [scope.offer_id]);
+  assert.equal(report.restock_confirmations[0].availability_status, "IN_STOCK");
+  assert.equal(report.review_row_count, REFRESH_SCOPES.length - 1);
+  const executed = [];
+  const options = { target: "production", mode: "execute-apply" };
+  const dependencies = { outDir, env, executePlan: async approved => {
+    executed.push(approved);
+    return { offer_id: scope.offer_id, price_history_id: null };
+  } };
+  await assert.rejects(runRefresh(options, { ...dependencies, env: { ...env, GITHUB_RUN_ATTEMPT: "2" } }), /scheduled source binding/);
+  const result = await runRefresh(options, dependencies);
+  assert.equal(executed.length, 1);
+  assert.equal(executed[0].confirmed_action, "UPDATE_STOCK");
+  assert.equal(executed[0].approval_expires_at, new Date(Date.parse(report.restock_confirmations[0].first_captured_at) + 900_000).toISOString());
+  assert.equal(executed[0].entry.resolved_plan.offer.values.in_stock, true);
+  assert.equal(result.expected_deltas.logical_field_deltas.offer_stock_updates, 1);
+  assert.equal(result.expected_deltas.logical_field_deltas.offer_price_updates, 0);
+  assert.equal(result.expected_deltas.logical_field_deltas.offer_shipping_updates, 0);
+  assert.equal(result.expected_deltas.row_count_deltas.price_history, 0);
+  await assert.rejects(runRefresh(options, { ...dependencies, executePlan: async () => ({ offer_id: "999" }) }), /restock receipt is incomplete/);
+
+  for (const [name, second] of [
+    ["missing delivery status", response({ ...available, estimatedAvailabilities: [] })],
+    ["pickup only", response({ ...available, estimatedAvailabilities: [{ ...shipping, deliveryOptions: ["PICKUP_IN_STORE"] }] })],
+    ["out of stock", response({ ...available, estimatedAvailabilities: [{ ...shipping, estimatedAvailabilityStatus: "OUT_OF_STOCK" }] })],
+    ["ambiguous delivery stock", response({ ...available, estimatedAvailabilities: [shipping, { ...shipping, estimatedAvailabilityStatus: "OUT_OF_STOCK" }] })],
+    ["delivery price drift", response({ ...available, shippingOptions: [{ shippingCost: { value: "5.00", currency: "GBP" } }] })],
+    ["missing native listing", { status: 404, ok: false }],
+  ]) {
+    await t.test(name, async child => {
+      const { report: rejected } = await prepare(child, second);
+      assert.equal(rejected.executable_plan_count, 0);
+      assert.equal(rejected.restock_confirmations, undefined);
+      assert.ok(rejected.review_rows.some(row => row.offer_id === scope.offer_id && row.action === "UPDATE_STOCK"));
+    });
+  }
+});
+
 test("approved eBay price binding canonicalizes decimal scale while rejecting real drift", () => {
   const evidence = Object.fromEntries([
     "workflow_run_id", "artifact_id", "artifact_digest", "contract_sha256",

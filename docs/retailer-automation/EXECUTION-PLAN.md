@@ -7,6 +7,8 @@ integrations and repeatable onboarding through the shared catalogue contracts.
 It includes commercial prices, promotions and reversals, stock, publication,
 resource checks and recovery. Preserve the current schedule, catalogue policy,
 owner approval boundaries and the existing exclusions. PR #615 stays Draft.
+The Goal is paused. The current work is limited to controlled release and
+reconciliation of the existing overnight candidates.
 
 ### Verified production and next action
 
@@ -83,31 +85,49 @@ and [Baseline Validation](https://github.com/SupplementScout/supplementscout/act
 passed at the exact released commit. The public site returned HTTP 200.
 The publisher migration remains outside the production selection.
 
+The owner approved [PR #656](https://github.com/SupplementScout/supplementscout/pull/656)
+at exact HEAD `a1d3287644c1c9c5540ca9866b12e75c2198c160`. It squash merged at
+`8cf5905623f433f07f019f3d7d659c342ecd4e2c` with reviewed tree
+`8a14b7bf79d234ece23d3fca646f3e0d85720c0c`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/AEjyFqnZSgYj8puuDHQaPecXL2ax)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49279675744)
+and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49279675827)
+passed at the exact release. The public site returned HTTP 200.
+
 The 11:01 UTC production read used the watchdog's 24-hour commercial
 eligibility predicate for the 14 in-scope retailer IDs. It counted 4,011
 fresh and 751 expired offers among 4,762 candidates, with zero unknown
 delivery costs and zero unverified timestamps. PPLabs had 1,108 fresh
 and 17 expired. These are point-in-time catalogue counts.
 
-The 11:32 UTC production read confirmed all 20 committed Fit House offers,
-no newer offer or mapping checks and no active Fit House request. The native
-Shopify read at 11:32:30 UTC completed pagination with 231 products and
-classified offer 1889 as `VERIFY_NO_CHANGE`. The read-only postflight at
-11:34:02 UTC verified the original 20 freshness updates and one stock change
-with zero commercial price history changes. Request
-`a73dbf51-85c7-483a-b707-86a0ba40c3cb` remains FAILED pending exact owner
-approval for control-only reconciliation of evidence
+The 11:50 UTC production read confirmed that Fit House request
+`a73dbf51-85c7-483a-b707-86a0ba40c3cb` and its review were still FAILED.
+The initial approval named a different SHA. The owner subsequently approved
+exactly one control-only recovery at released SHA
+`8cf5905623f433f07f019f3d7d659c342ecd4e2c` using evidence
 `949d43f71b107cb75a59768b0cf1befae6963ade03982fe38830b14da4ed75bd`.
-The protected dispatch must reverify postflight and obtain a fresh native
-capture before changing control state.
+The 11:59 UTC native capture completed with 231 products and returned
+`VERIFY_NO_CHANGE` for offer 1889. The independent postflight passed.
+
+[Protected run 49281197015](https://github.com/SupplementScout/supplementscout/actions/runs/49281197015)
+repeated both checks and moved the request and review to EXECUTED at
+12:01:18 UTC. The independent 12:02 UTC production read found exactly one
+`VERIFIED_POSTFLIGHT_RECOVERY` event and identical states for all 20
+previously committed offers. The receipt in
+[artifact 16748970790](https://github.com/SupplementScout/supplementscout/actions/runs/49281197015/artifacts/16748970790)
+has SHA-256 `1df77b2fd72cd1149c20d7ccdc8b87f69d12d4766bb0d557f9168c6b16414b87`.
+It records postflight `048a53c3720d385313a651b0d042cdafe92341b23e0b93d402b02b1949aa06b5`,
+idempotency PASS and zero catalogue writes. The request's count of 20
+writes belongs to the original execution `49220528624`. Fit House recovery
+is complete and the original updates must never be replayed.
 
 The retained [Watchdog run](https://github.com/SupplementScout/supplementscout/actions/runs/49237659170)
 measured 410.9 minutes since GitHub created the last PPLabs run at 00:53:35
 UTC. Its 720-minute liveness threshold measures creation gaps, so it does
 not verify individual 09:17 and 21:17 UTC occurrences. GitHub had no
 corresponding new queued, running or completed run after the 09:17 slot at
-the 11:31 UTC check. The earlier run reached independent postflight and
-idempotency, then failed Review Queue publication on the earlier artifact
+the 11:31 UTC check. The last-run check at 12:02 UTC was unchanged. The earlier
+run reached independent postflight and idempotency, then failed Review Queue publication on the earlier artifact
 binding. Verify publication on the next natural PPLabs run.
 
 ### Code release sequence
@@ -127,12 +147,12 @@ the next dependent release.
 | Released | [#667](https://github.com/SupplementScout/supplementscout/pull/667) | `47562ee0d625c7be328098e7dd43079a2a225911` | Receipt-bound PPLabs ledger closeout at 280. |
 | Released | [#655](https://github.com/SupplementScout/supplementscout/pull/655) | `971b9cb9fe6a278a0fc3941346faa72f11c67340` | Proportional stock checks, GYM HIGH seasonal evidence and Fit House idempotency. |
 | Released | [#659](https://github.com/SupplementScout/supplementscout/pull/659) | `f27a1323ee7129e8d963e37f7bf75adb86c51c26` | Shared publisher code for pending-evidence refresh. SQL approval remains separate. |
-| 1 | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `88b91932f10fd1e239c0da378e536c7edb859bf9` | Head before synchronisation with #659. Verify current Draft HEAD and checks for bounded eBay refresh and the 96-row offline onboarding rehearsal. |
-| 2 | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `0080c4b2ad91307bef595b27df5542ed1ec5340b` | eBay restocks after #656. Require a genuine natural restock and independent readback. |
-| 3 | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `a9578789b67f9c202baa5fbb35bd57b8d1e32641` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
-| 4 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `65fad114bf3c3a9cdfed2080dc2593757719d9c6` | H&B verified observation producer and native replay fixture. Reconcile shared SQL tests with #655 and #666. |
-| 5 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B common price registration after #660. Preserve #657 fixtures and the shared classifier when retargeting. |
-| 6 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Seasonal Shopify price proof after #655 and #660. Reconcile the shared policy, runner and SQL test changes with #657 and #662. |
+| Released | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `a1d3287644c1c9c5540ca9866b12e75c2198c160` | Bounded eBay refresh and the 96-row offline onboarding rehearsal. The #659 publisher safeguards were preserved. |
+| 1 | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `0080c4b2ad91307bef595b27df5542ed1ec5340b` | Head before synchronisation with #656. Verify the current draft before approving eBay restocks and require natural production readback. |
+| 2 | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `a9578789b67f9c202baa5fbb35bd57b8d1e32641` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
+| 3 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `65fad114bf3c3a9cdfed2080dc2593757719d9c6` | H&B verified observation producer and native replay fixture. Reconcile shared SQL tests with #655 and #666. |
+| 4 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B common price registration after #660. Preserve #657 fixtures and the shared classifier when retargeting. |
+| 5 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Seasonal Shopify price proof after #655 and #660. Reconcile the shared policy, runner and SQL test changes with #657 and #662. |
 
 After a stack parent is squash merged, retarget the child onto released main
 and verify its effective patch. For #663 omit the already released #660
@@ -205,11 +225,14 @@ zero active client I/O or lock waits.
 | Current production ledger, 280 | `994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2` |
 | Projected ledger, 281 | `b28ce62d2d5e9f07625bfcb3159a7685d4486825a7dd5add86615bc2ecb8fd61` |
 
-The released verifier finds an empty production pending list. Before apply,
-release a separately reviewed production selection through the existing
-applicator contract, verify definitive hashes and confirmation against that
-release, and renew the preflight and exact owner approval. The existing publisher
-retains its production permissions and the ledger stays at 280 until then.
+The released verifier finds an empty production pending list. Local commit
+`9933612e21732203302fcd30fe69fadbb483495b` prepares the existing SQL for
+selection on production only, preserving every byte of the reviewed proposal
+and pinning its staging exclusion. The selected confirmation for this exact
+local candidate is `cd8d89b293f02f58`. Before apply, release the selection
+through its own exact review, renew the production preflight and obtain
+separate exact approval for SQL application. The existing publisher retains
+its production permissions and the live ledger stays at 280 until then.
 
 Read-only and offline qualification is complete only for the evidence recorded
 per adapter. Full completion requires qualified and naturally verified price
@@ -223,7 +246,7 @@ The platform remains NO-GO for the 14-day production observation period.
 verified [#665](https://github.com/SupplementScout/supplementscout/pull/665)
 release at `f277923f245294fe23cad6dcd1474fb1c072cf6b`, all 20 committed offer
 states still matched the exact Fit House closeout package. The original
-request `a73dbf51-85c7-483a-b707-86a0ba40c3cb` remains FAILED. On the
+request `a73dbf51-85c7-483a-b707-86a0ba40c3cb` was FAILED at that checkpoint. On the
 released code its idempotency preflight rejected 118 current OOS offers against
 117 expected. The signed prior OOS decision for offer 1889 was dropped when
 the current restock was counted. Source reconciliation also missed the
@@ -248,9 +271,8 @@ Before the releases, synchronised Draft heads with green Full CI and Project Gua
 [#666](https://github.com/SupplementScout/supplementscout/pull/666)
 `fcaa991de8d1ba65c1c4b8e53cb2d7d6e354fed8`. The release queue and all other
 Draft heads are recorded in the canonical checkpoint included in #661.
-After the #655 release, fresh Fit House source evidence and the separate
-control-only approval are the next prerequisites. The eBay and 6 Pack
-steps do not gate Fit House closeout.
+The Fit House closeout recorded above completed after #656 with separately
+approved control authority and fresh source evidence.
 The approved PPLabs allowlist precedes seasonal validation.
 H&B registration accepts either the original proof or
 the PPLabs-only proof and must precede #663 seasonal SQL. The seasonal SQL
@@ -388,6 +410,19 @@ reached the owner audit and performed zero writes. PR #665 was released at
 `f277923f245294fe23cad6dcd1474fb1c072cf6b`. Exact control closeout requires the
 stock reconciliation correction and a separate owner decision backed by
 current evidence.
+
+**14 December 2026 eBay exact restocks.** The first scheduled attempt
+can qualify a stock-only return for an existing listing with two matching
+native Browse reads that both say `IN_STOCK` for home delivery. Both reads
+verify the exact listing, GTIN, business seller, GBP price and delivery terms.
+The existing atomic executor consumes the approval within the source freshness
+window. Independent postflight checks one stock change and zero price history
+changes per restock. A fresh read-only replay confirms the same listing and
+requires no commercial update. The source and database regression tests
+exercise failed deliveries, absent availability, commercial drift and replay.
+The two retained reads of eight exact listings contained no qualified
+restocks. One row also showed changed commercial terms. Production restock
+verification remains pending a separate code release and a natural run.
 
 **13 December 2026 eBay and GYM HIGH ordinary prices â€” code released.**
 Both use the existing common price policy and guarded atomic executor. The

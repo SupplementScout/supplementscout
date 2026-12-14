@@ -39,7 +39,7 @@ const {
   normalizeConnectionString,
   withPostgresRoleSession,
 } = require("./lib/retailer-offer-sync/production-role-session");
-const { canonicalHash, sortedStrings, validateAppliedPriceDeltas } = require("./lib/ebay-artifact-bound-contract");
+const { canonicalHash, sortedStrings, validateAppliedCommercialDeltas } = require("./lib/ebay-artifact-bound-contract");
 
 const ROOT = path.resolve(__dirname, "..");
 const CONFIG_PATH = path.join(
@@ -925,7 +925,7 @@ function validateEbayApplyArtifacts({ run, artifact, files }) {
   const executionIds = sortedStrings(apply.execution_offer_ids || []);
   const reviewIds = sortedStrings((apply.review_rows || []).map((row) => row.offer_id));
   invariant(executionIds.length === executableCount && new Set(executionIds).size === executableCount && reviewIds.length === reviewCount && new Set(reviewIds).size === reviewCount && executionIds.every((id) => !reviewIds.includes(id)), "eBay apply scope drift");
-  validateAppliedPriceDeltas(apply, postflight, { event: run.event, attempt: run.run_attempt });
+  validateAppliedCommercialDeltas(apply, postflight, { event: run.event, attempt: run.run_attempt });
   invariant(postflight.result === "PASS" && postflight.approved_mapping_count === MEMBERSHIP.count && postflight.executable_plan_count === executableCount && postflight.freshness_change_count === executableCount && postflight.executed_plan_count === executableCount && postflight.review_row_count === reviewCount && postflight.blocked_row_count === 0, "eBay postflight scope drift");
   invariant(/^sha256:[0-9a-f]{64}$/.test(artifact.digest || ""), "eBay apply artifact digest missing");
   return { apply, postflight, verification, postflightFileSha256: postflightFile.sha256 };

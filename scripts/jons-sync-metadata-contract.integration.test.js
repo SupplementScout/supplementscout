@@ -56,6 +56,27 @@ test("source-bound stock, price and URL plans validate and apply atomically",{sk
     const approval=JSON.parse(query(container,database,`select public.approve_product_import_plan(${literal(JSON.stringify(stock))}::jsonb,${literal("b".repeat(64))},'metadata-contract','integration',now()+interval '10 minutes')::text;`));
     query(container,database,`select public.apply_approved_product_import_plan(${literal(approval.approval_id)}::uuid,${literal("b".repeat(64))},${literal(stock.meta.plan_fingerprint)},${literal(stock.meta.source_row_fingerprint)},970101,'feed','metadata-contract');`);
     assert.equal(query(container,database,"select in_stock::text||'|'||to_char(last_checked_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"') from public.offers where id=970101;"),`false|${captured}`);
+    const historyBeforeRestock = query(container, database, "select count(*) from public.price_history where offer_id=970101;");
+    const restockedAt = new Date(Date.now() - 30_000).toISOString();
+    const restock = buildExistingOfferUpdatePlan({
+      ...state, offer: { ...state.offer, in_stock: false, last_checked_at: captured },
+      source: { ...source, in_stock: true }, sourceCapturedAt: restockedAt, sourceSnapshotFingerprint: snapshot,
+    }).plan;
+    assert.equal(restock.price_history.action, "noop");
+    const artifactHash = "c".repeat(64);
+    const restockApproval = JSON.parse(query(container, database,
+      `select public.approve_product_import_plan(${literal(JSON.stringify(restock))}::jsonb,${literal(artifactHash)},'metadata-restock','integration',now()+interval '10 minutes')::text;`));
+    const applyRestock = `select public.apply_approved_product_import_plan(${literal(restockApproval.approval_id)}::uuid,${literal(artifactHash)},${literal(restock.meta.plan_fingerprint)},${literal(restock.meta.source_row_fingerprint)},970101,'feed','metadata-restock')::text;`;
+    const receipt = JSON.parse(query(container, database, applyRestock));
+    assert.equal(String(receipt.offer_id), "970101");
+    assert.equal(receipt.price_history_id ?? null, null);
+    const readback = "select concat_ws('|',in_stock::text,price,shipping_cost,total_price,url,to_char(last_checked_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.MS\"Z\"')) from public.offers where id=970101;";
+    assert.equal(query(container, database, readback),
+      `true|${state.offer.price}|${state.offer.shipping_cost}|${state.offer.total_price}|${state.offer.url}|${restockedAt}`);
+    const replay = exec(container, ["psql", "-X", "--no-psqlrc", "-v", "ON_ERROR_STOP=1", "-U", "postgres", "-d", database, "-c", applyRestock]);
+    assert.notEqual(replay.status, 0);
+    assert.match(output(replay), /already consumed/);
+    assert.equal(query(container, database, "select count(*) from public.price_history where offer_id=970101;"), historyBeforeRestock);
     const unknown=reseal({...stock,meta:{...stock.meta,unexpected:"blocked"}}),badSha=reseal({...stock,meta:{...stock.meta,source_snapshot_sha256:"BAD"}}),stale=reseal({...stock,meta:{...stock.meta,source_captured_at:"2020-01-01T00:00:00Z"}}),create=reseal({...stock,product:{action:"create",values:{}}});
     for(const plan of [unknown,badSha,stale,create])expectBlocked(container,database,plan);
   }catch(error){primary=error;throw error}finally{const stopped=run("docker",["rm","-f",container],30000);if(!primary&&stopped.status!==0)assert.fail(`stop postgres: ${output(stopped)}`)}
