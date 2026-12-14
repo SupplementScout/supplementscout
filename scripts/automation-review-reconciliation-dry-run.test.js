@@ -425,6 +425,34 @@ test("matching approved evidence stays immutable instead of becoming REFRESH", (
   assert.equal(output.expected.final_active_review_count_for_ebay, 2);
 });
 
+test("eBay withholds both changed and resolved approved evidence while publishing unrelated rows", () => {
+  const fixture = writeFixture();
+  const options = sourceOptions(fixture.directory);
+  const source = { ...verifySourceArtifact(options), options };
+  const [changed, unaffected] = activeRows();
+  const protectedChanged = { ...changed, review_status: "APPROVED" };
+  const protectedResolved = {
+    ...active("600", "2748", "c".repeat(64), "UPDATE_PRICE", "COMMERCIAL_CHANGE"),
+    review_status: "APPROVED", expires_at: "2026-10-01T12:00:00Z",
+  };
+  const initial = [protectedChanged, unaffected, protectedResolved];
+  const exactBefore = structuredClone(initial);
+  const rows = buildManifestRows(source, initial, initial);
+  const output = buildOutput(source, baseline(initial), rows, options.output, {});
+
+  assert.deepEqual(output.lifecycle_consistency.deferred_approved_offer_ids, [changed.offer_id, "2748"]);
+  assert.deepEqual(output.lifecycle_consistency.deferred_approved_review_ids, [changed.id, "600"]);
+  assert.equal(output.lifecycle_consistency.manifest_row_count, 2);
+  assert.equal(output.lifecycle_consistency.publication_review_row_count, 1);
+  assert(output.request.operations.some(op => op.row?.offer_id === unaffected.offer_id));
+  for (const operation of output.request.operations) {
+    assert(![changed.id, "600"].includes(operation.expected.review_id));
+    assert(![changed.offer_id, "2748"].includes(operation.row?.offer_id));
+  }
+  assert.deepEqual(initial, exactBefore);
+  assert.equal(output.expected.catalogue_writes, 0);
+});
+
 test("one transaction can refresh unchanged evidence and supersede changed evidence", () => {
   const fixture = writeFixture();
   const options = sourceOptions(fixture.directory);

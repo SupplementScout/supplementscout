@@ -25,6 +25,7 @@ const {
   buildRowLevelOfferResults,
   buildVariantEvidence,
   collectCanonicalVariantEvidence,
+  createManualDryRunPlanner,
   formatPreflightReport,
   getExternalGtin,
   getProductLevelGtin,
@@ -7103,6 +7104,31 @@ test("manual Stage 2 existing-product import creates full identity, is idempoten
   assert.equal(supabase.tables.offers[0].retailer_product_id, supabase.tables.retailer_products[0].id);
   assert.equal(supabase.tables.offers[0].product_variant_id, supabase.tables.product_variants[0].id);
   assert.equal(supabase.writes.some((write) => write.table === "products"), false);
+});
+
+test("manual dry-run planner shares only retailer reads within one planning session", async () => {
+  const row = baseFeedRow({ gtin: "manual-retailer-gtin" });
+  const supabase = createMockSupabase();
+  const from = supabase.from.bind(supabase);
+  const reads = [];
+  supabase.from = (table) => {
+    reads.push(table);
+    return from(table);
+  };
+  setSupabaseForTests(supabase);
+
+  const plan = createManualDryRunPlanner();
+  const first = await plan([row]);
+  const second = await plan([row]);
+  assert.equal(first.planned, 1);
+  assert.equal(second.planned, 1);
+  assert.deepEqual(first.report.approvedRows[0].importPlan.expected_state,
+    second.report.approvedRows[0].importPlan.expected_state);
+  assert.equal(reads.filter((table) => table === "retailers").length, 1);
+  assert.equal(reads.filter((table) => table === "retailer_products").length, 2);
+  await createManualDryRunPlanner()([row]);
+  assert.equal(reads.filter((table) => table === "retailers").length, 2);
+  assert.equal(supabase.writes.length, 0);
 });
 
 test("manual import with ambiguous defaults blocks before any write", async () => {

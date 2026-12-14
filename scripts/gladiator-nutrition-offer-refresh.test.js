@@ -317,7 +317,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // Phase 14B preserves numeric source options in explicit identity-only v5.
     // Default v2 and reviewed V2 NEW rejection retain their regression coverage.
     // Exact reviewed Shopify creation image evidence is checked only on its opted-in dry run.
-    "scripts/import-products.js": "649839d3afacf2dfbaa49115690f0d451b0edfb772e5017846c2bbf7cfeb3795",
+    // eBay can reuse retailer metadata within a read-only planning session.
+    "scripts/import-products.js": "9de551390f1c58bb2d9ed79115be539a8cef7ddcdb8d7799f281f3710f3a6f33",
     "supabase/migrations/20260718170000_add_read_only_mixed_batch_validator.sql": "09ece7d68328ee7e383375f6d13f55933e7c18be88137fa0108046d69f121510",
   };
   for (const [relative, expected] of Object.entries(immutable)) assert.equal(sha256Text(path.join(ROOT, relative)), expected, relative);
