@@ -651,6 +651,33 @@ recognises the shared expiry installed by H&B registration and preserves it.
 The H&B observation recorder and pending-review publisher have independent
 function lineage and their own application approvals.
 
+**14 December 2026 receipt-backed seasonal continuity.** Fit House run
+[`49354699442`](https://github.com/SupplementScout/supplementscout/actions/runs/49354699442)
+left 19 exact offers with a proven earlier observation on the same UTC day.
+All 19 matched the immediate before-state and current after-state of a
+committed timestamp-only refresh. The bounded proposed predicate reproduced
+all 19 matches in a production read-only query at 18:46 UTC. This verifies the
+continuity check for those offers. Each future commercial change still needs
+its own native quote, both fresh captures and the existing price guards.
+
+The shared validator proposal checks continuity through the existing mixed
+execution ledger. The runner uses the existing read-only validator and gets
+only the matching receipt reference. Registration and approval verify that
+reference against the same protected state. The rollback restores the two
+previous function bodies. Normal exact-timestamp evidence, daily history
+deduplication, publication restrictions and current role grants are preserved.
+The runner stays on the installed contract until separate selected migration
+registration, approval and receipt-bound closeout. Verify a qualifying price
+change on a natural run after activation.
+
+**14 December 2026 eBay seasonal source check.** At 18:52 UTC, two native
+Browse reads agreed for six exact existing listings with previously confirmed
+price changes. All returned GBP prices, verified listing continuity and
+home-delivery availability. None returned a `marketingPrice` object in this
+sample. The stored regular-price series is still required. Keep verified
+ordinary prices on the existing path and qualify a genuine promotion before
+enabling seasonal treatment for eBay.
+
 **14 December 2026 mixed seasonal prices — Fit House and Jon's candidate.**
 The shared refresh uses native Shopify GBP quotes and the existing durable
 price observations for exact seasonal discounts and returns. Two identical

@@ -1,9 +1,12 @@
 const { compareTimestamps, timestampEpochNanoseconds } = require("../canonical-timestamp");
+const { migrationBinding } = require("../environment-migrations");
 const { fingerprint } = require("./artifacts");
 const { qualifySeasonalPricePair, qualifySeasonalPriceQuote } = require("./classifier");
 
 // Match the existing two-capture validator's 15-minute source window.
 const CONFIRMED_PRICE_WINDOW_NS = 15n * 60n * 1_000_000_000n;
+const RECEIPT_ANCHOR_MIGRATION = "20261214190000_enable_receipt_backed_seasonal_anchors";
+const RECEIPT_QUERY_LIMIT = 100;
 
 // Anchor the current exact offer first. An offer ID can outlive a mapping or
 // variant change, so an older regular price must belong to the anchored series.
@@ -27,9 +30,12 @@ const SEASONAL_PRICE_HISTORY = `
     and m.external_product_id = requested.external_product_id and m.external_variant_id = requested.external_variant_id
   join lateral (
     select h.id, h.identity_series_id, h.checked_at, h.source_importer, h.source_run_id, h.evidence_status,
-      count(*) over () as matching_anchors
+      count(*) over (partition by h.checked_at) as matching_anchors
     from public.price_history h
-    where h.offer_id = o.id and h.checked_at = o.last_checked_at and h.identity_series_id is not null
+    where h.offer_id = o.id and h.identity_series_id is not null
+      and (case when $4::boolean then h.checked_at < o.last_checked_at and h.evidence_status = 'proven'
+        and h.checked_at >= date_trunc('day', o.last_checked_at at time zone 'UTC') at time zone 'UTC'
+        else h.checked_at = o.last_checked_at end)
       and h.currency = 'GBP' and h.in_stock
       and ((h.evidence_status = 'proven' and h.anomaly_flags in ('{}'::text[], array['PUBLICATION_BLOCKED']::text[]))
         or (requested.kind = 'return-to-regular' and requested.discount_pence * 2 = requested.regular_pence
@@ -37,6 +43,7 @@ const SEASONAL_PRICE_HISTORY = `
           and h.evidence_status = 'quarantined'
           and h.anomaly_flags in (array['LARGE_PERCENT_CHANGE']::text[], array['LARGE_PERCENT_CHANGE','PUBLICATION_BLOCKED']::text[])))
       and h.price = o.price and h.shipping_cost = o.shipping_cost and h.total_price = o.total_price
+    order by h.checked_at desc, h.id desc limit 1
   ) current on current.matching_anchors = 1
   join lateral (
     select h.id, h.checked_at
@@ -72,7 +79,31 @@ function captureWindow(captures, now) {
     expires_at: new Date(Number(expiresAt / 1_000_000n)).toISOString() };
 }
 
-async function readSeasonalPriceAnchors(client, retailerId, targets, witnesses, firstAt) {
+async function confirmReceiptAnchors(client, retailerId, older) {
+  const confirmed = [];
+  for (let start = 0; start < older.length; start += RECEIPT_QUERY_LIMIT) {
+    const page = older.slice(start, start + RECEIPT_QUERY_LIMIT);
+    const candidates = page.map(row => ({ offer_id: row.offer_id, history_id: row.current_history_id }));
+    const { rows: [response] } = await client.query("select public.validate_retailer_offer_sync_batch_read_only($1::jsonb) result", [
+      JSON.stringify({ kind: "seasonal-receipt-continuity-v1", retailer_id: String(retailerId), candidates }),
+    ]);
+    const anchors = response?.result?.anchors;
+    if (response?.result?.kind !== "seasonal-receipt-continuity-v1" || !Array.isArray(anchors)) {
+      throw new Error("Invalid seasonal receipt continuity response");
+    }
+    const byOffer = new Map(anchors.map(row => [row.offer_id, row]));
+    const matched = page.flatMap(row => {
+      const anchor = byOffer.get(row.offer_id);
+      return anchor?.history_id === row.current_history_id && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(anchor.receipt_id)
+        ? [{ ...row, receipt_id: anchor.receipt_id }] : [];
+    });
+    if (matched.length !== anchors.length) throw new Error("Seasonal receipt continuity scope mismatch");
+    confirmed.push(...matched);
+  }
+  return confirmed;
+}
+
+async function readSeasonalPriceAnchors(client, retailerId, targets, witnesses, firstAt, allowReceipts = false) {
   if (!witnesses.length) return [];
   const byOffer = new Map(targets.map(target => [target.offer_id, target]));
   const requested = witnesses.map(witness => {
@@ -80,7 +111,13 @@ async function readSeasonalPriceAnchors(client, retailerId, targets, witnesses, 
     const { retailer_product_id, external_product_id, external_variant_id, last_checked_at, shipping_cost } = target;
     return { ...witness, retailer_product_id, external_product_id, external_variant_id, last_checked_at, shipping_cost };
   });
-  const { rows } = await client.query(SEASONAL_PRICE_HISTORY, [JSON.stringify(requested), retailerId, firstAt]);
+  const { rows } = await client.query(SEASONAL_PRICE_HISTORY, [JSON.stringify(requested), retailerId, firstAt, false]);
+  if (allowReceipts && rows.length < requested.length) {
+    const anchored = new Set(rows.map(row => row.offer_id));
+    const remaining = requested.filter(row => !anchored.has(row.offer_id));
+    const { rows: older } = await client.query(SEASONAL_PRICE_HISTORY, [JSON.stringify(remaining), retailerId, firstAt, true]);
+    rows.push(...await confirmReceiptAnchors(client, retailerId, older));
+  }
   const byWitness = new Map(requested.map(row => [row.offer_id, row]));
   return rows.map(history => ({ retailer_id: String(retailerId), ...byWitness.get(history.offer_id), ...history }));
 }
@@ -102,16 +139,17 @@ function bindSeasonalPriceEvidence(anchors, witnesses, captures, now = new Date(
   return window ? sealQualifiedAnchors(anchors, witnesses, window) : [];
 }
 
-async function readSeasonalPriceEvidence(client, retailerId, targets, witnesses, captures, now = new Date()) {
+async function readSeasonalPriceEvidence(client, retailerId, targets, witnesses, captures, now = new Date(), allowReceipts = false) {
   if (!witnesses.length) return [];
   const window = captureWindow(captures, now);
   if (!window) return [];
-  const anchors = await readSeasonalPriceAnchors(client, retailerId, targets, witnesses, window.captures.first_at);
+  const anchors = await readSeasonalPriceAnchors(client, retailerId, targets, witnesses, window.captures.first_at, allowReceipts);
   return sealQualifiedAnchors(anchors, witnesses, window);
 }
 
 async function prepareSeasonalPriceConfirmation({
   snapshot, rows, readQuotes, readHistory, retailerId, needsConfirmation, nativeIdentity = false,
+  allowReceipts = migrationBinding("PRODUCTION").versions.includes(RECEIPT_ANCHOR_MIGRATION),
 }) {
   if (!rows.length) return null;
   const firstQuotes = new Map((await readQuotes(snapshot, rows)).map(quote => [quote.external_variant_id, quote]));
@@ -125,13 +163,13 @@ async function prepareSeasonalPriceConfirmation({
   const classified = new Set(provisional.map(candidate => candidate.offer_id));
   const eligible = targets.filter(row => classified.has(String(row.offer_id)));
   const anchors = needsConfirmation ? null : await readHistory(client =>
-    readSeasonalPriceAnchors(client, retailerId, eligible, provisional, snapshot.captured_at));
-  return { snapshot, rows, targets: eligible, firstQuotes, anchors, readQuotes, readHistory, retailerId };
+    readSeasonalPriceAnchors(client, retailerId, eligible, provisional, snapshot.captured_at, allowReceipts));
+  return { snapshot, rows, targets: eligible, firstQuotes, anchors, readQuotes, readHistory, retailerId, allowReceipts };
 }
 
 async function confirmSeasonalPrices(prepared, secondSnapshot, secondSourceVariants) {
   if (!prepared) return { witnesses: [], evidence: [] };
-  const { snapshot, rows, targets, firstQuotes, anchors, readQuotes, readHistory, retailerId } = prepared;
+  const { snapshot, rows, targets, firstQuotes, anchors, readQuotes, readHistory, retailerId, allowReceipts } = prepared;
   const anchorIds = new Set((anchors || []).map(anchor => anchor.offer_id));
   const eligible = anchors ? targets.filter(target => anchorIds.has(String(target.offer_id))) : targets;
   if (!eligible.length) return { witnesses: [], evidence: [] };
@@ -147,7 +185,7 @@ async function confirmSeasonalPrices(prepared, secondSnapshot, secondSourceVaria
     first_source_fingerprint: snapshot.semantic_source_fingerprint, second_source_fingerprint: secondSnapshot.semantic_source_fingerprint,
   };
   const evidence = anchors ? bindSeasonalPriceEvidence(anchors, witnesses, captures)
-    : witnesses.length ? await readHistory(client => readSeasonalPriceEvidence(client, retailerId, eligible, witnesses, captures)) : [];
+    : witnesses.length ? await readHistory(client => readSeasonalPriceEvidence(client, retailerId, eligible, witnesses, captures, undefined, allowReceipts)) : [];
   return { witnesses, evidence };
 }
 
