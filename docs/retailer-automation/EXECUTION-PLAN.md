@@ -40,7 +40,7 @@ passed. [Main Full](https://github.com/SupplementScout/supplementscout/actions/r
 passed at that exact released commit. The pending SQL retains its separate
 owner approval boundary.
 
-The owner approved #660 at exact HEAD `d53c47256dd65b77bd0e78d17eec95715dd0b31d`.
+The owner approved PR #660 at exact HEAD `d53c47256dd65b77bd0e78d17eec95715dd0b31d`.
 It squash merged at `7bced7322c5f2e37df714eef79dbe992cc44a9a9` with reviewed tree
 `e0b4f410d8632772a01002bdc9988e2f18abcc86`. The automatic
 [Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/9iEeiqzuaCXZepim4LQQxaCrPMuM)
@@ -48,21 +48,27 @@ is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/act
 and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49260118734)
 passed at the exact released commit.
 
-The protected PPLabs applicator committed the separately approved
-`20261213150000_enable_pplabs_confirmed_price_policy.sql` once, moving the
-production ledger from 279 to 280. Independent postflight verified the new
-ledger fingerprint `994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2`,
-unchanged catalogue counts and restricted validator permissions. The original
-repository closeout receipt has SHA-256
-`65b02e85f560a1d6f381fe531ad0e449fe75a7b86dbc97dbacbfc8b1aa9401ec`.
-The receipt-bound repository release and natural PPLabs verification are next.
+The owner approved [PR #667](https://github.com/SupplementScout/supplementscout/pull/667)
+at exact HEAD `47562ee0d625c7be328098e7dd43079a2a225911`.
+It squash merged at `b0cf8855c6544e9673c1055013eec18134fb2e1f` with the exact
+reviewed tree `c4f5960004769f7c677069a40d07771616bfac6f`.
+The automatic [Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/8PXDBiWSoC7o22gAyuEXyKakNcUu)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49265390351)
+and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49265390247)
+passed at that exact released commit. The public site returned HTTP 200.
+The released selector agrees with production at 280 entries and zero
+pending migrations. The first natural PPLabs run on the closeout release is
+the next production check for confirmed prices and Review Queue publication.
+On the last [natural run](https://github.com/SupplementScout/supplementscout/actions/runs/49188002494),
+refresh succeeded and publication failed at source artifact binding. That run
+predates the released correction.
 
 The 10:16 UTC production read confirmed all 20 committed Fit House offer
 states, no newer offer or mapping checks and no active Fit House request.
 The exact request and its review stay FAILED. The composed #655 candidate
-preserves the verified stock correction. Shopify returned HTTP 429 on the
-subsequent fresh read-only qualification. #655 is the next Fit House code
-release after #660. After the stock correction is released, require a new successful
+preserves the verified stock correction. The 10:18 UTC native Shopify read
+returned HTTP 429 before retrieving the first page. #655 is the next Fit
+House code release. After release, require a new successful
 native capture, independent postflight and idempotency and separate exact
 owner approval before the existing control-only recovery dispatch.
 
@@ -80,15 +86,15 @@ the next dependent release.
 | Released | [#661](https://github.com/SupplementScout/supplementscout/pull/661) | `8705d98b17e53f69f9239c0ac5fbffbd6e95f3a2` | PPLabs publication binding. Verify scheduled publication on a natural run. |
 | Released | [#666](https://github.com/SupplementScout/supplementscout/pull/666) | `dbe8ccc4a1709ed8afd055ce608d668ee6fd9e30` | Selected migration preflight reader. SQL approval remains separate. |
 | Released | [#660](https://github.com/SupplementScout/supplementscout/pull/660) | `d53c47256dd65b77bd0e78d17eec95715dd0b31d` | Capture-bound approval expiry before #655, #662 and #663. |
-| 1 | PPLabs receipt closeout | â€” | Align the production ledger binding with the applied receipt, then verify a natural PPLabs run. |
-| 2 | [#655](https://github.com/SupplementScout/supplementscout/pull/655) | `055b1a7c8500edf982fbb1e6319daa9bd151c4f8` | Previous stacked head. Synchronise with released main and preserve the proportional stock, GYM HIGH seasonal and Fit House correction scope. |
-| 4 | [#659](https://github.com/SupplementScout/supplementscout/pull/659) | `eecf5dc54abffd3243fee409f7a91136d0ad10dc` | Refresh unchanged pending review evidence. Qualify the shared publisher with #656. SQL remains a separate proposal. |
-| 5 | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `88b91932f10fd1e239c0da378e536c7edb859bf9` | Bounded eBay refresh and the 96-row offline onboarding rehearsal. Preserve #659 publisher coverage. |
-| 6 | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `0080c4b2ad91307bef595b27df5542ed1ec5340b` | eBay restocks after #656. Require a genuine natural restock and independent readback. |
-| 7 | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `a9578789b67f9c202baa5fbb35bd57b8d1e32641` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
-| 8 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `65fad114bf3c3a9cdfed2080dc2593757719d9c6` | H&B verified observation producer and native replay fixture. Reconcile shared SQL tests with #655 and #666. |
-| 9 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B common price registration after #660. Preserve #657 fixtures and the shared classifier when retargeting. |
-| 10 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Seasonal Shopify price proof after #655 and #660. Reconcile the shared policy, runner and SQL test changes with #657 and #662. |
+| Released | [#667](https://github.com/SupplementScout/supplementscout/pull/667) | `47562ee0d625c7be328098e7dd43079a2a225911` | Receipt-bound PPLabs ledger closeout at 280. |
+| 1 | [#655](https://github.com/SupplementScout/supplementscout/pull/655) | `039dd3972d710a8c9ec9edec217fc0407818231b` | Head before synchronisation with #667. Verify the current Draft head and checks before approving the stock, GYM HIGH seasonal and Fit House changes. |
+| 2 | [#659](https://github.com/SupplementScout/supplementscout/pull/659) | `eecf5dc54abffd3243fee409f7a91136d0ad10dc` | Refresh unchanged pending review evidence. Qualify the shared publisher with #656. SQL remains a separate proposal. |
+| 3 | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `88b91932f10fd1e239c0da378e536c7edb859bf9` | Bounded eBay refresh and the 96-row offline onboarding rehearsal. Preserve #659 publisher coverage. |
+| 4 | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `0080c4b2ad91307bef595b27df5542ed1ec5340b` | eBay restocks after #656. Require a genuine natural restock and independent readback. |
+| 5 | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `a9578789b67f9c202baa5fbb35bd57b8d1e32641` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
+| 6 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `65fad114bf3c3a9cdfed2080dc2593757719d9c6` | H&B verified observation producer and native replay fixture. Reconcile shared SQL tests with #655 and #666. |
+| 7 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B common price registration after #660. Preserve #657 fixtures and the shared classifier when retargeting. |
+| 8 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Seasonal Shopify price proof after #655 and #660. Reconcile the shared policy, runner and SQL test changes with #657 and #662. |
 
 After a stack parent is squash merged, retarget the child onto released main
 and verify its effective patch. For #663 omit the already released #660
@@ -96,12 +102,12 @@ changes while retaining the seasonal proof. File overlaps require the union
 of the relevant behavior and tests. Reseal workflow fingerprints to the exact
 resulting workflow bytes.
 
-The current virtual merge checks found no conflicts for #659, #658 and #657
-against released main, or for #656 over #659 and #664 over #656. For #662
-preserve the #660 checkpoint and combine the H&B SQL fixtures from #657.
-For #663 retain the #655 checkpoint and exact workflow pin, then reconcile
-the common classifier, Fit House runner and SQL fixtures with #662 after
-its lineage is fixed. These are draft composition checks.
+Virtual merges after #667 found no conflicts for #659, #658 and #657 against
+released main, or for #656 over #659 and #664 over #656. #662 over #657
+needs the common confirmed-price SQL fixtures combined. #663 over #655 needs
+the checkpoint and Gladiator workflow pin reconciled. Preserve the shared
+classifier, Fit House runner and SQL behavior from #662 in the final #663
+composition. Recheck each Draft on its actual released base.
 
 ### Database decisions and completion criteria
 
@@ -129,8 +135,11 @@ A separate production read at 10:07:35 UTC verified the validator SHA-256
 the same OID, restricted ACL and security settings. The
 [generated receipt](evidence/PPLABS-CONFIRMED-PRICE-PRODUCTION-280-CLOSEOUT-2026-12-14.json)
 has SHA-256 `65b02e85f560a1d6f381fe531ad0e449fe75a7b86dbc97dbacbfc8b1aa9401ec`.
-Next, release the matching repository binding and verify confirmed-price
-behaviour on a natural PPLabs run with the existing 09:17 and 21:17 UTC schedule.
+The #667 repository binding matches production at 280 entries. The released
+read-only verifier found no pending migrations, and the 10:31 UTC read matched
+the installed validator body and restricted permissions. Verify confirmed
+prices and publication on a natural PPLabs run with the existing 09:17 and
+21:17 UTC schedule.
 Other SQL files in #657, #659, #662 and #663 remain separate proposals. The
 PPLabs ledger closeout and H&B registration precede #663 seasonal SQL.
 
@@ -165,16 +174,16 @@ requires the correction to be released, separate exact owner approval of
 evidence `949d43f71b107cb75a59768b0cf1befae6963ade03982fe38830b14da4ed75bd`,
 and a fresh protected recheck. No closeout or catalogue replay ran.
 
-Synchronised Draft heads with green Full CI and Project Guardian are
+Before the releases, synchronised Draft heads with green Full CI and Project Guardian were
 [#661](https://github.com/SupplementScout/supplementscout/pull/661)
 `8705d98b17e53f69f9239c0ac5fbffbd6e95f3a2` and
 [#666](https://github.com/SupplementScout/supplementscout/pull/666)
 `fcaa991de8d1ba65c1c4b8e53cb2d7d6e354fed8`. The release queue and all other
 Draft heads are recorded in the canonical checkpoint included in #661.
-After these PPLabs priorities, the next Fit House code prerequisites are #660
-and then #655. The eBay and 6 Pack steps do not gate Fit House closeout.
-For the SQL sequence, apply the separately approved PPLabs allowlist before
-seasonal validation. H&B registration accepts either the original proof or
+After #660 and the PPLabs closeout, #655 is the remaining Fit House code
+prerequisite. The eBay and 6 Pack steps do not gate Fit House closeout.
+The approved PPLabs allowlist precedes seasonal validation.
+H&B registration accepts either the original proof or
 the PPLabs-only proof and must precede #663 seasonal SQL. The seasonal SQL
 recognises the shared expiry installed by H&B registration and preserves it.
 The H&B observation recorder and pending-review publisher have independent

@@ -181,8 +181,9 @@ test("PostgreSQL validates exact confirmed price-only scope and rejects every wi
   assert.notEqual(sameSession.status, 0, "one confirmation never grants subsequent requests authority");
   const pplabsForward = "supabase/migrations/20261213150000_enable_pplabs_confirmed_price_policy.sql";
   const pplabsRollback = "supabase/rollbacks/20261213150000_enable_pplabs_confirmed_price_policy_rollback.sql";
-  const pplabsPending = require("./lib/environment-migrations").PENDING_MIGRATIONS.PRODUCTION
-    .find(migration => migration.filename === path.basename(pplabsForward));
+  const pplabsReceipt = require("../docs/retailer-automation/evidence/PPLABS-CONFIRMED-PRICE-PRODUCTION-280-CLOSEOUT-2026-12-14.json");
+  const pplabsPending = pplabsReceipt.repository_updates
+    .find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from[0];
   const verifyPplabsPreflight = () => verifySelectedMigrationPreflight(preflightClient, [pplabsPending], path.join(ROOT, "supabase/migrations"));
   assert.deepEqual(await verifyPplabsPreflight(), [{ filename: pplabsPending.filename, result: "PASS", blockers: [] }]);
   const prePplabs = JSON.parse(exec(lineageSql));
