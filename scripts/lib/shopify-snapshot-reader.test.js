@@ -81,7 +81,8 @@ test("Shopify seasonal quotes require exact GBP variant data and the ordinary si
     id: 10, handle: "sample", requires_selling_plan: false,
     variants: [{ id: 20, sku: "V-20", title: "Vanilla", available: true, price: 1500, compare_at_price: 3000 }],
   };
-  async function capture({ currency = "GBP", product = listing, catalogue = snapshot, row = source } = {}) {
+  async function capture({ currency = "GBP", product = listing, catalogue = snapshot, row = source,
+    contentType = "application/json", encode = JSON.stringify } = {}) {
     const calls = [];
     const quotes = await readShopifySeasonalQuotes(catalogue, [{ target, source: row }], { fetchImpl: async (url, options) => {
       assert.equal(url.origin, snapshot.store_origin);
@@ -89,13 +90,22 @@ test("Shopify seasonal quotes require exact GBP variant data and the ordinary si
       assert.equal(url.searchParams.get("_ss_no_cache"), catalogue.captured_at);
       assert.equal(options.redirect, "error");
       calls.push(url.pathname);
-      return new Response(JSON.stringify(url.pathname === "/cart.js" ? { currency } : product),
-        { headers: { "content-type": "application/json" } });
+      return new Response(encode(url.pathname === "/cart.js" ? { currency } : product),
+        { headers: { "content-type": contentType } });
     } });
     return { calls, quotes };
   }
   const first = await capture();
   assert.deepEqual(first.calls, ["/cart.js", "/products/sample.js"]);
+  assert.deepEqual(await capture({ contentType: "text/javascript; charset=utf-8" }), first);
+  assert.deepEqual(await capture({
+    contentType: "text/javascript; charset=utf-8",
+    encode: value => `ShopifyCallback(${JSON.stringify(value)})`,
+  }), { calls: ["/cart.js"], quotes: [] });
+  assert.deepEqual(await capture({
+    contentType: "text/javascript; charset=utf-8",
+    encode: value => value.currency ? JSON.stringify(value) : `ShopifyCallback(${JSON.stringify(value)})`,
+  }), { calls: ["/cart.js", "/products/sample.js"], quotes: [] });
   const [quote] = first.quotes;
   assert.equal(quote.currency, "GBP");
   assert.equal(quote.regular_price, "30.00");
@@ -122,6 +132,41 @@ test("Shopify seasonal quotes require exact GBP variant data and the ordinary si
   assert.equal(regular.identity_sha256, quote.identity_sha256);
   assert.equal(qualifySeasonalPricePair({ ...target, price: "15.00", source_identity_sha256: regular.identity_sha256 },
     regular, regular).kind, "return-to-regular");
+});
+
+test("Shopify seasonal capture stops on HTTP 429 and discards that capture", async () => {
+  const products = ["sample", "other"].map((handle, index) => ({
+    id: 10 + index, handle,
+    variants: [{ id: 20 + index, sku: handle, title: handle, available: true, price: "15.00", compare_at_price: "30.00" }],
+  }));
+  const snapshot = {
+    store_origin: "https://example.myshopify.com", market_country: "GB", captured_at: "2026-12-14T20:00:00Z",
+    source_diagnostic: { pagination_completed: true }, products,
+  };
+  const targets = products.map(({ id, handle, variants: [variant] }, index) => {
+    const target = {
+      offer_id: String(300 + index), external_product_id: String(id), external_variant_id: String(variant.id),
+      external_sku: handle, price: "30.00", shipping_cost: "3.99", in_stock: true,
+    };
+    return { target, source: { ...target, price: "15.00" } };
+  });
+  const productPaths = products.map(product => `/products/${product.handle}.js`);
+  for (const limitedPath of productPaths) {
+    const calls = [];
+    const quotes = await readShopifySeasonalQuotes(snapshot, targets, {
+      fetchImpl: async url => {
+        calls.push(url.pathname);
+        if (url.pathname === "/cart.js") return Response.json({ currency: "GBP" });
+        if (url.pathname === limitedPath) {
+          return new Response("{}", { status: 429, headers: { "content-type": "application/json", "retry-after": "60" } });
+        }
+        const product = products[productPaths.indexOf(url.pathname)];
+        return Response.json({ ...product, variants: product.variants.map(variant => ({ ...variant, price: 1500, compare_at_price: 3000 })) });
+      },
+    });
+    assert.deepEqual(quotes, [], limitedPath);
+    assert.deepEqual(calls, ["/cart.js", ...productPaths.slice(0, productPaths.indexOf(limitedPath) + 1)]);
+  }
 });
 
 test("can require an empty page for retailers that return short intermediate pages", async () => {
