@@ -467,11 +467,16 @@ test("preflight verifier is an explicit read-only mode; apply and unrecognized a
 
 test("preflight and applicator share exactly the sealed migration SELECT, with structured blockers", async () => {
   const { selectedMigrationPreflightSql, verifySelectedMigrationPreflight } = require("./lib/selected-migration-preflight");
+  const pplabs = CONTRACTS.PRODUCTION.pending.find(({ filename }) => filename === "20261213150000_enable_pplabs_confirmed_price_policy.sql");
+  const source = fs.readFileSync(path.join(SOURCE, pplabs.filename), "utf8").replaceAll("\r\n", "\n");
+  const pplabsPredicate = source.split("-- SELECTED_MIGRATION_PREFLIGHT_BEGIN")[1].split("-- SELECTED_MIGRATION_PREFLIGHT_END")[0].trim();
+  assert.equal(selectedMigrationPreflightSql(pplabs, SOURCE),
+    `SELECT blockers FROM (\n${pplabsPredicate.replace(/\bINTO v_selected_preflight_blockers\b/g, "").slice(0, -1)}\n) AS selected_preflight(blockers);`);
   const pending=[WITHDRAWAL_PENDING];
   const query=selectedMigrationPreflightSql(pending[0],SOURCE);
   const sql=fs.readFileSync(path.join(SOURCE,pending[0].filename),"utf8").replaceAll("\r\n","\n");
   const embedded=sql.split("-- SELECTED_MIGRATION_PREFLIGHT_BEGIN")[1].split("-- SELECTED_MIGRATION_PREFLIGHT_END")[0].trim();
-  assert.equal(query,embedded.replace(/\binto v_selected_preflight_blockers\b/g,""));
+  assert.equal(query,`SELECT blockers FROM (\n${embedded.replace(/\binto v_selected_preflight_blockers\b/g,"").slice(0,-1)}\n) AS selected_preflight(blockers);`);
   assert.doesNotMatch(query,/\b(insert|update|delete|execute|grant|alter|create)\b/i);
   assert.doesNotMatch(query,/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/);
   const seen=[];

@@ -1,5 +1,15 @@
 # Retailer Automation Consolidation Execution Plan
 
+**14 December 2026 PPLabs migration preflight result.** The read-only
+production activity check found no active control at 07:42 UTC. The verifier
+only recognized lowercase SQL keywords and expected an explicit `blockers`
+alias. The sealed PPLabs SQL uses uppercase keywords and yields `coalesce`.
+The verifier now accepts SQL keyword casing and names the single result
+column while preserving the sealed predicate.
+The forward and rollback SQL hashes, target, ledger expectations and apply
+locks are retained. Applying the migration still requires exact owner
+approval and a fresh preflight.
+
 **13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
 Both use the existing common price policy and guarded atomic executor. The
 first natural schedule can qualify matching prices within the original
