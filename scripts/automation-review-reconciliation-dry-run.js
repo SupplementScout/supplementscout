@@ -5,6 +5,7 @@ const crypto = require("node:crypto");
 const dotenv = require("dotenv");
 const { createClient } = require("@supabase/supabase-js");
 const {
+  approvedReviewReconciliationConflicts,
   buildPublicationRpcRequest,
   fetchActiveExecutionRequests,
   canonicalJson,
@@ -527,7 +528,16 @@ function buildOutput(source, baseline, manifestRows, outputPath, env = process.e
     observed_offer_ids: sortedStrings(source.report.semantic_source_rows.map((row) => row.offer_id)),
     rows: manifestRows,
   };
-  const request = buildPublicationRpcRequest(manifest, baseline.active_rows, { catalogueCounts: baseline.catalogue_counts, executionRequests: baseline.execution_requests });
+  const deferred = approvedReviewReconciliationConflicts(manifest, baseline.active_rows, baseline.execution_requests);
+  const deferredOfferIds = new Set(deferred.map(row => String(row.offer_id)));
+  const publicationManifest = {
+    ...manifest,
+    observed_offer_ids: manifest.observed_offer_ids.filter(id => !deferredOfferIds.has(id)),
+    rows: manifest.rows.filter(row => !deferredOfferIds.has(String(row.offer_id))),
+  };
+  const request = buildPublicationRpcRequest(publicationManifest, baseline.active_rows, {
+    catalogueCounts: baseline.catalogue_counts, executionRequests: baseline.execution_requests,
+  });
   const operationCounts = { CREATE: 0, REFRESH: 0, SUPERSEDE: 0, RESOLVE_BY_SOURCE: 0, EXPIRE: 0 };
   for (const operation of request.operations) operationCounts[operation.op] += 1;
   const expectedAuditDelta = request.operations.length;
@@ -590,6 +600,9 @@ function buildOutput(source, baseline, manifestRows, outputPath, env = process.e
     lifecycle_consistency: {
       source_review_row_count: source.report.review_rows.length,
       manifest_row_count: manifestRows.length,
+      publication_review_row_count: publicationManifest.rows.length,
+      deferred_approved_offer_ids: sortedStrings([...deferredOfferIds]),
+      deferred_approved_review_ids: sortedStrings(deferred.map(row => row.id)),
       duplicate_manifest_fingerprints: manifestRows.length - new Set(manifestRows.map((row) => `${row.retailer_id}:${row.offer_id}:${row.source_row_fingerprint}`)).size,
       known_reason_codes: true,
       retailer_binding: `${RETAILER_ID}:${RETAILER_SLUG}`,

@@ -1,12 +1,18 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const { createHash } = require("node:crypto");
 const { createClient } = require("@supabase/supabase-js");
+const { assertBaselineBeforeState } = require("./automation-review-shared-retailer-worker");
 const { adaptersForWorkerKind } = require("./lib/automation-review-adapter-registry");
+const { canonicalJson, normalizeDecimalString } = require("./lib/canonical-json");
 const { prepareAutomationReviewIdempotencyTransition } = require("./lib/retailer-offer-sync/automation-review-decision");
-const { run: runPostflight } = require("./retailer-offer-refresh-postflight");
+const { summariseCommittedRefresh } = require("./lib/retailer-offer-sync/sequential-execution-progress");
+const { hash: postflightHash, run: runPostflight, verifyPostflight } = require("./retailer-offer-refresh-postflight");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "tmp", "automation-review-execution");
+const APPROVED_EVIDENCE = path.join(ROOT, "docs", "retailer-automation", "evidence");
+const MISSING_RECEIPT = "Missing transaction-scoped refresh evidence";
 const REQUEST_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const ADAPTERS = Object.freeze(Object.fromEntries(adaptersForWorkerKind("shared-retailer").map((entry) => [entry.retailerSlug, entry])));
 
@@ -33,6 +39,8 @@ function assertContext(options, env = process.env) {
   "RECOVERY_CONTEXT_INVALID");
   invariant(env.AUTOMATION_REVIEW_RECOVERY_REQUEST_ID === options.executionRequestId, "RECOVERY_CONTEXT_REQUEST_DRIFT");
   invariant(env.NEXT_PUBLIC_SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY, "RECOVERY_CONTROL_CREDENTIAL_MISSING");
+  invariant(!env.AUTOMATION_REVIEW_RECOVERY_EVIDENCE_SHA256 || (options.mode === "recover"
+    && /^[0-9a-f]{64}$/.test(env.AUTOMATION_REVIEW_RECOVERY_EVIDENCE_SHA256)), "RECOVERY_RECEIPT_APPROVAL_INVALID");
 }
 
 function client(env = process.env) {
@@ -83,6 +91,59 @@ function recoveryTransition(review, request) {
   });
 }
 
+function sha256(value) {
+  return createHash("sha256").update(value).digest("hex");
+}
+
+function recoveryOfferFingerprint(offer) {
+  const { offer_id, price, shipping_cost, total_price, in_stock, url, external_url, last_checked_at } = offer;
+  return postflightHash({ offer_id: String(offer_id), price: normalizeDecimalString(price),
+    shipping_cost: normalizeDecimalString(shipping_cost), total_price: normalizeDecimalString(total_price),
+    in_stock, url, external_url, last_checked_at });
+}
+
+function restoreCommittedEvidence({ request, review, originals, proof, approvedDigest }) {
+  invariant(/^[0-9a-f]{64}$/.test(approvedDigest || "") && sha256(canonicalJson(proof)) === approvedDigest,
+    "RECOVERY_RECEIPT_OWNER_APPROVAL_MISMATCH");
+  const { baseline, execution, postflight } = Object.fromEntries(Object.entries(originals)
+    .map(([name, bytes]) => [name, JSON.parse(bytes)]));
+  invariant(request.error_code === MISSING_RECEIPT && postflight.result === "FAIL" && postflight.reason === MISSING_RECEIPT
+    && postflight.baseline_hash === baseline.evidence_hash
+    && execution.executions === undefined && execution.transaction_scoped_verification === undefined,
+  "RECOVERY_RECEIPT_INCIDENT_MISMATCH");
+  invariant(proof.kind === "automation-review-committed-receipt-recovery-v1"
+    && proof.execution_request_id === request.id && proof.review_id === String(review.id)
+    && proof.retailer_id === String(request.retailer_id) && proof.original_run_id === String(request.run_id)
+    && proof.original_commit_sha === request.commit_sha
+    && proof.review_fingerprint === request.review_fingerprint && proof.plan_fingerprint === request.plan_fingerprint
+    && proof.baseline_hash === request.before_state_hash
+    && Object.entries(originals).every(([name, bytes]) => sha256(bytes) === proof.original_sha256?.[name]),
+  "RECOVERY_RECEIPT_ORIGINAL_BINDING_DRIFT");
+  const { receipt, offer_fingerprints: fingerprints } = proof;
+  const offerIds = new Set(execution.execution_offer_ids.map(String));
+  invariant(receipt?.status === "APPLIED" && receipt.business_writes === Number(request.database_writes)
+    && canonicalJson(receipt.expected_deltas ?? null) === canonicalJson(execution.expected_deltas)
+    && fingerprints && Object.keys(fingerprints).length === offerIds.size && [...offerIds].every(id => Object.hasOwn(fingerprints, id)),
+  "RECOVERY_RECEIPT_SCOPE_DRIFT");
+  const rows = postflight.snapshot.rows.filter(row => offerIds.has(String(row.offer_id))).map(row => {
+    invariant(recoveryOfferFingerprint(row) === fingerprints[row.offer_id], "RECOVERY_RECEIPT_OFFER_STATE_DRIFT");
+    const { offer_id, price, shipping_cost, total_price, in_stock, url, external_url, last_checked_at } = row;
+    return { offer_id, atomic_plan: { offer: { values: { price, shipping_cost, total_price, in_stock, url, last_checked_at } },
+      retailer_product: { values: { external_url } } } };
+  });
+  const child = { child_plan_id: receipt.child_plan_id, artifact: { retailer_id: proof.retailer_id, rows } };
+  const enriched = { ...execution, executions: [receipt],
+    transaction_scoped_verification: summariseCommittedRefresh([child], [{ result: receipt }], execution.expected_deltas) };
+  const verified = verifyPostflight(baseline, postflight.snapshot, enriched);
+  invariant(verified.postflight_hash === postflight.postflight_hash && verified.stock_change_count === 1
+    && verified.freshness_change_count === 20 && verified.price_history_delta === 0, "RECOVERY_RECEIPT_READBACK_DRIFT");
+  const selected = row => String(row.offer_id) === String(review.offer_id);
+  invariant(review.before_state.in_stock !== review.proposed_state.in_stock, "RECOVERY_RECEIPT_APPROVED_STOCK_UNCHANGED");
+  assertBaselineBeforeState(baseline.snapshot.rows.find(selected), review);
+  assertBaselineBeforeState(postflight.snapshot.rows.find(selected), { ...review, before_state: review.proposed_state });
+  return { execution: enriched, verified };
+}
+
 async function run(options, dependencies = {}) {
   const env = dependencies.env || process.env;
   assertContext(options, env);
@@ -95,20 +156,36 @@ async function run(options, dependencies = {}) {
   }
 
   const adapter = ADAPTERS[request.retailer_slug];
+  const approvedDigest = env.AUTOMATION_REVIEW_RECOVERY_EVIDENCE_SHA256 || "";
   env.RETAILER_REFRESH_PROFILE = adapter.sharedEngine.profile;
   const engine = dependencies.engine || require(path.join(ROOT, adapter.sharedEngine.engineModule));
   const baselinePath = findUnique(options.artifactDirectory, `${request.id}-baseline.json`);
-  const executionPath = findUnique(options.artifactDirectory, `${request.id}-execution.json`);
+  let executionPath = findUnique(options.artifactDirectory, `${request.id}-execution.json`);
   const originalPostflightPath = findUnique(options.artifactDirectory, `${request.id}-postflight.json`);
-  const baseline = JSON.parse(fs.readFileSync(baselinePath, "utf8"));
-  const execution = JSON.parse(fs.readFileSync(executionPath, "utf8"));
-  const originalPostflight = JSON.parse(fs.readFileSync(originalPostflightPath, "utf8"));
+  const originals = { baseline: fs.readFileSync(baselinePath), execution: fs.readFileSync(executionPath),
+    postflight: fs.readFileSync(originalPostflightPath) };
+  const baseline = JSON.parse(originals.baseline);
+  const execution = JSON.parse(originals.execution);
+  const originalPostflight = JSON.parse(originals.postflight);
   invariant(baseline.result === "PASS" && baseline.evidence_hash === request.before_state_hash, "RECOVERY_BASELINE_BINDING_DRIFT");
   invariant(execution.result === "PASS_WITH_REVIEW" && execution.executed_plan_count === 20 && execution.execution_offer_ids.includes(String(review.offer_id)), "RECOVERY_EXECUTION_ARTIFACT_DRIFT");
-  invariant(originalPostflight.result === "PASS" && originalPostflight.baseline_hash === baseline.evidence_hash && originalPostflight.stock_change_count === 1 && originalPostflight.freshness_change_count === 20 && originalPostflight.price_history_delta === 0, "RECOVERY_ORIGINAL_POSTFLIGHT_DRIFT");
+  const outDir = dependencies.outDir || OUT;
+  let rebound = null;
+  if (approvedDigest) {
+    const filename = `REVIEW-QUEUE-APPLIED-${request.id}.json`;
+    const evidenceDir = dependencies.evidenceDirectory || APPROVED_EVIDENCE;
+    const proof = JSON.parse(fs.readFileSync(path.join(evidenceDir, filename), "utf8"));
+    rebound = restoreCommittedEvidence({ request, review, originals, proof, approvedDigest });
+  } else {
+    invariant(originalPostflight.result === "PASS" && originalPostflight.baseline_hash === baseline.evidence_hash && originalPostflight.stock_change_count === 1 && originalPostflight.freshness_change_count === 20 && originalPostflight.price_history_delta === 0, "RECOVERY_ORIGINAL_POSTFLIGHT_DRIFT");
+  }
 
-  fs.mkdirSync(OUT, { recursive: true });
-  const recoveryPostflightPath = path.join(OUT, `${request.id}-recovery-postflight.json`);
+  fs.mkdirSync(outDir, { recursive: true });
+  if (rebound) {
+    executionPath = path.join(outDir, `${request.id}-receipt-bound-execution.json`);
+    fs.writeFileSync(executionPath, `${JSON.stringify(rebound.execution, null, 2)}\n`, { flag: "wx" });
+  }
+  const recoveryPostflightPath = path.join(outDir, `${request.id}-recovery-postflight.json`);
   const postflight = await (dependencies.runPostflight || runPostflight)({ profile: adapter.sharedEngine.postflightProfile, mode: "postflight", baseline: baselinePath, execution: executionPath, output: recoveryPostflightPath }, dependencies);
   invariant(postflight.result === "PASS" && postflight.stock_change_count === 1 && postflight.freshness_change_count === 20 && postflight.price_history_delta === 0, "RECOVERY_POSTFLIGHT_FAILED");
 
@@ -132,14 +209,15 @@ async function run(options, dependencies = {}) {
     price_history_delta: postflight.price_history_delta,
     database_writes: Number(request.database_writes),
     idempotency_result: "PASS",
+    ...(rebound ? { recovery_evidence_sha256: approvedDigest, original_reconstructed_postflight_hash: rebound.verified.postflight_hash } : {}),
   };
   const result = await db.rpc("reconcile_automation_review_verified_postflight", { p_execution_request_id: request.id, p_actor: `github-actions:${env.GITHUB_ACTOR || "unknown"}`, p_evidence: evidence });
   invariant(!result.error && result.data?.status === "EXECUTED", "RECOVERY_CONTROL_RECONCILIATION_FAILED");
   const report = { schema_version: 1, kind: "automation-review-verified-postflight-recovery-v1", result: "PASS", execution_request_id: request.id, review_id: String(review.id), retailer_slug: request.retailer_slug, control_status: result.data.status, catalogue_writes: 0, ...evidence };
-  fs.writeFileSync(path.join(OUT, `${request.id}-recovery-result.json`), `${JSON.stringify(report, null, 2)}\n`, { flag: "wx" });
+  fs.writeFileSync(path.join(outDir, `${request.id}-recovery-result.json`), `${JSON.stringify(report, null, 2)}\n`, { flag: "wx" });
   return report;
 }
 
 if (require.main === module) run(parseArgs(process.argv.slice(2))).then((result) => console.log(JSON.stringify(result))).catch((error) => { console.error(error.stack || error.message); process.exitCode = 1; });
 
-module.exports = { ADAPTERS, assertContext, findUnique, loadFailedState, parseArgs, recoveryTransition, run };
+module.exports = { ADAPTERS, assertContext, findUnique, loadFailedState, parseArgs, recoveryOfferFingerprint, recoveryTransition, restoreCommittedEvidence, run };

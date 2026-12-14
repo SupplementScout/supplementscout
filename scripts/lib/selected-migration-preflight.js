@@ -15,12 +15,13 @@ function selectedMigrationPreflightSql(pending, sourceDir) {
       || sql.indexOf(end) <= sql.indexOf(begin)) throw new Error("selected preflight markers missing or ambiguous");
   const query = sql.slice(sql.indexOf(begin) + begin.length, sql.indexOf(end)).trim();
   const statement = query.replace(/--[^\n]*/g, "");
-  const into = /\binto v_selected_preflight_blockers\b/g;
-  if ((query.match(into) || []).length !== 1 || !/^with\s/.test(query)
+  const into = /\binto v_selected_preflight_blockers\b/gi;
+  if ((query.match(into) || []).length !== 1 || !/^with\s/i.test(query)
       || !/;\s*$/.test(statement) || statement.split(";").length !== 2) {
     throw new Error("selected preflight must be one sealed SELECT INTO");
   }
-  return query.replace(into, "");
+  const predicate = query.replace(into, "").replace(/;\s*$/, "");
+  return `SELECT blockers FROM (\n${predicate}\n) AS selected_preflight(blockers);`;
 }
 
 async function verifySelectedMigrationPreflight(client, pending, sourceDir) {

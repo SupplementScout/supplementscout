@@ -1,12 +1,65 @@
 # Retailer onboarding runbook
 
-This runbook describes the small canonical-feed fallback for onboarding a
-retailer into SupplementScout. It applies when a reviewed source cannot yet use
-one of the newer retailer snapshot, exact-manifest or retailer-specific guarded
-paths. Before using it, check the latest binding checkpoint in the
+Before onboarding a retailer, check the latest binding checkpoint in the
 [Operating Plan](SupplementScout-Operating-Plan-2026-07-15.md) and the
-[Retailer Data Source Registry](Retailer-Data-Source-Registry.md). A newer
-documented path for the selected retailer supersedes this fallback.
+[Retailer Data Source Registry](Retailer-Data-Source-Registry.md). Use the
+registry's standard onboarding workflow and the existing path documented for
+the retailer. The canonical-feed fallback below applies to reviewed sources
+that cannot use the guarded snapshot or exact-manifest paths.
+
+## Qualify the existing integration path
+
+Search the registry, active workflows, retailer configuration and past
+execution evidence for the retailer and source family. Use the corresponding
+reader and existing plan, approval, execution and reconciliation contracts.
+
+| Source | Existing path and evidence to qualify |
+| --- | --- |
+| Shopify | Use `shopify-snapshot-reader` with the applicable guarded profile. Prove pagination completed and retain the native product and variant IDs and explicit availability. |
+| WooCommerce | Use `woocommerce-store-api-reader` or `woocommerce-product-page-reader` and the applicable exact-manifest path. Prove the relationship between the parent and exact variation, including which availability and price fields apply to the variation. |
+| CSV or affiliate feed | Use the existing CSV reader/projector or the network adapter, such as the Partnerize reader/projector. Verify the merchant, file completeness, currency, stable variant IDs and the meaning of stock fields. Check shipping independently when the feed leaves it unknown. |
+| Marketplace or other already supported source | Use the documented native adapter, such as `ebay-offer-refresh`. Preserve the exact listing, variant and seller, and validate currency, delivery and any reviewed identity exceptions. |
+
+1. Capture a sample with variants, active and unavailable offers, paid or free
+   delivery where applicable, and at least one case to hold for review. Bind
+   the source hash, exact identities, completeness and capture time to the
+   classification. Keep each capture and test report in a fresh output directory.
+2. Run the existing read-only classification and plan validators. Confirm
+   the catalogue exclusions, ingredient evidence, mapping, shipping and
+   currency for each executable row. Route individual unknowns through the
+   existing review path. Treat missing rows as unknown. Block execution when
+   source integrity or coverage fails the applicable profile.
+3. Qualify refreshes, ordinary price and stock changes, and seasonal reversals
+   separately. Enable only operations covered by the existing execution
+   authority, the released policy and the source/SQL contracts. Where required,
+   use independently captured current observations for the same variant.
+   For seasonal returns, require the profile's durable evidence of a verified
+   regular price. Apply the stock guard for the approved scope and isolate
+   rows whose availability is unknown.
+4. In isolated staging, record the preflight, receipt, independent readback and
+   idempotency for an exact sample. Compare price, stock, delivery, mapping,
+   URLs, price history and the Review Queue. Record resource checks and any
+   held rows. Before each production stage, confirm capacity, outstanding
+   plans, current evidence and exact owner approvals. Confirm the first natural
+   run on the released commit, then monitor freshness and unresolved exceptions.
+   Reconcile the execution ledger before any retry.
+
+### Offline rehearsal
+
+Run the retained synthetic onboarding fixture and the existing validators
+from the repository root. These tests require no retailer access or production
+credentials.
+
+```text
+node --test scripts/retailer-snapshot-phase1.integration.test.js scripts/lib/retailer-snapshot/planning.test.js scripts/lib/retailer-snapshot/snapshots.test.js scripts/retailer-snapshot-staging-executor.test.js scripts/retailer-offer-sync.test.js
+```
+
+The fixture classifies 26 existing variants and 70 simple new candidates from
+96 source records. The validators seal two dependency-safe plan previews of
+50 and 46 rows. The read-only CLI checks reject write-bearing flags, and the
+staging contract checks reject a target outside the exact staging scope.
+
+## Canonical-feed fallback
 
 The canonical input contract is `data/templates/retailer-feed-template.csv`.
 

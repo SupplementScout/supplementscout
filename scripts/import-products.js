@@ -5966,6 +5966,13 @@ async function preflightFeedRows(rows, options = {}) {
   });
 }
 
+const MANUAL_DRY_RUN_RETAILER_READS = Symbol("manual dry-run retailer reads");
+
+function createManualDryRunPlanner() {
+  const options = { mode: "manual", dryRun: true, [MANUAL_DRY_RUN_RETAILER_READS]: new Map() };
+  return (rows) => runImportRows(rows, options);
+}
+
 async function resolveManualImportPlan(row, rowNumber, options = {}) {
   const validationErrors = validateFeedRowForWrites(row, rowNumber, {
     safeCreate: false,
@@ -5980,9 +5987,13 @@ async function resolveManualImportPlan(row, rowNumber, options = {}) {
     throw new Error(validationErrors.join("; "));
   }
 
-  const retailer = await findRetailerBySlug(
-    slugifyRetailerName(required(row.retailer_name, "retailer_name", rowNumber))
-  );
+  const retailerSlug = slugifyRetailerName(required(row.retailer_name, "retailer_name", rowNumber));
+  const retailerReads = options[MANUAL_DRY_RUN_RETAILER_READS];
+  let retailer = retailerReads?.get(retailerSlug);
+  if (!retailer) {
+    retailer = await findRetailerBySlug(retailerSlug);
+    if (retailer) retailerReads?.set(retailerSlug, retailer);
+  }
   let mapping = null;
   let product = null;
   let mappingResolution = {
@@ -6582,6 +6593,7 @@ module.exports = {
   buildVariantEvidence,
   buildExpectedImportState,
   collectCanonicalVariantEvidence,
+  createManualDryRunPlanner,
   formatPreflightReport,
   getExternalGtin,
   getProductLevelGtin,

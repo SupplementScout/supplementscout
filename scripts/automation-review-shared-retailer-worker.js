@@ -4,6 +4,8 @@ const { canonicalJson, normalizeDecimalString } = require("./lib/canonical-json"
 const { checkpoint, controlClient, invariant, isReviewWorkerDelivery, loadControlState } = require("./lib/automation-review-worker-control");
 const { adaptersForWorkerKind } = require("./lib/automation-review-adapter-registry");
 const { prepareAutomationReviewDecision, prepareAutomationReviewIdempotencyTransition } = require("./lib/retailer-offer-sync/automation-review-decision");
+const { mixedRefreshContract } = require("./lib/retailer-offer-sync/mixed-refresh-profiles");
+const { summariseCommittedRefresh } = require("./lib/retailer-offer-sync/sequential-execution-progress");
 const { run: runPostflight } = require("./retailer-offer-refresh-postflight");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -101,7 +103,7 @@ async function withoutControlCredential(body, env = process.env) {
   try { return await body(); } finally { env.SUPABASE_SERVICE_ROLE_KEY = credential; }
 }
 
-function executionReport(run, rows, allOfferIds) {
+function executionReport(run, rows, allOfferIds, { request, results }, profile) {
   const executionIds = rows.map((row) => String(row.offer_id)).sort((a, b) => Number(a) - Number(b));
   const reviewRows = allOfferIds.filter((offerId) => !executionIds.includes(String(offerId))).map((offerId) => ({ offer_id: String(offerId), review_type: "NOT_SELECTED_BY_EXECUTION_REQUEST" }));
   const expected = run.artifacts.reduce((total, artifact) => {
@@ -109,7 +111,11 @@ function executionReport(run, rows, allOfferIds) {
     for (const key of Object.keys(total.logical_field_deltas)) total.logical_field_deltas[key] += Number(artifact.expected_deltas.logical_field_deltas[key] || 0);
     return total;
   }, { row_count_deltas: { products: 0, product_variants: 0, retailer_products: 0, offers: 0, price_history: 0 }, logical_field_deltas: { offer_price_updates: 0, offer_shipping_updates: 0, offer_total_updates: 0, offer_stock_updates: 0, offer_url_updates: 0, mapping_url_updates: 0, mapping_updated_at_updates: 0, last_checked_at_updates: 0 } });
-  return { result: "PASS_WITH_REVIEW", approved_mapping_count: allOfferIds.length, executable_plan_count: rows.length, executed_plan_count: rows.length, review_row_count: reviewRows.length, blocked_row_count: 0, execution_offer_ids: executionIds, review_rows: reviewRows, expected_deltas: expected };
+  const transactions = mixedRefreshContract(profile) ? {
+    executions: results.map(({ result }) => result),
+    transaction_scoped_verification: summariseCommittedRefresh(request.children, results, expected),
+  } : {};
+  return { result: "PASS_WITH_REVIEW", approved_mapping_count: allOfferIds.length, executable_plan_count: rows.length, executed_plan_count: rows.length, review_row_count: reviewRows.length, blocked_row_count: 0, execution_offer_ids: executionIds, review_rows: reviewRows, expected_deltas: expected, ...transactions };
 }
 
 async function run(options, dependencies = {}) {
@@ -118,7 +124,8 @@ async function run(options, dependencies = {}) {
   env.RETAILER_REFRESH_PROFILE = adapter.refreshProfile;
   const engine = dependencies.engine || require(path.join(ROOT, adapter.engineModule));
   for (const method of ["readState", "buildReviewQueueRun", "buildIdempotencyRun", "validate", "registrationRequest", "register", "approveAndExecute"]) invariant(typeof engine[method] === "function", "REVIEW_ENGINE_CONTRACT_INVALID");
-  fs.mkdirSync(OUT, { recursive: true });
+  const outDir = dependencies.outDir || OUT;
+  fs.mkdirSync(outDir, { recursive: true });
   const db = dependencies.client || controlClient(env);
   let databaseWrites = 0;
   try {
@@ -140,7 +147,7 @@ async function run(options, dependencies = {}) {
     };
     const rows = assertPreparedDecision(runPlan, state.review, adapter);
     const validations = await engine.validate(runPlan);
-    const baselinePath = path.join(OUT, `${options.executionRequestId}-baseline.json`), executionPath = path.join(OUT, `${options.executionRequestId}-execution.json`), postflightPath = path.join(OUT, `${options.executionRequestId}-postflight.json`);
+    const baselinePath = path.join(outDir, `${options.executionRequestId}-baseline.json`), executionPath = path.join(outDir, `${options.executionRequestId}-execution.json`), postflightPath = path.join(outDir, `${options.executionRequestId}-postflight.json`);
     const baseline = await (dependencies.runPostflight || runPostflight)({ profile: adapter.profile, mode: "baseline", baseline: null, execution: null, output: baselinePath }, dependencies);
     const baselineRecord = baseline.snapshot.rows.find((candidate) => String(candidate.offer_id) === String(state.review.offer_id));
     assertBaselineBeforeState(baselineRecord, state.review);
@@ -149,14 +156,15 @@ async function run(options, dependencies = {}) {
     // the outcome unknown. Record the whole bounded scope pessimistically so the
     // admin retry guard can never replay a possibly committed batch.
     databaseWrites = rows.length;
-    const results = await withoutControlCredential(async () => {
+    const committed = await withoutControlCredential(async () => {
       const request = engine.registrationRequest(runPlan);
       await engine.register(runPlan, request);
       if (typeof engine.prepareSequentialParentApproval === "function") await engine.prepareSequentialParentApproval(runPlan, request);
-      return engine.approveAndExecute(runPlan, request, validations);
+      const results = await engine.approveAndExecute(runPlan, request, validations);
+      return { request, results };
     }, env);
-    invariant(results.length === runPlan.artifacts.length && results.every((result) => result.result?.status === "APPLIED"), "APPLY_RESULT_SCOPE_DRIFT");
-    const execution = executionReport(runPlan, rows, before.records.map((candidate) => String(candidate.offer.id)));
+    invariant(committed.results.length === runPlan.artifacts.length && committed.results.every((result) => result.result?.status === "APPLIED"), "APPLY_RESULT_SCOPE_DRIFT");
+    const execution = executionReport(runPlan, rows, before.records.map((candidate) => String(candidate.offer.id)), committed, adapter.profile);
     fs.writeFileSync(executionPath, `${JSON.stringify(execution, null, 2)}\n`);
     const postflight = await (dependencies.runPostflight || runPostflight)({ profile: adapter.profile, mode: "postflight", baseline: baselinePath, execution: executionPath, output: postflightPath }, dependencies);
     await checkpoint(db, options.executionRequestId, "EXECUTING", "POSTFLIGHT_PASSED", { run_id: String(env.GITHUB_RUN_ID), commit_sha: env.GITHUB_SHA, before_state_hash: baseline.evidence_hash, postflight_hash: postflight.postflight_hash, executed_offer_ids: [String(state.review.offer_id)], freshness_confirmation_offer_ids: rows.filter((row) => row.action === "VERIFY_NO_CHANGE").map((row) => String(row.offer_id)), expected_deltas: execution.expected_deltas, actual_deltas: { freshness: postflight.freshness_change_count, price: postflight.price_change_count, stock: postflight.stock_change_count, shipping: postflight.shipping_change_count, total: postflight.total_change_count, offer_url: postflight.offer_url_change_count, mapping_url: postflight.mapping_url_change_count }, price_history_delta: postflight.price_history_delta, database_writes: databaseWrites }, env);
@@ -168,7 +176,7 @@ async function run(options, dependencies = {}) {
     const evidence = { run_id: String(env.GITHUB_RUN_ID), run_url: `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`, commit_sha: env.GITHUB_SHA, before_state_hash: baseline.evidence_hash, postflight_hash: postflight.postflight_hash, executed_offer_ids: [String(state.review.offer_id)], freshness_confirmation_offer_ids: rows.filter((row) => row.action === "VERIFY_NO_CHANGE").map((row) => String(row.offer_id)), failed_offer_ids: [], remaining_offer_ids: [], expected_deltas: execution.expected_deltas, actual_deltas: { freshness: postflight.freshness_change_count, price: postflight.price_change_count, stock: postflight.stock_change_count, shipping: postflight.shipping_change_count, total: postflight.total_change_count, offer_url: postflight.offer_url_change_count, mapping_url: postflight.mapping_url_change_count }, price_history_delta: postflight.price_history_delta, database_writes: databaseWrites, idempotency_result: "PASS", baseline_hash: baseline.evidence_hash, source_fingerprint: state.review.source_row_fingerprint, plan_fingerprint: state.review.plan_fingerprint };
     await checkpoint(db, options.executionRequestId, "EXECUTED", "IDEMPOTENCY_PASSED", evidence, env);
     const report = { schema_version: 1, kind: WORKER_KIND, result: "PASS", execution_request_id: options.executionRequestId, review_item_ids: [options.reviewItemId], retailer: options.retailer, ...evidence };
-    fs.writeFileSync(path.join(OUT, `${options.executionRequestId}-result.json`), `${JSON.stringify(report, null, 2)}\n`);
+    fs.writeFileSync(path.join(outDir, `${options.executionRequestId}-result.json`), `${JSON.stringify(report, null, 2)}\n`);
     return report;
   } catch (error) {
     const code = error.code || error.message || "REVIEW_EXECUTION_FAILED";

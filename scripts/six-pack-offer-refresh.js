@@ -32,6 +32,7 @@ const ROOT = path.resolve(__dirname, "..");
 const PROJECT_REF = "aftboxmrdgyhizicfsfu";
 const MAXIMUM_PRICE_CONFIRMATION_PRODUCTS = 10;
 const PRICE_CONFIRMATION_TTL_MS = 15 * 60000;
+const AGGREGATE_GUARDS = new Set(["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"]);
 
 function fail(message, code = "REFRESH_BLOCKED") {
   const error = new Error(message);
@@ -395,7 +396,7 @@ function shippingForPrice(price) {
 
 function parseArgs(argv) {
   const out = {};
-  const allowed = new Set(["target", "artifact", "report", "require-no-change", "reviewed-mass-oos", "reviewed-batch", "isolate-unsafe"]);
+  const allowed = new Set(["target", "artifact", "report", "require-no-change", "verify-execution", "reviewed-mass-oos", "reviewed-batch", "isolate-unsafe"]);
   for (const argument of argv) {
     const match = argument.match(/^--([^=]+)=(.*)$/);
     if (!match || !allowed.has(match[1]) || out[match[1]] !== undefined) fail(`Invalid argument ${argument}`, "INVALID_ARGUMENT");
@@ -414,6 +415,14 @@ function parseArgs(argv) {
   }
   out.reviewedMassOosSelector = out["reviewed-mass-oos"] || null;
   out.reviewedBatchFingerprint = out["reviewed-batch"] || null;
+  out.verifyExecution = out["verify-execution"] ? path.resolve(out["verify-execution"]) : null;
+  if (out.verifyExecution) {
+    const relative = path.relative(path.join(ROOT, "tmp"), out.verifyExecution);
+    if (!out.requireNoChange || out.reviewedMassOosSelector || out.reviewedBatchFingerprint || !relative
+        || relative.startsWith("..") || path.isAbsolute(relative) || [out.artifact, out.report].includes(out.verifyExecution)) {
+      fail("--verify-execution requires an ordinary no-change check and a separate receipt inside repository tmp", "INVALID_ARGUMENT");
+    }
+  }
   if (out.reviewedMassOosSelector && out.reviewedBatchFingerprint) fail("Reviewed selectors are mutually exclusive", "INVALID_ARGUMENT");
   out.isolateUnsafe = out["isolate-unsafe"] === "true";
   if (out["isolate-unsafe"] !== undefined && !["true", "false"].includes(out["isolate-unsafe"])) {
@@ -426,18 +435,70 @@ function parseArgs(argv) {
   return out;
 }
 
-function isolateAggregateChanges(classification, policy, guardScope, confirmedPriceIds = []) {
-  if (!["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"].includes(classification.reason)) return classification;
-  const confirmed = new Set(confirmedPriceIds);
-  const isIndependentPrice = (row) => row.action === "UPDATE_PRICE" && confirmed.has(String(row.offer_id));
-  if (confirmed.size) {
-    const proposed = classification.rows.filter(row => row.action === "VERIFY_NO_CHANGE" || isIndependentPrice(row));
-    if (buildGuardEvidence(proposed, policy, guardScope).guards.some(guard => guard.result !== "PASS")) confirmed.clear();
+function loadIdempotencyScope(receiptPath, approved) {
+  let receipt;
+  try {
+    receipt = JSON.parse(fs.readFileSync(receiptPath, "utf8"));
+  } catch {
+    fail("The ordinary execution receipt is unreadable", "IDEMPOTENCY_RECEIPT_INVALID");
+  }
+  const ids = Array.isArray(receipt?.execution_offer_ids) ? new Set(receipt.execution_offer_ids) : new Set();
+  const approvedIds = new Set(approved.manifest.rows.map(row => row.offer_id));
+  const receiptAge = Date.now() - Date.parse(receipt?.completed_at);
+  if (receipt?.kind !== "six-pack-approved-offer-refresh-execution" || receipt.schema_version !== 1 || receipt.result !== "PASS"
+      || receipt.target_project_ref !== PROJECT_REF || receipt.manifest_sha256 !== approved.sha256
+      || !/^[a-f0-9]{64}$/.test(receipt.artifact_sha256 || "") || receipt.blocked_row_count !== 0
+      || receipt.reviewed_mass_oos || receipt.reviewed_owner_approval
+      || !(receiptAge >= 0 && receiptAge <= config.guardrails.source_freshness_hours * 3600000)
+      || !Array.isArray(receipt.execution_offer_ids)
+      || ids.size !== receipt.executed_plan_count || ids.size !== receipt.executable_plan_count
+      || ids.size !== receipt.execution_offer_ids?.length || !Array.isArray(receipt.rows) || ids.size !== receipt.rows.length
+      || [...ids].some(id => !approvedIds.has(id)) || new Set(receipt.rows.map(row => String(row?.offer_id))).size !== ids.size
+      || receipt.rows.some(row => !ids.has(String(row?.offer_id)) || !row.approval_id || !row.consumed_at)) {
+    fail("The ordinary execution receipt cannot bind the fresh verification", "IDEMPOTENCY_RECEIPT_INVALID");
+  }
+  return { ids, artifactSha256: receipt.artifact_sha256 };
+}
+
+function independentChangeCapacity(classification, policy) {
+  const unchanged = classification.rows.filter(row => row.action === "VERIFY_NO_CHANGE").length;
+  const changeRatio = policy.maximum_changed_record_ratio;
+  const priceRatio = policy.mass_price_change_block_ratio;
+  const changes = Math.floor(unchanged * changeRatio / (1 - changeRatio));
+  const prices = Math.max(0, Math.ceil(unchanged * priceRatio / (1 - priceRatio)) - 1);
+  return { changes, prices };
+}
+
+function isRestock(row) {
+  return row.action === "UPDATE_STOCK" && row.target.in_stock === false && row.source.in_stock === true;
+}
+
+function restockObservationFingerprint(source) {
+  return canonicalHash({
+    external_product_id: String(source.external_product_id), external_variant_id: String(source.external_variant_id),
+    price: money(source.price), shipping_cost: money(source.shipping_cost), total_price: money(source.total_price),
+    in_stock: source.in_stock, url: source.url,
+  });
+}
+
+function isolateAggregateChanges(classification, policy, guardScope, confirmedPriceIds = [], confirmedRestockIds = []) {
+  if (!AGGREGATE_GUARDS.has(classification.reason)) return classification;
+  const capacity = independentChangeCapacity(classification, policy);
+  const restocks = new Set(classification.reason === "MASS_OOS" ? confirmedRestockIds.slice(0, capacity.changes) : []);
+  const prices = new Set(confirmedPriceIds.slice(0, Math.min(capacity.prices, capacity.changes - restocks.size)));
+  const isConfirmed = (row) => (row.action === "UPDATE_PRICE" && prices.has(String(row.offer_id)))
+    || (restocks.has(String(row.offer_id)) && isRestock(row));
+  if (prices.size || restocks.size) {
+    const proposed = classification.rows.filter(row => row.action === "VERIFY_NO_CHANGE" || isConfirmed(row));
+    if (buildGuardEvidence(proposed, policy, guardScope).guards.some(guard => guard.result !== "PASS")) {
+      prices.clear();
+      restocks.clear();
+    }
   }
   const safeRows = [];
   const quarantinedRows = [...(classification.quarantined_rows || [])];
   for (const row of classification.rows || []) {
-    if (row.action === "VERIFY_NO_CHANGE" || isIndependentPrice(row)) {
+    if (row.action === "VERIFY_NO_CHANGE" || isConfirmed(row)) {
       safeRows.push(row);
       continue;
     }
@@ -983,18 +1044,23 @@ function targetFor(record) {
   };
 }
 
-async function confirmIndependentPrices(classification, records, sourceRows, liveByProduct, readLive, readStoreProduct) {
-  if (classification.reason !== "MASS_OOS" || !readStoreProduct) return [];
+async function confirmIndependentUpdates(classification, records, sourceRows, liveByProduct, readLive, readStoreProduct, capturedAt) {
+  const prices = [], restocks = [];
+  if (!AGGREGATE_GUARDS.has(classification.reason) || !readStoreProduct) return { prices, restocks };
   const policy = confirmedPricePolicyFor({ id: config.automation.retailer_id, slug: config.retailer.slug }, "production", "atomic-offer");
   const eligible = new Set(ordinaryPriceOnlyOfferIds(classification, policy, records));
-  const candidates = classification.rows.filter(row => row.action === "UPDATE_PRICE" && row.target.in_stock === true
-    && eligible.has(String(row.offer_id)));
-  const byProduct = Map.groupBy(candidates, row => String(row.external_product_id));
-  if (!byProduct.size || byProduct.size > MAXIMUM_PRICE_CONFIRMATION_PRODUCTS) return [];
+  const candidates = classification.rows.filter(row =>
+    (row.action === "UPDATE_PRICE" && row.target.in_stock === true && eligible.has(String(row.offer_id)))
+    || (classification.reason === "MASS_OOS" && isRestock(row)));
+  const groups = [...Map.groupBy(candidates, row => String(row.external_product_id))];
+  // Prices and restocks share the existing bounded capture window.
+  const day = Math.floor(Date.parse(capturedAt) / 86400_000);
+  const offset = groups.length > MAXIMUM_PRICE_CONFIRMATION_PRODUCTS
+    ? day * MAXIMUM_PRICE_CONFIRMATION_PRODUCTS % groups.length : 0;
+  const selected = [...groups.slice(offset), ...groups.slice(0, offset)].slice(0, MAXIMUM_PRICE_CONFIRMATION_PRODUCTS);
   const recordsByOffer = new Map(records.map(record => [String(record.offer.id), record]));
   const sourcesByVariant = new Map(sourceRows.map(row => [String(row.external_variant_id), row]));
-  const proofs = [];
-  for (const [productId, rows] of byProduct) {
+  for (const [productId, rows] of selected) {
     const first = liveByProduct.get(productId);
     const firstAt = Date.parse(first?.captured_at);
     if (!(firstAt <= Date.now() && Date.now() - firstAt < PRICE_CONFIRMATION_TTL_MS)) continue;
@@ -1002,7 +1068,7 @@ async function confirmIndependentPrices(classification, records, sourceRows, liv
     try {
       store = await readStoreProduct(productId);
       if (store.external_product_id !== productId || store.permalink !== first.canonical_url) continue;
-      second = await readLive(productId, { capturedAt: new Date().toISOString(), maximumAttempts: 1 });
+      second = await readLive(productId, { capturedAt: new Date().toISOString(), maximumAttempts: 1, revalidate: true });
     } catch {
       continue;
     }
@@ -1018,18 +1084,25 @@ async function confirmIndependentPrices(classification, records, sourceRows, liv
       const variantId = String(row.external_variant_id);
       if (!variants.has(variantId)) continue;
       try {
-        const observed = liveSourceFor(recordsByOffer.get(String(row.offer_id)), second);
+        const record = recordsByOffer.get(String(row.offer_id));
+        const observed = liveSourceFor(record, second);
         const observedFingerprint = canonicalHash(observed);
         if (observedFingerprint !== canonicalHash(sourcesByVariant.get(variantId))) continue;
-        proofs.push({ offer_id: String(row.offer_id), first_source_sha256: first.html_sha256, second_source_sha256: second.html_sha256,
+        const proof = { offer_id: String(row.offer_id), first_source_sha256: first.html_sha256, second_source_sha256: second.html_sha256,
           first_captured_at: first.captured_at, second_captured_at: second.captured_at, observation_sha256: observedFingerprint,
-          store_product_sha256: storeFingerprint, currency: policy.currency, policy_fingerprint: policy.policy_fingerprint });
+          store_product_sha256: storeFingerprint, currency: "GBP" };
+        if (row.action === "UPDATE_PRICE") prices.push({ ...proof, policy_fingerprint: policy.policy_fingerprint });
+        else if (observed.in_stock === true && observed.price === money(record.offer.price)
+          && observed.shipping_cost === money(record.offer.shipping_cost)
+          && observed.total_price === money(record.offer.total_price) && observed.url === record.offer.url) {
+          restocks.push({ ...proof, observation_sha256: restockObservationFingerprint(observed) });
+        }
       } catch {
         // The conflicting observation cannot qualify this offer.
       }
     }
   }
-  return proofs;
+  return { prices, restocks };
 }
 
 function sourceErrorEvidence(error, productId) {
@@ -1330,10 +1403,11 @@ function verificationRecord(record, source, snapshotFingerprint, capturedAt) {
   };
 }
 
-function buildArtifactRows(records, sourceRows, classification, snapshotFingerprint, capturedAt, confirmedPrices = []) {
+function buildArtifactRows(records, sourceRows, classification, snapshotFingerprint, capturedAt, confirmedPrices, confirmedRestocks) {
   const recordByOffer = new Map(records.map((record) => [String(record.offer.id), record]));
   const sourceByVariant = new Map(sourceRows.map((source) => [String(source.external_variant_id), source]));
   const proofByOffer = new Map(confirmedPrices.map(proof => [proof.offer_id, proof]));
+  const restockByOffer = new Map(confirmedRestocks.map(proof => [proof.offer_id, proof]));
   return classification.rows.map((classified, index) => {
     const record = recordByOffer.get(String(classified.offer_id));
     const source = sourceByVariant.get(String(classified.external_variant_id));
@@ -1359,6 +1433,7 @@ function buildArtifactRows(records, sourceRows, classification, snapshotFingerpr
         sourceCapturedAt: capturedAt,
         sourceSnapshotFingerprint: snapshotFingerprint,
         priceConfirmation: proofByOffer.get(String(classified.offer_id)),
+        restockConfirmation: restockByOffer.get(String(classified.offer_id)),
       });
       if (
         built.changed.price !== classified.changed_fields.price ||
@@ -1377,6 +1452,7 @@ function buildArtifactRows(records, sourceRows, classification, snapshotFingerpr
 
 async function run(options, dependencies = {}) {
   const approved = loadApprovedManifest();
+  const verifiedExecution = options.verifyExecution ? loadIdempotencyScope(options.verifyExecution, approved) : null;
   const reviewed = loadReviewedMassOosManifest(options.reviewedMassOosSelector, approved.manifest);
   const reviewedOwner = options.reviewedBatchFingerprint
     ? loadReviewedBatch(options.reviewedBatchFingerprint, dependencies.reviewedBatchOptions || {})
@@ -1389,6 +1465,8 @@ async function run(options, dependencies = {}) {
     storeUrl: config.retailer.website,
     productId,
     capturedAt: capture.capturedAt,
+    ...(capture.revalidate ? { fetchImpl: (url, request) => fetch(url, { ...request, cache: "no-store",
+      headers: { ...request.headers, "cache-control": "no-cache" } }) } : {}),
     maximumAttempts: capture.maximumAttempts ?? 5,
     retryBaseDelayMs: 1_000,
     parseProductPage: (html, context) => ({ ...parseSixPackProductPage(html, context),
@@ -1557,11 +1635,13 @@ async function run(options, dependencies = {}) {
   const ownerAuthorization = authorizeReviewedOwnerBatch(
     massOosAuthorization.classification, state.records, sourceRows, approved, reviewedOwner, capturedAt
   );
-  const priceProofs = options.isolateUnsafe && !reviewed && !reviewedOwner
-    ? await confirmIndependentPrices(ownerAuthorization.classification, state.records, sourceRows, liveByProduct, readLive, readStoreProduct)
-    : [];
+  const proofs = options.isolateUnsafe && !reviewed && !reviewedOwner && !verifiedExecution
+    && AGGREGATE_GUARDS.has(ownerAuthorization.classification.reason) && independentChangeCapacity(ownerAuthorization.classification, policy).changes > 0
+    ? await confirmIndependentUpdates(ownerAuthorization.classification, state.records, sourceRows, liveByProduct, readLive, readStoreProduct, capturedAt)
+    : { prices: [], restocks: [] };
   let classification = options.isolateUnsafe && !reviewedOwner
-    ? isolateAggregateChanges(ownerAuthorization.classification, policy, guardScope, priceProofs.map(proof => proof.offer_id))
+    ? isolateAggregateChanges(ownerAuthorization.classification, policy, guardScope,
+      proofs.prices.map(proof => proof.offer_id), proofs.restocks.map(proof => proof.offer_id))
     : ownerAuthorization.classification;
   classification = isolateDefaultVariantConflicts(
     classification,
@@ -1570,9 +1650,28 @@ async function run(options, dependencies = {}) {
     guardScope,
     options.isolateUnsafe && !reviewedOwner
   );
+  const verifiedIds = new Set((classification.rows || []).filter(row => row.action === "VERIFY_NO_CHANGE").map(row => String(row.offer_id)));
+  const failedVerification = verifiedExecution && [...verifiedExecution.ids].some(id => !verifiedIds.has(id));
+  if (verifiedExecution && !failedVerification) {
+    const unrelatedChanges = (classification.rows || []).filter(row => row.action !== "VERIFY_NO_CHANGE");
+    if (unrelatedChanges.length) {
+      const rows = classification.rows.filter(row => verifiedIds.has(String(row.offer_id)));
+      classification = {
+        ...classification, state: "DRY_RUN_READY_WITH_REVIEW", rows,
+        full_scope_guard_evidence: classification.full_scope_guard_evidence || classification.guard_evidence,
+        guard_evidence: buildGuardEvidence(rows, policy, guardScope),
+        quarantined_rows: [...(classification.quarantined_rows || []), ...unrelatedChanges.map(row => ({
+          ...row, reason: "OUTSIDE_VERIFIED_EXECUTION", original_action: row.action,
+          action: "BLOCK_SOURCE_ANOMALY", changed_fields: { ...row.changed_fields, blocked: true },
+        }))],
+      };
+    }
+  }
   const executableOfferIds = new Set((classification.rows || []).map(row => String(row.offer_id)));
-  const confirmedPrices = priceProofs.filter(proof => executableOfferIds.has(proof.offer_id));
+  const confirmedPrices = proofs.prices.filter(proof => executableOfferIds.has(proof.offer_id));
+  const confirmedRestocks = proofs.restocks.filter(proof => executableOfferIds.has(proof.offer_id));
   if (confirmedPrices.length) snapshot.confirmed_price_evidence = confirmedPrices;
+  if (confirmedRestocks.length) snapshot.confirmed_restock_evidence = confirmedRestocks;
   const snapshotFingerprint = sha256(snapshot);
   const sourceByVariant = new Map(sourceRows.map((row) => [String(row.external_variant_id), row]));
   const sourceFailureByProduct = new Map(sourceFailures.map((failure) => [failure.product_id,
@@ -1641,6 +1740,9 @@ async function run(options, dependencies = {}) {
     guard_evidence: classification.guard_evidence || null,
     full_scope_guard_evidence: classification.full_scope_guard_evidence || classification.guard_evidence || null,
     ...(confirmedPrices.length ? { confirmed_price_evidence: confirmedPrices } : {}),
+    ...(confirmedRestocks.length ? { confirmed_restock_evidence: confirmedRestocks } : {}),
+    ...(verifiedExecution ? { verified_execution: { artifact_sha256: verifiedExecution.artifactSha256,
+      verified_offer_count: [...verifiedExecution.ids].filter(id => verifiedIds.has(id)).length } } : {}),
     reviewed_mass_oos: massOosAuthorization.review,
     reviewed_owner_approval: ownerAuthorization.review,
     review_rows: reviewRows,
@@ -1660,13 +1762,14 @@ async function run(options, dependencies = {}) {
   ) {
     fail(`Classifier blocked: ${classification.reason || classification.state}`, classification.reason || "CLASSIFIER_BLOCKED");
   }
-  if (options.requireNoChange && classification.rows.some((row) => row.action !== "VERIFY_NO_CHANGE")) {
+  if (options.requireNoChange && (failedVerification || classification.rows.some((row) => row.action !== "VERIFY_NO_CHANGE"))) {
     report.result = "BLOCK";
     report.block_reason = "IDEMPOTENCY_FAILED";
     fs.writeFileSync(options.report, `${JSON.stringify(report, null, 2)}\n`);
     fail("Post-apply source/state is not idempotent", "IDEMPOTENCY_FAILED");
   }
-  const approvedRows = buildArtifactRows(state.records, sourceRows, classification, snapshotFingerprint, capturedAt, confirmedPrices);
+  const approvedRows = buildArtifactRows(state.records, sourceRows, classification, snapshotFingerprint, capturedAt,
+    confirmedPrices, confirmedRestocks);
   const sourceRecords = approvedRows.map((row) => row.row);
   const result = {
     successful: 0,
@@ -1704,7 +1807,7 @@ function main(options = parseArgs(process.argv.slice(2)), dependencies) {
     .catch((error) => {
       console.error(`${error.code || "ERROR"}: ${error.message}`);
       // Deterministic source or owner-policy blocks cannot improve by rereading.
-      process.exitCode = isPermanentSourceError(error) || ["CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED"].includes(error.code) ? 2 : 1;
+      process.exitCode = isPermanentSourceError(error) || ["CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"].includes(error.code) ? 2 : 1;
     });
 }
 
@@ -1728,6 +1831,7 @@ module.exports = {
   parseArgs,
   parseSixPackProductPage,
   reviewedSourceSemanticRows,
+  restockObservationFingerprint,
   run,
   shippingForPrice,
   targetFor,

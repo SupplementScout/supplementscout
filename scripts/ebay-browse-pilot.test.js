@@ -16,7 +16,7 @@ const { CONFIRMATION: REFRESH_CONFIRMATION, SCOPES: REFRESH_SCOPES, SCOPE: REFRE
 const { approvalConfirmation, approvedFromEnv, bindSemanticEvidence, buildSemanticPlanRows, buildSemanticSourceRows, canonicalHash, fileSha256, loadAndVerifyContract, stableAffiliateUrl, verifyDatabaseBaseline, verifyFreshReport, writeDryRunContract } = require("./lib/ebay-artifact-bound-contract");
 const { assertApplyResult: assertEbayReviewApplyResult, assertCombinedPriceStockReviewExecution, assertCommercialEvidence, assertDatabaseBeforeState: assertEbayDatabaseBeforeState, assertHardPriceReviewExecution, assertIdempotencyPrepared: assertEbayReviewIdempotency, assertPostflightResult: assertEbayReviewPostflight, expectedDeltas: expectedEbayReviewDeltas, loadControlState: loadEbayControlState } = require("./automation-review-ebay-worker");
 const { downloadAndVerify, writeBaselineDiagnostic } = require("./ebay-artifact-bound-verifier");
-const { CONFIRMATION: CANARY_CONFIRMATION, EXPECTED_SCOPE: CANARY_SCOPE, LIVE_EXPECTATIONS: CANARY_LIVE, parseArgs: parseCanaryArgs, validateLiveSources, validateRollout } = require("./ebay-offer-canary-executor");
+const { CONFIRMATION: CANARY_CONFIRMATION, EXPECTED_SCOPE: CANARY_SCOPE, LIVE_EXPECTATIONS: CANARY_LIVE, parseArgs: parseCanaryArgs, validateLiveSources, validateRollout, withEbayPlanExecutor } = require("./ebay-offer-canary-executor");
 const { CONFIRMATION: BATCH_H_CONFIRMATION, EXPECTED_IDENTITIES: BATCH_H_IDENTITIES, parseArgs: parseBatchHArgs, validateRollout: validateBatchHRollout } = require("./ebay-offer-batch-h-executor");
 const { EXPECTED_IDENTITIES: BATCH_H_RECOVERY_IDENTITIES, validateRollout: validateBatchHRecovery } = require("./ebay-offer-batch-h-recovery-executor");
 const { CONFIRMATION: BATCH_I_CONFIRMATION, EXPECTED_IDENTITIES: BATCH_I_IDENTITIES, parseArgs: parseBatchIArgs, validateRollout: validateBatchIRollout } = require("./ebay-offer-batch-i-executor");
@@ -845,6 +845,85 @@ test("eBay refresh isolates one source failure per row and keeps a systemic mult
   assert.doesNotMatch(source, /SOURCE_READ_FAILED[\s\S]{0,300}in_stock:\s*false/);
 });
 
+test("eBay full source outage retains evidence without preparing any database plans", async (t) => {
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-source-outage-test-"));
+  t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
+  const outage = REFRESH_SCOPES[0];
+  const evaluations = new Map(REFRESH_SCOPES.map((scope) => [scope.offer_id, {
+    item_id: scope.external_variant_id,
+    decision: "AUTO_ELIGIBLE",
+    continuity: { eligible: true, tier: "test_exact" },
+  }]));
+  evaluations.set(outage.offer_id, {
+    item_id: outage.external_variant_id,
+    decision: "NOT_FOUND",
+    blockers: ["SOURCE_READ_FAILED"],
+    source_error: "SOURCE_READ_FAILED",
+    source_failure_scope: "GLOBAL",
+    http_metadata: { status: 503 },
+    continuity: { eligible: false, tier: "blocked" },
+  });
+
+  const report = await runRefresh({ mode: "dry-run" }, {
+    env: {}, config: {}, token: "test-token", outDir, evaluations,
+    runImportRows: () => assert.fail("An already blocked source must not plan any row"),
+    writeDryRunArtifact: () => assert.fail("An already blocked source must not prepare an artifact"),
+  });
+  assert.equal(report.result, "BLOCK");
+  assert.deepEqual(report.execution_offer_ids, []);
+  assert.equal(report.source_row_fingerprints.length, REFRESH_SCOPES.length);
+  assert.deepEqual(report.blocked_rows.map((row) => row.offer_id), [outage.offer_id]);
+});
+
+test("eBay batch keeps two connections and separate role transactions without retrying a failed offer", async () => {
+  const connections = new Map();
+  const events = [];
+  const connect = async (kind) => {
+    assert(!connections.has(kind));
+    const queries = [];
+    connections.set(kind, queries);
+    return {
+      async query(sql, params) {
+        queries.push(sql);
+        if (sql.startsWith("select session_user")) return { rows: [{ current_user: `retailer_catalogue_production_${kind}` }] };
+        if (sql.includes("approve_product_import_plan")) {
+          assert.equal(kind, "approver");
+          const id = params[0].offer.id;
+          events.push(`approve:${id}`);
+          return { rows: [{ result: { status: "approved", approval_id: id, artifact_sha256: params[1],
+            plan_fingerprint: `plan-${id}`, source_row_fingerprint: `source-${id}` } }] };
+        }
+        if (sql.includes("apply_approved_product_import_plan")) {
+          assert.equal(kind, "executor");
+          const id = params[0];
+          events.push(`apply:${id}`);
+          if (id === "3") throw new Error("execution rejected");
+          return { rows: [{ result: { approval_status: "consumed", plan_fingerprint: params[2], offer_id: id } }] };
+        }
+        return { rows: [] };
+      },
+      async end() { queries.push("closed"); },
+    };
+  };
+  const item = (id) => ({
+    loaded: { artifactSha256: "sealed-artifact", artifact: { run_id: "run" } },
+    entry: { resolved_plan: { offer: { id } }, plan_fingerprint: `plan-${id}`, source_row_fingerprint: `source-${id}` },
+  });
+
+  await assert.rejects(withEbayPlanExecutor(async execute => {
+    for (const id of ["1", "2", "3", "4"]) assert.equal((await execute(item(id))).offer_id, id);
+  }, connect), /execution rejected/);
+
+  assert.deepEqual(events, ["approve:1", "apply:1", "approve:2", "apply:2", "approve:3", "apply:3"]);
+  for (const [kind, queries] of connections) {
+    assert.equal(queries.filter(query => query === "begin").length, 3);
+    assert.equal(queries.filter(query => query === `set local role retailer_catalogue_production_${kind}`).length, 3);
+    assert.equal(queries.filter(query => query === "commit").length, kind === "approver" ? 3 : 2);
+    assert.equal(queries.filter(query => query === "rollback").length, kind === "approver" ? 0 : 1);
+    assert.equal(queries.at(-1), "closed");
+  }
+});
+
 test("eBay per-row preflight isolates identity and commercial review without polluting production artifacts", async (t) => {
   const conflictId = "2582";
   const commercialId = "2549";
@@ -1134,6 +1213,99 @@ test("eBay scheduled execution preserves proof, exact row, receipt and expiry th
   manifest.source_row_fingerprints[0].semantic_fingerprint = "d".repeat(64);
   await assert.rejects(runRefresh(options, dependencies), /scheduled source binding/);
   assert.equal(received.length, 1);
+});
+
+test("eBay schedules exact restocks after independent native delivery observations", async t => {
+  const scope = REFRESH_SCOPE;
+  const env = { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main", GITHUB_EVENT_NAME: "schedule",
+    GITHUB_RUN_ATTEMPT: "1", GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_SHA: "c".repeat(40) };
+  const config = { marketplace_id: "EBAY_GB", postcode: "SW1A 1AA" };
+  const shipping = { deliveryOptions: ["SHIP_TO_HOME"], estimatedAvailabilityStatus: "IN_STOCK" };
+  const available = item({
+    itemId: scope.external_variant_id, legacyItemId: scope.external_product_id,
+    gtin: scope.gtin, brand: scope.brand, title: "Trec Nutrition Creatine Monohydrate Taurine Unflavoured 400g Powder",
+    localizedAspects: [{ name: "Flavour", value: "Unflavoured" }, { name: "Size", value: "400g" }, { name: "Formulation", value: "Powder" }],
+    itemWebUrl: scope.direct_url, itemAffiliateWebUrl: scope.affiliate_url,
+    price: { value: scope.price, currency: "GBP" }, shippingOptions: [{ shippingCost: { value: scope.shipping_cost, currency: "GBP" } }],
+    seller: { ...item().seller, username: scope.seller_username || item().seller.username },
+    estimatedAvailabilities: [shipping],
+  });
+  const mapping = { id: scope.retailer_product_id, retailer_id: "12", product_id: scope.product_id,
+    product_variant_id: scope.product_variant_id, external_product_id: scope.external_product_id,
+    external_variant_id: scope.external_variant_id, external_url: scope.external_url,
+    updated_at: "2026-08-16T10:00:00Z" };
+  const before = { id: scope.offer_id, retailer_id: "12", product_id: scope.product_id, product_variant_id: scope.product_variant_id,
+    retailer_product_id: mapping.id, price: scope.price, shipping_cost: scope.shipping_cost,
+    total_price: (Number(scope.price) + Number(scope.shipping_cost)).toFixed(2), in_stock: false, url: scope.affiliate_url, last_checked_at: "2026-08-16T10:00:00Z" };
+  const plan = { product: { action: "existing", id: scope.product_id },
+    product_variant: { action: "existing", id: scope.product_variant_id }, retailer: { action: "existing", id: "12" },
+    retailer_product: { action: "noop", id: mapping.id }, offer: { action: "update", id: scope.offer_id },
+    price_history: { action: "noop" }, expected_state: {
+      product: { id: scope.product_id, name: scope.product_name, is_active: true, product_format: scope.product_format },
+      product_variant: { id: scope.product_variant_id, product_id: scope.product_id, is_active: true, product_format: scope.product_format },
+      retailer: { id: "12", slug: "ebay-uk", name: "eBay UK", website: "https://www.ebay.co.uk" },
+      retailer_product: mapping, offer: before,
+    } };
+  const response = value => ({ status: 200, ok: true, json: async () => value });
+  const first = await buildRefreshSource(scope, config, async () => response(available), "test-token");
+  assert.equal(classifyContinuity(scope, first).tier, "live_exact_gtin");
+  const evaluations = new Map(REFRESH_SCOPES.map(row => [row.offer_id, row === scope ? first : {
+    continuity: { eligible: false, tier: "blocked" }, item_id: row.external_variant_id, blockers: ["GTIN_MISMATCH"], review_reasons: [],
+  }]));
+  const prepare = async (testContext, second) => {
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-confirmed-restock-"));
+    testContext.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
+    let independentReads = 0;
+    const report = await runRefresh({ target: "production", mode: "prepare-apply" }, { outDir, env, config, token: "test-token", evaluations,
+      runImportRows: async () => ({ report: { approvedRows: [{ importPlan: plan }] } }),
+      fetchImpl: async (url, options) => {
+        assert.equal(decodeURIComponent(new URL(url).pathname.split("/").at(-1)), scope.external_variant_id);
+        assert.equal(options.cache, "no-store");
+        independentReads++;
+        await new Promise(resolve => setTimeout(resolve, 5));
+        return second;
+      },
+    });
+    assert.equal(independentReads, 1);
+    return { report, outDir };
+  };
+  const { report, outDir } = await prepare(t, response(available));
+  assert.deepEqual(report.execution_offer_ids, [scope.offer_id]);
+  assert.equal(report.restock_confirmations[0].availability_status, "IN_STOCK");
+  assert.equal(report.review_row_count, REFRESH_SCOPES.length - 1);
+  const executed = [];
+  const options = { target: "production", mode: "execute-apply" };
+  const dependencies = { outDir, env, executePlan: async approved => {
+    executed.push(approved);
+    return { offer_id: scope.offer_id, price_history_id: null };
+  } };
+  await assert.rejects(runRefresh(options, { ...dependencies, env: { ...env, GITHUB_RUN_ATTEMPT: "2" } }), /scheduled source binding/);
+  const result = await runRefresh(options, dependencies);
+  assert.equal(executed.length, 1);
+  assert.equal(executed[0].confirmed_action, "UPDATE_STOCK");
+  assert.equal(executed[0].approval_expires_at, new Date(Date.parse(report.restock_confirmations[0].first_captured_at) + 900_000).toISOString());
+  assert.equal(executed[0].entry.resolved_plan.offer.values.in_stock, true);
+  assert.equal(result.expected_deltas.logical_field_deltas.offer_stock_updates, 1);
+  assert.equal(result.expected_deltas.logical_field_deltas.offer_price_updates, 0);
+  assert.equal(result.expected_deltas.logical_field_deltas.offer_shipping_updates, 0);
+  assert.equal(result.expected_deltas.row_count_deltas.price_history, 0);
+  await assert.rejects(runRefresh(options, { ...dependencies, executePlan: async () => ({ offer_id: "999" }) }), /restock receipt is incomplete/);
+
+  for (const [name, second] of [
+    ["missing delivery status", response({ ...available, estimatedAvailabilities: [] })],
+    ["pickup only", response({ ...available, estimatedAvailabilities: [{ ...shipping, deliveryOptions: ["PICKUP_IN_STORE"] }] })],
+    ["out of stock", response({ ...available, estimatedAvailabilities: [{ ...shipping, estimatedAvailabilityStatus: "OUT_OF_STOCK" }] })],
+    ["ambiguous delivery stock", response({ ...available, estimatedAvailabilities: [shipping, { ...shipping, estimatedAvailabilityStatus: "OUT_OF_STOCK" }] })],
+    ["delivery price drift", response({ ...available, shippingOptions: [{ shippingCost: { value: "5.00", currency: "GBP" } }] })],
+    ["missing native listing", { status: 404, ok: false }],
+  ]) {
+    await t.test(name, async child => {
+      const { report: rejected } = await prepare(child, second);
+      assert.equal(rejected.executable_plan_count, 0);
+      assert.equal(rejected.restock_confirmations, undefined);
+      assert.ok(rejected.review_rows.some(row => row.offer_id === scope.offer_id && row.action === "UPDATE_STOCK"));
+    });
+  }
 });
 
 test("approved eBay price binding canonicalizes decimal scale while rejecting real drift", () => {
@@ -1638,7 +1810,7 @@ test("eBay fresh revalidation evidence is emitted before verification and pendin
   const evidence = source.indexOf('"fresh-revalidation-candidate.json"');
   const verification = source.indexOf("report = verifyFreshReport(approved, report)");
   const pendingBatch = source.indexOf("const binding = (dependencies.writePendingBatch || writePendingBatch)(report, now, outDir)");
-  const execution = source.indexOf("await (dependencies.executePlan || executePlan)(item, KIND)");
+  const execution = source.indexOf("await withEbayPlanExecutor(applyPlans)");
   assert.ok(evidence > 0 && evidence < verification && verification < pendingBatch);
   assert.ok(execution > 0 && source.indexOf('if (options.mode === "execute-apply")') < execution);
   assert.match(source, /plan_row_fingerprints: batch\.manifest\.plan_row_fingerprints/);

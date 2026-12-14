@@ -198,6 +198,70 @@ function durableReviewFixture(offerId, reviewId, beforeInStock, proposedInStock,
   };
 }
 
+test("stable OOS accounting nets consecutive verified stock decisions for the same offer", () => {
+  const outOfStock = durableReviewFixture(1889, 15071, true, false);
+  const restock = durableReviewFixture(1889, 15678, false, true, {
+    execution: { completed_at: "2026-11-01T09:00:00.000Z" },
+  });
+  const unrelated = durableReviewFixture(1982, 1121, true, false);
+  const decision = {
+    kind: "automation-review-owner-decision-v1",
+    execution_request_id: restock.execution.id,
+    review_id: restock.review.id,
+    retailer_id: "9",
+    retailer_slug: "fit-house",
+    review_fingerprint: restock.review.source_row_fingerprint,
+    plan_fingerprint: restock.review.plan_fingerprint,
+    idempotency_key: "e".repeat(64),
+  };
+  const transition = prepareAutomationReviewIdempotencyTransition({ review: restock.review, decision });
+  const records = [
+    ...Array.from({ length: 104 }, (_, index) => ({ offer: { id: `baseline-${index}`, in_stock: false } })),
+    { offer: { id: "1889", in_stock: true } },
+    { offer: { id: "1982", in_stock: false } },
+  ];
+  const recovering = {
+    records,
+    automationReviews: [outOfStock.review, unrelated.review],
+    automationReviewExecutions: [outOfStock.execution, unrelated.execution],
+  };
+  const beforeClose = applyApprovedStableOosBaselineGuard(recovering, null, transition);
+  assert.equal(beforeClose.current_oos_count, 105);
+  assert.equal(beforeClose.durable_automation_review_stock_delta, 2);
+  assert.equal(beforeClose.applied_review_stock_delta, -1);
+
+  const recovered = {
+    records,
+    automationReviews: [restock.review, ...recovering.automationReviews],
+    automationReviewExecutions: [restock.execution, ...recovering.automationReviewExecutions],
+  };
+  assert.deepEqual(durableAutomationReviewStockTransitions(recovered), [
+    { offer_id: "1889", before_in_stock: true, after_in_stock: true, oos_delta: 0 },
+    { offer_id: "1982", before_in_stock: true, after_in_stock: false, oos_delta: 1 },
+  ]);
+  assert.equal(applyApprovedStableOosBaselineGuard(recovered).current_oos_count, 105);
+  assert.equal(applyApprovedStableOosBaselineGuard(recovered, null, transition).applied_review_stock_delta, 0);
+  assert.throws(
+    () => applyApprovedStableOosBaselineGuard({
+      ...recovered,
+      records: [...records, { offer: { id: "unverified", in_stock: false } }],
+    }),
+    { code: "STABLE_OOS_BASELINE_EXCEEDED" },
+  );
+
+  const inconsistent = durableReviewFixture(1889, 15072, true, false, {
+    execution: { completed_at: "2026-10-31T10:00:00.000Z" },
+  });
+  assert.throws(
+    () => durableAutomationReviewStockTransitions({
+      ...recovered,
+      automationReviews: [...recovered.automationReviews, inconsistent.review],
+      automationReviewExecutions: [...recovered.automationReviewExecutions, inconsistent.execution],
+    }),
+    { code: "DURABLE_REVIEW_STOCK_SEQUENCE_INVALID" },
+  );
+});
+
 test("four current durable stock transitions retain signed +2 and explain OOS 111 without widening baseline", () => {
   const fixtures = [
     durableReviewFixture(697, 1115, false, true),

@@ -26,6 +26,10 @@ if (reasonContract.schema_version !== 1
 }
 const REASON_CODES = new Set(reasonContract.reason_codes);
 const HEX64 = /^[0-9a-f]{64}$/;
+const REVIEW_EVIDENCE_PROVENANCE = new Set([
+  "workflow_run_id", "artifact_id", "artifact_digest", "contract_sha256",
+  "source_fingerprint", "review_scope_fingerprint",
+]);
 const MAX_BATCH_ROWS = 1000;
 const CATALOGUE_COUNT_KEYS = Object.freeze([
   "products",
@@ -162,6 +166,14 @@ function expiredQueuedExecution(active, manifest, requests = []) {
     ? request : null;
 }
 
+function approvedReviewReconciliationConflicts(manifest, activeRows, executionRequests) {
+  const incoming = new Set(manifest.rows.map(rowProblemKey));
+  const observed = new Set(manifest.observed_offer_ids.map(id => `${manifest.retailer_id}:${id}`));
+  return activeRows.filter(row => row.review_status === "APPROVED"
+    && observed.has(activeProblemKey(row)) && !incoming.has(rowProblemKey(row))
+    && !expiredQueuedExecution(row, manifest, executionRequests));
+}
+
 function planPublication(manifestInput, activeRowsInput, options = {}) {
   const manifest = validateManifest(manifestInput, options);
   const activeRows = (activeRowsInput || []).filter((row) => ACTIVE_STATUSES.has(row.review_status));
@@ -173,6 +185,14 @@ function planPublication(manifestInput, activeRowsInput, options = {}) {
   const preserved = [];
   const expired = [];
   const activeByProblem = new Map(activeRows.map((row) => [rowProblemKey(row), row]));
+  const activeByOffer = new Map();
+  const refreshedProblems = new Set();
+  if (options.allowPendingEvidenceRefresh) {
+    for (const row of activeRows) {
+      const key = activeProblemKey(row);
+      activeByOffer.set(key, activeByOffer.has(key) ? null : row);
+    }
+  }
   for (const row of manifest.rows) {
     const existing = activeByProblem.get(rowProblemKey(row));
     if (existing?.review_status === "APPROVED") preserved.push({ existing, row });
@@ -180,12 +200,18 @@ function planPublication(manifestInput, activeRowsInput, options = {}) {
       assertRefreshIdentity(existing, row);
       refreshed.push({ existing, row });
     }
-    else created.push(row);
+    else {
+      const prior = activeByOffer.get(activeProblemKey(row));
+      if (prior && canRefreshPendingEvidence(prior, row)) {
+        refreshed.push({ existing: prior, row, sourceChanged: true });
+        refreshedProblems.add(rowProblemKey(prior));
+      } else created.push(row);
+    }
   }
   const observed = new Set(manifest.observed_offer_ids.map((id) => `${manifest.retailer_id}:${id}`));
   for (const active of activeRows) {
     const key = activeProblemKey(active);
-    if (incomingByProblem.has(rowProblemKey(active))) continue;
+    if (incomingByProblem.has(rowProblemKey(active)) || refreshedProblems.has(rowProblemKey(active))) continue;
     if (!observed.has(key)) continue;
     if (active.review_status === "APPROVED") {
       const execution = expiredQueuedExecution(active, manifest, options.executionRequests);
@@ -299,6 +325,37 @@ function refreshIdentity(row) {
   };
 }
 
+function reviewProblem(row) {
+  return {
+    before_state: row.before_state || null,
+    proposed_state: row.proposed_state || null,
+    impact_summary: row.impact_summary || {},
+  };
+}
+
+function reviewSourceSemantics(row) {
+  return Object.fromEntries(Object.entries(row.source_evidence || {})
+    .filter(([name]) => !REVIEW_EVIDENCE_PROVENANCE.has(name)));
+}
+
+function canRefreshPendingEvidence(existing, incoming) {
+  const beforeSource = existing.source_evidence?.source_fingerprint;
+  const afterSource = incoming.source_evidence?.source_fingerprint;
+  if (existing.review_status !== "PENDING"
+    || !(Date.parse(incoming.source_captured_at) > Date.parse(existing.source_captured_at))
+    || !HEX64.test(beforeSource || "") || !HEX64.test(afterSource || "") || beforeSource === afterSource) return false;
+  const { source_row_fingerprint: beforeFingerprint, ...beforeIdentity } = refreshIdentity(existing);
+  const { source_row_fingerprint: afterFingerprint, ...afterIdentity } = refreshIdentity(incoming);
+  return beforeFingerprint !== afterFingerprint
+    && canonicalJson(beforeIdentity) === canonicalJson(afterIdentity)
+    && canonicalJson(reviewProblem(existing)) === canonicalJson(reviewProblem(incoming))
+    && canonicalJson(reviewSourceSemantics(existing)) === canonicalJson(reviewSourceSemantics(incoming))
+    && textOrNull(existing.source_url) === textOrNull(incoming.source_url)
+    && (existing.source_price == null || incoming.source_price == null
+      ? existing.source_price == null && incoming.source_price == null
+      : Number(existing.source_price) === Number(incoming.source_price));
+}
+
 function assertRefreshIdentity(existing, incoming) {
   const expected = refreshIdentity(existing);
   const next = refreshIdentity(incoming);
@@ -326,7 +383,7 @@ function refreshExecutionBinding(row) {
   };
 }
 
-function refreshPayload(row) {
+function refreshPayload(row, sourceChanged) {
   return {
     identity: refreshIdentity(row),
     execution_binding: refreshExecutionBinding(row),
@@ -335,6 +392,7 @@ function refreshPayload(row) {
     expires_at: row.expires_at,
     workflow_run_url: row.workflow_run_url || null,
     artifact_url: row.artifact_url || null,
+    ...(sourceChanged ? { unchanged_problem: reviewProblem(row) } : {}),
   };
 }
 
@@ -354,7 +412,7 @@ function buildPublicationChangeset(manifestInput, activeRowsInput, options = {})
     operations.push({
       op: "REFRESH",
       expected: expectedState(item.existing),
-      row: refreshPayload(item.row),
+      row: refreshPayload(item.row, item.sourceChanged),
       replacement_row: null,
     });
   }
@@ -399,7 +457,8 @@ function buildPublicationRpcRequest(manifestInput, activeRowsInput, options = {}
   };
   return {
     // Older deployed RPCs must reject coupled request expiry before any write.
-    schema_version: changeset.operations.some(op => op.op === "EXPIRE" && op.row?.execution_request_id) ? 2 : 1,
+    schema_version: changeset.operations.some(op => op.op === "REFRESH" && op.row?.unchanged_problem) ? 3
+      : changeset.operations.some(op => op.op === "EXPIRE" && op.row?.execution_request_id) ? 2 : 1,
     kind: "automation-review-queue-publication",
     retailer: {
       id: String(manifest.retailer_id),
@@ -447,6 +506,7 @@ async function publishReviewManifest(manifestInput, store, options = {}) {
     const activeRows = await tx.fetchActiveRows(manifest.retailer_id, manifest.observed_offer_ids);
     const plan = planPublication(manifest, activeRows, options);
     if (options.mode === "dry-run") return { ...plan, mode: "dry-run", database_writes: 0 };
+    if (plan.refreshed.some(item => item.sourceChanged)) fail("Pending evidence replacement requires the existing atomic publisher RPC");
     if (plan.expired.some(item => item.execution_request)) fail("Execution expiry requires the existing atomic publisher RPC");
     const insertedByKey = new Map();
     for (const row of plan.created) {
@@ -479,6 +539,7 @@ async function publishReviewManifest(manifestInput, store, options = {}) {
 
 module.exports = {
   ACTIVE_STATUSES,
+  approvedReviewReconciliationConflicts,
   TERMINAL_STATUSES,
   MAX_BATCH_ROWS,
   activeProblemKey,
