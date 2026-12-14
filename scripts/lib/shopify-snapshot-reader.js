@@ -194,6 +194,83 @@ function projectShopifyVariants(snapshot, { shippingCost = null, requireExplicit
   return rows;
 }
 
+async function readShopifySeasonalQuotes(snapshot, targets, {
+  fetchImpl = globalThis.fetch, userAgent = "SupplementScout-Retailer-Refresh/1.0",
+} = {}) {
+  if (!targets.length || snapshot.market_country !== "GB" || snapshot.source_diagnostic?.pagination_completed !== true) return [];
+  const origin = assertHttpsStoreUrl(snapshot.store_origin);
+  const products = new Map(snapshot.products.map(product => [String(product.id), product]));
+  const candidates = targets.filter(({ target, source }) =>
+    target.external_product_id === source.external_product_id && target.external_variant_id === source.external_variant_id
+    && target.in_stock === true && source.in_stock === true && target.shipping_cost === source.shipping_cost
+    && target.external_sku && target.external_sku === source.external_sku && !source.catalogue_policy_code);
+  if (!candidates.length) return [];
+
+  async function get(path, maximumBytes) {
+    const url = new URL(path, origin);
+    url.searchParams.set("country", "GB");
+    const response = await fetchImpl(url, {
+      redirect: "error", headers: { accept: "application/json", "cache-control": "no-cache", "user-agent": userAgent },
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (response.status !== 200 || !isJsonContentType(contentTypeOf(response))
+      || response.redirected || Number(response.headers.get("content-length") || 0) > maximumBytes) {
+      await response.body?.cancel();
+      return null;
+    }
+    const chunks = [];
+    let bytes = 0;
+    for await (const chunk of response.body) {
+      bytes += chunk.byteLength;
+      if (bytes > maximumBytes) return null;
+      chunks.push(chunk);
+    }
+    return JSON.parse(Buffer.concat(chunks, bytes).toString("utf8"));
+  }
+
+  // Validate the presentment currency for the same origin and market before
+  // interpreting minor units from the native Ajax product response.
+  let currency;
+  try { currency = (await get("/cart.js", 25_000))?.currency; } catch { return []; }
+  if (currency !== "GBP") return [];
+  const quotes = [];
+  const byProduct = Map.groupBy(candidates, ({ target }) => String(target.external_product_id));
+  for (const [productId, rows] of byProduct) {
+    const product = products.get(productId);
+    const handle = product?.handle;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(handle || "")) continue;
+    let native;
+    try { native = await get(`/products/${handle}.js`, 500_000); } catch { continue; }
+    if (String(native?.id) !== productId || native.handle !== handle
+      || native.requires_selling_plan === true || !Array.isArray(native.variants)) continue;
+    const byVariant = new Map(native.variants.map(variant => [String(variant.id), variant]));
+    if (byVariant.size !== native.variants.length) continue;
+    for (const { target, source } of rows) {
+      const variantId = String(target.external_variant_id);
+      const listing = product.variants.find(variant => String(variant.id) === variantId);
+      const quote = byVariant.get(variantId);
+      const amount = /^\d+(?:\.\d{1,2})?$/.test(source.price) ? Math.round(100 * Number(source.price)) : NaN;
+      const minorUnits = listing?.compare_at_price == null ? null : Math.round(100 * Number(listing.compare_at_price));
+      if (!quote || quote.available !== true || quote.requires_selling_plan === true || listing?.available !== true
+        || listing.sku !== target.external_sku || quote.sku !== listing.sku || quote.title !== listing.title
+        || !Number.isSafeInteger(quote.price) || quote.price <= 0 || quote.price !== amount
+        || quote.price !== Math.round(100 * Number(listing.price))
+        || (quote.compare_at_price ?? null) !== minorUnits
+        || (minorUnits !== null && !(Number.isSafeInteger(minorUnits) && minorUnits >= quote.price))) continue;
+      const isSale = minorUnits !== null && minorUnits > quote.price;
+      const identity = { productId, variantId, sku: listing.sku, title: listing.title,
+        options: [listing.option1, listing.option2, listing.option3], grams: listing.grams ?? null };
+      quotes.push({
+        external_product_id: productId, external_variant_id: variantId, currency, identity_sha256: sha256(identity),
+        price: (quote.price / 100).toFixed(2),
+        regular_price: ((isSale ? minorUnits : quote.price) / 100).toFixed(2),
+        sale_price: isSale ? (quote.price / 100).toFixed(2) : null, shipping_cost: source.shipping_cost,
+      });
+    }
+  }
+  return quotes;
+}
+
 function projectShopifyCanonicalRecords(snapshot, { classifyPolicy = () => null } = {}) {
   if (!snapshot || !Array.isArray(snapshot.products)) throw new Error("A Shopify product snapshot is required");
   if (typeof classifyPolicy !== "function") throw new Error("Shopify policy classifier must be a function");
@@ -445,4 +522,4 @@ async function readShopifySnapshot({
   throw sourceError("SOURCE_INCOMPLETE", "Shopify pagination exceeded the configured maximum", diagnostic);
 }
 
-module.exports = { ShopifySourceError, assertSemanticShopifySnapshot, canonical, classifyShopifySourceRowDrift, compareShopifySnapshots, normalizeMarketCountry, projectShopifyCanonicalRecords, projectShopifyVariants, readShopifySnapshot, semanticShopifySnapshot, sha256, shopifySnapshotFingerprints };
+module.exports = { ShopifySourceError, assertSemanticShopifySnapshot, canonical, classifyShopifySourceRowDrift, compareShopifySnapshots, normalizeMarketCountry, projectShopifyCanonicalRecords, projectShopifyVariants, readShopifySeasonalQuotes, readShopifySnapshot, semanticShopifySnapshot, sha256, shopifySnapshotFingerprints };

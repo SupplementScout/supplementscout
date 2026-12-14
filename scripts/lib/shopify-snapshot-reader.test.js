@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { normalizeMarketCountry, projectShopifyCanonicalRecords, projectShopifyVariants, readShopifySnapshot } = require("./shopify-snapshot-reader");
+const { normalizeMarketCountry, projectShopifyCanonicalRecords, projectShopifyVariants, readShopifySeasonalQuotes, readShopifySnapshot } = require("./shopify-snapshot-reader");
+const { qualifySeasonalPricePair } = require("./retailer-offer-sync/classifier");
 
 function response(body, { status = 200, contentType = "application/json; charset=utf-8" } = {}) {
   const text = typeof body === "string" ? body : JSON.stringify(body);
@@ -63,6 +64,62 @@ test("optionally requests a single explicit Shopify market country", async () =>
   assert.equal(urls[0].headers["user-agent"], "SupplementScout-Retailer-Refresh/1.0");
   assert.equal(normalizeMarketCountry("gb"), "GB");
   assert.throws(() => normalizeMarketCountry("gbr"), /two-letter ISO/);
+});
+
+test("Shopify seasonal quotes require exact GBP variant data and the ordinary single-purchase terms", async () => {
+  const identity = { external_product_id: "10", external_variant_id: "20", external_sku: "V-20" };
+  const target = { ...identity, offer_id: "300", price: "30.00", shipping_cost: "3.99", in_stock: true };
+  const source = { ...target, price: "15.00" };
+  const snapshot = {
+    store_origin: "https://example.myshopify.com", market_country: "GB", source_diagnostic: { pagination_completed: true },
+    products: [{ id: 10, handle: "sample", variants: [
+      { id: 20, sku: "V-20", title: "Vanilla", option1: "Vanilla", grams: 500, available: true, price: "15.00", compare_at_price: "30.00" },
+    ] }],
+  };
+  const listing = {
+    id: 10, handle: "sample", requires_selling_plan: false,
+    variants: [{ id: 20, sku: "V-20", title: "Vanilla", available: true, price: 1500, compare_at_price: 3000 }],
+  };
+  async function capture({ currency = "GBP", product = listing, catalogue = snapshot, row = source } = {}) {
+    const calls = [];
+    const quotes = await readShopifySeasonalQuotes(catalogue, [{ target, source: row }], { fetchImpl: async (url, options) => {
+      assert.equal(url.origin, snapshot.store_origin);
+      assert.equal(url.searchParams.get("country"), "GB");
+      assert.equal(options.redirect, "error");
+      calls.push(url.pathname);
+      return new Response(JSON.stringify(url.pathname === "/cart.js" ? { currency } : product),
+        { headers: { "content-type": "application/json" } });
+    } });
+    return { calls, quotes };
+  }
+  const first = await capture();
+  assert.deepEqual(first.calls, ["/cart.js", "/products/sample.js"]);
+  const [quote] = first.quotes;
+  assert.equal(quote.currency, "GBP");
+  assert.equal(quote.regular_price, "30.00");
+  assert.equal(quote.sale_price, "15.00");
+  assert.match(quote.identity_sha256, /^[0-9a-f]{64}$/);
+  assert.equal(qualifySeasonalPricePair({ ...target, source_identity_sha256: quote.identity_sha256 },
+    quote, (await capture()).quotes[0]).kind, "discount");
+  assert.deepEqual(await capture({ currency: "USD" }), { calls: ["/cart.js"], quotes: [] });
+  for (const variation of [{ id: 21 }, { sku: "other" }, { available: false }, { compare_at_price: 3100 },
+    { price: 1600 }, { requires_selling_plan: true }]) {
+    assert.deepEqual((await capture({ product: { ...listing, variants: [{ ...listing.variants[0], ...variation }] } })).quotes, []);
+  }
+  for (const row of [{ ...source, shipping_cost: "0.00" }, { ...source, catalogue_policy_code: "EXCLUDED" }]) {
+    assert.deepEqual(await capture({ row }), { calls: [], quotes: [] });
+  }
+  assert.deepEqual(await capture({ catalogue: { ...snapshot, source_diagnostic: { pagination_completed: false } } }),
+    { calls: [], quotes: [] });
+  const regularCatalogue = structuredClone(snapshot);
+  regularCatalogue.products[0].variants[0].price = "30.00";
+  regularCatalogue.products[0].variants[0].compare_at_price = null;
+  const regularListing = { ...listing, variants: [{ ...listing.variants[0], price: 3000, compare_at_price: null }] };
+  const [regular] = (await capture({ catalogue: regularCatalogue, product: regularListing, row: { ...source, price: "30.00" } })).quotes;
+  assert.equal(regular.sale_price, null);
+  assert.equal(regular.identity_sha256, quote.identity_sha256);
+  assert.equal(qualifySeasonalPricePair({ ...target, price: "15.00", source_identity_sha256: regular.identity_sha256 },
+    regular, regular).kind, "return-to-regular");
 });
 
 test("can require an empty page for retailers that return short intermediate pages", async () => {
