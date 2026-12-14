@@ -16,6 +16,15 @@ Postflight recorded 65 freshness confirmations, 49 daily price observations,
 and zero price or stock changes. A separate database read matched all 65.
 Fresh source idempotency kept offer 541 in identity review.
 
+**14 December 2026 confirmed mixed-price approval expiry — local candidate.**
+The shared mixed refresh, Jon's and Whey Okay validate ordinary prices against
+the first capture's 15-minute window. The existing batch approvers now use the
+earliest deadline from the source, sealed validation and requested approval.
+Expired or mismatched evidence blocks registration before plan creation and is
+checked again immediately before approving each confirmed-price child.
+The existing SQL executor enforces the shorter approval. Freshness-only
+children and separately approved contracts retain their current deadlines.
+
 **13 December 2026 6 Pack natural execution — independently reconciled.**
 Scheduled run [49142014134](https://github.com/SupplementScout/supplementscout/actions/runs/49142014134)
 ran with the reviewed PR #651 tree at `f709cf784fb0ccfabaf08c9012779930020b8852`
