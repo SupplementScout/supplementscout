@@ -109,7 +109,10 @@ const REVIEWED_V4_PHYSICAL_COUNT_MIGRATION = "20261210175500_reviewed_v4_product
 const PPLABS_DISABLED_REGISTRATION = "20261211120000_register_pplabs_existing_offer_scope";
 const PPLABS_CONFIRMED_PRICE_MIGRATION = "20261213150000_enable_pplabs_confirmed_price_policy";
 const PUBLISHER_EVIDENCE_REFRESH_MIGRATION = "20261213231000_refresh_unchanged_pending_review_evidence";
-const PRODUCTION_PENDING = Object.freeze([]);
+const PRODUCTION_PENDING = Object.freeze([{
+  filename: "20261213203000_enable_holland_barrett_price_observations.sql",
+  sha256: "7051a48e01c53c1a31de75616a621300412e3b7ac92524aead2ac4c989cc1554",
+}]);
 const SHARED_RELEASE_RECEIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/retailer-automation/evidence/SHARED-IMPORT-CONTRACTS-PRODUCTION-273-CLOSEOUT-2026-11-27.json"), "utf8"));
 const SHARED_RELEASE_PENDING = SHARED_RELEASE_RECEIPT.consumed_pending.ordered_filenames.map((filename, index) => ({ filename, sha256: SHARED_RELEASE_RECEIPT.consumed_pending.ordered_sha256[index] }));
 function sharedReleaseInput(sourceDir = SOURCE) { const c = CONTRACTS.PRODUCTION; return { environment: "PRODUCTION", projectRef: c.projectRef, sourceDir, databaseTarget: { target_environment: "PRODUCTION", project_ref: c.projectRef, database_identity: c.databaseIdentity }, remoteLedger: migrationBinding("PRODUCTION").versions.map(id => ({ version: id.slice(0, 14), name: id.slice(15) })) }; }

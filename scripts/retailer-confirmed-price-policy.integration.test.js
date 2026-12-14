@@ -576,7 +576,7 @@ test("H&B retained-source native276 replay covers registration approval executio
   if (!fixture || !archive) return t.skip("Retained native-schema276 and failed-run source archives are required for this artifact-bound replay");
   const { restoreNativeReplayFixture, runNativeReplay } = require("./test-fixtures/holland-barrett-native-replay");
   const held = require("../docs/retailer-automation/evidence/HB-RECOVERY-BLOCK-2026-12-08.json").classification.violations;
-  const proposedProducer = fs.readFileSync(path.join(ROOT, "supabase/proposals/20261213203000_enable_holland_barrett_price_observations.sql"), "utf8");
+  const proposedProducer = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261213203000_enable_holland_barrett_price_observations.sql"), "utf8");
   const disableProducer = fs.readFileSync(path.join(ROOT, "supabase/rollbacks/20261213203000_enable_holland_barrett_price_observations_rollback.sql"), "utf8");
   const recorderMetadata = `
     select jsonb_build_object('oid', p.oid, 'owner', p.proowner, 'definer', p.prosecdef,
