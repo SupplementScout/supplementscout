@@ -34,10 +34,10 @@ The owner separately approved only the reader code in PR #666 at exact HEAD
 `dbe8ccc4a1709ed8afd055ce608d668ee6fd9e30`. It squash merged at
 `670d50b4fb57c02f80e713abfff0aa7b7c14528b` with the identical tree
 `1d732507d825fd1adadf48d1c2c512121a19cc24`. The automatic
-[Vercel Production deployment](supplementscout-3ln8may6h-supplement-scout.vercel.app)
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/5Ei8ofJXxHcwLDQ2S2WgchM4K7Ds)
 is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49256924190)
 passed. [Main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49256923970)
-is tracked at that exact released commit. The pending SQL retains its separate
+passed at that exact released commit. The pending SQL retains its separate
 owner approval boundary.
 
 The 09:39 UTC production read confirmed all 20 committed Fit House offer
