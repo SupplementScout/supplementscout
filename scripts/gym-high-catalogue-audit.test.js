@@ -28,6 +28,9 @@ test("full audit expands simple and variable products and classifies non-catalog
   assert.equal(report.classification_counts.EXCLUDE_GIFT_CARD, 1);
   assert.equal(report.production_writes, 0);
   assert.match(report.source_identity_fingerprint, /^[a-f0-9]{64}$/);
+  assert.deepEqual(report.seasonal_price_quotes.find(row => row.external_variant_id === "704"),
+    { external_product_id: "703", external_variant_id: "704", price: "20.00", regular_price: "20.00" });
+  assert.equal(report.seasonal_price_quotes.some(row => row.external_product_id === "632"), false);
 });
 
 test("full audit blocks catalogue collapse and variation coverage drift", async () => {

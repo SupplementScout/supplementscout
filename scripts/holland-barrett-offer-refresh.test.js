@@ -127,6 +127,75 @@ test("H&B hard price anomalies remain read-only reviews and cannot authorize the
   assert.equal(engine.fixtureReaderCalls(), 1);
 });
 
+test("H&B seasonal-only return requires durable history before a second capture and keeps the offer in review", async () => {
+  const source = snapshot();
+  const variant = source.source_variants[0];
+  variant.price = "20.00";
+  variant.total_price = "23.49";
+  source.seasonal_price_quotes = [{
+    external_product_id: variant.external_product_id, external_variant_id: variant.external_variant_id,
+    identity_sha256: variant.source_validation.expected_identity_sha256, currency: "GBP",
+    price: "20.00", regular_price: "20.00", sale_price: null, shipping_cost: "3.49",
+  }];
+  const state = { records: records(), counts: { products: 219, product_variants: 219, retailer_products: 219, offers: 219, price_history: 219 } };
+  const offerId = String(state.records[0].offer.id);
+  for (const outcome of ["no history", "qualified", "changed quote", "capture unavailable"]) {
+    let captures = 0;
+    let historyReads = 0;
+    let readOnly = false;
+    class ReadOnlyHistory {
+      async connect() {}
+      async end() {}
+      async query(statement, params = []) {
+        if (statement === "begin read only") readOnly = true;
+        if (statement.startsWith("select current_user")) {
+          return { rows: [{ current_user: "retailer_catalogue_production_validator", ro: "on" }] };
+        }
+        if (statement.includes("jsonb_to_recordset")) {
+          assert.equal(readOnly, true);
+          historyReads++;
+          const requested = JSON.parse(params[0]);
+          assert.deepEqual(requested.map(row => row.offer_id), [offerId]);
+          assert.equal(requested[0].regular_pence, 2000);
+          assert.equal(requested[0].discount_pence, 1000);
+          return { rows: outcome === "no history" ? [] : [{
+            offer_id: offerId, identity_series_id: "32", current_history_id: "20", regular_history_id: "19",
+            current_history_status: "proven",
+          }] };
+        }
+        assert.match(statement, /^(select (current_setting|set_config)|set role|begin read only|rollback)/i);
+        return { rows: [{}] };
+      }
+    }
+    const engine = loadEngine(source, {
+      GITHUB_SHA: "a".repeat(40), RETAILER_REFRESH_PHASE: "preflight",
+      RETAILER_REFRESH_VALIDATOR_DATABASE_URL: "postgresql://validator@isolated.test/postgres",
+    }, {
+      pg: { Client: ReadOnlyHistory },
+      "./lib/secure-postgres": { postgresClientConfig: options => options },
+      "./lib/partnerize-product-feed-reader": { async readPartnerizeProductFeed() {
+        captures++;
+        if (captures === 2 && outcome === "capture unavailable") throw new Error("PARTNERIZE_FEED_TRANSPORT_FAILED");
+        const copy = structuredClone(source);
+        copy.captured_at = new Date().toISOString();
+        if (captures === 2 && outcome === "changed quote") copy.seasonal_price_quotes[0].regular_price = "21.00";
+        return copy;
+      } },
+    });
+    const diagnostic = engine.diagnosticTemplate(["--target=production", "--mode=dry-run", "--isolate-unsafe=true"]);
+    const run = await engine.buildRun("production", state, diagnostic, null, true);
+    assert.equal(historyReads, 1, outcome);
+    assert.equal(captures, outcome === "no history" ? 1 : 2, outcome);
+    assert.equal(diagnostic.seasonal_price_history.result, outcome === "capture unavailable" ? "FAIL" : "PASS", outcome);
+    assert.deepEqual(Array.from(diagnostic.seasonal_price_history.qualified || [], proof => proof.offer_id),
+      outcome === "qualified" ? [offerId] : [], outcome);
+    assert.equal(run.automaticPriceConfirmation, null, outcome);
+    assert.equal(run.classification.quarantined_rows[0].reason, "HARD_PRICE_ANOMALY", outcome);
+    assert.equal(run.artifacts.flatMap(artifact => artifact.rows).length, 218, outcome);
+    assert(run.artifacts.flatMap(artifact => artifact.rows).every(row => row.action === "VERIFY_NO_CHANGE"), outcome);
+  }
+});
+
 test("shared confirmation fingerprint binds mapped GTIN, source validation, delivery and unknown stock", () => {
   const current = snapshot(), engine = loadEngine(current), scope = records();
   const before = engine.mappedOfferSourceFingerprint(scope, current.source_variants);

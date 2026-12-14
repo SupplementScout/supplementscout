@@ -194,6 +194,17 @@ function reviewPublicationProposedStateScenarios(container) {
     const expiry = psqlFile(container, database, path.join(root, "supabase/test/automation_review_publication_expiry_scenarios.sql"));
     requireSuccess(expiry, "exercise atomic expiry, fresh owner decision, stale execution rejection and rollback");
     assert.match(output(expiry), /SHARED_PUBLICATION_EXPIRY_PASS: negative_cases=17 atomic=true fresh_pending=true idempotent=true catalogue_writes=0/);
+    const evidenceStem = "20261213231000_refresh_unchanged_pending_review_evidence";
+    const evidenceScenarios = path.join(root, "supabase/test/automation_review_pending_evidence_refresh_scenarios.sql");
+    const evidenceBefore = psqlFile(container, database, evidenceScenarios, ["expect_pre_upgrade=1"]);
+    requireSuccess(evidenceBefore, "reject pending fingerprint replacement before the publisher upgrade");
+    assert.match(output(evidenceBefore), /PENDING_REFRESH_PRE_UPGRADE_REJECTED_WITHOUT_WRITES/);
+    requireSuccess(psqlFile(container, database, path.join(root, "supabase/proposals", evidenceStem + ".sql")), "install isolated pending evidence proposal");
+    const refreshedEvidence = psqlFile(container, database, evidenceScenarios);
+    requireSuccess(refreshedEvidence, "check pending refresh, exact approval, request bindings and atomicity");
+    assert.match(output(refreshedEvidence), /PENDING_REFRESH_POSTGRES_PASS: negative_cases=8 refreshes=2 old_approval_rejected=true replay_writes=0/);
+    requireSuccess(psqlFile(container, database, path.join(root, "supabase/rollbacks", evidenceStem + "_rollback.sql")), "restore prior publisher exactly");
+    requireSuccess(psqlFile(container, database, evidenceScenarios, ["expect_pre_upgrade=1"]), "prove older request boundary after rollback");
     requireSuccess(psqlFile(container, database, path.join(root, "supabase/rollbacks/20261204180000_expire_unstarted_review_execution_at_publication_rollback.sql")), "restore preceding publisher without changing history");
     console.log("SHARED_PUBLICATION_POSTGRES_CASE PASS partition=38 commercial=16 noncommercial=22 shapes=flat,nested negative_cases=36 owner_immutable=true rollback=true");
   } finally {

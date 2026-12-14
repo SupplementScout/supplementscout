@@ -741,8 +741,22 @@ function validateCataloguePartition(profile, { report, baselineByOffer, invarian
   invariant(executionIds.length === report.executable_row_count && executionIds.length + reviewIds.length === profile.approvedMappingCount
     && new Set([...executionIds,...reviewIds]).size === profile.approvedMappingCount
     && [...executionIds,...reviewIds].every(id => baselineByOffer.has(id)), "Guarded catalogue partition is incomplete");
+  const { hasHardAbsolutePriceChange } = require("../gym-high-full-catalogue-executor");
+  for (const row of report.review_rows.filter(row => row.reason === "HARD_PRICE_ANOMALY")) {
+    const before = baselineByOffer.get(String(row.offer_id));
+    const evidence = row.source_record_evidence;
+    const observed = evidence?.observed_offer;
+    invariant(String(row.retailer_product_id) === String(before.mapping_id) &&
+      row.source_captured_at === report.source_captured_at && /^[0-9a-f]{64}$/.test(evidence?.source_row_fingerprint || "") &&
+      /^\d+(?:\.\d{1,2})?$/.test(String(observed?.price)) && Number(observed.price) > 0 &&
+      hasHardAbsolutePriceChange(before.price, observed.price) && observed.url === before.url &&
+      before.in_stock === true && observed.in_stock === true &&
+      before.shipping_cost != null && observed.shipping_cost != null &&
+      Number(observed.shipping_cost) === Number(before.shipping_cost),
+    `Guarded catalogue price review evidence is invalid for offer ${row.offer_id}`);
+  }
   const changedRows = normalizeMissingRows(report,baselineByOffer,profile.retailer.name,invariant,
-    ["SOURCE_IDENTITY_DRIFT","CANONICAL_IDENTITY_CONFLICT"],profile.readOnlyReviewPolicies);
+    ["SOURCE_IDENTITY_DRIFT","CANONICAL_IDENTITY_CONFLICT","HARD_PRICE_ANOMALY"],profile.readOnlyReviewPolicies);
   return { executionIds, reviewIds, changedRows };
 }
 
@@ -770,7 +784,7 @@ const PROFILES = Object.freeze({
     retailer: Object.freeze({ id: String(pplabsProfile.retailer_id), name: pplabsProfile.retailer_name, slug: pplabsProfile.retailer_slug }),
     approvedMappingCount: pplabsProfile.approved_mapping_count,
     sourceDirectory: pplabsProfile.output_directory,
-    artifactPrefix: pplabsProfile.output_directory,
+    artifactPrefix: `${pplabsProfile.retailer_slug}-offer-refresh`,
     reconciliationFile: "pplabs-reconciliation-dry-run.json",
     contractName: "pplabs-automation-review-source-v1",
     workflow: ".github/workflows/fit-house-offer-refresh.yml",
