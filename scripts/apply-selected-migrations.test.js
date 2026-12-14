@@ -23,6 +23,7 @@ const {
   PENDING_MIGRATIONS,
   derivePostApplyMigrationBinding,
   migrationBinding,
+  sha256File,
 } = require("./lib/environment-migrations");
 
 // Historical sealed selection: retained after the production receipt consumes it.
@@ -59,7 +60,11 @@ test("PPLabs confirmed prices are bound to the sealed production closeout", () =
   const identifier = "20261213150000_enable_pplabs_confirmed_price_policy";
   const filename = `${identifier}.sql`;
   const digest = "2a9311d9dd155dfaadbbf224ba204dcc5f384bbf79cd328a2929ef8cd5a60600";
-  const historical = derivePostApplyMigrationBinding("PRODUCTION", { pendingMigrations: PPLABS_PENDING });
+  const closureInventory = fs.readdirSync(SOURCE).filter(file => file <= filename);
+  const historical = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: PPLABS_PENDING,
+    migrationFiles: closureInventory,
+  });
   const historicalContract = {
     ...CONTRACTS.PRODUCTION,
     ledgerCount: PPLABS_CLOSEOUT.pre_state.ledger_count,
@@ -71,12 +76,13 @@ test("PPLabs confirmed prices are bound to the sealed production closeout", () =
   assert.deepEqual(repositoryCloseoutEvidence({
     derivation: historical, contract: historicalContract, projectRef: CONTRACTS.PRODUCTION.projectRef,
   }), PPLABS_CLOSEOUT);
-  const current = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(current, CONTRACTS.PRODUCTION);
-  assert.equal(current.status, "ALREADY_CLOSED");
-  assert.deepEqual(CONTRACTS.PRODUCTION.pending, []);
-  assert.equal(current.pre_ledger_count, PPLABS_CLOSEOUT.post_state.ledger_count);
-  assert.equal(current.pre_ledger_fingerprint, PPLABS_CLOSEOUT.post_state.ledger_fingerprint);
+  const closed = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: [],
+    migrationFiles: closureInventory,
+  });
+  assert.equal(closed.status, "ALREADY_CLOSED");
+  assert.equal(closed.pre_ledger_count, PPLABS_CLOSEOUT.post_state.ledger_count);
+  assert.equal(closed.pre_ledger_fingerprint, PPLABS_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(CONTRACTS.STAGING.excluded[filename], digest);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
   assert.ok(migrationBinding("PRODUCTION").versions.includes(identifier));
@@ -89,6 +95,27 @@ test("PPLabs confirmed prices are bound to the sealed production closeout", () =
     maximum_absolute_change_pence: 2000,
   });
   assert.equal(confirmedPricePolicyFor(profile, "staging"), null);
+});
+
+test("publisher evidence refresh selects one sealed production migration without activating it", () => {
+  const identifier = "20261213231000_refresh_unchanged_pending_review_evidence";
+  const filename = `${identifier}.sql`;
+  const digest = "d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3";
+  const current = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(current, CONTRACTS.PRODUCTION);
+  assert.equal(current.status, "CLOSEOUT_REQUIRED");
+  assert.deepEqual(CONTRACTS.PRODUCTION.pending, [{ filename, sha256: digest }]);
+  assert.equal(pendingConfirmation(CONTRACTS.PRODUCTION), "cd8d89b293f02f58");
+  assert.equal(sha256File(path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`)),
+    "d69bc8eb1452156e924133a54297aeda639a9a4fe0df0ab170af1778899d80b3");
+  assert.equal(current.pre_ledger_count, 280);
+  assert.equal(current.pre_ledger_fingerprint, PPLABS_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.equal(current.post_ledger_count, 281);
+  assert.equal(current.post_ledger_fingerprint, "b28ce62d2d5e9f07625bfcb3159a7685d4486825a7dd5add86615bc2ecb8fd61");
+  assert.equal(CONTRACTS.STAGING.excluded[filename], digest);
+  assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
+  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+  assert.ok(current.post_identifiers.includes(identifier));
 });
 
 test("rehearsal cannot receive an apply confirmation", () => {
