@@ -181,6 +181,10 @@ test("PostgreSQL validates exact confirmed price-only scope and rejects every wi
   assert.notEqual(sameSession.status, 0, "one confirmation never grants subsequent requests authority");
   const pplabsForward = "supabase/migrations/20261213150000_enable_pplabs_confirmed_price_policy.sql";
   const pplabsRollback = "supabase/rollbacks/20261213150000_enable_pplabs_confirmed_price_policy_rollback.sql";
+  const pplabsPending = require("./lib/environment-migrations").PENDING_MIGRATIONS.PRODUCTION
+    .find(migration => migration.filename === path.basename(pplabsForward));
+  const verifyPplabsPreflight = () => verifySelectedMigrationPreflight(preflightClient, [pplabsPending], path.join(ROOT, "supabase/migrations"));
+  assert.deepEqual(await verifyPplabsPreflight(), [{ filename: pplabsPending.filename, result: "PASS", blockers: [] }]);
   const prePplabs = JSON.parse(exec(lineageSql));
   const pplabs = structuredClone(penceRequest);
   pplabs.artifact.retailer_id = "17";
@@ -194,6 +198,8 @@ test("PostgreSQL validates exact confirmed price-only scope and rejects every wi
   reseal(pplabs, fixture.engine.canonicalHash);
   assert.notEqual(invoke(pplabs).status, 0, "the installed cohort does not accept PPLabs");
   exec("insert into public.retailer_catalogue_parent_plans values('10000000-0000-0000-0000-000000000002','PLANNED')");
+  await assert.rejects(verifyPplabsPreflight(), error => error.code === "OWNER_WITHDRAWAL_PENDING_CONTROL"
+    && error.blockers.length === 1 && error.blockers[0].kind === "CATALOGUE_PARENT" && error.blockers[0].status === "PLANNED");
   assert.match(sql(fs.readFileSync(path.join(ROOT, pplabsForward), "utf8")).stderr, /PPLABS_CONFIRMED_PRICE_ACTIVE_CONTROL/);
   assert.deepEqual(JSON.parse(exec(lineageSql)), prePplabs);
   exec("delete from public.retailer_catalogue_parent_plans");
