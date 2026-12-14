@@ -1,5 +1,6 @@
--- Restore the exact registered H&B policy and approval function bodies.
 BEGIN;
+
+-- Restore the exact registered H&B policy and approval function bodies.
 
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '60s';

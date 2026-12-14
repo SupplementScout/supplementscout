@@ -1,5 +1,6 @@
--- Carry the existing common price proof through H&B registration and child approval.
 BEGIN;
+
+-- Carry the existing common price proof through H&B registration and child approval.
 
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '60s';

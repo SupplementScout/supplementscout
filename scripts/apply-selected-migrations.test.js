@@ -97,6 +97,23 @@ test("PPLabs confirmed prices are bound to the sealed production closeout", () =
   assert.equal(confirmedPricePolicyFor(profile, "staging"), null);
 });
 
+test("overnight SQL proposals retain the protected applicator's transaction envelope", () => {
+  const proposalIds = [
+    "20261213203000_enable_holland_barrett_price_observations",
+    "20261214010000_allow_holland_barrett_confirmed_price_registration",
+    "20261214023000_validate_mixed_seasonal_price_evidence",
+  ];
+  const applied = migrationBinding("PRODUCTION").versions;
+  for (const id of proposalIds) {
+    const forward = path.join(ROOT, "supabase", "proposals", `${id}.sql`);
+    const rollback = path.join(ROOT, "supabase", "rollbacks", `${id}_rollback.sql`);
+    assert.doesNotThrow(() => unwrapTransaction(fs.readFileSync(forward, "utf8"), path.basename(forward)));
+    assert.doesNotThrow(() => unwrapTransaction(fs.readFileSync(rollback, "utf8"), path.basename(rollback)));
+    assert.ok(!applied.includes(id));
+    assert.ok(!PENDING_MIGRATIONS.PRODUCTION.some(entry => entry.filename === path.basename(forward)));
+  }
+});
+
 test("publisher evidence refresh selects one sealed production migration without activating it", () => {
   const identifier = "20261213231000_refresh_unchanged_pending_review_evidence";
   const filename = `${identifier}.sql`;

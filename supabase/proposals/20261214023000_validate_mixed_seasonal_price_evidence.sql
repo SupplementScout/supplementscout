@@ -1,5 +1,6 @@
--- Validate seasonal witnesses through the installed shared price-only proof contract.
 BEGIN;
+
+-- Validate seasonal witnesses through the installed shared price-only proof contract.
 
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '60s';

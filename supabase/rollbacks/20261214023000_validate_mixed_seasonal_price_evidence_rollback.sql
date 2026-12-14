@@ -1,5 +1,6 @@
--- Restore the previous shared price proof contract.
 BEGIN;
+
+-- Restore the previous shared price proof contract.
 
 SET LOCAL lock_timeout = '5s';
 SET LOCAL statement_timeout = '60s';
