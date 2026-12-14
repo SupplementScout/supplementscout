@@ -177,6 +177,35 @@ async function syntheticMaintenanceScenario(inputManifest) {
     assert.equal(commercial.price_history_delta, 1);
     assert.throws(() => seal({ apply: commercialApply, baseline, postflight: commercialPostflight, idempotency: commercialReplay,
       env: { ...env, GITHUB_EVENT_NAME: "workflow_dispatch" } }), /unapproved action/);
+
+    const mixedPlans = structuredClone(priceRows);
+    const restock = mixedPlans.executable[1];
+    const restockId = restock.offer_id;
+    restock.before_state.offer.in_stock = false;
+    Object.assign(restock, { operation_type: "UPDATE_STOCK", importer_operation_type: "standard_import" });
+    restock.offer.action = "update";
+    const mixedDeltas = structuredClone(expected);
+    mixedDeltas.logical_field_deltas.offer_stock_updates = 1;
+    const mixedApply = contract.bindSemanticEvidence({
+      ...commercialApply, classification: { VERIFY_NO_CHANGE: apply.executed_plan_count - 2, UPDATE_PRICE: 1, UPDATE_STOCK: 1 },
+      expected_deltas: mixedDeltas, confirmed_restock_plans: [restock],
+    }, report.semantic_source_rows, mixedPlans);
+    const mixedBaseline = { ...baseline, snapshot: { ...baseline.snapshot, rows: rows.map(row =>
+      row.offer_id === restockId ? { ...row, in_stock: false } : row) } };
+    mixedBaseline.evidence_hash = postflight.baselineHash(mixedBaseline);
+    const mixedPostflight = postflight.verifyPostflight(mixedBaseline, commercialAfter, mixedApply);
+    const mixedReplay = { ...commercialReplay, source: [{ offer_id: restockId, shipping_availability_status: "IN_STOCK" }] };
+    const mixed = seal({ apply: mixedApply, baseline: mixedBaseline, postflight: mixedPostflight, idempotency: mixedReplay, env });
+    assert.equal(mixed.actual_deltas.stock, 1);
+    assert.equal(mixed.price_history_delta, 1);
+    assert.equal(mixed.idempotency_result, "PASS");
+    assert.throws(() => seal({ apply: mixedApply, baseline: mixedBaseline, postflight: mixedPostflight,
+      idempotency: { ...mixedReplay, source: [] }, env }), /immutable before or after state/);
+    assert.throws(() => seal({ apply: mixedApply, baseline: mixedBaseline, postflight: { ...mixedPostflight, stock_change_count: 0 },
+      idempotency: mixedReplay, env }), /postflight delta drift/);
+    assert.throws(() => seal({ apply: { ...mixedApply, confirmed_restock_plans: [pricePlan] }, baseline: mixedBaseline,
+      postflight: mixedPostflight, idempotency: mixedReplay, env }), /unapproved action/);
+
     noop.before_state.offer.price = "5.00";
     assert.throws(() => seal({ apply: commercialApply, baseline, postflight: commercialPostflight,
       idempotency: contract.bindSemanticEvidence(report, report.semantic_source_rows, commercialReplayPlans), env }), /immutable before or after state/);
