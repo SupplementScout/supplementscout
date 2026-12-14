@@ -217,7 +217,7 @@ async function runNativeReplay(options) {
     const beforeFunctions = proposal ? JSON.parse(exec(lineage)) : null;
     let proposedClassifier;
     if (proposal) {
-        exec(fs.readFileSync(path.join(ROOT, 'supabase/proposals', proposal + '.sql'), 'utf8'));
+        exec(fs.readFileSync(path.join(ROOT, 'supabase/migrations', proposal + '.sql'), 'utf8'));
         const separator = proposal.indexOf('_');
         exec('insert into supabase_migrations.schema_migrations values (' + literal(proposal.slice(0, separator)) + ',' + literal(proposal.slice(separator + 1)) + ')');
         const versions = [...binding.versions, proposal];
