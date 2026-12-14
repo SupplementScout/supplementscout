@@ -4,6 +4,13 @@ const path = require("node:path");
 const test = require("node:test");
 const { ROOT, compile, classifierFixture, priceWaveFixture } = require("./test-fixtures/confirmed-price-policy");
 const config = require("../config/retailer-confirmed-price-policy.json");
+const { migrationBinding } = require("./lib/environment-migrations");
+
+function preHollandBarrettRegistrationBinding(environment) {
+  const { versions } = migrationBinding(environment);
+  const registration = config.retailers["16"].registration_price_proof_migration;
+  return { versions: versions.filter(version => version !== registration) };
+}
 
 test("the mixed price child approval cannot outlive its confirmed capture or sealed validation", async t => {
   const { assertConfirmedPriceRegistrationWindow, confirmedPriceApprovalExpiry } = require("./lib/retailer-offer-sync/sequential-execution-progress");
@@ -407,11 +414,16 @@ for (const profile of ["gladiator-nutrition", "jons-supplements", "whey-okay"]) 
 test("captured price-wave replay respects native registration limits and preserves other retailers", () => {
   const captured = require("./test-fixtures/confirmed-price-policy-captured-2026-12-04.json");
   const expected = { "simply-supplements": 105, "gladiator-nutrition": 380, "holland-barrett": 42 };
-  const { classifier } = classifierFixture();
-  const comparisonConfiguration = classifierFixture().configuration;
+  const { configuration } = classifierFixture();
+  const classifier = compile("scripts/lib/retailer-offer-sync/classifier.js", {
+    "../../../config/retailer-confirmed-price-policy.json": configuration,
+    "../environment-migrations": { migrationBinding: preHollandBarrettRegistrationBinding },
+  });
+  const comparisonConfiguration = structuredClone(configuration);
   comparisonConfiguration.rules.maximum_relative_change_basis_points = 2500;
   const previous = compile("scripts/lib/retailer-offer-sync/classifier.js", {
     "../../../config/retailer-confirmed-price-policy.json": comparisonConfiguration,
+    "../environment-migrations": { migrationBinding: preHollandBarrettRegistrationBinding },
   });
   let total = 0, previousTotal = 0;
   for (const retailer of captured.retailers) {
@@ -439,7 +451,9 @@ test("captured price-wave replay respects native registration limits and preserv
 });
 
 test("H&B qualification intersects the existing registration policy using exact pence in both directions", () => {
-  const { classifier } = classifierFixture();
+  const classifier = compile("scripts/lib/retailer-offer-sync/classifier.js", {
+    "../environment-migrations": { migrationBinding: preHollandBarrettRegistrationBinding },
+  });
   const hb = classifier.confirmedPricePolicyFor({ id: 16, slug: "holland-barrett" });
   const native = require("../config/retailers/holland-barrett-offer-sync.json").policy;
   assert.equal(hb.registration_price_limits.maximum_relative_change_basis_points, native.maximum_price_change_ratio * 10000);
@@ -466,16 +480,15 @@ test("H&B qualification intersects the existing registration policy using exact 
     assert.equal(Boolean(policy.registration_price_limits), id === "16", entry.slug);
     if (id !== "16") assert.equal(classifier.ordinaryPriceOnlyOfferIds({ rows: [row("40.00", "50.00")] }, policy).length, 1, entry.slug);
   }
-  const migration = config.retailers["16"].registration_price_proof_migration;
-  const activated = compile("scripts/lib/retailer-offer-sync/classifier.js", {
-    "../environment-migrations": { migrationBinding: () => ({ versions: [migration] }) },
-  });
+  const activated = classifierFixture().classifier;
   const hbProfile = { id: 16, slug: "holland-barrett" };
   const policy = activated.confirmedPricePolicyFor(hbProfile);
   assert.equal(policy.registration_price_limits, undefined);
   assert.equal(policy.policy_fingerprint, hb.policy_fingerprint);
+  const activatedVersions = migrationBinding("PRODUCTION").versions;
+  assert.equal(activated.confirmedPriceRegistrationAllowed(hbProfile, activatedVersions), true);
   assert.equal(activated.confirmedPriceRegistrationAllowed(hbProfile, []), false);
-  assert.equal(activated.confirmedPriceRegistrationAllowed({ ...hbProfile, slug: "wrong" }, [migration]), false);
+  assert.equal(activated.confirmedPriceRegistrationAllowed({ ...hbProfile, slug: "wrong" }, activatedVersions), false);
   for (const [before, after, accepted] of [
     ["40.00", "50.00", true], ["40.00", "30.00", true],
     ["20.00", "29.99", true], ["20.00", "30.00", false], ["20.00", "10.00", false],

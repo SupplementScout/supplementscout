@@ -9,7 +9,8 @@ const manifest = require("../config/retailers/holland-barrett-existing-offer-man
 const ROOT = path.resolve(__dirname, "..");
 const identities = new Map(manifest.source_identity_baseline.map(row => [row.external_variant_id, row]));
 
-const {records,snapshot,loadEngine,build}=require('./test-fixtures/holland-barrett');
+const {records,snapshot,loadEngine,build,historicalMigrationBindings}=require('./test-fixtures/holland-barrett');
+const { compile } = require("./test-fixtures/confirmed-price-policy");
 
 test("owner-approved H&B scope pins exactly219 existing mappings and identity seals", () => {
   const bytes = fs.readFileSync(path.join(ROOT, config.manifest_path), "utf8").replaceAll("\r\n", "\n");
@@ -386,7 +387,11 @@ test("H&B keeps its registration price boundary held before two-capture confirma
     source.source_variants[index].price=price;
     source.source_variants[index].total_price=(Number(price)+3.49).toFixed(2);
   }
-  const {engine,run}=await build(source);
+  const classifier = compile("scripts/lib/retailer-offer-sync/classifier.js", {
+    "../environment-migrations": { migrationBinding: () => historicalMigrationBindings().after },
+  });
+  const engine = loadEngine(source, {}, { "./lib/retailer-offer-sync/classifier": classifier });
+  const run = await engine.buildRun("production", { records: records(), counts: {} }, null, null, true);
   assert.equal(engine.fixtureReaderCalls(),2,"eligible ordinary price changes still require two captures");
   const ids=manifest.rows.slice(0,5).map(row=>String(row.offer_id));
   assert(run.artifacts.some(child=>child.rows.some(row=>String(row.offer_id)===ids[0]&&row.action==="UPDATE_PRICE")));
@@ -395,6 +400,10 @@ test("H&B keeps its registration price boundary held before two-capture confirma
     assert(!run.automaticPriceConfirmation.confirmed_offer_ids.includes(id));
     assert(!run.artifacts.some(child=>child.rows.some(row=>String(row.offer_id)===id)));
   }
+  const activated = await build(source);
+  assert.equal(activated.engine.fixtureReaderCalls(), 2);
+  assert.deepEqual(Array.from(activated.run.automaticPriceConfirmation.confirmed_offer_ids).sort(), ids.sort());
+  assert.equal(activated.run.artifacts.flatMap(child => child.rows).filter(row => row.action === "UPDATE_PRICE").length, ids.length);
 });
 
 test("H&B cannot use registration-compatible price limits to accept differing confirmation captures", async () => {
