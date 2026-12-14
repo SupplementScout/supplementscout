@@ -5,6 +5,64 @@ const test = require("node:test");
 const { ROOT, compile, classifierFixture, priceWaveFixture } = require("./test-fixtures/confirmed-price-policy");
 const config = require("../config/retailer-confirmed-price-policy.json");
 
+test("the mixed price child approval cannot outlive its confirmed capture or sealed validation", async t => {
+  const { assertConfirmedPriceRegistrationWindow, confirmedPriceApprovalExpiry } = require("./lib/retailer-offer-sync/sequential-execution-progress");
+  const now = Date.now();
+  const iso = value => new Date(value).toISOString();
+  const artifact = { rows: [{ offer_id: "1" }], artifact_fingerprint: "a".repeat(64),
+    source_snapshot_fingerprint: "b".repeat(64), source_captured_at: iso(now - 14 * 60_000) };
+  const proof = { kind: "retailer-two-capture-price-confirmation-v3", confirmed_offer_ids: ["1"],
+    policy_fingerprint: "c".repeat(64), first_source_fingerprint: artifact.source_snapshot_fingerprint,
+    second_source_fingerprint: "d".repeat(64), second_captured_at: iso(now - 13 * 60_000) };
+  const run = { target: "production", spec: { environment: "PRODUCTION", ref: "fixture", identity: "fixture" },
+    binding: { versions: [], fingerprint: "e".repeat(64) }, automaticPriceConfirmation: proof };
+  const validation = { request: { artifact_fingerprint: artifact.artifact_fingerprint, validation_expires_at: iso(now + 9 * 60_000),
+    retailer_price_confirmation: proof }, result: { valid: true } };
+  const registration = { expires_at: iso(now + 10 * 60_000), parent_plan_fingerprint: "f".repeat(64), workflow: { run_id: "1" },
+    children: [{ child_plan_id: "fixture-child", artifact }] };
+  const cutoff = iso(now + 60_000);
+  assert.equal(confirmedPriceApprovalExpiry(run, artifact, validation, registration.expires_at, now), cutoff);
+  const earlier = { ...validation, request: { ...validation.request, validation_expires_at: iso(now + 25_000) } };
+  assert.equal(confirmedPriceApprovalExpiry(run, artifact, earlier, registration.expires_at, now), earlier.request.validation_expires_at);
+  assert.equal(confirmedPriceApprovalExpiry(run, { ...artifact, rows: [{ offer_id: "2" }] }, null, registration.expires_at, now), registration.expires_at);
+  assert.throws(() => confirmedPriceApprovalExpiry(run, artifact, validation, registration.expires_at, now + 60_000), /evidence expired/);
+  assert.throws(() => assertConfirmedPriceRegistrationWindow(run, registration, []), /lost its sealed validation/);
+  const wrongPlan = { ...validation, request: { ...validation.request, artifact_fingerprint: "9".repeat(64) } };
+  assert.throws(() => assertConfirmedPriceRegistrationWindow(run, registration, [wrongPlan]), /lost its sealed validation/);
+  const seasonal = { ...run, automaticPriceConfirmation: { ...proof, seasonal_price_evidence: [{ offer_id: "1", regular_history_id: "2" }] } };
+  assert.throws(() => assertConfirmedPriceRegistrationWindow(seasonal, registration, [validation]), /lost its sealed validation/);
+  const sealedSeasonal = { ...validation, request: { ...validation.request, retailer_price_confirmation: seasonal.automaticPriceConfirmation } };
+  assert.equal(confirmedPriceApprovalExpiry(seasonal, artifact, sealedSeasonal, registration.expires_at, now), cutoff);
+  const expiredArtifact = { ...artifact, source_captured_at: iso(now - 16 * 60_000) };
+  const expired = { ...registration, children: [{ ...registration.children[0], artifact: expiredArtifact }] };
+  assert.throws(() => assertConfirmedPriceRegistrationWindow(run, expired, [validation]), /evidence expired/);
+
+  for (const adapter of ["fit-house", "jons", "whey-okay"]) {
+    await t.test(adapter, async () => {
+      const engine = compile(`scripts/${adapter}-offer-refresh.js`, {
+        pg: { Client: class { constructor() { throw new Error("Database access is forbidden"); } } },
+      }, null, `
+        module.exports.fixtureApprovalRequests = [];
+        module.exports.fixtureApproveAndExecute = approveAndExecute;
+        roleCall = async (_target, kind, _readOnly, callback) => {
+          if (kind === "approver") {
+            return { result: await callback({ async query(_sql, [request]) {
+              module.exports.fixtureApprovalRequests.push(request);
+              return { rows: [{ result: { status: "APPROVED", approval_id: "fixture-approval" } }] };
+            } }) };
+          }
+          const result = { status: "APPLIED", row_approvals_created: 1 };
+          return { result: { ...result, rows: [{ result }] } };
+        };
+      `);
+      assert.equal((await engine.fixtureApproveAndExecute(run, registration, [validation])).length, 1);
+      assert.equal(engine.fixtureApprovalRequests[0].expires_at, cutoff);
+      await assert.rejects(engine.fixtureApproveAndExecute(run, expired, [validation]));
+      assert.equal(engine.fixtureApprovalRequests.length, 1);
+    });
+  }
+});
+
 test("approved activation grants only the prepared adapters bounded price authority", () => {
   assert.equal(config.enabled, true);
   assert.deepEqual(config.enabled_retailer_ids, Object.entries(config.retailers).filter(([, row]) => row.adapter === "mixed-batch").map(([id]) => id));
@@ -71,6 +129,64 @@ test("seasonal qualification measures a half-price discount and its double-price
     assert.equal(qualifySeasonalPricePair(discounted, wrong, wrong), null);
   }
   assert.equal(qualifySeasonalPricePair({ ...discounted, in_stock: false }, regular, regular), null);
+});
+
+test("shared refresh seals only the seasonal rows with matching native quotes and durable anchors", async () => {
+  for (const profile of ["gladiator-nutrition","jons-supplements"]) {
+    for (const [before, after, kind, fault] of [
+      ["15.00","30.00","return-to-regular",null],
+      ["30.00","15.00","discount",null],
+      ["15.00","30.00","return-to-regular","quote drift"],
+      ["15.00","30.00","return-to-regular","missing anchor"],
+    ]) {
+      const identity = "a".repeat(64);
+      const fixture = priceWaveFixture({
+        profile, ordinary: 1, proposed: after,
+        mutate(records) {
+          const offer = records[0].offer;
+          offer.price = before;
+          offer.total_price = (Number(before)+Number(offer.shipping_cost)).toFixed(2);
+        },
+        seasonal(readCount, rows) {
+          return rows.map(({ target, source }) => ({
+            external_product_id:target.external_product_id,external_variant_id:target.external_variant_id,
+            price:source.price,shipping_cost:source.shipping_cost,currency:"GBP",identity_sha256:identity,
+            regular_price:fault==="quote drift" && readCount===2 ? "31.00" : "30.00",
+            sale_price:kind==="discount" ? after : null,
+          }));
+        },
+      });
+      fixture.engine.fixtureRoleCall(async (target, role, readOnly, callback) => {
+        assert.equal(target,"production");
+        assert.equal(role,"validator");
+        assert.equal(readOnly,true);
+        return { result:await callback({ async query(_, [scope]) {
+          const [witness] = JSON.parse(scope);
+          assert.equal(witness.offer_id,"900001");
+          assert.equal(witness.kind,kind);
+          return { rows:fault==="missing anchor" ? [] : [{
+            offer_id:witness.offer_id,identity_series_id:"3",current_history_id:"4",
+            current_history_status:"proven",regular_history_id:kind==="discount" ? "4" : "2",
+            regular_checked_at:"2026-12-01T00:00:00Z",
+          }] };
+        } }) };
+      });
+      const diagnostic = fixture.engine.diagnosticTemplate(["--target=production","--mode=dry-run","--isolate-unsafe=true"]);
+      const run = await fixture.engine.buildRun("production",fixture.state,diagnostic,null,true);
+      const batches = run.artifacts.map(artifact => ({ request:fixture.engine.fixtureValidationRequest(run,artifact) }));
+      const approved = batches.filter(entry => entry.request.retailer_price_confirmation?.seasonal_price_evidence?.length);
+      const registration = fixture.engine.registrationRequest(run,batches);
+      assert.equal(approved.length,fault ? 0 : 1,fault ?? kind);
+      assert.equal(registration.children.filter(child=>child.retailer_price_confirmation).length,fault ? 0 : 1);
+      const selected = run.artifacts.flatMap(artifact=>artifact.rows).some(row=>row.offer_id==="900001");
+      assert.equal(selected,!fault,fault ?? kind);
+      if (!fault) {
+        assert.equal(fixture.reads(),2);
+        assert.equal(approved[0].request.retailer_price_confirmation.seasonal_price_evidence[0].kind,kind);
+        assert.deepEqual(approved[0].request.retailer_price_confirmation.confirmed_offer_ids,["900001"]);
+      }
+    }
+  }
 });
 
 test("legacy captured-wave shape remains held with the new policy disabled", async () => {

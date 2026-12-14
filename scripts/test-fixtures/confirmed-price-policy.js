@@ -26,7 +26,7 @@ function classifierFixture(enabled = true) {
 
 function priceWaveFixture({ enabled = true, ordinary = 380, mixed = 0, stockOnly = 0,
   proposed = "33.00", secondDrift = false, sourceFailure = false,
-  identityHeld = 0, profile = "gladiator-nutrition", mutate = null } = {}) {
+  identityHeld = 0, profile = "gladiator-nutrition", mutate = null, seasonal = null } = {}) {
   const { configuration, classifier } = classifierFixture(enabled);
   const config = require(`../../config/retailers/${profile}-offer-sync.json`);
   const nativeJons = profile === "jons-supplements";
@@ -77,9 +77,10 @@ function priceWaveFixture({ enabled = true, ordinary = 380, mixed = 0, stockOnly
   const engine = compile(nativeJons ? "scripts/jons-offer-refresh.js" : nativeWhey ? "scripts/whey-okay-offer-refresh.js" : "scripts/fit-house-offer-refresh.js", {
     pg: { Client: class { constructor() { throw new Error("Database access is forbidden in this fixture"); } } },
     "@supabase/supabase-js": { createClient() { throw new Error("Supabase access is forbidden in this fixture"); } },
-    "./lib/retailer-offer-sync/classifier": classifier,
+    "./lib/retailer-offer-sync/classifier": seasonal ? { ...classifier, confirmedSeasonalPricesAllowed: () => true } : classifier,
     "./lib/ekm-google-product-feed-reader": { ...require("../lib/ekm-google-product-feed-reader"), readEkmGoogleProductFeed: feedReader },
     "./lib/shopify-snapshot-reader": { ...reader,
+      ...(seasonal ? { readShopifySeasonalQuotes: (_snapshot, rows) => seasonal(reads, rows) } : {}),
       async readShopifySnapshot(options) {
         reads++;
         if (sourceFailure && reads === 2) throw new Error("TEST_SOURCE_UNAVAILABLE");
@@ -96,6 +97,7 @@ function priceWaveFixture({ enabled = true, ordinary = 380, mixed = 0, stockOnly
     },
   }, { ...process.env, RETAILER_REFRESH_PROFILE: nativeWhey || nativeJons ? undefined : profile }, `
 module.exports.fixtureValidationRequest=validationRequest;
+module.exports.fixtureRoleCall=callback=>{roleCall=callback;};
 module.exports.fixtureDryRun=async(state,directory,env,validateRequest=null)=>{
   Object.assign(process.env,env);
   readState=async()=>state;loadEnvironment=()=>{};

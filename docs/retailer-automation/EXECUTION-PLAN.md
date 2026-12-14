@@ -1,5 +1,32 @@
 # Retailer Automation Consolidation Execution Plan
 
+**14 December 2026 mixed seasonal prices — Fit House and Jon's candidate.**
+The shared refresh uses native Shopify GBP quotes and the existing durable
+price observations for exact seasonal discounts and returns. Two identical
+captures bind the variant, SKU, price, availability and delivery. SQL checks
+the exact offer, immutable history series, variant and pack before registration.
+Child approval expires within 15 minutes of the first capture. The existing
+catalogue, stock and absolute price guards apply. Both profiles use the same
+source proof, history validator and approval deadline.
+
+Local tests qualified a half-price discount and the corresponding 100% price
+increase back to regular price. Quote drift, a missing price anchor, a changed
+pack, foreign currency and expired evidence were rejected. The full proposal
+and rollback also ran against the retained native PostgreSQL schema and
+preserved all function grants. The H&B rehearsal still refreshed 158 offers
+and held 61 under the installed policy. Production has 167 current proven
+Fit House anchors across 167 eligible in-stock exact variants and 360 Jon's
+anchors across 374. A sampled Jon's variant matched its stored £29.99 and the
+native £39.99 comparison price. These checks measure available history and
+source support. A seasonal change still requires its own fresh exact evidence.
+
+The SQL stays in proposals. The exact SHA-256 is `f1dcd4ecc87d09e87374a06db58a4bba58bc82f137cf186f623eeeefc56b2deb`
+and the rollback SHA-256 is `af09c6f9b0221bb04c017fdbf8a8d126f77a68f0d39d8939d7e4a7c6a723e365`.
+Version `20261214023000_validate_mixed_seasonal_price_evidence` must be approved and recorded separately before
+the profile can execute a seasonal change. Apply pending price proposals in
+their existing ledger order. The production migration inventory remains at
+the currently released baseline.
+
 ## 13–14 December autonomous operations checkpoint
 
 1. **Commercial safeguards — release candidate.** Combine the qualified GYM HIGH
@@ -106,6 +133,15 @@ The released GYM HIGH baseline ran naturally in
 Postflight recorded 65 freshness confirmations, 49 daily price observations,
 and zero price or stock changes. A separate database read matched all 65.
 Fresh source idempotency kept offer 541 in identity review.
+
+**14 December 2026 confirmed mixed-price approval expiry — local candidate.**
+The shared mixed refresh, Jon's and Whey Okay validate ordinary prices against
+the first capture's 15-minute window. The existing batch approvers now use the
+earliest deadline from the source, sealed validation and requested approval.
+Expired or mismatched evidence blocks registration before plan creation and is
+checked again immediately before approving each confirmed-price child.
+The existing SQL executor enforces the shorter approval. Freshness-only
+children and separately approved contracts retain their current deadlines.
 
 **13 December 2026 6 Pack natural execution — independently reconciled.**
 Scheduled run [49142014134](https://github.com/SupplementScout/supplementscout/actions/runs/49142014134)

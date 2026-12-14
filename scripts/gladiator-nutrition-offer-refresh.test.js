@@ -310,8 +310,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // Separate confirmed prices and preserve source ingredient deferrals as review-only evidence.
     // The proportional stock profile bounds missing variants and keeps native availability explicit.
     // A single native quote can screen candidates before the independent two-capture proof.
-    "scripts/lib/retailer-offer-sync/classifier.js": "240a9225f74472750dd1dcc513fc36e577bec9cece80cb2c075df6bae751549f",
-    "scripts/lib/shopify-snapshot-reader.js": "c4cebd2a60fb57850a7514c1cde2891245e0d6a5792e621c84bc6f30ac21e44c",
+    "scripts/lib/retailer-offer-sync/classifier.js": "e4a2a1b5c443fe8a5958c0f9aa1110e2b22853aeaad41b61d0a6d26a8753d235",
+    "scripts/lib/shopify-snapshot-reader.js": "604f20dd0985495dfe028e1563b179129a9f53c792f9e48e28262f1ab7755d30",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
     // Phase 14B preserves numeric source options in explicit identity-only v5.
@@ -512,10 +512,8 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // The shared runner binds exact raw formulation only for manifests carrying reviewed evidence.
   // Exact manual confirmations share the sequential capacity and executor.
   // Include source catalogue decisions in the independent mapped capture comparison.
-  // Seasonal history is evidence-only in mixed refresh. Exact reviewed stock keeps its existing path.
-  // The opted-in stock profile preserves explicit availability across both captures.
-  // Seasonal-only evidence reuses the mapped-source comparison and retains the existing review boundary.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "d48693cff88f2d7f9baf12e6d30bbc752eb27087c1fa5a509e3701277ba30359");
+  // Bind the exact seasonal offer and history proof to the capture-bound approval window.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "8d49f24192027c568de56555038c7a72bb30d421e8ada8d3f75592680d3bd022");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

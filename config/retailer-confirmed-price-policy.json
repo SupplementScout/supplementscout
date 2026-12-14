@@ -25,8 +25,16 @@
     "5": { "slug": "dolphin-fitness", "adapter": "mixed-batch" },
     "7": { "slug": "simply-supplements", "adapter": "mixed-batch" },
     "8": { "slug": "kior-health", "adapter": "mixed-batch" },
-    "9": { "slug": "fit-house", "adapter": "mixed-batch" },
-    "10": { "slug": "jon-s-supplements", "adapter": "mixed-batch" },
+    "9": {
+      "slug": "fit-house",
+      "adapter": "mixed-batch",
+      "seasonal_price_migration": "20261214023000_validate_mixed_seasonal_price_evidence"
+    },
+    "10": {
+      "slug": "jon-s-supplements",
+      "adapter": "mixed-batch",
+      "seasonal_price_migration": "20261214023000_validate_mixed_seasonal_price_evidence"
+    },
     "11": { "slug": "6-pack-supplements", "adapter": "atomic-offer" },
     "12": { "slug": "ebay-uk", "adapter": "atomic-offer" },
     "14": { "slug": "10-reps", "adapter": "mixed-batch" },
