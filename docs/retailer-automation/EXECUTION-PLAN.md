@@ -6,9 +6,42 @@ only recognized lowercase SQL keywords and expected an explicit `blockers`
 alias. The sealed PPLabs SQL uses uppercase keywords and yields `coalesce`.
 The verifier now accepts SQL keyword casing and names the single result
 column while preserving the sealed predicate.
-The forward and rollback SQL hashes, target, ledger expectations and apply
-locks are retained. Applying the migration still requires exact owner
-approval and a fresh preflight.
+The exact sealed read-only predicate returned an empty blocker set on production
+after #665. The production ledger still has 279 entries. The pending migration
+is `20261213150000_enable_pplabs_confirmed_price_policy.sql`, with forward SHA-256
+`2a9311d9dd155dfaadbbf224ba204dcc5f384bbf79cd328a2929ef8cd5a60600`,
+rollback SHA-256 `0bdf3611fff86d1b8c26143b14127b10edb48eda81e4a8bf7ee4ee1925b3b84d`,
+and selected applicator confirmation `3508251b617e4e8f`. The required production
+ledger moves from 279 entries at
+`5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149` to 280 at
+`994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2`.
+Apply requires separately approved code, exact migration authority, fresh
+production lineage, an empty blocker set and verified capacity. Retain the
+existing application locks and receipt-bound repository closeout.
+
+**14 December 2026 Review Queue committed receipts.** Natural Worker run
+[49220528624](https://github.com/SupplementScout/supplementscout/actions/runs/49220528624)
+passed the bounded Supabase resource check and committed one Fit House
+restock and 19 timestamp-only confirmations. The queue worker omitted the
+committed-child evidence from its postflight report. The existing postflight
+correctly rejected that report. An offline replay using the original before
+and after snapshots and the consumed approval reconciled exactly 20 offers,
+one stock change, zero commercial history changes and 20 daily observations.
+The worker now passes the existing guarded receipts to the unchanged
+postflight and requires fresh idempotency before marking a request executed.
+The original request remains failed in the control ledger. The candidate
+extends the existing control-only recovery to this precise missing-receipt
+failure. An explicitly supplied owner-approved evidence digest binds the
+original three artifacts, the consumed approval and all 20 planned offer
+states. It reproduces the independent historical postflight and then
+requires the existing live postflight and fresh source idempotency before
+the control-only RPC. Candidate evidence for request
+`a73dbf51-85c7-483a-b707-86a0ba40c3cb` has canonical JSON SHA-256
+`949d43f71b107cb75a59768b0cf1befae6963ade03982fe38830b14da4ed75bd`.
+The natural [fallback](https://github.com/SupplementScout/supplementscout/actions/runs/49238164133)
+reached the owner audit and performed zero writes. PR #665 was released at
+`f277923f245294fe23cad6dcd1474fb1c072cf6b`. Exact control closeout requires a
+separate owner decision and current evidence.
 
 **13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
 Both use the existing common price policy and guarded atomic executor. The
