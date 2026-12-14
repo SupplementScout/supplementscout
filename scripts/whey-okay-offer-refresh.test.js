@@ -28,6 +28,7 @@ const {
   loadReviewedMassOosManifest,
   mappedFeedConfirmation,
   parseArgs,
+  registrationRequest,
   runWithDiagnostic,
   sealImmutablePreflight,
   sourceCapturedAt,
@@ -38,6 +39,46 @@ const {
 test("Whey Okay accepts only an unset or explicitly disabled legacy SAFE_UPDATE setting", () => {
   for (const value of [null, undefined, "", "  ", "0", "false", "FALSE", "off"]) assert.equal(safeUpdateDisabled(value), true);
   for (const value of ["1", "true", "on", "enabled"]) assert.equal(safeUpdateDisabled(value), false);
+});
+
+test("Whey Okay binds its protected parent expiry to the first executable price transition", t => {
+  const now = Date.parse("2026-12-14T22:00:00Z");
+  t.mock.method(Date, "now", () => now);
+  const scheduled = { source_key: "21:22", price_valid_until: "2026-12-14T22:05:00Z" };
+  const held = { source_key: "31:32", price_valid_until: "2026-12-14T22:01:00Z" };
+  const run = {
+    spec: { environment: "PRODUCTION", ref: "test-project", identity: "test-database" },
+    feed: { rows: [scheduled, held], semantic_fingerprint: "a".repeat(64) },
+    capturedAt: "2026-12-14T22:00:00Z",
+    manifest: [],
+    manifestFingerprint: "b".repeat(64),
+    approvedManifestSha256: "c".repeat(64),
+    head: "d".repeat(40),
+    artifacts: [{
+      artifact_fingerprint: "e".repeat(64),
+      rows: [{ external_product_id: "21", external_variant_id: "22" }],
+    }],
+  };
+  assert.equal(registrationRequest(run).expires_at, "2026-12-14T22:05:00.000Z");
+  scheduled.price_valid_until = "2026-12-14T22:24:00Z";
+  assert.equal(registrationRequest(run).expires_at, "2026-12-14T22:14:00.000Z");
+  scheduled.price_valid_until = "2026-12-14T22:00:00Z";
+  assert.throws(() => registrationRequest(run), { code: "SOURCE_PRICE_WINDOW_EXPIRED" });
+});
+
+test("Whey Okay two-capture confirmation rejects a changed price boundary at the same price", () => {
+  const records = [{ source_key: "21:22", offer: { id: "456" } }];
+  const row = {
+    source_key: "21:22",
+    price: "9.50",
+    in_stock: true,
+    url: "https://wheyokay.com/example-21-p.asp",
+    shipping_cost: "3.99",
+    feed_shipping_cost: "3.99",
+  };
+  const first = mappedFeedConfirmation(records, [{ ...row, price_valid_until: "2026-12-14T22:05:00Z" }]);
+  const second = mappedFeedConfirmation(records, [{ ...row, price_valid_until: "2026-12-14T22:10:00Z" }]);
+  assert.throws(() => confirmMappedFeedScope(first, second), { code: "SOURCE_SCOPE_DRIFT" });
 });
 
 test("Whey Okay ignores orphan child rows from expired plans but blocks live controls", () => {

@@ -859,6 +859,7 @@ function mappedFeedConfirmation(records, sourceVariants) {
       price: money(source.price),
       in_stock: Boolean(source.in_stock),
       url: source.url,
+      ...(source.price_valid_until ? { price_valid_until: source.price_valid_until } : {}),
       ...(includeDelivery ? { shipping_cost: money(source.shipping_cost), feed_shipping_cost: money(source.feed_shipping_cost) } : {}),
     });
   }
@@ -1282,8 +1283,22 @@ function buildReviewQueueRun(target, state, selection) {
 function buildIdempotencyRun(target, state) {
   return buildRun(target, state, null, { isolateUnsafe: true });
 }
+function executionExpiry(feed, rows) {
+  const now = Date.now();
+  const sourceKeys = new Set(rows.map(row => `${row.external_product_id}:${row.external_variant_id}`));
+  let expiresAt = now + 14 * 60_000;
+  for (const source of feed.rows) {
+    if (source.price_valid_until && sourceKeys.has(source.source_key)) {
+      expiresAt = Math.min(expiresAt, Date.parse(source.price_valid_until));
+    }
+  }
+  if (!(expiresAt > now)) {
+    throw new RefreshError("SOURCE_PRICE_WINDOW_EXPIRED", "Whey Okay source price window expired", "SOURCE_GUARD");
+  }
+  return new Date(expiresAt).toISOString();
+}
 function validationRequest(run, artifact) {
-  const expires = new Date(Date.now() + 14 * 60_000).toISOString();
+  const expires = executionExpiry(run.feed, artifact.rows);
   const guard = guardrailsFor(
     artifact.rows,
     run.feed.product_count,
@@ -1364,7 +1379,7 @@ function registrationRequest(run) {
     run_attempt: process.env.GITHUB_RUN_ATTEMPT || "1",
     actor: process.env.GITHUB_ACTOR || "local-authorised-operator",
   };
-  const expiresAt = new Date(Date.now() + 14 * 60_000).toISOString();
+  const expiresAt = executionExpiry(run.feed, run.artifacts.flatMap(artifact => artifact.rows));
   const parentHashInput = {
     schema_version: 1,
     kind: "retailer-existing-offer-sync-parent",
