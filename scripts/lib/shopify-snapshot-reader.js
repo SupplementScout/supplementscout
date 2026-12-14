@@ -175,7 +175,7 @@ function strongestShopifyPolicy(parent, variant) {
   return own?.state === "EXCLUDE" ? own : parent || own;
 }
 
-function projectShopifyVariants(snapshot, { shippingCost = null } = {}) {
+function projectShopifyVariants(snapshot, { shippingCost = null, requireExplicitStock = false } = {}) {
   const rows = [];
   for (const product of snapshot.products || []) {
     const policy = shopifyCataloguePolicy(product);
@@ -184,7 +184,8 @@ function projectShopifyVariants(snapshot, { shippingCost = null } = {}) {
       rows.push({
         external_product_id: String(product.id), external_variant_id: String(variant.id), product_handle: String(product.handle || ""),
         external_sku: variant.sku == null || String(variant.sku).trim() === "" ? null : String(variant.sku),
-        price: String(variant.price), shipping_cost: shippingCost, in_stock: Boolean(variant.available),
+        price: String(variant.price), shipping_cost: shippingCost,
+        in_stock: requireExplicitStock ? variant.available ?? null : Boolean(variant.available),
         source_updated_at: product.updated_at || null,
         ...(decision ? { catalogue_policy_code: decision.code } : {}),
       });

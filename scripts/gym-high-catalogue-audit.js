@@ -47,6 +47,7 @@ async function buildCatalogueAudit(scope, dependencies = {}) {
   });
   const rows = [];
   const reviewRows = [];
+  const seasonalQuotes = [];
   for (let index = 0; index < catalogue.products.length; index += 1) {
     const product = catalogue.products[index];
     const outcome = captures[index];
@@ -74,7 +75,18 @@ async function buildCatalogueAudit(scope, dependencies = {}) {
       if (!capture.product_offer) fail(`Simple product ${product.external_product_id} has no exact live offer`, "SOURCE_SCHEMA_MISMATCH");
       rows.push({ external_product_id: product.external_product_id, external_variant_id: product.external_product_id, name: product.name, type: product.type, attributes: {}, price_gbp: capture.product_offer.price, in_stock: capture.product_offer.in_stock, canonical_url: capture.canonical_url, classification: category });
     } else {
-      for (const variation of capture.variations) rows.push({ external_product_id: product.external_product_id, external_variant_id: variation.external_variant_id, name: product.name, type: product.type, attributes: variation.attributes, sku: variation.sku, price_gbp: variation.price, in_stock: variation.in_stock, canonical_url: capture.canonical_url, classification: category });
+      for (const variation of capture.variations) {
+        rows.push({ external_product_id: product.external_product_id, external_variant_id: variation.external_variant_id, name: product.name, type: product.type, attributes: variation.attributes, sku: variation.sku, price_gbp: variation.price, in_stock: variation.in_stock, canonical_url: capture.canonical_url, classification: category });
+        if (variation.in_stock === true && variation.active === true && variation.purchasable === true &&
+            Number(variation.regular_price) >= Number(variation.price)) {
+          seasonalQuotes.push({
+            external_product_id: product.external_product_id,
+            external_variant_id: variation.external_variant_id,
+            price: variation.price,
+            regular_price: variation.regular_price,
+          });
+        }
+      }
     }
   }
   const approved = scope.manifest.rows[0];
@@ -91,7 +103,7 @@ async function buildCatalogueAudit(scope, dependencies = {}) {
       || sourceIdentityFingerprint !== reviewPolicy.expected_remaining_identity_fingerprint
     ) fail("Source identity review scope drift", "SOURCE_IDENTITY_DRIFT");
   }
-  return { schema_version: 1, result: reviewRows.length ? "PASS_WITH_REVIEW" : "PASS", mode: "FULL_CATALOGUE_READ_ONLY_AUDIT", production_writes: 0, catalogue_creates: 0, captured_at: catalogue.captured_at, source_retry: catalogue.source_retry || null, parent_product_count: catalogue.products.length, source_row_count: rows.length, source_review_count: reviewRows.length, source_identity_fingerprint: sourceIdentityFingerprint, classification_counts: counts, review_rows: reviewRows, rows };
+  return { schema_version: 1, result: reviewRows.length ? "PASS_WITH_REVIEW" : "PASS", mode: "FULL_CATALOGUE_READ_ONLY_AUDIT", production_writes: 0, catalogue_creates: 0, captured_at: catalogue.captured_at, source_retry: catalogue.source_retry || null, parent_product_count: catalogue.products.length, source_row_count: rows.length, source_review_count: reviewRows.length, source_identity_fingerprint: sourceIdentityFingerprint, classification_counts: counts, review_rows: reviewRows, rows, seasonal_price_quotes: seasonalQuotes };
 }
 
 async function main(dependencies = {}) {
