@@ -132,7 +132,10 @@ test("H&B seals exact seasonal changes only after a durable anchor and matching 
   const cases = [
     { name: "discount", kind: "discount", qualified: true, captures: 2 },
     { name: "regular-price return", kind: "return-to-regular", qualified: true, captures: 2 },
-    { name: "no history", kind: "return-to-regular", captures: 1 },
+    { name: "no history", kind: "return-to-regular", captures: 1, checkOlderHistory: true },
+    { name: "older history without a receipt", kind: "return-to-regular", captures: 1, checkOlderHistory: true, hasOlderHistory: true },
+    { name: "receipt-backed regular-price return", kind: "return-to-regular", qualified: true, captures: 2,
+      checkOlderHistory: true, hasOlderHistory: true, receiptId: "0386f943-aed4-4e95-b3ec-d305cf34cb2e" },
     { name: "changed quote", kind: "return-to-regular", captures: 2 },
     { name: "capture unavailable", kind: "return-to-regular", captures: 2 },
   ];
@@ -153,7 +156,8 @@ test("H&B seals exact seasonal changes only after a durable anchor and matching 
     if (discount) Object.assign(offer, { price: "20.00", total_price: "23.49" });
     const offerId = String(offer.id);
     let captures = 0;
-    let historyReads = 0;
+    const historyQueries = [];
+    let receiptReads = 0;
     let readOnly = false;
     class ReadOnlyHistory {
       async connect() {}
@@ -165,16 +169,31 @@ test("H&B seals exact seasonal changes only after a durable anchor and matching 
         }
         if (statement.includes("jsonb_to_recordset")) {
           assert.equal(readOnly, true);
-          historyReads++;
+          const olderHistory = params[3];
+          historyQueries.push(olderHistory);
           const requested = JSON.parse(params[0]);
           assert.deepEqual(requested.map(row => row.offer_id), [offerId]);
           assert.equal(requested[0].kind, kind);
           assert.equal(requested[0].regular_pence, 2000);
           assert.equal(requested[0].discount_pence, 1000);
-          return { rows: name === "no history" ? [] : [{
+          if ((scenario.checkOlderHistory && !olderHistory) || (olderHistory && !scenario.hasOlderHistory)) return { rows: [] };
+          return { rows: [{
             offer_id: offerId, identity_series_id: "32", current_history_id: "20", regular_history_id: discount ? "20" : "19",
             current_history_status: "proven", regular_checked_at: "2026-12-01T00:00:00Z",
           }] };
+        }
+        if (statement.startsWith("select public.validate_retailer_offer_sync_batch_read_only(")) {
+          assert.equal(readOnly, true);
+          receiptReads++;
+          assert.deepEqual(JSON.parse(params[0]), {
+            kind: "seasonal-receipt-continuity-v1",
+            retailer_id: "16",
+            candidates: [{ offer_id: offerId, history_id: "20" }],
+          });
+          return { rows: [{ result: {
+            kind: "seasonal-receipt-continuity-v1",
+            anchors: scenario.receiptId ? [{ offer_id: offerId, history_id: "20", receipt_id: scenario.receiptId }] : [],
+          } }] };
         }
         assert.match(statement, /^(select (current_setting|set_config)|set role|begin read only|rollback)/i);
         return { rows: [{}] };
@@ -197,7 +216,8 @@ test("H&B seals exact seasonal changes only after a durable anchor and matching 
     });
     const diagnostic = engine.diagnosticTemplate(["--target=production", "--mode=dry-run", "--isolate-unsafe=true"]);
     const run = await engine.buildRun("production", state, diagnostic, null, true);
-    assert.equal(historyReads, 1, name);
+    assert.deepEqual(historyQueries, scenario.checkOlderHistory ? [false, true] : [false], name);
+    assert.equal(receiptReads, scenario.hasOlderHistory ? 1 : 0, name);
     assert.equal(captures, scenario.captures, name);
     assert.equal(diagnostic.seasonal_price_history.result, name === "capture unavailable" ? "FAIL" : "PASS", name);
     assert.deepEqual(Array.from(diagnostic.seasonal_price_history.qualified || [], proof => proof.offer_id),
@@ -212,6 +232,7 @@ test("H&B seals exact seasonal changes only after a durable anchor and matching 
       const proof = validation.retailer_price_confirmation;
       assert.deepEqual(Array.from(proof.confirmed_offer_ids), [offerId], name);
       assert.equal(proof.seasonal_price_evidence[0].kind, kind, name);
+      assert.equal(proof.seasonal_price_evidence[0].receipt_id, scenario.receiptId, name);
       const registration = engine.registrationRequest(run, run.artifacts.map(artifact => ({
         request: engine.fixtureValidationRequest(run, artifact),
       })));

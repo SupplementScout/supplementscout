@@ -251,18 +251,41 @@ confirmed 284 migration entries and an empty pending list. A qualifying
 natural H&B seasonal execution still requires exact native price evidence
 and a durable history anchor.
 
-**Receipt-backed seasonal migration registration.** The #678 candidate adds the
-exact production selection `20261214190000_enable_receipt_backed_seasonal_anchors.sql`.
+**14 December 2026 #678 release and receipt-backed seasonal migration.**
+The qualified HEAD `a03eb218dc80ac28a51372f29a0a2b83b01f213d` was squash merged at
+`f1e3309f533146d276d0b62738d4b7f84f6a5da5` with identical tree
+`3af6436bf7e2ce7e54a5961bda54264d0e368e67`.
+[Full](https://github.com/SupplementScout/supplementscout/actions/runs/49388975701),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49388975470)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49388975477)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/4DSdVMjxTBK7cqAf92k3ASuJQn28)
+was READY and the public site returned HTTP 200.
+The exact production selection was `20261214190000_enable_receipt_backed_seasonal_anchors.sql`.
 The forward SQL hash is
 `a141d8947fca14ee4c8731a47a2f4ad2b893f1fad7f90d326df1cace42a7b992` and the
 rollback hash is
 `55d19b32911849fb9f1fcc98bc33c689951b064db2e36cb441cb45c5566b26ab`.
-The projected production transition is 284 to 285, from
+Production advanced from ledger 284 to 285, from
 `27c8481dd5d196508928cd8aa4376ea0ad367035460f2d30d9a1272a62595287` to
 `9103ad40a9ca0a1d1b045f66fcecb2744054144e3dea28f9e5e809c5a897b44e`.
 The selected applicator confirmation is `a48c51d766391d8a` and staging excludes
-this production-only SQL. Protected preflight, rollback-only rehearsal, application,
-independent readback and receipt-bound repository closeout follow sequentially.
+this production-only SQL. The protected preflight found no active control
+conflicts and capacity was 4.00 IOPS with zero queued device operations.
+One rollback-only rehearsal passed before one committed application at 20:53 UTC.
+The [applicator receipt](evidence/SEASONAL-RECEIPT-CONTINUITY-PRODUCTION-285-CLOSEOUT-2026-12-14.json) has SHA-256
+`38d190a3c288d2980414b1a7f4df2089c346c432dbd57449562279002294536a`.
+Independent readback confirmed the exact ledger, unchanged catalogue row counts
+and preserved validator permissions. The new SQL helper is owner-only.
+The production validator confirmed 19 of 19 Fit House receipt links in a
+read-only transaction. Natural seasonal apply and independent offer postflight
+for an actual qualifying discount or price reversal remain pending.
+
+**14 December 2026 natural GYM HIGH readback.**
+[Run 49388319367](https://github.com/SupplementScout/supplementscout/actions/runs/49388319367)
+confirmed freshness for 65 of 66 offers with one hold and no price or stock
+changes. Independent postflight passed and recorded 49 daily confirmations.
+The read-only idempotency run found 65 unchanged offers and zero writes.
+Review Queue refreshed one entry with zero catalogue writes.
 
 ### Code release sequence
 
@@ -294,7 +317,7 @@ the next dependent release.
 | Released | [#675](https://github.com/SupplementScout/supplementscout/pull/675) | `eddd02d5b97f117c77dd01a7641e3b5a7715c8d6` | Receipt-bound seasonal closeout at production ledger 284. |
 | Released | [#677](https://github.com/SupplementScout/supplementscout/pull/677) | `eec8f97cd0bc695077f862076d8de85edcec4b8c` | Exact WooCommerce availability and 6 Pack Review Queue source binding. Natural run verification pending. |
 | Released | [#676](https://github.com/SupplementScout/supplementscout/pull/676) | `74a3172e0e9b6b602acb3dce916b795dca6c96b6` | H&B seasonal evidence on installed SQL. Natural seasonal execution pending. |
-| Candidate | [#678](https://github.com/SupplementScout/supplementscout/pull/678) | See current PR head | Receipt-backed seasonal continuity and one sealed production selection. Separate protected application and receipt-bound closeout follow code release. |
+| Released | [#678](https://github.com/SupplementScout/supplementscout/pull/678) | `a03eb218dc80ac28a51372f29a0a2b83b01f213d` | Receipt-backed seasonal continuity. Exact migration applied once and independently verified at ledger 285. Repository closeout consumes this receipt. |
 | Consolidated source | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `03a9e73f8ac0300837b6cb02376b8f712c573dc0` | H&B identity-proven observation and public-chart restrictions. |
 | Superseded by #657 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B confirmed-price registration and bounded approval expiry. |
 | Superseded by #657 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Fit House and Jon's seasonal Shopify price proof and regular-price reversal. |
@@ -492,6 +515,7 @@ registration is in the ledger.
 | 282 | `db8f297d5f0c8040c9a1e744d1d5e042cac85f6b9910fa0f005d8c2a77eb4476` |
 | 283 | `e9a25f88be5d1898b078863b50efe81d5383c684bdc5164b698a235eb5072959` |
 | 284 | `27c8481dd5d196508928cd8aa4376ea0ad367035460f2d30d9a1272a62595287` |
+| 285 | `9103ad40a9ca0a1d1b045f66fcecb2744054144e3dea28f9e5e809c5a897b44e` |
 
 The #670 registration selected one byte-identical production file and
 pinned its staging exclusion. The protected applicator selected only that
@@ -702,8 +726,8 @@ the common rule continue to use that rule.
 | Dolphin Fitness | Shared mixed path released for its approved scope. | Qualify durable regular-price anchors and native quote evidence within that scope. | The scheduled writer has a single approved offer. Keep explicit stock and identity checks. |
 | Simply Supplements | Shared mixed path released. | Qualify durable regular-price anchors and native quote evidence. | Standard guarded stock path and latest natural publication passed. Verify a representative stock transition before widening any limits. |
 | KIOR Health | Shared mixed path released. | Qualify durable regular-price anchors and native quote evidence. | Latest scoped refresh passed. Verify exact stock transitions under existing limits. |
-| Fit House | Shared mixed path released. | Mixed proof registration and validation installed at 284. Verify an exact discount and return when observed. | Stock reconciliation correction released. The prior control recovery is closed. Verify a new natural stock transition. |
-| Jon's Supplements | Shared mixed path released. | Mixed proof registration and validation installed at 284. Verify an exact discount and return when observed. | Existing availability and missing-variant holds apply. Verify later transitions within the bound scope. |
+| Fit House | Shared mixed path released. | Mixed proof registration and validation are installed. Ledger 285 adds receipt-backed continuity. Verify an exact discount and return when observed. | Stock reconciliation correction released. The prior control recovery is closed. Verify a new natural stock transition. |
+| Jon's Supplements | Shared mixed path released. | Mixed proof registration and validation are installed. Ledger 285 adds receipt-backed continuity. Verify an exact discount and return when observed. | Existing availability and missing-variant holds apply. Verify later transitions within the bound scope. |
 | 6 Pack Supplements | Earlier exact atomic prices were independently verified. #677 released the Review Queue source-binding correction. | Durable regular-price evidence is missing. The registered producer is disabled and marked technically incapable pending mass-OOS qualification. | #677 released exact native availability corroboration for bounded restocks. Verify apply, postflight and idempotency on a fresh natural run. |
 | eBay UK | Exact atomic prices participated in the natural run. Publication still needs verification. | Durable regular-price evidence is missing. The registered producer is disabled and pinned to the earlier exact-237 continuity scope. | Exact restocks released in #664. Fresh Browse evidence must prove the same listing. Other stock changes keep their existing hold. |
 | 10 Reps | Shared mixed path released. The permanent authenticated CSV is the blocker. | Qualify source and history only after the permanent feed works. | The 17:35 UTC read-only check returned HTTP 403. Validate the existing path with a current complete export before expecting natural stock or freshness writes. |

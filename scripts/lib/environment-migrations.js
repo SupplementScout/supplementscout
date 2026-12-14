@@ -292,13 +292,7 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([
-    Object.freeze({
-      filename: "20261214190000_enable_receipt_backed_seasonal_anchors.sql",
-      sha256: "a141d8947fca14ee4c8731a47a2f4ad2b893f1fad7f90d326df1cace42a7b992",
-      preflight_required: true,
-    }),
-  ]),
+  PRODUCTION: Object.freeze([]),
 });
 
 function migrationIdentifier(filename) {
