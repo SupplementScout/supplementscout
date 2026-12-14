@@ -1,5 +1,20 @@
 # Retailer Automation Consolidation Execution Plan
 
+**14 December 2026 PPLabs natural refresh and Review Queue binding.**
+[49188002494](https://github.com/SupplementScout/supplementscout/actions/runs/49188002494)
+committed 1,310 offers with 15 price changes and four restocks. Segment A
+passed independent postflight before Segment B registered. A fresh capture
+proposed zero commercial changes, and independent production readback
+confirmed 1,110 fresh commercial offers, up from 1,093. Eleven approved and
+four excluded commercial offers remained stale. The run held 29 approved
+rows for review and completed without widening the catalogue.
+Review Queue publication rejected the archive because the profile expected
+the local evidence directory name. The candidate now expects the exact
+archive prefix used by the existing schedule. Run, attempt, repository,
+commit, artifact digest and sealed scope checks continue to govern publication.
+The failed publication has no receipt. The next natural run provides fresh
+publication evidence.
+
 **13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
 Both use the existing common price policy and guarded atomic executor. The
 first natural schedule can qualify matching prices within the original
