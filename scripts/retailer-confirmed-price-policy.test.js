@@ -387,6 +387,24 @@ test("H&B qualification intersects the existing registration policy using exact 
     assert.equal(Boolean(policy.registration_price_limits), id === "16", entry.slug);
     if (id !== "16") assert.equal(classifier.ordinaryPriceOnlyOfferIds({ rows: [row("40.00", "50.00")] }, policy).length, 1, entry.slug);
   }
+  const migration = config.retailers["16"].registration_price_proof_migration;
+  const activated = compile("scripts/lib/retailer-offer-sync/classifier.js", {
+    "../environment-migrations": { migrationBinding: () => ({ versions: [migration] }) },
+  });
+  const hbProfile = { id: 16, slug: "holland-barrett" };
+  const policy = activated.confirmedPricePolicyFor(hbProfile);
+  assert.equal(policy.registration_price_limits, undefined);
+  assert.equal(policy.policy_fingerprint, hb.policy_fingerprint);
+  assert.equal(activated.confirmedPriceRegistrationAllowed(hbProfile, []), false);
+  assert.equal(activated.confirmedPriceRegistrationAllowed({ ...hbProfile, slug: "wrong" }, [migration]), false);
+  for (const [before, after, accepted] of [
+    ["40.00", "50.00", true], ["40.00", "30.00", true],
+    ["20.00", "29.99", true], ["20.00", "30.00", false], ["20.00", "10.00", false],
+    ["100.00", "120.00", false], ["10.00", "20.00", false],
+  ]) assert.equal(activated.ordinaryPriceOnlyOfferIds({ rows: [row(before, after)] }, policy).length, accepted ? 1 : 0, `${before} -> ${after}`);
+  for (const held of [mixed, shipping, identity]) {
+    assert.deepEqual(activated.ordinaryPriceOnlyOfferIds({ rows: [held] }, policy), []);
+  }
 });
 
 for (const profileKey of ["simply-supplements", "jons-supplements", "whey-okay"]) {

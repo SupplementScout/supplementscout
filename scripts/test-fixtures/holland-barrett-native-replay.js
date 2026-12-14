@@ -35,6 +35,44 @@ async function runNativeReplay(options) {
     fs.mkdirSync(out, { recursive: true });
     const exec = (sql, user = 'postgres') => { const r = cp.spawnSync('docker', ['exec', '-i', container, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', user, '-d', 'postgres', '-f', '-'], { encoding: 'utf8', input: sql, maxBuffer: 16 * 1024 * 1024, timeout: 180000, windowsHide: true }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
     const literal = value => value === null ? 'null' : Array.isArray(value) ? 'ARRAY[' + value.map(literal).join(',') + ']' : typeof value === 'boolean' ? String(value) : typeof value === 'number' ? String(value) : "'" + (typeof value === 'object' ? JSON.stringify(value) : String(value)).replaceAll("'", "''") + "'";
+    const proposal = options.confirmedPriceRegistration
+        ? require('../../config/retailer-confirmed-price-policy.json').retailers['16'].registration_price_proof_migration
+        : null;
+    const priceChecks = { widenedOfferIds: [], missingProof: false, mismatchedProof: false, excessiveApproval: false };
+    const { fingerprint } = require('../lib/retailer-offer-sync/artifacts');
+    function rejectRegistration(request, expected) {
+        request.request_fingerprint = fingerprint({ ...request, request_fingerprint: null });
+        assert.throws(() => exec("begin;select set_config('app.retailer_catalogue_production_marker','1',true),set_config('app.retailer_catalogue_allow','1',true);set role retailer_catalogue_production_validator;select public.register_holland_barrett_offer_sync_control_plan(" + literal(request) + "::jsonb);commit;", 'supplementscout_production_validator_login'), expected);
+        assert.equal(exec('select count(*) from public.retailer_catalogue_parent_plans'), '0');
+    }
+    function checkPriceRegistration(request) {
+        for (const child of request.children) {
+            for (const row of child.artifact.rows.filter(row => row.action === 'UPDATE_PRICE')) {
+                const before = Math.round(Number(row.atomic_plan.expected_state.offer.price) * 100);
+                const after = Math.round(Number(row.atomic_plan.offer.values.price) * 100);
+                if (Math.abs(after - before) * 4 >= before) priceChecks.widenedOfferIds.push(String(row.offer_id));
+            }
+        }
+        assert(priceChecks.widenedOfferIds.length > 0, 'the archive exercises prices above the previous cap');
+        const missing = structuredClone(request);
+        for (const child of missing.children) delete child.retailer_price_confirmation;
+        rejectRegistration(missing, /H&B delivery and hard-price guards require owner review/);
+        priceChecks.missingProof = true;
+        const mismatch = structuredClone(request);
+        const proof = mismatch.children.find(child => child.retailer_price_confirmation).retailer_price_confirmation;
+        proof.confirmed_offer_ids = ['0'];
+        proof.proof_fingerprint = fingerprint({ ...proof, proof_fingerprint: null });
+        rejectRegistration(mismatch, /Retailer confirmed price scope or evidence mismatch/);
+        priceChecks.mismatchedProof = true;
+    }
+    function checkPriceApproval(request) {
+        const expiry = exec("select audit_log#>>'{0,confirmed_price_expires_at}' from public.retailer_catalogue_child_plans where id=" + literal(request.child_plan_id));
+        if (!expiry) return;
+        const tooLate = { ...request, expires_at: new Date(Date.parse(expiry) + 100).toISOString() };
+        assert.throws(() => exec("begin;select set_config('app.retailer_catalogue_production_marker','1',true),set_config('app.retailer_catalogue_allow','1',true);set role retailer_catalogue_production_approver;select public.approve_retailer_offer_sync_batch(" + literal(tooLate) + "::jsonb);commit;", 'supplementscout_production_approver_login'), /Registered price proof expires before the requested approval/);
+        priceChecks.excessiveApproval = true;
+    }
+    let proposalInstalled = false;
     class LocalClient {
         constructor(options) { this.options = options; this.pending = null; this.buffer = ''; this.number = 0; this.queue = Promise.resolve(); }
         async connect() {
@@ -85,7 +123,12 @@ async function runNativeReplay(options) {
             if (this.options.defaultReadOnly)
                 await this.query('set default_transaction_read_only=on');
         }
-        query(statement, params = []) { const invoke = () => { assert.equal(this.pending, null); const text = statement.trim().replace(/;$/, '').replace(/\$(\d+)\b/g, (_, n) => literal(params[Number(n) - 1])); const select = /^(select|with)\b/i.test(text); const sql = select ? 'select row_to_json(__hb_result) from (' + text + ') __hb_result;' : text + ';'; const end = '__HB_END_' + (++this.number); return new Promise((resolve, reject) => { this.pending = { resolve, reject, end, lines: [], error: null }; this.child.stdin.write(sql + '\n\\echo ' + end + '\n'); }); }; const result = this.queue.then(invoke); this.queue = result.catch(() => { }); return result; }
+        async query(statement, params = []) {
+            if (proposalInstalled && statement.startsWith('select public.register_holland_barrett_offer_sync_control_plan')) checkPriceRegistration(params[0]);
+            if (proposalInstalled && !priceChecks.excessiveApproval && statement.startsWith('select public.approve_retailer_offer_sync_batch')) checkPriceApproval(params[0]);
+            return this.send(statement, params);
+        }
+        send(statement, params = []) { const invoke = () => { assert.equal(this.pending, null); const text = statement.trim().replace(/;$/, '').replace(/\$(\d+)\b/g, (_, n) => literal(params[Number(n) - 1])); const select = /^(select|with)\b/i.test(text); const sql = select ? 'select row_to_json(__hb_result) from (' + text + ') __hb_result;' : text + ';'; const end = '__HB_END_' + (++this.number); return new Promise((resolve, reject) => { this.pending = { resolve, reject, end, lines: [], error: null }; this.child.stdin.write(sql + '\n\\echo ' + end + '\n'); }); }; const result = this.queue.then(invoke); this.queue = result.catch(() => { }); return result; }
         async end() {
             if (this.child && !this.child.killed) {
                 this.child.stdin.end('\\q\n');
@@ -107,7 +150,7 @@ async function runNativeReplay(options) {
         env['RETAILER_REFRESH_' + role.toUpperCase() + '_DATABASE_URL'] = 'postgres://supplementscout_production_' + role + '_login@isolated/postgres';
     const { canonicalTimestamp } = require('../lib/canonical-timestamp');
     const { loadEngine, historicalMigrationBindings } = require('./holland-barrett');
-    const binding = historicalMigrationBindings().after;
+    let binding = historicalMigrationBindings().after;
     const migrationBinding = environment => {
         assert.equal(environment, 'PRODUCTION');
         return binding;
@@ -169,16 +212,29 @@ async function runNativeReplay(options) {
     const rejectedSnapshot = await postflight();
     assert.deepEqual({ ...rejectedSnapshot, captured_at: originalSnapshot.captured_at }, originalSnapshot);
     assert.equal(exec('select count(*) from public.retailer_catalogue_parent_plans'), '0', 'rejected registration leaves no partial control writes');
-    const preflight = await engine('preflight').runWithDiagnostic(['--target=production', '--mode=dry-run', '--isolate-unsafe=true'], { outDir: out, env: { ...env, RETAILER_REFRESH_PHASE: 'preflight' } });
+    const lineage = "select jsonb_agg(to_jsonb(p) order by p.oid) from pg_proc p where p.oid in ('public.register_holland_barrett_offer_sync_control_plan(jsonb)'::regprocedure,'public.retailer_offer_sync_approve_batch_unreviewed_internal(jsonb)'::regprocedure)";
+    const beforeFunctions = proposal ? JSON.parse(exec(lineage)) : null;
+    let proposedClassifier;
+    if (proposal) {
+        exec(fs.readFileSync(path.join(ROOT, 'supabase/proposals', proposal + '.sql'), 'utf8'));
+        const separator = proposal.indexOf('_');
+        exec('insert into supabase_migrations.schema_migrations values (' + literal(proposal.slice(0, separator)) + ',' + literal(proposal.slice(separator + 1)) + ')');
+        const versions = [...binding.versions, proposal];
+        const { migrationLedgerFingerprint } = require('../lib/retailer-snapshot/staging-execution-contract');
+        binding = { versions, fingerprint: migrationLedgerFingerprint(versions, 'PRODUCTION') };
+        proposedClassifier = require('./confirmed-price-policy').compile('scripts/lib/retailer-offer-sync/classifier.js', { '../environment-migrations': { migrationBinding } });
+        proposalInstalled = true;
+    }
+    const preflight = await engine('preflight', proposedClassifier).runWithDiagnostic(['--target=production', '--mode=dry-run', '--isolate-unsafe=true'], { outDir: out, env: { ...env, RETAILER_REFRESH_PHASE: 'preflight' } });
     const baseline = { schema_version: 1, kind: 'retailer-offer-refresh-db-baseline', result: 'PASS', profile: 'holland-barrett', snapshot: await postflight() };
     baseline.evidence_hash = pf.baselineHash(baseline);
     fs.writeFileSync(out + '/production-db-baseline.json', JSON.stringify(baseline, null, 2));
     const publication = require('../shared-retailer-automation-review-source');
     publication.bindSource(out, { ...env, GITHUB_OUTPUT: out + '/github-output.txt' }, 'holland-barrett');
-    const applied = await engine('apply').runWithDiagnostic(['--target=production', '--mode=apply', '--isolate-unsafe=true'], { outDir: out, env: { ...env, RETAILER_REFRESH_PHASE: 'apply' } });
+    const applied = await engine('apply', proposedClassifier).runWithDiagnostic(['--target=production', '--mode=apply', '--isolate-unsafe=true'], { outDir: out, env: { ...env, RETAILER_REFRESH_PHASE: 'apply' } });
     const result = applied.result, after = await postflight(), verified = pf.verifyPostflight(baseline, after, result);
     fs.writeFileSync(out + '/postflight.json', JSON.stringify(verified, null, 2));
-    const idem = await engine('idempotency').runWithDiagnostic(['--target=production', '--mode=dry-run', '--isolate-unsafe=true'], { outDir: out, env: { ...env, RETAILER_REFRESH_PHASE: 'idempotency' } });
+    const idem = await engine('idempotency', proposedClassifier).runWithDiagnostic(['--target=production', '--mode=dry-run', '--isolate-unsafe=true'], { outDir: out, env: { ...env, RETAILER_REFRESH_PHASE: 'idempotency' } });
     assert.equal(idem.result.classification.UPDATE_PRICE || 0, 0);
     assert.equal(idem.result.classification.UPDATE_STOCK || 0, 0);
     assert.equal(idem.result.classification.UPDATE_PRICE_AND_STOCK || 0, 0);
@@ -223,6 +279,12 @@ async function runNativeReplay(options) {
     assert.equal(published.catalogue_writes, 0);
     fs.writeFileSync(out + '/queue-publication.json', JSON.stringify(published, null, 2));
     const summary = { result: 'PASS', negativeControl: 'REGISTRATION_BLOCKED_ZERO_WRITES', preflight: preflight.result.result, refreshed: result.executed_plan_count, quarantined: result.review_row_count, registration: result.registration.status, parentApproval: applied.diagnostic.parent_approval_result, approval: applied.diagnostic.approver_result, apply: applied.diagnostic.executor_result, postflight: verified.result, idempotency: 'PASS', replay: 'PASS_NOOP', queueBinding: 'PASS', queuePublication: published.status, queueCreated: published.created_count, code: env.GITHUB_SHA, productionWrites: 0 };
+    if (proposal) {
+        for (const key of ['missingProof', 'mismatchedProof', 'excessiveApproval']) assert.equal(priceChecks[key], true, key);
+        exec(fs.readFileSync(path.join(ROOT, 'supabase/rollbacks', proposal + '_rollback.sql'), 'utf8'));
+        assert.deepEqual(JSON.parse(exec(lineage)), beforeFunctions, 'rollback restores both native bodies and grants');
+        summary.confirmedPriceRegistration = { ...priceChecks, rollback: 'PASS' };
+    }
     fs.writeFileSync(out + '/native-replay-summary.json', JSON.stringify(summary, null, 2) + '\n');
     return { summary, result, preflight, after, sourceDirectory: out, publication, env, exec, literal, LocalClient };
 }

@@ -308,7 +308,7 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // 8 December: intersect declared registration limits before confirmation;
     // other profiles retain their existing common-price authority.
     // Separate confirmed prices and preserve source ingredient deferrals as review-only evidence.
-    "scripts/lib/retailer-offer-sync/classifier.js": "f1d5328f4c0dde504bafadeeb1622590ffde546562536c0c6515222ea82a71d5",
+    "scripts/lib/retailer-offer-sync/classifier.js": "170b6055dfcd85e288b97ac6464c8b4f62b0826e0d5c4192de512bb17b8ff530",
     "scripts/lib/shopify-snapshot-reader.js": "7db917859d8eb7cc8eedbf9a17518504ded715606ab748fec0a41374b3d734ec",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
@@ -512,7 +512,7 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Include source catalogue decisions in the independent mapped capture comparison.
   // Emit availability calibration alongside the existing classifier diagnostics.
   // Keep confirmed price child approvals within the original capture window.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "dcdaad43c9398a2ab9baec8af58a18aed9a46558a163faef763716535e4281e7");
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "b26d77c284700938e3f109d21c20045e405e98324f5ed832564dd611bdb14a8d");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
