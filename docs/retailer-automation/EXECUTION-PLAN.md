@@ -183,6 +183,7 @@ the next dependent release.
 | Released | [#671](https://github.com/SupplementScout/supplementscout/pull/671) | `6871166affda1e2acca83f4e8c482f62c59186aa` | Receipt-bound H&B observation closeout at production ledger 282. |
 | Released | [#672](https://github.com/SupplementScout/supplementscout/pull/672) | `ae7f2f5b04861bbda67a5bbe85d39fff5bb1747b` | Selection of the existing H&B confirmed-price registration SQL. |
 | Released | [#673](https://github.com/SupplementScout/supplementscout/pull/673) | `5d6cb4e7a3814a92898a3170aca95a43a7acf5b7` | Receipt-bound H&B confirmed-price closeout at production ledger 283. |
+| Released | [#674](https://github.com/SupplementScout/supplementscout/pull/674) | `7875638f2225c485406bde71ed898f80691883b7` | Selection of the existing Fit House and Jon's seasonal validation SQL. |
 | Consolidated source | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `03a9e73f8ac0300837b6cb02376b8f712c573dc0` | H&B identity-proven observation and public-chart restrictions. |
 | Superseded by #657 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B confirmed-price registration and bounded approval expiry. |
 | Superseded by #657 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Fit House and Jon's seasonal Shopify price proof and regular-price reversal. |
@@ -242,7 +243,18 @@ passed at the exact released commit.
 [Vercel Production](https://vercel.com/supplement-scout/supplementscout/Aamivpa3ciGwoNzMp1oFs3136waC)
 was READY and the public HTTPS readback returned 200. The released verifier
 matched production ledger 283 and an empty pending list. The next decisions
-are the exact seasonal registration Draft and separate selected SQL approval.
+at that checkpoint were the seasonal registration and separate SQL approval.
+Owner-approved #674 was squash merged at
+`2a2abb22473a1417941b663ee0060809e79e5b88` with the identical reviewed tree
+`f3fb90871d31d8c6b9a8559e6e299045435055c1`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49334784970),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49334785269)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49334784854)
+passed at the released commit.
+[Vercel Production](https://vercel.com/supplement-scout/supplementscout/4akxbzF8UUN61NTwVeUUWhhNFWFj)
+was READY and the public HTTPS readback returned 200. The separately approved
+seasonal migration is independently verified at 284. The next mandatory
+decision is exact code release approval of the receipt-bound closeout.
 Goal remains paused.
 
 The production repository binding now includes the publisher migration. The
@@ -350,7 +362,7 @@ registration is in the ledger.
 | Applied once and independently verified | `20261213231000_refresh_unchanged_pending_review_evidence.sql` | `d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3` | `d69bc8eb1452156e924133a54297aeda639a9a4fe0df0ab170af1778899d80b3` | `cd8d89b293f02f58` | 280 → 281 |
 | Applied once and independently verified | `20261213203000_enable_holland_barrett_price_observations.sql` | `7051a48e01c53c1a31de75616a621300412e3b7ac92524aead2ac4c989cc1554` | `6602bc0435dc7c7290c7cafb70023affca16f5617ce795bead4fa6b35bf2c42a` | `06a49709eed02fbe` | 281 → 282 |
 | Applied once and independently verified | `20261214010000_allow_holland_barrett_confirmed_price_registration.sql` | `35a45b872082c7544efd6f9fcc370f3466489e37faefd3b0f85f268d2b91c4b8` | `137ecd3e5964f6dd5fceb8bd285f9c46daad038ffc05f8f07a4efcb5622c9bc8` | `8462c73407018553` | 282 → 283 |
-| Registration Draft on released #673 | `20261214023000_validate_mixed_seasonal_price_evidence.sql` | `600865ef9789e3eddb64b4bdf30023a45b046f21649489388bd9c0cfe7c8ca8b` | `b39e27132d0e8d9e7cdeef8b6ea7d2b89c7fbc10bd15c2e17b0a1bc9a47fc5cd` | `2469d3830f75ab38` | 283 → 284 |
+| Applied once and independently verified | `20261214023000_validate_mixed_seasonal_price_evidence.sql` | `600865ef9789e3eddb64b4bdf30023a45b046f21649489388bd9c0cfe7c8ca8b` | `b39e27132d0e8d9e7cdeef8b6ea7d2b89c7fbc10bd15c2e17b0a1bc9a47fc5cd` | `2469d3830f75ab38` | 283 → 284 |
 
 | Ledger count | Production ledger SHA-256 |
 | --- | --- |
@@ -376,10 +388,9 @@ inside the existing transaction envelope to satisfy the applicator. Their SQL
 statements, scope and rollback behavior are identical to the source Drafts.
 Every application and receipt-bound repository closeout needs its existing
 separate approval. Each registration keeps a single production pending entry
-with the exact forward SHA and pins its exclusion from staging. The seasonal
-registration is based on the released 283 closeout. Its exact code and
-separate selected SQL approvals precede the fresh protected preflight,
-rollback-only rehearsal and application.
+with the exact forward SHA and pins its exclusion from staging. The released
+283 closeout preceded the seasonal registration, exact code approval and
+separate SQL approval. The protected seasonal application is complete.
 
 - At 14:08 UTC, the production read matched all 219 H&B mapping and offer
   identities to the approved manifest
@@ -453,12 +464,78 @@ rollback-only rehearsal and application.
   `6a3ab4ef08ad0d9af06d6490eb5a7dc285dd64f8b6fa50dd82c58cd0087f67b9`.
   Both directions preserve the installed H&B-linked approval expiry guard.
   H&B remains `PUBLICATION_BLOCKED`, and raw `price_history` retains the
-  existing anonymous SELECT policy. The 16:16 UTC resource sample passed
-  at 4.72 IOPS and zero queued disk operations. Renew the protected
-  preflight and resource check after exact code release, then complete one
-  approved rollback-only rehearsal and one approved application before
-  the independent 284 readback and receipt-bound closeout. Any subsequent
-  seasonal execution requires fresh exact producer and source evidence.
+  existing anonymous SELECT policy. The released #674 preflight reconfirmed
+  those checks and zero conflicts immediately before both protected attempts.
+  The 16:30 UTC resource sample passed at 113.75 IOPS and zero queued disk
+  operations. One approved rollback-only rehearsal passed, followed by one
+  approved commit. The independent 16:32 UTC postflight matched ledger 284,
+  one statement with the approved SQL hash, all three expected installed
+  function bodies and ACLs, the unchanged H&B-linked expiry and publication
+  guards, and unchanged counts in all five catalogue tables. The
+  [application receipt](evidence/SEASONAL-PRICE-VALIDATION-PRODUCTION-284-CLOSEOUT-2026-12-14.json)
+  has SHA-256 `0e5806f7400d1679b4891e6f8009b338849402e4e71d7fdd3c5dbd70f6a99fc2`.
+  This closeout consumes the receipt and empties the repository pending list
+  at 284. Any later seasonal execution needs fresh exact source evidence.
+
+### Overnight reconciliation and production verification
+
+All 12 reviewed scopes from #655 through #666 are released. Ten shipped in
+their own releases (#655–#661 and #664–#666). The verified #657 tree includes
+the #662 H&B registration and #663 seasonal scopes as well as the #668 publisher
+registration. The superseded candidates remain review evidence.
+
+| Selected migration | Ledger transition | Applicator receipt |
+| --- | --- | --- |
+| Pending Review Queue evidence publisher | 280 → 281 | [Receipt and repository closeout](evidence/PUBLISHER-PENDING-EVIDENCE-PRODUCTION-281-CLOSEOUT-2026-12-14.json) |
+| H&B observations | 281 → 282 | [Receipt and repository closeout](evidence/HB-PRICE-OBSERVATIONS-PRODUCTION-282-CLOSEOUT-2026-12-14.json) |
+| H&B confirmed-price registration | 282 → 283 | [Receipt and repository closeout](evidence/HB-CONFIRMED-PRICE-PRODUCTION-283-CLOSEOUT-2026-12-14.json) |
+| Fit House and Jon's seasonal price validation | 283 → 284 | [Verified receipt awaiting closeout release](evidence/SEASONAL-PRICE-VALIDATION-PRODUCTION-284-CLOSEOUT-2026-12-14.json) |
+
+The 16:32 UTC read used the watchdog's 24-hour commercial predicate on the
+14 eligible integrations. It found 2,782 fresh and 1,980 expired offers
+among 4,762 commercial candidates, with zero unknown delivery costs and zero
+unverified timestamps. The latest natural attempts below were read from
+GitHub at 16:29 UTC. All precede the final registration release. Stage
+results belong to each retailer's job, including those in shared workflows.
+
+| Integration | Fresh | Expired | Latest natural attempt and observed result |
+| --- | ---: | ---: | --- |
+| GYM HIGH | 46 | 1 | [49150237578](https://github.com/SupplementScout/supplementscout/actions/runs/49150237578) apply, postflight and idempotency passed |
+| Whey Okay | 0 | 658 | [49131236947](https://github.com/SupplementScout/supplementscout/actions/runs/49131236947) apply passed, postflight failed, idempotency skipped |
+| Discount Supplements | 82 | 52 | [49171665730](https://github.com/SupplementScout/supplementscout/actions/runs/49171665730) apply, postflight and idempotency passed |
+| Dolphin Fitness | 1 | 2 | [49157620692](https://github.com/SupplementScout/supplementscout/actions/runs/49157620692) apply, postflight and idempotency passed |
+| Simply Supplements | 104 | 3 | [49155791473](https://github.com/SupplementScout/supplementscout/actions/runs/49155791473) apply, postflight, idempotency and publication passed |
+| KIOR Health | 10 | 0 | [49176185439](https://github.com/SupplementScout/supplementscout/actions/runs/49176185439) apply, postflight and idempotency passed |
+| Fit House | 153 | 15 | [49135704742](https://github.com/SupplementScout/supplementscout/actions/runs/49135704742) retailer apply, postflight, idempotency and publication passed |
+| Jon's Supplements | 350 | 24 | [49153949168](https://github.com/SupplementScout/supplementscout/actions/runs/49153949168) apply, postflight, idempotency and publication passed |
+| 6 Pack Supplements | 221 | 165 | [49142014134](https://github.com/SupplementScout/supplementscout/actions/runs/49142014134) apply passed, reporting postflight failed and idempotency skipped |
+| eBay UK | 227 | 88 | [49158955376](https://github.com/SupplementScout/supplementscout/actions/runs/49158955376) apply, postflight and idempotency passed, publication job failed |
+| 10 Reps | 0 | 865 | [49135704742](https://github.com/SupplementScout/supplementscout/actions/runs/49135704742) source dry-run failed with the retained HTTP 403 evidence |
+| Gladiator Nutrition | 325 | 26 | [49181082241](https://github.com/SupplementScout/supplementscout/actions/runs/49181082241) apply, postflight, idempotency and publication passed |
+| Holland & Barrett | 155 | 64 | [49181082241](https://github.com/SupplementScout/supplementscout/actions/runs/49181082241) apply, postflight, idempotency and publication passed under the earlier policy |
+| PPLabs | 1,108 | 17 | [49188002494](https://github.com/SupplementScout/supplementscout/actions/runs/49188002494) apply, postflight and idempotency passed, publication failed |
+
+The latest scheduled [Review Queue Worker](https://github.com/SupplementScout/supplementscout/actions/runs/49220528624)
+failed during execution. Fit House receipt recovery for that run is complete.
+The latest [watchdog-triggered fallback](https://github.com/SupplementScout/supplementscout/actions/runs/49238164133)
+started but failed its read-only owner-decision audit before execution.
+The last [watchdog](https://github.com/SupplementScout/supplementscout/actions/runs/49237659170)
+was also non-green. The latest evidence still requires natural production
+verification of the released worker, fallback, publisher and resource guard.
+
+After closeout, verify natural PPLabs and eBay publication, 6 Pack and Whey
+Okay postflight and idempotency on released code, and exact seasonal discounts
+and reversals for Fit House and Jon's when those changes occur. H&B still
+needs natural confirmed-price registration with its two-capture expiry and
+publication block. 10 Reps depends on restoration of the permanent feed.
+6 Pack and eBay still need durable regular-price evidence for seasonal
+reversals. Ordinary GYM HIGH refresh passed and seasonal execution still
+needs a qualifying natural case.
+
+The closeout is ready for exact code review. The Goal stays paused pending
+owner approval and verified release at 284. Autonomous operation and the
+14-day production observation period remain unverified. Completed
+operations and the Fit House recovery stay closed.
 
 Isolated PostgreSQL verified the four forward transitions and reverse rollbacks
 from ledger 280 with fresh function definitions and synthetic catalogue rows.

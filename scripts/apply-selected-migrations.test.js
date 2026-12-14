@@ -36,6 +36,7 @@ const PPLABS_PENDING = PPLABS_CLOSEOUT.repository_updates.find(({ field }) => fi
 const PUBLISHER_CLOSEOUT = require("../docs/retailer-automation/evidence/PUBLISHER-PENDING-EVIDENCE-PRODUCTION-281-CLOSEOUT-2026-12-14.json");
 const HB_OBSERVATIONS_CLOSEOUT = require("../docs/retailer-automation/evidence/HB-PRICE-OBSERVATIONS-PRODUCTION-282-CLOSEOUT-2026-12-14.json");
 const HB_CONFIRMED_PRICE_CLOSEOUT = require("../docs/retailer-automation/evidence/HB-CONFIRMED-PRICE-PRODUCTION-283-CLOSEOUT-2026-12-14.json");
+const SEASONAL_PRICE_CLOSEOUT = require("../docs/retailer-automation/evidence/SEASONAL-PRICE-VALIDATION-PRODUCTION-284-CLOSEOUT-2026-12-14.json");
 const HB_OBSERVATIONS = "20261213203000_enable_holland_barrett_price_observations";
 const HB_CONFIRMED_PRICE = "20261214010000_allow_holland_barrett_confirmed_price_registration";
 // A new proposal must not rewrite the inventory behind an already sealed receipt.
@@ -102,32 +103,48 @@ test("PPLabs confirmed prices are bound to the sealed production closeout", () =
   assert.equal(confirmedPricePolicyFor(profile, "staging"), null);
 });
 
-test("seasonal price validation is the sole sealed production selection after ledger 283", () => {
+test("seasonal price validation matches its sealed production closeout", () => {
   const identifier = "20261214023000_validate_mixed_seasonal_price_evidence";
   const filename = `${identifier}.sql`;
   const forward = path.join(SOURCE, filename);
   const rollback = path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`);
   const sha256 = "600865ef9789e3eddb64b4bdf30023a45b046f21649489388bd9c0cfe7c8ca8b";
-  const pending = { filename, sha256, preflight_required: true };
-  const selection = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(selection, CONTRACTS.PRODUCTION);
-  assert.deepEqual(PENDING_MIGRATIONS.PRODUCTION, [pending]);
-  assert.equal(pendingConfirmation(CONTRACTS.PRODUCTION), "2469d3830f75ab38");
+  const pending = SEASONAL_PRICE_CLOSEOUT.repository_updates.find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from;
+  const historicalContract = {
+    ...CONTRACTS.PRODUCTION,
+    ledgerCount: SEASONAL_PRICE_CLOSEOUT.pre_state.ledger_count,
+    ledgerFingerprint: SEASONAL_PRICE_CLOSEOUT.pre_state.ledger_fingerprint,
+    pending,
+  };
+  const historicalFiles = fs.readdirSync(SOURCE).filter(file => file <= filename);
+  const selection = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: pending,
+    migrationFiles: historicalFiles,
+  });
+  assertDerivationMatchesContract(selection, historicalContract);
+  assert.deepEqual(pending, [{ filename, sha256, preflight_required: true }]);
+  assert.equal(pendingConfirmation(historicalContract), "2469d3830f75ab38");
   assert.equal(sha256File(forward), sha256);
   assert.equal(sha256File(rollback), "b39e27132d0e8d9e7cdeef8b6ea7d2b89c7fbc10bd15c2e17b0a1bc9a47fc5cd");
   assert.doesNotThrow(() => unwrapTransaction(fs.readFileSync(forward, "utf8"), filename));
   assert.doesNotThrow(() => unwrapTransaction(fs.readFileSync(rollback, "utf8"), path.basename(rollback)));
   const { selectedMigrationPreflightSql } = require("./lib/selected-migration-preflight");
-  const preflight = selectedMigrationPreflightSql(pending, SOURCE);
+  const preflight = selectedMigrationPreflightSql(pending[0], SOURCE);
   assert.match(preflight, /retailer_catalogue_parent_plans/);
   assert.match(preflight, /automation_review_execution_requests/);
   assert.equal(selection.pre_ledger_count, HB_CONFIRMED_PRICE_CLOSEOUT.post_state.ledger_count);
   assert.equal(selection.pre_ledger_fingerprint, HB_CONFIRMED_PRICE_CLOSEOUT.post_state.ledger_fingerprint);
-  assert.equal(selection.post_ledger_count, 284);
-  assert.equal(selection.post_ledger_fingerprint, "27c8481dd5d196508928cd8aa4376ea0ad367035460f2d30d9a1272a62595287");
+  assert.deepEqual(repositoryCloseoutEvidence({
+    derivation: selection, contract: historicalContract, projectRef: CONTRACTS.PRODUCTION.projectRef,
+  }), SEASONAL_PRICE_CLOSEOUT);
+  const current = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(current, CONTRACTS.PRODUCTION);
+  assert.equal(current.pre_ledger_count, SEASONAL_PRICE_CLOSEOUT.post_state.ledger_count);
+  assert.equal(current.pre_ledger_fingerprint, SEASONAL_PRICE_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
-  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+  assert.ok(!PENDING_MIGRATIONS.PRODUCTION.some(entry => entry.filename === filename));
+  assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
 });
 
 test("H&B confirmed-price registration matches its sealed production closeout", () => {
@@ -163,10 +180,7 @@ test("H&B confirmed-price registration matches its sealed production closeout", 
   assert.deepEqual(repositoryCloseoutEvidence({
     derivation: selection, contract: historicalContract, projectRef: CONTRACTS.PRODUCTION.projectRef,
   }), HB_CONFIRMED_PRICE_CLOSEOUT);
-  const current = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(current, CONTRACTS.PRODUCTION);
-  assert.equal(current.pre_ledger_count, HB_CONFIRMED_PRICE_CLOSEOUT.post_state.ledger_count);
-  assert.equal(current.pre_ledger_fingerprint, HB_CONFIRMED_PRICE_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.deepEqual(SEASONAL_PRICE_CLOSEOUT.pre_state, HB_CONFIRMED_PRICE_CLOSEOUT.post_state);
   assert.equal(CONTRACTS.STAGING.excluded[filename], forwardSha);
   assert.ok(!migrationBinding("STAGING").versions.includes(HB_CONFIRMED_PRICE));
   assert.ok(!PENDING_MIGRATIONS.PRODUCTION.some(entry => entry.filename === filename));
