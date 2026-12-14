@@ -179,6 +179,7 @@ the next dependent release.
 | Released | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `c5c401bc241b019b4e45b5caf50055f66eff6be9` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
 | Released | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `fa7df0c52a46660914cbdc1a4d410475057e6f5d` | Consolidated overnight code and publisher registration from all four reviewed scopes. |
 | Released | [#669](https://github.com/SupplementScout/supplementscout/pull/669) | `86dac9e95c18581156d74e92691f0e640527c85b` | Receipt-bound publisher closeout at production ledger 281. |
+| Released | [#670](https://github.com/SupplementScout/supplementscout/pull/670) | `b05d3cb45e4c073e244d11f331cd1d1c86e5bbba` | Selection of the existing H&B observation SQL as the sole production pending migration. |
 | Consolidated source | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `03a9e73f8ac0300837b6cb02376b8f712c573dc0` | H&B identity-proven observation and public-chart restrictions. |
 | Superseded by #657 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B confirmed-price registration and bounded approval expiry. |
 | Superseded by #657 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Fit House and Jon's seasonal Shopify price proof and regular-price reversal. |
@@ -202,8 +203,16 @@ and [Project Guardian](https://github.com/SupplementScout/supplementscout/action
 passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/7ZvD7Hn8HnZQXdrv2284x9GWW8mn)
 was READY for that SHA, and the public HTTPS readback returned 200.
 The released verifier matched production ledger 281 and an empty pending list.
-The next decisions are the exact H&B observation registration release and the
-separate exact approval of its selected SQL. Goal remains paused.
+Owner-approved #670 was squash merged at
+`5dab9e60477d01ddd2a393cb78ede5f7da3772db` with the reviewed tree
+`82093f6eb04b4446fd56c8133a774a16677fc965`. Main
+[Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49311389938),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49311389850)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49311389906)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/HWF8VbKPvQ7SpCrbx1UVf9bRGDxu)
+was READY for that SHA, and the public HTTPS readback returned 200.
+The next code decision is the receipt-bound H&B observation closeout at
+ledger 282. Goal remains paused.
 
 The production repository binding now includes the publisher migration. The
 existing publisher handles the preceding request schemas and can use the
@@ -308,7 +317,7 @@ registration is in the ledger.
 | Step | File | Forward SHA-256 | Rollback SHA-256 | Applicator confirmation | Ledger |
 | --- | --- | --- | --- | --- | --- |
 | Applied once and independently verified | `20261213231000_refresh_unchanged_pending_review_evidence.sql` | `d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3` | `d69bc8eb1452156e924133a54297aeda639a9a4fe0df0ab170af1778899d80b3` | `cd8d89b293f02f58` | 280 → 281 |
-| Registration Draft, SQL awaiting separate approval | `20261213203000_enable_holland_barrett_price_observations.sql` | `7051a48e01c53c1a31de75616a621300412e3b7ac92524aead2ac4c989cc1554` | `6602bc0435dc7c7290c7cafb70023affca16f5617ce795bead4fa6b35bf2c42a` | `06a49709eed02fbe` | 281 → 282 |
+| Applied once and independently verified | `20261213203000_enable_holland_barrett_price_observations.sql` | `7051a48e01c53c1a31de75616a621300412e3b7ac92524aead2ac4c989cc1554` | `6602bc0435dc7c7290c7cafb70023affca16f5617ce795bead4fa6b35bf2c42a` | `06a49709eed02fbe` | 281 → 282 |
 | Proposal | `20261214010000_allow_holland_barrett_confirmed_price_registration.sql` | `35a45b872082c7544efd6f9fcc370f3466489e37faefd3b0f85f268d2b91c4b8` | `137ecd3e5964f6dd5fceb8bd285f9c46daad038ffc05f8f07a4efcb5622c9bc8` | `8462c73407018553` | 282 → 283 |
 | Proposal | `20261214023000_validate_mixed_seasonal_price_evidence.sql` | `600865ef9789e3eddb64b4bdf30023a45b046f21649489388bd9c0cfe7c8ca8b` | `b39e27132d0e8d9e7cdeef8b6ea7d2b89c7fbc10bd15c2e17b0a1bc9a47fc5cd` | `2469d3830f75ab38` | 283 → 284 |
 
@@ -320,9 +329,9 @@ registration is in the ledger.
 | 283 | `e9a25f88be5d1898b078863b50efe81d5383c684bdc5164b698a235eb5072959` |
 | 284 | `27c8481dd5d196508928cd8aa4376ea0ad367035460f2d30d9a1272a62595287` |
 
-The observations registration selects one byte-identical production file and
-pins its staging exclusion. The read-only verifier found only that file
-pending against production ledger 281. The later proposal confirmations are
+The #670 registration selected one byte-identical production file and
+pinned its staging exclusion. The protected applicator selected only that
+file against production ledger 281. The later proposal confirmations are
 projected for one selection per release.
 H&B registration and seasonal selection include `preflight_required: true`
 and their SQL-owned blockers predicate. Renewal of every package requires the
@@ -330,7 +339,7 @@ released exact inventory, project identity, source and rollback hashes,
 function bodies and permissions, execution and Review Queue state, current
 resource capacity and the protected rehearsal approval required at execution.
 For H&B observations, verify 219 exact bindings and an absent producer before
-application. Its rollback disables the producer and preserves accrued private
+application. Its rollback disables the producer and preserves accrued price
 history. The H&B registration and seasonal wrappers put their leading comments
 inside the existing transaction envelope to satisfy the applicator. Their SQL
 statements, scope and rollback behavior are identical to the source Drafts.
@@ -355,12 +364,26 @@ verified closeout as the released base before registering the next file.
   disables the producer and preserves accrued history. The existing
   anonymous raw `price_history` SELECT policy was verified separately.
   `PUBLICATION_BLOCKED` excludes these observations from the public chart
-  readers. After the separate SQL approval, renew the protected preflight and
-  complete a rollback-only rehearsal before applying. Verify production and
-  prepare the receipt-bound closeout afterward.
-- H&B registration preflight confirms the existing H&B registrar, common
-  validator and approver lineage, and the sealed zero-conflict predicate.
-  Capture-bound approval expiry remains part of the registrar contract.
+  readers alongside the separate Deals publication rules.
+- At 14:45 UTC, the protected preflight reconfirmed all 219 bindings, no
+  producer, the same function seals and permissions, and no execution or lock
+  conflicts. The 65-second capacity sample passed at 3.28 IOPS with zero
+  queued device operations. Under separate exact owner approval, the
+  applicator completed one rollback-only rehearsal and one commit. Independent
+  postflight verified `POST_APPLY_VERIFIED / CLOSEOUT_REQUIRED`, ledger 282,
+  one approved SQL row, recorder OID 34900 with the expected body and ACL, and
+  a single enabled H&B producer scoped to `approved-219`, standard single
+  purchases and `public_use=blocked`. The existing anonymous SELECT policy
+  remains in force on raw `price_history`. Products (1,602), variants (4,861),
+  retailer mappings (6,010), offers (6,010) and price history (77,017) retained
+  their counts. The [application receipt](evidence/HB-PRICE-OBSERVATIONS-PRODUCTION-282-CLOSEOUT-2026-12-14.json)
+  has SHA-256 `6de3ce236d05665f7fd2978fdac23cb3ca32d428a9e1135af2f28c316fd2c34a`. The closeout binds the repository to 282 with no
+  production pending migration. Its exact code release requires approval.
+- The 14:45 UTC read also reconfirmed the expected H&B registrar, common
+  validator and approver lineage for the next confirmed-price registration
+  package. That package must have its own exact release after the 282 closeout,
+  sealed zero-conflict preflight and separate application approval. The
+  registered child approval remains bound to the original capture window.
 - Seasonal validation preflight confirms the recorded H&B registration, the
   shared expiry guard, Fit House and Jon's registrar lineage and the sealed
   zero-conflict predicate. Require exact producer and source evidence for any
@@ -760,8 +783,8 @@ The existing recorder preserves exact evidence for commercial qualification.
 Observations from a producer whose publication is blocked carry a publication
 flag that the existing history readers exclude. Deals has its own release gate.
 The anonymous read policy on the underlying price-history table permits
-raw row reads. The registration Draft selects the reviewed bytes under the
-existing applicator. Production execution requires separate exact approval.
+raw row reads. The separately approved production execution and receipt
+are recorded in the selected migration sequence above.
 The retained-source PostgreSQL replay reconciled 158 refreshed offers and
 61 held offers in both paths. The 75 proven observations stayed excluded
 from the chart and survived rollback of the exact recorder function.
