@@ -163,6 +163,36 @@ test("shared source binding rejects invalid review artifacts for independent pub
   }
 });
 
+test("PPLabs Review Queue binds the scheduled archive name independently of its local evidence directory", async () => {
+  const { verifyGithubBinding } = require("./shared-retailer-automation-review-source");
+  const profile = PROFILES["precision-performance-labs"];
+  const sha = "4592984e4d04d55476b62d431b249fdb97567a74";
+  const digest = "c964d275c2ffe925bf47dd9d64f34dbb27ea77fcee6f6dd7b7b51968ebffd491";
+  const options = { profile: profile.key, sourceRunId: "49188002494", sourceArtifactId: "16708105485",
+    sourceCommitSha: sha, sourceArtifactDigest: digest };
+  const env = { GITHUB_TOKEN: "TEST_ONLY", GITHUB_ACTIONS: "true", GITHUB_RUN_ID: options.sourceRunId, GITHUB_RUN_ATTEMPT: "1" };
+  const run = { id: 49188002494, repository: { full_name: "SupplementScout/supplementscout" },
+    path: ".github/workflows/fit-house-offer-refresh.yml", name: "Shared Retailer Offer Refresh",
+    status: "in_progress", event: "schedule", head_branch: "main", head_sha: sha, run_attempt: 1 };
+  const artifact = { id: 16708105485, workflow_run: { id: run.id }, expired: false,
+    name: "precision-performance-labs-offer-refresh-49188002494-1", digest: `sha256:${digest}` };
+  const fetchMetadata = async url => ({ ok: true, json: async () => url.includes("/artifacts/") ? artifact : run });
+  assert.equal(profile.sourceDirectory, "pplabs-review-only-refresh");
+  await verifyGithubBinding(options, env, fetchMetadata);
+  artifact.name = "pplabs-review-only-refresh-49188002494-1";
+  await assert.rejects(verifyGithubBinding(options, env, fetchMetadata), /artifact binding mismatch/);
+  artifact.name = "precision-performance-labs-offer-refresh-49188002494-1";
+  artifact.digest = `sha256:${"0".repeat(64)}`;
+  await assert.rejects(verifyGithubBinding(options, env, fetchMetadata), /digest mismatch/);
+  run.event = "workflow_dispatch";
+  await assert.rejects(verifyGithubBinding(options, env, fetchMetadata), /event is not authorized/);
+  run.event = "schedule";
+  run.status = "completed";
+  run.conclusion = "failure";
+  artifact.digest = `sha256:${digest}`;
+  await assert.rejects(verifyGithubBinding(options, env, fetchMetadata), /source run is not usable/);
+});
+
 test("shared postflight deltas preserve shipping-only changes, freshness and history from atomic plans", () => {
   const {deltasForExistingOfferPlan}=require("./lib/retailer-offer-sync/action-contract");
   const plan={expected_state:{offer:{price:"12.99",shipping_cost:"4.99",total_price:"17.98",in_stock:true,url:"https://example.invalid/a"},
