@@ -15,12 +15,14 @@ function confirmedPriceApprovalExpiry(run, artifact, validation, requestedExpiry
 
   const request = validation?.request;
   const validatedProof = request?.retailer_price_confirmation;
+  const seasonal = (proof.seasonal_price_evidence ?? []).filter(row => offerIds.includes(row.offer_id));
   invariant(validatedProof?.kind === proof.kind && request.artifact_fingerprint === artifact.artifact_fingerprint &&
     validatedProof.first_source_fingerprint === artifact.source_snapshot_fingerprint &&
     validatedProof.policy_fingerprint === proof.policy_fingerprint &&
     validatedProof.second_source_fingerprint === proof.second_source_fingerprint &&
     validatedProof.second_captured_at === proof.second_captured_at &&
-    isDeepStrictEqual(validatedProof.confirmed_offer_ids, offerIds),
+    isDeepStrictEqual(validatedProof.confirmed_offer_ids, offerIds) &&
+    isDeepStrictEqual(validatedProof.seasonal_price_evidence ?? [], seasonal),
   "Confirmed price approval lost its sealed validation");
 
   const sourceExpiry = Date.parse(artifact.source_captured_at) + PRICE_CONFIRMATION_WINDOW_MS;

@@ -1,5 +1,31 @@
 # Retailer Automation Consolidation Execution Plan
 
+**14 December 2026 mixed seasonal prices — Fit House candidate.**
+The shared refresh uses native Shopify GBP quotes and the existing durable
+price observations for exact seasonal discounts and returns. Two identical
+captures bind the variant, SKU, price, availability and delivery. SQL checks
+the exact offer, immutable history series, variant and pack before registration.
+Child approval expires within 15 minutes of the first capture. The existing
+catalogue, stock and absolute price guards apply. Fit House is the first mixed
+profile prepared for activation.
+
+Local tests qualified a half-price discount and the corresponding 100% price
+increase back to regular price. Quote drift, a missing price anchor, a changed
+pack, foreign currency and expired evidence were rejected. The full proposal
+and rollback also ran against the retained native PostgreSQL schema and
+preserved all function grants. The H&B rehearsal still refreshed 158 offers
+and held 61 under the installed policy. Production has 167 current proven
+Fit House anchors across 167 eligible in-stock exact variants. This count
+measures available history and is independent of the number of current
+seasonal changes.
+
+The SQL stays in proposals. The exact SHA-256 is `fdab8e1fc10cbdeb5a7e587526c6160aeb59add9157a038e9ae0642db7828b69`
+and the rollback SHA-256 is `a6e714966db570bd3f81946f0a427545222896793eaf904eb5b2c439972d74fd`.
+Version `20261214023000_validate_mixed_seasonal_price_evidence` must be approved and recorded separately before
+the profile can execute a seasonal change. Apply pending price proposals in
+their existing ledger order. The production migration inventory remains at
+the currently released baseline.
+
 ## 13–14 December autonomous operations checkpoint
 
 1. **Commercial safeguards — release candidate.** Combine the qualified GYM HIGH

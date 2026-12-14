@@ -197,7 +197,8 @@ function projectShopifyVariants(snapshot, { shippingCost = null, requireExplicit
 async function readShopifySeasonalQuotes(snapshot, targets, {
   fetchImpl = globalThis.fetch, userAgent = "SupplementScout-Retailer-Refresh/1.0",
 } = {}) {
-  if (!targets.length || snapshot.market_country !== "GB" || snapshot.source_diagnostic?.pagination_completed !== true) return [];
+  if (!targets.length || snapshot.market_country !== "GB" || snapshot.source_diagnostic?.pagination_completed !== true
+    || !Number.isFinite(Date.parse(snapshot.captured_at))) return [];
   const origin = assertHttpsStoreUrl(snapshot.store_origin);
   const products = new Map(snapshot.products.map(product => [String(product.id), product]));
   const candidates = targets.filter(({ target, source }) =>
@@ -209,6 +210,7 @@ async function readShopifySeasonalQuotes(snapshot, targets, {
   async function get(path, maximumBytes) {
     const url = new URL(path, origin);
     url.searchParams.set("country", "GB");
+    url.searchParams.set("_ss_no_cache", snapshot.captured_at);
     const response = await fetchImpl(url, {
       redirect: "error", headers: { accept: "application/json", "cache-control": "no-cache", "user-agent": userAgent },
       signal: AbortSignal.timeout(8_000),
