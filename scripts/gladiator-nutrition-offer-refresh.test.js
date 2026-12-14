@@ -516,7 +516,9 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // The opted-in stock profile preserves explicit availability across both captures.
   // Seasonal-only evidence reuses the mapped-source comparison and retains the existing review boundary.
   // Fit House reconciles consecutive verified stock decisions using the existing approval evidence.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "7331fca500ce070badb6acdd30983ad0ec8800959b95003d6cf47f9fde0438c7");
+  // Emit availability calibration alongside the existing classifier diagnostics.
+  // Keep confirmed price child approvals within the original capture window.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "a6513afb45ec73669af25a691624ee43893eb36697c9b8582b3c142d4954216d");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);

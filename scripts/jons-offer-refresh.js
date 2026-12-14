@@ -15,7 +15,8 @@ const {bindReviewedMixedChangeContract,buildMappedScopeEvidence,buildReviewedMix
 const {migrationBinding}=require("./lib/environment-migrations");
 const {canonicalJson}=require("./lib/canonical-json");
 const {canonicalTimestamp}=require("./lib/canonical-timestamp");
-const {createSequentialExecutionProgress,applyRefreshChild,summariseCommittedRefresh}=require("./lib/retailer-offer-sync/sequential-execution-progress");
+const {createSequentialExecutionProgress,applyRefreshChild,summariseCommittedRefresh,
+  confirmedPriceApprovalExpiry,assertConfirmedPriceRegistrationWindow}=require("./lib/retailer-offer-sync/sequential-execution-progress");
 const config=require("../config/retailers/jons-supplements-offer-sync.json");
 
 const ROOT=path.resolve(__dirname,"..");
@@ -373,7 +374,10 @@ async function approveAndExecute(run,registration,validations,diagnostic=null){
     const approvalRequest={schema_version:1,child_plan_id:child.child_plan_id,parent_plan_fingerprint:registration.parent_plan_fingerprint,child_plan_fingerprint:artifact.artifact_fingerprint,artifact,execution_fingerprint:executionFingerprint,expected_migration_versions:run.binding.versions,expected_migration_fingerprint:run.binding.fingerprint,migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",approved_by:`github-jons-sync:${registration.workflow.run_id}`,expires_at:expiresAt,[`${run.target}_project_ref`]:run.spec.ref,[`${run.target}_database_identity`]:run.spec.identity};
     if(run.reviewed)approvalRequest.reviewed_mixed_change_contract=run.reviewedContract;
     let approved;
-    try{approved=await roleCall(run.target,"approver",false,client=>client.query("select public.approve_retailer_offer_sync_batch($1::jsonb) result",[approvalRequest]))}
+    try{
+      approvalRequest.expires_at=confirmedPriceApprovalExpiry(run,artifact,validations[index],expiresAt);
+      approved=await roleCall(run.target,"approver",false,client=>client.query("select public.approve_retailer_offer_sync_batch($1::jsonb) result",[approvalRequest]))
+    }
     catch(error){throw progress?progress.failed(error):error}
     let approval;
     try{
@@ -420,8 +424,10 @@ async function executeRefresh(args,diagnostic){
   const approvedMappingCount=reviewed?executablePlanCount+reviewRows.length:506;
   const base={result:quarantined.length?"PASS_WITH_REVIEW":"PASS",mode:args.mode,target:args.target,project_ref:spec.ref,approved_mapping_count:approvedMappingCount,executable_plan_count:executablePlanCount,executed_plan_count:0,review_row_count:reviewRows.length,blocked_row_count:0,source:{country:"GB",products:run.snapshot.products.length,variants:run.sourceVariants.length,available:run.sourceVariants.filter(row=>row.in_stock).length,fingerprint:run.snapshot.semantic_source_fingerprint,diagnostic:run.snapshot.source_diagnostic},scope:{mappings:506,offers:506,children:run.artifacts.length,rows:executablePlanCount},classification:counts,review:{required:reviewRows.length,rows:reviewRows},review_rows:reviewRows,isolation:{enabled:Boolean(args.isolateUnsafe),aggregate_confirmation:diagnostic.aggregate_confirmation||null},expected_deltas:appliedExpected,reviewed_mixed_change:reviewed?{manifest_sha256:reviewed.sha256,scope_hash:reviewed.reviewed_scope_hash,authorization_id:run.reviewedContract.authorization_id,contract_kind:run.reviewedContract.kind,full_source_fingerprint:run.reviewedContract.full_source_fingerprint||run.reviewedContract.reviewed_source_fingerprint,mapped_scope_fingerprint:run.reviewedContract.mapped_scope_fingerprint||null,reviewed_change_scope_hash:run.reviewedContract.reviewed_change_scope_hash||run.reviewedContract.reviewed_scope_hash,unmapped_source_delta_hash:run.reviewedContract.unmapped_source_delta_hash||null}:null,discovery:{new_variants:run.discovery.new_variants.length,missing_variants:run.discovery.missing_variants.length},validator_batches:validations.length,safe_update:"unset"};
   if(args.mode==="dry-run"){write(`${args.target}-dry-run.json`,base);return base}
+  const registration=registrationRequest(run);
+  assertConfirmedPriceRegistrationWindow(run,registration,validations);
   diagnostic.database_writes_attempted=1;
-  const registration=registrationRequest(run),registered=await register(run,registration);
+  const registered=await register(run,registration);
   diagnostic.control_writes_completed=1;
   const executions=await approveAndExecute(run,registration,validations,diagnostic);
   diagnostic.approver_result="PASS";

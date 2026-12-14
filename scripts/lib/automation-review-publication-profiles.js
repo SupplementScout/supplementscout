@@ -784,7 +784,7 @@ const PROFILES = Object.freeze({
     retailer: Object.freeze({ id: String(pplabsProfile.retailer_id), name: pplabsProfile.retailer_name, slug: pplabsProfile.retailer_slug }),
     approvedMappingCount: pplabsProfile.approved_mapping_count,
     sourceDirectory: pplabsProfile.output_directory,
-    artifactPrefix: pplabsProfile.output_directory,
+    artifactPrefix: `${pplabsProfile.retailer_slug}-offer-refresh`,
     reconciliationFile: "pplabs-reconciliation-dry-run.json",
     contractName: "pplabs-automation-review-source-v1",
     workflow: ".github/workflows/fit-house-offer-refresh.yml",
