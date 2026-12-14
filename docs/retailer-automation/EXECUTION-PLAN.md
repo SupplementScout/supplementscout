@@ -25,18 +25,29 @@ The owner approved PR #661 at exact GitHub HEAD
 `531d658b0d1257f06e3eb0ff224274b7b8638557` with the identical reviewed tree
 `4f8af558b63db28cf41ef215b3cfacc41d003c1d`. The automatic
 [Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/FnedtMmFFtfgVsPt5qWvxyJUvRDG)
-is READY. The [main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49254191420)
-passed, and the [main Full gate](https://github.com/SupplementScout/supplementscout/actions/runs/49254191693)
-is bound to that same commit. A natural run is required to verify the new
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49254191420)
+and [main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49254191693)
+passed at the released commit. A natural run is required to verify the new
 PPLabs Review Queue artifact binding.
 
-The 09:28 UTC production read found no active migration blockers or newer
-Fit House offer or mapping checks. The Fit House request and its review stay
-FAILED after the original 20 committed offer updates. The next code approvals
-are #666 for the migration reader and #660 before #655 for Fit House. After
-the Fit House stock correction is released, require fresh postflight and
-idempotency and separate exact owner approval before the existing protected
-control-only recovery dispatch.
+The owner separately approved only the reader code in PR #666 at exact HEAD
+`dbe8ccc4a1709ed8afd055ce608d668ee6fd9e30`. It squash merged at
+`670d50b4fb57c02f80e713abfff0aa7b7c14528b` with the identical tree
+`1d732507d825fd1adadf48d1c2c512121a19cc24`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/5Ei8ofJXxHcwLDQ2S2WgchM4K7Ds)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49256924190)
+passed. [Main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49256923970)
+passed at that exact released commit. The pending SQL retains its separate
+owner approval boundary.
+
+The 09:39 UTC production read confirmed all 20 committed Fit House offer
+states, no newer offer or mapping checks and no active Fit House request.
+The exact request and its review stay FAILED. The composed #655 candidate
+preserves the verified stock correction. Shopify returned HTTP 429 on the
+subsequent fresh read-only qualification. #660 is the next code approval
+before #655. After the stock correction is released, require a new successful
+native capture, independent postflight and idempotency and separate exact
+owner approval before the existing control-only recovery dispatch.
 
 ### Code release sequence
 
@@ -50,9 +61,9 @@ the next dependent release.
 | --- | --- | --- | --- |
 | Released | [#665](https://github.com/SupplementScout/supplementscout/pull/665) | `bf0a6075c47598cc56f6db1e1d3024376ffaf580` | Committed worker receipts and existing control-only recovery. |
 | Released | [#661](https://github.com/SupplementScout/supplementscout/pull/661) | `8705d98b17e53f69f9239c0ac5fbffbd6e95f3a2` | PPLabs publication binding. Verify scheduled publication on a natural run. |
-| 1 | [#666](https://github.com/SupplementScout/supplementscout/pull/666) | `fcaa991de8d1ba65c1c4b8e53cb2d7d6e354fed8` | Previous qualified HEAD. Bind exact approval to the new head and passing checks after this synchronisation with #661. |
-| 2 | [#660](https://github.com/SupplementScout/supplementscout/pull/660) | `d88e5e401a5ffb68c70d58269ae7bee7685ab13e` | Capture-bound approval expiry before #655, #662 and #663. |
-| 3 | [#655](https://github.com/SupplementScout/supplementscout/pull/655) | `5fe185ffd3cce6804edfdc12e0cc7100e47d7d35` | Proportional stock protection, GYM HIGH seasonal evidence and Fit House idempotency correction. Reconcile the shared proof with #660 and carry forward the released PPLabs binding and worker checks. |
+| Released | [#666](https://github.com/SupplementScout/supplementscout/pull/666) | `dbe8ccc4a1709ed8afd055ce608d668ee6fd9e30` | Selected migration preflight reader. SQL approval remains separate. |
+| 1 | [#660](https://github.com/SupplementScout/supplementscout/pull/660) | `34ba2ccccf11c48bc61d4148cf51709ef75abedd` | Last qualified head before this sync to #666. Capture-bound approval expiry before #655, #662 and #663. |
+| 2 | [#655](https://github.com/SupplementScout/supplementscout/pull/655) | `74bfbe5b71c8be3ad815a617a8ad9ad8925e4b5e` | Proportional stock protection, GYM HIGH seasonal evidence and Fit House idempotency correction. Keep the draft stacked on #660 until the parent is released. |
 | 4 | [#659](https://github.com/SupplementScout/supplementscout/pull/659) | `eecf5dc54abffd3243fee409f7a91136d0ad10dc` | Refresh unchanged pending review evidence. Qualify the shared publisher with #656. SQL remains a separate proposal. |
 | 5 | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `88b91932f10fd1e239c0da378e536c7edb859bf9` | Bounded eBay refresh and the 96-row offline onboarding rehearsal. Preserve #659 publisher coverage. |
 | 6 | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `0080c4b2ad91307bef595b27df5542ed1ec5340b` | eBay restocks after #656. Require a genuine natural restock and independent readback. |
@@ -69,9 +80,9 @@ resulting workflow bytes.
 
 ### Database decisions and completion criteria
 
-The 09:28:46 UTC production read used the exact sealed predicate from the #666
-candidate. It returned zero blockers, zero other active client sessions and
-zero client I/O waits. The installed validator body SHA-256 was
+The 09:42:43 UTC production read used the exact sealed predicate from the
+released #666 tree. It returned zero blockers, zero other active client
+sessions and zero client I/O waits. The installed validator body SHA-256 was
 `74e5aa0789b75d48923d4548d034c81d922b4d7cd8e5fbc1c6efa215ddba9af3`
 with owner `postgres` and its original ACL. The only selected pending
 migration is `20261213150000_enable_pplabs_confirmed_price_policy.sql`.
@@ -85,8 +96,8 @@ migration is `20261213150000_enable_pplabs_confirmed_price_policy.sql`.
 | Current ledger, 279 entries | `5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149` |
 | Expected ledger, 280 entries | `994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2` |
 
-Apply requires released #666 code, separate exact migration approval, verified
-capacity and a fresh sealed preflight with no conflicts. Use the existing
+Apply requires separate exact migration approval, verified capacity and a
+fresh sealed preflight with no conflicts. Use the existing
 applicator with its locks and receipt-bound repository closeout. Other SQL
 files in #657, #659, #662 and #663 remain proposals. The selected PPLabs
 allowlist must precede #663 seasonal SQL. H&B registration accepts the current
@@ -154,6 +165,18 @@ The released GYM HIGH baseline ran naturally in
 Postflight recorded 65 freshness confirmations, 49 daily price observations,
 and zero price or stock changes. A separate database read matched all 65.
 Fresh source idempotency kept offer 541 in identity review.
+
+**14 December 2026 confirmed mixed-price approval expiry — local candidate.**
+The shared mixed refresh, Jon's and Whey Okay validate ordinary prices against
+the first capture's 15-minute window. The existing batch approvers now use the
+earliest deadline from the source, sealed validation and requested approval.
+Expired or mismatched evidence blocks registration before plan creation and is
+checked again immediately before approving each confirmed-price child.
+The existing SQL executor enforces the shorter approval. Freshness-only
+children and separately approved contracts retain their current deadlines.
+This Draft is synchronised with released #666 at
+`670d50b4fb57c02f80e713abfff0aa7b7c14528b`. Release #660 before the dependent
+Fit House stock correction in #655 and the shared proofs in #662 and #663.
 
 **13 December 2026 6 Pack natural execution — independently reconciled.**
 Scheduled run [49142014134](https://github.com/SupplementScout/supplementscout/actions/runs/49142014134)

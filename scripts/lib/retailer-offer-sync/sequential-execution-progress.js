@@ -1,7 +1,39 @@
 const { isDeepStrictEqual } = require("node:util");
 
+const ORDINARY_PRICE_CONFIRMATION = "retailer-two-capture-price-confirmation-v3";
+const PRICE_CONFIRMATION_WINDOW_MS = 15 * 60_000;
+
 function invariant(value, message) {
   if (!value) throw new Error(message);
+}
+
+function confirmedPriceApprovalExpiry(run, artifact, validation, requestedExpiry, now = Date.now()) {
+  const proof = run.automaticPriceConfirmation;
+  if (proof?.kind !== ORDINARY_PRICE_CONFIRMATION) return requestedExpiry;
+  const offerIds = artifact.rows.map(row => String(row.offer_id)).filter(id => proof.confirmed_offer_ids.includes(id));
+  if (!offerIds.length) return requestedExpiry;
+
+  const request = validation?.request;
+  const validatedProof = request?.retailer_price_confirmation;
+  invariant(validatedProof?.kind === proof.kind && request.artifact_fingerprint === artifact.artifact_fingerprint &&
+    validatedProof.first_source_fingerprint === artifact.source_snapshot_fingerprint &&
+    validatedProof.policy_fingerprint === proof.policy_fingerprint &&
+    validatedProof.second_source_fingerprint === proof.second_source_fingerprint &&
+    validatedProof.second_captured_at === proof.second_captured_at &&
+    isDeepStrictEqual(validatedProof.confirmed_offer_ids, offerIds),
+  "Confirmed price approval lost its sealed validation");
+
+  const sourceExpiry = Date.parse(artifact.source_captured_at) + PRICE_CONFIRMATION_WINDOW_MS;
+  const expiry = Math.min(Date.parse(requestedExpiry), Date.parse(request.validation_expires_at), sourceExpiry);
+  invariant(now < expiry, "Confirmed price evidence expired before approval");
+  return new Date(expiry).toISOString();
+}
+
+function assertConfirmedPriceRegistrationWindow(run, registration, validations) {
+  if (run.automaticPriceConfirmation?.kind !== ORDINARY_PRICE_CONFIRMATION) return;
+  for (const [index, child] of registration.children.entries()) {
+    confirmedPriceApprovalExpiry(run, child.artifact, validations[index], registration.expires_at);
+  }
 }
 
 function childIdentity(child, index) {
@@ -159,4 +191,5 @@ function summariseCommittedRefresh(children, executions, expected) {
   return { kind: "mixed-refresh-transaction-receipts-v1", retailer_id: retailerId, price_history_delta: history, offers: [...byOffer.values()] };
 }
 
-module.exports = { createSequentialExecutionProgress, applyRefreshChild, summariseCommittedRefresh };
+module.exports = { createSequentialExecutionProgress, applyRefreshChild, summariseCommittedRefresh,
+  confirmedPriceApprovalExpiry, assertConfirmedPriceRegistrationWindow };

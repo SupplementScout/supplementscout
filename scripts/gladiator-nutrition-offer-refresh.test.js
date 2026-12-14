@@ -511,7 +511,8 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Exact manual confirmations share the sequential capacity and executor.
   // Include source catalogue decisions in the independent mapped capture comparison.
   // Emit availability calibration alongside the existing classifier diagnostics.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "1e69450131459fce7b02707e4de087b5afb920ebca85d50cc0959bdb3c20299d");
+  // Keep confirmed price child approvals within the original capture window.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "dcdaad43c9398a2ab9baec8af58a18aed9a46558a163faef763716535e4281e7");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
