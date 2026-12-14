@@ -238,7 +238,7 @@ function mappedOfferSourceFingerprint(records,sourceVariants,isolatedMissingVari
   return canonicalHash(records.map(record=>{
     const source=byVariant.get(String(record.mapping.external_variant_id));
     if(!source){invariant(isolatedMissingVariantIds.has(String(record.mapping.external_variant_id)),"mapped source fingerprint is missing a variant");return{offer_id:String(record.offer.id),external_product_id:String(record.mapping.external_product_id),external_variant_id:String(record.mapping.external_variant_id),source_absent:true}}
-    return{offer_id:String(record.offer.id),external_product_id:String(source.external_product_id),external_variant_id:String(source.external_variant_id),product_handle:source.product_handle,price:money(source.price),in_stock:Boolean(source.in_stock),...(confirmedPricePolicyFor({id:10,slug:config.retailer_slug})?{shipping_cost:money(source.shipping_cost)}:{})};
+    return{offer_id:String(record.offer.id),external_product_id:String(source.external_product_id),external_variant_id:String(source.external_variant_id),product_handle:source.product_handle,price:money(source.price),in_stock:source.in_stock??null,...(confirmedPricePolicyFor({id:10,slug:config.retailer_slug})?{shipping_cost:money(source.shipping_cost)}:{})};
   }).sort((left,right)=>Number(left.offer_id)-Number(right.offer_id)));
 }
 

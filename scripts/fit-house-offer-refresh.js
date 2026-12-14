@@ -35,7 +35,7 @@ const validatedManualRuns = new WeakSet();
 const validatedScheduledRuns = new WeakSet();
 const config = sharedRunnerProfile(PROFILE);
 invariantProfile(config,`unsupported retailer refresh profile ${PROFILE}`);
-const requireExplicitStock=config.guardrails.proportional_stock_availability==="confirmed-catalogue-stock-v1";
+const proportionalStockConfigured=config.guardrails.proportional_stock_availability==="confirmed-catalogue-stock-v1";
 
 config.output_directory||="fit-house-offer-refresh";
 config.environment_prefix||="FIT_HOUSE_SYNC";
@@ -348,7 +348,7 @@ function projectSourceVariants(snapshot){
     return snapshot.source_variants;
   }
   if(["WOOCOMMERCE_PRODUCT_PAGES","CSV_PRODUCT_FEED"].includes(config.source_platform)){const rows=snapshot.source_variants;if(config.shipping_policy.mode==="fixed")for(const row of rows)row.shipping_cost=Number(config.shipping_policy.cost_gbp).toFixed(2);return rows}
-  const rows=projectShopifyVariants(snapshot,{shippingCost:config.shipping_policy.mode==="fixed"?config.shipping_policy.cost_gbp:null,requireExplicitStock});
+  const rows=projectShopifyVariants(snapshot,{shippingCost:config.shipping_policy.mode==="fixed"?config.shipping_policy.cost_gbp:null});
   if(config.shipping_policy.mode==="threshold")for(const row of rows){const price=Number(row.price);row.shipping_cost=(price>=Number(config.shipping_policy.free_from_gbp)?0:Number(config.shipping_policy.standard_gbp)).toFixed(2)}
   return rows;
 }
@@ -378,7 +378,7 @@ function mappedOfferSourceFingerprint(records,sourceVariants){
   return canonicalHash(records.map(record=>{
     const source=byVariant.get(String(record.mapping.external_variant_id));
     if(!source)return{offer_id:String(record.offer.id),external_product_id:String(record.mapping.external_product_id),external_variant_id:String(record.mapping.external_variant_id),source_absent:true};
-    return{offer_id:String(record.offer.id),external_product_id:String(source.external_product_id),external_variant_id:String(source.external_variant_id),product_handle:source.product_handle||null,price:money(source.price),in_stock:requireExplicitStock?source.in_stock??null:Boolean(source.in_stock),...(source.catalogue_policy_code?{catalogue_policy_code:source.catalogue_policy_code}:{}),...((config.guardrails.require_source_identity||includeDelivery)?{external_gtin:source.external_gtin??null,shipping_cost:source.shipping_cost??null,total_price:source.total_price??null,validated_in_stock:source.in_stock??null,source_validation:source.source_validation??null}:{})};
+    return{offer_id:String(record.offer.id),external_product_id:String(source.external_product_id),external_variant_id:String(source.external_variant_id),product_handle:source.product_handle||null,price:money(source.price),in_stock:source.in_stock??null,...(source.catalogue_policy_code?{catalogue_policy_code:source.catalogue_policy_code}:{}),...((config.guardrails.require_source_identity||includeDelivery)?{external_gtin:source.external_gtin??null,shipping_cost:source.shipping_cost??null,total_price:source.total_price??null,validated_in_stock:source.in_stock??null,source_validation:source.source_validation??null}:{})};
   }).sort((left,right)=>Number(left.offer_id)-Number(right.offer_id)));
 }
 function diagnosticName(argv,env=process.env){
@@ -1071,7 +1071,7 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
   const ordinaryPricePolicy=!reviewed&&!reviewQueueSelection&&isolateUnsafe?confirmedPricePolicyFor(config,target):null;
   if(diagnostic&&ordinaryPricePolicy)diagnostic.confirmed_price_policy=ordinaryPricePolicy;
   const policy=effectiveOfferPolicy(ordinaryPricePolicy);
-  const enforceProportionalStock=!reviewed&&!reviewQueueSelection&&isolateUnsafe&&requireExplicitStock;
+  const enforceProportionalStock=!reviewed&&!reviewQueueSelection&&isolateUnsafe&&proportionalStockConfigured;
   const classifiedRaw=reviewed?.classify
     ? reviewed.classify({targets,sourceVariants:reconciled.sourceVariants,sourceCapturedAt:capturedAt,sourceFingerprint:snapshot.semantic_source_fingerprint})
     : classifyExistingOffers({targets,sourceVariants:reconciled.sourceVariants,policy,guardScope:{name:config.guard_scope_name,retailer:config.retailer_name},sourceCapturedAt:capturedAt,now:new Date(capturedAt),sourceProductCount:snapshot.products.length,previousSourceProductCount:config.source_baseline.product_count,quarantineUnsafeRows:isolateUnsafe,enforceProportionalStock});

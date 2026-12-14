@@ -7,8 +7,9 @@ integrations and repeatable onboarding through the shared catalogue contracts.
 It includes commercial prices, promotions and reversals, stock, publication,
 resource checks and recovery. Preserve the current schedule, catalogue policy,
 owner approval boundaries and the existing exclusions. PR #615 stays Draft.
-The overnight package is closed. The Goal remains paused until the owner
-authorizes the next implementation task.
+The overnight package is closed. The owner resumed the same Goal with
+read-only production verification, isolated engineering and standard Draft CI.
+Release and migration approvals remain separate.
 
 ### Verified production and next action
 
@@ -556,6 +557,16 @@ confirmed-price regressions also passed. Protected historical replay inputs
 were excluded from this qualification.
 
 ### Remaining implementation and verification priorities
+
+**Shared Shopify availability.** A negative control on released main showed
+that a textual `false` could become a restock and an absent `available`
+field could become a stock loss. The existing Shopify reader now preserves
+unknown availability, and the shared classifier excludes those rows from
+execution. The publisher keeps the exact mapping and before-state in a
+non-executable source-failure card. The regression verifies that unaffected
+offers remain eligible and that a real restock in the same catalogue can
+still qualify. The existing proportional stock policy remains opt-in.
+A separately approved release and natural verification are required.
 
 The released ledger enables the common bounded ordinary-price policy for
 all 14 eligible profiles. PPLabs retains its stricter registrar ceiling.

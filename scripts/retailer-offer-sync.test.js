@@ -11,6 +11,7 @@ const { classifyExistingOffers, confirmedPricePolicyFor, isolateAggregateRiskRow
 const { canTransition, transition } = require("./lib/retailer-offer-sync/state-machine");
 const { buildDryRun, buildExecutionArtifact, executeApprovedBatch, parseArgs } = require("./retailer-offer-sync");
 const { REQUIRED_COLUMNS, projectCsvRows, readCsvProductFeed, safeFeedUrl } = require("./lib/csv-product-feed-reader");
+const { projectShopifyVariants } = require("./lib/shopify-snapshot-reader");
 
 function inventory() {
   const targets = [];
@@ -321,6 +322,30 @@ test("identity, coverage, freshness and source-collapse anomalies block the whol
   assert.equal(classifyExistingOffers({ ...input(), sourceCapturedAt: "2026-07-16T00:00:00.000Z" }).state, "BLOCKED");
   assert.equal(classifyExistingOffers({ ...input(), sourceProductCount: 4, previousSourceProductCount: 5 }).reason, "SOURCE_COLLAPSE");
   assert.equal(classifyExistingOffers(input((d) => { d.sourceVariants[0].shipping_cost = "0.00"; })).reason, "SHIPPING_POLICY_DRIFT");
+});
+test("unknown Shopify availability is held without inferring stock or hiding a proven sibling", () => {
+  const scenario = input((data) => {
+    const [wasUnavailable, wasAvailable, confirmedRestock] = data.targets;
+    wasUnavailable.in_stock = false;
+    confirmedRestock.in_stock = false;
+    const product = {
+      id: wasUnavailable.external_product_id,
+      handle: data.sourceVariants[0].product_handle,
+      variants: [
+        { id: wasUnavailable.external_variant_id, price: wasUnavailable.price, available: "false" },
+        { id: wasAvailable.external_variant_id, price: wasAvailable.price },
+        { id: confirmedRestock.external_variant_id, price: confirmedRestock.price, available: true },
+      ],
+    };
+    data.sourceVariants.splice(0, 3, ...projectShopifyVariants({ products: [product] }, { shippingCost: wasAvailable.shipping_cost }));
+  });
+  const result = classifyExistingOffers({ ...scenario, quarantineUnsafeRows: true });
+  assert.equal(result.state, "DRY_RUN_READY_WITH_REVIEW");
+  assert.deepEqual(result.quarantined_rows.map(row => [row.offer_id, row.reason, row.source_record_evidence.observed_offer.in_stock]),
+    scenario.targets.slice(0, 2).map(row => [row.offer_id, "SOURCE_RECORD_INVALID", null]));
+  assert.deepEqual(result.rows.filter(row => row.action !== "VERIFY_NO_CHANGE").map(row => [row.offer_id, row.action]),
+    [[scenario.targets[2].offer_id, "UPDATE_STOCK"]]);
+  assert.equal(classifyExistingOffers(scenario).reason, "SOURCE_RECORD_INVALID");
 });
 test("execution artifacts bind semantic source fingerprints and reject semantic package reuse", () => {
   const first = buildDryRun(input());

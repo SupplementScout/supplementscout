@@ -174,12 +174,9 @@ function canonicalVariantUrl(baseUrl, productHandle, variantId) { const url = ne
 function block(reason, detail = {}) { return { state: "BLOCKED", action: reason === "IDENTITY_DRIFT" ? "BLOCK_IDENTITY_DRIFT" : "BLOCK_SOURCE_ANOMALY", reason, detail }; }
 
 function sourceRecordFailure(source, target, policy) {
-  if (policy.proportional_stock_availability === "confirmed-catalogue-stock-v1"
-    && typeof source.in_stock !== "boolean") return "SOURCE_RECORD_INVALID";
   const validation = source.source_validation;
   if (!policy.require_source_identity && validation === undefined) return null;
   if (!validation || validation.status !== "VALID" || !Array.isArray(validation.errors) || validation.errors.length
-    || typeof source.in_stock !== "boolean"
     || !/^\d+\.\d{2}$/.test(source.price || "") || Number(source.price) <= 0
     || !/^\d+\.\d{2}$/.test(source.shipping_cost || "")
     || !/^\d+\.\d{2}$/.test(source.total_price || "")
@@ -465,9 +462,14 @@ function classifyExistingOffers({ targets, sourceVariants, policy, sourceCapture
       }
       return block("CATALOGUE_POLICY_SCOPE_BLOCKED", { offer_id: target.offer_id, policy_code: policyCode });
     }
-    const invalidSource = sourceRecordFailure(source, target, policy);
+    const unknownStock = typeof source.in_stock !== "boolean";
+    const invalidSource = unknownStock ? "SOURCE_RECORD_INVALID" : sourceRecordFailure(source, target, policy);
     if (invalidSource) {
-      if (!quarantineUnsafeRows) return block(invalidSource, { offer_id: target.offer_id });
+      if (!quarantineUnsafeRows) {
+        const failure = block(invalidSource, { offer_id: target.offer_id });
+        if (unknownStock) failure.availability_calibration = { result: "INCOMPLETE_SCOPE" };
+        return failure;
+      }
       quarantinedRows.push(sourceReviewRow(target, source, invalidSource, sourceCapturedAt));
       continue;
     }
