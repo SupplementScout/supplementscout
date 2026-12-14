@@ -446,6 +446,53 @@ test("PENDING refresh fails closed on canonical identity drift while APPROVED ev
   assert.equal(plan.counts.refreshed, 0);
 });
 
+test("a new catalogue capture refreshes an identical pending case and replaces its exact evidence binding", () => {
+  const existing = active({
+    ...row(),
+    review_kind: "COMMERCIAL_CHANGE",
+    operation_type: "UPDATE_STOCK",
+    reason_codes: "STOCK_CHANGE",
+    source_row_fingerprint: "a".repeat(64),
+    source_price: "24.99",
+    source_url: "https://example.test/offer",
+    before_state: { price: "24.99", in_stock: true },
+    proposed_state: { price: "24.99", in_stock: false },
+    source_evidence: { workflow_run_id: "10", source_fingerprint: "b".repeat(64), reason: "MASS_OOS" },
+    plan_fingerprint: "c".repeat(64),
+    plan_artifact_sha256: "d".repeat(64),
+  });
+  const incoming = {
+    ...existing,
+    source_row_fingerprint: "e".repeat(64),
+    source_evidence: { workflow_run_id: "11", source_fingerprint: "f".repeat(64), reason: "MASS_OOS" },
+    source_captured_at: "2026-08-31T11:30:00.000Z",
+    plan_fingerprint: "1".repeat(64),
+    plan_artifact_sha256: "2".repeat(64),
+  };
+  const options = { catalogueCounts: catalogueCounts(), allowPendingEvidenceRefresh: true };
+  const build = (next, old = [existing], override = {}) => buildPublicationRpcRequest(
+    manifest({ rows: [next] }), old, { ...options, ...override }
+  );
+  const request = build(incoming);
+  assert.equal(request.schema_version, 3);
+  assert.deepEqual(request.operations.map(item => item.op), ["REFRESH"]);
+  assert.equal(request.operations[0].expected.source_row_fingerprint, existing.source_row_fingerprint);
+  assert.equal(request.operations[0].row.identity.source_row_fingerprint, incoming.source_row_fingerprint);
+  assert.equal(request.operations[0].row.execution_binding.plan_fingerprint, incoming.plan_fingerprint);
+  assert.deepEqual(request.operations[0].row.unchanged_problem.proposed_state, existing.proposed_state);
+
+  for (const drift of [
+    { proposed_state: { ...incoming.proposed_state, price: "20.00" } },
+    { source_evidence: { ...incoming.source_evidence, reason: "SOURCE_MISSING" } },
+    { current_variant_id: "201" },
+  ]) assert.deepEqual(build({ ...incoming, ...drift }).operations.map(item => item.op), ["CREATE", "SUPERSEDE"]);
+  const legacy = build(incoming, [existing], { allowPendingEvidenceRefresh: false });
+  assert.equal(legacy.schema_version, 1);
+  assert.deepEqual(legacy.operations.map(item => item.op), ["CREATE", "SUPERSEDE"]);
+  assert.throws(() => build(incoming, [{ ...existing, review_status: "APPROVED" }]),
+    /Approved decision requires controlled reconciliation/);
+});
+
 test("matching approved evidence is frozen and never refreshed by the publisher", () => {
   const approved = active({ review_status: "APPROVED", decision_actor: "authenticated-admin", decision_at: "2026-10-05T16:30:26.280178Z" });
   const request = buildPublicationRpcRequest(manifest(), [approved], { catalogueCounts: catalogueCounts() });

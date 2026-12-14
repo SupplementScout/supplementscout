@@ -1,6 +1,395 @@
 # Retailer Automation Consolidation Execution Plan
 
-**13 December 2026 eBay and GYM HIGH ordinary prices — review candidate.**
+## 14 December 2026 autonomous retailer stabilisation checkpoint
+
+The permanent objective is reliable autonomous refresh of all 14 eligible
+integrations and repeatable onboarding through the shared catalogue contracts.
+It includes commercial prices, promotions and reversals, stock, publication,
+resource checks and recovery. Preserve the current schedule, catalogue policy,
+owner approval boundaries and the existing exclusions. PR #615 stays Draft.
+
+### Verified production and next action
+
+The owner renewed exact release approval for final PR #665 HEAD
+`bf0a6075c47598cc56f6db1e1d3024376ffaf580` after the live HEAD was verified.
+PR #665 was squash merged at `f277923f245294fe23cad6dcd1474fb1c072cf6b`.
+The released tree `d05cdbcf152633758da8d413d840dcc7aea1da7a` equals reviewed
+HEAD `bf0a6075c47598cc56f6db1e1d3024376ffaf580`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/9zNErmxpW7S85emp8b7KwuUfm5rm)
+is READY. The [main Guardian check](https://github.com/SupplementScout/supplementscout/actions/runs/49246902888)
+and [main Quality Gate](https://github.com/SupplementScout/supplementscout/actions/runs/49246903135)
+passed at the exact released commit.
+
+The owner approved PR #661 at exact GitHub HEAD
+`8705d98b17e53f69f9239c0ac5fbffbd6e95f3a2`. It squash merged at
+`531d658b0d1257f06e3eb0ff224274b7b8638557` with the identical reviewed tree
+`4f8af558b63db28cf41ef215b3cfacc41d003c1d`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/FnedtMmFFtfgVsPt5qWvxyJUvRDG)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49254191420)
+and [main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49254191693)
+passed at the released commit. A natural run is required to verify the new
+PPLabs Review Queue artifact binding.
+
+The owner separately approved only the reader code in PR #666 at exact HEAD
+`dbe8ccc4a1709ed8afd055ce608d668ee6fd9e30`. It squash merged at
+`670d50b4fb57c02f80e713abfff0aa7b7c14528b` with the identical tree
+`1d732507d825fd1adadf48d1c2c512121a19cc24`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/5Ei8ofJXxHcwLDQ2S2WgchM4K7Ds)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49256924190)
+passed. [Main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49256923970)
+passed at that exact released commit. The pending SQL retains its separate
+owner approval boundary.
+
+The owner approved PR #660 at exact HEAD `d53c47256dd65b77bd0e78d17eec95715dd0b31d`.
+It squash merged at `7bced7322c5f2e37df714eef79dbe992cc44a9a9` with reviewed tree
+`e0b4f410d8632772a01002bdc9988e2f18abcc86`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/9iEeiqzuaCXZepim4LQQxaCrPMuM)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49260118800)
+and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49260118734)
+passed at the exact released commit.
+
+The owner approved [PR #667](https://github.com/SupplementScout/supplementscout/pull/667)
+at exact HEAD `47562ee0d625c7be328098e7dd43079a2a225911`.
+It squash merged at `b0cf8855c6544e9673c1055013eec18134fb2e1f` with the exact
+reviewed tree `c4f5960004769f7c677069a40d07771616bfac6f`.
+The automatic [Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/8PXDBiWSoC7o22gAyuEXyKakNcUu)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49265390351)
+and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49265390247)
+passed at that exact released commit. The public site returned HTTP 200.
+The released selector agrees with production at 280 entries and zero
+pending migrations. The first natural PPLabs run on the closeout release is
+the next production check for confirmed prices and Review Queue publication.
+On the last [natural run](https://github.com/SupplementScout/supplementscout/actions/runs/49188002494),
+refresh succeeded and publication failed at source artifact binding. That run
+predates the released correction.
+
+The owner approved [PR #655](https://github.com/SupplementScout/supplementscout/pull/655)
+at exact HEAD `971b9cb9fe6a278a0fc3941346faa72f11c67340`. It squash merged at
+`83a93177767d8f3361f47712641fa8ac317e20e7` with the identical reviewed tree
+`a1863e7bcea8dbfdbbc2ab60797bdddf08b32330`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/CfpfNU81GcFZdXG4wDMeHoyJqAwy)
+is READY. [Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49270556047)
+and [main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49270556006)
+passed at the exact released commit.
+
+The owner approved [PR #659](https://github.com/SupplementScout/supplementscout/pull/659)
+at exact HEAD `f27a1323ee7129e8d963e37f7bf75adb86c51c26`. It squash merged at
+`8fda0f5298e0d6492a37794f88ddd9884146a005` with the identical reviewed tree
+`dfacc3cd0699ad645e0fec04adfd34a4a28bc20f`. The automatic
+[Vercel Production deployment](https://vercel.com/supplement-scout/supplementscout/8q7VMXqr6mrzj4udKXNX5tYmLKQT)
+is READY. [Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49275715717),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49275715876)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49275715644)
+passed at the exact released commit. The public site returned HTTP 200.
+The publisher migration remains outside the production selection.
+
+The 11:01 UTC production read used the watchdog's 24-hour commercial
+eligibility predicate for the 14 in-scope retailer IDs. It counted 4,011
+fresh and 751 expired offers among 4,762 candidates, with zero unknown
+delivery costs and zero unverified timestamps. PPLabs had 1,108 fresh
+and 17 expired. These are point-in-time catalogue counts.
+
+The 11:32 UTC production read confirmed all 20 committed Fit House offers,
+no newer offer or mapping checks and no active Fit House request. The native
+Shopify read at 11:32:30 UTC completed pagination with 231 products and
+classified offer 1889 as `VERIFY_NO_CHANGE`. The read-only postflight at
+11:34:02 UTC verified the original 20 freshness updates and one stock change
+with zero commercial price history changes. Request
+`a73dbf51-85c7-483a-b707-86a0ba40c3cb` remains FAILED pending exact owner
+approval for control-only reconciliation of evidence
+`949d43f71b107cb75a59768b0cf1befae6963ade03982fe38830b14da4ed75bd`.
+The protected dispatch must reverify postflight and obtain a fresh native
+capture before changing control state.
+
+The retained [Watchdog run](https://github.com/SupplementScout/supplementscout/actions/runs/49237659170)
+measured 410.9 minutes since GitHub created the last PPLabs run at 00:53:35
+UTC. Its 720-minute liveness threshold measures creation gaps, so it does
+not verify individual 09:17 and 21:17 UTC occurrences. GitHub had no
+corresponding new queued, running or completed run after the 09:17 slot at
+the 11:31 UTC check. The earlier run reached independent postflight and
+idempotency, then failed Review Queue publication on the earlier artifact
+binding. Verify publication on the next natural PPLabs run.
+
+### Code release sequence
+
+The table records the qualified Draft heads at this checkpoint. For each
+resynchronisation, use the latest successful checks and exact head on the linked
+PR to bind the release decision. Keep a Draft until approval. After each squash
+merge verify the released tree, main CI and Vercel Production before starting
+the next dependent release.
+
+| Order | PR | Recorded exact HEAD | Scope and dependency |
+| --- | --- | --- | --- |
+| Released | [#665](https://github.com/SupplementScout/supplementscout/pull/665) | `bf0a6075c47598cc56f6db1e1d3024376ffaf580` | Committed worker receipts and existing control-only recovery. |
+| Released | [#661](https://github.com/SupplementScout/supplementscout/pull/661) | `8705d98b17e53f69f9239c0ac5fbffbd6e95f3a2` | PPLabs publication binding. Verify scheduled publication on a natural run. |
+| Released | [#666](https://github.com/SupplementScout/supplementscout/pull/666) | `dbe8ccc4a1709ed8afd055ce608d668ee6fd9e30` | Selected migration preflight reader. SQL approval remains separate. |
+| Released | [#660](https://github.com/SupplementScout/supplementscout/pull/660) | `d53c47256dd65b77bd0e78d17eec95715dd0b31d` | Capture-bound approval expiry before #655, #662 and #663. |
+| Released | [#667](https://github.com/SupplementScout/supplementscout/pull/667) | `47562ee0d625c7be328098e7dd43079a2a225911` | Receipt-bound PPLabs ledger closeout at 280. |
+| Released | [#655](https://github.com/SupplementScout/supplementscout/pull/655) | `971b9cb9fe6a278a0fc3941346faa72f11c67340` | Proportional stock checks, GYM HIGH seasonal evidence and Fit House idempotency. |
+| Released | [#659](https://github.com/SupplementScout/supplementscout/pull/659) | `f27a1323ee7129e8d963e37f7bf75adb86c51c26` | Shared publisher code for pending-evidence refresh. SQL approval remains separate. |
+| 1 | [#656](https://github.com/SupplementScout/supplementscout/pull/656) | `88b91932f10fd1e239c0da378e536c7edb859bf9` | Head before synchronisation with #659. Verify current Draft HEAD and checks for bounded eBay refresh and the 96-row offline onboarding rehearsal. |
+| 2 | [#664](https://github.com/SupplementScout/supplementscout/pull/664) | `0080c4b2ad91307bef595b27df5542ed1ec5340b` | eBay restocks after #656. Require a genuine natural restock and independent readback. |
+| 3 | [#658](https://github.com/SupplementScout/supplementscout/pull/658) | `a9578789b67f9c202baa5fbb35bd57b8d1e32641` | Bounded 6 Pack prices and restocks. Require matching Store API evidence and a natural postflight. |
+| 4 | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `65fad114bf3c3a9cdfed2080dc2593757719d9c6` | H&B verified observation producer and native replay fixture. Reconcile shared SQL tests with #655 and #666. |
+| 5 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B common price registration after #660. Preserve #657 fixtures and the shared classifier when retargeting. |
+| 6 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Seasonal Shopify price proof after #655 and #660. Reconcile the shared policy, runner and SQL test changes with #657 and #662. |
+
+After a stack parent is squash merged, retarget the child onto released main
+and verify its effective patch. For #663 omit the already released #660
+changes while retaining the seasonal proof. File overlaps require the union
+of the relevant behavior and tests. Reseal workflow fingerprints to the exact
+resulting workflow bytes.
+
+The #659 synchronisation with #655 preserves the publisher, the production
+ledger binding and the SQL proposal. The new pending-evidence path is gated
+by the migration identifier and remains inactive at ledger 280. The
+existing publisher continues to handle the preceding request schemas.
+Virtual merges qualify #656 after #659 and isolate the #664 checkpoint
+overlap. #662 over #657
+needs the common confirmed-price SQL fixtures combined. #663 over #655 needs
+the checkpoint and Gladiator workflow pin reconciled. Preserve the shared
+classifier, Fit House runner and SQL behavior from #662 in the final #663
+composition. Recheck each Draft on its actual released base.
+
+### Database decisions and completion criteria
+
+The fresh production preflight before the apply used the exact sealed
+predicate from the released #666 tree. It found zero conflicts and no active
+plans or Review Queue executions. The existing resource gate passed with
+approximately 2 IOPS and zero queued disk operations. The original validator SHA-256 was
+`74e5aa0789b75d48923d4548d034c81d922b4d7cd8e5fbc1c6efa215ddba9af3`
+with owner `postgres` and its original ACL. The owner separately approved
+`20261213150000_enable_pplabs_confirmed_price_policy.sql` with this binding.
+
+| Approval input | Exact value |
+| --- | --- |
+| Target | Production project `aftboxmrdgyhizicfsfu` |
+| Forward SHA-256 | `2a9311d9dd155dfaadbbf224ba204dcc5f384bbf79cd328a2929ef8cd5a60600` |
+| Rollback SHA-256 | `0bdf3611fff86d1b8c26143b14127b10edb48eda81e4a8bf7ee4ee1925b3b84d` |
+| Selected applicator confirmation | `3508251b617e4e8f` |
+| Pre-apply ledger, 279 entries | `5f7a70897e2704bfbd30d305d53297f65a53f495b42e51438f6861e52ba2a149` |
+| Verified ledger, 280 entries | `994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2` |
+
+The selected applicator committed the migration once. Independent postflight
+verified the ledger and identical row counts for all five catalogue tables.
+A separate production read at 10:07:35 UTC verified the validator SHA-256
+`673ffb56221b923c7e6570752bb72e82f69bb875abacd8179054c67e3d6d0b7f`,
+the same OID, restricted ACL and security settings. The
+[generated receipt](evidence/PPLABS-CONFIRMED-PRICE-PRODUCTION-280-CLOSEOUT-2026-12-14.json)
+has SHA-256 `65b02e85f560a1d6f381fe531ad0e449fe75a7b86dbc97dbacbfc8b1aa9401ec`.
+The #667 repository binding matches production at 280 entries. The released
+read-only verifier found no pending migrations, and the 10:31 UTC read matched
+the installed validator body and restricted permissions. Verify confirmed
+prices and publication on a natural PPLabs run with the existing 09:17 and
+21:17 UTC schedule.
+Other SQL files in #657, #659, #662 and #663 remain separate proposals. The
+PPLabs ledger closeout and H&B registration precede #663 seasonal SQL.
+
+#### Separate publisher migration approval evidence
+
+The #659 proposal is `20261213231000_refresh_unchanged_pending_review_evidence.sql`.
+The production read at 11:30:40 UTC matched publisher OID 51979, owner
+`postgres`, `SECURITY DEFINER` and an empty `search_path`. Only `postgres`
+and `service_role` have EXECUTE. The read-only rehearsal used the exact
+eight edits from each SQL file. All anchors matched and rollback reproduced
+the live body. At capture there were zero active Review Queue requests and
+zero active client I/O or lock waits.
+
+| Approval input | Exact value |
+| --- | --- |
+| Production project | `aftboxmrdgyhizicfsfu` |
+| Forward SQL SHA-256 | `d1e82ccd754202eee87f6aa4960af20788ee2e74c71a63d893ba9ab1be576be3` |
+| Rollback SQL SHA-256 | `d69bc8eb1452156e924133a54297aeda639a9a4fe0df0ab170af1778899d80b3` |
+| Live and restored publisher body SHA-256 | `10201cafd3bdd6ce21d5322751cd0c11a1f9efa3a7e8bfb186764ea7f04f980d` |
+| Projected publisher body SHA-256 | `15d49ae60289ef02bbaeadaebd45a5ad129dd5601b028223ca990529ca3cee1d` |
+| Current production ledger, 280 | `994fcedc0dedac79f706662bc33b0f1acaf56fa02f69ca2eff7f4a2b8b0cf5e2` |
+| Projected ledger, 281 | `b28ce62d2d5e9f07625bfcb3159a7685d4486825a7dd5add86615bc2ecb8fd61` |
+
+The released verifier finds an empty production pending list. Before apply,
+release a separately reviewed production selection through the existing
+applicator contract, verify definitive hashes and confirmation against that
+release, and renew the preflight and exact owner approval. The existing publisher
+retains its production permissions and the ledger stays at 280 until then.
+
+Read-only and offline qualification is complete only for the evidence recorded
+per adapter. Full completion requires qualified and naturally verified price
+and stock execution, isolated holds, functioning Review Queue and resource
+checks, and verified onboarding through the existing adapter documentation.
+Seasonal reversals in 6 Pack and eBay still require durable regular-price
+evidence. 10 Reps remains dependent on restoration of the existing source.
+The platform remains NO-GO for the 14-day production observation period.
+
+**14 December 2026 Fit House stock decision reconciliation.** After the
+verified [#665](https://github.com/SupplementScout/supplementscout/pull/665)
+release at `f277923f245294fe23cad6dcd1474fb1c072cf6b`, all 20 committed offer
+states still matched the exact Fit House closeout package. The original
+request `a73dbf51-85c7-483a-b707-86a0ba40c3cb` remains FAILED. On the
+released code its idempotency preflight rejected 118 current OOS offers against
+117 expected. The signed prior OOS decision for offer 1889 was dropped when
+the current restock was counted. Source reconciliation also missed the
+transient signed delta. The correction retains contiguous verified decisions
+for the same offer, nets the result against the first verified before-state
+and passes both signed components to source reconciliation. The approved
+stable baseline of 104 and the existing evidence checks remain in force.
+
+At 09:08:48 UTC, the existing planner at
+`c31467b25d64d3847f3b2a63b8d28d85b3c16ae0` used a fresh complete native Shopify
+snapshot of 231 products and 284 current approved database bindings. The two
+historical exclusions remained excluded and all 20 committed terms matched.
+Offer 1889 classified as `VERIFY_NO_CHANGE`, with zero commercial candidates
+in the resulting executable classification. The guarded closeout still
+requires the correction to be released, separate exact owner approval of
+evidence `949d43f71b107cb75a59768b0cf1befae6963ade03982fe38830b14da4ed75bd`,
+and a fresh protected recheck. No closeout or catalogue replay ran.
+
+Before the releases, synchronised Draft heads with green Full CI and Project Guardian were
+[#661](https://github.com/SupplementScout/supplementscout/pull/661)
+`8705d98b17e53f69f9239c0ac5fbffbd6e95f3a2` and
+[#666](https://github.com/SupplementScout/supplementscout/pull/666)
+`fcaa991de8d1ba65c1c4b8e53cb2d7d6e354fed8`. The release queue and all other
+Draft heads are recorded in the canonical checkpoint included in #661.
+After the #655 release, fresh Fit House source evidence and the separate
+control-only approval are the next prerequisites. The eBay and 6 Pack
+steps do not gate Fit House closeout.
+The approved PPLabs allowlist precedes seasonal validation.
+H&B registration accepts either the original proof or
+the PPLabs-only proof and must precede #663 seasonal SQL. The seasonal SQL
+recognises the shared expiry installed by H&B registration and preserves it.
+The H&B observation recorder and pending-review publisher have independent
+function lineage and their own application approvals.
+
+## 13â€“14 December autonomous operations checkpoint
+
+1. **Commercial safeguards â€” release candidate.** Combine the qualified GYM HIGH
+   seasonal path and automated proportional stock guard in one review. Ordinary
+   eBay and GYM HIGH prices are already released in
+   [#654](https://github.com/SupplementScout/supplementscout/pull/654) at
+   `4592984e4d04d55476b62d431b249fdb97567a74`. Natural eBay run
+   [49158955376](https://github.com/SupplementScout/supplementscout/actions/runs/49158955376)
+   verified 227 refreshes including nine prices, with fresh idempotency.
+   GYM HIGH awaits a natural confirmed-price case. Seasonal mixed-batch execution
+   remains gated by validator lineage and qualified observations. The H&B producer
+   proposal [#657](https://github.com/SupplementScout/supplementscout/pull/657)
+   and the bounded 6 Pack price wave [#658](https://github.com/SupplementScout/supplementscout/pull/658)
+   await review. The permanent 10 Reps source returns HTTP 403.
+2. **Reliability â€” natural evidence pending.** Read the PPLabs 21:17 UTC
+   scheduled execution, the first natural eBay and GYM HIGH pricing runs and any
+   Review Queue fallback. Verify postflight and idempotency from retained
+   artifacts. PPLabs migration 20261213150000 remains pending [#652](https://github.com/SupplementScout/supplementscout/pull/652)
+   with separate owner approval and a clear control queue required before apply.
+   Whey Okay run [49131236947](https://github.com/SupplementScout/supplementscout/actions/runs/49131236947)
+   committed 575 confirmations. Its report counted four stock changes held in
+   review. The corrected deltas come from the sealed executable plans. The
+   retained postflight and independent production readback agree on 575 refreshes,
+   14 held rows and zero stock or price changes.
+3. **Resource cost â€” bounded read-back.** Measure technical approval and
+   execution growth using existing metadata and retained receipts. Keep
+   approval and replay checks authoritative. Draft [#656](https://github.com/SupplementScout/supplementscout/pull/656)
+   reuses eBay metadata and role connections and isolates a protected decision
+   before Review Queue publication. The existing resource guard deferred one
+   approved Fit House request with zero writes in
+   [49145099337](https://github.com/SupplementScout/supplementscout/actions/runs/49145099337).
+4. **Onboarding â€” offline rehearsal complete.** The existing
+   [retailer onboarding runbook](../retailer-onboarding-runbook.md) is extended
+   in #656. The 96-record rehearsal verified 26 existing and 70 new candidates
+   and two dependency-safe plan previews of 50 and 46 rows.
+
+**13 December 2026 durable seasonal prices â€” local execution candidate.**
+The existing 90-day price history qualifier now feeds the guarded GYM HIGH
+atomic path for exact priced variants with native regular-price observations.
+The first natural attempt requires two complete GBP captures and a matching
+durable regular price. Approval expires with the first capture. Stock,
+delivery, URL and mapping must agree. The existing Â£20 ceiling and stock
+guards apply, and the normal receipt and postflight checks remain in use.
+A half-price promotion can return to the identical observed regular price.
+Only the sole price-percentage flag on an exact half-price anchor may qualify
+via its immediate proven predecessor, and the recorder keeps that flag.
+Live producer eligibility and exact release approval precede activation.
+Live H&B and eBay receipts report `PRODUCER_DISABLED`. Only 114 of 219 H&B
+offers pass the current recorder's structural checks. GYM HIGH has an active
+producer and 50 of 66 structurally eligible offers.
+
+Natural H&B run [49181082241](https://github.com/SupplementScout/supplementscout/actions/runs/49181082241)
+held 37 price changes. Exact first-quote replay identified 23 regular-price
+returns and 14 discounts with unchanged stock and delivery. The shared
+refresh checks the existing durable history before spending a second capture
+on a seasonal-only case. Matching fresh captures can bind qualifying history
+for later review. Missing history or an unsuccessful optional capture keeps
+the affected offers in review. The existing mixed-batch execution policy
+continues to govern every offer.
+
+The scheduled GYM HIGH candidate now holds exact in-stock rows with a price
+change of at least Â£20 and unchanged delivery, mapping and URL before sealing
+the executable artifact. It uses the existing manual Review Queue card for
+each held offer. The executor retains the same ceiling for all remaining rows.
+The offline replay of run [49150237578](https://github.com/SupplementScout/supplementscout/actions/runs/49150237578)
+preserved 65 executable rows and one review. Adding one exact Â£20 anomaly to
+that evidence yielded 64 executable rows and two reviews. A price and stock
+change still hit the global guard. The sealed rows and review IDs stayed
+identical on an independent build. The owner-approved manual scope stays exact.
+
+**13 December 2026 proportional stock qualification â€” local candidate.**
+The automated opt-in evaluates gross stock loss and family concentration even
+when restocks offset net loss. The shared isolation path requires two matching
+healthy captures and an exact manifest partition before independently releasing
+stock. Explicitly absent variants stay in review. Their worst-case contribution
+to gross, net and total OOS must fit the existing limits. New OOS transitions
+in their families remain held. An invalid native availability value cannot
+stand in for an explicit OOS observation or for a missing variant.
+Existing profiles keep their policy values and exact Review Queue requests keep
+their original guards. Offline replay covers all 14 approved scope sizes.
+The retained PPLabs source has 1,321 exact observations and 18 absences,
+including two previously available offers. Worst-case gross OOS is 11 against
+the threshold of 12. Replaying the native capture through the current planner
+selects six additional stock-only offers, with one new OOS in each of six
+children and the installed child limit of three. Three related OOS offers and
+all 18 absences remain held. Losing an exact mapped observation or its explicit
+stock state in the second capture rejects the plan. A simulated reread after
+applying the sealed plans to the offline state proposes zero commercial
+changes and preserves all 21 review offers. The retained source is offline
+evidence.
+
+**14 December 2026 PPLabs natural refresh and Review Queue binding.**
+[49188002494](https://github.com/SupplementScout/supplementscout/actions/runs/49188002494)
+committed 1,310 offers with 15 price changes and four restocks. Segment A
+passed independent postflight before Segment B registered. A fresh capture
+proposed zero commercial changes, and independent production readback
+confirmed 1,110 fresh commercial offers, up from 1,093. Eleven approved and
+four excluded commercial offers remained stale. The run held 29 approved
+rows for review and completed without widening the catalogue.
+Review Queue publication rejected the archive because the profile expected
+the local evidence directory name. The released code expects the exact
+archive prefix used by the existing schedule. Run, attempt, repository,
+commit, artifact digest and sealed scope checks continue to govern publication.
+The failed publication has no receipt. Verify the released binding on the
+next natural run.
+
+**14 December 2026 Review Queue committed receipts.** Natural Worker run
+[49220528624](https://github.com/SupplementScout/supplementscout/actions/runs/49220528624)
+passed the bounded Supabase resource check and committed one Fit House
+restock and 19 timestamp-only confirmations. The queue worker omitted the
+committed-child evidence from its postflight report. The existing postflight
+correctly rejected that report. An offline replay using the original before
+and after snapshots and the consumed approval reconciled exactly 20 offers,
+one stock change, zero commercial history changes and 20 daily observations.
+The worker now passes the existing guarded receipts to the unchanged
+postflight and requires fresh idempotency before marking a request executed.
+The original request remains failed in the control ledger. The candidate
+extends the existing control-only recovery to this precise missing-receipt
+failure. An explicitly supplied owner-approved evidence digest binds the
+original three artifacts, the consumed approval and all 20 planned offer
+states. It reproduces the independent historical postflight and then
+requires the existing live postflight and fresh source idempotency before
+the control-only RPC. Candidate evidence for request
+`a73dbf51-85c7-483a-b707-86a0ba40c3cb` has canonical JSON SHA-256
+`949d43f71b107cb75a59768b0cf1befae6963ade03982fe38830b14da4ed75bd`.
+The natural [fallback](https://github.com/SupplementScout/supplementscout/actions/runs/49238164133)
+reached the owner audit and performed zero writes. PR #665 was released at
+`f277923f245294fe23cad6dcd1474fb1c072cf6b`. Exact control closeout requires the
+stock reconciliation correction and a separate owner decision backed by
+current evidence.
+
+**13 December 2026 eBay and GYM HIGH ordinary prices â€” code released.**
 Both use the existing common price policy and guarded atomic executor. The
 first natural schedule can qualify matching prices within the original
 15-minute capture window, preserving stock, shipping and exact identity.
@@ -16,7 +405,19 @@ Postflight recorded 65 freshness confirmations, 49 daily price observations,
 and zero price or stock changes. A separate database read matched all 65.
 Fresh source idempotency kept offer 541 in identity review.
 
-**13 December 2026 6 Pack natural execution — independently reconciled.**
+**14 December 2026 confirmed mixed-price approval expiry â€” local candidate.**
+The shared mixed refresh, Jon's and Whey Okay validate ordinary prices against
+the first capture's 15-minute window. The existing batch approvers now use the
+earliest deadline from the source, sealed validation and requested approval.
+Expired or mismatched evidence blocks registration before plan creation and is
+checked again immediately before approving each confirmed-price child.
+The existing SQL executor enforces the shorter approval. Freshness-only
+children and separately approved contracts retain their current deadlines.
+This Draft is synchronised with released #666 at
+`670d50b4fb57c02f80e713abfff0aa7b7c14528b`. Release #660 before the dependent
+Fit House stock correction in #655 and the shared proofs in #662 and #663.
+
+**13 December 2026 6 Pack natural execution â€” independently reconciled.**
 Scheduled run [49142014134](https://github.com/SupplementScout/supplementscout/actions/runs/49142014134)
 ran with the reviewed PR #651 tree at `f709cf784fb0ccfabaf08c9012779930020b8852`
 and committed 22 price updates and 269 timestamp-only confirmations. The database
@@ -41,13 +442,12 @@ ledger and staging exclusion leave the runtime confirmed-price profile inactive.
 Apply and receipt-bound closeout require separate exact owner approval.
 The existing PPLabs schedule and catalogue restrictions govern production.
 
-**13 December 2026 shared commercial refresh calibration — CODE RELEASE VERIFIED.**
+**13 December 2026 shared commercial refresh calibration â€” CODE RELEASE VERIFIED.**
 [#650](https://github.com/SupplementScout/supplementscout/pull/650) was released
 as `422f5536e884a71d3613ae1fc45924b1eee819aa` with the approved tree, passing
 main CI and Vercel Production deployment `dpl_BbMNGRMHeJ1CokmvUw3qDA9Q5CB9`.
 Production ledger 279 matches the code and excludes the proposed PPLabs migration.
-The release
-reuses the Review Queue worker for delayed schedule delivery and measures routine
+The release reuses the Review Queue worker for delayed schedule delivery and measures routine
 queue capacity with the existing Supabase Metrics API. It binds eBay commercial
 plans to their actual source row, applies proportional stock isolation only to
 confirmed complete PPLabs captures and stages PPLabs ordinary price validation
@@ -59,7 +459,7 @@ approval. Historic H&B returns lack a durable verified regular-price anchor.
 Seasonal execution and common price activation for 6 Pack, GYM HIGH and eBay
 remain pending. No production recovery or migration was performed in this phase.
 
-**13 December 2026 6 Pack independent prices — LOCAL QUALIFICATION.** The existing
+**13 December 2026 6 Pack independent prices â€” LOCAL QUALIFICATION.** The existing
 WooCommerce reader and atomic executor can isolate ordinary, twice-observed price
 changes during a stock hold. The Store API confirms GBP and variant membership.
 The common price limits and existing independent aggregate and SQL checks still
@@ -101,7 +501,7 @@ evidence is reused. No production write/DDL, push/PR/merge or infrastructure cos
 Index release is separate and BLOCKED pending measured headroom. No RA-002 or
 other retailer scope changes. [Release packet](releases/disk-io-queue-20261210/README.md).
 
-**8 December 2026 final H&B qualification consistency — MANUAL PRODUCTION RECOVERY VERIFIED / SCHEDULED RECOVERY PENDING:**
+**8 December 2026 final H&B qualification consistency â€” MANUAL PRODUCTION RECOVERY VERIFIED / SCHEDULED RECOVERY PENDING:**
 PR605 squashd6e36cb2873c1947577871568b2d5bfc66c51ed9 is Production READY
 (dpl_CV6GwQXPPt9x67FPX42AHJvArGSq). Existing common qualification now intersects
 the referenced H&B registration price policy; no duplicated limit or retailer-ID
@@ -117,7 +517,7 @@ checkpoint below; historical evidence and PR603/604 remain intact. Scheduled
 delivery, Phase A,10Reps and SEO remain outside scope; no further run dispatched.
 Evidence: [qualification consistency](HB-QUALIFICATION-CONSISTENCY-2026-12-08.md).
 
-**8 December 2026 owner-approved H&B source reliability — DEPLOYMENT VERIFIED / RECOVERY BLOCKED:**
+**8 December 2026 owner-approved H&B source reliability â€” DEPLOYMENT VERIFIED / RECOVERY BLOCKED:**
 PR603 squash55fca543878e227ae85a71e02b6f3f1e5ce67484 is Production READY
 (dpl_756p37MgnFLuvHgiPf2tTHvKJSKd). Receipt-bound PRODUCTION276/pending0,
 five exact SQL bodies/security, old275 compatibility and all14 profile contracts
@@ -135,8 +535,8 @@ repairs, all other retailer policies, schedules, Phase A,10Reps and SEO remain
 untouched. Evidence and the concrete remaining blocker:
 [H&B source reliability](HB-SOURCE-RELIABILITY-2026-12-08.md).
 
-**7 December 2026 P0 retailer reliability — owner-approved release verified:**
-Status: **FIX VERIFIED — SCHEDULED RECOVERY PENDING**; incident remains OPEN.
+**7 December 2026 P0 retailer reliability â€” owner-approved release verified:**
+Status: **FIX VERIFIED â€” SCHEDULED RECOVERY PENDING**; incident remains OPEN.
 PR602's exact approved HEAD `9e3d1252d9b81211d5775cd974047f26d2431149`
 was normally squash-merged as `cc4041657efd6ff6f690f529d9715b7853e0b9d4`.
 Full approved/released tree parity, successful PR/main gates, correct shopping
@@ -189,7 +589,7 @@ v3 proof binds the new price rule. Activation and final live verification
 remain pending until the guarded code release. Evidence: [release packet](evidence/CONFIRMED-PRICE-POLICY-RELEASE-2026-12-05.json).
 
 
-**5 December 2026 owner-approved common confirmed-price policy — one offline Draft:**
+**5 December 2026 owner-approved common confirmed-price policy â€” one offline Draft:**
 The owner authorizes the existing-system implementation for review of a common
 ordinary PRICE-ONLY class: strictly below50% AND GBP20, two matching independent
 captures, exact existing identity, unchanged stock and shipping. Preserve every
@@ -219,7 +619,7 @@ Repository closeout and release gates are in progress; runtime/live repair is no
 yet verified. No manual retailer job, source capture, infrastructure/credential
 change or Phase A action is authorized. Evidence: [release record](evidence/REVIEW-QUEUE-RELEASE-2026-12-04.json).
 
-**4 December 2026 owner-approved Review Queue lifecycle repair — one RA-001 follow-up:**
+**4 December 2026 owner-approved Review Queue lifecycle repair â€” one RA-001 follow-up:**
 The approved diagnosis now proceeds to one reviewable correction using the existing
 profiles, shared publisher, EXPIRE operation and execution checkpoint. Bound source
 ownership to the sealed catalogue; preserve Whey685/870. Atomically close only an
@@ -244,7 +644,7 @@ Guardian and inventory PASS. No production rehearsal/apply, CURRENT274 closeout,
 merge or deployment is authorized yet. The [exact release packet](evidence/REVIEW-QUEUE-PRE-RELEASE-REVIEW-2026-12-04.json)
 owns hashes, commands, live-read timestamps and required conditional closeout.
 
-**3 December 2026 PR593 independent-review runtime correction — same designated Draft:**
+**3 December 2026 PR593 independent-review runtime correction â€” same designated Draft:**
 Reviewed dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7` and its exact
 manifest/lock remain unchanged. Owner authorizes only the documented runtime
 OIDC boundary correction and regressions in PR593. SDK context/platform header
@@ -257,7 +657,7 @@ The watchdog document owns the retained-artifact cost allowance and pending
 live-test/bypass cleanup gates. No merge, deployment, unpause, credentials,
 live I/O, DB/retailer execution or Phase B. INCIDENT remains OPEN.
 
-**3 December 2026 Phase A security dependency correction — designated narrow Draft:**
+**3 December 2026 Phase A security dependency correction â€” designated narrow Draft:**
 From released main `f1383e5bd337a142e6e1977dd8bfb11f7625af31`, owner authorizes
 only the compatible isolated ops fix for GHSA-mrhx-c7xc-m3w5 and offline validation.
 Exact scoped override `@vercel/oidc@3.8.10 -> @vercel/cli-config@0.3.6` changes
@@ -270,7 +670,7 @@ state/DB write, credentials or retailer execution. No new deployment artifact.
 The existing watchdog document is the sole detailed evidence/configuration/
 temporary-bypass cleanup record. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
 
-**3 December 2026 PR592 independent-review recovery correction — same offline Draft:**
+**3 December 2026 PR592 independent-review recovery correction â€” same offline Draft:**
 Review REQUEST CHANGES on HEAD `0cc632eb00e37a7f6ea1f7fd3516d538ab920b1a` identified
 numeric recovery validation against the shared observer's string run-ID contract.
 Both a string-fixture test and actual observer-to-notification regression reproduced
@@ -284,7 +684,7 @@ No production operation, provisioning, credentials, deployment, sending, dispatc
 or Phase B. Stop for independent re-review; PR591 is not reopened.
 INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
 
-**3 December 2026 Phase A notification completion — designated offline Draft:**
+**3 December 2026 Phase A notification completion â€” designated offline Draft:**
 Baseline main `2a862b5bfe1617e1048f6750b8d8e7b2c770afca`, tree
 `951ac9117fd582606984fe8c76f55d233eebb05a`; PR591 CODE RELEASE VERIFIED / NOT ACTIVATED.
 Owner approval SHA256 `40ca18d94676063a9cda566e9f4469cbd9173c1fa26c96b75aeddd84077aef22`
@@ -303,7 +703,7 @@ The existing watchdog document contains the sole contract, tests, cost assumptio
 and exact remaining owner gates. Stop at independent Draft review.
 INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
 
-**2 December 2026 Independent schedule liveness Phase A — offline Draft only:**
+**2 December 2026 Independent schedule liveness Phase A â€” offline Draft only:**
 Owner-approved baseline `cbae731925d44e272684a36ab5eb78281310eaa0`, tree
 `604ff1ec50ff4096edad77af638fb7087b8de7cc`; exact local owner decision SHA256
 `9f38afdbfccc452f0e9d253f4ac312061a35b80265f685ab6693cffbe75d088f` verified.
@@ -317,14 +717,14 @@ Existing retailer/worker thresholds, schedules and commercial policies remain;
 watchdog self-observation derives 6h/12h bands from one bound cadence setting.
 Existing watchdog documentation holds tests, costs, notification decision and
 activation checklist. No suitable notification channel is verified or created.
-PR586–590 and Dec2 commercial recovery remain complete; Whey685/870 BLOCK,
+PR586â€“590 and Dec2 commercial recovery remain complete; Whey685/870 BLOCK,
 Simply109 prices/1030/12614, eBay4768, H&B714762,10Reps403, frozen Predators,
 all SEO/nutrition/identity/history/experiments and Stage3OFF remain protected.
 INCIDENT OPEN PENDING OPERATIONAL VERIFICATION. Stop at independent Draft review.
 
-**2 December 2026 Watchdog commercial freshness / observed schedule liveness — Draft:**
+**2 December 2026 Watchdog commercial freshness / observed schedule liveness â€” Draft:**
 Owner authorizes one offline extension from main
-`a76a397ec7b5af5e669a7c4451380a1d8e12ce77`; PR586–589 code releases are verified.
+`a76a397ec7b5af5e669a7c4451380a1d8e12ce77`; PR586â€“589 code releases are verified.
 Preflight found no duplicate open repair or newer watchdog run. Reuse retained
 run46792305409/artifact15560554537 (JSON SHA256
 `081aa9ce52fcba1e2257b42b351f8874c363be5b78a9ac6573406895a49f1c0d`).
@@ -339,19 +739,19 @@ monitor/refresh execution. Daily profile creation gaps use24h/33h liveness bands
 not assumed intended cron occurrences. Actual per-job execution, manual recovery,
 unknown selection/history, disjoint skips and external failures stay distinct.
 New failures are evaluated after existing monitored-backlog policy, so its48h
-ceilings cannot excuse new24–48h expiry. Known unavailable cohorts remain visibly
+ceilings cannot excuse new24â€“48h expiry. Known unavailable cohorts remain visibly
 unavailable. Existing result/exit-code/report contracts and eBay attestation stay.
 
 See [existing watchdog documentation](WATCHDOG-CORRELATION-HARDENING-2026-11-19.md)
-for exact semantics, limits, A–V regression, measured synthetic cost and the
+for exact semantics, limits, Aâ€“V regression, measured synthetic cost and the
 separate independent-trigger decision. Final focused/quick/full and exact-HEAD CI
 evidence belongs on the single Draft PR. Test-file inventory373 is unchanged.
 No production DB/source access or writes, dispatch, merge or deployment; no cron,
 retailer/importer/worker/public/cache/identity/nutrition/history/SEO change.
 INCIDENT OPEN PENDING OPERATIONAL VERIFICATION. No next implementation.
 
-**2 December 2026 Simply safe review publication — offline Draft boundary:**
-PR586–588 code releases are verified. Starting main
+**2 December 2026 Simply safe review publication â€” offline Draft boundary:**
+PR586â€“588 code releases are verified. Starting main
 `74e425de950d7732fef59ae40a88788dcf6dd8bf` has approved tree
 `63d00a75b3d3d921969f1c530c94bf9813162155`. No duplicate repair PR or later
 ordinary Simply success was present at task preflight; latest ordinary run
@@ -377,7 +777,7 @@ KEEP_UNCHANGED, idempotency, compatible legacy cards, duplicate protection,
 approved-decision preservation and owned-kind-only reconciliation. Existing
 worker adapters and coordinator exclude both manual operations even if a card
 were separately approved; no new execution request or worker authority is added.
-Current focused regression has213 PASS covering A–O, including actual shared
+Current focused regression has213 PASS covering Aâ€“O, including actual shared
 buildRun/dry-run, mocked SQL, valid ordinary price/stock execution alongside
 manual reviews, non-price MASS_CHANGE, invalid bindings/guards/identity,
 expiry, seal failure, idempotency, lifecycle and other retailers. Final local
@@ -405,7 +805,7 @@ PR587/588 runtime, thresholds, identities/nutrition/history, public freshness,
 schedules/watchdog, other incidents and frozen SEO/guides/experiments are protected.
 INCIDENT OPEN PENDING OPERATIONAL VERIFICATION. Stop at this Draft; no next repair.
 
-**2 December 2026 Simply confirmation/execution contract — offline Draft:**
+**2 December 2026 Simply confirmation/execution contract â€” offline Draft:**
 Owner authorization is one correction Draft from main
 `a90176a56ff5a0c88f2b687a06e191e76a04fb73`; no merge or deployment. PR586/587
 remain CODE RELEASE VERIFIED. This supersedes earlier Draft-only checkpoints
@@ -472,7 +872,7 @@ Commercial validity of the109 prices is not established or approved here. Fresh
 ordinary refresh, valid source/authorization, publication, DB postflight and
 idempotency remain required to prove operational recovery. INCIDENT OPEN.
 
-**2 December 2026 Permanent Automation Repair 02 — implementation / Draft review:**
+**2 December 2026 Permanent Automation Repair 02 â€” implementation / Draft review:**
 Owner approval is one bounded Deals correctness Draft PR from main
 `79be15a2bb259b0f86f7312730315d625a5eabdc`; no merge, deployment, production
 write/configuration change, cache invalidation or manual retailer dispatch.
@@ -524,17 +924,17 @@ bytes. Existing bounded application read is four pages per fill, unchanged:
 nominal24 hourly fills/96 source queries per active cache partition/day, with
 the same existing cold-concurrency/error retry caveats. Warm shared Deals reads
 remain zero; homepage's three bounded optional-detail/history reads are unchanged.
-Serialized cache143330→180126 bytes (+36796); estimated deserialized heap
-about165.4→224.6kB for Deals, measured over32 retained JSON copies. No unbounded
+Serialized cache143330â†’180126 bytes (+36796); estimated deserialized heap
+about165.4â†’224.6kB for Deals, measured over32 retained JSON copies. No unbounded
 raw catalogue is cached. Source read, JSON cache transport and actual production
 React SSR are modeled offline; SQL/network/cache-service latency, CSS/Flight and
 field CWV are not measured. Same read-only input, isolated revision processes,
 15 alternating batches per revision, existing harness and source/metadata/client
 props/read parity; homepage HTML parity is exact. Deals HTML changes intentionally
 for corrected timestamps/snapshot wording and is verified separately by SSR tests.
-Warm wall medians(ms): Deals2.432→2.729; homepage1.475→1.859. Warm CPU(ms):
-Deals2.396→3.090; homepage1.678→1.934. Cold wall: Deals26.396→25.294;
-homepage26.624→25.871. Cold CPU: Deals26.786→25.643; homepage26.375→26.313.
+Warm wall medians(ms): Deals2.432â†’2.729; homepage1.475â†’1.859. Warm CPU(ms):
+Deals2.396â†’3.090; homepage1.678â†’1.934. Cold wall: Deals26.396â†’25.294;
+homepage26.624â†’25.871. Cold CPU: Deals26.786â†’25.643; homepage26.375â†’26.313.
 This is an explicit small warm-render/entry-size tradeoff, not a zero-cost or
 field-performance claim. Full measurements: ignored worktree
 `tmp/repair02/final-benchmark.json`; retained-source input and baseline HTML are
@@ -560,7 +960,7 @@ claimed.10Reps HTTP403, external schedule delays and watchdog alignment remain
 outside this repair. All protected catalogue/history/nutrition/SEO/guide/experiment
 scope is untouched. INCIDENT OPEN PENDING OPERATIONAL VERIFICATION.
 
-**1 December 2026 Permanent Automation Repair 01 — implementation / Draft review:**
+**1 December 2026 Permanent Automation Repair 01 â€” implementation / Draft review:**
 Owner authority is one coherent implementation and one Draft PR only, from main
 `f5e03d3071b3a3bb3a8632ce5d11e6c51a3640bd`. This supersedes historical
 Draft-only work descriptions below for these four defects; it does not start a
@@ -615,13 +1015,13 @@ and its unchanged binding predicates checked. This is payload/SQL compatibility,
 not a mutating RPC test, current-offer acceptance or production recovery.
 No mutating RPC, business write or control-plane write occurred.
 
-**Current Simply pair — controlled resolution remains blocked:** targeted
+**Current Simply pair â€” controlled resolution remains blocked:** targeted
 production read at20:52:47 UTC confirms review1030 and12614, retailer7/offer670,
 both PENDING, no decisions, execution IDs or execution requests; two history
 events remain intact. Existing shared RPC supports SUPERSEDE into an existing
 replacement by offer/fingerprint. Read-only proposal:
 `tmp/simply-1030-12614-readonly-reconciliation.json` in the implementation
-worktree; exactly REFRESH12614, SUPERSEDE1030→12614, no CREATE/approval/deletion.
+worktree; exactly REFRESH12614, SUPERSEDE1030â†’12614, no CREATE/approval/deletion.
 Canonical request SHA256
 `fb4182d075984559b20c72b7d4f32b662d38a6f49d9d54f3949fda637dfed436`.
 This is an unsealed diagnostic proposal, not executable approval. Latest ordinary
@@ -644,7 +1044,7 @@ Tests/mocks/static SQL and SELECT predicates remain
 separate from real publication. INCIDENT OPEN; no production recovery claimed.
 No merge/deployment, collection, database write or next architecture task.
 
-**28 November 2026 PR559 legacy compatibility closeout — Draft only:** the
+**28 November 2026 PR559 legacy compatibility closeout â€” Draft only:** the
 owner authorizes the minimal correction after release preflight stopped at
 8eacdec1. Schema1 reconciliation evidence without authority metadata is accepted
 only by the existing separately authorized artifact retry; explicit invalid
@@ -656,7 +1056,7 @@ or new SQL reads are needed. New local gates and actual-head CI precede handoff.
 No merge or deployment of the new SHA is authorized. See the dated closeout in
 [Simply publication hardening](SIMPLY-REVIEW-PUBLICATION-HARDENING-2026-11-19.md).
 
-**28 November 2026 Simply automatic SOURCE_MISSING publication — Draft PR #559,
+**28 November 2026 Simply automatic SOURCE_MISSING publication â€” Draft PR #559,
 release approval pending:** the owner's new dated decision supersedes the
 historical no-review-write policy only for non-executable SOURCE_MISSING within
 the existing approved120. The shared profile separates complete-source
@@ -678,7 +1078,7 @@ deployment, production publication or business writes are authorized here.
 See [current policy and implementation evidence](SIMPLY-REVIEW-PUBLICATION-HARDENING-2026-11-19.md)
 and [dated owner decision](../Automation-Reliability-Owner-Decisions.md).
 
-**28 November 2026 Simply shared pipeline completion — Draft only:** reuse
+**28 November 2026 Simply shared pipeline completion â€” Draft only:** reuse
 PR #559 and its existing worktree, preserving both original commits/evidence,
 on main `06fa1c2db85c5abfb20bb3896e35ed29f3fe58ef`. Simply's approved 120-offer
 refresh, protected apply, postflight and idempotency stay unchanged. Configure
@@ -698,7 +1098,7 @@ schedule, credential or eBay membership change is authorized. Ledger stays
 released patch, historical owner decisions and Predators Gear remain untouched.
 See [current revision and historical evidence](SIMPLY-REVIEW-PUBLICATION-HARDENING-2026-11-19.md).
 
-**27 November 2026 Automation Reliability Recovery — owner-authorized local
+**27 November 2026 Automation Reliability Recovery â€” owner-authorized local
 repair / Draft PR only:** one bounded recovery covers Queue Worker scheduling,
 Discount publication, GYM HIGH source and 10 Reps feed access. Discount reuses
 the existing mixed-partition profile; the shared exact-ID check now rejects
@@ -715,7 +1115,7 @@ approvals/apply, imports, canonical corrections, rebinds, migrations, workflow
 dispatch, merge or deployment is authorized. Earlier Phase 20 evidence and the
 750/862 exclusion remain intact; Predators Gear is outside scope.
 
-**27 November 2026 Phase 20 — 85 imports read back; final membership handoff
+**27 November 2026 Phase 20 â€” 85 imports read back; final membership handoff
 in progress:** canary PR #570 merged as `90c8876d40ba29d69442091eb603f53db225abee`;
 version 2/count 240 reached Production READY. Current-scope read-only run
 46046668952 passed with 157 executable, 83 review and zero blocked; all three
@@ -740,7 +1140,7 @@ are retained in `tmp/ebay-commercial-phase20-2026-11-27/`. No SQL, workflow,
 schedule, public application, credential or unrelated retailer change; ledger
 273/pending 0, Predators Gear excluded.
 
-**27 November 2026 Phase 20 — first three imports read back; membership release
+**27 November 2026 Phase 20 â€” first three imports read back; membership release
 in progress:** the owner authorizes up to the exact 86 accepted packages, with
 canary first and no new canonical products/variants, corrections or migrations.
 Fresh manual-v4 plans passed the protected validator. Existing approval/apply
@@ -756,7 +1156,7 @@ All 89 decisions, 86 historical packages and 170 cases remain intact; 743/809,
 the three accepted blocked cases and Predators Gear are excluded. Ledger stays
 273/pending0; no SQL, workflow, schedule or credential change is authorized.
 
-**27 November 2026 Phase 19 — owner-authorized membership release:** publish,
+**27 November 2026 Phase 19 â€” owner-authorized membership release:** publish,
 CI, normal merge and the existing production deployment path are authorized
 for the prepared Phase 18 patch, with active version 1, additions [] and the
 same Exact-237 identities. Release review narrows legacy native review to
@@ -768,7 +1168,7 @@ expansion is authorized. Actual commit/CI/deployment, compatibility and READ
 ONLY postflight receipts belong to `tmp/ebay-commercial-phase19-2026-11-27/`.
 All 89 decisions, 86 packages, 170 cases and historical evidence are retained.
 
-**27 November 2026 Phase 18 — local eBay activation preparation only:** the
+**27 November 2026 Phase 18 â€” local eBay activation preparation only:** the
 existing refresh scope now has one local versioned membership contract, with
 active version 1 preserving the frozen Exact-237. The 86 accepted packages
 retain their historical evidence and have freshly prepared v4 plans checked
@@ -782,7 +1182,7 @@ they are not a Phase 17 regression or authority to rebind listings. See
 This checkpoint does not start a new RA consolidation task or supersede any
 owner-deferred retailer decision.
 
-**23 November 2026 eBay Draft565 safe synchronization — local verification PASS;
+**23 November 2026 eBay Draft565 safe synchronization â€” local verification PASS;
 separate release approval required:** existing565 is synchronized with released
 main ed37821e without rewriting its original25f70336 commit. Only the execution-
 ledger insertion conflicted; both dated histories are preserved. The original
@@ -799,7 +1199,7 @@ Gladiator review-only45155656444 is independently PASS with416 published cards;
 its production apply remains PENDING_NATURAL_RUN. eBay production NOT_RECOVERED.
 [Sync, regression and owner-controlled next step](GLADIATOR-EBAY-RECOVERY-2026-11-22.md#pr565-safe-sync-and-release-readiness).
 
-**22 November 2026 evening Gladiator/eBay recovery — READ ONLY / Draft only:**
+**22 November 2026 evening Gladiator/eBay recovery â€” READ ONLY / Draft only:**
 main unchangedc6955304, CURRENT270/pending0. Existing Draft564 remains unchanged;
 fresh Gladiator sourceHTTP200/161/881 still has416 held prices and603 stale
 offers. eBay natural45028324611 refreshed156 with postflight/idempotency PASS,
@@ -809,7 +1209,7 @@ is prepared separately, without SQL/guard changes. Real queue loader, pagination
 history, REVIEW_ONLY and counters pass. Production recovery remains BLOCKED;
 no writes/dispatch/release. [Evidence and owner-controlled plan](GLADIATOR-EBAY-RECOVERY-2026-11-22.md).
 
-**22 November 2026 Gladiator minimal E/K closeout — implementation prepared,
+**22 November 2026 Gladiator minimal E/K closeout â€” implementation prepared,
 production NOT RECOVERED:** the owner authorized only existing Draft564 code,
 tests and local verification. The existing two-capture opt-out keeps hard price
 anomalies outside executable plans; two existing read-only publication policies
@@ -819,7 +1219,7 @@ aggregate regression still passes. No release, approval/apply, publication or
 production write is authorized; normal-cron authority needs a separate decision.
 [Latest implementation, test evidence and exact cron boundary](GLADIATOR-REFRESH-RECOVERY-2026-11-22.md#owner-authorized-minimal-ek-closeout).
 
-**22 November 2026 Gladiator refresh recovery — local correction / production
+**22 November 2026 Gladiator refresh recovery â€” local correction / production
 BLOCKED:** READ ONLY confirmed CURRENT270/pending0 and 603 stale approved offers;
 last complete natural apply was 19 November (603). Run44923097560 correctly
 isolated 416 MASS_PRICE rows but its shared publication profile expected only
@@ -837,7 +1237,7 @@ counts494/9/0, SQL performance61.911 to51.329ms, focused263 and isolated SQL4 pa
 Code release/live verification and restoring the27 paused writers remain pending;
 no publication/catalogue/automation logic change. [Current release evidence](CATALOG-HEALTH-REVIEW-COUNTS-RELEASE-2026-11-20.md).
 
-**20 November 2026 PR560 controlled release — BLOCKED BEFORE REHEARSAL:**
+**20 November 2026 PR560 controlled release â€” BLOCKED BEFORE REHEARSAL:**
 exact approved3e64e69b/main81349995 and migration hash match. Production READ ONLY
 preflight failed with Query read timeout; separate READ ONLY connection timed
 out. Staging and all release stages remain NOT_RUN. No business/queue/migration
@@ -845,7 +1245,7 @@ writes, no workflow disable/enable, no merge/deploy;269/PENDING stays unchanged.
 Normal authenticated production page still renders Unavailable. No runtime or
 architecture change was made. [STOP history and receipts](CATALOG-HEALTH-REVIEW-COUNTS-RELEASE-2026-11-20.md).
 
-**20 November 2026 Catalog Health implementation — NEEDS_OWNER_APPROVAL:**
+**20 November 2026 Catalog Health implementation â€” NEEDS_OWNER_APPROVAL:**
 approved4348460a design is implemented in Draft560. The existing queue reader
 adds four retailer-summary fields; health reuses one bounded page reader and
 rejects missing/invalid summaries. Exact SQL migration is pending production;
@@ -855,7 +1255,7 @@ compatibility pass. Current production readback yields494/9/0; no hardcoded
 reference counts or business/queue writes. Controlled270 is only tool-derived
 future closeout, not an applied state. See [implementation evidence and release order](CATALOG-HEALTH-REVIEW-COUNTS-IMPLEMENTATION-2026-11-20.md).
 
-**20 November 2026 Catalog Health counter incident — NEEDS_OWNER_APPROVAL:**
+**20 November 2026 Catalog Health counter incident â€” NEEDS_OWNER_APPROVAL:**
 READ ONLY on main81349995/269 reproduces7082>1000 and all-retailer Unavailable.
 Existing reader/available functions do not expose the required three aggregates;
 PostgREST aggregates returnPGRST123. Implementation stops at the owner's SQL
@@ -865,7 +1265,7 @@ design checks pass; live filtered parity491 pending/9 source failures/0 blocked.
 No runtime change, pending migration, business write, publish/approval/execution,
 workflow, watchdog or durable change. See [proposal and evidence](CATALOG-HEALTH-REVIEW-COUNTS-2026-11-20.md).
 
-**20 November 2026 PR558 safe publication boundary — NEEDS_OWNER_APPROVAL:**
+**20 November 2026 PR558 safe publication boundary â€” NEEDS_OWNER_APPROVAL:**
 one owner-scoped follow-up reuses the shared publisher/RPC, immutable source and
 existing exact authorized-artifact retry. Generic owner-only profile policy keeps
 10Reps scheduled publication in preparation, preserving its commercial path and
@@ -876,7 +1276,7 @@ This remains Draft-only code on main857847ab/269/pending=[], not production proo
 No PR559, durable rollout, migration or data write. Existing371-test-file inventory
 is preserved. See [implementation, evidence and controlled next decision](PR558-SAFE-PUBLICATION-BOUNDARY-2026-11-20.md).
 
-**19 November 2026 owner-scoped hardening — NEEDS_OWNER_APPROVAL:**
+**19 November 2026 owner-scoped hardening â€” NEEDS_OWNER_APPROVAL:**
 separate shared-watchdog Draft PR preparation uses main3a0ee9a/CURRENT269,
 pending=[]. Exact retailer jobs, immutable workflow-version skip proof,
 publication wrapper names and bounded scheduled history are corrected without
@@ -887,8 +1287,8 @@ Draft scopes; worker schedule investigation is read-only. No new runtime,
 table, migration, executor, publisher or production mutation is included.
 See the [scoped watchdog report](WATCHDOG-CORRELATION-HARDENING-2026-11-19.md).
 
-**19 November PR556 owner-approved controlled release — IN PROGRESS:** exact
-source `da4f591b` and migration06286512…187aa passed protected rehearsal, rollback
+**19 November PR556 owner-approved controlled release â€” IN PROGRESS:** exact
+source `da4f591b` and migration06286512â€¦187aa passed protected rehearsal, rollback
 readback and one production apply. Independent READ ONLY confirms CURRENT269,
 fingerprintf54057cd, unchanged1494/4228/4580/4580/57204 catalogue counts, exact
 function body and service-role-only ACL. The generated
@@ -899,7 +1299,7 @@ retailer/UI/postflight/idempotency/watchdog evidence remain pending. No Discount
 identity correction or discovery expansion is authorized. Follow
 [controlled release evidence](evidence/PR556-CONTROLLED-RELEASE-2026-11-19.json).
 
-**19 November shared retailer / Review Queue repair — NEEDS_OWNER_APPROVAL:** the owner
+**19 November shared retailer / Review Queue repair â€” NEEDS_OWNER_APPROVAL:** the owner
 authorized one implementation and Draft PR covering quantity identity, early
 canonical quarantine, complete scope accounting, the existing shared review
 publisher and bounded admin reads. Baseline is `00da6c17`. RA-001 is reused;
@@ -931,7 +1331,7 @@ rollback and held mapping-correction scope are in the
 [release packet](SHARED-REVIEW-RELIABILITY-2026-11-19.md).
 See [repair evidence](evidence/SHARED-REVIEW-RELIABILITY-2026-11-19.json).
 
-**19 November header-only rehearsal correction — NEEDS_OWNER_APPROVAL:** the
+**19 November header-only rehearsal correction â€” NEEDS_OWNER_APPROVAL:** the
 protected rehearsal of source `6afe2275` stopped before DB connection because
 its initial comment preceded `begin;`. The owner authorizes only moving that
 comment, updating hash bindings and adding real-file applicator regression
@@ -1232,7 +1632,7 @@ control registration, approval, retailer dispatch or business write occurred.
 RA-004 remains BLOCKED and SEO priorities are unchanged. See the
 [bounded preparation evidence](evidence/HB-SHARED-AUTOMATION-PREPARATION-2026-11-16.json).
 
-**15 November reviewed new-product identity — PRODUCTION SQL VERIFIED / REPOSITORY CLOSEOUT:**
+**15 November reviewed new-product identity â€” PRODUCTION SQL VERIFIED / REPOSITORY CLOSEOUT:**
 PR537 tested head3bd8862234125ed1654ddd78ed3a15ce2c737f55 merged once as
 a62c439cf46b9c5703d7bb163cd681be5a4a8c2b at07:30:18Z; exact Production
 deployment7800248296 succeeded at07:31:14Z. Temporary vercel.json was removed
@@ -1275,7 +1675,7 @@ final compatibility evidence and actual outcomes belong to the release handoff.
 No commercial dispatch, Six Pack/Discount operation or new monitor is added.
 See the [database verification](evidence/REVIEWED-NEW-PRODUCT-IDENTITY-PRODUCTION-265-VERIFICATION-2026-11-15.json).
 
-**14 November reviewed V2 new-product identity correction — PROPOSED / NOT DEPLOYED:**
+**14 November reviewed V2 new-product identity correction â€” PROPOSED / NOT DEPLOYED:**
 The owner-scoped correction reuses the preserved Solgar collision evidence.
 Current main/Production is efbe06a1d8531cee9590133886c122a22265470a,
 CURRENT264 pending=[], with H&B91 mappings/91 offers/91 initial histories.
@@ -1327,7 +1727,7 @@ import occurs here. PR532, legacy145/review702, Six Pack, Discount, existing
 H&B91 offers, RA-001, suspended RA-004 and SEO priorities remain unchanged.
 See the [scoped contract evidence](evidence/REVIEWED-NEW-PRODUCT-IDENTITY-2026-11-14.json).
 
-**14 November Solgar shared V2 guard recovery — CODE COMPLETE / DRAFT ONLY:**
+**14 November Solgar shared V2 guard recovery â€” CODE COMPLETE / DRAFT ONLY:**
 The owner-scoped five-candidate task reuses the sealed manufacturer evidence;
 no new family audit is performed. Main/Production remains
 ba3d4590af441d84a46df977e2c6310b051c67c8, CURRENT264 pending=[], H&B88/88/88.
@@ -1352,9 +1752,9 @@ integration reports3 static PASS/3 Docker-dependent SKIPs; these are not local
 PostgreSQL execution evidence. Remote checks belong to the single Draft PR.
 
 All five isolated native dry-runs and full deployed V2 READ ONLY validations
-pass technically. Only005662→325,005637→374 and003518→396 form the final sealed
+pass technically. Only005662â†’325,005637â†’374 and003518â†’396 form the final sealed
 three-row DRAFT, CONDITIONALLY_READY_AFTER_RELEASE. It proposes0 products,
-3 non-Default variants and3 mappings/offers/initial histories, H&B88→91.
+3 non-Default variants and3 mappings/offers/initial histories, H&B88â†’91.
 Actual approved-package CLI preflight and execution remain closed to release
 and a later real owner authorization; no fake approval is created.
 
@@ -1377,7 +1777,7 @@ legacy145/mapping120/offer155/review702, HuelChocolate101393, completed Huel,
 Six Pack, Discount, RA-001, suspended RA-004 and SEO priorities are unchanged.
 See the [scoped evidence and DRAFT hashes](evidence/HB-SOLGAR-V2-GUARD-RECOVERY-2026-11-14.json).
 
-**14 November Huel family guard recovery — CODE COMPLETE / DRAFT ONLY:**
+**14 November Huel family guard recovery â€” CODE COMPLETE / DRAFT ONLY:**
 The owner-authorized follow-up reuses the preserved11-case investigation and
 243-SKU backlog. Current main/Production remains515bda7805cc4b78d2ab3fedb68c7346e9d591fd;
 READ ONLY production verifies CURRENT264 pending=[] and H&B78/78/78.
@@ -1406,7 +1806,7 @@ manufacturer-help stevia descriptions conflict. It is excluded from the one
 ten-row commercial DRAFT. That package passes10/10 SQL, exact sealed replay,
 fingerprint and selected create_variant executor-identity checks. It proposes
 ten missing non-Default variants under existing parents1313/1314, zero new
-products and ten mappings/offers/initial histories, conditionally H&B78→88.
+products and ten mappings/offers/initial histories, conditionally H&B78â†’88.
 No candidate is READY_FOR_OWNER_APPROVAL on deployed code. Approved-package
 CLI preflight remains closed to the real owner approval; no fake approval,
 approver call or apply was used. Release must precede fresh final preflight
@@ -1421,7 +1821,7 @@ priorities remain unchanged. Solgar is not investigated. See the
 Older checkpoints below remain historical; the six PR534 offers are already
 imported and are not repeated by this sprint.
 
-**14 November targeted protein-family correction — CODE COMPLETE / DRAFT ONLY:**
+**14 November targeted protein-family correction â€” CODE COMPLETE / DRAFT ONLY:**
 The separately authorized six-SKU investigation reused the existing backlog and
 manufacturer evidence, then authenticated fresh Partnerize evidence and current
 production READ ONLY state. H&B remains72/72/72, CURRENT264 pending=[]. All six
@@ -1451,7 +1851,7 @@ fingerprints](evidence/HB-FAMILY-GUARD-2026-11-14.json). Final remote CI/securit
 results belong to the one Draft PR; production release and commercial execution
 remain separately gated.
 
-**13 November PR531 release preparation — OWNER AUTHORIZED / PRODUCTION VERIFICATION PENDING:**
+**13 November PR531 release preparation â€” OWNER AUTHORIZED / PRODUCTION VERIFICATION PENDING:**
 The owner authorized final cleanup, mandatory verification, exactly one squash
 merge and production verification of the existing shared correction. Commercial
 execution of Soft cartons037527/037563/037613 remains separately gated;
@@ -1460,7 +1860,7 @@ phrases Caramel Cashew/Rocky Road are removed from family keys only in explicit
 bar-name context. Exact flavour, unit, pack, canonical-target and GTIN contracts
 remain independent. Existing gram/bar variants derive total mass from per-bar
 size and pack_count; current read projections carry that field, PDP facts show
-12 ×55g (660g total), and bar comparison/offer labels retain exact packs.
+12 Ã—55g (660g total), and bar comparison/offer labels retain exact packs.
 No stored sizes, verification flags, query count, indexing gate or runtime
 architecture is changed. Existing focused tests, quick/full gates, TypeScript,
 ESLint and isolated build pass. Real local V2 SQL scenarios remain explicitly
@@ -1485,7 +1885,7 @@ them under `tmp/retailer-feeds/pr531-release-20261113/`. RA-001, suspended RA-00
 and SEO priorities remain unchanged.
 See [bounded preparation evidence](evidence/BAREBELLS-SOFT-SHARED-PREPARATION-2026-11-13.json).
 
-**13 November PR530 release preparation — OWNER AUTHORIZED / PRODUCTION VERIFICATION PENDING:**
+**13 November PR530 release preparation â€” OWNER AUTHORIZED / PRODUCTION VERIFICATION PENDING:**
 The owner authorized cleanup, verification, squash merge and production postflight
 of this existing correction; commercial imports and approvals remain prohibited.
 The base has no Vercel configuration. The temporary branch-only deployment
@@ -1499,7 +1899,7 @@ The release must retain the final-head CI, exact squash deployment and independe
 read-only postflight receipts before declaring production verification complete.
 No new SQL, workflow, importer or commercial authority is introduced.
 
-**13 November generic cream-flavour preparation — HISTORICAL LOCAL VERIFICATION:**
+**13 November generic cream-flavour preparation â€” HISTORICAL LOCAL VERIFICATION:**
 The shared safe-create cream-word check incorrectly excluded an exact existing
 protein variant named Vanilla Ice Cream. The narrow generic correction removes
 only recognised flavour phrases from that one exclusion check in protein-powder
@@ -1529,7 +1929,7 @@ decisions remain unchanged; the next focused evidence pass is the eight Applied
 Nutrition barcode/version cases. RA-001, suspended RA-004 and SEO priorities stay
 unchanged. See [preparation evidence](evidence/CREAM-FLAVOUR-TWO-CANDIDATE-PREPARATION-2026-11-13.json).
 
-**12 November reviewed GTIN migration264 — DATABASE VERIFIED / REPOSITORY CLOSEOUT PREPARED:**
+**12 November reviewed GTIN migration264 â€” DATABASE VERIFIED / REPOSITORY CLOSEOUT PREPARED:**
 Owner-authorized standard runner rehearsal PASS (`committed:false`) rolled back;
 independent readback found all207 original functions, owners and ACL unchanged.
 One guarded apply PASS (`committed:true`) then advanced production263 to264,
@@ -1547,7 +1947,7 @@ matching production deployment metadata. Historical preparation records remain. 
 and [rollback, apply and independent verification](evidence/REVIEWED-GTIN-PRODUCTION-264-VERIFICATION-2026-11-12.json).
 RA-001, suspended RA-004 and SEO priorities are unchanged.
 
-**12 November reviewed cross-retailer GTIN contract — LOCAL VERIFIED / NOT DEPLOYED:**
+**12 November reviewed cross-retailer GTIN contract â€” LOCAL VERIFIED / NOT DEPLOYED:**
 Production remains on main `eb4dd1b63adff40849f35af62e73dec1cd22524c`, CURRENT263,
 with H&B16 mappings/offers2/2. Read-only closeout confirms both prior offers and
 initial histories unchanged. No import, approval, migration, schedule or refresh
@@ -1582,7 +1982,7 @@ any separately scoped refresh activation. No refresh automation is built here.
 See [preparation evidence](evidence/REVIEWED-CROSS-RETAILER-GTIN-PREPARATION-2026-11-12.json).
 RA-001, suspended RA-004 and the SEO priority order are unchanged.
 
-**11 November H&B ID16 canary compatibility — LOCAL DRY-RUN PASS / NOT RELEASED:**
+**11 November H&B ID16 canary compatibility â€” LOCAL DRY-RUN PASS / NOT RELEASED:**
 Main remains `ff3a7c96b07fd52242de8845a95d7600e9556f48`. The earlier owner-approved
 identity-only bootstrap is complete: retailer16 is `Holland & Barrett`, persisted
 slug `holland-barrett`. This task neither repeats bootstrap nor changes that row.
@@ -1617,7 +2017,7 @@ execution gates remain required. No production/STAGING writes, commercial
 approval, mapping/offer creation, migration, dispatch or Six Pack change occurred
 in this task. RA-001, suspended RA-004 and SEO-20 priority remain unchanged.
 
-**11 November shared affiliate URL SQL — COMMITTED / REPOSITORY CLOSEOUT PREPARED:**
+**11 November shared affiliate URL SQL â€” COMMITTED / REPOSITORY CLOSEOUT PREPARED:**
 Starting main is `730ac3876554162da85285333cc85720fde6189c`. The owner-authorized
 existing applicator ran exactly once at `2026-11-11T17:22:05Z` and returned
 `PASS / committed:true`. Production ledger advanced from 262 to 263 with actual
@@ -1646,7 +2046,7 @@ normal refreshes can fail closed on ledger drift. This is not a claim that
 production repository controls are CURRENT or that automation is fully restored.
 RA-001, suspended RA-004 and the SEO priority order remain unchanged.
 
-**11 November Six Pack MerchantReturnPolicy compatibility — LOCAL VERIFIED / RELEASE NOT AUTHORIZED:**
+**11 November Six Pack MerchantReturnPolicy compatibility â€” LOCAL VERIFIED / RELEASE NOT AUTHORIZED:**
 Base/main is `f6804e2c152d53fc23fdbbce53fc9b24ca8b5e15`. Failed dry-run
 [42993369560](https://github.com/SupplementScout/supplementscout/actions/runs/42993369560),
 artifact13843875553, retained complete HTTP200 documents for2819,28570 and7565.
@@ -1659,7 +2059,7 @@ commercial-property, canonical, identity, source-health and freshness checks rem
 No shared reader, GTIN guard, approval, executor, writer, scope or workflow changes.
 
 The three retained pages use existing UNBUYABLE_SIMPLE_OFFER_UNRESOLVED /
-UNBUYABLE_PARENT_VARIANTS_UNRESOLVED isolation. Mapping2241 and2613–2615/2674
+UNBUYABLE_PARENT_VARIANTS_UNRESOLVED isolation. Mapping2241 and2613â€“2615/2674
 remain SOURCE_VARIANT_MISSING, proposed_offer=null, without price/stock/URL/freshness
 plans or approvals;7565 remains commercially UNVERIFIED. The full-scope local test
 combines these3 actual documents with274 existing synthetic pages:504 ACTIVE+2
@@ -1707,7 +2107,7 @@ establish present production freshness. Any manual guarded apply needs separate 
 authorization and its own new capture. Old/incomplete artifacts are never applied.
 RA-001 unchanged;RA-004 remains suspended; scheduled rollout stability is not advanced.
 
-**10 November final schedule restoration — OWNER-APPROVED RELEASE:**
+**10 November final schedule restoration â€” OWNER-APPROVED RELEASE:**
 Starting main is `60470af1da8a8a88f2bf0611b60d634b863333f5`. The owner authorizes
 one minimal PR, standard squash merge after required checks, the existing normal
 scheduled writes/publication, and observation of three natural cycles. Before
@@ -1763,7 +2163,7 @@ reopen development; source/integrity failure or unauthorized writes are incident
 No further development is planned without such an incident. RA-001 unchanged;
 RA-004 remains suspended. Older entries below are historical.
 
-**10 November final bounded closeout — RELEASE VERIFIED / SIX DRAFT:**
+**10 November final bounded closeout â€” RELEASE VERIFIED / SIX DRAFT:**
 Owner-approved PR519 merged unchanged as
 `fbc99f848129ea0753d6514b116b34cba5c53884` (tree equals approved
 `b7b506eb6ae8d50642fe18cbe4754e8d8ec5dc49`). Main Quality Gate
@@ -1802,7 +2202,7 @@ Publication, apply and schedule restoration require separate approvals and
 fresh evidence; stability requires three ordinary scheduled cycles after that.
 RA-001 unchanged; RA-004 remains suspended. Older entries below are historical.
 
-**10 November Fit House Automatic Review Queue restoration — DRAFT PREPARATION:**
+**10 November Fit House Automatic Review Queue restoration â€” DRAFT PREPARATION:**
 The same PR519 now enforces the versioned owner HOLD1938 before stock plan/card
 construction and registration, and reuses canonical Shopify options plus existing
 flavour normalization for commercial identity. Present conflicts and unknown
@@ -1825,7 +2225,7 @@ RA-001 unchanged; RA-004 suspended. See the [bounded preparation and release
 boundary](FIT-HOUSE-AUTOMATIC-REVIEW-RESTORATION-2026-11-10.md). Earlier entries
 are historical; this is not a production restoration claim.
 
-**10 November exact Fit House confirmation gate — DRAFT PREPARATION:** main
+**10 November exact Fit House confirmation gate â€” DRAFT PREPARATION:** main
 98d5b1297e74688ab6439f24c7a6a8e162734eb3 released517. Read-only run42692247024
 returned261 confirmations+19 stock review+4 source-missing review, SQL PASS14
 batches, zero writes. Owner execution stopped before any write because no native
@@ -1839,7 +2239,7 @@ dispatch, merge, production write or schedule restart in this task; both schedul
 remain PAUSED. RA-001 unchanged, RA-004 suspended. Earlier preparation entries are
 historical. See the [bounded gate and release procedure](FIT-HOUSE-EXACT-CONFIRMATIONS-2026-11-10.md).
 
-**9 November final targeted repair — DRAFT PREPARATION:** #516 is merged on
+**9 November final targeted repair â€” DRAFT PREPARATION:** #516 is merged on
 main800497966452f9c777102b7e6db2c0bd736d0a1f. The one new Fit read-only
 run42676328398 captured231 products/326 variants, then exposed the consumed
 owner-contract veto again:261 unchanged+19 stock observations+4 missing rows.
@@ -1861,7 +2261,7 @@ publication, approval, migration or recovery in this preparation. RA-001
 unchanged, RA-004 remains suspended. Earlier entries are historical. See the
 [bounded implementation evidence](evidence/TARGETED-FIT-SIX-REPAIR-2026-11-09.json).
 
-**9 November two-retailer quarantine preparation — current bounded task:**
+**9 November two-retailer quarantine preparation â€” current bounded task:**
 #515 is merged as2f669cd6, main CI42655256357/Guardian42655256546 passed,
 and the exact production deployment was READY. Six read-only run42656307444
 completed capture (271 parsed/6 isolated parents,490+14 mappings), then BLOCKED
@@ -1888,7 +2288,7 @@ offline;8628 remains unverified. No new Six run is authorized or performed.
 RA-001 unchanged, RA-004 suspended, both schedules PAUSED. See the
 [bounded technical isolation receipt](SIX-PACK-TECHNICAL-ISOLATION-2026-11-09.md).
 
-**9 November bounded blocker repair — DRAFT PREPARATION:** the owner authorized
+**9 November bounded blocker repair â€” DRAFT PREPARATION:** the owner authorized
 one minimal existing-path fix, offline tests and one draft PR, without merge,
 production writes, migrations, retailer dry-runs or schedule restart. Fit House
 run42637602428 exposed historical audited rows being required in active scope;
@@ -3435,7 +3835,7 @@ readbacks below are historical as-of evidence; no repeated full audit or natural
 schedule monitoring was performed in this code-preparation scope. Homepage and
 issue#497 remain outside scope.
 
-## 7 November 2026 authorized restoration — merged, read back, blocked safely
+## 7 November 2026 authorized restoration â€” merged, read back, blocked safely
 
 This entry supersedes the earlier incident's no-merge/no-dispatch boundary only
 as expressly authorized by the owner's next instruction: standard merge #499,
@@ -3444,7 +3844,7 @@ automation, and current Jon's/Whey readback/recovery preparation. It does not
 authorize additional application logic, migration, fabricated exact approval,
 arbitrary owner/service-role fallback or replay. No new runtime was created.
 
-### 6 Pack — PARSER_DEPLOYED / LIVE_DRY_RUN_BLOCKED
+### 6 Pack â€” PARSER_DEPLOYED / LIVE_DRY_RUN_BLOCKED
 
 PR [#499](https://github.com/SupplementScout/supplementscout/pull/499) merged
 normally at18:40:42UTC as **b253a5c5b54b3bef84777d4862cbb9f2c5ed136f**.
@@ -3478,7 +3878,7 @@ variation attributes do not match their declared options`. Variant4708,
 `Chocolate caramel hazelnut`, is present in the buy-box variations, explicit
 `selected` value, visible selected label and matching JSON-LD Product node, but
 absent from the five declared dropdown options. It is approved mapping2255 /
-offer2069 /canonical product129 /variant2004. Price£59.99 and in-stock state
+offer2069 /canonical product129 /variant2004. PriceÂ£59.99 and in-stock state
 are source observations, not approved writes. The existing reader catches the
 adapter's plain Error and relabels it `SOURCE_UNAVAILABLE`, hiding the parser
 reason. This is not demonstrated network failure.
@@ -3492,7 +3892,7 @@ retained4705 regression and negative mutations. This is additional logic beyond
 #499 and requires owner authorization. **SCHEDULED_APPLY_NOT_YET_VERIFIED**;
 do not wait indefinitely for a future schedule or claim production recovery.
 
-### Jon's and Whey — actual blocker identified, no close executed
+### Jon's and Whey â€” actual blocker identified, no close executed
 
 The approved validator diagnostic
 [42402555453](https://github.com/SupplementScout/supplementscout/actions/runs/42402555453)
@@ -3627,9 +4027,9 @@ description carries the remote closeout; no new implementation PR or result-only
 commit was created. Pre/post Project Guardian PASS. No global ALL_PASS or
 restored-retailer claim; local raw evidence remains ignored.
 
-## 7 November 2026 existing-path incident — diagnosis and bounded parser fix
+## 7 November 2026 existing-path incident â€” diagnosis and bounded parser fix
 
-### Selected-default follow-up — prepared for review, not deployed
+### Selected-default follow-up â€” prepared for review, not deployed
 
 PR #499 merged as `b253a5c5b54b3bef84777d4862cbb9f2c5ed136f`.
 The authorized complete dry-run `42402480456` safely stopped on product4705
@@ -3704,7 +4104,7 @@ still outstanding.
 
 ### Bounded current evidence
 
-Read-only Actions inventory covers 4–7 November, 309 runs at capture. All latest
+Read-only Actions inventory covers 4â€“7 November, 309 runs at capture. All latest
 retailer refreshes below are genuine `schedule` events on
 `9eeddc65c5c5c1385f441b8877287a305505e749`, before the homepage merge. Thus these
 failures do not originate in the homepage release. A successful workflow is
@@ -3756,7 +4156,7 @@ explicit permission/evidence gap.
 - PR #495 (`8d03526d...`) preserves native pending workflow runs; #496
   (`9eeddc65...`) supplies the already-existing cancelled-dispatch closeout.
   Owner audit artifact of `42374411325` at12:53:54UTC proves original reviews
-  3747–3753 EXECUTED,3745/3746 EXPIRED with FAILED requests, and active execution
+  3747â€“3753 EXECUTED,3745/3746 EXPIRED with FAILED requests, and active execution
   count0. New decisions3963/3964 for those latter two offers already executed
   in others' runs `42363813299` / `42363823538`, each one stock update plus19
   freshness confirmations, postflight/idempotency PASS. No recovery of those
@@ -3797,7 +4197,7 @@ all other retailers remain unchanged. No executor or approval behavior changes.
 The reduced public-source fixture
 `scripts/test-fixtures/six-pack-theme-product-6303.html` reproduces the same
 `SOURCE_SCHEMA_MISMATCH` before the fix and passes after. The untouched retained
-capture also passes offline after: variants6305–6309 all£24.99, Pineapple OOS,
+capture also passes offline after: variants6305â€“6309 allÂ£24.99, Pineapple OOS,
 the other four in stock. No second external source request was made. Source
 SHA256: `c6b6d1d106a7dd7c0bd8e56ee99b0f14d8fb1cd97f58ea67852e75d0f1f994f3`.
 Negative cases keep malformed/duplicate/unknown/mismatched data blocked; existing
@@ -3815,7 +4215,7 @@ Pre-update Guardian PASS; post-update Guardian and final checks recorded in PR.
 Large logs and retained source stay ignored under `tmp/incident-evidence/`;
 only the reduced public fixture and this existing ledger are committed.
 
-### Exact subsequent production boundary — not executed
+### Exact subsequent production boundary â€” not executed
 
 After review and separate owner merge/recovery authorization: merge the exact
 verified fix, then authorize one existing `six-pack-offer-refresh.yml`
@@ -3847,7 +4247,7 @@ performed **zero production business/control writes, zero production workflow di
 zero approvals, zero migration/configuration changes and no merge**. CI-only
 dispatches, if performed, are isolated and recorded separately in the PR.
 
-**6 November shared production-write pending-run preservation incident —
+**6 November shared production-write pending-run preservation incident â€”
 `CODE_COMPLETE`:** eleven owner-approved 10 Reps Review Queue decisions each
 created the intended exact `workflow_dispatch` run. Two completed, while nine
 were cancelled before worker execution because GitHub's default concurrency
@@ -3878,7 +4278,7 @@ and no retry is part of this change. Pre/post Project Guardian, focused tests
 and the local quick and full Quality Gates pass. PR CI, merge and fresh
 production evidence remain acceptance gates.
 
-**6 November RA-LEDGER-03 deterministic migration repository closeout —
+**6 November RA-LEDGER-03 deterministic migration repository closeout â€”
 `CODE_COMPLETE`:** the existing selected-migration lifecycle now derives one
 exact post-apply binding from the same shared migration inventory, exclusions,
 applied exclusions, ordered pending list and canonical fingerprint algorithm as
@@ -3924,7 +4324,7 @@ database or workflow writes. Final local gates, PR CI and merge evidence are
 the remaining acceptance gates.
 
 **6 November owner-authorized Review Queue fallback cadence reduction and
-stagger correction — `CODE_COMPLETE`:** after the existing server-side
+stagger correction â€” `CODE_COMPLETE`:** after the existing server-side
 immediate dispatcher was enabled, the owner explicitly selected a 30-minute
 fallback because a five-minute recovery window is not operationally required.
 The first implementation changed the one existing
@@ -3958,7 +4358,7 @@ Gates and the production build pass. PR CI, merge and the first ordinary
 staggered 30-minute scheduled run remain acceptance evidence; no synthetic
 worker dispatch is authorized.
 
-**5 November RA-SCHED-01 Review Queue worker scheduler liveness —
+**5 November RA-SCHED-01 Review Queue worker scheduler liveness â€”
 `READY_FOR_NATURAL_VERIFICATION`:** the existing shared Automation Reliability
 Watchdog now has one declarative global platform check for
 `automation-review-queue-worker.yml`. It queries only the newest GitHub Actions
@@ -3981,7 +4381,7 @@ database write and does not alter the active Gladiator adoption scope. Final
 acceptance is the first ordinary watchdog schedule after merge; a manual
 watchdog dispatch is explicitly excluded.
 
-**5 November shared production migration-ledger regression — repository
+**5 November shared production migration-ledger regression â€” repository
 correction ready for verification:** production readback proves ledger `260`
 with fingerprint
 `17a00891dff4e0a4f53050a018594fd505aa0aabc02b5281580b42895d7fd61e`,
@@ -4001,7 +4401,7 @@ audit found no repository regression; missing scheduled run records and the
 manual HTTP `500` remain an external GitHub scheduling/API incident. Evidence:
 [`production-migration-ledger-retailer-automation-regression-2026-11-05.md`](../rollouts/production-migration-ledger-retailer-automation-regression-2026-11-05.md).
 
-**4 November Review Queue hard-price contract incident — repository correction
+**4 November Review Queue hard-price contract incident â€” repository correction
 prepared, production migration pending:** audit PR `#476` confirmed that the
 eBay producer and protected worker supported `HARD_PRICE_ANOMALY`, while the
 JavaScript publisher, SQL publication function and eBay adapter omitted it.
@@ -4026,7 +4426,7 @@ run, cutover or retry is not authorized by this reset.
 See
 [`evidence/RA-STABILIZATION-RESET-2026-09-29.md`](evidence/RA-STABILIZATION-RESET-2026-09-29.md).
 
-**26 October Gladiator shared-pipeline adoption preparation — local evidence
+**26 October Gladiator shared-pipeline adoption preparation â€” local evidence
 ready for Draft PR:** the fresh read-only production scope contains exactly
 `603` existing mappings and `603` offers for retailer `15`; the deterministic
 approved manifest SHA-256 is
@@ -4045,7 +4445,7 @@ exposes Gladiator only as manual `dry-run` shadow; schedule/apply remains
 disabled. Next gate after review is a separately authorized STAGING migration
 and shadow proof. Branch: `automation/gladiator-shared-pipeline-adoption`.
 
-**15 October post-closeout mixed-partition incident — verified complete:**
+**15 October post-closeout mixed-partition incident â€” verified complete:**
 ordinary shared run `38532219108` captured a healthy 10 Reps source and produced
 `917` executable rows plus `33` review rows across the unchanged `950`-offer
 scope. The review scope contained `22` source-missing identities isolated before
@@ -4076,7 +4476,7 @@ was used. RA-STAB-02 is `VERIFIED_COMPLETE`.
 Evidence:
 [`evidence/RA-STAB-02-ORDINARY-CLOSEOUT-2026-10-15.json`](evidence/RA-STAB-02-ORDINARY-CLOSEOUT-2026-10-15.json).
 
-**13 October ordinary observation closeout — verified complete:** the affected
+**13 October ordinary observation closeout â€” verified complete:** the affected
 Whey Okay and shared Fit House/10 Reps guarded paths completed three consecutive
 ordinary scheduled intervals on 11, 12 and 13 October. Their six source runs
 passed capture/dry-run, Review Queue source binding, guarded apply, database
@@ -4089,7 +4489,7 @@ widening, manually initiated production write or runtime change was counted. RA-
 `VERIFIED_COMPLETE` at `3/3`; RA-004 remains `BLOCKED` and is not reopened by
 this closeout. Evidence: [three-interval closeout](evidence/RA-STAB-01-THREE-ORDINARY-INTERVAL-CLOSEOUT-2026-10-13.json).
 
-**10 October shared execution/review partition incident — correction prepared:**
+**10 October shared execution/review partition incident â€” correction prepared:**
 ordinary shared run `38039918378` captured a healthy Fit House source and
 correctly produced `275` executable confirmations plus `11` isolated review
 rows across the immutable `286`-offer scope. It failed closed before apply at
@@ -4107,7 +4507,7 @@ rewrite the failed scheduled interval or advance the `0/3` ordinary counter.
 Evidence:
 [`evidence/RA-STAB-01-SHARED-REVIEW-SOURCE-PARTITION-CONTRACT-PREPARATION-2026-10-10.json`](evidence/RA-STAB-01-SHARED-REVIEW-SOURCE-PARTITION-CONTRACT-PREPARATION-2026-10-10.json).
 
-**10 October shared partition live proof — complete; ordinary observation
+**10 October shared partition live proof â€” complete; ordinary observation
 pending:** PRs `#331` and `#332` merged the common contract correction. Fresh
 attempt `38049959238` failed closed before apply and proved that the current
 review partition contains ten owner-deferred stock rows plus one independently
@@ -4146,7 +4546,7 @@ Every task records:
 - owner approval reference:
 - rollback result:
 
-## RA-STAB-02 — 10 Reps mixed Review Queue partition incident
+## RA-STAB-02 â€” 10 Reps mixed Review Queue partition incident
 
 **Status:** `VERIFIED_COMPLETE`
 
@@ -4185,7 +4585,19 @@ active. Return to the Operating Plan sequence: prepare the separately
 owner-approved GYM HIGH participation in SEO-15 through the existing bounded
 source-release mechanism and its own guarded evidence.
 
-## RA-STAB-01 — Existing-path production stabilization
+## RA-STAB-01 â€” Existing-path production stabilization
+
+**13 December 2026 unchanged Review Queue evidence — local qualification.**
+Natural Discount run [49171665730](https://github.com/SupplementScout/supplementscout/actions/runs/49171665730)
+superseded and recreated 17 pending cards whose proposals were unchanged.
+The shared publisher can refresh those same card IDs when only source provenance
+changes and the replacement capture is newer. The archived replay produces 17
+refreshes instead of 34 create/supersede operations. The existing atomic RPC checks
+the locked prior state and keeps each refresh in the existing review audit trail.
+Disposable PostgreSQL verified exact refresh, tamper rejection, protected owner
+decisions, replay without writes and rollback. Approved decisions retain their
+original bindings. The SQL proposal stays outside the migration inventory and
+the runtime requires a matching applied ledger entry before enabling the change.
 
 **Status:** `VERIFIED_COMPLETE`
 
@@ -4229,7 +4641,7 @@ new importer/executor and direct database write.
    debt and zero-unrelated-change proof. Only then decide whether artifact-first
    RA-004 may reopen.
 
-**First checkpoint — complete:** documentation reset and current-state read-only
+**First checkpoint â€” complete:** documentation reset and current-state read-only
 capture. Watchdog run `36564343116`, generated
 `2026-09-29T11:51:54.990Z`, inspected all 12 configured retailers, reported six
 failures and made zero database writes. The classified inventory and retained
@@ -4276,7 +4688,7 @@ automatic transition between phases. Read-only `schema-verify` and
 cannot execute either write phase, and no credential is read until the
 phase-specific authorization has passed locally.
 
-**Prepared command boundary — not execution authority:**
+**Prepared command boundary â€” not execution authority:**
 
 - `node scripts/ra-stab-01-production-recovery.js --phase=status` validates the
   tracked preparation and migration SHA locally and reports `NOT_AUTHORIZED`;
@@ -4289,7 +4701,7 @@ phase-specific authorization has passed locally.
 - no command here authorizes a retriever retry, retailer refresh, offer apply,
   price-history write, identity change, RA-004 replay or next phase.
 
-**Schema phase — complete:** after PR `#146`
+**Schema phase â€” complete:** after PR `#146`
 merged as `1e635a6da8565bfeba300b3f5b0d96d30320fb59`, the owner separately
 authorized only `SCHEMA_DEPLOYMENT`. The one-shot coordinator applied excluded
 migration `20260929133000_extend_expired_sequential_plan_close.sql` at SHA-256
@@ -4304,7 +4716,7 @@ history row was changed. The schema authorization is consumed and cannot grant
 another phase. Evidence:
 [`evidence/RA-STAB-01-PRODUCTION-SCHEMA-DEPLOYMENT.json`](evidence/RA-STAB-01-PRODUCTION-SCHEMA-DEPLOYMENT.json).
 
-**Control recovery — complete; observation pending:** after independent schema
+**Control recovery â€” complete; observation pending:** after independent schema
 verification, the owner separately authorized exactly one `CONTROL_RECOVERY`
 attempt for the bound 10 Reps parent, 19-child manifest and expired unconsumed
 approval. The existing close RPC completed at `2026-09-29T15:38:23.742118Z`.
@@ -4321,7 +4733,7 @@ The sole global active-parent blocker is therefore closed. RA-STAB-01 remains
 ordinary schedule intervals and correlated evidence before closeout. Do not
 manufacture those intervals by manually retrying a retailer.
 
-**Immediate post-recovery watchdog — baseline recorded:** run `36592696720`
+**Immediate post-recovery watchdog â€” baseline recorded:** run `36592696720`
 executed from `main` commit `07fea3e9bf38a67a1457ef65dfbaf2c8f9277455`
 through the existing `production-readonly` workflow. It inspected all 12
 retailers at `2026-09-29T15:46:28.977Z`, made zero database writes and reported
@@ -4350,9 +4762,9 @@ reports an active-plan or control-lifecycle block, stop and classify it as a
 regression; otherwise retain its exact run, artifact, postflight and idempotency
 evidence.
 
-**Evidence-preservation audit — complete, replay bundle incomplete:** while the
+**Evidence-preservation audit â€” complete, replay bundle incomplete:** while the
 ordinary schedules are pending, a read-only repository audit sealed the current
-RA-000–004 evidence inventory. RA-000–003 decisions and local deterministic
+RA-000â€“004 evidence inventory. RA-000â€“003 decisions and local deterministic
 fixtures are reconstructable. The terminal RA-004 closeout, selector closure,
 two credential revocations, five allowed source-observation evidence writes and
 zero business/control-canary mutations are tracked. Four private artifacts are
@@ -4668,7 +5080,7 @@ closed. The preserved index narrows the future artifact-first gap without
 authorizing a capture, replay or retailer run. Evidence:
 [`evidence/RA-STAB-01-EVIDENCE-PRESERVATION-AUDIT.json`](evidence/RA-STAB-01-EVIDENCE-PRESERVATION-AUDIT.json).
 
-**Current 12-path classification — complete; observation continues:** the
+**Current 12-path classification â€” complete; observation continues:** the
 timestamped read-only classification of watchdog `36852261994` assigns every
 current result to the RA-STAB vocabulary with no unclassified failure. Two
 older ordinary failures (Discount Supplements and KIOR Health) remain in the
@@ -4724,7 +5136,7 @@ recovered paths still do not constitute a full cross-path interval, so the
 counter remains `0/3`. Evidence:
 [`evidence/RA-STAB-01-CURRENT-CLASSIFICATION-2026-10-01.json`](evidence/RA-STAB-01-CURRENT-CLASSIFICATION-2026-10-01.json).
 
-**2 October ordinary observation — no interval credit; one bounded contract
+**2 October ordinary observation â€” no interval credit; one bounded contract
 repair:** natural schedules on `0bf7ff42` live verified the Fit House zero-action
 producer fix and the shared Discount ledger correction. Whey Okay, Jon's,
 Simply and Dolphin also completed with guarded postflight/idempotency evidence.
@@ -4745,7 +5157,7 @@ as `9af3e7e4`; Project Guardian and the full Quality Gate passed again on merged
 live closure. Evidence:
 [`evidence/RA-STAB-01-ORDINARY-OBSERVATION-2026-10-02.json`](evidence/RA-STAB-01-ORDINARY-OBSERVATION-2026-10-02.json).
 
-**2 October recurring-backlog owner decision pack — D1 recorded, no write authority:**
+**2 October recurring-backlog owner decision pack â€” D1 recorded, no write authority:**
 ordinary run `36987322039` confirms one bounded decision scope rather than a
 new implementation defect. Fit House again produced the exact 14 deferred stock
 rows at source fingerprint `8074eefe...d6e991`: five false-to-true and nine
@@ -4766,7 +5178,7 @@ or RA-004 action; the ordinary counter remains `0/3`.
 Evidence:
 [`evidence/RA-STAB-01-BACKLOG-OWNER-DECISION-PACK-2026-10-02.json`](evidence/RA-STAB-01-BACKLOG-OWNER-DECISION-PACK-2026-10-02.json).
 
-**2 October delayed natural KIOR readback — path pass, no interval credit:**
+**2 October delayed natural KIOR readback â€” path pass, no interval credit:**
 scheduled run `37017432524` started without manual dispatch on `main` commit
 `a6bf579f` and completed all guarded stages. The exact 11 approved mappings and
 offers classified `VERIFY_NO_CHANGE`; apply made 11 freshness-only business
@@ -4783,7 +5195,7 @@ Fit House/10 Reps backlog, 6 Pack source incident, eBay contract incident and
 earlier watchdog boundary. No retry or baseline change is authorized. Evidence:
 [`evidence/RA-STAB-01-KIOR-NATURAL-READBACK-2026-10-02.json`](evidence/RA-STAB-01-KIOR-NATURAL-READBACK-2026-10-02.json).
 
-**2 October 10 Reps identity classification — read-only, no patches:** the 16
+**2 October 10 Reps identity classification â€” read-only, no patches:** the 16
 recurring `SOURCE_VARIANT_MISSING` rows separate into five evidence classes,
 not 16 implementations. Twelve CNP identities were already reviewed OOS in
 existing hash-bound manifests and remain missing; RYSE offer `3384` is already
@@ -4841,7 +5253,7 @@ This review made zero database, catalogue or Review Queue writes and leaves the
 ordinary counter at `0/3`. Evidence:
 [`evidence/RA-STAB-01-D1-IMPLEMENTATION-REVIEW-2026-10-02.json`](evidence/RA-STAB-01-D1-IMPLEMENTATION-REVIEW-2026-10-02.json).
 
-**3 October natural watchdog readback — stable red partition, no interval
+**3 October natural watchdog readback â€” stable red partition, no interval
 credit:** scheduled watchdog runs `37070747208` and `37098906183` both ran on
 merged `main` commit `7470cf4`, inspected all 12 retailers, made zero database
 writes and produced the same closeout snapshot and exact five-retailer failure
@@ -4863,7 +5275,7 @@ atomic ordinary counter remains `0/3`; next evidence must be the post-fix natura
 eBay schedule followed by a later natural watchdog. Evidence:
 [`evidence/RA-STAB-01-NATURAL-WATCHDOG-READBACK-2026-10-03.json`](evidence/RA-STAB-01-NATURAL-WATCHDOG-READBACK-2026-10-03.json).
 
-**3 October Jon's five-row identity classification — read-only, no rebind:**
+**3 October Jon's five-row identity classification â€” read-only, no rebind:**
 the exact five `SOURCE_VARIANT_MISSING` rows recur across the 1 and 2 October
 natural captures. Four are already OOS and stay unchanged. Offer `1197` is old
 Fruit Salad; its apparent SKU successor `CNP27003` is already correctly bound by
@@ -4881,7 +5293,7 @@ catalogue or control write and no new code path is authorized; the counter stays
 `0/3`. Evidence:
 [`evidence/RA-STAB-01-JONS-IDENTITY-AUDIT-2026-10-03.json`](evidence/RA-STAB-01-JONS-IDENTITY-AUDIT-2026-10-03.json).
 
-**3 October WooCommerce source-failure scoping correction — locally verified,
+**3 October WooCommerce source-failure scoping correction â€” locally verified,
 awaiting review and natural evidence:** repeated product-`4150` terminal HTTP
 404 evidence exposed a general contract mismatch rather than a 6 Pack identity
 rule. The existing shared mapped WooCommerce reader continued after every
@@ -4919,7 +5331,7 @@ partition. Do not dispatch it manually and do not pre-authorize a watchdog
 baseline change. Evidence:
 [`evidence/RA-STAB-01-WOOCOMMERCE-SOURCE-FAILURE-SCOPING-2026-10-03.json`](evidence/RA-STAB-01-WOOCOMMERCE-SOURCE-FAILURE-SCOPING-2026-10-03.json).
 
-**3 October post-fix natural 6 Pack and eBay readback — both production paths
+**3 October post-fix natural 6 Pack and eBay readback â€” both production paths
 pass, central watchdog correlation correction locally verified:** natural 6 Pack
 run `37111838580` on merge `be4a54f` completed the full guarded sequence. Its
 fresh partition was `506 = 492 execution + 14 review`, with zero blocked rows.
@@ -4937,8 +5349,8 @@ Natural eBay run `37117068397` on the same merge completed `237 = 145 execution
 and same-run idempotency passed with zero commercial, URL or price-history
 delta. The existing reconciliation publisher then created 37 current Review
 Queue rows, refreshed 55, superseded 21 and resolved two by source, with zero
-catalogue writes. The 92 current review rows — 34 commercial, 50 identity and
-eight source failures — are genuine decision debt and are not widened into an
+catalogue writes. The 92 current review rows â€” 34 commercial, 50 identity and
+eight source failures â€” are genuine decision debt and are not widened into an
 automatic scope.
 
 The later natural watchdog `37120043308` correlated the 6 Pack success but
@@ -4963,7 +5375,7 @@ dispatch a retailer manually.
 Evidence:
 [`evidence/RA-STAB-01-NATURAL-SIX-PACK-EBAY-READBACK-2026-10-03.json`](evidence/RA-STAB-01-NATURAL-SIX-PACK-EBAY-READBACK-2026-10-03.json).
 
-**3 October five-retailer review-debt map — read-only grouping, no per-offer
+**3 October five-retailer review-debt map â€” read-only grouping, no per-offer
 patch programme:** the current Fit House, 10 Reps, Jon's, 6 Pack and eBay
 evidence contains 141 review rows, but they reduce to four operational
 workstreams: 18 terminal no-catalogue-change candidates, 61 commercial decision
@@ -4983,7 +5395,7 @@ first natural watchdog on merge `a9bc49f` is still required before another
 implementation starts. Evidence:
 [`evidence/RA-STAB-01-REVIEW-DEBT-DECISION-MAP-2026-10-03.json`](evidence/RA-STAB-01-REVIEW-DEBT-DECISION-MAP-2026-10-03.json).
 
-**3 October natural watchdog after the alternate-stage merge — eBay verified,
+**3 October natural watchdog after the alternate-stage merge â€” eBay verified,
 Discount history omission isolated, 10 Reps stopped before business writes:**
 scheduled watchdog `37135856072` ran on merged `main`, made zero database writes
 and reported no global infrastructure failure. It now recognizes eBay run
@@ -5014,7 +5426,7 @@ pass. Green CI remains the merge gate. The observation counter remains `0/3`.
 Evidence:
 [`evidence/RA-STAB-01-NATURAL-WATCHDOG-HISTORY-ANCHOR-2026-10-03.json`](evidence/RA-STAB-01-NATURAL-WATCHDOG-HISTORY-ANCHOR-2026-10-03.json).
 
-**3 October Review Queue usability checkpoint — one simpler view, not another
+**3 October Review Queue usability checkpoint â€” one simpler view, not another
 approval path:** the admin queue now opens on rows that require a human
 decision, states the exact question to answer and keeps status, scope and
 technical filters under one optional section. Approval is visibly separate
@@ -5039,7 +5451,7 @@ session. This checkpoint made zero production decisions or writes and does not
 change the stabilization counter (`0/3`). Evidence:
 [`evidence/RA-STAB-01-REVIEW-QUEUE-UX-SIMPLIFICATION-2026-10-03.json`](evidence/RA-STAB-01-REVIEW-QUEUE-UX-SIMPLIFICATION-2026-10-03.json).
 
-**4 October two natural watchdogs on the merged history correction — stable
+**4 October two natural watchdogs on the merged history correction â€” stable
 read-only result, no ordinary interval credit:** scheduled runs `37154045897`
 and `37180679396` both executed on merged `main` SHA `e741b01`, inspected all
 12 retailers, reported no database/global infrastructure error and made zero
@@ -5061,7 +5473,7 @@ bounded fresh read-only check of the expired 10 Reps parent and 19-child tree,
 then await new natural retailer runs and a later natural watchdog. Evidence:
 [`evidence/RA-STAB-01-NATURAL-WATCHDOGS-2026-10-04.json`](evidence/RA-STAB-01-NATURAL-WATCHDOGS-2026-10-04.json).
 
-**4 October interrupted 10 Reps registration preservation — exact control
+**4 October interrupted 10 Reps registration preservation â€” exact control
 identity retained, current state still unverified:** before GitHub artifact
 `11270160626` expires on 17 October, its immutable bundle was downloaded once
 and hash-checked. A redacted tracked record now preserves parent
@@ -5080,7 +5492,7 @@ if it needs a new migration or broader capability. No retry, close, approval,
 capture, replay or RA-004 action is authorized. Evidence:
 [`evidence/RA-STAB-01-10REPS-INTERRUPTED-CONTROL-REGISTRATION-2026-10-04.json`](evidence/RA-STAB-01-10REPS-INTERRUPTED-CONTROL-REGISTRATION-2026-10-04.json).
 
-**4 October owner-authorized 10 Reps read-only export preflight — stopped
+**4 October owner-authorized 10 Reps read-only export preflight â€” stopped
 before connection:** the owner authorized exactly one current-state export with
 no writes, retry, close or RA-004 replay. The fail-closed preflight found that
 the existing transactional control-state RPC and provider-identity correction
@@ -5094,7 +5506,7 @@ deployment of the already reviewed narrow interface and for one short-lived
 dedicated read-only identity. Evidence:
 [`evidence/RA-STAB-01-10REPS-READONLY-EXPORT-PREFLIGHT-2026-10-04.json`](evidence/RA-STAB-01-10REPS-READONLY-EXPORT-PREFLIGHT-2026-10-04.json).
 
-**4 October bounded plan-tree readback — owner authorized and locally
+**4 October bounded plan-tree readback â€” owner authorized and locally
 prepared:** deeper review proved the historical RA-004 v1 interface cannot be
 deployed to production as-is: it is bound to the staging ledger and requires
 five evidence writes before its read. The smaller safe route reuses the already
@@ -5121,7 +5533,7 @@ freshly fetched, clean merged `main`. The owner authorized this complete
 bounded package on 4 October. Preparation:
 [`evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-PREPARATION-2026-10-04.json`](evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-PREPARATION-2026-10-04.json).
 
-**4 October one-shot attempt — consumed before database authentication:** PR
+**4 October one-shot attempt â€” consumed before database authentication:** PR
 `#196` merged at `5f064c8860f7f1d97cdbf0132e89f89dc630b0fc` after green CI. The
 clean-`main` execution reached the verified-TLS boundary without the private
 Supabase Root 2021 CA and stopped with `self-signed certificate in certificate
@@ -5137,7 +5549,7 @@ authorized. The regression requires and fingerprints the CA before an attempt
 marker or credential creation. Evidence:
 [`evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-ATTEMPT-2026-10-04.json`](evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-ATTEMPT-2026-10-04.json).
 
-**4 October second one-shot readback authorization — prepared, not yet
+**4 October second one-shot readback authorization â€” prepared, not yet
 executed:** after the first authorization was terminally consumed before
 database authentication, the owner explicitly authorized one new read-only
 export on the same boundaries: no business or control writes, retry, close,
@@ -5149,7 +5561,7 @@ immutable. Execution is permitted only once from a clean, freshly fetched
 merged `main`; any attempted execution consumes this new authority. Preparation:
 [`evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-PREPARATION-V2-2026-10-04.json`](evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-PREPARATION-V2-2026-10-04.json).
 
-**4 October second one-shot attempt — consumed during capability proof, cleanup
+**4 October second one-shot attempt â€” consumed during capability proof, cleanup
 verified:** PR `#198` merged the exact preparation at `0cf8f484`. The clean
 `main` execution passed the pinned CA, repository, target, ledger and deployed
 RPC checks, then PostgreSQL evaluated `has_sequence_privilege` against the
@@ -5164,7 +5576,7 @@ a PostgreSQL regression containing the formerly triggering primary-key index;
 it changes no retailer, catalogue, approval or execution policy. Evidence:
 [`evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-ATTEMPT-V2-2026-10-04.json`](evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-ATTEMPT-V2-2026-10-04.json).
 
-**4 October third and final one-shot readback authorization — prepared, not
+**4 October third and final one-shot readback authorization â€” prepared, not
 yet executed:** after the common relation-kind capability fix merged at
 `36e4a31`, the owner explicitly authorized one final read-only export of the
 same exact parent and 19 children. V3 has its own temporary role, credential
@@ -5175,7 +5587,7 @@ consumes the authorization. Execution requires the pinned Supabase Root 2021
 CA and a clean, freshly fetched merged `main`. Preparation:
 [`evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-PREPARATION-V3-2026-10-04.json`](evidence/RA-STAB-01-10REPS-CONTROL-PLAN-READBACK-PREPARATION-V3-2026-10-04.json).
 
-**4 October third and final one-shot attempt — consumed at the effective
+**4 October third and final one-shot attempt â€” consumed at the effective
 capability boundary, cleanup verified:** PR `#200` merged the V3 preparation at
 `cb93270e`. The clean-`main` execution passed the pinned CA, repository, target,
 ledger, deployed RPC and corrected relation-kind checks. Before enabling the
@@ -5245,7 +5657,7 @@ status values and run rows are not recoverable and must not be inferred. Any
 future state read is a new owner decision. Evidence:
 [`evidence/RA-STAB-01-CENTRAL-READBACK-PRODUCTION-CLOSEOUT-2026-10-04.json`](evidence/RA-STAB-01-CENTRAL-READBACK-PRODUCTION-CLOSEOUT-2026-10-04.json).
 
-**4 October owner-authorized durable readback remediation — prepared:** the
+**4 October owner-authorized durable readback remediation â€” prepared:** the
 repository contract is reconciled to the already verified production ledger
 `224`; migration `20261004120000` moves from pending to applied-excluded without
 executing SQL. The new tracked central runner contains no migration/deploy path.
@@ -5262,11 +5674,11 @@ combined approve-and-execute action and adds deterministic complete-read order.
 Preparation:
 [`evidence/RA-STAB-01-10REPS-CENTRAL-READBACK-PREPARATION-V4-2026-10-04.json`](evidence/RA-STAB-01-10REPS-CENTRAL-READBACK-PREPARATION-V4-2026-10-04.json).
 
-**4 October durable 10 Reps readback and Review Queue verification â€” verified
+**4 October durable 10 Reps readback and Review Queue verification Ã¢â‚¬â€ verified
 complete:** PR `#205` merged at `1248d208`. The new runner made exactly one
 production status RPC and saved the validated result before cleanup. The exact
 parent remains `APPROVED`; child `0` remains `APPROVED` with its approval
-expired on 3 October, children `1`â€“`18` remain `PLANNED`, and there are no run
+expired on 3 October, children `1`Ã¢â‚¬â€œ`18` remain `PLANNED`, and there are no run
 rows. The bounded result is therefore `REGISTRATION_NON_TERMINAL_NO_RUNS`, not
 evidence of an apply. The first cleanup proof failed after the result was
 already durable; cleanup-only mode made zero status RPCs, restored `NOLOGIN`,
@@ -5284,7 +5696,7 @@ counter `0/3`. Evidence:
 [`evidence/RA-STAB-01-10REPS-CENTRAL-READBACK-V4-CLOSEOUT-2026-10-04.json`](evidence/RA-STAB-01-10REPS-CENTRAL-READBACK-V4-CLOSEOUT-2026-10-04.json) and
 [`evidence/RA-STAB-01-REVIEW-QUEUE-UX-SIMPLIFICATION-2026-10-03.json`](evidence/RA-STAB-01-REVIEW-QUEUE-UX-SIMPLIFICATION-2026-10-03.json).
 
-**5 October first natural observation after the V4 closeout — no dispatch and
+**5 October first natural observation after the V4 closeout â€” no dispatch and
 no interval credit:** scheduled watchdog `37235410756` ran on merged commit
 `f9445779`, made zero database writes and had no database or global failure.
 It still correlated retailer schedules from before that merge. Seven retailer
@@ -5301,7 +5713,7 @@ watchdog. If that fresh cycle is red only for backlog growth, use the existing
 owner-decision Review Queue path; do not change the baseline. Evidence:
 [`evidence/RA-STAB-01-POST-V4-NATURAL-OBSERVATION-2026-10-05.json`](evidence/RA-STAB-01-POST-V4-NATURAL-OBSERVATION-2026-10-05.json).
 
-**5 October shared expired-plan recovery consolidation — locally verified,
+**5 October shared expired-plan recovery consolidation â€” locally verified,
 deployment pending:** the next natural shared refresh, run `37291179712`, read
 all 950 approved 10 Reps mappings and classified 933 freshness confirmations,
 one price update and 16 review rows. It then failed closed before any write with
@@ -5322,7 +5734,7 @@ its read-only postflight; no refresh retry or RA-004 action is bundled into the
 close. Evidence:
 [`evidence/RA-STAB-01-SHARED-CONTROL-RECOVERY-PREPARATION-2026-10-05.json`](evidence/RA-STAB-01-SHARED-CONTROL-RECOVERY-PREPARATION-2026-10-05.json).
 
-**5 October shared expired-plan recovery — production verified:** PRs `211`,
+**5 October shared expired-plan recovery â€” production verified:** PRs `211`,
 `212` and `213` merged one retailer-neutral coordinator and two common contract
 corrections. Runs `37302927313` and `37304222467` failed closed during read-only
 preflight and made no close call or business write. Run `37305276770` then
@@ -5337,7 +5749,7 @@ postflight and fresh Review Queue publication; no old plan is replayed.
 Evidence:
 [`evidence/RA-STAB-01-SHARED-CONTROL-RECOVERY-CLOSEOUT-2026-10-05.json`](evidence/RA-STAB-01-SHARED-CONTROL-RECOVERY-CLOSEOUT-2026-10-05.json).
 
-**5 October first fresh 10 Reps execution gate after recovery — blocked by the
+**5 October first fresh 10 Reps execution gate after recovery â€” blocked by the
 external source:** manual ordinary-path runs `37305756452` and `37306729009`
 both stopped at `SOURCE_FETCH` after the existing three bounded attempts timed
 out. The owner later authorized one more immediate run to finish the check
@@ -5353,7 +5765,7 @@ normal 10 Reps execution and fresh Review Queue publication. RA-STAB-01 remains
 `IN_PROGRESS`; ordinary observation credit remains `0/3`. Evidence:
 [`evidence/RA-STAB-01-10REPS-SOURCE-OUTAGE-2026-10-05.json`](evidence/RA-STAB-01-10REPS-SOURCE-OUTAGE-2026-10-05.json).
 
-**5 October shared owner-decision execution preparation — implementation in
+**5 October shared owner-decision execution preparation â€” implementation in
 PR #218, not yet production evidence:** the existing Automation Review Queue
 worker now has one registry for eBay and Fit House and is the sole workflow
 woken by the admin execution action. The former direct eBay Review Queue job is
@@ -5373,7 +5785,7 @@ checkpoint authorizes no Review Queue decision, catalogue write or 10 Reps
 retry. Production capability and decision readback remain required after green
 CI and merge; RA-STAB-01 remains `IN_PROGRESS` at `0/3` ordinary intervals.
 
-**5 October shared Review Queue production readback — deployed and verified:**
+**5 October shared Review Queue production readback â€” deployed and verified:**
 PR #218 merged as `108a1cab05274dabb93c5dbcab9dc8033f308ce0`; its full
 quality gate passed in run `37332898487` and the production deployment passed.
 An explicit production worker probe on that exact commit passed in run
@@ -5395,7 +5807,7 @@ production capability evidence, not an ordinary scheduled observation, so
 RA-STAB-01 remains `IN_PROGRESS` at `0/3`. Evidence:
 [`evidence/RA-STAB-01-REVIEW-QUEUE-PRODUCTION-READBACK-2026-10-05.json`](evidence/RA-STAB-01-REVIEW-QUEUE-PRODUCTION-READBACK-2026-10-05.json).
 
-**5 October shared safe/review partition and watchdog meaning — locally
+**5 October shared safe/review partition and watchdog meaning â€” locally
 verified, deployment pending:** fresh production evidence separated two normal
 conditions from a system failure. Fit House run `37318809123` completed source,
 classification and publication successfully with `272` safe
@@ -5425,7 +5837,7 @@ Queue and must not be manually forced. RA-STAB-01 remains `IN_PROGRESS` at
 `0/3`. Evidence:
 [`evidence/RA-STAB-01-SHARED-SAFE-REVIEW-PARTITION-PREPARATION-2026-10-05.json`](evidence/RA-STAB-01-SHARED-SAFE-REVIEW-PARTITION-PREPARATION-2026-10-05.json).
 
-**5 October owner-requested immediate Fit House and Whey Okay execution — Whey
+**5 October owner-requested immediate Fit House and Whey Okay execution â€” Whey
 verified, Fit House report correction pending deployment:** after PR `#220`
 merged as `0b93f0dbb356f907a6bec9379c553bd5a2b22872`, the owner explicitly
 replaced the natural-cycle wait with sequential manual ordinary-path dispatches.
@@ -5507,7 +5919,7 @@ next gate is green CI/merge, followed by one worker dispatch to classify and
 resolve the exact five requests from real production evidence. Evidence:
 [`evidence/RA-STAB-01-FIT-WHEY-QUEUE-WORKER-AUDIT-2026-10-05.json`](evidence/RA-STAB-01-FIT-WHEY-QUEUE-WORKER-AUDIT-2026-10-05.json).
 
-**5 October approved Review Queue evidence incident — shared correction
+**5 October approved Review Queue evidence incident â€” shared correction
 prepared:** PR `#223` merged the worker-evidence repair as
 `7f5413d5e365da9c2066e8fec1737d3ad47e3161`; main quality gate run
 `37353830120` and production deployment passed. Worker run `37354078264` then
@@ -5551,7 +5963,7 @@ approved cards are now preserved by the shared publisher. This owner-requested
 manual run does not increment the ordinary observation counter; RA-STAB-01
 remains `IN_PROGRESS` at `0/3`.
 
-**5 October 10 Reps source recovery and guarded execution — production
+**5 October 10 Reps source recovery and guarded execution â€” production
 verified:** after the owner confirmed that the external site was responding,
 manual shared-workflow run `37357956664` completed in `16m22s` on merged commit
 `458756faebb7f60ba43321f9ed2e412a06702455`. It read all 950 approved mappings,
@@ -5571,7 +5983,7 @@ new importer, approval path, executor or catalogue write. Because this was a
 manual run, the ordinary observation counter remains `0/3`. Evidence:
 [`evidence/RA-STAB-01-10REPS-SOURCE-RECOVERY-EXECUTION-2026-10-05.json`](evidence/RA-STAB-01-10REPS-SOURCE-RECOVERY-EXECUTION-2026-10-05.json).
 
-**5 October 10 Reps Review Queue publication — locally verified, deployment
+**5 October 10 Reps Review Queue publication â€” locally verified, deployment
 pending:** commit `ec8bc1a` converts the existing Fit House source binder into
 one profile-driven shared retailer adapter and replaces the Fit-only queue job
 with one shared job for Fit House and 10 Reps. The implementation still uses the
@@ -5595,7 +6007,7 @@ by one fresh guarded 10 Reps apply and verification of its queue publication
 artifact and production readback. Evidence:
 [`evidence/RA-STAB-01-10REPS-REVIEW-QUEUE-PUBLICATION-PREPARATION-2026-10-05.json`](evidence/RA-STAB-01-10REPS-REVIEW-QUEUE-PUBLICATION-PREPARATION-2026-10-05.json).
 
-**5 October Review Queue/execution decoupling — locally verified, deployment
+**5 October Review Queue/execution decoupling â€” locally verified, deployment
 pending:** fresh 10 Reps run `37364486648` again produced the exact healthy
 `950 = 934 safe no-change + 16 review + 0 blocked` classification, but its apply
 timed out during the thirteenth of 19 protected children. Read-only production
@@ -5622,7 +6034,7 @@ production writes. Next gate: green CI and merge, followed by one 10 Reps
 catalogue/control writes. Evidence:
 [`evidence/RA-STAB-01-REVIEW-PUBLICATION-EXECUTION-DECOUPLING-2026-10-05.json`](evidence/RA-STAB-01-REVIEW-PUBLICATION-EXECUTION-DECOUPLING-2026-10-05.json).
 
-**6 October Review Queue/execution decoupling — live verified:** PR `#228`
+**6 October Review Queue/execution decoupling â€” live verified:** PR `#228`
 merged as `7ce7242` after full CI passed. The one bounded 10 Reps
 `review-only` run `37370980156` completed from that exact commit. Fresh source
 classification remained `950 = 934 VERIFY_NO_CHANGE + 16 review + 0 blocked`.
@@ -5639,7 +6051,7 @@ This closes the queue-publication coupling incident. It does not close the
 older partial 10 Reps control plan or advance the natural `0/3` observation
 counter; those remain separate stabilization work.
 
-**6 October partial-plan recovery — shared fix, live verified:** the initial
+**6 October partial-plan recovery â€” shared fix, live verified:** the initial
 repeatable-read production preflight of parent
 `f945e4f1-00d2-462e-9646-5acb878469a8` proves the exact incident state rather
 than inferring it from the failed workflow. The parent is `PARTIALLY_APPLIED`;
@@ -5684,7 +6096,7 @@ status-monitoring completion.
 Evidence:
 [`evidence/RA-STAB-01-PARTIAL-PLAN-RECOVERY-PREPARATION-2026-10-06.json`](evidence/RA-STAB-01-PARTIAL-PLAN-RECOVERY-PREPARATION-2026-10-06.json).
 
-**6 October exact Review Queue inventory — live verified:** a fresh independent
+**6 October exact Review Queue inventory â€” live verified:** a fresh independent
 production transaction ran at repeatable-read, read-only isolation and rolled
 back. It found exactly the current 14 Fit House stock-change cards and 16
 10 Reps source-missing identity cards, all `PENDING`, with no active execution
@@ -5700,7 +6112,7 @@ identity conflicts non-executable and avoiding a retailer branch in shared
 core. Evidence:
 [`evidence/RA-STAB-01-CURRENT-REVIEW-QUEUE-INVENTORY-2026-10-06.json`](evidence/RA-STAB-01-CURRENT-REVIEW-QUEUE-INVENTORY-2026-10-06.json).
 
-**6 October shared Review Queue execution registry — merged and live-idle
+**6 October shared Review Queue execution registry â€” merged and live-idle
 verified:** the existing app adapter, queue worker and shared retailer worker now
 consume one typed configuration registry instead of maintaining separate
 execution allowlists. The existing eBay and Fit House behavior remains
@@ -5731,7 +6143,7 @@ proof.
 Evidence:
 [`evidence/RA-STAB-01-SHARED-REVIEW-EXECUTION-REGISTRY-PREPARATION-2026-10-06.json`](evidence/RA-STAB-01-SHARED-REVIEW-EXECUTION-REGISTRY-PREPARATION-2026-10-06.json).
 
-**6 October Review Queue monitoring status — merged and live verified, natural
+**6 October Review Queue monitoring status â€” merged and live verified, natural
 schedule readback pending:** production run `37430887924` exposed the next common monitoring
 defect. The owner-decision audit correctly found 33 items needing attention and
 the worker remained healthy with zero writes, but the audit used exit code `2`,
@@ -5754,7 +6166,7 @@ it does not block work on the next retailer. Evidence:
 [`evidence/RA-STAB-01-REVIEW-MONITORING-STATUS-PREPARATION-2026-10-06.json`](evidence/RA-STAB-01-REVIEW-MONITORING-STATUS-PREPARATION-2026-10-06.json).
 
 **6 October Whey Okay guarded Review Queue execution and shared selection
-cleanup — merged and live-idle verified:** Whey Okay now joins the same
+cleanup â€” merged and live-idle verified:** Whey Okay now joins the same
 closed execution registry and the same shared retailer worker for
 `UPDATE_STOCK` only. The worker selects the retailer engine from one validated
 module path in the registry and requires one common interface; it contains no
@@ -5788,7 +6200,7 @@ before commercial execution can be claimed; none will be manufactured for
 proof. Evidence:
 [`evidence/RA-STAB-01-WHEY-OKAY-REVIEW-EXECUTION-PREPARATION-2026-10-06.json`](evidence/RA-STAB-01-WHEY-OKAY-REVIEW-EXECUTION-PREPARATION-2026-10-06.json).
 
-**6 October Whey Okay Review Queue publication and shared-core cleanup — merged
+**6 October Whey Okay Review Queue publication and shared-core cleanup â€” merged
 and live verified:** the existing Whey Okay workflow now has the
 same `review-only` publication route as the shared Fit House/10 Reps workflow.
 It performs a fresh ordinary dry-run, captures the existing read-only database
@@ -5839,7 +6251,7 @@ for proof. Evidence:
 [`evidence/RA-STAB-01-WHEY-OKAY-REVIEW-PUBLICATION-PREPARATION-2026-10-06.json`](evidence/RA-STAB-01-WHEY-OKAY-REVIEW-PUBLICATION-PREPARATION-2026-10-06.json).
 
 **6 October Fit House classifier-coverage correction and Review Queue
-publication — merged and live verified:** scheduled run `37442830504` produced
+publication â€” merged and live verified:** scheduled run `37442830504` produced
 valid fresh evidence for the exact ordinary partition `286 = 272 executable +
 14 review + 0 blocked`, but the shared source binder incorrectly required the
 classifier itself to contain only the 272 executable rows. Fit House correctly
@@ -5884,7 +6296,7 @@ for offer `1982`; no request will be manufactured for proof. RA-STAB-01 remains
 `IN_PROGRESS` pending the next ordinary schedule/watchdog observation. Evidence:
 [`evidence/RA-STAB-01-FIT-HOUSE-REVIEW-PUBLICATION-LIVE-READBACK-2026-10-06.json`](evidence/RA-STAB-01-FIT-HOUSE-REVIEW-PUBLICATION-LIVE-READBACK-2026-10-06.json).
 
-**6 October exact Review Queue watchdog baselines — merged and live
+**6 October exact Review Queue watchdog baselines â€” merged and live
 verified:** the shared watchdog configuration now binds the owner-approved Fit
 House 14-row and 10 Reps 16-row review scopes to their exact offer IDs and the
 canonical decision-evidence SHA. This is configuration data consumed by the
@@ -5912,7 +6324,7 @@ This manual observation does not increment the ordinary counter; RA-STAB-01
 remains `IN_PROGRESS` at `0/3` pending the next natural schedule. Evidence:
 [`evidence/RA-STAB-01-WATCHDOG-APPROVED-REVIEW-BASELINES-LIVE-READBACK-2026-10-06.json`](evidence/RA-STAB-01-WATCHDOG-APPROVED-REVIEW-BASELINES-LIVE-READBACK-2026-10-06.json).
 
-**6 October shared owner-decision bridge — merged and production migration live
+**6 October shared owner-decision bridge â€” merged and production migration live
 verified:** the failed execution of approved Fit House review `1121` / offer
 `1982` was traced to a contract gap, not bad source data. The ordinary generic
 limits accepted the proposed one-row stock change, but the legacy Fit House
@@ -6003,7 +6415,7 @@ anomaly. This closes the false reporting failure without another recovery.
 RA-STAB-01 remains `IN_PROGRESS` at `0/3` ordinary intervals. Evidence:
 [`evidence/RA-STAB-01-REVIEW-POSTFLIGHT-FINALIZATION-PREPARATION-2026-10-06.json`](evidence/RA-STAB-01-REVIEW-POSTFLIGHT-FINALIZATION-PREPARATION-2026-10-06.json).
 
-**7 October natural watchdog and review-backed waiting classification — shared
+**7 October natural watchdog and review-backed waiting classification â€” shared
 correction live-verified:** scheduled watchdog `37578070655` ran on merge `cf7cae8`
 after the zero-step orphaned read-only run `37510180895` was cancelled to release
 the watchdog concurrency group. It made zero database writes and truthfully kept
@@ -6033,7 +6445,7 @@ remained red for their real unresolved conditions. The run's overall
 deployment. This does not advance the `0/3` ordinary interval counter. Evidence:
 [`evidence/RA-STAB-01-WATCHDOG-REVIEW-BACKED-WAITING-PREPARATION-2026-10-07.json`](evidence/RA-STAB-01-WATCHDOG-REVIEW-BACKED-WAITING-PREPARATION-2026-10-07.json).
 
-**7 October Jon's and 6 Pack durable Review Queue publication — shared
+**7 October Jon's and 6 Pack durable Review Queue publication â€” shared
 extension prepared:** production evidence shows Jon's ordinary run `37457004820`
 partitioned `506` offers into `501` executable and `5` source-missing review
 rows, while 6 Pack run `37448175548` partitioned `506` into `492` executable
@@ -6053,7 +6465,7 @@ readbacks remain; no retailer workflow was manually dispatched. This does not
 advance the `0/3` ordinary interval counter. Evidence:
 [`evidence/RA-STAB-01-JONS-SIX-PACK-QUEUE-PUBLICATION-PREPARATION-2026-10-07.json`](evidence/RA-STAB-01-JONS-SIX-PACK-QUEUE-PUBLICATION-PREPARATION-2026-10-07.json).
 
-**7 October Review Queue work dashboard — shared UX preparation:** the existing
+**7 October Review Queue work dashboard â€” shared UX preparation:** the existing
 authenticated Review Queue now separates exact owner work from technical and
 system-owned rows. It adds owner decision, approved-to-execute, processing,
 technical and completed counters; per-retailer progress; a completed-today
@@ -6106,7 +6518,7 @@ merged-main CI pass. Authenticated production GET readback on merge `d6ab38c`
 returns one result by default and two only with `history=1`; it submitted no
 decision or execution. Evidence: [current search](evidence/RA-STAB-01-REVIEW-QUEUE-CURRENT-SEARCH-2026-10-07.json).
 
-**7 October Fit House durable Review Queue state and 6 Pack binding correction —
+**7 October Fit House durable Review Queue state and 6 Pack binding correction â€”
 prepared without threshold widening:** natural shared run `37599546370` stopped
 Fit House at `110` OOS because the ordinary path counted the five still-OOS
 legacy approved offers but did not read the already verified Review Queue
@@ -6134,7 +6546,7 @@ and no retailer workflow was manually dispatched. Natural schedule readbacks rem
 ordinary counter stays `0/3`. Evidence:
 [`evidence/RA-STAB-01-FIT-HOUSE-DURABLE-REVIEW-SIX-PACK-BINDING-PREPARATION-2026-10-07.json`](evidence/RA-STAB-01-FIT-HOUSE-DURABLE-REVIEW-SIX-PACK-BINDING-PREPARATION-2026-10-07.json).
 
-**7 October Review Queue dispatch truthfulness — merged, deployed and live
+**7 October Review Queue dispatch truthfulness â€” merged, deployed and live
 verified:** the panel
 already writes one immutable queued request before optional immediate GitHub
 dispatch, and the existing scheduled worker is the only fallback. Production
@@ -6158,7 +6570,7 @@ pickup; immediate dispatch still depends on the existing server-side token
 configuration, not a second executor. Evidence:
 [`evidence/RA-STAB-01-REVIEW-QUEUE-DISPATCH-STATUS-PREPARATION-2026-10-07.json`](evidence/RA-STAB-01-REVIEW-QUEUE-DISPATCH-STATUS-PREPARATION-2026-10-07.json).
 
-**7 October Review Queue continuous working-set correction — merged, deployed
+**7 October Review Queue continuous working-set correction â€” merged, deployed
 and live verified:** owner feedback after processing the approved execution bucket found
 that the single-card work mode forced a separate `next` navigation for every
 offer. Because a submitted offer correctly leaves owner work, the next card was
@@ -6189,14 +6601,14 @@ range, today-progress and non-restart explanation, and rendered exactly ten
 bounded work cards. It submitted zero decisions and zero executions. Evidence:
 [`evidence/RA-STAB-01-REVIEW-QUEUE-CONTINUOUS-WORKSET-2026-10-07.json`](evidence/RA-STAB-01-REVIEW-QUEUE-CONTINUOUS-WORKSET-2026-10-07.json).
 
-**7 October Whey Okay capability description correction — merged and deployed:**
+**7 October Whey Okay capability description correction â€” merged and deployed:**
 the shared Review Queue capability matrix still told the owner that Whey Okay's
 current dry-run was blocked by an active/conflicting session. Natural scheduled
 run `37595708904` contradicts that time-bound text: dry-run, protected apply,
 database postflight, fresh-source idempotency and Review Queue publication all
 completed successfully. The capability description now states only the durable
-contract — approved exact-identity freshness uses the ordinary guarded
-schedule — and no longer embeds transient production state in source code. A
+contract â€” approved exact-identity freshness uses the ordinary guarded
+schedule â€” and no longer embeds transient production state in source code. A
 regression requires the durable description and rejects the obsolete blocker
 claim. This changes no capability, adapter, operation, workflow, queue,
 credential, guard or write path. Focused admin tests pass `60/60`, Project
@@ -6213,7 +6625,7 @@ This correction earns no ordinary interval credit.
 Evidence:
 [`evidence/RA-STAB-01-WHEY-CAPABILITY-DESCRIPTION-2026-10-07.json`](evidence/RA-STAB-01-WHEY-CAPABILITY-DESCRIPTION-2026-10-07.json).
 
-**8 October KIOR child-approval timeout — shared diagnostic and control-only
+**8 October KIOR child-approval timeout â€” shared diagnostic and control-only
 recovery live verified:** scheduled run `37639033936` read a healthy complete
 Shopify source and classified all `11/11` approved rows as
 `VERIFY_NO_CHANGE`, but its child-approval query timed out after control
@@ -6243,7 +6655,7 @@ Predators Gear and nutrition failures already present on main run
 `37331353245`; neither failure is in the RA-STAB-01 path or changed here.
 
 **8 October owner-requested manual runtime verification and shared stable-OOS
-alignment â€” shared correction deployed, fresh run pending:** sequential guarded
+alignment Ã¢â‚¬â€ shared correction deployed, fresh run pending:** sequential guarded
 ordinary-path runs used the current workflows without replaying an old plan.
 KIOR run `37747565164` passed: all `11/11` approved rows were executed as
 freshness-only confirmations; postflight records zero price, stock, shipping,
@@ -6278,7 +6690,7 @@ all five catalogue counts remained `1337/3632/3758/3758/28784`. The next gate
 is the one authorized fresh Fit House run without retry or replay. Evidence:
 [`evidence/RA-STAB-01-MANUAL-RUNTIME-AND-SHARED-OOS-PREPARATION-2026-10-08.json`](evidence/RA-STAB-01-MANUAL-RUNTIME-AND-SHARED-OOS-PREPARATION-2026-10-08.json).
 
-**8 October fresh Fit House post-deployment run — stable-OOS fixed, concurrent
+**8 October fresh Fit House post-deployment run â€” stable-OOS fixed, concurrent
 writer gap isolated:** owner-authorized run `37764996832` proved the deployed
 shared validator correction: all six read-only batches passed, yielding `273`
 safe confirmations and `13` Review Queue rows. The queue reconciliation
@@ -6908,7 +7320,7 @@ postflight or idempotency guards; or required recovery authority is absent.
 runtime change must have its own task-local rollback; no task may delete control
 history, approvals, price history or review evidence.
 
-## RA-000 — Baseline and audit
+## RA-000 â€” Baseline and audit
 
 **Status:** `VERIFIED_COMPLETE`
 
@@ -6952,7 +7364,7 @@ recorded in the commit/branch handoff; production readback: read-only artifacts
 only; owner approval reference: pending verification; rollback result: not
 applicable because no runtime change was made.
 
-**Independent verification — 23 September 2026:** verified against
+**Independent verification â€” 23 September 2026:** verified against
 `121fc5ce909c925e7234aef3a249661c8e7d0826` with documentation commit
 `8745b8bbc7fd9f7f8b324bcef69b3cac00c8ef75`. Project Guardian, documentation
 links, diff whitespace, exact six-file scope, task-status contract and original
@@ -6961,7 +7373,7 @@ remain evidence-backed, unknowns remain explicit, architecture remains a draft,
 and all approval/write guardrails are preserved. No SQL, import, approval,
 apply, workflow dispatch or staging/production write was performed.
 
-## RA-001 — Approve architecture and status taxonomy
+## RA-001 â€” Approve architecture and status taxonomy
 
 **Status:** `VERIFIED_COMPLETE`
 
@@ -7003,7 +7415,7 @@ evidence recorded at closeout.
 **Rollback:** revert the documentation commit or amend the draft; runtime is
 unchanged and no production rollback exists.
 
-## RA-002 — Canonical contract and common test harness
+## RA-002 â€” Canonical contract and common test harness
 
 **Status:** `VERIFIED_COMPLETE`
 
@@ -7044,7 +7456,7 @@ the module is unwired and local-only.
 
 **Rollback:** contract version remains unused; remove only new harness wiring.
 
-## RA-003 — Historical incident regression fixtures
+## RA-003 â€” Historical incident regression fixtures
 
 **Status:** `VERIFIED_COMPLETE`
 
@@ -7072,25 +7484,25 @@ mutation and emitter-reference checks, fresh local quality gates and PR #87 CI.
 
 **Rollback:** fixtures/harness only; runtime unchanged.
 
-## RA-004 — 10 Reps shadow-mode pilot
+## RA-004 â€” 10 Reps shadow-mode pilot
 
 **Status:** `BLOCKED`
 
-**Owner stop/reset — 29 September 2026:** no further live retry is authorized.
-All completed RA-000–RA-003 contracts, incident fixtures and RA-004 local replay
+**Owner stop/reset â€” 29 September 2026:** no further live retry is authorized.
+All completed RA-000â€“RA-003 contracts, incident fixtures and RA-004 local replay
 evidence are retained. Historical activation and failure records below remain
 immutable evidence, not a queue of work to continue. RA-004 can be reconsidered
 only after RA-STAB-01 closes and only as artifact-first recorded replay with zero
 network, credential, control and business writes. Any later live shadow or
 cutover requires a new task and separate owner authorization.
 
-**Preflight gate:** `PREFLIGHT VERIFIED` — the documentation and blockers were
+**Preflight gate:** `PREFLIGHT VERIFIED` â€” the documentation and blockers were
 independently verified; there is still no safe single-snapshot legacy replay
 entry point or approved complete read-only control-state export. See
 [`evidence/RA-004-PREFLIGHT.md`](evidence/RA-004-PREFLIGHT.md) and the
 machine-readable [`evidence/RA-004-shadow-plan.json`](evidence/RA-004-shadow-plan.json).
 
-**Control-state exporter gate:** `READY_FOR_VERIFICATION` — the versioned exporter core,
+**Control-state exporter gate:** `READY_FOR_VERIFICATION` â€” the versioned exporter core,
 authorization gate, fixture provider, CLI, pagination, consistency, redaction,
 fingerprints and architecture-boundary tests are implemented. The newly
 owner-approved transactional interface and unwired live-provider contract passed
@@ -7099,7 +7511,7 @@ Live provider construction still fails closed without a separately
 injected transport and future dedicated credential. See
 [`evidence/RA-004-CONTROL-STATE-EXPORTER.md`](evidence/RA-004-CONTROL-STATE-EXPORTER.md).
 
-**Control-state interface:** `VERIFIED_COMPLETE` — Marek
+**Control-state interface:** `VERIFIED_COMPLETE` â€” Marek
 approved one bounded transactional RPC, separate future environment credentials
 outside Git, and one minimal shared append-only evidence ledger. The migration
 and unwired provider contract passed the fresh-baseline local PostgreSQL,
@@ -7111,7 +7523,7 @@ new migration remains excluded from both deployment selectors. No login,
 secret, remote apply or live export was created. See
 [`evidence/RA-004-CONTROL-STATE-INTERFACE-DESIGN.md`](evidence/RA-004-CONTROL-STATE-INTERFACE-DESIGN.md).
 
-**Test-only single-snapshot adapter:** `VERIFIED_COMPLETE` — one controlled
+**Test-only single-snapshot adapter:** `VERIFIED_COMPLETE` â€” one controlled
 local read is split before retailer-specific logic. The legacy copy uses the
 active projector/classifier; the canonical copy uses an independent 10 Reps
 connector and canonical v1 zero-write harness. Static goldens and a closed
@@ -7127,7 +7539,7 @@ adapter are `VERIFIED_COMPLETE`, and the shadow manifest remains
 `NOT_AUTHORIZED`. The
 [`evidence/RA-004-OWNER-DECISION-PACK.md`](evidence/RA-004-OWNER-DECISION-PACK.md)
 is `VERIFIED_COMPLETE`. On 24 September 2026 Marek approved its five recommended
-policies and future-preparation parameters. D1–D3 are `OWNER_APPROVED`; D4–D5
+policies and future-preparation parameters. D1â€“D3 are `OWNER_APPROVED`; D4â€“D5
 are `OWNER_APPROVED_FOR_FUTURE_PREPARATION`. This permits a separate staging
 canary implementation plan and credential design only. Staging execution,
 migration application, credential issuance/use, production, live capture,
@@ -7340,7 +7752,7 @@ migration identity. It performs no `SET ROLE`, creates no persistent interface
 roles and grants no runtime access. Temporary execution-window roles receive
 only direct `EXECUTE` plus schema `USAGE`; cleanup revokes those rights before
 dropping the role and its PostgreSQL 17 automatic administrative edge. A
-networkless PostgreSQL 17 test proves exact ledger-96 installation, Q1–Q8, one
+networkless PostgreSQL 17 test proves exact ledger-96 installation, Q1â€“Q8, one
 synthetic read-only canary, unchanged business counts, negative privilege
 checks, deterministic cleanup and fail-closed replay and drift. STAGING and
 PRODUCTION selectors remain closed; there is no activation or remote execution
@@ -7350,7 +7762,7 @@ in this draft. See
 **Final consolidated staging activation:**
 `ATTEMPT_CONSUMED_FAILED_TERMINAL_PLATFORM_LIMITATION`.
 The one-shot activation applied only the reviewed consolidated migration and
-advanced the staging ledger from 96 to 97. Q1–Q8 then failed closed on
+advanced the staging ledger from 96 to 97. Q1â€“Q8 then failed closed on
 `RA004_PREFLIGHT_LEDGER_UNKNOWN` because the PostgreSQL RPC ledger fingerprint
 did not match the selector/runtime fingerprint for the same 97 rows. Canary was
 not run. The evidence session and window are closed; bounded emergency cleanup
@@ -7406,7 +7818,7 @@ The systemic query-aware revoke-verifier correction is documented in
 **Control-export provider identity correction:**
 `ATTEMPT_CONSUMED_FAILED_TERMINAL`.
 The provider-identity migration is present on staging at ledger 99. The bounded
-preflight passed Q1–Q8. The one read-only canary failed before producing an
+preflight passed Q1â€“Q8. The one read-only canary failed before producing an
 artifact, and the closeout serializer did not preserve its structured error
 code. The forward-only
 `20260928101000_align_ra004_control_export_provider_identity.sql` migration
@@ -7414,7 +7826,7 @@ accepts only the exact applied function shape, adds the live `session_user` to
 the RPC response, preserves `SECURITY DEFINER`, the closed `search_path`, owner
 and restrictive ACLs, and fails on replay or source drift. The coordinator now
 uses the RPC's stable provider ID. PostgreSQL 17 proves the pre-correction
-failure, corrected Q1–Q8 and read-only export, fail-closed identity drift, zero
+failure, corrected Q1â€“Q8 and read-only export, fail-closed identity drift, zero
 business changes and closed selectors. See
 [`evidence/RA-004-CONTROL-EXPORT-PROVIDER-IDENTITY.md`](evidence/RA-004-CONTROL-EXPORT-PROVIDER-IDENTITY.md).
 The terminal staging attempt is recorded in
@@ -7453,7 +7865,7 @@ zero-write attestation.
 
 ## Retailer migration task template
 
-Each RA-005–RA-015 task has the same mandatory contract:
+Each RA-005â€“RA-015 task has the same mandatory contract:
 
 - **Goal:** migrate exactly one retailer after shadow parity.
 - **Scope:** connector/config/fixtures and routing for that retailer only.
@@ -7487,7 +7899,7 @@ The IDs below do not establish order:
 | RA-014 | 6 Pack Supplements | `NOT_STARTED` | 506-row WooCommerce parity and consolidation of extensive family/review machinery. |
 | RA-015 | Whey Okay | `NOT_STARTED` | resolve missing mapped-source fingerprint row; EKM parsing and 589 automatic/legacy scope boundary. |
 
-## RA-DECOMMISSION — Remove old paths and exceptions
+## RA-DECOMMISSION â€” Remove old paths and exceptions
 
 **Status:** `NOT_STARTED`
 
@@ -7498,7 +7910,7 @@ passes observation.
 
 **Out of scope:** data/history deletion, active plans or owner-deferred scope.
 
-**Dependencies:** RA-005–RA-015 verified and RA-OBSERVE complete.
+**Dependencies:** RA-005â€“RA-015 verified and RA-OBSERVE complete.
 
 **Existing solutions checked:** workflow archive pattern, quality manifest,
 control ledger and exception inventory.
@@ -7514,7 +7926,7 @@ readback and rollback rehearsal.
 **Rollback:** restore routing/code from tagged pre-decommission commit; preserve
 DB history.
 
-## RA-OBSERVE — Production observation period
+## RA-OBSERVE â€” Production observation period
 
 **Status:** `NOT_STARTED`
 
@@ -7539,7 +7951,7 @@ status; no silent row; no unrelated retailer blockage.
 
 **Rollback:** route affected retailer back independently.
 
-## RA-CLOSEOUT — Programme verification
+## RA-CLOSEOUT â€” Programme verification
 
 **Status:** `NOT_STARTED`
 
