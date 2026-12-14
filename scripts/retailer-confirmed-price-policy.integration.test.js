@@ -431,7 +431,7 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
     assert.notEqual(invoke(reseal(changed,hash)).status, 0, JSON.stringify(alteration));
   }
 
-  const receiptProposal = "supabase/proposals/20261214190000_enable_receipt_backed_seasonal_anchors.sql";
+  const receiptMigration = "supabase/migrations/20261214190000_enable_receipt_backed_seasonal_anchors.sql";
   const receiptRollback = "supabase/rollbacks/20261214190000_enable_receipt_backed_seasonal_anchors_rollback.sql";
   const wrapper = fs.readFileSync(path.join(ROOT, "supabase/migrations/20261006170000_add_automation_review_owner_decision_validation.sql"), "utf8");
   exec(wrapper.slice(wrapper.indexOf("create or replace function public.validate_retailer_offer_sync_batch_read_only(p_request jsonb)")).replace(/commit;\s*$/i,""));
@@ -470,7 +470,7 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
   assert.deepEqual(await read(seasonTarget, seasonQuote, seasonCaptures, installedRetailer, new Date()), []);
   const receiptLineage = exec(lineage);
   exec("alter default privileges in schema public grant execute on functions to anon,authenticated,service_role");
-  load(receiptProposal);
+  load(receiptMigration);
   assert.equal(exec(`select bool_or(has_function_privilege(actor,'public.retailer_offer_sync_seasonal_receipts(bigint,jsonb)','EXECUTE'))
     from unnest(array['anon','authenticated','service_role','retailer_catalogue_production_validator']) roles(actor)`), "f");
   const probe = () => read(seasonTarget, seasonQuote, seasonCaptures, installedRetailer, new Date(), true);

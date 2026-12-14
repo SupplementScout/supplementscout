@@ -147,6 +147,34 @@ test("seasonal price validation matches its sealed production closeout", () => {
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
 });
 
+test("seasonal receipt continuity is the sole production selection after ledger 284", () => {
+  const identifier = "20261214190000_enable_receipt_backed_seasonal_anchors";
+  const filename = `${identifier}.sql`;
+  const forward = path.join(SOURCE, filename);
+  const rollback = path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`);
+  const sha256 = "a141d8947fca14ee4c8731a47a2f4ad2b893f1fad7f90d326df1cace42a7b992";
+  const pending = { filename, sha256, preflight_required: true };
+  const selection = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(selection, CONTRACTS.PRODUCTION);
+  assert.deepEqual(PENDING_MIGRATIONS.PRODUCTION, [pending]);
+  assert.equal(pendingConfirmation(CONTRACTS.PRODUCTION), "a48c51d766391d8a");
+  assert.equal(sha256File(forward), sha256);
+  assert.equal(sha256File(rollback), "55d19b32911849fb9f1fcc98bc33c689951b064db2e36cb441cb45c5566b26ab");
+  assert.doesNotThrow(() => unwrapTransaction(fs.readFileSync(forward, "utf8"), filename));
+  assert.doesNotThrow(() => unwrapTransaction(fs.readFileSync(rollback, "utf8"), path.basename(rollback)));
+  const { selectedMigrationPreflightSql } = require("./lib/selected-migration-preflight");
+  const preflight = selectedMigrationPreflightSql(pending, SOURCE);
+  assert.match(preflight, /retailer_catalogue_parent_plans/);
+  assert.match(preflight, /automation_review_execution_requests/);
+  assert.equal(selection.pre_ledger_count, SEASONAL_PRICE_CLOSEOUT.post_state.ledger_count);
+  assert.equal(selection.pre_ledger_fingerprint, SEASONAL_PRICE_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.equal(selection.post_ledger_count, 285);
+  assert.equal(selection.post_ledger_fingerprint, "9103ad40a9ca0a1d1b045f66fcecb2744054144e3dea28f9e5e809c5a897b44e");
+  assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
+  assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
+  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+});
+
 test("H&B confirmed-price registration matches its sealed production closeout", () => {
   const filename = `${HB_CONFIRMED_PRICE}.sql`;
   const forward = path.join(SOURCE, filename);
