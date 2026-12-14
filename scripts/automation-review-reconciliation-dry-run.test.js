@@ -2151,9 +2151,8 @@ test("Jon's profile accepts a grown no-write review partition without a retailer
   assert.deepEqual(contract.review_offer_ids, fixture.reviewRows.map((row) => row.offer_id).sort((a, b) => Number(a) - Number(b)));
 });
 
-function writeSixPackFixture() {
+function writeSixPackFixture(capturedAt = "2026-10-07T03:18:00.000Z") {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "six-pack-review-source-"));
-  const capturedAt = "2026-10-07T03:18:00.000Z";
   const sourceFingerprint = "6".repeat(64);
   const offerIds = Array.from({ length: 504 }, (_, index) => String(9000 + index));
   const reviewIds = new Set(offerIds.slice(0, 14));
@@ -2196,6 +2195,30 @@ test("6 Pack profile publishes 14 mixed rows as non-executable shared review car
   assert.deepEqual([...new Set(rows.map((row) => row.operation_type))].sort(), ["MANUAL_REVIEW", "MANUAL_REVIEW_IDENTITY"]);
   assert.equal(rows.every((row) => row.impact_summary.catalogue_writes === 0 && row.impact_summary.executable === false), true);
   assert.equal(buildFitHouseOutput(source, baseline, rows, options, env).expected.catalogue_writes, 0);
+});
+
+test("6 Pack binds an atomic restock with the same canonical capture instant", () => {
+  const fixture = writeSixPackFixture("2026-10-07T03:18:00.160Z");
+  const artifactPath = path.join(fixture.directory, "production-preflight-artifact.json");
+  const artifact = JSON.parse(fs.readFileSync(artifactPath, "utf8"));
+  artifact.plans[0].operation_type = "standard_import";
+  const row = artifact.source_rows[0].normalized_source_row;
+  row.source_captured_at = "2026-10-07T03:18:00.16Z";
+  writeJson(artifactPath, artifact);
+  const env = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule", GITHUB_REF: "refs/heads/main",
+    GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_RUN_ID: "49370033084",
+    GITHUB_RUN_ATTEMPT: "1", GITHUB_SHA: SOURCE.commit };
+  const contract = buildFitHouseSourceContract(fixture.directory, env, "six-pack-supplements");
+  assert.equal(contract.executable_plan_count, 490);
+  assert.equal(contract.review_row_count, 14);
+  assert.equal(contract.catalogue_writes, 0);
+  row.source_captured_at = "2026-10-07T03:18:00.160000001Z";
+  writeJson(artifactPath, artifact);
+  assert.throws(() => buildFitHouseSourceContract(fixture.directory, env, "six-pack-supplements"), /executable source binding drifted/);
+  row.source_captured_at = "2026-10-07T03:18:00.16Z";
+  row.source_snapshot_sha256 = "e".repeat(64);
+  writeJson(artifactPath, artifact);
+  assert.throws(() => buildFitHouseSourceContract(fixture.directory, env, "six-pack-supplements"), /executable source binding drifted/);
 });
 
 test("6 Pack identity conflicts retain evidence and create only deduplicated noncommercial cards", () => {

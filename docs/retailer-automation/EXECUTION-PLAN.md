@@ -7,9 +7,9 @@ integrations and repeatable onboarding through the shared catalogue contracts.
 It includes commercial prices, promotions and reversals, stock, publication,
 resource checks and recovery. Preserve the current schedule, catalogue policy,
 owner approval boundaries and the existing exclusions. PR #615 stays Draft.
-The overnight package is closed. The owner resumed the same Goal with
-read-only production verification, isolated engineering and standard Draft CI.
-Release and migration approvals remain separate.
+The overnight package is closed. The owner resumed the existing Goal under
+the protected release and execution procedures. Release and migration
+approvals remain separate.
 
 ### Verified production and next action
 
@@ -152,11 +152,174 @@ the 11:31 UTC check. The last-run check at 12:02 UTC was unchanged. The earlier
 run reached independent postflight and idempotency, then failed Review Queue publication on the earlier artifact
 binding. Verify publication on the next natural PPLabs run.
 The latest available eBay schedule `49158955376` passed apply, postflight
-and idempotency. Its Review Queue job failed. The latest available 6 Pack
-schedule `49142014134` passed dry-run and apply, then failed the reporting
-postflight on earlier code. The completed offer writes in that run were
-reconciled under #653. A natural run of released #658 is still needed for
-production verification.
+and idempotency. Its Review Queue job failed. The 6 Pack schedule `49142014134` passed dry-run and apply, then failed
+the reporting postflight on earlier code. The completed offer writes were
+reconciled under #653. The later `49370033084` stopped before apply, as
+recorded below.
+
+**14 December 2026 WooCommerce simple-product availability.** Two bounded
+read-only 6 Pack captures at 18:00 UTC matched all seven exact IDs and GBP
+prices across the storefront and Store API. Five variant stock states agreed.
+Simple products 4621 and 6391 returned `LimitedAvailability` in storefront
+JSON-LD and `is_in_stock: true` from the Store API. The common page reader
+treated that storefront status as out of stock. The earlier run reported
+both corresponding offers (2084 and 2331) as stock and URL changes under
+`MASS_OOS`. Released #677 recognizes the exact Schema.org status while
+preserving existing identity, URL, shipping and stock guard checks. The
+detected URL changes still need their normal qualification.
+
+The Store API reported a £14.99 regular price and £12.99 selling price for
+4621. The seven-ID sample had no durable seasonal proof. The 6 Pack
+observation producer is disabled, and the existing seasonal SQL validator
+is for mixed-batch registration. The next 6 Pack step is to qualify the
+exact native evidence and observation producer for the existing atomic path.
+The released availability correction awaits a natural run and independent
+readback.
+
+The next [natural Fit House and 10 Reps run](https://github.com/SupplementScout/supplementscout/actions/runs/49354699442)
+was created at 18:00 UTC. Fit House confirmed 262 of 284 offers and held
+22. Independent production readback matched all 262 confirmations, with
+zero price or stock changes and 218 daily observations. Idempotency made
+zero writes. Review Queue refreshed 22 existing items with zero catalogue
+writes. The 10 Reps job reported HTTP 403 after three attempts, before any
+database write. The permanent endpoint still requires retailer recovery.
+
+At 19:09–19:11 UTC, the 6 Pack Store API and two independent product
+page reads agreed that exact variant 28831 (offer 2174) was purchasable at
+£37.99 with £4.99 delivery. Four variants of the same parent (2765) were
+unavailable. A bounded production read found 2174 still out of stock and
+all four siblings still listed in stock. Keep the sibling losses in the
+existing stock review. Released #677 requires the existing independent restock
+path to match the exact variant's Store API stock, purchasability and GBP
+price. It reuses the parent request for simple products and can read one
+bounded batch of candidate variations per selected parent. The current
+price path remains available when exact availability is missing. Verify
+the release on a natural run and reconcile fresh source, application and
+postflight through the existing contracts. [WooCommerce Store Products API](https://developer.woocommerce.com/docs/apis/store-api/resources-endpoints/products/)
+
+The 18:13 UTC Watchdog read counted 3036 fresh and 1726 expired commercial
+offers across the 14 eligible integrations. The next natural PPLabs run
+still needs independent postflight and Review Queue verification. Watchdog
+and worker runs are separate from GitHub schedule delivery. Whey Okay's
+late run was created at 17:28 UTC for its 02:17 slot and entered the
+runner immediately. Schedule delivery and the postflight fix therefore
+have separate production outcomes. [GitHub schedule delivery](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows#scheduled-workflows-running-at-unexpected-times)
+
+The existing Supabase capacity check passed during the natural 6 Pack
+source preflight at 19:17–19:18 UTC. It measured 4.83 IOPS, 296 kB/s,
+zero queued disk operations, 0.077% CPU I/O wait and 51.9% available memory.
+This is project-wide headroom. The approved execution queue was empty at
+the bounded read, so the released worker still needs a natural invocation
+with eligible work to verify processing and capacity reuse together.
+
+The [19:14 UTC natural 6 Pack run](https://github.com/SupplementScout/supplementscout/actions/runs/49370033084)
+completed source capture with 504 approved bindings, 291 freshness
+confirmations, one confirmed restock (offer 2174) and 212 held rows. Queue
+source binding rejected the restock's `.16Z` plan timestamp against the
+report's `.160Z`. The apply, postflight and idempotency jobs were skipped.
+Independent production readback found zero offer writes since run creation.
+Released #677 compares the capture instants with the existing exact timestamp
+normalizer and still checks the source fingerprint. The retained files pass
+the source validator in read-only mode with the same 292/212 partition.
+The regression rejects one-nanosecond drift and a changed fingerprint.
+A fresh natural run with independent readback is required after release.
+
+**14 December 2026 #677 code-only production release.** The owner approved
+Draft HEAD `eec8f97cd0bc695077f862076d8de85edcec4b8c`. The standard squash
+merged at `0462dc68f926e67a646f1457490fb6b112f11d2d` with the exact
+reviewed tree `5003c16fddf446d92be896c041701ab708a10a9e`. Main
+[Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49382074310)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49382074206)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/Ft7QQaHPfCEsyaxqoEYoSvreT9ya)
+was READY at 2026-12-14T20:13:45.967Z with its production domains assigned. The
+public home page, robots.txt and sitemap.xml returned HTTP 200. The read-only
+migration verifier returned CURRENT, ledger 284, an empty pending list, and
+fingerprint `27c8481dd5d196508928cd8aa4376ea0ad367035460f2d30d9a1272a62595287`.
+The prior [READY build](https://vercel.com/supplement-scout/supplementscout/2DeAw4Chih1mtoY4z4j4SeS9TRW9)
+was confirmed eligible for rollback. The next natural 6 Pack run must pass
+binding, apply, independent postflight and idempotency. The earlier dry-run
+evidence does not provide authority for a replay.
+
+**14 December 2026 #676 code-only production release.** The exact approved
+H&B change `74a3172e0e9b6b602acb3dce916b795dca6c96b6` squash merged as
+`58528e7cadfc8884f7bb4f0ebda88a1eb35a04b5` with identical tree
+`940442c5cf68cdc83525829dfc30e715dc0c3422`. [Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49384918270)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49384918150)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/212WyuM5nGCBsouGeQty8EsrKKFH)
+was READY and the public home page returned HTTP 200. The read-only verifier
+confirmed 284 migration entries and an empty pending list. A qualifying
+natural H&B seasonal execution still requires exact native price evidence
+and a durable history anchor.
+
+**14 December 2026 #678 release and receipt-backed seasonal migration.**
+The qualified HEAD `a03eb218dc80ac28a51372f29a0a2b83b01f213d` was squash merged at
+`f1e3309f533146d276d0b62738d4b7f84f6a5da5` with identical tree
+`3af6436bf7e2ce7e54a5961bda54264d0e368e67`.
+[Full](https://github.com/SupplementScout/supplementscout/actions/runs/49388975701),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49388975470)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49388975477)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/4DSdVMjxTBK7cqAf92k3ASuJQn28)
+was READY and the public site returned HTTP 200.
+The exact production selection was `20261214190000_enable_receipt_backed_seasonal_anchors.sql`.
+The forward SQL hash is
+`a141d8947fca14ee4c8731a47a2f4ad2b893f1fad7f90d326df1cace42a7b992` and the
+rollback hash is
+`55d19b32911849fb9f1fcc98bc33c689951b064db2e36cb441cb45c5566b26ab`.
+Production advanced from ledger 284 to 285, from
+`27c8481dd5d196508928cd8aa4376ea0ad367035460f2d30d9a1272a62595287` to
+`9103ad40a9ca0a1d1b045f66fcecb2744054144e3dea28f9e5e809c5a897b44e`.
+The selected applicator confirmation is `a48c51d766391d8a` and staging excludes
+this production-only SQL. The protected preflight found no active control
+conflicts and capacity was 4.00 IOPS with zero queued device operations.
+One rollback-only rehearsal passed before one committed application at 20:53 UTC.
+The [applicator receipt](evidence/SEASONAL-RECEIPT-CONTINUITY-PRODUCTION-285-CLOSEOUT-2026-12-14.json) has SHA-256
+`38d190a3c288d2980414b1a7f4df2089c346c432dbd57449562279002294536a`.
+Independent readback confirmed the exact ledger, unchanged catalogue row counts
+and preserved validator permissions. The new SQL helper is owner-only.
+The production validator confirmed 19 of 19 Fit House receipt links in a
+read-only transaction. Natural seasonal apply and independent offer postflight
+for an actual qualifying discount or price reversal remain pending.
+
+**14 December 2026 natural GYM HIGH readback.**
+[Run 49388319367](https://github.com/SupplementScout/supplementscout/actions/runs/49388319367)
+confirmed freshness for 65 of 66 offers with one hold and no price or stock
+changes. Independent postflight passed and recorded 49 daily confirmations.
+The read-only idempotency run found 65 unchanged offers and zero writes.
+Review Queue refreshed one entry with zero catalogue writes.
+
+**14 December 2026 receipt-bound repository closeout.**
+[PR #680](https://github.com/SupplementScout/supplementscout/pull/680)
+released exact HEAD `4294fd62ca0a18aad16be5faea367ba9f6a69c06` at
+`54cdef093c2720ac7fd1c8f251bf02a6a81b6c0c` with identical tree
+`756d15f99a20ad3f5880bc9626f1d460465b2570`.
+[Main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49393144581)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49393144747)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/AzWALteAMtuVBPomEFFDwSxbin1m)
+was READY and public HTTPS returned 200. Production and repository agree at
+ledger 285 with an empty pending list. The closeout regression verifies that
+H&B holds an earlier observation without a matching receipt, and binds an
+exact receipt only alongside matching fresh captures.
+
+**14 December 2026 21:06 UTC commercial freshness.** The existing 24-hour
+Watchdog predicate found 2,354 fresh and 2,408 expired across 4,762 offers of
+the 14 eligible integrations. Delivery was known and timestamps were valid
+throughout this measured scope. The largest expired counts were 10 Reps
+(865), 6 Pack (386), Jon's (374) and eBay (315). PPLabs had 1,108 fresh and
+17 expired. 10 Reps remains blocked by the permanent feed's HTTP 403.
+Jon's latest delivered scheduled success and eBay's latest delivered
+scheduled failure were both on 13 December. The 6 Pack run with the
+timestamp-binding failure predates #677.
+
+**Shared Shopify availability.** A negative control on released main showed
+that a textual `false` could become a restock and an absent `available`
+field could become a stock loss. The existing Shopify reader now preserves
+unknown availability, and the shared classifier excludes those rows from
+execution. The publisher keeps the exact mapping and before-state in a
+non-executable source-failure card. The regression verifies that unaffected
+offers remain eligible and that a real restock in the same catalogue can
+still qualify. The existing proportional stock policy remains opt-in.
+The existing shared-runner checks seal the three changed source files.
+The executor and SQL validator seals are unchanged. Natural postflight remains required after the controlled code release.
 
 ### Code release sequence
 
@@ -186,6 +349,9 @@ the next dependent release.
 | Released | [#673](https://github.com/SupplementScout/supplementscout/pull/673) | `5d6cb4e7a3814a92898a3170aca95a43a7acf5b7` | Receipt-bound H&B confirmed-price closeout at production ledger 283. |
 | Released | [#674](https://github.com/SupplementScout/supplementscout/pull/674) | `7875638f2225c485406bde71ed898f80691883b7` | Selection of the existing Fit House and Jon's seasonal validation SQL. |
 | Released | [#675](https://github.com/SupplementScout/supplementscout/pull/675) | `eddd02d5b97f117c77dd01a7641e3b5a7715c8d6` | Receipt-bound seasonal closeout at production ledger 284. |
+| Released | [#677](https://github.com/SupplementScout/supplementscout/pull/677) | `eec8f97cd0bc695077f862076d8de85edcec4b8c` | Exact WooCommerce availability and 6 Pack Review Queue source binding. Natural run verification pending. |
+| Released | [#676](https://github.com/SupplementScout/supplementscout/pull/676) | `74a3172e0e9b6b602acb3dce916b795dca6c96b6` | H&B seasonal evidence on installed SQL. Natural seasonal execution pending. |
+| Released | [#678](https://github.com/SupplementScout/supplementscout/pull/678) | `a03eb218dc80ac28a51372f29a0a2b83b01f213d` | Receipt-backed seasonal continuity. Exact migration applied once and independently verified at ledger 285. Repository closeout consumes this receipt. |
 | Consolidated source | [#657](https://github.com/SupplementScout/supplementscout/pull/657) | `03a9e73f8ac0300837b6cb02376b8f712c573dc0` | H&B identity-proven observation and public-chart restrictions. |
 | Superseded by #657 | [#662](https://github.com/SupplementScout/supplementscout/pull/662) | `7753d21f8b1c2214892449df6051e4428a784a20` | H&B confirmed-price registration and bounded approval expiry. |
 | Superseded by #657 | [#663](https://github.com/SupplementScout/supplementscout/pull/663) | `341996c1981651e408b033211f6036689ec5c724` | Fit House and Jon's seasonal Shopify price proof and regular-price reversal. |
@@ -266,8 +432,8 @@ passed at the exact released commit.
 was READY for that commit and public HTTPS returned 200. The read-only
 released verifier returned `CURRENT`, 284 entries, fingerprint
 `27c8481dd5d196508928cd8aa4376ea0ad367035460f2d30d9a1272a62595287`
-and an empty production pending list. The next decision is whether to resume
-the existing Goal for the priorities below.
+and an empty production pending list. The current release sequence and
+migration qualification are recorded below.
 
 The production repository binding now includes the publisher migration. The
 existing publisher handles the preceding request schemas and can use the
@@ -383,6 +549,7 @@ registration is in the ledger.
 | 282 | `db8f297d5f0c8040c9a1e744d1d5e042cac85f6b9910fa0f005d8c2a77eb4476` |
 | 283 | `e9a25f88be5d1898b078863b50efe81d5383c684bdc5164b698a235eb5072959` |
 | 284 | `27c8481dd5d196508928cd8aa4376ea0ad367035460f2d30d9a1272a62595287` |
+| 285 | `9103ad40a9ca0a1d1b045f66fcecb2744054144e3dea28f9e5e809c5a897b44e` |
 
 The #670 registration selected one byte-identical production file and
 pinned its staging exclusion. The protected applicator selected only that
@@ -558,17 +725,22 @@ were excluded from this qualification.
 
 ### Remaining implementation and verification priorities
 
-**Shared Shopify availability.** A negative control on released main showed
-that a textual `false` could become a restock and an absent `available`
-field could become a stock loss. The existing Shopify reader now preserves
-unknown availability, and the shared classifier excludes those rows from
-execution. The publisher keeps the exact mapping and before-state in a
-non-executable source-failure card. The regression verifies that unaffected
-offers remain eligible and that a real restock in the same catalogue can
-still qualify. The existing proportional stock policy remains opt-in.
-The existing shared-runner checks seal the three changed source files.
-The executor and SQL validator seals are unchanged. A separately approved
-release and natural verification are required.
+On 14 December the next [natural Whey Okay run](https://github.com/SupplementScout/supplementscout/actions/runs/49348198488)
+was created at 17:28:54 UTC for the existing 02:17 UTC schedule. Routing and
+the retailer job started within 16 seconds of creation. Apply and independent
+postflight matched 575 freshness confirmations in the approved 589 scope,
+with 14 held rows and zero price, stock or history deltas. Fresh-source
+idempotency proposed zero commercial changes. Publication passed and
+refreshed 14 existing review rows with zero catalogue writes. The independent
+17:37 UTC production check found 475 fresh and 183 expired commercial
+offers. The successful execution verifies the #655 postflight correction.
+Reliable schedule delivery remains open.
+
+The existing authenticated 10 Reps CSV returned HTTP 403 in a read-only
+check at 17:35 UTC. The earlier worker fallback's only system failure was
+the already recovered Fit House request. The next natural fallback still
+needs verification under released code. Its existing audit and execution
+guards remain in place.
 
 The released ledger enables the common bounded ordinary-price policy for
 all 14 eligible profiles. PPLabs retains its stricter registrar ceiling.
@@ -583,19 +755,28 @@ the common rule continue to use that rule.
 | Integration | Ordinary automatic price path | Seasonal discount and regular-price return | Stock and source priority |
 | --- | --- | --- | --- |
 | GYM HIGH | Atomic path released. Latest natural refresh had no price change. | Atomic seasonal evidence path released. A qualifying natural case is due. | Existing stock limits remain. Verify exact native source changes and postflight. |
-| Whey Okay | Mixed path and sealed-plan postflight fix released in #655. | Qualify durable regular-price anchors and native quote evidence. | Restore reliable schedule delivery and verify the corrected stock deltas and idempotency live. |
+| Whey Okay | Mixed path released. Natural run 49348198488 verified the #655 sealed-plan postflight fix and idempotency. | Qualify durable regular-price anchors and native quote evidence. The existing producer is disabled. | Restore reliable schedule delivery and observe a qualifying stock action. |
 | Discount Supplements | Shared mixed path released. | Qualify durable regular-price anchors and native quote evidence. | Existing manifest and availability guards cover the approved source. Qualify stock isolation where a retained hold warrants it. |
 | Dolphin Fitness | Shared mixed path released for its approved scope. | Qualify durable regular-price anchors and native quote evidence within that scope. | The scheduled writer has a single approved offer. Keep explicit stock and identity checks. |
 | Simply Supplements | Shared mixed path released. | Qualify durable regular-price anchors and native quote evidence. | Standard guarded stock path and latest natural publication passed. Verify a representative stock transition before widening any limits. |
 | KIOR Health | Shared mixed path released. | Qualify durable regular-price anchors and native quote evidence. | Latest scoped refresh passed. Verify exact stock transitions under existing limits. |
-| Fit House | Shared mixed path released. | Mixed proof registration and validation installed at 284. Verify an exact discount and return when observed. | Stock reconciliation correction released. The prior control recovery is closed. Verify a new natural stock transition. |
-| Jon's Supplements | Shared mixed path released. | Mixed proof registration and validation installed at 284. Verify an exact discount and return when observed. | Existing availability and missing-variant holds apply. Verify later transitions within the bound scope. |
-| 6 Pack Supplements | Exact atomic prices verified independently on the earlier run. #653 and #658 updates await natural readback. | Durable regular-price evidence is missing for seasonal execution. | Confirmed restock path released. Verify native page and Store API agreement and keep broad OOS waves guarded. |
-| eBay UK | Exact atomic prices participated in the natural run. Publication still needs verification. | Durable regular-price evidence is missing for seasonal execution. | Exact restocks released in #664. Fresh Browse evidence must prove the same listing. Other stock changes keep their existing hold. |
-| 10 Reps | Shared mixed path released. The permanent authenticated CSV is the blocker. | Qualify source and history only after the permanent feed works. | Latest permanent feed attempt returned HTTP 403. Validate the existing path with a current complete export before expecting natural stock or freshness writes. |
+| Fit House | Shared mixed path released. | Mixed proof registration and validation are installed. Ledger 285 adds receipt-backed continuity. Verify an exact discount and return when observed. | Stock reconciliation correction released. The prior control recovery is closed. Verify a new natural stock transition. |
+| Jon's Supplements | Shared mixed path released. | Mixed proof registration and validation are installed. Ledger 285 adds receipt-backed continuity. Verify an exact discount and return when observed. | Existing availability and missing-variant holds apply. Verify later transitions within the bound scope. |
+| 6 Pack Supplements | Earlier exact atomic prices were independently verified. #677 released the Review Queue source-binding correction. | Durable regular-price evidence is missing. The registered producer is disabled and marked technically incapable pending mass-OOS qualification. | #677 released exact native availability corroboration for bounded restocks. Verify apply, postflight and idempotency on a fresh natural run. |
+| eBay UK | Exact atomic prices participated in the natural run. Publication still needs verification. | Durable regular-price evidence is missing. The registered producer is disabled and pinned to the earlier exact-237 continuity scope. | Exact restocks released in #664. Fresh Browse evidence must prove the same listing. Other stock changes keep their existing hold. |
+| 10 Reps | Shared mixed path released. The permanent authenticated CSV is the blocker. | Qualify source and history only after the permanent feed works. | The 17:35 UTC read-only check returned HTTP 403. Validate the existing path with a current complete export before expecting natural stock or freshness writes. |
 | Gladiator Nutrition | Shared mixed path released. Latest natural apply and postflight passed. | Qualify durable regular-price anchors and native quote evidence. | Existing stock guards and product quarantine remain. A genuine source observation should isolate any newly held row. |
-| Holland & Barrett | Confirmed-price registration enabled. Verify the new two-capture path naturally. | Qualify durable regular-price evidence and coverage with the existing producer and publication block. | Existing source identity and partial-source guard apply. Verify price and stock separately when the Partnerize feed supplies both. |
+| Holland & Barrett | Confirmed-price registration enabled. Verify the new two-capture path naturally. | Released #676 binds the existing Partnerize seasonal quote and history path to both installed SQL contracts. The historical 37 holds included 14 discount quotes and 23 return quotes. Two exceeded the ordinary relative limit and met the absolute cap. The 17:38 UTC read found zero eligible current history anchors for those two. | Existing source identity and partial-source guard apply. The enabled producer's `PUBLICATION_BLOCKED` and anonymous raw SELECT policy remain in force. |
 | PPLabs | Confirmed-price path enabled with the stricter native limits. | Qualify durable regular-price anchors and native quote evidence. | Proportional stock opt-in released only here. Verify exact isolation and Review Queue publication on a natural run. |
+
+The retained 6 Pack and eBay execution artifacts contain current commercial
+observations. They contain no exact verified regular-price series for
+seasonal execution. 6 Pack's existing WooCommerce variation reader already
+parses native regular prices. The next qualification must bind that evidence
+to the exact Store API variant and qualify the existing observation producer.
+For eBay, qualify the native regular-price evidence against the current
+approved listing scope before proposing a producer change. The current
+producers remain disabled for both profiles.
 
 Resume with the following priorities after owner authorization.
 
@@ -603,16 +784,17 @@ Resume with the following priorities after owner authorization.
    Start with Whey Okay's scheduled run creation and job timing to isolate
    GitHub delivery from concurrency and runner failure. #655 already fixes
    the old postflight mismatch. Verify a new natural apply, postflight and
-   idempotency using the sealed plan deltas. In parallel with the retailer's
+   idempotency using the sealed plan deltas when a stock transition occurs.
+   The 14 December natural refresh already verified timestamp-only postflight.
+   In parallel with the retailer's
    hosting work, restore source access through the existing 10 Reps
    integration. Once the permanent endpoint is available, verify a complete
    current GBP export and exact offer binding before using its existing
    guarded execution path.
-2. Verify the existing natural schedule, Review Queue worker and fallback.
-   Inspect the owner audit that blocked the last fallback, retain the
-   approved-request and replay protections, and verify bounded resource
-   checks and PPLabs and eBay publication on a new natural run. Treat a
-   scheduling defect and an execution defect as separate causes.
+2. Verify the existing natural schedule, Review Queue worker and fallback
+   after the Fit House recovery. Verify bounded resource checks and PPLabs
+   and eBay publication on a new natural run. Treat a scheduling defect and
+   an execution defect as separate causes.
 3. Qualify remaining seasonal evidence and stock isolation through the
    existing source adapters and guards. Prioritize H&B, 6 Pack and eBay
    durable regular-price evidence. Then extend qualification to other
@@ -623,8 +805,8 @@ Implementation completion means the eligible ordinary price, seasonal and
 stock paths are qualified, source and scheduling blockers are resolved or
 bounded, and independent postflight, idempotency and queue handling are
 demonstrated. The 14-day production observation period follows that milestone.
-The platform is ready to resume the existing implementation Goal on owner
-approval and has yet to meet the observation entry criteria.
+The implementation Goal is active. The platform has yet to meet the
+observation entry criteria.
 
 **14 December 2026 Fit House stock decision reconciliation.** After the
 verified [#665](https://github.com/SupplementScout/supplementscout/pull/665)
@@ -663,6 +845,36 @@ the PPLabs-only proof and must precede #663 seasonal SQL. The seasonal SQL
 recognises the shared expiry installed by H&B registration and preserves it.
 The H&B observation recorder and pending-review publisher have independent
 function lineage and their own application approvals.
+
+**14 December 2026 receipt-backed seasonal continuity.** Fit House run
+[`49354699442`](https://github.com/SupplementScout/supplementscout/actions/runs/49354699442)
+left 19 exact offers with a proven earlier observation on the same UTC day.
+All 19 matched the immediate before-state and current after-state of a
+committed timestamp-only refresh. The bounded proposed predicate reproduced
+all 19 matches in a production read-only query at 18:46 UTC. This verifies the
+continuity check for those offers. Each future commercial change still needs
+its own native quote, both fresh captures and the existing price guards.
+
+The shared validator proposal checks continuity through the existing mixed
+execution ledger. The runner uses the existing read-only validator and gets
+only the matching receipt reference. Registration and approval verify that
+reference against the same protected state. The rollback restores the two
+previous function bodies. Normal exact-timestamp evidence, daily history
+deduplication, publication restrictions and current role grants are preserved.
+The proposal removes default grants on the new private helper. A local
+regression fixture replicates the production defaults and verifies that only
+the owner has direct execute access to the helper.
+The runner stays on the installed contract until separate selected migration
+registration, approval and receipt-bound closeout. Verify a qualifying price
+change on a natural run after activation.
+
+**14 December 2026 eBay seasonal source check.** At 18:52 UTC, two native
+Browse reads agreed for six exact existing listings with previously confirmed
+price changes. All returned GBP prices, verified listing continuity and
+home-delivery availability. None returned a `marketingPrice` object in this
+sample. The stored regular-price series is still required. Keep verified
+ordinary prices on the existing path and qualify a genuine promotion before
+enabling seasonal treatment for eBay.
 
 **14 December 2026 mixed seasonal prices — Fit House and Jon's candidate.**
 The shared refresh uses native Shopify GBP quotes and the existing durable

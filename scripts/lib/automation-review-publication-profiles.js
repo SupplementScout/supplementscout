@@ -1,5 +1,6 @@
 const { reasonList, sha256 } = require("./automation-review-publisher");
 const { addDecimalStrings } = require("./canonical-json");
+const { canonicalTimestamp } = require("./canonical-timestamp");
 const { actionForChanges } = require("./retailer-offer-sync/action-contract");
 const { buildGuardEvidence, confirmedPricePolicyFor, isolateAggregateRiskRows } = require("./retailer-offer-sync/classifier");
 const stockIdentity = require("./fit-house-stock-identity");
@@ -519,7 +520,11 @@ function validateSixPackCapture(profile, { report, diagnostic, files, invariant 
   const artifact = JSON.parse(require("node:fs").readFileSync(files.artifact, "utf8"));
   invariant(Number(artifact.artifact_version) === 1 && Number(artifact.row_count) === report.executable_plan_count && artifact.plans?.length === report.executable_plan_count && artifact.source_rows?.length === report.executable_plan_count && artifact.blocked_rows?.length === 0, `${label} executable artifact drifted`);
   invariant(artifact.created_at === report.source_captured_at, `${label} capture timestamp drifted`);
-  invariant(artifact.source_rows.every((row) => row.normalized_source_row?.source_snapshot_sha256 === report.source_snapshot_fingerprint && row.normalized_source_row?.source_captured_at === report.source_captured_at), `${label} executable source binding drifted`);
+  const capturedAt = canonicalTimestamp(report.source_captured_at, `${label} report capture`);
+  invariant(artifact.source_rows.every((row) =>
+    row.normalized_source_row?.source_snapshot_sha256 === report.source_snapshot_fingerprint
+    && canonicalTimestamp(row.normalized_source_row.source_captured_at, `${label} offer capture`) === capturedAt),
+  `${label} executable source binding drifted`);
   const artifactOfferIds = artifact.source_rows.map((row) => String(row.normalized_source_row?.target?.offer?.id || ""));
   invariant(artifactOfferIds.every(Boolean) && new Set(artifactOfferIds).size === artifactOfferIds.length, `${label} executable offer IDs drifted`);
 }

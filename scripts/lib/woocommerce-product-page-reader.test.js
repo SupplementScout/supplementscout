@@ -98,6 +98,25 @@ test("parses a simple product offer from JSON-LD", () => {
   });
 });
 
+test("treats Schema.org limited availability as in stock and preserves other availability states", () => {
+  const cases = [
+    ["https://schema.org/LimitedAvailability", true],
+    ["http://schema.org/LimitedAvailability", true],
+    ["https://schema.org/OutOfStock", false],
+    ["https://schema.org/BackOrder", false],
+    ["https://schema.org/PreOrder", false],
+    ["https://shop.example.test/LimitedAvailability", false],
+  ];
+  for (const [availability, expected] of cases) {
+    const product = parseWooCommerceProductPage(productJsonLd({ availability }), {
+      productId: "10",
+      canonicalUrl: "https://shop.example.test/product/example/",
+    });
+    assert.equal(product.product_offer.in_stock, expected, availability);
+    assert.equal(product.product_offer.price, "19.99", availability);
+  }
+});
+
 test("parses HTML-encoded WooCommerce variation payloads", () => {
   const payload = JSON.stringify([{
     variation_id: 21,

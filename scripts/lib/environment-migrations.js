@@ -15,6 +15,7 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    "20261214190000_enable_receipt_backed_seasonal_anchors",
     "20261214023000_validate_mixed_seasonal_price_evidence",
     "20261214010000_allow_holland_barrett_confirmed_price_registration",
     "20261213203000_enable_holland_barrett_price_observations",
