@@ -1049,7 +1049,9 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
   const ownerApprovedMissing=config.retailer_id===9
     ? reconcileOwnerApprovedMissingVariant(state.records,sourceVariants)
     : null;
-  const reviewStockDelta=(stableOosGuard?.durable_automation_review_stock_delta||0)+(stableOosGuard?.applied_automation_review_stock_delta||0);
+  const reviewStockDelta=stableOosGuard
+    ? stableOosGuard.durable_automation_review_stock_delta+stableOosGuard.applied_review_stock_delta
+    : 0;
   const ownerApprovedSix=config.retailer_id===9?reconcileOwnerApprovedSixAbsent([...state.records,...(state.historical_records||[])],ownerApprovedMissing?.sourceVariants||sourceVariants,snapshot.semantic_source_fingerprint,undefined,undefined,undefined,reviewStockDelta):null;
   const ownerReconciledSourceVariants=selectOwnerReconciledSourceVariants(sourceVariants,ownerApprovedMissing,ownerApprovedSix);
   const reconciled=auditedMissing?reconcileAuditedMissingVariants(state.records,ownerReconciledSourceVariants,auditedMissing,state.historical_records||[],{isolateUnsafe:isolateUnsafe&&!reviewed,sourceComplete:health.result==="PASS"&&snapshot.source_diagnostic?.pagination_completed===true}):reconcileMissingMappedVariants(targets,ownerReconciledSourceVariants,config.discovery_policy,{isolateUnsafe});
