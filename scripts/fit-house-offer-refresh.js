@@ -10,9 +10,9 @@ const {readDolphinSnapshot}=require("./dolphin-vegan-protein-feed");
 const {readWooCommerceMappedSnapshot}=require("./lib/woocommerce-mapped-snapshot-reader");
 const {readCsvProductFeed}=require("./lib/csv-product-feed-reader");
 const {readPartnerizeProductFeed}=require("./lib/partnerize-product-feed-reader");
-const {classifyExistingOffers,confirmedPricePolicyFor,ordinaryPriceOnlyOfferIds,isolateAggregateRiskRows,partitionExecutableRows,qualifySeasonalPricePair}=require("./lib/retailer-offer-sync/classifier");
+const {classifyExistingOffers,confirmedPricePolicyFor,ordinaryPriceOnlyOfferIds,isolateAggregateRiskRows,partitionExecutableRows,qualifySeasonalPricePair,qualifySeasonalPriceQuote}=require("./lib/retailer-offer-sync/classifier");
 const {sealArtifact}=require("./lib/retailer-offer-sync/artifacts");
-const {readSeasonalPriceEvidence}=require("./lib/retailer-offer-sync/seasonal-price-evidence");
+const {bindSeasonalPriceEvidence,readSeasonalPriceAnchors,readSeasonalPriceEvidence}=require("./lib/retailer-offer-sync/seasonal-price-evidence");
 const {buildVerifiedNoChangePlan}=require("./verified-no-change-offer-refresh");
 const {buildExistingOfferUpdatePlan,canonicalIdentityConflict}=require("./lib/retailer-offer-sync/existing-offer-plan");
 const {migrationBinding}=require("./lib/environment-migrations");
@@ -1014,57 +1014,87 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
     const hardPriceOfferIds=(classification.quarantined_rows||[]).filter(row=>row.reason==="HARD_PRICE_ANOMALY").map(row=>String(row.offer_id)).sort((a,b)=>Number(a)-Number(b));
     const ordinaryPriceOfferIds=ordinaryPricePolicy?ordinaryPriceOnlyOfferIds(classification,ordinaryPricePolicy,state.records):[];
     const confirmPriceAnomalies=!ordinaryPricePolicy&&config.guardrails.allow_two_capture_price_confirmation!==false;
-    if(aggregateReasons.has(classification.reason)||(confirmPriceAnomalies&&hardPriceOfferIds.length)||ordinaryPriceOfferIds.length){
-      const firstMappedFingerprint=mappedOfferSourceFingerprint(state.records,reconciled.sourceVariants),secondCapturedAt=freshCapturedAt();
-      const secondSnapshot=await readSourceSnapshot(secondCapturedAt),secondRaw=bindReviewedShopifyFormulation(secondSnapshot,projectSourceVariants(secondSnapshot),state.records,reviewedFormulations),secondHealth=sourceHealth(secondSnapshot,secondRaw);
-      invariant(secondHealth.result==="PASS",`second ${config.retailer_name} source capture failed health checks`);
-      const secondOwner=config.retailer_id===9?reconcileOwnerApprovedMissingVariant(state.records,secondRaw):null;
-      const secondOwnerSix=config.retailer_id===9?reconcileOwnerApprovedSixAbsent([...state.records,...(state.historical_records||[])],secondOwner?.sourceVariants||secondRaw,secondSnapshot.semantic_source_fingerprint,undefined,undefined,undefined,reviewStockDelta):null;
-      const secondOwnerReconciledSourceVariants=selectOwnerReconciledSourceVariants(secondRaw,secondOwner,secondOwnerSix);
-      const secondReconciled=auditedMissing?reconcileAuditedMissingVariants(state.records,secondOwnerReconciledSourceVariants,auditedMissing,state.historical_records||[],{isolateUnsafe:isolateUnsafe&&!reviewed,sourceComplete:secondHealth.result==="PASS"&&secondSnapshot.source_diagnostic?.pagination_completed===true}):reconcileMissingMappedVariants(targets,secondOwnerReconciledSourceVariants,config.discovery_policy,{isolateUnsafe});
-      const secondMappedFingerprint=mappedOfferSourceFingerprint(state.records,secondReconciled.sourceVariants);
-      invariant(secondMappedFingerprint===firstMappedFingerprint,`${config.retailer_name} mapped offers changed between confirmation captures`);
-      if(diagnostic)diagnostic.aggregate_confirmation={result:"PASS",first_mapped_fingerprint:firstMappedFingerprint,second_mapped_fingerprint:secondMappedFingerprint,second_source_fingerprint:secondSnapshot.semantic_source_fingerprint,second_captured_at:secondCapturedAt};
-      if (diagnostic && hardPriceOfferIds.length && snapshot.seasonal_price_quotes && secondSnapshot.seasonal_price_quotes) {
-        const indexedQuotes = capture => new Map(capture.seasonal_price_quotes.map(row => [row.external_variant_id, row]));
-        const firstQuotes = indexedQuotes(snapshot), secondQuotes = indexedQuotes(secondSnapshot);
-        const anomalyIds = new Set(hardPriceOfferIds);
-        diagnostic.seasonal_price_witnesses = targets.filter(row => anomalyIds.has(String(row.offer_id)))
-          .map(row => qualifySeasonalPricePair(row, firstQuotes.get(row.external_variant_id), secondQuotes.get(row.external_variant_id)))
-          .filter(Boolean);
-        if (target === "production" && diagnostic.seasonal_price_witnesses.length) {
+    const needsConfirmation = aggregateReasons.has(classification.reason)
+      || Boolean((confirmPriceAnomalies && hardPriceOfferIds.length) || ordinaryPriceOfferIds.length);
+    const firstSeasonalQuotes = new Map((snapshot.seasonal_price_quotes || []).map(row => [row.external_variant_id, row]));
+    const seasonalTargets = diagnostic && ordinaryPricePolicy && target === "production"
+      && process.env.RETAILER_REFRESH_PHASE !== "idempotency" && firstSeasonalQuotes.size
+      ? (classification.quarantined_rows || []).filter(row => row.reason === "HARD_PRICE_ANOMALY" && row.source?.in_stock === true
+        && row.target && money(row.source.price) === money(firstSeasonalQuotes.get(row.target.external_variant_id)?.price)).map(row => row.target)
+      : [];
+    let seasonalAnchors = [];
+    if (!needsConfirmation && seasonalTargets.length) {
+      const candidates = seasonalTargets.map(row => qualifySeasonalPriceQuote(row, firstSeasonalQuotes.get(row.external_variant_id))).filter(Boolean);
+      if (candidates.length) {
+        try {
+          const { result } = await roleCall(target, "validator", true, client =>
+            readSeasonalPriceAnchors(client, config.retailer_id, seasonalTargets, candidates, capturedAt));
+          seasonalAnchors = result;
+          if (!seasonalAnchors.length) diagnostic.seasonal_price_history = { result: "PASS", qualified: [] };
+        } catch (error) {
+          diagnostic.seasonal_price_history = { result: "FAIL", ...safeRetailerCatalogueError(error) };
+        }
+      }
+    }
+    if (needsConfirmation || seasonalAnchors.length) {
+      try {
+        const firstMappedFingerprint=mappedOfferSourceFingerprint(state.records,reconciled.sourceVariants),secondCapturedAt=freshCapturedAt();
+        const secondSnapshot=await readSourceSnapshot(secondCapturedAt),secondRaw=bindReviewedShopifyFormulation(secondSnapshot,projectSourceVariants(secondSnapshot),state.records,reviewedFormulations),secondHealth=sourceHealth(secondSnapshot,secondRaw);
+        invariant(secondHealth.result==="PASS",`second ${config.retailer_name} source capture failed health checks`);
+        const secondOwner=config.retailer_id===9?reconcileOwnerApprovedMissingVariant(state.records,secondRaw):null;
+        const secondOwnerSix=config.retailer_id===9?reconcileOwnerApprovedSixAbsent([...state.records,...(state.historical_records||[])],secondOwner?.sourceVariants||secondRaw,secondSnapshot.semantic_source_fingerprint,undefined,undefined,undefined,reviewStockDelta):null;
+        const secondOwnerReconciledSourceVariants=selectOwnerReconciledSourceVariants(secondRaw,secondOwner,secondOwnerSix);
+        const secondReconciled=auditedMissing?reconcileAuditedMissingVariants(state.records,secondOwnerReconciledSourceVariants,auditedMissing,state.historical_records||[],{isolateUnsafe:isolateUnsafe&&!reviewed,sourceComplete:secondHealth.result==="PASS"&&secondSnapshot.source_diagnostic?.pagination_completed===true}):reconcileMissingMappedVariants(targets,secondOwnerReconciledSourceVariants,config.discovery_policy,{isolateUnsafe});
+        const secondMappedFingerprint=mappedOfferSourceFingerprint(state.records,secondReconciled.sourceVariants);
+        invariant(secondMappedFingerprint===firstMappedFingerprint,`${config.retailer_name} mapped offers changed between confirmation captures`);
+        if(diagnostic && needsConfirmation)diagnostic.aggregate_confirmation={result:"PASS",first_mapped_fingerprint:firstMappedFingerprint,second_mapped_fingerprint:secondMappedFingerprint,second_source_fingerprint:secondSnapshot.semantic_source_fingerprint,second_captured_at:secondCapturedAt};
+        if (seasonalTargets.length) {
+          const secondQuotes = new Map((secondSnapshot.seasonal_price_quotes || []).map(row => [row.external_variant_id, row]));
+          const anchorIds = new Set(seasonalAnchors.map(anchor => anchor.offer_id));
+          const witnessedTargets = needsConfirmation ? seasonalTargets : seasonalTargets.filter(row => anchorIds.has(row.offer_id));
+          diagnostic.seasonal_price_witnesses = witnessedTargets
+            .map(row => qualifySeasonalPricePair(row, firstSeasonalQuotes.get(row.external_variant_id), secondQuotes.get(row.external_variant_id)))
+            .filter(Boolean);
           const captures = { first_at: capturedAt, second_at: secondSnapshot.captured_at,
             first_source_fingerprint: snapshot.semantic_source_fingerprint,
             second_source_fingerprint: secondSnapshot.semantic_source_fingerprint };
-          try {
-            const { result } = await roleCall(target, "validator", true, client =>
-              readSeasonalPriceEvidence(client, config.retailer_id, targets, diagnostic.seasonal_price_witnesses, captures));
-            diagnostic.seasonal_price_history = { result: "PASS", qualified: result };
-          } catch (error) {
-            diagnostic.seasonal_price_history = { result: "FAIL", ...safeRetailerCatalogueError(error) };
+          if (!needsConfirmation) {
+            diagnostic.seasonal_price_history = { result: "PASS",
+              qualified: bindSeasonalPriceEvidence(seasonalAnchors, diagnostic.seasonal_price_witnesses, captures) };
+          } else if (diagnostic.seasonal_price_witnesses.length) {
+            try {
+              const { result } = await roleCall(target, "validator", true, client =>
+                readSeasonalPriceEvidence(client, config.retailer_id, witnessedTargets, diagnostic.seasonal_price_witnesses, captures));
+              diagnostic.seasonal_price_history = { result: "PASS", qualified: result };
+            } catch (error) {
+              diagnostic.seasonal_price_history = { result: "FAIL", ...safeRetailerCatalogueError(error) };
+            }
           }
         }
+        const reviewedHardPriceIds=ordinaryPricePolicy?hardPriceOfferIds.filter(id=>ordinaryPriceOfferIds.includes(id)):confirmPriceAnomalies?hardPriceOfferIds:[];
+        if(reviewedHardPriceIds.length){
+          classification=classifyExistingOffers({targets,sourceVariants:secondReconciled.sourceVariants,policy,guardScope:{name:config.guard_scope_name,retailer:config.retailer_name},sourceCapturedAt:capturedAt,now:new Date(capturedAt),sourceProductCount:secondSnapshot.products.length,previousSourceProductCount:config.source_baseline.product_count,reviewedPriceAnomalyOfferIds:reviewedHardPriceIds,quarantineUnsafeRows:true,enforceProportionalStock});
+          const confirmedObserved=new Set((classification.rows||[]).filter(row=>row.changed_fields.price&&reviewedHardPriceIds.includes(String(row.offer_id))).map(row=>String(row.offer_id)));
+          invariant(confirmedObserved.size===reviewedHardPriceIds.length,`confirmed ${config.retailer_name} price scope changed during reclassification`);
+        }
+        if(ordinaryPricePolicy){
+          const confirmed=ordinaryPriceOnlyOfferIds(classification,ordinaryPricePolicy,state.records);
+          invariant(JSON.stringify(confirmed)===JSON.stringify(ordinaryPriceOfferIds),"ordinary price confirmation eligibility drift");
+        }
+        const confirmedPriceOfferIds=(ordinaryPricePolicy?ordinaryPriceOfferIds:config.retailer_id===7?(classification.rows||[]).filter(row=>Boolean(row.changed_fields?.price)).map(row=>String(row.offer_id)):confirmPriceAnomalies?hardPriceOfferIds:[]).sort((a,b)=>Number(a)-Number(b));
+        if(confirmedPriceOfferIds.length)automaticPriceConfirmation={kind:ordinaryPricePolicy?"retailer-two-capture-price-confirmation-v3":config.retailer_id===7?"retailer-two-capture-price-confirmation-v2":"retailer-two-capture-price-confirmation-v1",retailer_id:String(config.retailer_id),retailer_slug:config.retailer_slug,first_source_fingerprint:snapshot.semantic_source_fingerprint,second_source_fingerprint:secondSnapshot.semantic_source_fingerprint,first_mapped_fingerprint:firstMappedFingerprint,second_mapped_fingerprint:secondMappedFingerprint,second_captured_at:secondCapturedAt,confirmed_offer_ids:confirmedPriceOfferIds,...(ordinaryPricePolicy?{policy_fingerprint:ordinaryPricePolicy.policy_fingerprint}:{})};
+        const confirmedPriceIds=new Set(confirmedPriceOfferIds);
+        confirmedPriceObservations=(classification.rows||[]).filter(row=>confirmedPriceIds.has(String(row.offer_id)))
+          .map(row=>({offer_id:String(row.offer_id),fingerprint:priceObservationFingerprint(row)}));
+        if(aggregateReasons.has(classification.reason))classification=isolateAggregateRiskRows(classification,{
+          confirmedPriceOfferIds:ordinaryPricePolicy?confirmedPriceOfferIds:[],
+          confirmedPricePolicy:ordinaryPricePolicy,
+          confirmedProportionalStock:enforceProportionalStock,
+        });
+      } catch (error) {
+        if (needsConfirmation) throw error;
+        diagnostic.seasonal_price_history = { result: "FAIL", ...safeRetailerCatalogueError(error) };
       }
-      const reviewedHardPriceIds=ordinaryPricePolicy?hardPriceOfferIds.filter(id=>ordinaryPriceOfferIds.includes(id)):confirmPriceAnomalies?hardPriceOfferIds:[];
-      if(reviewedHardPriceIds.length){
-        classification=classifyExistingOffers({targets,sourceVariants:secondReconciled.sourceVariants,policy,guardScope:{name:config.guard_scope_name,retailer:config.retailer_name},sourceCapturedAt:capturedAt,now:new Date(capturedAt),sourceProductCount:secondSnapshot.products.length,previousSourceProductCount:config.source_baseline.product_count,reviewedPriceAnomalyOfferIds:reviewedHardPriceIds,quarantineUnsafeRows:true,enforceProportionalStock});
-        const confirmedObserved=new Set((classification.rows||[]).filter(row=>row.changed_fields.price&&reviewedHardPriceIds.includes(String(row.offer_id))).map(row=>String(row.offer_id)));
-        invariant(confirmedObserved.size===reviewedHardPriceIds.length,`confirmed ${config.retailer_name} price scope changed during reclassification`);
-      }
-      if(ordinaryPricePolicy){
-        const confirmed=ordinaryPriceOnlyOfferIds(classification,ordinaryPricePolicy,state.records);
-        invariant(JSON.stringify(confirmed)===JSON.stringify(ordinaryPriceOfferIds),"ordinary price confirmation eligibility drift");
-      }
-      const confirmedPriceOfferIds=(ordinaryPricePolicy?ordinaryPriceOfferIds:config.retailer_id===7?(classification.rows||[]).filter(row=>Boolean(row.changed_fields?.price)).map(row=>String(row.offer_id)):confirmPriceAnomalies?hardPriceOfferIds:[]).sort((a,b)=>Number(a)-Number(b));
-      if(confirmedPriceOfferIds.length)automaticPriceConfirmation={kind:ordinaryPricePolicy?"retailer-two-capture-price-confirmation-v3":config.retailer_id===7?"retailer-two-capture-price-confirmation-v2":"retailer-two-capture-price-confirmation-v1",retailer_id:String(config.retailer_id),retailer_slug:config.retailer_slug,first_source_fingerprint:snapshot.semantic_source_fingerprint,second_source_fingerprint:secondSnapshot.semantic_source_fingerprint,first_mapped_fingerprint:firstMappedFingerprint,second_mapped_fingerprint:secondMappedFingerprint,second_captured_at:secondCapturedAt,confirmed_offer_ids:confirmedPriceOfferIds,...(ordinaryPricePolicy?{policy_fingerprint:ordinaryPricePolicy.policy_fingerprint}:{})};
-      const confirmedPriceIds=new Set(confirmedPriceOfferIds);
-      confirmedPriceObservations=(classification.rows||[]).filter(row=>confirmedPriceIds.has(String(row.offer_id)))
-        .map(row=>({offer_id:String(row.offer_id),fingerprint:priceObservationFingerprint(row)}));
-      if(aggregateReasons.has(classification.reason))classification=isolateAggregateRiskRows(classification,{
-        confirmedPriceOfferIds:ordinaryPricePolicy?confirmedPriceOfferIds:[],
-        confirmedPricePolicy:ordinaryPricePolicy,
-        confirmedProportionalStock:enforceProportionalStock,
-      });
     }
   }
   classification=stockIdentity.guardClassification(classification,{config,records:state.records,snapshot,sourceVariants:reconciled.sourceVariants});

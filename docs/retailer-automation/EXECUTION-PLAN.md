@@ -51,6 +51,15 @@ Live H&B and eBay receipts report `PRODUCER_DISABLED`. Only 114 of 219 H&B
 offers pass the current recorder's structural checks. GYM HIGH has an active
 producer and 50 of 66 structurally eligible offers.
 
+Natural H&B run [49181082241](https://github.com/SupplementScout/supplementscout/actions/runs/49181082241)
+held 37 price changes. Exact first-quote replay identified 23 regular-price
+returns and 14 discounts with unchanged stock and delivery. The shared
+refresh checks the existing durable history before spending a second capture
+on a seasonal-only case. Matching fresh captures can bind qualifying history
+for later review. Missing history or an unsuccessful optional capture keeps
+the affected offers in review. The existing mixed-batch execution policy
+continues to govern every offer.
+
 **13 December 2026 proportional stock qualification — local candidate.**
 The automated opt-in evaluates gross stock loss and family concentration even
 when restocks offset net loss. The shared isolation path requires two matching

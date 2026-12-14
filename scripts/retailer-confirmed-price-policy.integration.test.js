@@ -250,7 +250,7 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
       (12, 1, 100, '2026-12-12T10:00:00Z', 15, 3, 18, 'proven', 'GBP', true, '{}', 'hb', 'sale-capture', 'delivered_price_changed');
   `);
   const { qualifySeasonalPricePair } = require("./lib/retailer-offer-sync/classifier");
-  const { readSeasonalPriceEvidence } = require("./lib/retailer-offer-sync/seasonal-price-evidence");
+  const { bindSeasonalPriceEvidence, readSeasonalPriceAnchors, readSeasonalPriceEvidence } = require("./lib/retailer-offer-sync/seasonal-price-evidence");
   const identity = "a".repeat(64);
   const target = { offer_id: "1", retailer_product_id: "2", external_product_id: "p", external_variant_id: "v",
     source_identity_sha256: identity, price: "15.00", shipping_cost: "3.00", in_stock: true, last_checked_at: "2026-12-12T10:00:00Z" };
@@ -276,6 +276,15 @@ test("PostgreSQL anchors both seasonal price directions to the exact offer and d
   assert.equal(returnEvidence.expires_at, "2026-12-13T10:15:00.000Z");
   const { evidence_sha256, ...observation } = returnEvidence;
   assert.equal(evidence_sha256, require("./lib/retailer-offer-sync/artifacts").fingerprint(observation));
+  exec("update public.price_history set anomaly_flags = '{PUBLICATION_BLOCKED}'");
+  const witness = qualifySeasonalPricePair(target, regular, regular);
+  const anchors = await readSeasonalPriceAnchors(client, 7, [target], [witness], captures.first_at);
+  assert.deepEqual(bindSeasonalPriceEvidence(anchors, [witness], captures, "2026-12-13T10:02:00Z"), [returnEvidence]);
+  assert.deepEqual(bindSeasonalPriceEvidence(anchors, [{ ...witness, quote_sha256: "e".repeat(64) }], captures,
+    "2026-12-13T10:02:00Z"), []);
+  exec("update public.price_history set anomaly_flags = '{PUBLICATION_BLOCKED,RAPID_REVERSAL}' where id = 11");
+  assert.deepEqual(await read(), []);
+  exec("update public.price_history set anomaly_flags = '{}'");
   assert.deepEqual(await read(target, regular, { ...captures, second_at: captures.first_at }), []);
   assert.deepEqual(await read(target, regular, { ...captures, second_at: "2026-12-13T10:02:00.001Z" }), []);
   assert.deepEqual(await read(target, regular, { ...captures, second_source_fingerprint: "missing" }), []);

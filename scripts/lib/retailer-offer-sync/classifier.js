@@ -86,8 +86,8 @@ function ordinaryPriceOnlyOfferIds(classification, policy, records = []) {
   return [...selected].filter(id => !heldGroups.has(group(id))).sort((a, b) => Number(a) - Number(b));
 }
 
-function qualifySeasonalPricePair(target, first, second) {
-  if (!first || !second || fingerprint(first) !== fingerprint(second)
+function qualifySeasonalPriceQuote(target, first) {
+  if (!first
     || target.in_stock !== true || first.currency !== "GBP"
     || first.external_product_id !== String(target.external_product_id)
     || first.external_variant_id !== String(target.external_variant_id)
@@ -114,6 +114,11 @@ function qualifySeasonalPricePair(target, first, second) {
     discount_pence: discounted,
     quote_sha256: fingerprint(first),
   };
+}
+
+function qualifySeasonalPricePair(target, first, second) {
+  if (!first || !second || fingerprint(first) !== fingerprint(second)) return null;
+  return qualifySeasonalPriceQuote(target, first);
 }
 
 const EXECUTABLE_ACTIONS = Object.freeze([
@@ -647,4 +652,4 @@ function isolateAggregateRiskRows(classification, {
   };
 }
 
-module.exports = { availabilityCalibration, buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows, qualifySeasonalPricePair };
+module.exports = { availabilityCalibration, buildGuardEvidence, canonicalVariantUrl, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, isolateAggregateRiskRows, partitionExecutableRows, qualifySeasonalPricePair, qualifySeasonalPriceQuote };

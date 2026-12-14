@@ -309,7 +309,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // other profiles retain their existing common-price authority.
     // Separate confirmed prices and preserve source ingredient deferrals as review-only evidence.
     // The proportional stock profile bounds missing variants and keeps native availability explicit.
-    "scripts/lib/retailer-offer-sync/classifier.js": "72ea9ad1478087e40e480e35d7cf7df14186bc4f2b38760ffd1c872842560bd4",
+    // A single native quote can screen candidates before the independent two-capture proof.
+    "scripts/lib/retailer-offer-sync/classifier.js": "240a9225f74472750dd1dcc513fc36e577bec9cece80cb2c075df6bae751549f",
     "scripts/lib/shopify-snapshot-reader.js": "c4cebd2a60fb57850a7514c1cde2891245e0d6a5792e621c84bc6f30ac21e44c",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
@@ -513,7 +514,8 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Include source catalogue decisions in the independent mapped capture comparison.
   // Seasonal history is evidence-only in mixed refresh. Exact reviewed stock keeps its existing path.
   // The opted-in stock profile preserves explicit availability across both captures.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "c5b653467d5078a22669a54726679781954c847ac070e952407813cc3b6e0a96");
+  // Seasonal-only evidence reuses the mapped-source comparison and retains the existing review boundary.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "d48693cff88f2d7f9baf12e6d30bbc752eb27087c1fa5a509e3701277ba30359");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
