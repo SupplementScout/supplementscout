@@ -34,6 +34,7 @@ const SOURCE = path.join(ROOT, "supabase", "migrations");
 const PPLABS_CLOSEOUT = require("../docs/retailer-automation/evidence/PPLABS-CONFIRMED-PRICE-PRODUCTION-280-CLOSEOUT-2026-12-14.json");
 const PPLABS_PENDING = PPLABS_CLOSEOUT.repository_updates.find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from;
 const PUBLISHER_CLOSEOUT = require("../docs/retailer-automation/evidence/PUBLISHER-PENDING-EVIDENCE-PRODUCTION-281-CLOSEOUT-2026-12-14.json");
+const HB_OBSERVATIONS_CLOSEOUT = require("../docs/retailer-automation/evidence/HB-PRICE-OBSERVATIONS-PRODUCTION-282-CLOSEOUT-2026-12-14.json");
 const HB_OBSERVATIONS = "20261213203000_enable_holland_barrett_price_observations";
 // A new proposal must not rewrite the inventory behind an already sealed receipt.
 const PRODUCTION_263_FILES = fs.readdirSync(SOURCE).filter(name => name <= REVIEWED_URL_PENDING.filename);
@@ -115,26 +116,44 @@ test("overnight SQL proposals retain the protected applicator's transaction enve
   }
 });
 
-test("H&B private observations are the sole sealed production selection", () => {
+test("H&B observation selection matches the sealed production closeout", () => {
   const filename = `${HB_OBSERVATIONS}.sql`;
   const forward = path.join(SOURCE, filename);
   const rollback = path.join(ROOT, "supabase", "rollbacks", `${HB_OBSERVATIONS}_rollback.sql`);
   const forwardSha = "7051a48e01c53c1a31de75616a621300412e3b7ac92524aead2ac4c989cc1554";
-  const selection = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(selection, CONTRACTS.PRODUCTION);
-  assert.deepEqual(PENDING_MIGRATIONS.PRODUCTION, [{ filename, sha256: forwardSha }]);
-  assert.equal(pendingConfirmation(CONTRACTS.PRODUCTION), "06a49709eed02fbe");
+  const pending = HB_OBSERVATIONS_CLOSEOUT.repository_updates.find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from;
+  const historicalContract = {
+    ...CONTRACTS.PRODUCTION,
+    ledgerCount: HB_OBSERVATIONS_CLOSEOUT.pre_state.ledger_count,
+    ledgerFingerprint: HB_OBSERVATIONS_CLOSEOUT.pre_state.ledger_fingerprint,
+    pending,
+  };
+  // The publisher file sorts later than observations and was applied first.
+  const historicalFiles = fs.readdirSync(SOURCE).filter(file => file <= PUBLISHER_CLOSEOUT.consumed_pending.ordered_filenames[0]);
+  const selection = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: pending,
+    migrationFiles: historicalFiles,
+  });
+  assertDerivationMatchesContract(selection, historicalContract);
+  assert.deepEqual(pending, [{ filename, sha256: forwardSha }]);
+  assert.equal(pendingConfirmation(historicalContract), "06a49709eed02fbe");
   assert.equal(sha256File(forward), forwardSha);
   assert.equal(sha256File(rollback), "6602bc0435dc7c7290c7cafb70023affca16f5617ce795bead4fa6b35bf2c42a");
   assert.doesNotThrow(() => unwrapTransaction(fs.readFileSync(forward, "utf8"), filename));
   assert.doesNotThrow(() => unwrapTransaction(fs.readFileSync(rollback, "utf8"), path.basename(rollback)));
   assert.equal(selection.pre_ledger_count, PUBLISHER_CLOSEOUT.post_state.ledger_count);
   assert.equal(selection.pre_ledger_fingerprint, PUBLISHER_CLOSEOUT.post_state.ledger_fingerprint);
-  assert.equal(selection.post_ledger_count, 282);
-  assert.equal(selection.post_ledger_fingerprint, "db8f297d5f0c8040c9a1e744d1d5e042cac85f6b9910fa0f005d8c2a77eb4476");
+  assert.deepEqual(repositoryCloseoutEvidence({
+    derivation: selection, contract: historicalContract, projectRef: CONTRACTS.PRODUCTION.projectRef,
+  }), HB_OBSERVATIONS_CLOSEOUT);
+  const current = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(current, CONTRACTS.PRODUCTION);
+  assert.equal(current.pre_ledger_count, HB_OBSERVATIONS_CLOSEOUT.post_state.ledger_count);
+  assert.equal(current.pre_ledger_fingerprint, HB_OBSERVATIONS_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(CONTRACTS.STAGING.excluded[filename], forwardSha);
   assert.ok(!migrationBinding("STAGING").versions.includes(HB_OBSERVATIONS));
-  assert.ok(!migrationBinding("PRODUCTION").versions.includes(HB_OBSERVATIONS));
+  assert.ok(!PENDING_MIGRATIONS.PRODUCTION.some(entry => entry.filename === filename));
+  assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === HB_OBSERVATIONS).length, 1);
 });
 
 test("publisher evidence refresh matches the sealed production closeout", () => {
