@@ -31,6 +31,50 @@ test("reads one exact Store API product and rejects currency or product identity
   }
 });
 
+test("reads one bounded set of exact WooCommerce availability observations", async () => {
+  const product = { ...variable, variations: [{ id: 21 }, { id: 22 }, { id: 23 }] };
+  const row = { id: 21, parent: 20, type: "variation", permalink: variable.permalink + "?attribute_flavour=vanilla",
+    prices: { ...variable.prices, price: "3799" }, is_in_stock: true, is_purchasable: true };
+  const urls = [];
+  const read = (rows, headers = {}) => readWooCommerceStoreProduct({
+    storeUrl: "https://gymhigh.co.uk", productId: 20, availabilityVariantIds: [21, 22, 23, 99],
+    fetchImpl: async (url, options) => {
+      urls.push(url.href);
+      assert.equal(options.headers["cache-control"], "no-cache");
+      return url.pathname.endsWith("/20") ? response(product)
+        : response(rows, { "x-wp-total": String(rows.length), ...headers });
+    },
+  });
+  const unavailable = { ...row, id: 22, is_in_stock: false };
+  const corruptCurrency = { ...row, id: 23, prices: { ...row.prices, currency_code: "USD" } };
+  const result = await read([row, unavailable, corruptCurrency]);
+  assert.deepEqual(result.availability, {
+    21: { price_pence: 3799, in_stock: true, purchasable: true },
+    22: { price_pence: 3799, in_stock: false, purchasable: true },
+  });
+  assert.equal(urls.length, 2);
+  assert.equal(urls[1], "https://gymhigh.co.uk/wp-json/wc/store/v1/products?type=variation&parent=20&include=21%2C22%2C23&per_page=3");
+  const partial = await read([unavailable]);
+  assert.deepEqual(Object.keys(partial.availability), ["22"]);
+  assert.deepEqual((await read([row, row])).availability, {});
+  assert.deepEqual((await read([row, { ...unavailable, parent: 30 }])).availability, {});
+  assert.deepEqual((await read([row], { "x-wp-totalpages": "2" })).availability, {});
+});
+
+test("a simple product's Store API response supplies stock without an additional request", async () => {
+  let requests = 0;
+  const result = await readWooCommerceStoreProduct({
+    storeUrl: "https://gymhigh.co.uk", productId: 10, availabilityVariantIds: [10],
+    fetchImpl: async () => {
+      requests++;
+      return response({ ...simple, prices: { ...simple.prices, price: "999" },
+        is_in_stock: true, is_purchasable: false });
+    },
+  });
+  assert.equal(requests, 1);
+  assert.deepEqual(result.availability[10], { price_pence: 999, in_stock: true, purchasable: false });
+});
+
 test("Store API retries one transient response with bounded evidence", async () => {
   let calls = 0;
   const result = await readWooCommerceStoreCatalogue({
