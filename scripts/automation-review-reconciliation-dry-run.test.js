@@ -2055,6 +2055,51 @@ test("existing v1 source contracts retain absent authority metadata without chan
   assert.equal(source.profile.publicationMode, "OWNER_AUTHORIZED_ARTIFACT_ONLY");
 });
 
+test("Shopify unknown stock produces a read-only source card without blocking other approved offers", () => {
+  const cases = [
+    { profile: "fit-house", retailerId: "9", count: 283, fixture: writeFitHouseFixture({ executableCount: 283, reviewCount: 1 }) },
+    { profile: "jons-supplements", retailerId: "10", count: 505, fixture: writeJonsFixture(1) },
+  ];
+  const env = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule", GITHUB_REF: "refs/heads/main",
+    GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_RUN_ID: "37457004820", GITHUB_RUN_ATTEMPT: "1", GITHUB_SHA: SOURCE.commit };
+  for (const { profile, retailerId, count, fixture } of cases) {
+    const reportPath = path.join(fixture.directory, "production-dry-run.json");
+    const diagnosticPath = path.join(fixture.directory, "production-preflight-diagnostic.json");
+    const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+    const diagnostic = JSON.parse(fs.readFileSync(diagnosticPath, "utf8"));
+    const [row] = report.review_rows;
+    Object.assign(row, { reason: "SOURCE_RECORD_INVALID", action: "BLOCK_SOURCE_ANOMALY",
+      new_price: null, new_stock: null, proposed_offer: null,
+      changed_fields: { price: false, stock: false, url: false, blocked: true },
+      source_record_evidence: { validation: null, observed_offer: { price: row.old_price, in_stock: null } } });
+    const { scope } = diagnostic.classifier_summary;
+    scope.scope_row_ids = scope.scope_row_ids.filter(offerId => offerId !== row.offer_id);
+    scope.reconciled_total = count;
+    diagnostic.classifier_summary.quarantined_rows = report.review_rows;
+    writeJson(reportPath, report);
+    writeJson(diagnosticPath, diagnostic);
+    const contract = buildFitHouseSourceContract(fixture.directory, env, profile);
+    const file = path.join(fixture.directory, "automation-review-source-contract.json");
+    writeJson(file, contract);
+    const options = { profile, sourceArtifactDir: fixture.directory, sourceRunId: env.GITHUB_RUN_ID,
+      sourceArtifactId: "11409956021", sourceCommitSha: env.GITHUB_SHA, sourceArtifactDigest: "a".repeat(64),
+      sourceContractSha256: fileSha(file), output: path.join(fixture.directory, "output.json") };
+    const source = verifyFitHouseSourceContract(options, new Date(Date.parse(contract.created_at) + 1000));
+    const baseline = publicationBaseline({ ...fixture, reviewRows: report.review_rows }, retailerId);
+    const rows = buildFitHouseManifestRows(source, baseline, options);
+    assert.equal(contract.executable_plan_count, count);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].review_kind, "SOURCE_FAILURE");
+    assert.equal(rows[0].operation_type, "MANUAL_REVIEW");
+    assert.equal(rows[0].proposed_state.catalogue_action, "KEEP_UNCHANGED");
+    assert.equal(rows[0].impact_summary.executable, false);
+    assert.equal(buildFitHouseOutput(source, baseline, rows, options, env).expected.catalogue_writes, 0);
+    row.new_stock = false;
+    writeJson(reportPath, report);
+    assert.throws(() => buildFitHouseSourceContract(fixture.directory, env, profile), /unknown stock must preserve/);
+  }
+});
+
 function writeJonsFixture(reviewCount = 5) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "jons-review-source-"));
   const capturedAt = "2026-10-07T04:48:00.000Z";

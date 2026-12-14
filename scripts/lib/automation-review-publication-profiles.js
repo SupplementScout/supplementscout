@@ -166,6 +166,16 @@ function normalizeMissingRows(report, baselineByOffer, label, invariant, reasons
         && review.changed_fields?.url === false && review.changed_fields?.blocked === true,
       `${label} catalogue deferral must preserve the approved mapping and offer ${offerId}`);
     }
+    if (review.reason === "SOURCE_RECORD_INVALID" && review.source_record_evidence?.validation == null) {
+      invariant(String(review.retailer_product_id) === String(before.mapping_id)
+        && review.old_stock === before.in_stock && Number(review.old_price) === Number(before.price)
+        && review.source_record_evidence?.observed_offer?.in_stock === null
+        && review.action === "BLOCK_SOURCE_ANOMALY" && review.proposed_offer === null
+        && review.new_price === null && review.new_stock === null
+        && review.changed_fields?.price === false && review.changed_fields?.stock === false
+        && review.changed_fields?.url === false && review.changed_fields?.blocked === true,
+      `${label} unknown stock must preserve the approved mapping and offer ${offerId}`);
+    }
     return {
       offer_id: offerId,
       retailer_product_id: String(before.mapping_id),
@@ -712,6 +722,7 @@ function profile(values) {
       readOnlyReviewPolicies: Object.freeze({
         ...values.readOnlyReviewPolicies,
         CATALOGUE_POLICY_DEFERRED: SOURCE_REVIEW_POLICIES.CATALOGUE_POLICY_DEFERRED,
+        SOURCE_RECORD_INVALID: SOURCE_REVIEW_POLICIES.SOURCE_RECORD_INVALID,
       }),
     } : {}),
     publicationMode,
@@ -728,7 +739,11 @@ function profile(values) {
       return result;
     } : validate,
     validateChangedRows: values.validateChangedRows || validateStandardChangedRows,
-    reviewCard: values.reviewCard || function card(beforeState, changed) { return reviewCard(this, beforeState, changed); },
+    reviewCard(beforeState, changed, context) {
+      return values.reviewCard && changed.evidence_reason !== "SOURCE_RECORD_INVALID"
+        ? values.reviewCard(beforeState, changed, context)
+        : reviewCard(this, beforeState, changed);
+    },
     matchesActiveReview: values.matchesActiveReview || function activeReview(row) { return matchesActiveReview(this, row); },
   });
 }

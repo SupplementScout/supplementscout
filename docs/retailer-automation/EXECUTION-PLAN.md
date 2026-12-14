@@ -287,6 +287,40 @@ changes. Independent postflight passed and recorded 49 daily confirmations.
 The read-only idempotency run found 65 unchanged offers and zero writes.
 Review Queue refreshed one entry with zero catalogue writes.
 
+**14 December 2026 receipt-bound repository closeout.**
+[PR #680](https://github.com/SupplementScout/supplementscout/pull/680)
+released exact HEAD `4294fd62ca0a18aad16be5faea367ba9f6a69c06` at
+`54cdef093c2720ac7fd1c8f251bf02a6a81b6c0c` with identical tree
+`756d15f99a20ad3f5880bc9626f1d460465b2570`.
+[Main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49393144581)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49393144747)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/AzWALteAMtuVBPomEFFDwSxbin1m)
+was READY and public HTTPS returned 200. Production and repository agree at
+ledger 285 with an empty pending list. The closeout regression verifies that
+H&B holds an earlier observation without a matching receipt, and binds an
+exact receipt only alongside matching fresh captures.
+
+**14 December 2026 21:06 UTC commercial freshness.** The existing 24-hour
+Watchdog predicate found 2,354 fresh and 2,408 expired across 4,762 offers of
+the 14 eligible integrations. Delivery was known and timestamps were valid
+throughout this measured scope. The largest expired counts were 10 Reps
+(865), 6 Pack (386), Jon's (374) and eBay (315). PPLabs had 1,108 fresh and
+17 expired. 10 Reps remains blocked by the permanent feed's HTTP 403.
+Jon's latest delivered scheduled success and eBay's latest delivered
+scheduled failure were both on 13 December. The 6 Pack run with the
+timestamp-binding failure predates #677.
+
+**Shared Shopify availability.** A negative control on released main showed
+that a textual `false` could become a restock and an absent `available`
+field could become a stock loss. The existing Shopify reader now preserves
+unknown availability, and the shared classifier excludes those rows from
+execution. The publisher keeps the exact mapping and before-state in a
+non-executable source-failure card. The regression verifies that unaffected
+offers remain eligible and that a real restock in the same catalogue can
+still qualify. The existing proportional stock policy remains opt-in.
+The existing shared-runner checks seal the three changed source files.
+The executor and SQL validator seals are unchanged. Natural postflight remains required after the controlled code release.
+
 ### Code release sequence
 
 The table records the qualified Draft heads at this checkpoint. For each
