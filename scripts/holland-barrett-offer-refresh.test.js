@@ -128,19 +128,30 @@ test("H&B hard price anomalies remain read-only reviews and cannot authorize the
   assert.equal(engine.fixtureReaderCalls(), 1);
 });
 
-test("H&B seasonal-only return requires durable history before a second capture and keeps the offer in review", async () => {
-  const source = snapshot();
-  const variant = source.source_variants[0];
-  variant.price = "20.00";
-  variant.total_price = "23.49";
-  source.seasonal_price_quotes = [{
-    external_product_id: variant.external_product_id, external_variant_id: variant.external_variant_id,
-    identity_sha256: variant.source_validation.expected_identity_sha256, currency: "GBP",
-    price: "20.00", regular_price: "20.00", sale_price: null, shipping_cost: "3.49",
-  }];
-  const state = { records: records(), counts: { products: 219, product_variants: 219, retailer_products: 219, offers: 219, price_history: 219 } };
-  const offerId = String(state.records[0].offer.id);
-  for (const outcome of ["no history", "qualified", "changed quote", "capture unavailable"]) {
+test("H&B seals exact seasonal changes only after a durable anchor and matching captures", async () => {
+  const cases = [
+    { name: "discount", kind: "discount", qualified: true, captures: 2 },
+    { name: "regular-price return", kind: "return-to-regular", qualified: true, captures: 2 },
+    { name: "no history", kind: "return-to-regular", captures: 1 },
+    { name: "changed quote", kind: "return-to-regular", captures: 2 },
+    { name: "capture unavailable", kind: "return-to-regular", captures: 2 },
+  ];
+  for (const scenario of cases) {
+    const { name, kind, qualified } = scenario;
+    const discount = kind === "discount";
+    const source = snapshot();
+    const variant = source.source_variants[0];
+    variant.price = discount ? "10.00" : "20.00";
+    variant.total_price = discount ? "13.49" : "23.49";
+    source.seasonal_price_quotes = [{
+      external_product_id: variant.external_product_id, external_variant_id: variant.external_variant_id,
+      identity_sha256: variant.source_validation.expected_identity_sha256, currency: "GBP",
+      price: variant.price, regular_price: "20.00", sale_price: discount ? "10.00" : null, shipping_cost: "3.49",
+    }];
+    const state = { records: records(), counts: { products: 219, product_variants: 219, retailer_products: 219, offers: 219, price_history: 219 } };
+    const offer = state.records[0].offer;
+    if (discount) Object.assign(offer, { price: "20.00", total_price: "23.49" });
+    const offerId = String(offer.id);
     let captures = 0;
     let historyReads = 0;
     let readOnly = false;
@@ -157,11 +168,12 @@ test("H&B seasonal-only return requires durable history before a second capture 
           historyReads++;
           const requested = JSON.parse(params[0]);
           assert.deepEqual(requested.map(row => row.offer_id), [offerId]);
+          assert.equal(requested[0].kind, kind);
           assert.equal(requested[0].regular_pence, 2000);
           assert.equal(requested[0].discount_pence, 1000);
-          return { rows: outcome === "no history" ? [] : [{
-            offer_id: offerId, identity_series_id: "32", current_history_id: "20", regular_history_id: "19",
-            current_history_status: "proven",
+          return { rows: name === "no history" ? [] : [{
+            offer_id: offerId, identity_series_id: "32", current_history_id: "20", regular_history_id: discount ? "20" : "19",
+            current_history_status: "proven", regular_checked_at: "2026-12-01T00:00:00Z",
           }] };
         }
         assert.match(statement, /^(select (current_setting|set_config)|set role|begin read only|rollback)/i);
@@ -176,25 +188,50 @@ test("H&B seasonal-only return requires durable history before a second capture 
       "./lib/secure-postgres": { postgresClientConfig: options => options },
       "./lib/partnerize-product-feed-reader": { async readPartnerizeProductFeed() {
         captures++;
-        if (captures === 2 && outcome === "capture unavailable") throw new Error("PARTNERIZE_FEED_TRANSPORT_FAILED");
+        if (captures === 2 && name === "capture unavailable") throw new Error("PARTNERIZE_FEED_TRANSPORT_FAILED");
         const copy = structuredClone(source);
         copy.captured_at = new Date().toISOString();
-        if (captures === 2 && outcome === "changed quote") copy.seasonal_price_quotes[0].regular_price = "21.00";
+        if (captures === 2 && name === "changed quote") copy.seasonal_price_quotes[0].regular_price = "21.00";
         return copy;
       } },
     });
     const diagnostic = engine.diagnosticTemplate(["--target=production", "--mode=dry-run", "--isolate-unsafe=true"]);
     const run = await engine.buildRun("production", state, diagnostic, null, true);
-    assert.equal(historyReads, 1, outcome);
-    assert.equal(captures, outcome === "no history" ? 1 : 2, outcome);
-    assert.equal(diagnostic.seasonal_price_history.result, outcome === "capture unavailable" ? "FAIL" : "PASS", outcome);
+    assert.equal(historyReads, 1, name);
+    assert.equal(captures, scenario.captures, name);
+    assert.equal(diagnostic.seasonal_price_history.result, name === "capture unavailable" ? "FAIL" : "PASS", name);
     assert.deepEqual(Array.from(diagnostic.seasonal_price_history.qualified || [], proof => proof.offer_id),
-      outcome === "qualified" ? [offerId] : [], outcome);
-    assert.equal(run.automaticPriceConfirmation, null, outcome);
-    assert.equal(run.classification.quarantined_rows[0].reason, "HARD_PRICE_ANOMALY", outcome);
-    assert.equal(run.artifacts.flatMap(artifact => artifact.rows).length, 218, outcome);
-    assert(run.artifacts.flatMap(artifact => artifact.rows).every(row => row.action === "VERIFY_NO_CHANGE"), outcome);
+      qualified ? [offerId] : [], name);
+    const planned = run.artifacts.flatMap(artifact => artifact.rows);
+    assert.equal(planned.length, qualified ? 219 : 218, name);
+    assert.deepEqual(Array.from(planned.filter(row => row.action === "UPDATE_PRICE"), row => row.offer_id), qualified ? [offerId] : [], name);
+    assert(planned.every(row => row.action === "VERIFY_NO_CHANGE" || row.action === "UPDATE_PRICE"), name);
+    if (qualified) {
+      const priceArtifact = run.artifacts.find(artifact => artifact.rows.some(row => row.offer_id === offerId));
+      const validation = engine.fixtureValidationRequest(run, priceArtifact);
+      const proof = validation.retailer_price_confirmation;
+      assert.deepEqual(Array.from(proof.confirmed_offer_ids), [offerId], name);
+      assert.equal(proof.seasonal_price_evidence[0].kind, kind, name);
+      const registration = engine.registrationRequest(run, run.artifacts.map(artifact => ({
+        request: engine.fixtureValidationRequest(run, artifact),
+      })));
+      assert.equal(registration.children.filter(child => child.retailer_price_confirmation).length, 1, name);
+    } else {
+      assert.equal(run.automaticPriceConfirmation, null, name);
+      assert.equal(run.classification.quarantined_rows[0].reason, "HARD_PRICE_ANOMALY", name);
+    }
   }
+});
+
+test("H&B seasonal authority is bound to the installed validator ledger", () => {
+  const { confirmedPriceRegistrationAllowed, confirmedSeasonalPricesAllowed } = require("./lib/retailer-offer-sync/classifier");
+  const { migrationBinding } = require("./lib/environment-migrations");
+  const { seasonal_price_migration: seasonal } = require("../config/retailer-confirmed-price-policy.json").retailers["16"];
+  const { versions } = migrationBinding("PRODUCTION");
+  assert.equal(confirmedPriceRegistrationAllowed(config, versions), true);
+  assert.equal(confirmedSeasonalPricesAllowed(config, "production", versions), true);
+  assert.equal(confirmedSeasonalPricesAllowed(config, "production", versions.filter(id => id !== seasonal)), false);
+  assert.equal(confirmedSeasonalPricesAllowed(config, "staging", versions), false);
 });
 
 test("shared confirmation fingerprint binds mapped GTIN, source validation, delivery and unknown stock", () => {
