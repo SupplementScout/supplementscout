@@ -157,6 +157,33 @@ postflight on earlier code. The completed offer writes in that run were
 reconciled under #653. A natural run of released #658 is still needed for
 production verification.
 
+**14 December 2026 WooCommerce simple-product availability.** Two bounded
+read-only 6 Pack captures at 18:00 UTC matched all seven exact IDs and GBP
+prices across the storefront and Store API. Five variant stock states agreed.
+Simple products 4621 and 6391 returned `LimitedAvailability` in storefront
+JSON-LD and `is_in_stock: true` from the Store API. The common page reader
+treated that storefront status as out of stock. The earlier run reported
+both corresponding offers (2084 and 2331) as stock and URL changes under
+`MASS_OOS`. The candidate recognizes the exact Schema.org status while
+preserving existing identity, URL, shipping and stock guard checks. The
+detected URL changes still need their normal qualification.
+
+The Store API reported a £14.99 regular price and £12.99 selling price for
+4621. The seven-ID sample had no durable seasonal proof. The 6 Pack
+observation producer is disabled, and the existing seasonal SQL validator
+is for mixed-batch registration. The next 6 Pack step is to qualify the
+exact native evidence and observation producer for the existing atomic path.
+Verify the availability correction after a separately approved code release
+on a natural run and independent readback.
+
+The next [natural Fit House and 10 Reps run](https://github.com/SupplementScout/supplementscout/actions/runs/49354699442)
+was created at 18:00 UTC. Fit House confirmed 262 of 284 offers and held
+22. Independent production readback matched all 262 confirmations, with
+zero price or stock changes and 218 daily observations. Idempotency made
+zero writes. Review Queue refreshed 22 existing items with zero catalogue
+writes. The 10 Reps job reported HTTP 403 after three attempts, before any
+database write. The permanent endpoint still requires retailer recovery.
+
 ### Code release sequence
 
 The table records the qualified Draft heads at this checkpoint. For each
