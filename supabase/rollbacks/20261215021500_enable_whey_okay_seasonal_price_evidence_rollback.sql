@@ -78,8 +78,8 @@ BEGIN
       ))$after$]
       ]),
     (to_regprocedure('public.record_identity_proven_price_observation(bigint,text,text,text,bigint)'),
-      'd9afdf3449094e316c74123bf1511c79ed0dcda1d7c1b697334605bb6bd003cc',
-      '8a7cbf3b4b01b1ee0d210f76519749b944ae0a0c80298f3ad4069845b68b705b',
+      '8fb00483d77e083cc7d8a5f96a6157151ea0cc8bdf48343f6135cd723337f3ee',
+      'ae4d670bc704acc6c8b77e26e5530dd373601fefcbed90d7ab4c95024474aab7',
       '{postgres=X/postgres}',
       ARRAY[
         ARRAY[$before$     or nullif(trim(v_mapping.external_product_id),'') is null

@@ -1,5 +1,183 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 overnight production checkpoint
+
+The active Goal is autonomous commercial refresh for all 14 eligible
+integrations and reusable onboarding through the existing protected
+contracts. The 14-day production observation follows implementation and
+production qualification.
+
+[PR #697](https://github.com/SupplementScout/supplementscout/pull/697)
+released HEAD `4ac92a6483358196f1bcc40d7905b3641b7f1147` on main
+`710f1edbce3017724c31c16093ee7215b82d32b2` with matching tree
+`482e670b9a67cbcb0242d837b2acd0781fb6b2a8`. Local Quick, 108 focused
+tests and Full with 4,845 tests passed. PR and main Full, Baseline
+Validation and Project Guardian passed, along with PR GitGuardian and
+Vercel Preview. The isolated integration job was skipped as configured
+for the code-only change. [Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49649028169)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49649028088)
+passed on the released SHA. Vercel Production deployment
+`dpl_AhCVt1joZcdZDKU4RmyV4y2R8qAH` is READY. Home, robots and sitemap
+returned HTTP 200. Production ledger 287 matches the repository at
+`708dfd6939dcdd4ad262c00cd979f32c122458500cf53657dc4455bda395f477`
+with zero pending migrations. Draft #615 and the enabled PPLabs flag
+were confirmed on GitHub.
+
+The released Watchdog returned a complete live snapshot at 21:21 UTC
+with zero writes. The 14 scheduled profiles had 3,123 fresh and 1,647
+expired commercial candidates out of 4,770 (65.47%). Of the fresh
+offers, 1,278 were within the configured nine-hour expiry warning.
+Delivery and timestamps were verified for every candidate in this
+snapshot. The raw counts include external and guard-held cases. The
+unscheduled historical profile was excluded from the aggregate.
+The local Windows invocation lacked its expected `unzip` command on
+PATH, so it did not independently establish hosted artifact correlation.
+The read-only freshness evidence SHA-256 is
+`7f2a90e8183d1acc9ace17bf03fd82524cea0a8068cf3f77ade507c7c248c687`.
+A targeted rerun with the installed archive utility verified the
+released reader on the 504-row 6 Pack and 1,339-row PPLabs GitHub
+artifacts. This verified archive binding without executing either import.
+Evidence SHA-256 is
+`35e7680b837ddde4ea1dd5ccb27425fc492d09ee8eb99df3f4cd4075b576bcdd`.
+The same database snapshot reconciled all 1,647 expired candidates
+against the latest verified exact execution and review scopes. The
+external 10 Reps feed accounted for 865. Of the remainder, 199 offers
+had passed their freshness limit since verification (153 Fit House and
+46 GYM HIGH), 372 matched an exact review scope and 211 were outside
+the current approved writer scopes (170 Whey Okay, 35 Discount
+Supplements, two Dolphin and four PPLabs). The review total includes
+123 from the manual 6 Pack run and 13 from the manual Whey Okay run.
+All these offers remain visible in the raw commercial count.
+Reconciliation SHA-256 is
+`5821cdad71145108f17704cfcb42d57d506f91c504e8fb051212708ead7c4735`.
+
+| Retailer | Fresh | Expired | Latest verified checkpoint or next production evidence |
+| --- | ---: | ---: | --- |
+| GYM HIGH | 0 | 47 | Ordinary refresh and producer retained. Await the next scheduled commercial run and a qualifying seasonal event. |
+| Whey Okay | 475 | 183 | Natural execution on the released price reader passed later at 21:49 UTC. The requalified seasonal producer remains inactive. |
+| Discount Supplements | 81 | 53 | Natural refresh retained. All 109 approved bindings matched a bounded native capture. Seasonal qualification still requires independent exact quotes and durable regular-price evidence. |
+| Dolphin Fitness | 1 | 2 | Retained natural refresh. Seasonal producer and exact regular-price evidence are pending. |
+| Simply Supplements | 105 | 3 | Natural refresh and one restock verified. Held price cases still need exact regular-price and delivery evidence. |
+| KIOR Health | 10 | 0 | Retained natural refresh. Native quotes lack exact package-count evidence for seasonal observations. |
+| Fit House | 0 | 168 | Guarded seasonal policy and history producer active. Control-only recovery already completed. Await the next natural refresh and a qualifying seasonal case. |
+| Jon's Supplements | 346 | 28 | Guarded seasonal policy and history producer active. Await a qualifying natural seasonal case. |
+| 6 Pack Supplements | 268 | 123 | Controlled manual result verified below. Await the natural 03:17 UTC schedule. Seasonal producer remains inactive. |
+| eBay UK | 223 | 92 | Earlier natural apply, postflight, idempotency and publication verified. Review and stock improvements await the next natural run. No exact qualifying eBay seasonal quote and durable price pair are available. |
+| 10 Reps | 0 | 865 | External permanent feed blocked. Preserve the existing adapter and safeguards until the retailer restores it. |
+| Precision Performance Labs | 1,102 | 25 | Confirmed price and stock protections active. Earlier natural refresh and publication passed. Verify new observations and publication on a natural run after ledger 286. |
+| Gladiator Nutrition | 325 | 26 | Ledger 287 seasonal producer active with publication blocked and formulation holds intact. Await a natural run using the producer. |
+| Holland & Barrett | 187 | 32 | Natural execution and blocked-publication history verified. Exact seasonal evidence and approval expiry still gate seasonal execution. |
+
+The bounded production history read found 95 proven H&B observations
+in 48 hours, including 26 delivered-price changes. The retained
+[H&B natural run](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641)
+recorded 187 freshness updates and 35 ordinary price changes. Postflight,
+zero-write idempotency and Review Queue publication passed. The same run
+found native GBP 10 to GBP 20 return witnesses for offers 4502 and 4512.
+The existing history qualification admitted neither, and independent
+production readback found no proven history for either exact offer.
+Keep the regular-price proof requirement and publication restriction.
+GYM HIGH, Fit House and Jon's retained 49, 237 and 445 daily confirmations
+respectively. PPLabs and Gladiator have enabled producers and no proven
+rows in that 48-hour read. Their next delivered scheduled executions
+are separate verification points.
+
+**6 Pack controlled manual execution.** The owner approved one
+ordinary `apply` on `45c97eb147f352d7077aca89277a8fcc4fc1247e`.
+[Run 49645397577](https://github.com/SupplementScout/supplementscout/actions/runs/49645397577)
+used attempt 1 with no competing execution and passed the source,
+registration, execution, independent postflight and fresh-source
+idempotency checks. The pre-dispatch resource guard passed at 2.14 IOPS,
+32.3 kB/s and zero queued device operations. There were 334 exact consumed
+receipts and 334 freshness changes among 504 approved bindings. The exact scope had
+268 available and 66 already unavailable offers. Price, stock, URLs,
+shipping, mappings and all three history deltas were zero. Idempotency
+made zero writes. The 506 physical rows and both withdrawals stayed
+intact. Public commercial counts stayed at 268 fresh and 123 expired.
+The 334 writes extended verified timestamps on offers that were
+already fresh or unavailable. All 123 expired available offers were
+held for review.
+
+The 170 total holds were 114 identity cases, 13 missing source bindings
+and 43 aggregate stock cases. The 43 comprised 28 newly unavailable
+variants, 12 URL-only proposals and three price-only changes on already
+unavailable variants. A second native capture independently agreed on
+all 28 exact stock transitions. The gross guard held the wave and the
+independent price exception required available stock. Review Queue
+published 114 new, 56 refreshed and 114 superseded cards in one sealed
+publication, with zero catalogue writes. Independent readback verified
+the publication at 21:16 UTC. Refresh artifact `16930332907` is hashed
+`ce01fa86faf023d250998f3fa14454cfad13fbaee8256efbd683a9847ce754d0`.
+Publication artifact `16931404126` is hashed
+`caa78e8a7eca7d3498a82dc7d5c6f78422cf538840cd50e5a95c345dd3f3e117`.
+The natural schedule and in-scope commercial exceptions remain open.
+
+An offline comparison through the existing proportional classifier
+also held the 28 transitions on the 377 independently scored rows.
+308 were previously available, the gross threshold was four and
+four families lost at least half of their available variants. The
+full scope failed completeness at 377 of 504 against the 90% floor.
+The unchanged 334-row control passed. Evidence SHA-256
+`2876cfda823b78fe5625d2cdceed068e9ca1f3977f135af3d2b92a49b942c7e7`.
+
+**Whey Okay natural execution.**
+[Run 49654845883](https://github.com/SupplementScout/supplementscout/actions/runs/49654845883)
+was created at 21:43 UTC on the released main and finished successfully.
+The native EKM source had 526 products and 1,712 rows. All 12 batches of
+the 589 approved bindings passed. Independent production readback found
+a completed parent, 12 consumed approvals, 12 successful first-attempt
+receipts and 575 exact freshness timestamp confirmations. There were
+zero commercial, URL, mapping or history changes. Fresh source
+idempotency covered the same 575 offers and made zero writes.
+Ten missing variants and four aggregate stock holds stayed out of the
+execution. A single production publication seal confirmed 14 refreshed
+Review Queue cards and zero catalogue writes. At 21:50 UTC there were
+475 fresh and 183 expired commercial candidates. The latter still
+include 13 held offers and 170 outside the approved writer scope.
+Refresh artifact `16934766785` is hashed
+`0d19ecfb3db174dd2cf3433664ac6541b9b86dbd5d37c92cc29dc7ef13e53718`.
+Queue artifact `16934777011` is hashed
+`1015904235d0154b4d358f96e7e8e94dbd920039cb58ed265351e7ef3ed33f67`.
+The natural reader gate is met. The run contained no qualifying
+seasonal price change and the observation producer was still disabled.
+
+**Gladiator staging and shared operations.** A fresh native capture at
+21:02 UTC reached the existing validator and passed for 12 exact
+timestamp confirmations out of 46 staging bindings. The other 34
+offers remain outside the trial and independent readback found zero
+active plans or approvals. The read-only package SHA-256 is
+`51fac1292586f474501068576dc9e12dd72fa02612779374440b36888518099c`.
+Its validation expired at 21:16 UTC. The write contract requires an
+exact staging authority artifact and fresh capture. No staging write
+was attempted. Shared scheduling, monitoring and isolation still need
+the real staging closeout. The 50- and 100-retailer tests are retained.
+
+The latest Worker schedule exposed by GitHub at 21:24 UTC was created
+at 16:59 UTC. The existing fallback previously ran with an empty queue,
+the capacity guard deferred another run, and the latest eBay request
+expired for source drift with zero catalogue writes. No approved request
+was active at 21:05 UTC. GitHub had yet to show the 21:17 PPLabs run.
+The first jobs of the six inspected natural runs started three to five
+seconds after GitHub created their workflow runs. There was no queued
+matching run to diagnose as a concurrency delay. Observe subsequent
+natural deliveries and keep the existing schedules.
+
+The next executable work is preparing the qualified Whey Okay
+registration and checking natural PPLabs, 6 Pack, eBay and Worker runs.
+Extend existing seasonal or stock policy only for exact source evidence
+that passes current controls. The dormant
+6 Pack and Whey Okay producer proposals were requalified against ledger
+287 and remain outside production inventory. The protected rehearsal
+and any application still require exact authority. Requalify the shared
+recorder lineage for the second proposal after the first receipt.
+
+| Inactive producer proposal | Qualified forward SHA-256 | Qualified rollback SHA-256 | Isolated proof SHA-256 |
+| --- | --- | --- | --- |
+| Whey Okay | `110c5f6b7173ce0c8eed52eaebc081ae3534b8d9af541459a9dce8ea8ca490aa` | `f2dbfbfe6c868205999f0c5782a45bf306a19875bf5b9f233d2f5696ee397f8d` | `d7c65c4c251555248f67f5e40d25ad40b732e8933b83e4120a3acfcc9c6103e9b` |
+| 6 Pack | `e26cee6d75d188b0c3d1003df3dfab6c427ba746fb2e362261f02ed02b4f503a` | `7f788a28bc3297d4fbeaa9c20eb1ce5c624c7b6c3a7cb035c8ced646d8c761fb` | `24eb22d3659bdffcf84926bd0126157f315fb9a8bd2a7f313617bffcefb95262` |
+
+The 14-day observation has not started.
+
 ## 15 December 2026 scheduled commercial freshness checkpoint
 
 The production verifier reports ledger 287 and zero pending migrations
