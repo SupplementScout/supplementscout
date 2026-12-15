@@ -1,4 +1,5 @@
 const { boundedSourceFetch } = require("./bounded-source-fetch");
+const { readBoundedFeedBody } = require("./bounded-feed-body");
 
 class WooCommerceStoreApiError extends Error {
   constructor(code, message, detail = {}) {
@@ -39,33 +40,75 @@ function productRow(row, origin) {
 }
 
 async function boundedJson(response, maximumBytes) {
-  const declared = Number(response.headers.get("content-length") || 0);
-  if (declared > maximumBytes) fail("SOURCE_TOO_LARGE", "Store API response exceeds the byte limit");
-  const text = await response.text();
-  if (Buffer.byteLength(text) > maximumBytes) fail("SOURCE_TOO_LARGE", "Store API response exceeds the byte limit");
-  try { return JSON.parse(text); } catch { fail("SOURCE_SCHEMA_MISMATCH", "Store API response is not valid JSON"); }
+  const sizeError = "Store API response is empty or exceeds the byte limit";
+  const bodyError = "Store API response does not have a readable body";
+  let bytes;
+  try {
+    bytes = await readBoundedFeedBody(response, maximumBytes, { sizeError, bodyError });
+  } catch (error) {
+    if (error.message === sizeError) fail("SOURCE_TOO_LARGE", sizeError);
+    if (error.message === bodyError) fail("SOURCE_SCHEMA_MISMATCH", bodyError);
+    throw error;
+  }
+  try {
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    fail("SOURCE_SCHEMA_MISMATCH", "Store API response is not valid JSON");
+  }
+}
+
+function fetchWithBodyDeadline(fetchImpl, timeoutMs) {
+  return (url, options) => fetchImpl(url, {
+    ...options,
+    signal: AbortSignal.any([options.signal, AbortSignal.timeout(timeoutMs)]),
+  });
 }
 
 async function readStoreProductJson(url, fetchImpl) {
+  const timeoutMs = 10_000;
   const { response } = await boundedSourceFetch(url, {
     headers: { accept: "application/json", "cache-control": "no-cache" }, redirect: "error",
-  }, { fetchImpl, maximumAttempts: 1, timeoutMs: 10000 });
+  }, { fetchImpl: fetchWithBodyDeadline(fetchImpl, timeoutMs), maximumAttempts: 1, timeoutMs });
   if (response.status !== 200 || !response.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
     fail("SOURCE_HTTP_ERROR", "The exact Store API product response was unavailable");
   }
   return { response, body: await boundedJson(response, 500000) };
 }
 
+function positiveMinorUnits(value) {
+  if (typeof value !== "string" || !/^[1-9]\d*$/.test(value)) return null;
+  const amount = Number(value);
+  return Number.isSafeInteger(amount) ? amount : null;
+}
+
+function nativePriceTerms(row, charged) {
+  const regular = positiveMinorUnits(row.prices.regular_price);
+  if (regular === null) return null;
+  const sale = positiveMinorUnits(row.prices.sale_price);
+  if (row.on_sale === true && sale === charged && charged < regular) {
+    return { regular_pence: regular, sale_pence: sale };
+  }
+  // WooCommerce can echo the regular price in sale_price when there is no sale.
+  if (row.on_sale === false && charged === regular && (sale === regular || row.prices.sale_price === "")) {
+    return { regular_pence: regular, sale_pence: null };
+  }
+  return null;
+}
+
 function exactAvailability(row, product) {
   if (typeof row?.permalink !== "string" || !URL.canParse(row.permalink)) return null;
   const url = new URL(row?.permalink);
   const approved = new URL(product.permalink);
+  const pricePence = positiveMinorUnits(row.prices?.price);
   if (url.origin !== approved.origin || url.pathname !== approved.pathname || url.username || url.password || url.hash
     || row.prices?.currency_code !== "GBP" || row.prices?.currency_minor_unit !== 2
-    || typeof row.prices.price !== "string" || !/^[1-9]\d*$/.test(row.prices.price)
-    || !Number.isSafeInteger(Number(row.prices.price))
+    || pricePence === null
     || typeof row.is_in_stock !== "boolean" || typeof row.is_purchasable !== "boolean") return null;
-  return { price_pence: Number(row.prices.price), in_stock: row.is_in_stock, purchasable: row.is_purchasable };
+  const priceTerms = nativePriceTerms(row, pricePence);
+  return {
+    price_pence: pricePence, in_stock: row.is_in_stock, purchasable: row.is_purchasable,
+    ...(priceTerms ? { native_price_terms: priceTerms } : {}),
+  };
 }
 
 async function readVariantAvailability(origin, product, ids, fetchImpl) {
@@ -129,12 +172,13 @@ async function readWooCommerceStoreCatalogue({ storeUrl, fetchImpl = globalThis.
   let expectedTotal = null;
   let totalPages = 1;
   const sourceRetry = { request_count: 0, retry_count: 0, maximum_attempts_used: 0 };
+  const timedFetch = fetchWithBodyDeadline(fetchImpl, timeoutMs);
   for (let page = 1; page <= totalPages; page += 1) {
     if (page > maximumPages) fail("SOURCE_TOO_LARGE", "Store API catalogue exceeds the page limit");
     const url = new URL("/wp-json/wc/store/v1/products", origin);
     url.searchParams.set("per_page", "100");
     url.searchParams.set("page", String(page));
-    const fetched = await boundedSourceFetch(url, { headers: { accept: "application/json", "user-agent": "SupplementScout-GYM-HIGH-Catalogue/1.0" }, redirect: "error" }, { fetchImpl, maximumAttempts, retryBaseDelayMs, sleepImpl, timeoutMs });
+    const fetched = await boundedSourceFetch(url, { headers: { accept: "application/json", "user-agent": "SupplementScout-GYM-HIGH-Catalogue/1.0" }, redirect: "error" }, { fetchImpl: timedFetch, maximumAttempts, retryBaseDelayMs, sleepImpl, timeoutMs });
     const response = fetched.response;
     sourceRetry.request_count += 1;
     sourceRetry.retry_count += fetched.retry_count;

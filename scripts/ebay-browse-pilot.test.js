@@ -875,6 +875,29 @@ test("eBay full source outage retains evidence without preparing any database pl
   assert.deepEqual(report.blocked_rows.map((row) => row.offer_id), [outage.offer_id]);
 });
 
+test("eBay stops the catalogue capture after an exhausted rate limit", async (t) => {
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-rate-limit-test-"));
+  t.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
+  const requests = [];
+  const report = await runRefresh({ mode: "dry-run", emitApprovalContract: true }, {
+    env: {}, config: { postcode: "SW1A 1AA", marketplace_id: "EBAY_GB" }, token: "test-token", outDir,
+    fetchImpl: async url => {
+      requests.push(url);
+      return new Response(null, { status: 429, headers: { "retry-after": "60" } });
+    },
+    sourceFetchOptions: { sleepImpl: async () => assert.fail("The rate-limit window exceeds the retry budget") },
+    runImportRows: () => assert.fail("An incomplete capture cannot plan any offer"),
+    writePendingBatch: () => assert.fail("An incomplete capture cannot prepare execution"),
+  });
+  assert.equal(requests.length, 1);
+  assert.equal(report.result, "BLOCK");
+  assert.deepEqual(report.execution_offer_ids, []);
+  assert.equal(report.blocked_rows[0].http_metadata.status, 429);
+  assert.deepEqual(report.unattempted_source_offer_ids, REFRESH_SCOPES.slice(1).map(scope => scope.offer_id));
+  assert.equal(report.source_row_fingerprints.length, REFRESH_SCOPES.length);
+  assert.equal(fs.existsSync(path.join(outDir, "production-dry-run-contract.json")), false);
+});
+
 test("eBay batch keeps two connections and separate role transactions without retrying a failed offer", async () => {
   const connections = new Map();
   const events = [];

@@ -21,11 +21,64 @@ const {
   loadReviewedMassOosManifest,
   parseArgs,
   parseSixPackProductPage,
+  readState,
   run,
   shippingForPrice,
 } = require("./six-pack-offer-refresh");
 
 const ROOT = path.resolve(__dirname, "..");
+
+test("Six Pack reads the complete manifest projection in a single protected validator snapshot", async () => {
+  const binding = manifest.rows[0];
+  const scope = { ...manifest, rows: [binding] };
+  const retailer = { id: manifest.retailer.id, slug: legacyRuntimeConfig.retailer.slug, website: legacyRuntimeConfig.retailer.website };
+  const product = { id: Number(binding.canonical_product_id), name: "Fixture", is_active: true, brand: "Fixture brand" };
+  const variant = { id: Number(binding.canonical_variant_id), product_id: product.id, is_active: true, gtin: null };
+  const mapping = {
+    id: Number(binding.mapping_id), product_id: product.id, product_variant_id: variant.id,
+    external_product_id: binding.external_product_id, external_variant_id: binding.external_variant_id,
+  };
+  const offer = { id: Number(binding.offer_id), product_id: product.id, product_variant_id: variant.id, retailer_product_id: mapping.id };
+  const projection = { retailers: [retailer], products: [product], variants: [variant], mappings: [mapping], offers: [offer], active_variants: [] };
+  const login = "supplementscout_production_validator_login";
+  const role = "retailer_catalogue_production_validator";
+  const credential = `postgresql://${login}:fixture@db.aftboxmrdgyhizicfsfu.supabase.co:5432/postgres?sslmode=verify-full`;
+  const queries = [];
+  const statements = [];
+  class Validator {
+    async connect() {}
+    async end() { statements.push("end"); }
+    async query(text, values) {
+      if (text.startsWith("select session_user")) {
+        statements.push("identity");
+        return { rows: [{ session_user: login, current_user: role, transaction_read_only: "on" }] };
+      }
+      if (values) {
+        queries.push({ text, values });
+        statements.push("snapshot");
+        return { rows: [projection] };
+      }
+      statements.push(text);
+      return { rows: [] };
+    }
+  }
+  const dependencies = { Client: Validator, env: { SIX_PACK_SYNC_VALIDATOR_DATABASE_URL: credential } };
+  const { records } = await readState(scope, dependencies);
+  assert.deepEqual(statements, ["begin read only", `set local role ${role}`, "identity", "snapshot", "commit", "end"]);
+  assert.equal(queries.length, 1);
+  assert.deepEqual(queries[0].values, [retailer.id, [binding.canonical_product_id], [binding.canonical_variant_id]]);
+  assert.match(queries[0].text, /WITH retailer/);
+  assert.deepEqual(records, [{
+    product: { id: product.id, name: product.name, is_active: true },
+    variant: { id: variant.id, product_id: product.id, is_active: true },
+    identity_evidence: { brand: product.brand, gtin: null },
+    active_variants: [{ id: variant.id, product_id: product.id, is_active: true }], retailer, mapping, offer,
+  }]);
+  await assert.rejects(readState(scope, {
+    ...dependencies, env: { SIX_PACK_SYNC_VALIDATOR_DATABASE_URL: credential.replace("aftboxmrdgyhizicfsfu", "hxnrsyyqffztlvcrtgbf") },
+  }), { code: "TARGET_MISMATCH" });
+  assert.equal(queries.length, 1);
+});
 
 test("current owner EXCLUDE and DEFER block Six Pack before any source request without trimming 506 mappings", async () => {
   const source = fixture(), beforeManifest = structuredClone(loadApprovedManifest()), output = paths();

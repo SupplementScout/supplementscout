@@ -887,14 +887,43 @@ saved at `b3e06667f2661a3b0d02547ea226fe40db1e5128`. Its forward and rollback SH
 are `ff3da99effe07d51e64deb7c5936e01729d0a254b2b208cc52a0e7506dc274bf`
 and `af55c907b70506509bc78ba6a2c4c0b5d827b32454bf168364c6fb486afd9420`.
 All 106 focused tests, Quick, Full and Project Guardian passed.
-The repository selector still agrees with production at ledger 285
-and zero pending migrations. Before registration, verify the natural
-PPLabs mixed path and Review Queue publication, the selected sequence
-relative to 6 Pack, resource headroom, live producer absence and all
-separate exact approvals. Observation recording preserves
-`PUBLICATION_BLOCKED` and the existing raw read permissions. Future
-seasonal execution needs both an actual source event and a proven
-price series under the installed validators.
+The natural PPLabs mixed path and Review Queue publication passed in
+[run 49480779876](https://github.com/SupplementScout/supplementscout/actions/runs/49480779876).
+
+**15 December 2026 PPLabs observation registration and application.**
+The owner approved the code at `e5a80d5ee22c829bcea033d6334da425bff6c48e`.
+PR #690 squash merged to `a14ee1b55d6af0b98a2c9fc8d788eff9a203f0ad`
+with the reviewed tree `efcda27d4c5d5440fcd10ff3795114a3202bb9b7`.
+Main Full, Project Guardian and Baseline Validation passed. Vercel
+Production was READY at the released commit.
+[PR #690](https://github.com/SupplementScout/supplementscout/pull/690),
+[main Full and Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49501274086),
+and [Vercel Production](https://vercel.com/supplement-scout/supplementscout/4DKVfs5vhGHi1ZvykGh1NMWiZFYR).
+
+The owner separately approved the exact migration and one rollback-only
+rehearsal. The protected preflight matched the 285-entry ledger, the one
+selected SQL file, all 1,339 source bindings and all six exclusions.
+Function lineage and grants matched and there were zero sealed control
+blockers. The existing capacity check measured 123.71 IOPS, 4.58 MB/s,
+2.66% I/O wait and zero queued device operations. The rehearsal passed
+and independent readback confirmed ledger 285, no producer and no
+advisory lock holder.
+
+The protected applicator committed the single selected migration at
+09:38 UTC using confirmation `7cfaeeb6a2b8ccfb`. Independent
+postflight verified ledger 286 at
+`ca92a7dd084888a3432967af7bff424be51e966b77a7b8a65366d1e42b76bcc4`,
+the same catalogue counts, exact function hashes and grants, the same
+1,339 bindings and six exclusions, and one enabled producer using
+`standard-single-purchase-only` with `PUBLICATION_BLOCKED`. The
+existing raw observation read permissions remain in force.
+Receipt SHA-256 is `b367bc5b032426926e7609129920861d0b629c10093c6debd34525a45544f62e`.
+[Production closeout receipt](evidence/PPLABS-PRICE-OBSERVATIONS-PRODUCTION-286-CLOSEOUT-2026-12-15.json).
+
+Release the receipt-bound selector closeout and confirm zero pending
+production migrations. Then verify daily observation records and publication
+gating on a natural PPLabs run. Seasonal execution requires a qualifying
+source event and a proven price series under the installed validators.
 
 **15 December 2026 6 Pack stock cross-check.** The storefront and
 Store API independently agreed that all five held variants in the
@@ -1595,6 +1624,41 @@ source evidence. The retained 04:31 UTC source capture matched all 46
 exact staged product and variant identifiers, of which 33 were available.
 This overlap check did not execute the staging validator. Any staging
 write still requires the existing approval.
+
+The owner resumed the stabilisation checkpoint at 12:43 UTC and approved
+#684 at exact head `bd0d5107636dc6d48fba60de94f09c5728951ac7`. It was
+squash merged as `c5fe724eabcf7bcfe8b3b23a47a062fa9117f7c5` with
+the reviewed tree `66da1b38b62e28bd31e05be92849c823ff569679`.
+[PR Full](https://github.com/SupplementScout/supplementscout/actions/runs/49539302354)
+and [main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49542918196)
+passed, including Project Guardian and baseline validation. GitGuardian
+and Preview passed. The
+[production deployment](https://vercel.com/supplement-scout/supplementscout/4BCzU8Kcotj9BwNJ8PdTGU9vqk6w)
+is READY and the public home, robots and sitemap returned HTTP 200.
+The [GYM HIGH push source monitor](https://github.com/SupplementScout/supplementscout/actions/runs/49542918290)
+passed. Production matches all 286 ledger entries and has no pending
+migrations. The latest visible natural 6 Pack refresh still predates
+#677. The first natural run on the protected snapshot remains due.
+
+The #688 candidate reconciles the same staging history against this
+released base. Fresh readback matches 121 staging and 286 production
+version/name pairs, with no extra or missing entries in either scope.
+The private staging function still has its exact installed body
+`e14b76c7ddeaa5d55f1c0acd29bf97368ee558af056890f80900aa48a5f61453`
+and owner-only execute ACL. The restored forward file SHA-256 is
+`45479a59b91d9f0830f90dd4c551e69071bb6c595d2484e9430bd2f5db0e6afd`.
+The restored rollback file SHA-256 is
+`b32c5c5097b3316f51d0686b93a7c9d03f516bded415057b10dd1aba27dfc4b4`.
+Both environments exclude this file from pending application. Staging
+retains the existing three separate pending files. The next real
+qualification is the 46-offer Gladiator staging profile. Begin with the
+protected dry run. Bind the exact fresh output before requesting the
+separate staging apply decision. Keep the existing shared schedule and
+monitoring evidence distinct from the staging execution receipt.
+
+The owner requested the next checkpoint after 24 hours, on 16 December
+at 12:43 Europe/London. Preserve the existing 10 Reps external block and
+leave the three future partners outside this work.
 
 **15 December 2026 natural Gladiator production refresh.**
 [Scheduled run 49469238641](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641)

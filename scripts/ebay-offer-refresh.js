@@ -460,6 +460,7 @@ async function buildSource(scope, config, fetchImpl = fetch, tokenOverride = nul
   const response = fetched.response;
   const status = Number(response.status || (response.ok ? 200 : 0));
   if (!response.ok) {
+    await response.body?.cancel().catch(() => {});
     const error = new Error(`Approved eBay listing ${scope.external_variant_id} direct read failed with HTTP ${status}; automatic OOS is intentionally blocked`);
     error.source_failure_scope = status === 404 ? "ROW" : "GLOBAL";
     error.source_retry = { attempts: fetched.attempts, retry_count: fetched.retry_count };
@@ -670,6 +671,7 @@ async function run(options, dependencies = {}) {
         http_metadata: error?.http_metadata || null,
         continuity: { eligible: false, tier: "blocked" },
       });
+      if (error?.http_metadata?.status === 429) break;
     }
   }
   const unsafeRows = evaluations.flatMap((evaluation, index) => evaluation.continuity.eligible ? [] : [{
@@ -763,6 +765,9 @@ async function run(options, dependencies = {}) {
     executed_plan_count: 0,
     review_row_count: reviewRows.length,
     blocked_row_count: globalBlocked.length,
+    ...(evaluations.length < SCOPES.length ? {
+      unattempted_source_offer_ids: SCOPES.slice(evaluations.length).map(scope => scope.offer_id),
+    } : {}),
     execution_offer_ids: executableRows.map((row) => row.offer_id),
     scope: { offers: SCOPES.length, executable: executableRows.length, review: reviewRows.length, blocked: globalBlocked.length, offer_ids: SCOPES.map((scope) => scope.offer_id) },
     classification,
@@ -797,7 +802,9 @@ async function run(options, dependencies = {}) {
   fs.writeFileSync(path.join(outDir, `${options.mode}-${stamp}.json`), `${JSON.stringify(report, null, 2)}\n`);
   if (options.mode === "dry-run") {
     fs.writeFileSync(path.join(outDir, "production-dry-run.json"), `${JSON.stringify(report, null, 2)}\n`);
-    if (options.emitApprovalContract) report.approval_contract = writeDryRunContract(outDir, report, dependencies.env || process.env, now);
+    if (options.emitApprovalContract && evaluations.length === SCOPES.length) {
+      report.approval_contract = writeDryRunContract(outDir, report, dependencies.env || process.env, now);
+    }
   }
   return report;
 }

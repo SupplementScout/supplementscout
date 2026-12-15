@@ -296,13 +296,7 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([
-    Object.freeze({
-      filename: "20261215002400_enable_pplabs_scheduled_price_observations.sql",
-      sha256: "ff3da99effe07d51e64deb7c5936e01729d0a254b2b208cc52a0e7506dc274bf",
-      preflight_required: true,
-    }),
-  ]),
+  PRODUCTION: Object.freeze([]),
 });
 
 function migrationIdentifier(filename) {

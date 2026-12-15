@@ -39,6 +39,7 @@ const HB_OBSERVATIONS_CLOSEOUT = require("../docs/retailer-automation/evidence/H
 const HB_CONFIRMED_PRICE_CLOSEOUT = require("../docs/retailer-automation/evidence/HB-CONFIRMED-PRICE-PRODUCTION-283-CLOSEOUT-2026-12-14.json");
 const SEASONAL_PRICE_CLOSEOUT = require("../docs/retailer-automation/evidence/SEASONAL-PRICE-VALIDATION-PRODUCTION-284-CLOSEOUT-2026-12-14.json");
 const SEASONAL_RECEIPT_CLOSEOUT = require("../docs/retailer-automation/evidence/SEASONAL-RECEIPT-CONTINUITY-PRODUCTION-285-CLOSEOUT-2026-12-14.json");
+const PPLABS_OBSERVATIONS_CLOSEOUT = require("../docs/retailer-automation/evidence/PPLABS-PRICE-OBSERVATIONS-PRODUCTION-286-CLOSEOUT-2026-12-15.json");
 const HB_OBSERVATIONS = "20261213203000_enable_holland_barrett_price_observations";
 const HB_CONFIRMED_PRICE = "20261214010000_allow_holland_barrett_confirmed_price_registration";
 // A new proposal must not rewrite the inventory behind an already sealed receipt.
@@ -180,10 +181,7 @@ test("seasonal receipt continuity matches its sealed production closeout", () =>
   assert.deepEqual(repositoryCloseoutEvidence({
     derivation: selection, contract: historicalContract, projectRef: CONTRACTS.PRODUCTION.projectRef,
   }), SEASONAL_RECEIPT_CLOSEOUT);
-  const current = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(current, CONTRACTS.PRODUCTION);
-  assert.equal(current.pre_ledger_count, SEASONAL_RECEIPT_CLOSEOUT.post_state.ledger_count);
-  assert.equal(current.pre_ledger_fingerprint, SEASONAL_RECEIPT_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.deepEqual(PPLABS_OBSERVATIONS_CLOSEOUT.pre_state, SEASONAL_RECEIPT_CLOSEOUT.post_state);
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
   assert.ok(!PENDING_MIGRATIONS.PRODUCTION.some(entry => entry.filename === filename));
@@ -853,20 +851,43 @@ test("historical shared contract receipt preserves the exact consumed270-to273 r
   assert.equal(closed.closeout_status,"ALREADY_CLOSED");assert.equal(closed.evidence,null);
 });
 
-test("production PPLabs observation selection seals the exact 285 to 286 transition", () => {
+test("production PPLabs observations match the applied 285 to 286 receipt", () => {
   const contract = CONTRACTS.PRODUCTION;
-  const [pending] = contract.pending;
-  const derivation = derivePostApplyMigrationBinding("PRODUCTION");
-  assert.equal(pending.filename, "20261215002400_enable_pplabs_scheduled_price_observations.sql");
-  assert.equal(pendingConfirmation(contract), "7cfaeeb6a2b8ccfb");
+  const identifier = "20261215002400_enable_pplabs_scheduled_price_observations";
+  const filename = `${identifier}.sql`;
+  const sha256 = "ff3da99effe07d51e64deb7c5936e01729d0a254b2b208cc52a0e7506dc274bf";
+  const pending = PPLABS_OBSERVATIONS_CLOSEOUT.repository_updates
+    .find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from;
+  assert.deepEqual(pending, [{ filename, sha256, preflight_required: true }]);
+  const historicalContract = {
+    ...contract,
+    ledgerCount: PPLABS_OBSERVATIONS_CLOSEOUT.pre_state.ledger_count,
+    ledgerFingerprint: PPLABS_OBSERVATIONS_CLOSEOUT.pre_state.ledger_fingerprint,
+    pending,
+  };
+  const derivation = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: pending,
+    migrationFiles: fs.readdirSync(SOURCE).filter(file => file <= filename),
+  });
+  assert.equal(pendingConfirmation(historicalContract), "7cfaeeb6a2b8ccfb");
   assert.equal(derivation.pending_count, 1);
-  assertDerivationMatchesContract(derivation, contract);
-  assert.equal(derivation.post_ledger_count, 286);
-  assert.equal(derivation.post_ledger_fingerprint, "ca92a7dd084888a3432967af7bff424be51e966b77a7b8a65366d1e42b76bcc4");
-  const preflight = selectedMigrationPreflightSql(pending, SOURCE);
+  assertDerivationMatchesContract(derivation, historicalContract);
+  assert.deepEqual(repositoryCloseoutEvidence({
+    derivation, contract: historicalContract, projectRef: contract.projectRef,
+  }), PPLABS_OBSERVATIONS_CLOSEOUT);
+  const preflight = selectedMigrationPreflightSql(pending[0], SOURCE);
   assert.match(preflight, /WHERE retailer_id = 17/);
   assert.match(preflight, /automation_review_execution_requests/);
   assert.doesNotMatch(preflight, /INTO v_selected_preflight_blockers|INSERT INTO public\.price_observation_producers/i);
-  const rollback = path.join(ROOT, "supabase", "rollbacks", "20261215002400_enable_pplabs_scheduled_price_observations_rollback.sql");
+  const rollback = path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`);
   assert.equal(sha256File(rollback), "af55c907b70506509bc78ba6a2c4c0b5d827b32454bf168364c6fb486afd9420");
+  const current = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(current, contract);
+  assert.equal(current.status, "ALREADY_CLOSED");
+  assert.equal(current.pending_count, 0);
+  assert.equal(current.pre_ledger_count, PPLABS_OBSERVATIONS_CLOSEOUT.post_state.ledger_count);
+  assert.equal(current.pre_ledger_fingerprint, PPLABS_OBSERVATIONS_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
+  assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
+  assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
 });

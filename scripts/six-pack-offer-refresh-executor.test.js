@@ -20,7 +20,7 @@ test("all four workflow source loops stop permanent failures and bound transient
     .map((m) => m[0].replace(/\$\{\{[^}]*\}\}/g, "test-only-reviewed-fingerprint"));
   assert.equal(loops.length, 4);
   const cli = fs.readFileSync(path.join(__dirname, "six-pack-offer-refresh.js"), "utf8");
-  assert.match(cli, /process\.exitCode = isPermanentSourceError\(error\) \|\| \["CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"\]\.includes\(error\.code\) \? 2 : 1/);
+  assert.match(cli, /process\.exitCode = isPermanentSourceError\(error\) \|\| \["TARGET_MISMATCH", "CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"\]\.includes\(error\.code\) \? 2 : 1/);
   const bash = process.platform === "win32" ? "C:/Program Files/Git/bin/bash.exe" : "/bin/bash";
   for (const loop of loops) {
     assert.match(loop, /node scripts\/six-pack-offer-refresh\.js/);
@@ -334,6 +334,15 @@ test("scheduled workflow always preflights, applies through split roles and veri
   assert.match(workflow, /name: Upload refresh evidence[\s\S]*?if: always\(\)[\s\S]*?tmp\/six-pack-offer-refresh\/\*\.json/);
   const testsStep = workflow.match(/- name: Test 6 Pack refresh contracts[\s\S]*?(?=\n\s{6}- name:)/)?.[0] || "";
   assert.doesNotMatch(testsStep, /SUPABASE_SERVICE_ROLE_KEY|DATABASE_URL/);
+  const { jobs } = require("js-yaml").load(workflow);
+  const readers = Object.values(jobs).flatMap(job => job.steps.filter(step => step.run?.includes("node scripts/six-pack-offer-refresh.js")));
+  assert.equal(readers.length, 4);
+  for (const step of readers) {
+    assert.equal(step.env.SIX_PACK_SYNC_VALIDATOR_DATABASE_URL, "${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}");
+    for (const name of ["SUPABASE_SERVICE_ROLE_KEY", "SIX_PACK_SYNC_APPROVER_DATABASE_URL", "SIX_PACK_SYNC_EXECUTOR_DATABASE_URL"]) {
+      assert.equal(step.env[name], undefined, `${step.name}: ${name}`);
+    }
+  }
 });
 
 test("reviewed MASS_OOS selector is manual-only and apply needs the exact apply operation", () => {
