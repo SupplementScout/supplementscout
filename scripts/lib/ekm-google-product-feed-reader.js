@@ -4,6 +4,7 @@ const { parse } = require("csv-parse/sync");
 const { canonicalJson } = require("./canonical-json");
 const { canonicalTimestamp } = require("./canonical-timestamp");
 const { readBoundedFeedBody } = require("./bounded-feed-body");
+const { retryDelayForResponse } = require("./bounded-source-fetch");
 
 const REQUIRED_COLUMNS = [
   "id",
@@ -355,6 +356,7 @@ async function readEkmGoogleProductFeed({
   fetchImpl = globalThis.fetch,
   maximumAttempts = 3,
   retryBaseDelayMs = 250,
+  sleepImpl = delay,
   timeoutMs = 20_000,
   maximumBytes = 10_000_000,
   maximumRedirects = 3,
@@ -486,8 +488,13 @@ async function readEkmGoogleProductFeed({
         error.diagnostic = { ...diagnostic, ...error.diagnostic, result: "FAIL" };
       }
       if (attempt >= maximumAttempts || !transient(error)) break;
+      const backoff = retryBaseDelayMs * 2 ** (attempt - 1);
+      const retryDelay = response && response.status !== 200
+        ? retryDelayForResponse(response, backoff, timeoutMs)
+        : backoff;
+      if (retryDelay === null) break;
       diagnostic.retries += 1;
-      await delay(retryBaseDelayMs * 2 ** (attempt - 1));
+      await sleepImpl(retryDelay);
     }
   }
   if (lastError instanceof EkmFeedError) throw lastError;

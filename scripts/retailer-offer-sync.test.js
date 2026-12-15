@@ -552,6 +552,14 @@ test("shared CSV reader stops on denied access and respects a bounded Retry-Afte
   }), error => error.diagnostic.final_http_status === 429 && error.diagnostic.retry_count === 1);
   assert.equal(calls, 2);
   assert.deepEqual(waits, [2000]);
+
+  calls = 0;
+  await assert.rejects(readCsvProductFeed({
+    ...options,
+    fetchImpl: async () => { calls += 1; return new Response("", { status: 429 }); },
+  }), error => error.diagnostic.final_http_status === 429 && error.diagnostic.retry_count === 0);
+  assert.equal(calls, 1);
+  assert.deepEqual(waits, [2000]);
 });
 
 test("shared CSV reader cancels an oversized stream before parsing or retrying", async () => {

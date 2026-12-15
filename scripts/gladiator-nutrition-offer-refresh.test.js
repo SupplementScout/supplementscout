@@ -312,7 +312,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // A single native quote can screen candidates before the independent two-capture proof.
     // Unknown Shopify availability is retained as evidence and held before planning.
     "scripts/lib/retailer-offer-sync/classifier.js": "8950d4dd953d6f58a827b861f46525038896f53e95493cce0a8b6dfff6e603ce",
-    "scripts/lib/shopify-snapshot-reader.js": "07a33efbc306a2ad6b9c5d0a282116f82606114ca6f8d3129870e553090a80a2",
+    "scripts/lib/shopify-snapshot-reader.js": "dd3dd8f22dd6ff79106a45f6a55f69ab96a340d9747a1ebb6eacf53d4c033fd2",
+    "scripts/lib/bounded-source-fetch.js": "fd9da375080f39241e22b8380a4989ac5d78c3a3e289e5a080e4c282dd66f91e",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
     // Phase 14B preserves numeric source options in explicit identity-only v5.

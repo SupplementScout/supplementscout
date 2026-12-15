@@ -2,6 +2,7 @@ const crypto = require("node:crypto");
 const { canonicalJson } = require("./canonical-json");
 const { REQUIRED_COLUMNS, projectCsvRows } = require("./csv-product-feed-projector");
 const { readBoundedFeedBody } = require("./bounded-feed-body");
+const { retryDelayForResponse } = require("./bounded-source-fetch");
 
 function invariant(value, message) { if (!value) throw new Error(message); }
 function digest(value) { return crypto.createHash("sha256").update(typeof value === "string" || Buffer.isBuffer(value) ? value : canonicalJson(value)).digest("hex"); }
@@ -27,12 +28,7 @@ async function readCsvProductFeed({ feedUrl, storeUrl, capturedAt = new Date().t
       response = await fetchImpl(endpoint, { headers: { accept: "text/csv" }, redirect: "error", signal: AbortSignal.timeout(timeoutMs) });
       status = response.status;
       retryable = status === 408 || status === 429 || status >= 500;
-      const retryAfter = status === 429 ? response.headers.get("retry-after") : null;
-      if (retryAfter !== null) {
-        const wait = /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000 : Date.parse(retryAfter) - Date.now();
-        retryable = Number.isFinite(wait) && wait <= timeoutMs;
-        retryDelay = Math.max(retryDelay, wait);
-      }
+      if (retryable) retryDelay = retryDelayForResponse(response, retryDelay, timeoutMs);
       invariant(response.status === 200, `CSV feed HTTP status ${response.status}`);
       invariant(String(response.headers.get("content-type") || "").toLowerCase().includes("csv"), "CSV feed content type changed");
       const bytes = await readBoundedFeedBody(response, maximumBytes, {
@@ -55,7 +51,7 @@ async function readCsvProductFeed({ feedUrl, storeUrl, capturedAt = new Date().t
     } catch (error) {
       lastError = error;
       if (response?.body && !response.bodyUsed && !response.body.locked) await response.body.cancel().catch(() => {});
-      if (!retryable || attempt === maximumAttempts) break;
+      if (!retryable || retryDelay === null || attempt === maximumAttempts) break;
       await sleepImpl(retryDelay);
     }
   }

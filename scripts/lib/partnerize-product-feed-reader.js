@@ -1,5 +1,6 @@
 const { digest, projectPartnerizeRows } = require("./partnerize-product-feed-projector");
 const { readBoundedFeedBody } = require("./bounded-feed-body");
+const { retryDelayForResponse } = require("./bounded-source-fetch");
 
 const invariant = (condition, code) => { if (!condition) throw new Error(code); };
 const SAFE_CODES = new Set([
@@ -33,6 +34,7 @@ async function readPartnerizeProductFeed({ feedUrl, feedUrlSha256, storeUrl, rev
   const headers = { accept: "text/csv, text/plain, application/octet-stream", "cache-control": "no-cache" };
   for (let attempt = 1; attempt <= maximumAttempts; attempt += 1) {
     let retryable = false;
+    let retryDelay = retryBaseDelayMs * attempt;
     let response;
     try {
       try {
@@ -41,7 +43,7 @@ async function readPartnerizeProductFeed({ feedUrl, feedUrlSha256, storeUrl, rev
       invariant(!response.redirected, "PARTNERIZE_FEED_REDIRECT_REJECTED");
       if (response.status !== 200) {
         retryable = response.status === 429 || response.status >= 500;
-        await response.body?.cancel().catch(() => {});
+        if (retryable) retryDelay = retryDelayForResponse(response, retryDelay, timeoutMs);
         throw new Error("PARTNERIZE_FEED_HTTP_INVALID");
       }
       const contentType = String(response.headers.get("content-type") || "").toLowerCase();
@@ -67,8 +69,11 @@ async function readPartnerizeProductFeed({ feedUrl, feedUrlSha256, storeUrl, rev
         },
       };
     } catch (error) {
-      if (response?.body && !response.body.locked) await response.body.cancel().catch(() => {});
-      if (retryable && attempt < maximumAttempts) { await sleepImpl(retryBaseDelayMs * attempt); continue; }
+      if (response?.body && !response.bodyUsed && !response.body.locked) await response.body.cancel().catch(() => {});
+      if (retryable && retryDelay !== null && attempt < maximumAttempts) {
+        await sleepImpl(retryDelay);
+        continue;
+      }
       // Never include transport messages, response bodies or the authenticated endpoint.
       throw new Error(SAFE_CODES.has(error.message) ? error.message : "PARTNERIZE_FEED_TRANSPORT_FAILED");
     }

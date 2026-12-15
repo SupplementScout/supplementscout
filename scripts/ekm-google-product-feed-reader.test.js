@@ -224,6 +224,35 @@ test("reader retries transient failures and validates same-host redirects", asyn
   assert.equal(calls, 3);
 });
 
+test("EKM retries only a rate-limit window that fits the source timeout", async () => {
+  let calls = 0;
+  const waits = [];
+  const options = {
+    url: "https://wheyokay.com/feed.txt",
+    capturedAt: "2026-07-24T02:00:00.000Z",
+    sleepImpl: async milliseconds => { waits.push(milliseconds); },
+  };
+  const feed = await readEkmGoogleProductFeed({
+    ...options,
+    fetchImpl: async () => ++calls === 1
+      ? response("", { status: 429, headers: { "retry-after": "2" } })
+      : response(feedText()),
+  });
+  assert.equal(feed.diagnostic.retries, 1);
+  assert.deepEqual(waits, [2000]);
+
+  for (const headers of [{}, { "retry-after": "120" }]) {
+    calls = 0;
+    await assert.rejects(readEkmGoogleProductFeed({
+      ...options,
+      fetchImpl: async () => { calls += 1; return response("", { status: 429, headers }); },
+    }), error => error.code === "EKM_SOURCE_UNAVAILABLE"
+      && error.diagnostic.http_status === 429 && error.diagnostic.retries === 0);
+    assert.equal(calls, 1);
+  }
+  assert.deepEqual(waits, [2000]);
+});
+
 test("EKM reader keeps its request deadline active until the body has arrived", async () => {
   let observedAbort = false;
   await assert.rejects(readEkmGoogleProductFeed({
