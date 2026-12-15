@@ -1,4 +1,5 @@
 const crypto = require("node:crypto");
+const { retryDelayForResponse } = require("./bounded-source-fetch");
 
 class WooCommerceSourceError extends Error {
   constructor(code, message, detail = {}, cause) {
@@ -330,6 +331,7 @@ async function readWooCommerceProductPage({
   maximumBytes = 2_000_000,
   maximumAttempts = 3,
   retryBaseDelayMs = 250,
+  respectRetryAfter = false,
   sleepImpl = (delay) => new Promise((resolve) => setTimeout(resolve, delay)),
   capturedAt = new Date().toISOString(),
   userAgent = "SupplementScout-6-Pack-Refresh/1.0",
@@ -361,6 +363,7 @@ async function readWooCommerceProductPage({
   for (let attempt = 1; attempt <= maximumAttempts; attempt += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
+    let delayMs = retryBaseDelayMs * attempt;
     try {
       const response = await fetchImpl(requestUrl, {
         headers: { accept: "text/html", "user-agent": userAgent },
@@ -374,7 +377,13 @@ async function readWooCommerceProductPage({
           (!unchangedErrorUrl && !allowedPathPrefixes.some((prefix) => finalUrl.pathname.startsWith(prefix)))) {
         fail("SOURCE_REDIRECT_ERROR", `WooCommerce product ${id} redirected outside the approved product origin`, { final_url: finalUrl.href });
       }
-      if (response.status !== 200) fail("SOURCE_HTTP_ERROR", `WooCommerce product ${id} returned HTTP ${response.status}`, { status: response.status, attempt });
+      if (response.status !== 200) {
+        if (respectRetryAfter) {
+          delayMs = retryDelayForResponse(response, delayMs, timeoutMs);
+          await response.body?.cancel().catch(() => {});
+        }
+        fail("SOURCE_HTTP_ERROR", `WooCommerce product ${id} returned HTTP ${response.status}`, { status: response.status, attempt });
+      }
       const contentType = String(response.headers?.get?.("content-type") || "").toLowerCase();
       if (!contentType.startsWith("text/html")) fail("SOURCE_CONTENT_TYPE", `WooCommerce product ${id} returned ${contentType || "unknown content type"}`);
       const html = await boundedText(response, maximumBytes);
@@ -391,9 +400,9 @@ async function readWooCommerceProductPage({
     } catch (error) {
       lastError = error;
       lastAttempt = attempt;
-      if (isPermanentSourceError(error)) break;
+      if (isPermanentSourceError(error) || delayMs === null) break;
       if (attempt < maximumAttempts) {
-        await sleepImpl(retryBaseDelayMs * attempt);
+        await sleepImpl(delayMs);
         continue;
       }
     } finally {

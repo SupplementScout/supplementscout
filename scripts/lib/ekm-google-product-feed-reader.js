@@ -3,6 +3,8 @@ const { TextDecoder } = require("node:util");
 const { parse } = require("csv-parse/sync");
 const { canonicalJson } = require("./canonical-json");
 const { canonicalTimestamp } = require("./canonical-timestamp");
+const { readBoundedFeedBody } = require("./bounded-feed-body");
+const { retryDelayForResponse } = require("./bounded-source-fetch");
 
 const REQUIRED_COLUMNS = [
   "id",
@@ -295,6 +297,7 @@ function parseFeedText(text, { capturedAt, lastModified, sourceUrl, rawSha256 })
 function transient(error) {
   return (
     error?.name === "AbortError" ||
+    error?.name === "TimeoutError" ||
     error instanceof TypeError ||
     [408, 425, 429, 500, 502, 503, 504].includes(error?.status)
   );
@@ -310,24 +313,19 @@ async function fetchWithRedirectValidation(
 ) {
   let current = new URL(initialUrl);
   const redirects = [];
+  const signal = AbortSignal.timeout(timeoutMs);
   for (let index = 0; index <= maximumRedirects; index += 1) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), timeoutMs);
-    let response;
-    try {
-      response = await fetchImpl(current, {
-        redirect: "manual",
-        signal: controller.signal,
-        headers: {
-          accept: "text/plain,text/tab-separated-values;q=0.9",
-          "user-agent": userAgent,
-        },
-      });
-    } finally {
-      clearTimeout(timeout);
-    }
+    const response = await fetchImpl(current, {
+      redirect: "manual",
+      signal,
+      headers: {
+        accept: "text/plain,text/tab-separated-values;q=0.9",
+        "user-agent": userAgent,
+      },
+    });
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       const location = response.headers.get("location");
+      await response.body?.cancel().catch(() => {});
       if (!location || index === maximumRedirects) {
         const error = new Error("Invalid or excessive feed redirect");
         error.status = response.status;
@@ -358,7 +356,9 @@ async function readEkmGoogleProductFeed({
   fetchImpl = globalThis.fetch,
   maximumAttempts = 3,
   retryBaseDelayMs = 250,
+  sleepImpl = delay,
   timeoutMs = 20_000,
+  maximumBytes = 10_000_000,
   maximumRedirects = 3,
   freshnessHours = 24,
   futureClockSkewMinutes = 5,
@@ -389,11 +389,13 @@ async function readEkmGoogleProductFeed({
   let lastError;
   for (let attempt = 1; attempt <= maximumAttempts; attempt += 1) {
     diagnostic.attempts = attempt;
+    let response;
     try {
-      const { response, finalUrl, redirects } = await fetchWithRedirectValidation(
+      const { response: fetched, finalUrl, redirects } = await fetchWithRedirectValidation(
         initial.href,
         { fetchImpl, timeoutMs, maximumRedirects, userAgent },
       );
+      response = fetched;
       diagnostic.http_status = response.status;
       diagnostic.redirects = redirects;
       if (response.status !== 200) {
@@ -435,7 +437,18 @@ async function readEkmGoogleProductFeed({
           diagnostic,
         );
       }
-      const bytes = Buffer.from(await response.arrayBuffer());
+      let bytes;
+      try {
+        bytes = await readBoundedFeedBody(response, maximumBytes, {
+          sizeError: "EKM_FEED_SIZE_INVALID",
+          bodyError: "EKM_FEED_BODY_INVALID",
+        });
+      } catch (error) {
+        if (error.message === "EKM_FEED_SIZE_INVALID" || error.message === "EKM_FEED_BODY_INVALID") {
+          throw new EkmFeedError(error.message, "Feed body is invalid or exceeds the byte limit", diagnostic);
+        }
+        throw error;
+      }
       diagnostic.bytes_received = bytes.length;
       let text;
       try {
@@ -470,12 +483,18 @@ async function readEkmGoogleProductFeed({
       };
     } catch (error) {
       lastError = error;
+      if (response?.body && !response.bodyUsed && !response.body.locked) await response.body.cancel().catch(() => {});
       if (error instanceof EkmFeedError) {
         error.diagnostic = { ...diagnostic, ...error.diagnostic, result: "FAIL" };
       }
       if (attempt >= maximumAttempts || !transient(error)) break;
+      const backoff = retryBaseDelayMs * 2 ** (attempt - 1);
+      const retryDelay = response && response.status !== 200
+        ? retryDelayForResponse(response, backoff, timeoutMs)
+        : backoff;
+      if (retryDelay === null) break;
       diagnostic.retries += 1;
-      await delay(retryBaseDelayMs * 2 ** (attempt - 1));
+      await sleepImpl(retryDelay);
     }
   }
   if (lastError instanceof EkmFeedError) throw lastError;

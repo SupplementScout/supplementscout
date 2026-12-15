@@ -1506,6 +1506,7 @@ async function run(options, dependencies = {}) {
       headers: { ...request.headers, "cache-control": "no-cache" } }) } : {}),
     maximumAttempts: capture.maximumAttempts ?? 5,
     retryBaseDelayMs: 1_000,
+    respectRetryAfter: true,
     parseProductPage: (html, context) => ({ ...parseSixPackProductPage(html, context),
       source_provenance: context.sourceDocument,
       technical_document_identity: productDocumentIdentity(html, context)

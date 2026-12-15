@@ -3,7 +3,10 @@ const test = require("node:test");
 const { readWooCommerceStoreCatalogue, readWooCommerceStoreProduct } = require("./woocommerce-store-api-reader");
 
 function response(body, headers = {}, status = 200) {
-  return { status, headers: { get: (name) => ({ "content-type": "application/json", "x-wp-total": "2", "x-wp-totalpages": "1", ...headers })[name.toLowerCase()] || null }, text: async () => JSON.stringify(body) };
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json", "x-wp-total": "2", "x-wp-totalpages": "1", ...headers },
+  });
 }
 
 const simple = { id: 10, name: "Simple", slug: "simple", type: "simple", permalink: "https://gymhigh.co.uk/product/simple/", sku: "", prices: { currency_code: "GBP", currency_minor_unit: 2 }, categories: [], variations: [] };
@@ -91,8 +94,50 @@ test("Store API retries one transient response with bounded evidence", async () 
   assert.deepEqual(result.source_retry, { request_count: 1, retry_count: 1, maximum_attempts_used: 2 });
 });
 
-test("blocks an oversized Store API page", async () => {
-  await assert.rejects(() => readWooCommerceStoreCatalogue({ storeUrl: "https://gymhigh.co.uk", maximumBytesPerPage: 10, fetchImpl: async () => response([simple, variable]) }), /byte limit/);
+test("cancels an oversized Store API page without buffering the rest", async () => {
+  let chunks = 0;
+  let cancelled = false;
+  const body = new ReadableStream({
+    pull(controller) {
+      controller.enqueue(Buffer.from("abcd"));
+      if (++chunks === 5) controller.close();
+    },
+    cancel() {
+      cancelled = true;
+    },
+  }, { highWaterMark: 0 });
+  await assert.rejects(readWooCommerceStoreCatalogue({
+    storeUrl: "https://gymhigh.co.uk",
+    maximumBytesPerPage: 6,
+    fetchImpl: async () => new Response(body, {
+      headers: { "content-type": "application/json", "x-wp-total": "2", "x-wp-totalpages": "1" },
+    }),
+  }), { code: "SOURCE_TOO_LARGE" });
+  assert.equal(chunks, 2);
+  assert.equal(cancelled, true);
+});
+
+test("keeps the Store API timeout active while reading the body", async () => {
+  let transferred = false;
+  await assert.rejects(readWooCommerceStoreCatalogue({
+    storeUrl: "https://gymhigh.co.uk",
+    timeoutMs: 20,
+    maximumAttempts: 1,
+    fetchImpl: async (_url, { signal }) => new Response(new ReadableStream({
+      start(controller) {
+        const timer = setTimeout(() => {
+          transferred = true;
+          controller.enqueue(Buffer.from(JSON.stringify([simple, variable])));
+          controller.close();
+        }, 120);
+        signal.addEventListener("abort", () => {
+          clearTimeout(timer);
+          controller.error(signal.reason);
+        }, { once: true });
+      },
+    }), { headers: { "content-type": "application/json", "x-wp-total": "2", "x-wp-totalpages": "1" } }),
+  }), { name: "TimeoutError" });
+  assert.equal(transferred, false);
 });
 
 test("fails closed on count, identity, currency and host drift", async () => {
