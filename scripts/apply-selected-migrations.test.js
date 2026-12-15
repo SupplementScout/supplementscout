@@ -19,6 +19,7 @@ const {
   unwrapTransaction,
 } = require("./apply-selected-migrations");
 const { CONTRACTS } = require("./supabase-migration-selector");
+const { selectedMigrationPreflightSql } = require("./lib/selected-migration-preflight");
 const {
   PENDING_MIGRATIONS,
   derivePostApplyMigrationBinding,
@@ -849,4 +850,22 @@ test("historical shared contract receipt preserves the exact consumed270-to273 r
   assert.deepEqual(historical.consumed_pending.map(x=>x.sha256),receipt.consumed_pending.ordered_sha256);
   const closed=repositoryCloseoutForAttempt({mode:"apply",committed:true,derivation:current,contract:historicalContract,projectRef:historicalContract.projectRef,remoteLedger:ledgerRows(current.post_identifiers)});
   assert.equal(closed.closeout_status,"ALREADY_CLOSED");assert.equal(closed.evidence,null);
+});
+
+test("production PPLabs observation selection seals the exact 285 to 286 transition", () => {
+  const contract = CONTRACTS.PRODUCTION;
+  const [pending] = contract.pending;
+  const derivation = derivePostApplyMigrationBinding("PRODUCTION");
+  assert.equal(pending.filename, "20261215002400_enable_pplabs_scheduled_price_observations.sql");
+  assert.equal(pendingConfirmation(contract), "7cfaeeb6a2b8ccfb");
+  assert.equal(derivation.pending_count, 1);
+  assertDerivationMatchesContract(derivation, contract);
+  assert.equal(derivation.post_ledger_count, 286);
+  assert.equal(derivation.post_ledger_fingerprint, "ca92a7dd084888a3432967af7bff424be51e966b77a7b8a65366d1e42b76bcc4");
+  const preflight = selectedMigrationPreflightSql(pending, SOURCE);
+  assert.match(preflight, /WHERE retailer_id = 17/);
+  assert.match(preflight, /automation_review_execution_requests/);
+  assert.doesNotMatch(preflight, /INTO v_selected_preflight_blockers|INSERT INTO public\.price_observation_producers/i);
+  const rollback = path.join(ROOT, "supabase", "rollbacks", "20261215002400_enable_pplabs_scheduled_price_observations_rollback.sql");
+  assert.equal(sha256File(rollback), "af55c907b70506509bc78ba6a2c4c0b5d827b32454bf168364c6fb486afd9420");
 });

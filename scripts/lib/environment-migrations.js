@@ -15,6 +15,7 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    "20261215002400_enable_pplabs_scheduled_price_observations",
     "20261214190000_enable_receipt_backed_seasonal_anchors",
     "20261214023000_validate_mixed_seasonal_price_evidence",
     "20261214010000_allow_holland_barrett_confirmed_price_registration",
@@ -292,7 +293,13 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([]),
+  PRODUCTION: Object.freeze([
+    Object.freeze({
+      filename: "20261215002400_enable_pplabs_scheduled_price_observations.sql",
+      sha256: "ff3da99effe07d51e64deb7c5936e01729d0a254b2b208cc52a0e7506dc274bf",
+      preflight_required: true,
+    }),
+  ]),
 });
 
 function migrationIdentifier(filename) {
