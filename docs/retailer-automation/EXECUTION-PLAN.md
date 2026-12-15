@@ -1,5 +1,67 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 verified production and staging checkpoint at 16:09 UTC
+
+The existing Goal remains active. The objective is autonomous commercial
+refresh across the eligible integrations and reusable retailer onboarding
+through the existing safeguards. Start the separate 14-day production
+observation after implementation and qualification.
+
+[PR #693](https://github.com/SupplementScout/supplementscout/pull/693) was
+released under the owner's standing approval for in-scope code after all
+required checks passed for HEAD `0f6b35a539352b0794a61a6f1c1c59b79efaafba`.
+The squash commit `310e87eb524df4896774db4942e28ba6ae971a89` matches the
+reviewed tree `b927773c812e0e44c51d1d19571fd7ea82e39171`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49584087977)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49584087768)
+passed. Full included Baseline Migration Validation.
+[Vercel Production](https://vercel.com/supplement-scout/supplementscout/AsNRnds5zwhWnTXgW4mZqenFX1vX)
+is READY on the public aliases. Home, robots and sitemap each returned
+HTTP 200. All 286 production migration version and name pairs match the
+repository with zero pending. PPLabs refresh remains enabled and PR #615
+is still open as Draft.
+
+The release supports an exact Gladiator staging subset, routes verified
+eBay availability mismatches to non-executable policy review, and adds
+the dormant 6 Pack seasonal planner and executor. No staging subset is
+activated. The 6 Pack observation producer and the seasonal execution
+gate await the separately approved migration and natural verification.
+
+The released runner independently qualified the same Gladiator staging
+sample again at 16:08 UTC. Staging retailer 12 matched 46 frozen bindings.
+The same 12 confirmations passed the shared exact-scope check and the
+read-only SQL validator. Four were already unavailable. The proposed
+delta is 12 freshness timestamps and zero commercial or catalogue
+changes. The other 12 unchanged offers and the 22 commercial holds
+remain outside the trial. At 16:07 UTC the staging conflict count was
+zero. Renew that check before writing. The sample ID SHA-256 remains
+`b7e06361e5cbe3d0fce3e44d76504ea56126e0ca4302ff43a1967c55fbf369d4`.
+The read-only proposal SHA-256 is
+`368846d795d22177dce8d82e8c4730a6cbda87d7c887aa0986f2d210ea8eef9c`.
+Its SQL validation expires at 16:22 UTC. The existing exact staging
+operation approval and fresh preflight are required before activation
+and execution. The proof records zero business and control writes.
+
+The Whey Okay seasonal migration registration candidate remains local at
+`0ad9cf58ab63339ff4c04b922f5c15aa01ae657c`. Its focused checks, Quick,
+Full and isolated PostgreSQL forward and rollback tests passed against
+the current PPLabs producer fixture. The isolated log SHA-256 is
+`415326f9764225e530b2b9cb183cfb0e7f12c0a8eeae6e6c82111f100920a054`.
+The first natural Whey Okay execution on the released reader remains
+pending. Keep SQL registration and application gated.
+
+GitHub shows the latest natural PPLabs run
+[`49480779876`](https://github.com/SupplementScout/supplementscout/actions/runs/49480779876)
+passed apply, independent postflight, fresh-source idempotency and Review
+Queue publication on the earlier commit. Preserve its retained evidence.
+The latest 6 Pack, Whey Okay and eBay scheduled runs still predate the
+corresponding reader or classification changes under qualification.
+
+Next verify the separately authorised staging trial through independent
+postflight, idempotency and monitoring. Verify the first available
+natural 6 Pack, Whey Okay and eBay executions on the released code.
+Keep 10 Reps externally blocked until the permanent feed is supplied.
+
 ## 15 December 2026 protected Gladiator onboarding checkpoint
 
 The existing Goal is active. The objective remains autonomous commercial
