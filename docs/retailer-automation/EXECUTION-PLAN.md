@@ -54,7 +54,7 @@ Reconciliation SHA-256 is
 | Retailer | Fresh | Expired | Latest verified checkpoint or next production evidence |
 | --- | ---: | ---: | --- |
 | GYM HIGH | 0 | 47 | Ordinary refresh and producer retained. Await the next scheduled commercial run and a qualifying seasonal event. |
-| Whey Okay | 475 | 183 | Manual refresh previously verified. Await natural execution on the released price reader. The requalified seasonal producer remains inactive. |
+| Whey Okay | 475 | 183 | Natural execution on the released price reader passed later at 21:49 UTC. The requalified seasonal producer remains inactive. |
 | Discount Supplements | 81 | 53 | Natural refresh retained. All 109 approved bindings matched a bounded native capture. Seasonal qualification still requires independent exact quotes and durable regular-price evidence. |
 | Dolphin Fitness | 1 | 2 | Retained natural refresh. Seasonal producer and exact regular-price evidence are pending. |
 | Simply Supplements | 105 | 3 | Natural refresh and one restock verified. Held price cases still need exact regular-price and delivery evidence. |
@@ -87,8 +87,9 @@ ordinary `apply` on `45c97eb147f352d7077aca89277a8fcc4fc1247e`.
 [Run 49645397577](https://github.com/SupplementScout/supplementscout/actions/runs/49645397577)
 used attempt 1 with no competing execution and passed the source,
 registration, execution, independent postflight and fresh-source
-idempotency checks. There were 334 exact consumed receipts and 334
-freshness changes among 504 approved bindings. The exact scope had
+idempotency checks. The pre-dispatch resource guard passed at 2.14 IOPS,
+32.3 kB/s and zero queued device operations. There were 334 exact consumed
+receipts and 334 freshness changes among 504 approved bindings. The exact scope had
 268 available and 66 already unavailable offers. Price, stock, URLs,
 shipping, mappings and all three history deltas were zero. Idempotency
 made zero writes. The 506 physical rows and both withdrawals stayed
@@ -119,6 +120,27 @@ full scope failed completeness at 377 of 504 against the 90% floor.
 The unchanged 334-row control passed. Evidence SHA-256
 `2876cfda823b78fe5625d2cdceed068e9ca1f3977f135af3d2b92a49b942c7e7`.
 
+**Whey Okay natural execution.**
+[Run 49654845883](https://github.com/SupplementScout/supplementscout/actions/runs/49654845883)
+was created at 21:43 UTC on the released main and finished successfully.
+The native EKM source had 526 products and 1,712 rows. All 12 batches of
+the 589 approved bindings passed. Independent production readback found
+a completed parent, 12 consumed approvals, 12 successful first-attempt
+receipts and 575 exact freshness timestamp confirmations. There were
+zero commercial, URL, mapping or history changes. Fresh source
+idempotency covered the same 575 offers and made zero writes.
+Ten missing variants and four aggregate stock holds stayed out of the
+execution. A single production publication seal confirmed 14 refreshed
+Review Queue cards and zero catalogue writes. At 21:50 UTC there were
+475 fresh and 183 expired commercial candidates. The latter still
+include 13 held offers and 170 outside the approved writer scope.
+Refresh artifact `16934766785` is hashed
+`0d19ecfb3db174dd2cf3433664ac6541b9b86dbd5d37c92cc29dc7ef13e53718`.
+Queue artifact `16934777011` is hashed
+`1015904235d0154b4d358f96e7e8e94dbd920039cb58ed265351e7ef3ed33f67`.
+The natural reader gate is met. The run contained no qualifying
+seasonal price change and the observation producer was still disabled.
+
 **Gladiator staging and shared operations.** A fresh native capture at
 21:02 UTC reached the existing validator and passed for 12 exact
 timestamp confirmations out of 46 staging bindings. The other 34
@@ -140,11 +162,21 @@ seconds after GitHub created their workflow runs. There was no queued
 matching run to diagnose as a concurrency delay. Observe subsequent
 natural deliveries and keep the existing schedules.
 
-The next executable work is checking natural PPLabs, 6 Pack, Whey Okay,
-eBay and Worker runs, then extending existing seasonal or stock policy
-only for exact source evidence that passes current controls. The dormant
-6 Pack and Whey Okay producer proposals remain outside production
-inventory. The 14-day observation has not started.
+The next executable work is preparing the qualified Whey Okay
+registration and checking natural PPLabs, 6 Pack, eBay and Worker runs.
+Extend existing seasonal or stock policy only for exact source evidence
+that passes current controls. The dormant
+6 Pack and Whey Okay producer proposals were requalified against ledger
+287 and remain outside production inventory. The protected rehearsal
+and any application still require exact authority. Requalify the shared
+recorder lineage for the second proposal after the first receipt.
+
+| Inactive producer proposal | Qualified forward SHA-256 | Qualified rollback SHA-256 | Isolated proof SHA-256 |
+| --- | --- | --- | --- |
+| Whey Okay | `110c5f6b7173ce0c8eed52eaebc081ae3534b8d9af541459a9dce8ea8ca490aa` | `f2dbfbfe6c868205999f0c5782a45bf306a19875bf5b9f233d2f5696ee397f8d` | `d7c65c4c251555248f67f5e40d25ad40b732e8933b83e4120a3acfcc9c6103e9b` |
+| 6 Pack | `e26cee6d75d188b0c3d1003df3dfab6c427ba746fb2e362261f02ed02b4f503a` | `7f788a28bc3297d4fbeaa9c20eb1ce5c624c7b6c3a7cb035c8ced646d8c761fb` | `24eb22d3659bdffcf84926bd0126157f315fb9a8bd2a7f313617bffcefb95262` |
+
+The 14-day observation has not started.
 
 ## 15 December 2026 scheduled commercial freshness checkpoint
 
