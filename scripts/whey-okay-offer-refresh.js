@@ -1150,6 +1150,7 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
         path.join(ROOT, "scripts/lib/ekm-google-product-feed-reader.js"),
         "utf8",
       ),
+      feed_body: fs.readFileSync(path.join(ROOT, "scripts/lib/bounded-feed-body.js"), "utf8"),
       classifier: fs.readFileSync(
         path.join(ROOT, "scripts/lib/retailer-offer-sync/classifier.js"),
         "utf8",

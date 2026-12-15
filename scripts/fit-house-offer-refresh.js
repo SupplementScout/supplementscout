@@ -481,6 +481,8 @@ function refreshAdapterFingerprint(readerFile){
     reader:fs.readFileSync(path.join(ROOT,"scripts",readerFile),"utf8"),
     classifier:fs.readFileSync(path.join(ROOT,"scripts/lib/retailer-offer-sync/classifier.js"),"utf8"),
     config,...stockIdentity.adapterFingerprint(config),
+    ...(["CSV_PRODUCT_FEED","PARTNERIZE_PRODUCT_FEED"].includes(config.source_platform)?{
+      feed_body:fs.readFileSync(path.join(ROOT,"scripts/lib/bounded-feed-body.js"),"utf8")}: {}),
     ...(config.source_platform==="PARTNERIZE_PRODUCT_FEED"?{projector:fs.readFileSync(path.join(ROOT,"scripts/lib/partnerize-product-feed-projector.js"),"utf8"),
       canonical_json:fs.readFileSync(path.join(ROOT,"scripts/lib/canonical-json.js"),"utf8")}: {}),
   });

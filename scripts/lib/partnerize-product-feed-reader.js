@@ -1,4 +1,5 @@
 const { digest, projectPartnerizeRows } = require("./partnerize-product-feed-projector");
+const { readBoundedFeedBody } = require("./bounded-feed-body");
 
 const invariant = (condition, code) => { if (!condition) throw new Error(code); };
 const SAFE_CODES = new Set([
@@ -16,30 +17,6 @@ function safeFeedUrl(value) {
       && url.pathname !== "/", "PARTNERIZE_FEED_ENDPOINT_INVALID");
     return url;
   } catch { throw new Error("PARTNERIZE_FEED_ENDPOINT_INVALID"); }
-}
-
-async function boundedBody(response, maximumBytes) {
-  const length = response.headers.get("content-length");
-  invariant(length === null || (/^\d+$/.test(length) && Number(length) > 0 && Number(length) <= maximumBytes), "PARTNERIZE_FEED_SIZE_INVALID");
-  invariant(typeof response.body?.getReader === "function", "PARTNERIZE_FEED_BODY_INVALID");
-  const reader = response.body.getReader();
-  const chunks = [];
-  let size = 0;
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      invariant(value instanceof Uint8Array, "PARTNERIZE_FEED_BODY_INVALID");
-      size += value.byteLength;
-      invariant(size <= maximumBytes, "PARTNERIZE_FEED_SIZE_INVALID");
-      chunks.push(Buffer.from(value));
-    }
-    invariant(size > 0, "PARTNERIZE_FEED_SIZE_INVALID");
-    return Buffer.concat(chunks, size);
-  } catch (error) {
-    await reader.cancel().catch(() => {});
-    throw error;
-  } finally { reader.releaseLock(); }
 }
 
 const httpDate = value => value && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : null;
@@ -70,7 +47,10 @@ async function readPartnerizeProductFeed({ feedUrl, feedUrlSha256, storeUrl, rev
       const contentType = String(response.headers.get("content-type") || "").toLowerCase();
       invariant(/^(text\/(csv|plain)|application\/(octet-stream|csv))(?:\s*;|$)/.test(contentType)
         && (!/charset\s*=/.test(contentType) || /charset\s*=\s*"?utf-8"?(?:\s*;|\s*$)/.test(contentType)), "PARTNERIZE_FEED_CONTENT_TYPE_INVALID");
-      const bytes = await boundedBody(response, maximumBytes);
+      const bytes = await readBoundedFeedBody(response, maximumBytes, {
+        sizeError: "PARTNERIZE_FEED_SIZE_INVALID",
+        bodyError: "PARTNERIZE_FEED_BODY_INVALID",
+      });
       const projected = projectPartnerizeRows(bytes, { storeUrl, reviewedIdentities });
       return {
         schema_version: 1, captured_at: now().toISOString(), products: projected.products,
