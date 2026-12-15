@@ -86,6 +86,19 @@ test("approved activation grants only the prepared adapters bounded price author
   assert.equal(config.rules.maximum_absolute_change_pence, 2000);
 });
 
+test("Gladiator seasonal registration requires its production ledger entry", () => {
+  const { classifier } = classifierFixture();
+  const profile = { id: 15, slug: "gladiator-nutrition" };
+  const binding = migrationBinding("PRODUCTION");
+  const migration = config.retailers["15"].seasonal_price_migration;
+  assert.equal(migration, "20261215043000_enable_gladiator_seasonal_price_evidence");
+  const without = binding.versions.filter(version => version !== migration);
+  assert.equal(classifier.confirmedSeasonalPricesAllowed(profile, "production", without), false);
+  assert.equal(classifier.confirmedSeasonalPricesAllowed(profile, "production", [...without, migration]), true);
+  assert.equal(classifier.confirmedSeasonalPricesAllowed(profile, "staging", [...without, migration]), false);
+  assert.equal(classifier.confirmedPriceRegistrationAllowed(profile, [...without, migration]), false);
+});
+
 test("PPLabs ordinary price proof activates with its SQL ledger entry and preserves the native price ceiling", () => {
   const profile = { id: 17, slug: "precision-performance-labs" };
   const preMigration = compile("scripts/lib/retailer-offer-sync/classifier.js", {
