@@ -1557,6 +1557,77 @@ The first natural capture after release remains necessary to verify the
 comparison. A valid regular-price anchor and separate observation
 approval remain prerequisites for seasonal execution.
 
+[PR #687](https://github.com/SupplementScout/supplementscout/pull/687)
+was approved for code-only release at exact head
+`70638be8196f21a34154594301984c2ac16bc413`.
+[Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49467475324),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49467475286)
+and Vercel Preview passed. Full includes baseline validation. The
+standalone baseline and Integration jobs are filtered for this scope.
+The [GitGuardian rescan](https://github.com/SupplementScout/supplementscout/pull/687/checks?check_run_id=152283139351)
+passed on the exact head after the first scan was interrupted.
+The squash merge at `abb058a7e9babf996cec90984873207c52f597f7`
+matches reviewed tree `6eb7171104978f68dc885f1e39ee5cdd5a1aade2`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49469093134)
+and [main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49469093378)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/FwEtopPzhkmtpy3cZgykJPSzGUEC)
+is READY at the released commit. The home page, robots and sitemap each
+returned HTTP 200. Production remains at ledger 285, fingerprint
+`9103ad40a9ca0a1d1b045f66fcecb2744054144e3dea28f9e5e809c5a897b44e`,
+with no pending migrations. PR #615 remains Draft and
+`PPLABS_REFRESH_ENABLED=true`. The first natural eBay run on the new
+source fingerprint is pending verification.
+
+**15 December 2026 staging onboarding baseline.** The read-only staging
+ledger guard rejected the repository's 120-entry binding. It accepted the
+exact 121-entry binding after including
+`20261209120000_project_reviewed_v3_existing_physical_size`, which is
+already recorded in the [11 December selector evidence](evidence/PPLABS-EXACT-REGISTRATION-2026-12-11-SELECTOR.json).
+The resulting staging fingerprint is
+`9333b901bb0ad6799cef3b89bc17d49086738fc9181e6e6cd7cee0148788da6c`.
+The installed SQL and the private function body match the historical
+hashes, and direct execute permission remains owner-only. The local
+closeout admits this already applied entry in the staging selector and
+excludes it from production. The three staging pending migrations are
+unchanged. No SQL was applied. The next onboarding check is a protected
+read-only Gladiator staging run on the existing 46-offer scope with fresh
+source evidence. The retained 04:31 UTC source capture matched all 46
+exact staged product and variant identifiers, of which 33 were available.
+This overlap check did not execute the staging validator. Any staging
+write still requires the existing approval.
+
+**15 December 2026 natural Gladiator production refresh.**
+[Scheduled run 49469238641](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641)
+on `abb058a7e9babf996cec90984873207c52f597f7` applied 29 batches
+and confirmed freshness for 577 offers. Independent postflight found 577
+timestamp changes and zero changes to prices, availability, shipping,
+offer URLs, mapping URLs or price history. Twenty-four offers remained
+held by MASS_OOS and two by catalogue policy. Among the 601 classified
+offers, total unavailability rose from 252 to 276. The 24 changes hit
+the four-offer gross threshold and the 35% total-unavailability cap.
+The net increase of 3.99 percentage points stayed below the five-point
+cap. The two formulation holds stay excluded. The next stock qualification
+must account for such exclusions and verify whether the price and stock
+changes on the 24 exact variants are independently eligible. The fresh-capture idempotency
+check passed with zero write attempts and zero approvals. The Review Queue
+source binding passed. Automatic publication refreshed 26 existing review
+entries with 53 control writes and zero catalogue writes. The retained postflight logical hash
+is `6fc088402bee95fe41c428c89ce6cea82bb2cdba9e93519dc588ae6798be5a7e`.
+[Run artifact](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641/artifacts/16846676653)
+
+**15 December 2026 natural H&B production refresh.** The same scheduled
+run applied 187 offers in 10 batches. Independent postflight verified 35
+two-capture price changes, 152 unchanged confirmations, 35 history rows and
+zero stock changes. Idempotency passed with zero writes. Both native
+£10-to-£20 regular-price returns (offers 4502 and 4512) stayed in review
+as `HARD_PRICE_ANOMALY`. Seasonal history qualified zero of the two
+witnesses. The review publisher created four entries, refreshed 28,
+superseded one and resolved 35 by source, with 137 control writes and zero
+catalogue writes. This verifies ordinary price execution. Seasonal
+qualification remains open and public chart and Deals restrictions continue.
+[H&B artifact](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641/artifacts/16846197619)
+[Review Queue artifact](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641/artifacts/16846554083)
+
 **14 December 2026 mixed seasonal prices — Fit House and Jon's candidate.**
 The shared refresh uses native Shopify GBP quotes and the existing durable
 price observations for exact seasonal discounts and returns. Two identical
