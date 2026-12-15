@@ -4,9 +4,10 @@ const { canonicalTimestamp, timestampEpochNanoseconds } = require("./lib/canonic
 const { Client } = require("pg");
 const { openPostgresClient, runRoleTransaction } = require("./lib/retailer-offer-sync/production-role-session");
 const { loadDryRunArtifact } = require("./import-products");
-const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
+const { confirmedPriceOnlyOfferIds, confirmedPricePolicyFor } = require("./lib/retailer-offer-sync/classifier");
+const { bindSeasonalPriceEvidence, readSeasonalPriceAnchors } = require("./lib/retailer-offer-sync/seasonal-price-evidence");
 const { deltasForExistingOfferPlan, sumDeltas } = require("./lib/retailer-offer-sync/action-contract");
-const { PRICE_CONFIRMATION_TTL_MS, loadReviewedMassOosManifest, restockObservationFingerprint } = require("./six-pack-offer-refresh");
+const { PRICE_CONFIRMATION_TTL_MS, loadReviewedMassOosManifest, restockObservationFingerprint, sixPackSeasonalPricesAllowed } = require("./six-pack-offer-refresh");
 const {
   assertOwnerExecutionContext,
   loadReviewedBatch,
@@ -217,7 +218,7 @@ function validateReviewedMassOosArtifact(artifact, reviewed) {
   return true;
 }
 
-function independentConfirmationExpiry(proof, plan, source, retailer, kind) {
+function independentConfirmationExpiry(proof, plan, source, retailer, kind, seasonal = null) {
   const first = Date.parse(proof.first_captured_at), second = Date.parse(proof.second_captured_at);
   const expires = first + PRICE_CONFIRMATION_TTL_MS;
   const before = plan.expected_state.offer, after = plan.offer.values;
@@ -236,16 +237,23 @@ function independentConfirmationExpiry(proof, plan, source, retailer, kind) {
   } else {
     const policy = confirmedPricePolicyFor(retailer, "production", "atomic-offer");
     const identity = { external_product_id: source.external_product_id, external_variant_id: source.external_variant_id };
-    const row = { offer_id: String(plan.offer.id), action: "UPDATE_PRICE",
+    const row = { offer_id: String(plan.offer.id), retailer_product_id: String(plan.retailer_product.id), action: "UPDATE_PRICE",
       target: { ...before, ...identity }, source: { ...after, ...identity },
       changed_fields: { price: true, stock: before.in_stock !== after.in_stock, url: before.url !== after.url } };
     if (!policy || proof.currency !== policy.currency || proof.policy_fingerprint !== policy.policy_fingerprint
-      || before.in_stock !== true || ordinaryPriceOnlyOfferIds({ rows: [row] }, policy).length !== 1) invalid();
+      || before.in_stock !== true || confirmedPriceOnlyOfferIds({ rows: [row] }, policy, [], seasonal ? [seasonal] : []).length !== 1) invalid();
+    if (seasonal && (seasonal.retailer_id !== String(retailer.id)
+      || canonicalTimestamp(seasonal.last_checked_at) !== canonicalTimestamp(before.last_checked_at)
+      || seasonal.captures?.first_at !== canonicalTimestamp(proof.first_captured_at)
+      || seasonal.captures?.second_at !== canonicalTimestamp(proof.second_captured_at)
+      || Date.parse(seasonal.expires_at) !== expires || ![seasonal.identity_series_id, seasonal.current_history_id,
+        seasonal.regular_history_id, seasonal.quote_sha256].every(Boolean)
+      || !sameCommercialOfferState(source, after))) invalid();
   }
   return new Date(expires).toISOString();
 }
 
-function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwner = null) {
+function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwner = null, seasonalAllowed = false) {
   if (
     artifact.environment_marker !== "production" ||
     artifact.plans.length !== artifact.source_rows.length ||
@@ -300,13 +308,24 @@ function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwne
     const stockChanged = before.in_stock !== after.in_stock;
     const urlChanged = before.url !== after.url;
     const changed = priceChanged || stockChanged || urlChanged;
+    const price = normalized.price_confirmation, restock = normalized.restock_confirmation;
+    const proof = price?.seasonal_evidence;
+    let seasonal = null;
+    if (proof) {
+      if (!seasonalAllowed || !priceChanged || stockChanged || urlChanged || plan.price_history.action !== "create"
+        || ![proof.regular_pence, proof.discount_pence].every(value => /^[1-9]\d*$/.test(value))) {
+        fail("Seasonal price confirmation is unauthorized or invalid");
+      }
+      // The existing atomic artifact normalizes numeric values to decimal strings.
+      seasonal = { ...proof, regular_pence: Number(proof.regular_pence), discount_pence: Number(proof.discount_pence) };
+    }
     if (changed) changedRows += 1;
     if (priceChanged) {
       priceChangedRows += 1;
       const absolute = Math.abs(Number(after.price) - Number(before.price));
       const ratio = absolute / Math.max(0.01, Number(before.price));
       if (
-        ratio >= config.guardrails.per_row_price_hard_block_ratio ||
+        (ratio >= config.guardrails.per_row_price_hard_block_ratio && !seasonal) ||
         absolute >= Number(config.guardrails.per_row_price_hard_block_absolute_gbp)
       ) fail("Refresh plan contains a hard price anomaly");
     }
@@ -319,12 +338,12 @@ function validateArtifactScope(artifact, manifest, reviewed = null, reviewedOwne
     if (plan.offer.action === "verify_no_change" && changed) fail("No-change plan contains a business-field change");
     if (plan.offer.action === "update" && !changed) fail("Update plan does not contain a business-field change");
     validateOperationContract(plan);
-    const price = normalized.price_confirmation, restock = normalized.restock_confirmation;
     if (price || restock) {
       if (reviewed || reviewedOwner || (price && restock)) fail("Independent confirmation requires one ordinary refresh operation");
       const expires = independentConfirmationExpiry(price || restock, plan, source, manifest.retailer,
-        price ? "price" : "restock");
-      validated.push({ ...entry, [price ? "price_confirmation_expires_at" : "restock_confirmation_expires_at"]: expires });
+        price ? "price" : "restock", seasonal);
+      validated.push({ ...entry, [price ? "price_confirmation_expires_at" : "restock_confirmation_expires_at"]: expires,
+        ...(seasonal ? { seasonal_price_evidence: seasonal } : {}) });
     } else {
       validated.push(entry);
     }
@@ -388,6 +407,19 @@ async function validatePlansReadOnly(plans, client) {
       rows.push({ row_number: entry.row_number, result: response.rows[0].result });
     }
     if (rows.length !== plans.length) fail("Not every refresh plan passed read-only validation");
+    const proofs = plans.flatMap(entry => entry.seasonal_price_evidence ? [entry.seasonal_price_evidence] : []);
+    if (proofs.length) {
+      const witnesses = proofs.map(({ offer_id, kind, regular_pence, discount_pence, quote_sha256 }) =>
+        ({ offer_id, kind, regular_pence, discount_pence, quote_sha256 }));
+      const anchors = await readSeasonalPriceAnchors(transaction, config.automation.retailer_id, proofs, witnesses,
+        proofs[0].captures.first_at);
+      const byOffer = new Map(anchors.map(anchor => [anchor.offer_id, anchor]));
+      for (const proof of proofs) {
+        const anchor = byOffer.get(proof.offer_id);
+        const [verified] = anchor ? bindSeasonalPriceEvidence([anchor], [proof], proof.captures) : [];
+        if (verified?.evidence_sha256 !== proof.evidence_sha256) fail("Seasonal price history changed or proof expired");
+      }
+    }
     return rows;
   });
 }
@@ -503,7 +535,7 @@ async function run(options) {
   const reviewedOwner = options.reviewedBatchFingerprint ? loadReviewedBatch(options.reviewedBatchFingerprint) : null;
   const ownerContext = reviewedOwner ? await assertOwnerExecutionContext(reviewedOwner.batch) : null;
   const loaded = loadDryRunArtifact(options.artifact);
-  const plans = validateArtifactScope(loaded.artifact, approved.manifest, reviewed, reviewedOwner);
+  const plans = validateArtifactScope(loaded.artifact, approved.manifest, reviewed, reviewedOwner, sixPackSeasonalPricesAllowed());
   const clients = {};
   try {
     clients.validator = await openRoleClient("validator");
