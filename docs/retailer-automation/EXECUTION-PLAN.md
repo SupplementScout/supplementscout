@@ -34,6 +34,22 @@ The local Windows invocation lacked its expected `unzip` command on
 PATH, so it did not independently establish hosted artifact correlation.
 The read-only freshness evidence SHA-256 is
 `7f2a90e8183d1acc9ace17bf03fd82524cea0a8068cf3f77ade507c7c248c687`.
+A targeted rerun with the installed archive utility verified the
+released reader on the 504-row 6 Pack and 1,339-row PPLabs GitHub
+artifacts. This verified archive binding without executing either import.
+Evidence SHA-256 is
+`35e7680b837ddde4ea1dd5ccb27425fc492d09ee8eb99df3f4cd4075b576bcdd`.
+The same database snapshot reconciled all 1,647 expired candidates
+against the latest verified exact execution and review scopes. The
+external 10 Reps feed accounted for 865. Of the remainder, 199 offers
+had passed their freshness limit since verification (153 Fit House and
+46 GYM HIGH), 372 matched an exact review scope and 211 were outside
+the current approved writer scopes (170 Whey Okay, 35 Discount
+Supplements, two Dolphin and four PPLabs). The review total includes
+123 from the manual 6 Pack run and 13 from the manual Whey Okay run.
+All these offers remain visible in the raw commercial count.
+Reconciliation SHA-256 is
+`5821cdad71145108f17704cfcb42d57d506f91c504e8fb051212708ead7c4735`.
 
 | Retailer | Fresh | Expired | Latest verified checkpoint or next production evidence |
 | --- | ---: | ---: | --- |
@@ -119,8 +135,10 @@ at 16:59 UTC. The existing fallback previously ran with an empty queue,
 the capacity guard deferred another run, and the latest eBay request
 expired for source drift with zero catalogue writes. No approved request
 was active at 21:05 UTC. GitHub had yet to show the 21:17 PPLabs run.
-There was no queued matching run to diagnose as a concurrency delay.
-Observe subsequent natural deliveries and keep the existing schedules.
+The first jobs of the six inspected natural runs started three to five
+seconds after GitHub created their workflow runs. There was no queued
+matching run to diagnose as a concurrency delay. Observe subsequent
+natural deliveries and keep the existing schedules.
 
 The next executable work is checking natural PPLabs, 6 Pack, Whey Okay,
 eBay and Worker runs, then extending existing seasonal or stock policy
