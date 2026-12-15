@@ -92,6 +92,7 @@ function buildSemanticSourceRows(scopes, evaluations) {
       price: money(value.item_price), shipping: money(value.uk_shipping), total: money(value.delivered_price),
       ...(typeof value.shipping_availability_status === "string" && value.shipping_availability_status
         ? { shipping_availability_status: value.shipping_availability_status } : {}),
+      ...(value.native_price_terms_sha256 ? { native_price_terms_sha256: value.native_price_terms_sha256 } : {}),
       affiliate_ready: value.affiliate_ready === true, affiliate_url_returned: stableAffiliateUrl(value.affiliate_url),
     };
   })())).sort((a, b) => Number(a.offer_id) - Number(b.offer_id));
