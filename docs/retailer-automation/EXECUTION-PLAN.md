@@ -138,6 +138,36 @@ remain available as evidence. The latter stays outside the migration ledger
 pending natural verification and separate approval. The stock backtest
 retains 127 source or identity unknowns.
 
+The existing 6 Pack seasonal candidate was synchronised on released
+`f38099d22c8ef2c73d59576deab32a2fbf455525` as local commit
+`b4a665f5e5001f532a3f78c2ae07cd404d998741`. It carries only the four
+seasonal planner, executor and test files from
+`a5cbc2cd6c9539382228848f05b53a2aef60f5ec`. The WooCommerce native terms
+reader was already identical on main. The candidate contains no migration,
+workflow or policy configuration changes. Six focused checks on the
+synchronised candidate passed, including the half-price discount and
+doubling back to the same durable regular price, exact native evidence,
+read-only validation before approval, and the first-attempt schedule and
+applied-migration gates. Test log SHA-256
+`9d78d38a4fba6f3489ec9d2a00be540266cc24a520ba4338422688ccfd74bcef`.
+The interrupted broader test run was preserved separately. Its original
+output directory was restored and the retained recovery evidence hash
+matched. Prior broad and isolated PostgreSQL results for the identical
+feature files remain available.
+
+The production readback still found 0 fresh offers among 386 in-stock
+eligible offers, 506 physical rows and 504 active bindings. The latest
+confirmation is 13 December at 17:42:54 UTC. The production observation
+producer remains disabled and publication-blocked. Ledger 286 has no
+pending migrations and leaves seasonal execution inactive. The existing
+forward proposal SHA-256 is
+`a637c21ebbebc027c01c155f456b0b3a56d9ef4fbea46649399cd2827e917334`.
+The rollback SHA-256 is
+`7f788a28bc3297d4fbeaa9c20eb1ce5c624c7b6c3a7cb035c8ced646d8c761fb`.
+GitHub lists no natural 6 Pack execution after #684. Verify the next
+scheduled run's source, independent postflight, idempotency and Review
+Queue evidence before qualifying the inactive proposal for registration.
+
 [Worker fallback run 49514114053](https://github.com/SupplementScout/supplementscout/actions/runs/49514114053)
 passed with an empty approved queue. The separately triggered existing
 [Worker run 49553725179](https://github.com/SupplementScout/supplementscout/actions/runs/49553725179)
