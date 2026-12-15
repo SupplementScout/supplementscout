@@ -57,6 +57,7 @@ test("healthy EKM feed enforces the 48-column contract and exact identity", () =
   assert.equal(feed.rows[0].url, "https://wheyokay.com/test-1-p.asp");
   assert.equal(feed.rows[0].price, "10.00");
   assert.equal(feed.rows[0].in_stock, true);
+  assert.equal(feed.rows[0].price_terms, undefined);
 });
 
 test("parent-only EKM rows use the identical parent and variant ID", () => {
@@ -91,7 +92,18 @@ test("EKM switches the sale price and derived delivery at its exact effective bo
     assert.equal(row.price, price);
     assert.equal(row.feed_shipping_cost, shipping);
     assert.equal(row.price_valid_until, expires);
+    assert.deepEqual(row.price_terms, {
+      regular_price: "65.00",
+      sale_price: "45.00",
+      starts_at: "2026-07-24T02:00:00Z",
+      ends_at: "2026-07-25T03:30:00Z",
+    });
   }
+  const active = { capturedAt: "2026-07-24T02:00:00Z" };
+  const original = parseFeedText(text, active);
+  const changedRegular = parseFeedText(text.replace("65.00 GBP", "66.00 GBP"), active);
+  assert.equal(original.rows[0].price, changedRegular.rows[0].price);
+  assert.notEqual(original.semantic_fingerprint, changedRegular.semantic_fingerprint);
 });
 
 test("EKM uses UTC for date-only sale days and preserves undated sale pricing", () => {
@@ -103,6 +115,7 @@ test("EKM uses UTC for date-only sale days and preserves undated sale pricing", 
   const undated = parseFeedText(feedText([{ sale_price: "8 GBP" }]), { capturedAt: "2026-12-14T20:30:00Z" }).rows[0];
   assert.equal(undated.price, "8.00");
   assert.equal(undated.price_valid_until, undefined);
+  assert.deepEqual(undated.price_terms, { regular_price: "10.00", sale_price: "8.00" });
 });
 
 test("EKM rejects ambiguous sale windows and invalid regular or sale prices", () => {

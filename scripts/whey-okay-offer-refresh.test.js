@@ -5,11 +5,14 @@ const path = require("node:path");
 const test = require("node:test");
 const {
   classifyExistingOffers,
+  confirmedSeasonalPricesAllowed,
+  qualifySeasonalPricePair,
 } = require("./lib/retailer-offer-sync/classifier");
 const {
   buildExistingOfferUpdatePlan,
 } = require("./lib/retailer-offer-sync/existing-offer-plan");
 const {
+  assertConfirmedPriceRegistrationWindow,
   createSequentialExecutionProgress,
 } = require("./lib/retailer-offer-sync/sequential-execution-progress");
 const {
@@ -30,10 +33,12 @@ const {
   parseArgs,
   registrationRequest,
   runWithDiagnostic,
+  seasonalFeedQuotes,
   sealImmutablePreflight,
   sourceCapturedAt,
   sourceHealth,
   safeUpdateDisabled,
+  validationRequest,
 } = require("./whey-okay-offer-refresh");
 
 test("Whey Okay accepts only an unset or explicitly disabled legacy SAFE_UPDATE setting", () => {
@@ -79,6 +84,70 @@ test("Whey Okay two-capture confirmation rejects a changed price boundary at the
   const first = mappedFeedConfirmation(records, [{ ...row, price_valid_until: "2026-12-14T22:05:00Z" }]);
   const second = mappedFeedConfirmation(records, [{ ...row, price_valid_until: "2026-12-14T22:10:00Z" }]);
   assert.throws(() => confirmMappedFeedScope(first, second), { code: "SOURCE_SCOPE_DRIFT" });
+
+  const priceTerms = { regular_price: "19.00", sale_price: "9.50", starts_at: "2026-12-14T12:00:00Z", ends_at: "2026-12-14T22:05:00Z" };
+  const withTerms = { ...row, price_valid_until: priceTerms.ends_at, price_terms: priceTerms };
+  const sealed = mappedFeedConfirmation(records, [withTerms]);
+  assert.equal(confirmMappedFeedScope(sealed, mappedFeedConfirmation(records, [structuredClone(withTerms)])), true);
+  for (const change of [{ regular_price: "20.00" }, { starts_at: "2026-12-14T13:00:00Z" }]) {
+    const changed = mappedFeedConfirmation(records, [{ ...withTerms, price_terms: { ...priceTerms, ...change } }]);
+    assert.throws(() => confirmMappedFeedScope(sealed, changed), { code: "SOURCE_SCOPE_DRIFT" });
+  }
+});
+
+test("Whey Okay shares the seasonal quote rules and requires native delivery evidence", () => {
+  const profile = { retailer_id: 3, retailer_slug: "whey-okay" };
+  assert.equal(confirmedSeasonalPricesAllowed(profile, "production", []), false);
+  assert.equal(confirmedSeasonalPricesAllowed(profile, "production", ["20261215021500_enable_whey_okay_seasonal_price_evidence"]), true);
+  assert.equal(confirmedSeasonalPricesAllowed(profile, "staging", ["20261215021500_enable_whey_okay_seasonal_price_evidence"]), false);
+
+  const target = { offer_id: "456", external_product_id: "21", external_variant_id: "22", price: "30.00", shipping_cost: "3.99", in_stock: true };
+  const source = { source_key: "21:22", external_product_id: "21", external_variant_id: "22",
+    price: "15.00", price_terms: { regular_price: "30.00", sale_price: "15.00" },
+    feed_shipping_cost: "3.99", url: "https://wheyokay.com/example-21-p.asp", in_stock: true };
+  const quotes = row => seasonalFeedQuotes({ rows: [row] }, [{ target }]);
+  const [sale] = quotes(source);
+  const [regular] = quotes({ ...source, price: "30.00" });
+  const before = { ...target, source_identity_sha256: sale.identity_sha256 };
+  assert.equal(qualifySeasonalPricePair(before, sale, sale)?.kind, "discount");
+  assert.equal(qualifySeasonalPricePair({ ...before, price: "15.00" }, regular, regular)?.kind, "return-to-regular");
+  assert.deepEqual(quotes({ ...source, feed_shipping_cost: "0.00" }), []);
+  assert.deepEqual(quotes({ ...source, feed_shipping_cost: null }), []);
+  assert.deepEqual(quotes({ ...source, in_stock: false }), []);
+});
+
+test("Whey Okay registers only the seasonal witness validated for each child", t => {
+  const now = Date.parse("2026-12-15T02:00:00Z");
+  t.mock.method(Date, "now", () => now);
+  const capturedAt = "2026-12-15T01:58:00Z";
+  const sourceHash = "a".repeat(64);
+  const witness = { offer_id: "456", kind: "return-to-regular", regular_pence: 3000, discount_pence: 1500 };
+  const artifact = (id, fp) => ({
+    artifact_fingerprint: fp.repeat(64), source_snapshot_fingerprint: sourceHash, source_captured_at: capturedAt,
+    rows: [{ offer_id: id, external_product_id: id, external_variant_id: id, action: "UPDATE_PRICE", changed_fields: { price: true },
+      atomic_plan: { expected_state: { offer: { price: "15.00", in_stock: true } }, offer: { values: { price: "30.00", in_stock: true } } } }],
+  });
+  const artifacts = [artifact("456", "b"), artifact("789", "c")];
+  const run = {
+    target: "production", spec: { environment: "PRODUCTION", ref: "test", identity: "test" },
+    feed: { rows: [], product_count: 526, semantic_fingerprint: sourceHash },
+    capturedAt, binding: { versions: [], fingerprint: "d".repeat(64) }, artifacts,
+    manifest: [], manifestFingerprint: "e".repeat(64), approvedManifestSha256: "f".repeat(64), head: "1".repeat(40),
+    automaticPriceConfirmation: {
+      kind: "retailer-two-capture-price-confirmation-v3", first_source_fingerprint: sourceHash,
+      second_source_fingerprint: "2".repeat(64), second_captured_at: "2026-12-15T01:59:00Z", policy_fingerprint: "3".repeat(64),
+      confirmed_offer_ids: ["456", "789"], seasonal_price_evidence: [witness],
+    },
+  };
+  const validations = run.artifacts.map(child => ({ request: validationRequest(run, child) }));
+  const registration = registrationRequest(run, validations);
+  assert.deepEqual(registration.children[0].retailer_price_confirmation, validations[0].request.retailer_price_confirmation);
+  assert.deepEqual(registration.children[0].retailer_price_confirmation.seasonal_price_evidence, [witness]);
+  assert.equal(registration.children[1].retailer_price_confirmation, undefined);
+  assert.deepEqual(validations[1].request.retailer_price_confirmation.confirmed_offer_ids, ["789"]);
+  assert.equal(validations[1].request.retailer_price_confirmation.seasonal_price_evidence, undefined);
+  assert.doesNotThrow(() => assertConfirmedPriceRegistrationWindow(run, registration, validations));
+  assert.throws(() => assertConfirmedPriceRegistrationWindow(run, registration, validations.toReversed()), /lost its sealed validation/);
 });
 
 test("Whey Okay ignores orphan child rows from expired plans but blocks live controls", () => {

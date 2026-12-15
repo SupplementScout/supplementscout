@@ -103,7 +103,8 @@ function effectivePrice(row, capturedAt) {
   if (Number(discount) >= Number(regular)) {
     throw new EkmFeedError("EKM_MALFORMED_PRICE", "Sale price must be below the regular price");
   }
-  if (!window) return { price: discount };
+  const priceTerms = { regular_price: regular, sale_price: discount };
+  if (!window) return { price: discount, price_terms: priceTerms };
   let start, end;
   try {
     const parts = window.split("/");
@@ -114,9 +115,11 @@ function effectivePrice(row, capturedAt) {
   } catch {
     throw new EkmFeedError("EKM_MALFORMED_SALE_WINDOW", "Invalid sale price effective date range");
   }
-  if (capturedAt < start) return { price: regular, price_valid_until: canonicalTimestamp(new Date(start)) };
-  if (capturedAt < end) return { price: discount, price_valid_until: canonicalTimestamp(new Date(end)) };
-  return { price: regular };
+  priceTerms.starts_at = canonicalTimestamp(new Date(start));
+  priceTerms.ends_at = canonicalTimestamp(new Date(end));
+  if (capturedAt < start) return { price: regular, price_valid_until: priceTerms.starts_at, price_terms: priceTerms };
+  if (capturedAt < end) return { price: discount, price_valid_until: priceTerms.ends_at, price_terms: priceTerms };
+  return { price: regular, price_terms: priceTerms };
 }
 
 function parseAvailability(value) {
@@ -272,6 +275,7 @@ function parseFeedText(text, { capturedAt, lastModified, sourceUrl, rawSha256 })
     url: row.url,
     feed_shipping_cost: row.feed_shipping_cost,
     ...(row.price_valid_until ? { price_valid_until: row.price_valid_until } : {}),
+    ...(row.price_terms ? { price_terms: row.price_terms } : {}),
   }));
   return {
     source_url: sourceUrl,

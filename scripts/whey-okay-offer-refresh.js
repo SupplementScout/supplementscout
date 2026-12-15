@@ -10,11 +10,14 @@ const {
 } = require("./lib/ekm-google-product-feed-reader");
 const {
   classifyExistingOffers,
+  confirmedPriceOnlyOfferIds,
   confirmedPricePolicyFor,
+  confirmedSeasonalPricesAllowed,
   ordinaryPriceOnlyOfferIds,
   isolateAggregateRiskRows,
 } = require("./lib/retailer-offer-sync/classifier");
 const { confirmedPriceExecutionBatches, reviewReportRow } = require("./fit-house-offer-refresh");
+const { prepareSeasonalPriceConfirmation, confirmSeasonalPrices } = require("./lib/retailer-offer-sync/seasonal-price-evidence");
 const { sealArtifact } = require("./lib/retailer-offer-sync/artifacts");
 const { canonicalTimestamp } = require("./lib/canonical-timestamp");
 const { fingerprint: snapshotFingerprint } = require("./lib/retailer-offer-sync/artifacts");
@@ -41,6 +44,8 @@ const {
   createSequentialExecutionProgress,
   confirmedPriceApprovalExpiry,
   assertConfirmedPriceRegistrationWindow,
+  bindSeasonalRegistration,
+  priceConfirmationForChild,
 } = require("./lib/retailer-offer-sync/sequential-execution-progress");
 const config = require("../config/retailers/whey-okay-offer-sync.json");
 
@@ -842,6 +847,25 @@ function projectFeedVariants(feed, targetByKey) {
       : null,
   }));
 }
+function seasonalFeedQuotes(feed, rows) {
+  const byKey = new Map(feed.rows.map(row => [row.source_key, row]));
+  return rows.flatMap(({ target }) => {
+    const source = byKey.get(`${target.external_product_id}:${target.external_variant_id}`);
+    if (!source?.in_stock || money(source.feed_shipping_cost) !== money(target.shipping_cost)) return [];
+    const terms = source.price_terms;
+    return [{
+      external_product_id: source.external_product_id,
+      external_variant_id: source.external_variant_id,
+      identity_sha256: canonicalHash({ source_key: source.source_key, url: source.url, gtin: source.gtin ?? null }),
+      currency: "GBP",
+      price: source.price,
+      regular_price: terms?.regular_price ?? source.price,
+      sale_price: source.price === terms?.sale_price ? terms.sale_price : null,
+      shipping_cost: source.feed_shipping_cost,
+      ...(terms ? { price_terms: terms } : {}),
+    }];
+  });
+}
 function mappedFeedConfirmation(records, sourceVariants) {
   const includeDelivery = Boolean(confirmedPricePolicyFor(config));
   const byKey = new Map(sourceVariants.map((row) => [row.source_key, row]));
@@ -860,6 +884,7 @@ function mappedFeedConfirmation(records, sourceVariants) {
       in_stock: Boolean(source.in_stock),
       url: source.url,
       ...(source.price_valid_until ? { price_valid_until: source.price_valid_until } : {}),
+      ...(source.price_terms ? { price_terms: source.price_terms } : {}),
       ...(includeDelivery ? { shipping_cost: money(source.shipping_cost), feed_shipping_cost: money(source.feed_shipping_cost) } : {}),
     });
   }
@@ -997,7 +1022,34 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
       .map((row) => String(row.offer_id))
       .sort((left, right) => Number(left) - Number(right));
     const ordinaryPriceOfferIds = ordinaryPricePolicy ? ordinaryPriceOnlyOfferIds(classification, ordinaryPricePolicy, state.records) : [];
-    if (aggregateReasons.has(classification.reason) || (ordinaryPricePolicy ? ordinaryPriceOfferIds.length : hardPriceOfferIds.length)) {
+    const needsConfirmation = aggregateReasons.has(classification.reason) ||
+      Boolean(ordinaryPricePolicy ? ordinaryPriceOfferIds.length : hardPriceOfferIds.length);
+    const seasonalRows = ordinaryPricePolicy && confirmedSeasonalPricesAllowed(config, target) &&
+      process.env.WHEY_OKAY_REFRESH_PHASE !== "idempotency"
+      ? [...classification.rows, ...(classification.quarantined_rows || [])]
+        .filter(row => (row.reason === "HARD_PRICE_ANOMALY" || row.action === "UPDATE_PRICE") &&
+          !ordinaryPriceOfferIds.includes(String(row.offer_id)) &&
+          row.target?.in_stock === true && row.source?.in_stock === true && !row.changed_fields?.url &&
+          Math.abs(Math.round(Number(row.source.price) * 100) - Math.round(Number(row.target.price) * 100))
+            < ordinaryPricePolicy.maximum_absolute_change_pence)
+      : [];
+    let seasonal;
+    try {
+      if (seasonalRows.length) {
+        seasonal = await prepareSeasonalPriceConfirmation({
+          snapshot: { ...feed, semantic_source_fingerprint: feed.semantic_fingerprint },
+          rows: seasonalRows,
+          needsConfirmation,
+          retailerId: config.retailer_id,
+          nativeIdentity: true,
+          readQuotes: seasonalFeedQuotes,
+          readHistory: callback => roleCall(target, "validator", true, callback).then(({ result }) => result),
+        });
+      }
+    } catch (error) {
+      if (diagnostic) diagnostic.seasonal_price_history = { result: "FAIL", code: error.code || "READBACK_FAILED" };
+    }
+    if (needsConfirmation || seasonal?.anchors?.length) {
       const secondCapturedAt = sourceCapturedAt();
       const secondFeed = await readFeedSnapshot(reader, secondCapturedAt);
       const secondHealth = sourceHealth(secondFeed);
@@ -1018,8 +1070,23 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
         second_source_fingerprint: secondFeed.semantic_fingerprint,
         second_captured_at: secondCapturedAt,
       };
+      let seasonalEvidence = [];
+      if (seasonal) {
+        try {
+          const { evidence } = await confirmSeasonalPrices(seasonal, {
+            ...secondFeed, semantic_source_fingerprint: secondFeed.semantic_fingerprint,
+          }, secondVariants);
+          seasonalEvidence = evidence;
+          if (diagnostic) diagnostic.seasonal_price_history = { result: "PASS", qualified: evidence.length };
+        } catch (error) {
+          if (diagnostic) diagnostic.seasonal_price_history = { result: "FAIL", code: error.code || "READBACK_FAILED" };
+        }
+      }
+      const priceIds = seasonalEvidence.length
+        ? confirmedPriceOnlyOfferIds(classification, ordinaryPricePolicy, state.records, seasonalEvidence)
+        : ordinaryPriceOfferIds;
       const reviewedHardPriceIds = ordinaryPricePolicy
-        ? hardPriceOfferIds.filter(id => ordinaryPriceOfferIds.includes(id)) : hardPriceOfferIds;
+        ? hardPriceOfferIds.filter(id => priceIds.includes(id)) : hardPriceOfferIds;
       if (reviewedHardPriceIds.length) {
         classification = classifyExistingOffers({
           targets, sourceVariants: secondVariants, policy, sourceCapturedAt: capturedAt, now: new Date(capturedAt),
@@ -1030,9 +1097,11 @@ async function buildRun(target, state, diagnostic = null, options = {}) {
         invariant(confirmed.size === reviewedHardPriceIds.length, "confirmed Whey Okay price scope changed during reclassification");
       }
       if (ordinaryPricePolicy) {
-        invariant(JSON.stringify(ordinaryPriceOnlyOfferIds(classification, ordinaryPricePolicy, state.records)) === JSON.stringify(ordinaryPriceOfferIds), "ordinary Whey price eligibility drift");
-        if (ordinaryPriceOfferIds.length) automaticPriceConfirmation = { kind: "retailer-two-capture-price-confirmation-v3", retailer_id: String(config.retailer_id), retailer_slug: config.retailer_slug, policy_fingerprint: ordinaryPricePolicy.policy_fingerprint, first_source_fingerprint: feed.semantic_fingerprint, second_source_fingerprint: secondFeed.semantic_fingerprint, first_mapped_fingerprint: firstMappedConfirmation.matched_fingerprint, second_mapped_fingerprint: secondMappedConfirmation.matched_fingerprint, second_captured_at: secondCapturedAt, confirmed_offer_ids: ordinaryPriceOfferIds };
-        if (aggregateReasons.has(classification.reason)) classification = isolateAggregateRiskRows(classification, { confirmedPriceOfferIds: ordinaryPriceOfferIds, confirmedPricePolicy: ordinaryPricePolicy });
+        invariant(JSON.stringify(confirmedPriceOnlyOfferIds(classification, ordinaryPricePolicy, state.records, seasonalEvidence)) === JSON.stringify(priceIds), "Whey confirmed price eligibility drift");
+        const acceptedSeasonal = seasonalEvidence.filter(proof => priceIds.includes(proof.offer_id));
+        if (priceIds.length) automaticPriceConfirmation = { kind: "retailer-two-capture-price-confirmation-v3", retailer_id: String(config.retailer_id), retailer_slug: config.retailer_slug, policy_fingerprint: ordinaryPricePolicy.policy_fingerprint, first_source_fingerprint: feed.semantic_fingerprint, second_source_fingerprint: secondFeed.semantic_fingerprint, first_mapped_fingerprint: firstMappedConfirmation.matched_fingerprint, second_mapped_fingerprint: secondMappedConfirmation.matched_fingerprint, second_captured_at: secondCapturedAt, confirmed_offer_ids: priceIds,
+          ...(acceptedSeasonal.length ? { seasonal_price_evidence: acceptedSeasonal } : {}) };
+        if (aggregateReasons.has(classification.reason)) classification = isolateAggregateRiskRows(classification, { confirmedPriceOfferIds: priceIds, confirmedPricePolicy: ordinaryPricePolicy, seasonalPriceEvidence: acceptedSeasonal });
       } else if (hardPriceOfferIds.length) {
         automaticPriceConfirmation = { kind: "retailer-two-capture-price-confirmation-v1", retailer_id: String(config.retailer_id), retailer_slug: config.retailer_slug, first_source_fingerprint: feed.semantic_fingerprint, second_source_fingerprint: secondFeed.semantic_fingerprint, first_mapped_fingerprint: firstMappedConfirmation.matched_fingerprint, second_mapped_fingerprint: secondMappedConfirmation.matched_fingerprint, second_captured_at: secondCapturedAt, confirmed_offer_ids: hardPriceOfferIds };
       }
@@ -1331,14 +1400,8 @@ function validationRequest(run, artifact) {
     }),
     package_fingerprint: null,
   };
-  const confirmedOfferIds = artifact.rows
-    .filter((row) => run.automaticPriceConfirmation?.confirmed_offer_ids.includes(String(row.offer_id)))
-    .map((row) => String(row.offer_id));
-  if (confirmedOfferIds.length) {
-    const proof = { ...run.automaticPriceConfirmation, confirmed_offer_ids: confirmedOfferIds, proof_fingerprint: null };
-    proof.proof_fingerprint = canonicalHash(proof);
-    request.retailer_price_confirmation = proof;
-  }
+  const proof = priceConfirmationForChild(run.automaticPriceConfirmation, artifact, canonicalHash);
+  if (proof) request.retailer_price_confirmation = proof;
   if (run.automationReviewDecision) {
     return bindAutomationReviewDecision(request, run.automationReviewDecision);
   }
@@ -1366,12 +1429,12 @@ async function validate(run) {
   }
   return outputs;
 }
-function registrationRequest(run) {
+function registrationRequest(run, validations = []) {
   const parentId = crypto.randomUUID();
-  const children = run.artifacts.map((artifact) => ({
+  const children = run.artifacts.map((artifact, index) => bindSeasonalRegistration({
     child_plan_id: crypto.randomUUID(),
     artifact,
-  }));
+  }, validations[index]));
   const workflow = {
     repository:
       process.env.GITHUB_REPOSITORY || "SupplementScout/supplementscout",
@@ -1716,7 +1779,7 @@ async function executeRefresh(args, diagnostic) {
     write(`${artifactPrefix(args.target, args.mode)}-dry-run.json`, base);
     return base;
   }
-  const registration = registrationRequest(run);
+  const registration = registrationRequest(run, validations);
   assertConfirmedPriceRegistrationWindow(run, registration, validations);
   diagnostic.database_writes_attempted = 1;
   const registered = await register(run, registration);
@@ -1908,6 +1971,7 @@ module.exports = {
   loadImmutablePreflight,
   loadReviewedMassOosManifest,
   mappedFeedConfirmation,
+  seasonalFeedQuotes,
   immutablePreflightName,
   parseArgs,
   readState,
@@ -1920,5 +1984,6 @@ module.exports = {
   sourceHealth,
   safeUpdateDisabled,
   targetFor,
+  validationRequest,
   validate,
 };
