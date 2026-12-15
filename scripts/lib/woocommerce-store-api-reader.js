@@ -1,4 +1,5 @@
 const { boundedSourceFetch } = require("./bounded-source-fetch");
+const { readBoundedFeedBody } = require("./bounded-feed-body");
 
 class WooCommerceStoreApiError extends Error {
   constructor(code, message, detail = {}) {
@@ -39,17 +40,35 @@ function productRow(row, origin) {
 }
 
 async function boundedJson(response, maximumBytes) {
-  const declared = Number(response.headers.get("content-length") || 0);
-  if (declared > maximumBytes) fail("SOURCE_TOO_LARGE", "Store API response exceeds the byte limit");
-  const text = await response.text();
-  if (Buffer.byteLength(text) > maximumBytes) fail("SOURCE_TOO_LARGE", "Store API response exceeds the byte limit");
-  try { return JSON.parse(text); } catch { fail("SOURCE_SCHEMA_MISMATCH", "Store API response is not valid JSON"); }
+  const sizeError = "Store API response is empty or exceeds the byte limit";
+  const bodyError = "Store API response does not have a readable body";
+  let bytes;
+  try {
+    bytes = await readBoundedFeedBody(response, maximumBytes, { sizeError, bodyError });
+  } catch (error) {
+    if (error.message === sizeError) fail("SOURCE_TOO_LARGE", sizeError);
+    if (error.message === bodyError) fail("SOURCE_SCHEMA_MISMATCH", bodyError);
+    throw error;
+  }
+  try {
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    fail("SOURCE_SCHEMA_MISMATCH", "Store API response is not valid JSON");
+  }
+}
+
+function fetchWithBodyDeadline(fetchImpl, timeoutMs) {
+  return (url, options) => fetchImpl(url, {
+    ...options,
+    signal: AbortSignal.any([options.signal, AbortSignal.timeout(timeoutMs)]),
+  });
 }
 
 async function readStoreProductJson(url, fetchImpl) {
+  const timeoutMs = 10_000;
   const { response } = await boundedSourceFetch(url, {
     headers: { accept: "application/json", "cache-control": "no-cache" }, redirect: "error",
-  }, { fetchImpl, maximumAttempts: 1, timeoutMs: 10000 });
+  }, { fetchImpl: fetchWithBodyDeadline(fetchImpl, timeoutMs), maximumAttempts: 1, timeoutMs });
   if (response.status !== 200 || !response.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
     fail("SOURCE_HTTP_ERROR", "The exact Store API product response was unavailable");
   }
@@ -129,12 +148,13 @@ async function readWooCommerceStoreCatalogue({ storeUrl, fetchImpl = globalThis.
   let expectedTotal = null;
   let totalPages = 1;
   const sourceRetry = { request_count: 0, retry_count: 0, maximum_attempts_used: 0 };
+  const timedFetch = fetchWithBodyDeadline(fetchImpl, timeoutMs);
   for (let page = 1; page <= totalPages; page += 1) {
     if (page > maximumPages) fail("SOURCE_TOO_LARGE", "Store API catalogue exceeds the page limit");
     const url = new URL("/wp-json/wc/store/v1/products", origin);
     url.searchParams.set("per_page", "100");
     url.searchParams.set("page", String(page));
-    const fetched = await boundedSourceFetch(url, { headers: { accept: "application/json", "user-agent": "SupplementScout-GYM-HIGH-Catalogue/1.0" }, redirect: "error" }, { fetchImpl, maximumAttempts, retryBaseDelayMs, sleepImpl, timeoutMs });
+    const fetched = await boundedSourceFetch(url, { headers: { accept: "application/json", "user-agent": "SupplementScout-GYM-HIGH-Catalogue/1.0" }, redirect: "error" }, { fetchImpl: timedFetch, maximumAttempts, retryBaseDelayMs, sleepImpl, timeoutMs });
     const response = fetched.response;
     sourceRetry.request_count += 1;
     sourceRetry.retry_count += fetched.retry_count;

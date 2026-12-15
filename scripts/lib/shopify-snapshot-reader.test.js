@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const { normalizeMarketCountry, projectShopifyCanonicalRecords, projectShopifyVariants, readShopifySeasonalQuotes, readShopifySnapshot } = require("./shopify-snapshot-reader");
 const { qualifySeasonalPricePair } = require("./retailer-offer-sync/classifier");
+const { boundedSourceFetch, retryDelayForResponse } = require("./bounded-source-fetch");
 
 function response(body, { status = 200, contentType = "application/json; charset=utf-8" } = {}) {
   const text = typeof body === "string" ? body : JSON.stringify(body);
@@ -224,4 +225,57 @@ test("bounded retry recovers from one transient source failure and records it", 
   assert.equal(result.products.length, 1);
   assert.equal(result.source_diagnostic.retry_count, 1);
   assert.deepEqual(result.source_diagnostic.pages.map((page) => page.result), ["HTTP_ERROR", "PASS"]);
+});
+
+test("Shopify and the shared transport honor Retry-After within the existing retry window", async () => {
+  const url = "https://x.test/products.json";
+  for (const read of [
+    options => readShopifySnapshot({ storeUrl: "https://x.test", ...options }),
+    options => boundedSourceFetch(url, {}, options),
+  ]) {
+    const calls = [];
+    const result = await read({
+      timeoutMs: 20_000,
+      fetchImpl: async () => {
+        calls.push("request");
+        return calls.length === 1
+          ? new Response("{}", { status: 429, headers: { "retry-after": "2" } })
+          : new Response('{"products":[]}', { headers: { "content-type": "application/json" } });
+      },
+      sleepImpl: async ms => calls.push(ms),
+    });
+    assert.deepEqual(calls, ["request", 2_000, "request"]);
+    assert.equal(result.retry_count ?? result.source_diagnostic.retry_count, 1);
+  }
+  const now = Date.parse("2026-12-15T07:25:30.000Z");
+  const deadlines = [
+    "Tue, 15 Dec 2026 07:25:35 GMT",
+    "Tuesday, 15-Dec-26 07:25:35 GMT",
+    "Tue Dec 15 07:25:35 2026",
+  ];
+  for (const deadline of deadlines) {
+    assert.equal(retryDelayForResponse(new Response(null, { status: 503, headers: { "retry-after": deadline } }), 250, 20_000, now), 5_000);
+  }
+  assert.equal(retryDelayForResponse(new Response(null, { status: 503 }), 250, 20_000, now), 250);
+});
+
+test("an unavailable, invalid or over-budget Shopify retry window ends the request at HTTP 429", async () => {
+  for (const header of [undefined, "-1", "invalid", "60"]) {
+    const headers = header === undefined ? {} : { "retry-after": header };
+    let calls = 0;
+    const options = {
+      timeoutMs: 20_000, maximumAttempts: 3,
+      fetchImpl: async () => { calls += 1; return new Response(null, { status: 429, headers }); },
+      sleepImpl: async () => assert.fail("cannot retry before the source permits it"),
+    };
+    await assert.rejects(
+      readShopifySnapshot({ storeUrl: "https://x.test", ...options }),
+      error => error.code === "SOURCE_UNAVAILABLE" && error.diagnostic.final_http_status === 429 && error.diagnostic.retry_count === 0,
+    );
+    assert.equal(calls, 1);
+    const result = await boundedSourceFetch("https://x.test/products.json", {}, options);
+    assert.equal(result.response.status, 429);
+    assert.equal(result.retry_count, 0);
+    assert.equal(calls, 2);
+  }
 });

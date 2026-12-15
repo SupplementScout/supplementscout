@@ -301,6 +301,33 @@ for (const scenario of [
   });
 }
 
+test("live WooCommerce reader honors a short Retry-After and defers an unusable HTTP 429 window", async () => {
+  for (const retryAfter of [null, "60", "2"]) {
+    const calls = [];
+    const offer = readWooCommerceProductPage({
+      storeUrl: "https://shop.example.test", productId: "10", timeoutMs: 20_000, maximumAttempts: 2,
+      respectRetryAfter: true,
+      sleepImpl: async ms => calls.push(ms),
+      fetchImpl: async () => {
+        calls.push("request");
+        if (calls.length === 1) {
+          return new Response(null, { status: 429, headers: retryAfter ? { "retry-after": retryAfter } : {} });
+        }
+        return { status: 200, url: "https://shop.example.test/product/example/",
+          headers: { get: () => "text/html" }, text: async () => `<form data-product_id="10">${productJsonLd()}</form>` };
+      },
+    });
+    if (retryAfter === "2") {
+      assert.equal((await offer).external_product_id, "10");
+      assert.deepEqual(calls, ["request", 2_000, "request"]);
+    } else {
+      await assert.rejects(offer, error => error.code === "SOURCE_HTTP_ERROR"
+        && error.detail.http_status === 429 && error.detail.last_attempt === 1);
+      assert.deepEqual(calls, ["request"]);
+    }
+  }
+});
+
 for (const status of [404, 429, 500, 502, 503, 504]) {
   test(`live reader preserves HTTP ${status} after bounded retries`, async () => {
     let calls = 0;
