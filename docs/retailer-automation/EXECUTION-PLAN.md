@@ -186,6 +186,38 @@ Gear. Leave all three prospective partners outside this iteration.
 The owner's 24-hour checkpoint is due 16 December at approximately 12:43
 Europe/London.
 
+### 15 December 2026 eBay availability review correction
+
+At 15:07 UTC the eight previously isolated eBay offers returned HTTP 200
+and explicit `OUT_OF_STOCK` for home delivery. The exact listing IDs and
+GTINs matched. Their payable prices and delivery terms agreed with the
+current production rows. Production still marked all eight in stock, and
+their eight pending Review Queue cards showed `IDENTITY_CONFLICT` instead
+of the verified availability hold. The existing worker rejects these at
+source continuity before generating a catalogue plan. There were no
+eligible freshness confirmations or stock updates in this read-only check.
+Source evidence SHA-256
+`13fe5d1020d0668c75713497fb36880d8c8c4b3ca9935ffbf28b8d6d0add54ae`.
+
+The local candidate `5fef6e171eaa9073fd199359ea4465dda0b840a0` maps
+availability-only evidence to the existing non-executable policy review.
+The projector requires explicit home-delivery status, an exact approved
+listing and GTIN, a business seller, unchanged commercial terms and a
+current in-stock production row. Missing, ambiguous, mixed or
+identity-conflicted observations retain their current protections.
+Offline comparison against 99 retained cards changed only the eight
+verified availability holds and created zero execution bindings.
+Replay SHA-256
+`e7b82ff643db6b41ff0fd8214356dac19232e317db2ce6dd969df19269fbb653`.
+Focused publisher and reconciliation tests passed 161 cases. Quick and
+Full passed with zero failures. Three archive-dependent tests skipped
+under their existing conditions. Full log SHA-256
+`0ed7413f582068bc1c254d0114cb568a05790a1a4de1214d78c4b9b0151b6ca2`.
+The candidate has no SQL or workflow changes. Existing aggregate and
+per-offer OOS protection still governs Catalogue writes. Verify the
+corrected publication from a natural run after a separately approved
+release. Retain all currently pending decisions.
+
 ## 14 December 2026 autonomous retailer stabilisation checkpoint
 
 The permanent objective is reliable autonomous refresh of all 14 eligible
