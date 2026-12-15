@@ -1733,6 +1733,27 @@ test("eBay semantic fingerprints exclude freshness time, row/key order, affiliat
   assert.match(refreshSource, /captured_at: now\.toISOString\(\).*source_retry: evaluation\.source_retry.*http_metadata: evaluation\.http_metadata/s);
 });
 
+test("eBay semantic evidence binds the explicit home delivery availability", () => {
+  const scope = REFRESH_SCOPE;
+  const project = availability => buildSemanticSourceRows([scope], [{
+    item_id: scope.external_variant_id,
+    legacy_item_id: scope.external_product_id,
+    item_price: { value: 17.99 },
+    uk_shipping: { value: 4.99 },
+    delivered_price: { value: 22.98 },
+    shipping_availability_status: availability,
+  }])[0];
+  const available = project("IN_STOCK");
+  const unavailable = project("OUT_OF_STOCK");
+  const unknown = project(null);
+  assert.equal(available.shipping_availability_status, "IN_STOCK");
+  assert.equal(unavailable.shipping_availability_status, "OUT_OF_STOCK");
+  assert.equal(unknown.shipping_availability_status, undefined);
+  assert.equal(available.total, unavailable.total);
+  assert.notEqual(canonicalHash(available), canonicalHash(unavailable));
+  assert.notEqual(canonicalHash(available), canonicalHash(unknown));
+});
+
 test("eBay fresh semantic revalidation ignores technical metadata and isolates review-only drift", () => {
   const fixture = artifactBoundFixture();
   const approved = { report: fixture.report };

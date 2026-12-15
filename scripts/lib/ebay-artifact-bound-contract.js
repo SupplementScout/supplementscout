@@ -90,6 +90,8 @@ function buildSemanticSourceRows(scopes, evaluations) {
       source_error: value.source_error || null, continuity_tier: value.continuity?.tier || null,
       seller: value.seller?.username || null, seller_account_type: value.seller?.account_type || null,
       price: money(value.item_price), shipping: money(value.uk_shipping), total: money(value.delivered_price),
+      ...(typeof value.shipping_availability_status === "string" && value.shipping_availability_status
+        ? { shipping_availability_status: value.shipping_availability_status } : {}),
       affiliate_ready: value.affiliate_ready === true, affiliate_url_returned: stableAffiliateUrl(value.affiliate_url),
     };
   })())).sort((a, b) => Number(a.offer_id) - Number(b.offer_id));
