@@ -499,19 +499,19 @@ test("historical URL receipt preserves CURRENT263 and sealed URL and withdrawal 
     pending:[WITHDRAWAL_PENDING]});
 });
 
-test("current staging pending migrations derive one exact ordered 120 to 123 transition", () => {
+test("current staging pending migrations derive one exact ordered 121 to 124 transition", () => {
   const derivation = derivePostApplyMigrationBinding("STAGING");
-  assert.equal(derivation.pre_ledger_count, 120);
+  assert.equal(derivation.pre_ledger_count, 121);
   assert.equal(derivation.pre_ledger_fingerprint,
-    "31dc3e6e90dab56dd00843bef441cfba400e1d9480d2940f41b46cfff6e32277");
+    "9333b901bb0ad6799cef3b89bc17d49086738fc9181e6e6cd7cee0148788da6c");
   assert.deepEqual(
     derivation.consumed_pending.map(({ filename }) => filename),
     PENDING_MIGRATIONS.STAGING.map(({ filename }) => filename),
   );
   assert.equal(derivation.pending_count, 3);
-  assert.equal(derivation.post_ledger_count, 123);
+  assert.equal(derivation.post_ledger_count, 124);
   assert.equal(derivation.post_ledger_fingerprint,
-    "2008b7549c89424f8c4f9c4585576cc7c7d0082fb40c80c031ec827d215643a2");
+    "9417ce22c3fcfdd598037c8f7861acfb56ce9ba2b37a4d0c285b65f502f12635");
   assertDerivationMatchesContract(derivation, CONTRACTS.STAGING);
 });
 
@@ -570,7 +570,7 @@ test("post-apply readback rejects count, fingerprint, identity, partial and extr
   const derivation = derivePostApplyMigrationBinding("STAGING");
   const exact = ledgerRows(derivation.post_identifiers);
   const readback = validatePostApplyReadback(derivation, exact);
-  assert.equal(readback.ledger_count, 123);
+  assert.equal(readback.ledger_count, 124);
   assert.equal(readback.ledger_fingerprint, derivation.post_ledger_fingerprint);
   assert.deepEqual(readback.applied,
     derivation.consumed_pending.map(({ identifier }) => identifier));
@@ -583,11 +583,12 @@ test("post-apply readback rejects count, fingerprint, identity, partial and extr
     () => validatePostApplyReadback(derivation, exact, "0".repeat(64)),
     /ledger fingerprint mismatch/,
   );
-  const wrongIdentity = exact.map((row) => ({ ...row }));
-  wrongIdentity[wrongIdentity.length - 1] = {
-    version: "20990101000000",
-    name: "wrong_pending_identity",
-  };
+  const { identifier: pendingIdentifier } = derivation.consumed_pending.at(-1);
+  const wrongIdentity = exact.map((row) => (
+    `${row.version}_${row.name}` === pendingIdentifier
+      ? { ...row, name: "wrong_pending_identity" }
+      : row
+  ));
   assert.throws(
     () => validatePostApplyReadback(derivation, wrongIdentity),
     /applied migration identity sequence mismatch/,
@@ -654,9 +655,9 @@ test("exact committed readback emits deterministic operator-only CLOSEOUT_REQUIR
     "CONTRACTS.STAGING.ledgerFingerprint",
   ]);
   assert.deepEqual(closeout.evidence.repository_updates[0].to, []);
-  assert.equal(closeout.evidence.post_state.ledger_count, 123);
+  assert.equal(closeout.evidence.post_state.ledger_count, 124);
   assert.equal(closeout.evidence.post_state.ledger_fingerprint,
-    "2008b7549c89424f8c4f9c4585576cc7c7d0082fb40c80c031ec827d215643a2");
+    "9417ce22c3fcfdd598037c8f7861acfb56ce9ba2b37a4d0c285b65f502f12635");
   assert.doesNotMatch(JSON.stringify(closeout.evidence), /password|credential|connection|string|begin;|commit;/i);
 
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "selected-migration-evidence-"));
@@ -827,7 +828,7 @@ test("Catalog Health receipt closes CURRENT270 and preserves the exact historica
   assert.equal(historical.post_ledger_fingerprint, receipt.post_state.ledger_fingerprint);
   assert.equal(migrationBinding("PRODUCTION").fingerprint, CONTRACTS.PRODUCTION.ledgerFingerprint);
   assert.equal(CONTRACTS.STAGING.excluded[filename], receipt.consumed_pending.ordered_sha256[0]);
-  assert.equal(migrationBinding("STAGING").versions.length, 120);
+  assert.equal(migrationBinding("STAGING").versions.length, 121);
   assert.equal(PENDING_MIGRATIONS.STAGING.length, 3);
 });
 
