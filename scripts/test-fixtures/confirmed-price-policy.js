@@ -67,6 +67,7 @@ function priceWaveFixture({ enabled = true, ordinary = 380, mixed = 0, stockOnly
     if (sourceFailure && reads === 2) throw new Error("TEST_SOURCE_UNAVAILABLE");
     const rows = structuredClone(variants);
     if (secondDrift === "shipping" && reads === 2) rows[0].feed_shipping_cost = "9.99";
+    else if (secondDrift === "promotion" && reads === 2) rows[0].price_terms.regular_price = "31.00";
     else if (secondDrift && reads === 2) rows[0].price = "32.00";
     const semantic = fingerprint(rows);
     return { rows, product_count: config.source_baseline.product_count, row_count: rows.length,

@@ -140,7 +140,8 @@ test("seasonal qualification measures a half-price discount and its double-price
 });
 
 test("shared refresh seals only the seasonal rows with matching native quotes and durable anchors", async () => {
-  for (const profile of ["gladiator-nutrition","jons-supplements"]) {
+  for (const profile of ["gladiator-nutrition","jons-supplements","whey-okay"]) {
+    const nativeWhey = profile === "whey-okay";
     for (const [before, after, kind, fault] of [
       ["15.00","30.00","return-to-regular",null],
       ["30.00","15.00","discount",null],
@@ -150,10 +151,12 @@ test("shared refresh seals only the seasonal rows with matching native quotes an
       const identity = "a".repeat(64);
       const fixture = priceWaveFixture({
         profile, ordinary: 1, proposed: after,
-        mutate(records) {
+        secondDrift: nativeWhey && fault === "quote drift" ? "promotion" : false,
+        mutate(records, rows) {
           const offer = records[0].offer;
           offer.price = before;
           offer.total_price = (Number(before)+Number(offer.shipping_cost)).toFixed(2);
+          if (nativeWhey) rows[0].price_terms = { regular_price: "30.00", sale_price: "15.00" };
         },
         seasonal(readCount, rows) {
           return rows.map(({ target, source }) => ({
@@ -180,7 +183,15 @@ test("shared refresh seals only the seasonal rows with matching native quotes an
         } }) };
       });
       const diagnostic = fixture.engine.diagnosticTemplate(["--target=production","--mode=dry-run","--isolate-unsafe=true"]);
-      const run = await fixture.engine.buildRun("production",fixture.state,diagnostic,null,true);
+      const build = nativeWhey
+        ? fixture.engine.buildRun("production",fixture.state,diagnostic,{isolateUnsafe:true})
+        : fixture.engine.buildRun("production",fixture.state,diagnostic,null,true);
+      if (nativeWhey && fault === "quote drift") {
+        await assert.rejects(build,{ code:"SOURCE_SCOPE_DRIFT" });
+        assert.equal(fixture.reads(),2);
+        continue;
+      }
+      const run = await build;
       const batches = run.artifacts.map(artifact => ({ request:fixture.engine.fixtureValidationRequest(run,artifact) }));
       const approved = batches.filter(entry => entry.request.retailer_price_confirmation?.seasonal_price_evidence?.length);
       const registration = fixture.engine.registrationRequest(run,batches);

@@ -20,7 +20,11 @@
   },
   "retailers": {
     "1": { "slug": "gym-high", "adapter": "atomic-offer" },
-    "3": { "slug": "whey-okay", "adapter": "mixed-batch" },
+    "3": {
+      "slug": "whey-okay",
+      "adapter": "mixed-batch",
+      "seasonal_price_migration": "20261215021500_enable_whey_okay_seasonal_price_evidence"
+    },
     "4": { "slug": "discount-supplements", "adapter": "mixed-batch" },
     "5": { "slug": "dolphin-fitness", "adapter": "mixed-batch" },
     "7": { "slug": "simply-supplements", "adapter": "mixed-batch" },
