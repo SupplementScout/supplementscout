@@ -1,5 +1,72 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 Whey Okay seasonal registration release
+
+The overnight code delegation covered the exact reviewed release of
+[PR #698](https://github.com/SupplementScout/supplementscout/pull/698).
+HEAD `32608fe4f7559c8fd228582b1bb1cceb80e62773` was squash merged as
+`703b038970d90ae7f15c4450c42fe743f6c58768` with matching tree
+`d8ca143bb921045cccef529d7c40312e033403f4`. The parent was the verified
+Watchdog release. The 141 focused tests, Quick and Full (4,849 tests)
+passed. The isolated PostgreSQL forward and rollback suite preserved
+the prior producers and both Gladiator formulation holds. Project
+Guardian, both remote Baseline checks, PR Full, GitGuardian and Vercel
+Preview passed. The remote integration job was skipped as configured.
+[Main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49659857011),
+[Main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49659856995)
+and [Main Baseline](https://github.com/SupplementScout/supplementscout/actions/runs/49659856909)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/12DmDMpgbZGYR1qDvgmiFigemYka)
+is READY on both public aliases. The site, robots and sitemap returned
+HTTP 200.
+
+The protected production readback returned CURRENT at ledger 287, with
+the previous fingerprint and zero writes. It selected only
+`20261215021500_enable_whey_okay_seasonal_price_evidence.sql`, with zero
+control blockers. The producer remains disabled. Registration is a
+code release. The protected rehearsal and application retain their
+separate exact authority and must renew resource and conflict evidence.
+No production rehearsal or application took place.
+
+Production project `aftboxmrdgyhizicfsfu` and transition 287 to 288 are
+bound to forward SHA-256
+`110c5f6b7173ce0c8eed52eaebc081ae3534b8d9af541459a9dce8ea8ca490aa`,
+rollback SHA-256
+`f2dbfbfe6c868205999f0c5782a45bf306a19875bf5b9f233d2f5696ee397f8d`
+and applicator confirmation `b4955254460632b8`. The current ledger
+fingerprint is
+`708dfd6939dcdd4ad262c00cd979f32c122458500cf53657dc4455bda395f477`.
+The expected fingerprint is
+`4a8a82a49c8f9bb08240803a3bf1556d420abb9ea32fba6ca4e25c81afcf2076`.
+The exact read-only package digest is
+`17027ae36c79bef66399e22a7c74ae0f80af4bec082b2529bd3a219ec53ec6af`.
+The released protected preflight digest is
+`2ad72a8128ab80fd8a85d2d8b0148850b38fecd10bc30a4ea20f9d3b8fed5648`.
+The next migration action requires the exact protected rehearsal and
+application authority. Verify the resulting receipt and independently
+read back ledger 288 before the repository closeout. Keep the 6 Pack
+proposal outside the selected inventory during this sequence.
+
+The natural [shared run 49660171715](https://github.com/SupplementScout/supplementscout/actions/runs/49660171715)
+was created at 22:11 UTC on the released main. The overall workflow
+reported failure because 10 Reps returned HTTP 403 before any write.
+Fit House apply, independent postflight and zero-write idempotency all
+passed. Independent production readback matched 262 timestamps, 14
+first-attempt receipts and all 14 consumed approvals. The run recorded
+238 daily observations with zero price, stock, shipping, URL or mapping
+changes. The separate queue job refreshed 22 cards with zero catalogue
+writes, and independent readback confirmed a single publication seal.
+The completed control-only recovery remained closed.
+
+The 22:17 UTC commercial snapshot counted 2,930 fresh and 1,840 expired
+out of 4,770 (61.43%). Delivery and timestamps were verified throughout.
+Compared with 21:21 UTC, Fit House regained 153 public candidates and
+346 Jon's candidates crossed the 24-hour freshness limit with no newer
+verification. Fit House now has 153 fresh and 15 expired. Jon's now has
+zero fresh and 374 expired. The 21:21 UTC table below still supplies
+the other twelve retailer counts. Evidence SHA-256 is
+`30fed9a50dfb05b00a747a46ef341fb8cd8a83f859dd7762546ecf46419233d1`.
+No new PPLabs execution was present in this shared run.
+
 ## 15 December 2026 overnight production checkpoint
 
 The active Goal is autonomous commercial refresh for all 14 eligible
