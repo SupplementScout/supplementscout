@@ -1,6 +1,6 @@
 # Retailer Automation Consolidation Execution Plan
 
-## 15 December 2026 Whey Okay ordinary recovery readiness
+## 15 December 2026 verified Whey Okay ordinary recovery
 
 GitHub still shows the 14 December natural Whey Okay run as its latest
 scheduled execution. At 17:38 UTC the released planner captured a healthy
@@ -20,10 +20,26 @@ Readiness evidence SHA-256
 `2ccd9f2a1ba818d0e34076282b58048252944db787b308dbf8dcf85bf58c2e5d`
 binds main `1c2f90c97d4c3c8ed8d27bf618662e1c67813e27` and manifest
 `0b98d44e0c1811ed753202366f49b769f057cf31dd772e95fcf8695a41f293ea`.
-One ordinary `workflow_dispatch` apply is pending separate owner approval
-and a fresh exact main, scheduler and conflict check. Its own fresh
-preflight remains authoritative for execution. Natural schedule
-verification remains separate.
+The owner approved one ordinary `workflow_dispatch` apply. The exact
+main, current production controls and workflow inventory were confirmed
+again before [run 49605988650](https://github.com/SupplementScout/supplementscout/actions/runs/49605988650).
+Its fresh preflight, apply, postflight, idempotency and publication passed
+on attempt 1. Independent production readback matched 575 timestamp-only
+confirmations and a completed parent with 12 applied children, 12
+consumed approvals and 12 successful first-attempt receipts. The 14 held
+rows remained outside execution. The publisher refreshed 14 Review Queue
+cards with 29 control writes and zero catalogue writes.
+[Refresh evidence](https://github.com/SupplementScout/supplementscout/actions/runs/49605988650/artifacts/16912730588).
+[Queue evidence](https://github.com/SupplementScout/supplementscout/actions/runs/49605988650/artifacts/16912840657).
+Closeout SHA-256
+`c4d597e56e4dc242e1ee42c32a8a5b222a5126146b0b7c3154191ae139428320`.
+
+At 17:48 UTC Whey Okay had 475 fresh and 183 expired commercial candidates.
+The expired group consists of 170 offers outside the approved manifest
+and 13 public candidates held by the current safeguards. Six Pack
+remained at 268 fresh and 123 expired. Platform freshness was 3,322 of
+4,770 candidates across the 14 in-scope integrations. Verify Whey Okay's
+next natural run separately from this completed manual recovery.
 
 ## 15 December 2026 Six Pack review evidence and scheduled queue verification
 
@@ -2004,10 +2020,10 @@ the other profiles need source and history qualification before their existing
 executors can use seasonal proof. Eligible ordinary discounts already within
 the common rule continue to use that rule.
 
-| Integration | Ordinary automatic price path | Seasonal discount and regular-price return | Stock and source priority | Latest scheduled retailer run (UTC) | Fresh / expired (15 December, 17:30 UTC) |
+| Integration | Ordinary automatic price path | Seasonal discount and regular-price return | Stock and source priority | Latest scheduled retailer run (UTC) | Fresh / expired (15 December, 17:48 UTC) |
 | --- | --- | --- | --- | --- | --- |
 | GYM HIGH | Atomic path released. Latest natural refresh had no price change. | Atomic seasonal evidence path released. A qualifying natural case is due. | Existing stock limits remain. Verify exact native source changes and postflight. | 12-14 20:44, PASS, [run 49388319367](https://github.com/SupplementScout/supplementscout/actions/runs/49388319367) | 46 / 1 |
-| Whey Okay | Mixed path released. Natural run 49348198488 verified the #655 sealed-plan postflight fix and idempotency. | #685 released the EKM witness path behind the unregistered SQL gate. The live feed edition had no quoted sale and the producer stays disabled. | The last confirmations crossed the 24-hour boundary. Verify the next natural run on #685 and an eligible stock change. | 12-14 17:28, PASS, [run 49348198488](https://github.com/SupplementScout/supplementscout/actions/runs/49348198488) | 0 / 658 |
+| Whey Okay | Mixed path released. The current read-only preflight and one-time [manual apply](https://github.com/SupplementScout/supplementscout/actions/runs/49605988650) verified 575 freshness-only confirmations, independent postflight, idempotency and Review Queue publication. | #685 released the EKM witness path behind the unregistered SQL gate. The producer stays disabled. | The manual recovery kept 14 offers held and 281 legacy bindings out of scope. Verify the next natural run on #685 and a qualifying stock change. | 12-14 17:28, PASS, [run 49348198488](https://github.com/SupplementScout/supplementscout/actions/runs/49348198488) | 475 / 183 |
 | Discount Supplements | Shared mixed path released. 91 confirmations passed with independent postflight and zero-write idempotency. | 105 exact approved rows meet structural recording rules. Native verification met HTTP 429. Twenty-seven quoted reversals need verified regular-price evidence beyond the ordinary limit. | Retained 15 new OOS rows and 3 identity conflicts in review. Three families met the concentration guard. Review Queue publication passed. | 12-15 02:48, PASS_WITH_REVIEW, [run 49449888670](https://github.com/SupplementScout/supplementscout/actions/runs/49449888670) | 81 / 53 |
 | Dolphin Fitness | Shared mixed path released for its approved scope. Natural timestamp-only apply, postflight and idempotency passed. | Qualify durable regular-price anchors and native quote evidence within that scope. | The one approved offer confirmed in stock. Two legacy offers remain outside the writer scope. | 12-14 23:01, PASS, [run 49414912146](https://github.com/SupplementScout/supplementscout/actions/runs/49414912146) | 1 / 2 |
 | Simply Supplements | Shared mixed path released. | Zero of 120 offers meet canonical size and pack requirements for the dormant observation producer. Native quotes and approved packaging still need qualification. | One natural restock, independent postflight, zero-write idempotency and publication verified under existing limits. | 12-14 22:18, PASS, [run 49407149359](https://github.com/SupplementScout/supplementscout/actions/runs/49407149359) | 105 / 3 |
