@@ -51,6 +51,7 @@ const VALIDATOR_ROLE = "retailer_catalogue_production_validator";
 const WORKFLOW_RUNS_PER_PAGE = 25;
 const MAX_WORKFLOW_RUN_PAGES = 4;
 const EXPECTED_RETAILER_COUNT = 14;
+const COMMERCIAL_FRESHNESS_COUNT_FIELDS = ["candidate", "delivery_unknown", "fresh", "expiring", "expired", "unverified"];
 const DEFAULT_ARTIFACT_PREFIXES = new Map(require("../config/automation-reliability-watchdog.json").retailers.map(profile => [String(profile.id), profile.artifact_name_prefix]));
 
 function activeRetailerProfiles(config) {
@@ -726,7 +727,7 @@ function summarizeWatchdogResult(retailers, options = {}) {
 
 function commercialFreshnessResult(evaluation, settings, now = new Date(), baseline = {}) {
   const database = evaluation.database;
-  const fields = ["candidate", "delivery_unknown", "fresh", "expiring", "expired", "unverified"];
+  const fields = COMMERCIAL_FRESHNESS_COUNT_FIELDS;
   const counts = Object.fromEntries(fields.map(key => [key, Number(database?.[`commercial_${key}_count`])]));
   const unavailable = database?.commercial_unavailable_offer_ids;
   const olderIds = uniqueNumericStrings(database?.older_offer_ids);
@@ -776,6 +777,29 @@ function commercialFreshnessResult(evaluation, settings, now = new Date(), basel
     unmonitored_unavailable_count: unmonitored,
     last_confirmed_execution_at: confirmedExecution,
     hours_since_confirmed_execution: hoursSince(confirmedExecution, now),
+  };
+}
+
+function scheduledCommercialFreshness(profiles, retailers) {
+  const evaluations = new Map(retailers.map(row => [row.retailer_id, row.commercial_freshness]));
+  const scheduledIds = profiles.filter(profile => profile.workflow).map(profile => String(profile.id));
+  const unscheduledIds = profiles.filter(profile => !profile.workflow).map(profile => String(profile.id));
+  const readings = scheduledIds.map(id => evaluations.get(id));
+  const missingIds = scheduledIds.filter(id => !evaluations.get(id)?.counts);
+  const observedTimes = new Set(readings.filter(reading => reading?.counts).map(reading => new Date(reading.observed_at).getTime()));
+  const [observedAt] = observedTimes;
+  const complete = missingIds.length === 0 && observedTimes.size === 1 && Number.isFinite(observedAt);
+  const counts = complete ? Object.fromEntries(COMMERCIAL_FRESHNESS_COUNT_FIELDS.map(field => [
+    field, readings.reduce((sum, reading) => sum + reading.counts[field], 0),
+  ])) : null;
+  return {
+    status: complete ? "COMPLETE" : "INCOMPLETE",
+    retailer_ids: scheduledIds,
+    unscheduled_retailer_ids: unscheduledIds,
+    missing_evidence_retailer_ids: missingIds,
+    observed_at: complete ? new Date(observedAt).toISOString() : null,
+    counts,
+    fresh_ratio: counts?.candidate ? counts.fresh / counts.candidate : null,
   };
 }
 
@@ -1373,7 +1397,8 @@ async function run(options, dependencies = {}) {
   const historyFreshnessCutoff = new Date(
     now.getTime() - config.maximum_success_age_hours * 60 * 60 * 1000,
   ).toISOString();
-  for (const profile of activeRetailerProfiles(config)) {
+  const profiles = activeRetailerProfiles(config);
+  for (const profile of profiles) {
     let stages = { capture: null, apply: null, db_postflight: null };
     let contract = null;
     let monitoringError = null;
@@ -1458,6 +1483,7 @@ async function run(options, dependencies = {}) {
     global_warnings: [...new Set([...platformWarnings, ...retailers.flatMap(row => [
       ...(row.commercial_freshness?.warnings || []), ...(row.schedule_liveness?.warning_code ? [row.schedule_liveness.warning_code] : []),
     ])])],
+    scheduled_commercial_freshness: scheduledCommercialFreshness(profiles, retailers),
     platform_checks: platformChecks,
     retailers,
     database_writes: databaseWrites,
@@ -1489,6 +1515,7 @@ if (require.main === module) {
 
 module.exports = {
   commercialFreshnessResult,
+  scheduledCommercialFreshness,
   retailerScheduleLiveness,
   applyOperationalSignals,
   activeRetailerProfiles,
