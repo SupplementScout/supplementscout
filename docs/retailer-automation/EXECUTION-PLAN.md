@@ -1,5 +1,39 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 scheduled commercial freshness checkpoint
+
+The production verifier reports ledger 287 and zero pending migrations
+at main `45c97eb147f352d7077aca89277a8fcc4fc1247e`. At 18:52 UTC,
+the existing public-offer query counted 3,169 fresh and 1,601 expired
+among 4,770 commercial candidates across the 14 scheduled profiles.
+All had known delivery and a verified timestamp. Fit House's 153
+previously fresh candidates passed the 24-hour limit by this read.
+Ten Reps accounted for 865 expired candidates and is waiting for the
+permanent feed.
+
+The Watchdog observation now includes an aggregate for profiles with
+an active workflow configured. Historical unscheduled profiles keep
+their detailed records. Pending, expired and unknown commercial
+evidence remains visible for all scheduled profiles. An incomplete or
+mixed-time snapshot withholds aggregate counts and the fresh ratio.
+The ratio measures public commercial candidates, including outstanding
+exceptions. Exact eligibility and the 14-day observation entry still
+require their independent evidence. No scheduling or execution
+authority changes in this update.
+
+Gladiator staging had all 46 bindings and no active parent or approval
+at 18:49 UTC. The native Shopify endpoint returned HTTP 429 with
+Retry-After 60. Another attempt after that interval received 429 again.
+A fresh successful capture is required before seeking authority for the
+12-offer staging trial.
+
+Three bounded eBay Browse searches matched two exact approved variant IDs
+and additional approved listing parents. None returned a usable native
+promotion for the matched candidates. Discovery evidence SHA-256
+`cb50865bada5863bf9dc30e88b2944ebbb6bb9404cf5f1c1a08ac2538c9cf581`.
+Keep the seasonal producer inactive pending an exact verified quote and
+durable regular-price evidence.
+
 ## 15 December 2026 Gladiator seasonal production closeout
 
 The owner approved [PR #695](https://github.com/SupplementScout/supplementscout/pull/695)

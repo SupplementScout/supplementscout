@@ -180,6 +180,7 @@ const {
 } = require(path.join(process.cwd(), "app", "admin", "lib", "catalogHealth.ts"));
 const {
   commercialFreshnessResult,
+  scheduledCommercialFreshness,
   retailerScheduleLiveness,
   applyOperationalSignals,
   databaseEvidence: watchdogDatabaseEvidence,
@@ -362,6 +363,40 @@ test("legacy and published review cohorts stay visibly unavailable without conce
   assert.equal(commercialFreshnessResult(commercialEvaluation(held), held.config.commercial_freshness, held.now).result, "FAIL");
 });
 
+test("scheduled commercial freshness keeps stale and unknown offers in the scheduled denominator", () => {
+  const config = loadWatchdogConfig(undefined, { PPLABS_REFRESH_ENABLED: "true" });
+  const profiles = activeRetailerProfiles(config);
+  const time = new Date("2026-12-15T18:52:10.305Z");
+  const totals = { candidate: 5, fresh: 2, expiring: 1, expired: 1, unverified: 1, delivery_unknown: 1 };
+  const retailers = profiles.map(profile => ({
+    retailer_id: String(profile.id),
+    commercial_freshness: { observed_at: new Date(time), counts: { ...totals } },
+  }));
+  const reading = scheduledCommercialFreshness(profiles, retailers);
+  assert.equal(reading.status, "COMPLETE");
+  assert.equal(reading.observed_at, time.toISOString());
+  assert.equal(reading.retailer_ids.length, 14);
+  assert.ok(reading.retailer_ids.includes("17"));
+  assert.ok(reading.retailer_ids.includes("14"));
+  assert.deepEqual(reading.unscheduled_retailer_ids, ["13"]);
+  assert.deepEqual(reading.counts, {
+    candidate: 70, fresh: 28, expiring: 14, expired: 14, unverified: 14, delivery_unknown: 14,
+  });
+  assert.equal(reading.fresh_ratio, 0.4);
+
+  const missing = scheduledCommercialFreshness(profiles, retailers.filter(row => row.retailer_id !== "17"));
+  assert.equal(missing.status, "INCOMPLETE");
+  assert.deepEqual(missing.missing_evidence_retailer_ids, ["17"]);
+  assert.equal(missing.counts, null);
+  assert.equal(missing.fresh_ratio, null);
+
+  retailers.find(row => row.retailer_id === "17").commercial_freshness.observed_at = new Date(time.getTime() + 1);
+  const mixed = scheduledCommercialFreshness(profiles, retailers);
+  assert.equal(mixed.status, "INCOMPLETE");
+  assert.equal(mixed.observed_at, null);
+  assert.equal(mixed.counts, null);
+});
+
 test("retailer liveness reports observed creation gaps and never assigns an intended cron occurrence", async t => {
   for (const [hours, expected] of [[1, "HEALTHY"], [24, "HEALTHY"], [24.01, "DELAYED"], [33, "DELAYED"], [33.01, "BROKEN"]]) await t.test(`${hours} hours`, () => {
     const f = commercialWatchdogFixture(hours), e = commercialEvaluation(f);
@@ -491,7 +526,7 @@ test("watchdog summary retains existing status consumers and exposes three indep
   assert.deepEqual(workflow.permissions, { actions: "read", contents: "read" });
   assert.equal(workflow.jobs.watchdog.environment, "production-readonly");
   const summary = workflow.jobs.watchdog.steps.find(s => s.name === "Publish watchdog summary").run;
-  for (const field of ["monitor_status", "commercial_freshness", "schedule_liveness", "legacy_integrity_result"]) assert.ok(summary.includes(field));
+  for (const field of ["monitor_status", "commercial_freshness", "scheduled_commercial_freshness", "schedule_liveness", "legacy_integrity_result"]) assert.ok(summary.includes(field));
   assert.deepEqual([watchdogExitCode("SUCCESS"), watchdogExitCode("WAITING_FOR_DECISION"), watchdogExitCode("FAILED_SYSTEM")], [0, 0, 1]);
 });
 
@@ -2222,6 +2257,8 @@ test("inactive retailer registration makes no workflow/artifact request and rema
   assert.equal(report.registered_retailer_count, 1);
   assert.deepEqual(report.inactive_retailer_ids, ["16"]);
   assert.deepEqual(report.retailers, []);
+  assert.deepEqual(report.scheduled_commercial_freshness.retailer_ids, []);
+  assert.equal(report.scheduled_commercial_freshness.status, "INCOMPLETE");
   assert.equal(report.database_writes, 0);
 });
 
