@@ -1,5 +1,30 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 Whey Okay ordinary recovery readiness
+
+GitHub still shows the 14 December natural Whey Okay run as its latest
+scheduled execution. At 17:38 UTC the released planner captured a healthy
+EKM feed with 526 products and 1,712 rows. The protected PostgreSQL
+validator passed all 12 batches for the production manifest of 589 offers.
+Exactly 575 qualified for timestamp confirmations. Ten missing variants
+and four aggregate stock cases stayed held. The validation ran in
+read-only transactions and saved zero database writes.
+
+The independent public commercial read counted 475 expired candidates
+in the qualified set, 13 in the held set and 170 outside the approved
+manifest. All 658 were expired. The paired capacity sample passed at
+1.88 IOPS with zero queued device operations. The shared production
+workflow inventory was clear at the readiness check.
+
+Readiness evidence SHA-256
+`2ccd9f2a1ba818d0e34076282b58048252944db787b308dbf8dcf85bf58c2e5d`
+binds main `1c2f90c97d4c3c8ed8d27bf618662e1c67813e27` and manifest
+`0b98d44e0c1811ed753202366f49b769f057cf31dd772e95fcf8695a41f293ea`.
+One ordinary `workflow_dispatch` apply is pending separate owner approval
+and a fresh exact main, scheduler and conflict check. Its own fresh
+preflight remains authoritative for execution. Natural schedule
+verification remains separate.
+
 ## 15 December 2026 Six Pack review evidence and scheduled queue verification
 
 The retained [Six Pack publication](https://github.com/SupplementScout/supplementscout/actions/runs/49590594270/artifacts/16906403361)
