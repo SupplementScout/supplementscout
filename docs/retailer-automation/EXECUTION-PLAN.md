@@ -82,6 +82,30 @@ has exact HEAD `931edd256fafcd8c65a86093db4a7ff41d08d40a`.
 Project Guardian, GitGuardian and Vercel Preview passed. Keep that HEAD
 fixed pending the separate release decision.
 
+The local follow-on extends the existing exact confirmation scope to accept
+an explicitly bound staging sample. It accounts for three disjoint groups
+within the full approved manifest: selected timestamp confirmations,
+other unchanged confirmations left outside the sample, and rows held for
+review. The shared runner requires the exact staging selector before
+reading state for apply. It then checks current source and state, the
+approved row partition, commercial invariants and unexpired SQL validation
+before registration. The full staging manifest, native source reader, SQL
+guards and registrar remain the authorities. The existing stage approver
+and executor perform any separately authorised write. The follow-on has
+no active profile selection, SQL, migration or workflow change.
+
+Local qualification passed 120 focused tests, Quick with 1,679 passing
+tests, Full with 4,838 passing tests, and both isolated PostgreSQL tests.
+The three archive-dependent 10 Reps tests skipped by their existing
+conditions. Full included baseline validation and the production build.
+The original recovery evidence retained its SHA-256. Full log SHA-256
+`9b6509274a66317dd93247fb4ea0e626fb23f5b9bb4f919df986562ff9124762`.
+Isolated PostgreSQL log SHA-256
+`39c8bd3145f7994480d6b0c801a3260924d01ceeec29dbc06ede246df68f2ebd`.
+After the exact #692 release decision, prepare the fresh sealed sample
+through this shared scope. Record its proposed activation and separate
+exact operation approval before any staging write.
+
 At the 12:55 UTC production readback for 6 Pack, 504 offers had approved
 active identities, 386 were in stock and zero were fresh. The 506 physical
 rows included the same two historical withdrawals. The approved identity

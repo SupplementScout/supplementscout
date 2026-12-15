@@ -33,24 +33,34 @@ function loadExactConfirmationScope(root, config) {
   const text = fs.readFileSync(path.join(root, policy.path), 'utf8').replace(/\r\n/g, '\n');
   requireScope(crypto.createHash('sha256').update(text).digest('hex') === policy.sha256, 'approval evidence SHA mismatch');
   const evidence = JSON.parse(text);
+  const environment = policy.target_environment ?? 'PRODUCTION';
   requireScope(evidence.schema_version === 1 && evidence.kind === 'owner-approved-exact-confirmation-subset'
     && evidence.authority === policy.authority && typeof policy.authority === 'string'
     && String(evidence.retailer_id) === String(config.retailer_id) && evidence.retailer_slug === config.retailer_slug
     && evidence.segment === policy.segment
     && evidence.approved_manifest_sha256 === config.manifest_sha256
     && evidence.active_count === config.approved_mapping_count, 'approval identity mismatch');
+  requireScope(['PRODUCTION', 'STAGING'].includes(environment)
+    && (evidence.target_environment ?? 'PRODUCTION') === environment, 'approval environment mismatch');
   const ids = sortedIds(evidence.execution_offer_ids), reviews = sortedIds(evidence.review_offer_ids);
+  const deferred = environment === 'STAGING' ? sortedIds(evidence.deferred_confirmation_offer_ids) : [];
   requireScope(ids.length === evidence.execution_count && reviews.length === evidence.review_count
-    && ids.length + reviews.length === evidence.active_count && !ids.some(id => reviews.includes(id))
+    && sortedIds([...ids, ...reviews, ...deferred]).length === evidence.active_count
     && idsHash(ids) === evidence.execution_ids_sha256, 'approval partition/hash mismatch');
-  requireScope(evidence.source_evidence.run_id && evidence.source_evidence.artifact_id
-    && /^[a-f0-9]{64}$/.test(evidence.source_evidence.zip_sha256), 'missing artifact provenance');
+  const source = evidence.source_evidence;
+  requireScope(environment === 'STAGING'
+    ? HEX64.test(source?.staging_dry_run_sha256)
+    : source?.run_id && source.artifact_id && HEX64.test(source.zip_sha256), 'missing artifact provenance');
   return evidence;
 }
 
 // Checks the freshly built native plan; it neither selects rows nor grants an approval.
 function enforceExactConfirmationScope(run, evidence, validations, config, now = Date.now()) {
-  requireScope(evidence && run.target === 'production' && !run.reviewed && run.isolateUnsafe === true, 'unsupported execution context');
+  const environment = config.exact_confirmation_scope?.target_environment ?? 'PRODUCTION';
+  const staging = environment === 'STAGING';
+  requireScope(evidence && ['PRODUCTION', 'STAGING'].includes(environment)
+    && (evidence.target_environment ?? 'PRODUCTION') === environment
+    && run.target === environment.toLowerCase() && !run.reviewed && run.isolateUnsafe === true, 'unsupported execution context');
   requireScope(run.spec.ref === evidence.target_project_ref && run.spec.identity === evidence.target_database_identity
     && String(config.retailer_id) === String(evidence.retailer_id) && config.retailer_slug === evidence.retailer_slug
     && config.manifest_sha256 === evidence.approved_manifest_sha256, 'target/catalogue mismatch');
@@ -67,10 +77,13 @@ function enforceExactConfirmationScope(run, evidence, validations, config, now =
   const actual = sortedIds(rows.map(row => String(row.offer_id)));
   requireScope(idsHash(actual) === evidence.execution_ids_sha256
     && JSON.stringify(actual) === JSON.stringify(sortedIds(evidence.execution_offer_ids)), 'execution IDs drift');
-  requireScope(JSON.stringify(sortedIds(run.classification.rows.map(row => String(row.offer_id)))) === JSON.stringify(actual)
+  const deferred = staging ? sortedIds(evidence.deferred_confirmation_offer_ids) : [];
+  const expectedConfirmations = sortedIds([...actual, ...deferred]);
+  requireScope(JSON.stringify(sortedIds(run.classification.rows.map(row => String(row.offer_id)))) === JSON.stringify(expectedConfirmations)
     && run.classification.rows.every(row => row.action === 'VERIFY_NO_CHANGE'), 'additional/changed executable classifier rows');
   const reviews = sortedIds((run.classification.quarantined_rows || []).map(row => String(row.offer_id)));
   requireScope(JSON.stringify(reviews) === JSON.stringify(sortedIds(evidence.review_offer_ids)), 'excluded review IDs drift');
+  requireScope(sortedIds([...expectedConfirmations, ...reviews]).length === evidence.active_count, 'classified scope drift');
   const delta = { row_count_deltas: { products: 0, product_variants: 0, retailer_products: 0, offers: 0, price_history: 0 },
     logical_field_deltas: { offer_price_updates: 0, offer_shipping_updates: 0, offer_total_updates: 0, offer_stock_updates: 0,
       offer_url_updates: 0, mapping_url_updates: 0, mapping_updated_at_updates: 0, last_checked_at_updates: 1 } };
@@ -101,7 +114,8 @@ function enforceExactConfirmationScope(run, evidence, validations, config, now =
       && Number(validation.result.row_count) === artifact.rows.length, 'stale/mismatched SQL validation');
   }
   return { result: 'PASS', execution_count: actual.length, execution_ids_sha256: idsHash(actual), review_count: reviews.length,
-    source_run_id: evidence.source_evidence.run_id, source_artifact_id: evidence.source_evidence.artifact_id };
+    ...(staging ? { deferred_confirmation_count: deferred.length, staging_dry_run_sha256: evidence.source_evidence.staging_dry_run_sha256 }
+      : { source_run_id: evidence.source_evidence.run_id, source_artifact_id: evidence.source_evidence.artifact_id }) };
 }
 function readSealedJson(file, sha256) {
   const bytes = fs.readFileSync(file);

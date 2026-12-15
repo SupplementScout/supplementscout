@@ -520,7 +520,28 @@ function reviewReportRow(row,{confirmedPricePolicy=null}={}){
   };
 }
 function scopeSegmentSummary(manifest,classification,artifacts,executed=false){if(!manifest.scope_segments)return undefined;const executableIds=new Set(artifacts.flatMap(artifact=>artifact.rows.map(row=>String(row.offer_id)))),reviewIds=new Set((classification.quarantined_rows||[]).map(row=>String(row.offer_id))),actionByOffer=new Map((classification.rows||[]).map(row=>[String(row.offer_id),row.action]));return Object.fromEntries(Object.entries(manifest.scope_segments).map(([name,values])=>{const ids=values.map(String),actions={};for(const id of ids){const action=actionByOffer.get(id);if(action)actions[action]=(actions[action]||0)+1}return[name,{approved_mapping_count:ids.length,executable_plan_count:ids.filter(id=>executableIds.has(id)).length,executed_plan_count:executed?ids.filter(id=>executableIds.has(id)).length:0,review_row_count:ids.filter(id=>reviewIds.has(id)).length,blocked_row_count:0,classification:actions}]}))}
-function selectApprovedScopeSegment(rows,classification,manifest,scopeSegment,reviewed=false){if(!scopeSegment)return rows;invariant(!reviewed,"reviewed execution cannot select an approved scope segment");const exact=config.exact_confirmation_scope?.segment===scopeSegment?loadExactConfirmationScope(ROOT,config):null;const approved=exact?exact.execution_offer_ids:manifest.scope_segments?.[scopeSegment];invariant(Array.isArray(approved)&&approved.length>0,`unknown approved scope segment ${scopeSegment}`);const approvedIds=new Set(approved.map(String)),selected=rows.filter(row=>approvedIds.has(String(row.offer_id))),reviewIds=new Set((classification.quarantined_rows||[]).map(row=>String(row.offer_id)));invariant(selected.length+approved.filter(id=>reviewIds.has(String(id))).length===approved.length,"approved scope segment execution coverage drift");if(exact)invariant(selected.length===rows.length,"exact confirmation scope cannot discard extra executable rows");return selected}
+function selectApprovedScopeSegment(rows, classification, manifest, scopeSegment, reviewed = false) {
+  if (!scopeSegment) return rows;
+  invariant(!reviewed, "reviewed execution cannot select an approved scope segment");
+  const exact = config.exact_confirmation_scope?.segment === scopeSegment ? loadExactConfirmationScope(ROOT, config) : null;
+  const approved = exact ? exact.execution_offer_ids : manifest.scope_segments?.[scopeSegment];
+  invariant(Array.isArray(approved) && approved.length > 0, `unknown approved scope segment ${scopeSegment}`);
+  const approvedIds = new Set(approved.map(String));
+  const selected = rows.filter(row => approvedIds.has(String(row.offer_id)));
+  const reviewIds = new Set((classification.quarantined_rows || []).map(row => String(row.offer_id)));
+  invariant(selected.length + approved.filter(id => reviewIds.has(String(id))).length === approved.length,
+    "approved scope segment execution coverage drift");
+  if (exact?.target_environment === "STAGING") {
+    const deferredIds = new Set(exact.deferred_confirmation_offer_ids);
+    invariant(selected.length === approved.length && rows.length === selected.length + deferredIds.size
+      && rows.every(row => row.action === "VERIFY_NO_CHANGE"
+        && (approvedIds.has(String(row.offer_id)) || deferredIds.has(String(row.offer_id)))),
+    "staging exact confirmation scope drift");
+  } else if (exact) {
+    invariant(selected.length === rows.length, "exact confirmation scope cannot discard extra executable rows");
+  }
+  return selected;
+}
 function sumDeltas(rows){const out={row_count_deltas:{...ZERO_ROWS},logical_field_deltas:{...ZERO_LOGICAL}};for(const row of rows){for(const key of Object.keys(out.row_count_deltas))out.row_count_deltas[key]+=Number(row.expected_deltas.row_count_deltas[key]);for(const key of Object.keys(out.logical_field_deltas))out.logical_field_deltas[key]+=Number(row.expected_deltas.logical_field_deltas[key])}return out}
 function balancedExecutionBatches(rows,maximumBatchSize=MAXIMUM_SEQUENTIAL_ROWS_PER_CHILD,maximumNewOosPerBatch=3,confirmedPriceOfferIds=[]){invariant(Number.isInteger(maximumBatchSize)&&maximumBatchSize>0,"invalid maximum batch size");invariant(Number.isInteger(maximumNewOosPerBatch)&&maximumNewOosPerBatch>0,"invalid new OOS batch limit");invariant(Array.isArray(confirmedPriceOfferIds),"invalid confirmed price offer ids");if(rows.length===0)return[];const confirmedPriceIds=new Set(confirmedPriceOfferIds.map(String));for(const offerId of confirmedPriceIds)invariant(rows.some(row=>String(row.offer_id)===offerId&&Boolean(row.changed_fields?.price)),"confirmed price scope drift");const newOos=rows.filter(row=>Boolean(row.atomic_plan.expected_state.offer.in_stock)&&!Boolean(row.atomic_plan.offer.values.in_stock)),count=Math.max(Math.ceil(rows.length/maximumBatchSize),Math.ceil(newOos.length/maximumNewOosPerBatch)),batches=Array.from({length:count},()=>[]),priceChanged=[],otherChanged=[],existingOos=[],unchanged=[];for(const row of rows){const before=Boolean(row.atomic_plan.expected_state.offer.in_stock),after=Boolean(row.atomic_plan.offer.values.in_stock);if(!after&&before)continue;if(Boolean(row.changed_fields?.price))priceChanged.push(row);else if(row.action!=="VERIFY_NO_CHANGE")otherChanged.push(row);else if(!after)existingOos.push(row);else unchanged.push(row)}let cursor=0;for(const group of[newOos,priceChanged,otherChanged,existingOos,unchanged])for(const row of group){while(batches[cursor%count].length>=maximumBatchSize)cursor+=1;batches[cursor%count].push(row);cursor+=1}for(const batch of batches){batch.sort((a,b)=>Number(a.offer_id)-Number(b.offer_id));const unconfirmedPriceCount=batch.filter(row=>Boolean(row.changed_fields?.price)&&!confirmedPriceIds.has(String(row.offer_id))).length;invariant(batch.length>0&&batch.length<=maximumBatchSize,"balanced batch size drift");invariant(batch.filter(row=>Boolean(row.atomic_plan.expected_state.offer.in_stock)&&!Boolean(row.atomic_plan.offer.values.in_stock)).length<=maximumNewOosPerBatch,"new OOS batch limit exceeded");invariant(unconfirmedPriceCount/batch.length<Number(config.guardrails.mass_price_change_block_ratio),"balanced batch price-change ratio drift")}invariant(batches.reduce((sum,batch)=>sum+batch.length,0)===rows.length,"balanced batch coverage drift");return batches}
 
@@ -1515,6 +1536,11 @@ async function executeRefresh(args,diagnostic,reviewed=null){
   if(scheduled)invariant(git("rev-parse","HEAD")===process.env.GITHUB_SHA,"SCHEDULED_REFRESH_RELEASE_COMMIT_MISMATCH");
   if(args.mode==="apply"&&config.preparation_only===true)invariant(manual||scheduled,"REFRESH_PROFILE_NOT_ACTIVATED");
   const retained=manual?bindManualSource(manual,args.sourceCapture):null;
+  const stagedConfirmation = config.exact_confirmation_scope?.target_environment === "STAGING";
+  if (stagedConfirmation && (args.mode === "apply" || args.scopeSegment === config.exact_confirmation_scope.segment)) {
+    invariant(args.target === "staging" && args.scopeSegment === config.exact_confirmation_scope.segment
+      && args.isolateUnsafe && !scheduled && !reviewed && !manual, "staging exact confirmation requires its approved segment");
+  }
   // The configured ordinary apply cannot bypass owner scope by omitting a YAML operation/selector.
   const exactScope=!reviewed&&((args.mode==="apply"&&(config.require_exact_confirmation_scope===true||config.exact_confirmation_scope))
     ||(args.scopeSegment&&args.scopeSegment===config.exact_confirmation_scope?.segment))
