@@ -13,6 +13,7 @@ const SOURCE_REVIEW_POLICIES = Object.freeze({
   SOURCE_RECORD_INVALID: Object.freeze({ reasonCode: "SOURCE_FAILURE", reviewKind: "SOURCE_FAILURE", operation: "MANUAL_REVIEW" }),
   SOURCE_IDENTITY_DRIFT: Object.freeze({ reasonCode: "IDENTITY_CONFLICT", reviewKind: "IDENTITY_CONFLICT", operation: "MANUAL_REVIEW_IDENTITY" }),
   SHIPPING_POLICY_DRIFT: Object.freeze({ reasonCode: "POLICY_REVIEW", reviewKind: "POLICY_REVIEW", operation: "MANUAL_REVIEW" }),
+  LISTING_OUT_OF_STOCK: Object.freeze({ reasonCode: "POLICY_REVIEW", reviewKind: "POLICY_REVIEW", operation: "MANUAL_REVIEW" }),
   HARD_PRICE_ANOMALY: Object.freeze({ reasonCode: "HARD_PRICE_ANOMALY", reviewKind: "POLICY_REVIEW", operation: "MANUAL_REVIEW" }),
   MASS_PRICE: Object.freeze({ reasonCode: "POLICY_REVIEW", reviewKind: "POLICY_REVIEW", operation: "MANUAL_REVIEW" }),
   MASS_CHANGE: Object.freeze({ reasonCode: "POLICY_REVIEW", reviewKind: "POLICY_REVIEW", operation: "MANUAL_REVIEW" }),
