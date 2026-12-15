@@ -3,6 +3,9 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
+const { createClient } = require("@supabase/supabase-js");
+const { readPostgresPriceHistoryCount, readPostgrestPriceHistoryCount } =
+  require("./lib/retailer-offer-sync/price-history-count");
 
 const config = require("../config/retailers/fit-house-offer-sync.json");
 // Preserve the historical 286-row reviewed contracts in their original scope.
@@ -11,6 +14,46 @@ Object.assign(config, { manifest_path: "config/retailers/fit-house-approved-offe
   manifest_sha256: "a1e596f7707c851534e04e30d13f4289439449556787c572736e77b279c75292", approved_mapping_count: 286 });
 delete config.physical_mapping_count;
 config.guardrails.required_matched_offers = 286;
+
+test("refresh diagnostics read exact price history counts without transferring rows", async () => {
+  const initialCount = 77742;
+  const afterCount = 77846;
+  const readPostgrest = async (contentRange) => {
+    const requests = [];
+    const client = createClient("https://refresh-count.example", "local-test-key", {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: async (url, options) => {
+        requests.push({ url: new URL(url), ...options });
+        const headers = contentRange ? { "content-range": contentRange } : {};
+        return new Response(null, { status: 200, headers });
+      } },
+    });
+    try {
+      return await readPostgrestPriceHistoryCount(client);
+    } finally {
+      assert.equal(requests.length, 1);
+      const [request] = requests;
+      assert.equal(request.method, "HEAD");
+      assert.equal(request.url.pathname, "/rest/v1/price_history");
+      assert.equal(new Headers(request.headers).get("prefer"), "count=exact");
+      assert.equal(request.url.searchParams.has("offset"), false);
+      assert.equal(request.url.searchParams.has("limit"), false);
+    }
+  };
+  assert.equal(await readPostgrest(`*/${initialCount}`), initialCount);
+  assert.equal(await readPostgrest("*/0"), 0);
+  await assert.rejects(readPostgrest(null), /Exact price history count unavailable/);
+
+  const readPostgres = count => readPostgresPriceHistoryCount({
+    async query(sql) {
+      assert.match(sql, /^select count\(\*\)::text as count from public\.price_history$/);
+      return { rows: [{ count }] };
+    },
+  });
+  assert.equal(await readPostgres(String(afterCount)) - initialCount, 104);
+  await assert.rejects(readPostgres(null), /Exact price history count unavailable/);
+  await assert.rejects(readPostgres("9007199254740992"), /Exact price history count unavailable/);
+});
 
 test("shared refresh blocks owner-excluded existing catalogue scope before source fetch", async () => {
   const { buildRun } = require("./fit-house-offer-refresh");
@@ -1352,6 +1395,6 @@ test("bounded state rejects wrong environment and retailer while production dire
   await assert.rejects(readRowManifestState(wrongEnvironment, options), /environment mismatch/);
   const wrongRetailer = { query: async (_sql, values) => ({ rows: [{ state: boundedState(values[0], rows, { retailer: { id: 78, slug: "other" } }) }] }) };
   await assert.rejects(readRowManifestState(wrongRetailer, options), /retailer mismatch/);
-  assert.match(automation, /if\(exactRows&&\(target==="staging"\|\|config\.scheduled_execution\)\).*?else \[retailers,products,variants,mappings,offers,history\]=await Promise\.all/s);
+  assert.match(automation, /if\(exactRows&&\(target==="staging"\|\|config\.scheduled_execution\)\).*?else \[retailers,products,variants,mappings,offers,historyCount\]=await Promise\.all.*?readPostgresPriceHistoryCount\(client\)/s);
   assert.match(automation, /select id,name,slug,website from public\.retailers where id=\$1/);
 });

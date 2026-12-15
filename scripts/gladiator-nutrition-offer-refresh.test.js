@@ -522,7 +522,7 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Keep confirmed price child approvals within the original capture window.
   // Bind exact seasonal history to the capture-bound approval window.
   // Mapped source comparison preserves unknown stock across both captures.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "691a2548f17be657483c08906ee30ec94eef93205e39e84d351c2750174e23ac");
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "88d712be313791b35f7b9f1b27e5d2f74e962f80a7fc58d54a344fedc0663e63");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
