@@ -94,6 +94,7 @@ const {
   migrationBinding,
   normalizeVerifiedAutomationReviewStockTransitionRows,
   parseArgs,
+  prepareSequentialParentApproval,
   readVerifiedAutomationReviewStockTransitionEvidence,
   reconcileAuditedMissingVariants,
   reconcileMissingMappedVariants,
@@ -549,6 +550,37 @@ test("control registration evidence retains exact recovery identity without plan
     business_writes: 0,
   });
   assert.doesNotMatch(JSON.stringify(evidence), /offer_id|must-not-leak/);
+});
+
+test("only ordinary production runs call the separate sequential parent approver", async () => {
+  const registration = {
+    parent_plan_id: "11111111-1111-4111-8111-111111111111",
+    parent_plan_fingerprint: "a".repeat(64),
+    expires_at: "2026-12-15T15:45:00.000Z",
+    workflow: { repository: "SupplementScout/supplementscout", run_id: "123", run_attempt: "1", actor: "fixture" },
+  };
+  const approved = { status: "APPROVED", business_writes: 0, retailer_id: "9" };
+  const calls = [];
+  const callRole = async (target, kind, readOnly, query) => ({
+    result: await query({ query(sql, parameters) {
+      calls.push({ target, kind, readOnly, sql, parameters });
+      return { rows: [{ result: approved }] };
+    } }),
+  });
+  const stage = { target: "staging", spec: { ref: "staging-ref", identity: "staging-identity" } };
+  assert.equal(await prepareSequentialParentApproval(stage, registration, callRole), null);
+  const production = { target: "production", spec: { ref: "production-ref", identity: "production-identity" } };
+  assert.equal(await prepareSequentialParentApproval({ ...production, reviewed: true }, registration, callRole), null);
+  assert.equal(calls.length, 0);
+  assert.equal(await prepareSequentialParentApproval(production, registration, callRole), approved);
+  assert.deepEqual(calls, [{
+    target: "production", kind: "approver", readOnly: false,
+    sql: "select public.prepare_sequential_retailer_offer_sync_parent_approval($1::jsonb) result",
+    parameters: [{
+      schema_version: 1, ...registration, retailer_id: "9", approved_by: "github-fit-house-sync:123",
+      production_project_ref: production.spec.ref, production_database_identity: production.spec.identity,
+    }],
+  }]);
 });
 
 test("parent approval timeout preserves the registered plan as an unknown outcome", () => {
