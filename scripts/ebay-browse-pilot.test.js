@@ -1252,12 +1252,13 @@ test("eBay schedules exact restocks after independent native delivery observatio
   const evaluations = new Map(REFRESH_SCOPES.map(row => [row.offer_id, row === scope ? first : {
     continuity: { eligible: false, tier: "blocked" }, item_id: row.external_variant_id, blockers: ["GTIN_MISMATCH"], review_reasons: [],
   }]));
-  const prepare = async (testContext, second) => {
+  const prepare = async (testContext, second, { firstObservation = first, importPlan = plan } = {}) => {
     const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-confirmed-restock-"));
     testContext.after(() => fs.rmSync(outDir, { recursive: true, force: true }));
     let independentReads = 0;
-    const report = await runRefresh({ target: "production", mode: "prepare-apply" }, { outDir, env, config, token: "test-token", evaluations,
-      runImportRows: async () => ({ report: { approvedRows: [{ importPlan: plan }] } }),
+    const sourceEvaluations = new Map(evaluations).set(scope.offer_id, firstObservation);
+    const report = await runRefresh({ target: "production", mode: "prepare-apply" }, { outDir, env, config, token: "test-token", evaluations: sourceEvaluations,
+      runImportRows: async () => ({ report: { approvedRows: [{ importPlan }] } }),
       fetchImpl: async (url, options) => {
         assert.equal(decodeURIComponent(new URL(url).pathname.split("/").at(-1)), scope.external_variant_id);
         assert.equal(options.cache, "no-store");
@@ -1297,6 +1298,10 @@ test("eBay schedules exact restocks after independent native delivery observatio
     ["out of stock", response({ ...available, estimatedAvailabilities: [{ ...shipping, estimatedAvailabilityStatus: "OUT_OF_STOCK" }] })],
     ["ambiguous delivery stock", response({ ...available, estimatedAvailabilities: [shipping, { ...shipping, estimatedAvailabilityStatus: "OUT_OF_STOCK" }] })],
     ["delivery price drift", response({ ...available, shippingOptions: [{ shippingCost: { value: "5.00", currency: "GBP" } }] })],
+    ["native price treatment appears", response({ ...available, marketingPrice: {
+      originalPrice: { value: "35.00", currency: "GBP" }, priceTreatment: "LIST_PRICE",
+    } })],
+    ["coupon availability changes", response({ ...available, availableCoupons: true })],
     ["missing native listing", { status: 404, ok: false }],
   ]) {
     await t.test(name, async child => {
@@ -1306,6 +1311,32 @@ test("eBay schedules exact restocks after independent native delivery observatio
       assert.ok(rejected.review_rows.some(row => row.offer_id === scope.offer_id && row.action === "UPDATE_STOCK"));
     });
   }
+
+  await t.test("only stable promotion terms qualify an ordinary price change", async child => {
+    const regular = Number(scope.price) + 1;
+    const importPlan = structuredClone(plan);
+    importPlan.expected_state.offer = { ...before, price: regular.toFixed(2),
+      total_price: (regular + Number(scope.shipping_cost)).toFixed(2), in_stock: true };
+    importPlan.price_history = { action: "create" };
+    const promotion = { ...available, marketingPrice: {
+      originalPrice: { value: regular.toFixed(2), currency: "GBP" },
+      discountAmount: { value: "1.00", currency: "GBP" }, priceTreatment: "LIST_PRICE",
+    } };
+    const firstObservation = await buildRefreshSource(scope, config, async () => response(promotion), "test-token");
+    const options = { firstObservation, importPlan };
+    const { report: confirmed } = await prepare(child, response(promotion), options);
+    assert.equal(confirmed.price_confirmations.length, 1);
+    assert.deepEqual(confirmed.execution_offer_ids, [scope.offer_id]);
+
+    const drift = { ...promotion, marketingPrice: { ...promotion.marketingPrice,
+      originalPrice: { value: (regular + 1).toFixed(2), currency: "GBP" },
+      discountAmount: { value: "2.00", currency: "GBP" },
+    } };
+    const { report: unconfirmed } = await prepare(child, response(drift), options);
+    assert.equal(unconfirmed.executable_plan_count, 0);
+    assert.equal(unconfirmed.price_confirmations, undefined);
+    assert.ok(unconfirmed.review_rows.some(row => row.offer_id === scope.offer_id && row.action === "UPDATE_PRICE"));
+  });
 });
 
 test("approved eBay price binding canonicalizes decimal scale while rejecting real drift", () => {
@@ -1731,6 +1762,49 @@ test("eBay semantic fingerprints exclude freshness time, row/key order, affiliat
   assert.deepEqual(buildSemanticPlanRows([plan("2026-08-30T10:00:00.000Z")], [], []), buildSemanticPlanRows([plan("2026-08-30T11:00:00.000Z")], [], []));
   const refreshSource = fs.readFileSync(path.join(process.cwd(), "scripts/ebay-offer-refresh.js"), "utf8");
   assert.match(refreshSource, /captured_at: now\.toISOString\(\).*source_retry: evaluation\.source_retry.*http_metadata: evaluation\.http_metadata/s);
+});
+
+test("eBay semantic evidence binds native promotion terms without storing their values", async () => {
+  const scope = REFRESH_SCOPE;
+  const config = { marketplace_id: "EBAY_GB", postcode: "SW1A 1AA" };
+  const base = item({
+    itemId: scope.external_variant_id, legacyItemId: scope.external_product_id,
+    price: { value: "20.00", currency: "GBP" },
+  });
+  const observe = async item => {
+    const evaluation = await buildRefreshSource(scope, config, async () => ({
+      status: 200, ok: true, json: async () => item,
+    }), "test-token");
+    return buildSemanticSourceRows([scope], [evaluation])[0];
+  };
+  const terms = {
+    originalPrice: { value: "40.00", currency: "GBP" }, discountAmount: { value: "20.00", currency: "GBP" },
+    discountPercentage: "50", priceTreatment: "LIST_PRICE",
+  };
+  const ordinary = await observe(base);
+  assert.deepEqual(await observe({ ...base, availableCoupons: false }), ordinary);
+  assert.equal(ordinary.native_price_terms_sha256, undefined);
+
+  const discounted = await observe({ ...base, marketingPrice: terms });
+  const equal = await observe({ ...base, marketingPrice: {
+    priceTreatment: "LIST_PRICE", discountPercentage: "50",
+    discountAmount: { currency: "GBP", value: "20.00" }, originalPrice: { currency: "GBP", value: "40.00" },
+  } });
+  assert.equal(discounted.price, ordinary.price);
+  assert.deepEqual(discounted, equal);
+  assert.match(discounted.native_price_terms_sha256, /^[0-9a-f]{64}$/);
+  assert.equal(discounted.marketingPrice, undefined);
+  assert.equal(discounted.originalPrice, undefined);
+  assert.equal(discounted.availableCoupons, undefined);
+  assert.notEqual(canonicalHash(discounted), canonicalHash(ordinary));
+  for (const changed of [
+    { marketingPrice: { ...terms, originalPrice: { value: "41.00", currency: "GBP" } } },
+    { marketingPrice: { ...terms, discountAmount: { value: "21.00", currency: "GBP" } } },
+    { marketingPrice: { ...terms, priceTreatment: "STP" } },
+    { marketingPrice: terms, availableCoupons: true },
+  ]) {
+    assert.notEqual(canonicalHash(discounted), canonicalHash(await observe({ ...base, ...changed })));
+  }
 });
 
 test("eBay semantic evidence binds the explicit home delivery availability", () => {
