@@ -881,13 +881,37 @@ test("production PPLabs observations match the applied 285 to 286 receipt", () =
   assert.doesNotMatch(preflight, /INTO v_selected_preflight_blockers|INSERT INTO public\.price_observation_producers/i);
   const rollback = path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`);
   assert.equal(sha256File(rollback), "af55c907b70506509bc78ba6a2c4c0b5d827b32454bf168364c6fb486afd9420");
-  const current = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(current, contract);
-  assert.equal(current.status, "ALREADY_CLOSED");
-  assert.equal(current.pending_count, 0);
-  assert.equal(current.pre_ledger_count, PPLABS_OBSERVATIONS_CLOSEOUT.post_state.ledger_count);
-  assert.equal(current.pre_ledger_fingerprint, PPLABS_OBSERVATIONS_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.equal(contract.ledgerCount, PPLABS_OBSERVATIONS_CLOSEOUT.post_state.ledger_count);
+  assert.equal(contract.ledgerFingerprint, PPLABS_OBSERVATIONS_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.ok(!contract.pending.some(entry => entry.filename === filename));
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
+});
+
+test("Gladiator seasonal migration is pending only in production and requires its sealed preflight", () => {
+  const contract = CONTRACTS.PRODUCTION;
+  const identifier = "20261215043000_enable_gladiator_seasonal_price_evidence";
+  const filename = `${identifier}.sql`;
+  const sha256 = "5ba3ec6fb9ab7c99e63fc48d214753fc90a4cd3c1949cb5472602d1f8fd1267a";
+  assert.deepEqual(contract.pending, [{ filename, sha256, preflight_required: true }]);
+  assert.equal(pendingConfirmation(contract), "f9fb437312d3d096");
+
+  const derivation = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(derivation, contract);
+  assert.equal(derivation.status, "CLOSEOUT_REQUIRED");
+  assert.equal(derivation.pre_ledger_count, 286);
+  assert.equal(derivation.post_ledger_count, 287);
+  assert.equal(derivation.post_ledger_fingerprint, "708dfd6939dcdd4ad262c00cd979f32c122458500cf53657dc4455bda395f477");
+  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+  assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
+  assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
+
+  const preflight = selectedMigrationPreflightSql(contract.pending[0], SOURCE);
+  assert.match(preflight, /retailer_catalogue_parent_plans WHERE retailer_id=15/);
+  assert.match(preflight, /automation_review_execution_requests WHERE retailer_id=15/);
+  assert.match(preflight, /approved_import_plans WHERE retailer_id=15/);
+  assert.doesNotMatch(preflight, /INTO v_selected_preflight_blockers|INSERT INTO public\.price_observation_producers/i);
+  const rollback = path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`);
+  assert.equal(sha256File(rollback), "8511ba004e02aaddcd58eefb6dd274f3522e032564c9f08a28df3e4ef057a603");
 });

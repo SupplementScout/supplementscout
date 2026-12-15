@@ -227,6 +227,27 @@ replay, receipt continuity and both formulation exclusions. It preserved
 the other producers and historical observations. Log SHA-256
 `8d7bdebe5e9fdc6874b2c329e2bf60486e65a77a4e5c4b4ecca1e483fce1d290`.
 
+The registration candidate selects only the unchanged Gladiator proposal
+for production and excludes it from staging. The protected read-only
+preflight at 17:59 UTC returned ledger 286, fingerprint
+`ca92a7dd084888a3432967af7bff424be51e966b77a7b8a65366d1e42b76bcc4`,
+zero conflicting controls and zero writes. Evidence SHA-256
+`9ea3374fc967237639264b0a594a98df710fbe7fa7f576a23e93d6c3738c4501`.
+Independent production readback matched the 603 bindings, both held
+offer IDs, the recorder and registrar lineage, and the current validator,
+approver and executor permissions. The Gladiator producer remained absent
+and the blocked-publication PPLabs producer stayed enabled.
+
+The applicator confirmation is `f9fb437312d3d096`. The projected ledger
+transition is 286 to 287, at fingerprint
+`708dfd6939dcdd4ad262c00cd979f32c122458500cf53657dc4455bda395f477`.
+Verify the reviewed registration release and rerun the protected preflight, capacity sample
+and workflow-conflict checks before any protected rehearsal. Applying
+the SQL and closing out its receipt require the existing separate checks
+and authorisation. Keep Whey Okay and 6 Pack proposals outside the
+pending inventory. When a recorder migration commits, requalify the
+other recorder proposal against its actual receipt.
+
 GitHub shows the latest natural PPLabs run
 [`49480779876`](https://github.com/SupplementScout/supplementscout/actions/runs/49480779876)
 passed apply, independent postflight, fresh-source idempotency and Review
