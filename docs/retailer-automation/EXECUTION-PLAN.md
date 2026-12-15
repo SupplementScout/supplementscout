@@ -1,5 +1,37 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 Six Pack review evidence and scheduled queue verification
+
+The retained [Six Pack publication](https://github.com/SupplementScout/supplementscout/actions/runs/49590594270/artifacts/16906403361)
+superseded 117 pending cards. Independent readback found 114 identity holds
+with unchanged facts, prices, availability, URLs and review reasons. Their
+WooCommerce HTML digest changed, with a byte-count change also present in 61
+cases. Three replacements reflected changed policy-review terms.
+
+The profile's card projection now leaves the two volatile HTML fields in
+the sealed and validated source report. Pending identity cards still carry
+their source links, technical status and identity facts. The existing
+pending-evidence refresh handles a later capture of the same problem. A
+genuinely changed identity fact still replaces its pending card. Existing
+cards containing the old fields can be superseded once during the transition.
+The focused regression reproduced the unnecessary replacement and now
+passes alongside the publisher and RPC suites. Qualification SHA-256
+`7cdcf6fa79016eeb96dbcc20de432cdb6b2a1bc4f40438be90e7453f16d42f57`.
+
+The earlier Six Pack aggregate hold comprises 28 newly unavailable offers,
+12 URL-only changes and three price-only changes on unavailable offers.
+The existing reviewed batch rejects URL changes. Preserve the current
+aggregate threshold, identity holds and separate natural-run requirement.
+
+[Scheduled Queue worker run 49596408545](https://github.com/SupplementScout/supplementscout/actions/runs/49596408545)
+passed the existing paired resource check at 3.41 IOPS and zero queued
+device operations. It reevaluated one eBay request, detected
+`SOURCE_FINGERPRINT_DRIFT`, and made zero catalogue writes. Independent
+production readback verified `EXPIRED / FAILED_REVALIDATION`.
+The scheduled run verifies capacity and safe rejection of changed source
+evidence. A successful autonomous apply on still-valid approved evidence
+remains a separate observation.
+
 ## 15 December 2026 controlled 6 Pack recovery and Gladiator seasonal release
 
 The existing Goal remains active. The objective is autonomous commercial
