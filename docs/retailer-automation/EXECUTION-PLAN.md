@@ -106,6 +106,27 @@ After the exact #692 release decision, prepare the fresh sealed sample
 through this shared scope. Record its proposed activation and separate
 exact operation approval before any staging write.
 
+At 14:43 UTC the local follow-on
+`b863d8a2f2cedc50ab87455e037d25d28cc041ae` passed the shared exact-scope
+check against fresh Shopify evidence and the existing staging SQL validator.
+The 46 approved bindings split into 12 selected timestamp confirmations,
+12 unchanged offers outside the sample and 22 commercial holds. Four
+of the selected offers were already unavailable. The proposed effects
+were 12 freshness timestamps and zero price, stock, shipping, URL,
+mapping, catalogue or price-history changes. Staging ledger 121 matched,
+the registered conflict query found zero blockers and the read-only
+validator reported zero control and catalogue writes.
+
+The review proposal SHA-256 is
+`53bb0f84acbade4019203b7fe6de156fe8f44c7bd36e9b29078f7c32a13215e6`.
+It records the exact row IDs, state and mapped-source fingerprints,
+role, validation and permitted deltas. The proposal has no owner authority
+and cannot be loaded as an approved execution package. Its original SQL
+validation window ends at 14:57 UTC on 15 December. Renew validation and the
+conflict check against the released code and verify sample membership
+before seeking exact staging operation approval. Keep #692 at its
+reviewed HEAD until its pending code release decision.
+
 At the 12:55 UTC production readback for 6 Pack, 504 offers had approved
 active identities, 386 were in stock and zero were fresh. The 506 physical
 rows included the same two historical withdrawals. The approved identity
