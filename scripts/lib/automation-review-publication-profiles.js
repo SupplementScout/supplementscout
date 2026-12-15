@@ -600,10 +600,18 @@ function validateSixPackChangedRows(profile, changedRows, invariant) {
 }
 
 function sixPackReviewCard(beforeState, changed) {
-  if (changed.action === "IDENTITY_REVIEW") return {
-    ...reviewCard({ reviewType: "source-missing" }, beforeState, changed), reasonCodes: "IDENTITY_CONFLICT",
-    evidenceReason: changed.evidence_reason, identityEvidence: changed.identity_evidence,
-  };
+  if (changed.action === "IDENTITY_REVIEW") {
+    // The sealed source report retains the validated HTML digest and size.
+    // Changing those document bytes does not change the identity decision.
+    const sourceProvenance = { ...changed.identity_evidence.source_provenance };
+    delete sourceProvenance.html_sha256;
+    delete sourceProvenance.html_bytes;
+    return {
+      ...reviewCard({ reviewType: "source-missing" }, beforeState, changed), reasonCodes: "IDENTITY_CONFLICT",
+      evidenceReason: changed.evidence_reason,
+      identityEvidence: { ...changed.identity_evidence, source_provenance: sourceProvenance },
+    };
+  }
   if (changed.action === "SOURCE_MISSING") return {
     ...reviewCard({ reviewType: "source-missing" }, beforeState, changed), evidenceReason: changed.evidence_reason,
   };

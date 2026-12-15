@@ -2282,7 +2282,7 @@ test("6 Pack identity conflicts retain evidence and create only deduplicated non
   const evidence={offer_id:row.offer_id,mapping_id:row.mapping_id,product_id:row.external_product_id,
     external_variant_id:row.external_variant_id,disposition:"SOURCE_IDENTITY_CONFLICT",
     identity:{reason_code:"INVALID_APPROVED_GTIN",commercial_identity:"UNVERIFIED",authority:"MANUAL_REVIEW_ONLY"},
-    source_provenance:{http_status:200,body_complete:true,html_sha256:"a".repeat(64)}};
+    source_provenance:{http_status:200,body_complete:true,html_sha256:"a".repeat(64),html_bytes:320000}};
   Object.assign(row,{reason:"IDENTITY_CONFLICT",proposed_offer:null,source_failure:evidence,
     changed_fields:{price:false,stock:false,url:false,blocked:true}});
   report.normalization_review_rows=[evidence];writeJson(file,report);
@@ -2304,6 +2304,38 @@ test("6 Pack identity conflicts retain evidence and create only deduplicated non
   baseline.activeRows=rows.map((r,i)=>({...r,id:String(50000+i)}));
   const repeated=buildFitHouseOutput(source,baseline,rows,options,env);
   assert.equal(repeated.operations.CREATE,0);assert.equal(repeated.operations.REFRESH,14);
+
+  const laterOptions = { ...options, sourceRunId: "37448175549", sourceArtifactId: "11407901476" };
+  const laterEnv = { ...env, GITHUB_RUN_ID: laterOptions.sourceRunId };
+  const laterSource = {
+    ...source,
+    contract: {
+      ...source.contract,
+      created_at: "2026-10-07T03:28:00.000Z",
+      expires_at: "2026-10-07T04:28:00.000Z",
+      source_fingerprint: "7".repeat(64),
+    },
+    changedRows: structuredClone(source.changedRows),
+  };
+  const laterEvidence = laterSource.changedRows.find(item => item.offer_id === row.offer_id).identity_evidence;
+  laterEvidence.source_provenance.html_sha256 = "b".repeat(64);
+  laterEvidence.source_provenance.html_bytes = 320123;
+  const laterRows = buildFitHouseManifestRows(laterSource, baseline, laterOptions);
+  const refreshed = buildFitHouseOutput(laterSource, baseline, laterRows, laterOptions, laterEnv);
+  assert.equal(refreshed.operations.CREATE, 0);
+  assert.equal(refreshed.operations.SUPERSEDE, 0);
+  assert.equal(refreshed.operations.REFRESH, 14);
+  assert.deepEqual(card.source_evidence.identity_check.source_provenance, { http_status: 200, body_complete: true });
+  assert.equal(laterEvidence.source_provenance.html_sha256, "b".repeat(64));
+  assert.equal(laterEvidence.source_provenance.html_bytes, 320123);
+
+  laterEvidence.identity.observed_gtin = "5015044142337";
+  const changedRows = buildFitHouseManifestRows(laterSource, baseline, laterOptions);
+  const replaced = buildFitHouseOutput(laterSource, baseline, changedRows, laterOptions, laterEnv);
+  assert.equal(replaced.operations.CREATE, 1);
+  assert.equal(replaced.operations.SUPERSEDE, 1);
+  assert.equal(replaced.expected.catalogue_writes, 0);
+
   for(const mutate of [r=>{r.review_rows[2].proposed_offer={price:"1.00",in_stock:false};},
     r=>{r.normalization_review_rows=[];},r=>{r.review_rows[2].source_failure.identity.commercial_identity="VERIFIED";},
     r=>{r.review_rows[2].source_failure.source_provenance.body_complete=false;},r=>{r.approved_mapping_count=506;}]){

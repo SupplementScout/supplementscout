@@ -1,5 +1,97 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 Six Pack review evidence and scheduled queue verification
+
+The retained [Six Pack publication](https://github.com/SupplementScout/supplementscout/actions/runs/49590594270/artifacts/16906403361)
+superseded 117 pending cards. Independent readback found 114 identity holds
+with unchanged facts, prices, availability, URLs and review reasons. Their
+WooCommerce HTML digest changed, with a byte-count change also present in 61
+cases. Three replacements reflected changed policy-review terms.
+
+The profile's card projection now leaves the two volatile HTML fields in
+the sealed and validated source report. Pending identity cards still carry
+their source links, technical status and identity facts. The existing
+pending-evidence refresh handles a later capture of the same problem. A
+genuinely changed identity fact still replaces its pending card. Existing
+cards containing the old fields can be superseded once during the transition.
+The focused regression reproduced the unnecessary replacement and now
+passes alongside the publisher and RPC suites. Qualification SHA-256
+`7cdcf6fa79016eeb96dbcc20de432cdb6b2a1bc4f40438be90e7453f16d42f57`.
+
+The earlier Six Pack aggregate hold comprises 28 newly unavailable offers,
+12 URL-only changes and three price-only changes on unavailable offers.
+The existing reviewed batch rejects URL changes. Preserve the current
+aggregate threshold, identity holds and separate natural-run requirement.
+
+[Scheduled Queue worker run 49596408545](https://github.com/SupplementScout/supplementscout/actions/runs/49596408545)
+passed the existing paired resource check at 3.41 IOPS and zero queued
+device operations. It reevaluated one eBay request, detected
+`SOURCE_FINGERPRINT_DRIFT`, and made zero catalogue writes. Independent
+production readback verified `EXPIRED / FAILED_REVALIDATION`.
+The scheduled run verifies capacity and safe rejection of changed source
+evidence. A successful autonomous apply on still-valid approved evidence
+remains a separate observation.
+
+## 15 December 2026 controlled 6 Pack recovery and Gladiator seasonal release
+
+The existing Goal remains active. The objective is autonomous commercial
+refresh and reusable onboarding. The separate 14-day production observation
+follows implementation and qualification.
+
+The owner approved exactly one ordinary `workflow_dispatch` apply for
+6 Pack on main `310e87eb524df4896774db4942e28ba6ae971a89`.
+[Run 49590594270](https://github.com/SupplementScout/supplementscout/actions/runs/49590594270)
+completed on attempt 1. The final pre-dispatch read found no active or
+pending 6 Pack operation, atomic approval or Review Queue execution.
+The existing paired capacity sample passed at 2.79 IOPS and 31.45 KB/s,
+with zero queued device operations.
+
+WooCommerce attempted 277 product pages, parsed 272 and isolated five.
+The current 504-binding manifest and exact Review Queue source binding
+passed. The executor consumed 334 distinct receipts for 329 unchanged
+confirmations and five restocks. The two historical withdrawals stayed
+outside the operation. Independent postflight verified zero price,
+shipping, URL, mapping and price-history changes. Fresh-source
+idempotency found zero repeat commercial actions and zero writes.
+The publisher applied 352 Review Queue operations with 705 control
+writes and zero catalogue writes.
+[Refresh evidence](https://github.com/SupplementScout/supplementscout/actions/runs/49590594270/artifacts/16906802603).
+[Queue evidence](https://github.com/SupplementScout/supplementscout/actions/runs/49590594270/artifacts/16906403361).
+Closeout evidence SHA-256
+`adc23509d388f170372a3f7781d45a188e1ab0b271a8b280d8b026f604b9cc5b`.
+
+The independent public commercial count rose from 0 fresh and 386 expired
+to 268 fresh and 123 expired, with 391 current candidates. The 170 total
+holds split into 114 identity conflicts, 43 aggregate stock holds and 13
+missing variants. Of the 123 expired public candidates, 82 are held for
+identity, 40 for aggregate stock and one for a missing variant.
+The next natural 6 Pack run on the existing 03:17 UTC schedule remains
+pending. Keep its verification separate from this completed manual run.
+
+[PR #686](https://github.com/SupplementScout/supplementscout/pull/686)
+released exact HEAD `19c3041391bf49b24e9715de7542cbcb61f92a5a` as
+`a83bc1817bc65003dde36958aa167cac3e04108a`. The released tree matches
+`a567e2172657e9404bf48f67884c6a7738cc03be`. The 138 focused tests,
+Quick, all 4,843 local Full test cases, isolated PostgreSQL and required
+remote PR checks passed. The local PowerShell log wrapper stopped on a
+Next.js warning. The same isolated production build completed when run
+as its own step. The retained recovery artifact kept its original SHA.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49598080167),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49598080538)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49598080288)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/3uctXZFCXUKFn3BgQH6u9GxTpGYR)
+is READY on the public aliases. Home, robots and sitemap returned HTTP 200.
+Production and the repository agree on all 286 ledger entries with zero
+pending. Gladiator seasonal activation remains gated by its unregistered
+migration and the separate approval procedure.
+
+At 16:56 UTC the public commercial read counted 3,322 fresh and 1,448
+expired candidates across the 14 in-scope profiles. It includes 865
+expired candidates for externally blocked 10 Reps. Keep the PPLabs
+schedule, enabled flag and Draft #615. The next protected onboarding
+action is a freshly qualified Gladiator staging sample after its separate
+exact approval. The earlier staging validation window has ended.
+
 ## 15 December 2026 verified production and staging checkpoint at 16:21 UTC
 
 The existing Goal remains active. The objective is autonomous commercial
@@ -1865,7 +1957,7 @@ the other profiles need source and history qualification before their existing
 executors can use seasonal proof. Eligible ordinary discounts already within
 the common rule continue to use that rule.
 
-| Integration | Ordinary automatic price path | Seasonal discount and regular-price return | Stock and source priority | Latest scheduled retailer run (UTC) | Fresh / expired (04:10 UTC) |
+| Integration | Ordinary automatic price path | Seasonal discount and regular-price return | Stock and source priority | Latest scheduled retailer run (UTC) | Fresh / expired (15 December, 16:56 UTC) |
 | --- | --- | --- | --- | --- | --- |
 | GYM HIGH | Atomic path released. Latest natural refresh had no price change. | Atomic seasonal evidence path released. A qualifying natural case is due. | Existing stock limits remain. Verify exact native source changes and postflight. | 12-14 20:44, PASS, [run 49388319367](https://github.com/SupplementScout/supplementscout/actions/runs/49388319367) | 46 / 1 |
 | Whey Okay | Mixed path released. Natural run 49348198488 verified the #655 sealed-plan postflight fix and idempotency. | #685 released the EKM witness path behind the unregistered SQL gate. The live feed edition had no quoted sale and the producer stays disabled. | Verify the next natural run on #685 and an eligible stock change. | 12-14 17:28, PASS, [run 49348198488](https://github.com/SupplementScout/supplementscout/actions/runs/49348198488) | 475 / 183 |
@@ -1875,12 +1967,12 @@ the common rule continue to use that rule.
 | KIOR Health | Shared mixed path released. 11 confirmations, independent postflight and zero-write idempotency passed. | The exact native capture found six compare-at quotes. All 11 still lack canonical size and pack count required by the observation contract. | Ten in-stock rows are commercially fresh. The eleventh confirmed row was already out of stock. | 12-15 03:59, PASS, [run 49459364338](https://github.com/SupplementScout/supplementscout/actions/runs/49459364338) | 10 / 0 |
 | Fit House | Shared mixed path released. | Mixed proof registration and validation are installed. Ledger 285 adds receipt-backed continuity. Verify an exact discount and return when observed. | Stock reconciliation correction released. The prior control recovery is closed. Verify a new natural stock transition. | 12-14 18:00, PASS, [run 49354699442](https://github.com/SupplementScout/supplementscout/actions/runs/49354699442) | 153 / 15 |
 | Jon's Supplements | Shared mixed path released. | Mixed proof registration and validation are installed. Ledger 285 adds receipt-backed continuity. Verify an exact discount and return when observed. | Existing availability and missing-variant holds apply. Verify later transitions within the bound scope. | 12-14 21:42, PASS, [run 49399997398](https://github.com/SupplementScout/supplementscout/actions/runs/49399997398) | 346 / 28 |
-| 6 Pack Supplements | Earlier exact atomic prices were independently verified. #677 released the Review Queue source-binding correction. | Durable regular-price evidence is missing. The registered producer remains disabled. The local proposal awaits a qualifying natural run and exact migration approval. | #677 released exact native availability corroboration for bounded restocks. Await natural apply, postflight and idempotency. Five variants in family 4709 remain out of stock in both source readers. Twenty-four corroborated title variants remain in identity review. | 12-14 19:14, FAIL, [run 49370033084](https://github.com/SupplementScout/supplementscout/actions/runs/49370033084) | 0 / 386 |
-| eBay UK | Natural run applied two verified prices and 221 unchanged offers. Independent postflight, idempotency and publication passed. | Two verified price changes and one mixed hold had no native marketing reference. The producer remains disabled in the earlier exact-237 scope. | Exact restocks released in #664. #683 binds native delivery availability. Eight exact stock-only rows remain held in the 33-row new-unavailability wave. Preserve automatic out-of-stock restrictions and HTTP 404 holds. | 12-14 23:23, PASS, [run 49418794453](https://github.com/SupplementScout/supplementscout/actions/runs/49418794453) | 223 / 92 |
+| 6 Pack Supplements | Earlier exact atomic prices were independently verified. Manual run 49590594270 passed the source binding, independent postflight, idempotency and Review Queue publication. | #693 released the gated seasonal path. The producer is disabled. The proposal awaits natural qualification and exact migration approval. | The manual run confirmed 329 unchanged offers and five restocks. Of 123 expired public candidates, 82 are in identity review, 40 in aggregate stock review and one has a missing variant. | 12-14 19:14, FAIL, [run 49370033084](https://github.com/SupplementScout/supplementscout/actions/runs/49370033084). Natural verification on current code pending. | 268 / 123 |
+| eBay UK | Natural run applied two verified prices and 221 unchanged offers. Independent postflight, idempotency and publication passed. | Two verified price changes and one mixed hold had no native marketing reference. The producer remains disabled in the earlier exact-237 scope. | Exact restocks released in #664. #683 binds native delivery availability. #693 routes the eight verified availability-only cases to non-executable policy review. Verify that classification naturally. | 12-14 23:23, PASS, [run 49418794453](https://github.com/SupplementScout/supplementscout/actions/runs/49418794453) | 223 / 92 |
 | 10 Reps | Shared mixed path released. The permanent authenticated CSV is the blocker. | Qualify source and history after the permanent feed works. | The 15 December 04:15 UTC read-only check returned HTTP 403. Validate the existing path with a current complete export before expecting natural stock or freshness writes. | 12-14 18:00, FAIL, [run 49354699442](https://github.com/SupplementScout/supplementscout/actions/runs/49354699442) | 0 / 865 |
-| Gladiator Nutrition | Shared mixed path released. Latest natural apply and postflight passed. | Isolated Shopify proof and registrar candidate passed. The producer is absent in production and the SQL proposal is unregistered. | Two formulation holds stay excluded. The latest source matched all 603 bindings and showed 24 new OOS rows with simultaneous price differences. Existing mixed and stock guards apply. | 12-13 23:49, PASS, [run 49181082241](https://github.com/SupplementScout/supplementscout/actions/runs/49181082241) | 0 / 351 |
-| Holland & Barrett | Confirmed-price registration enabled. Verify the new two-capture path naturally. | Released #676 binds the existing Partnerize seasonal quote and history path to both installed SQL contracts. The historical 37 holds included 14 discount quotes and 23 return quotes. Two exceeded the ordinary relative limit and met the absolute cap. The 17:38 UTC read found zero eligible current history anchors for those two. | Existing source identity and partial-source guard apply. The enabled producer's `PUBLICATION_BLOCKED` and anonymous raw SELECT policy remain in force. | 12-13 23:57, PASS, [run 49181082241](https://github.com/SupplementScout/supplementscout/actions/runs/49181082241) | 0 / 219 |
-| PPLabs | Confirmed-price path enabled with the stricter native limits. | Forty-five sourced compare-at offers match current selling prices. Seven potential reversions exceed the relative limit and have no proven anchor. A local inactive producer proposal passed isolated qualification. | Proportional stock opt-in released only here. Verify exact isolation and Review Queue publication on a natural run. | 12-14 00:53, apply, postflight and idempotency passed, publication failed, [run 49188002494](https://github.com/SupplementScout/supplementscout/actions/runs/49188002494) | 0 / 1125 |
+| Gladiator Nutrition | Shared mixed path released. The natural run confirmed 577 offers with independent postflight, idempotency and publication. | #686 released the gated Shopify proof and registrar path after isolated qualification. The SQL proposal is unregistered and the producer is absent. | The natural run held 24 mixed stock and price cases and two formulation exclusions. Reusable onboarding still needs exact staging approval and execution. | 12-15 05:13, PASS, [run 49469238641](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641) | 325 / 26 |
+| Holland & Barrett | Natural run verified 35 two-capture prices, postflight and idempotency. | #676 binds the existing Partnerize seasonal path. The two £10-to-£20 returns stayed in review because the exact history anchor never qualified. | Existing identity and partial-source guards apply. Publication remains blocked and the existing anonymous raw SELECT policy stays in force. | 12-15 05:13, PASS, [run 49469238641](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641) | 187 / 32 |
+| PPLabs | Confirmed-price path enabled with the stricter native limits. Natural apply, postflight and idempotency passed. | Ledger 286 enabled the observation producer with publication blocked. Seven potential returns lacked proven anchors in the retained qualification. Verify the first natural producer cycle. | Proportional stock opt-in and Review Queue source binding are released. Natural publication passed on the earlier SHA. | 12-15 06:37, PASS, [run 49480779876](https://github.com/SupplementScout/supplementscout/actions/runs/49480779876) | 1102 / 25 |
 
 The retained 6 Pack and eBay execution artifacts contain current commercial
 observations. They contain no exact verified regular-price series for
