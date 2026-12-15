@@ -76,11 +76,17 @@ creating a plan. Keep the complete manifest and guards. The protected
 staging write, independent readback, idempotency and monitor evidence
 remain pending.
 
-[Draft #692](https://github.com/SupplementScout/supplementscout/pull/692)
-has exact HEAD `931edd256fafcd8c65a86093db4a7ff41d08d40a`.
-[Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49555505949),
-Project Guardian, GitGuardian and Vercel Preview passed. Keep that HEAD
-fixed pending the separate release decision.
+[PR #692](https://github.com/SupplementScout/supplementscout/pull/692) was
+approved at `931edd256fafcd8c65a86093db4a7ff41d08d40a` and released as
+`c0278fd89325199892ab1c76d257cba6aa62a06a`. The released tree matches
+`496d5c94c9bdb89a2b58a47aafad44448e2bc8c7`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49579922407)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49579922533)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/DPxBWDtzgRrsw2KpYeKjD12DDUTF)
+is READY and the public home, robots and sitemap returned HTTP 200.
+Production matches ledger 286 with zero pending migrations. The owner
+authorised subsequent in-scope code releases through the established
+gates. SQL activation and staging writes retain their exact approvals.
 
 The local follow-on extends the existing exact confirmation scope to accept
 an explicitly bound staging sample. It accounts for three disjoint groups
@@ -102,9 +108,9 @@ The original recovery evidence retained its SHA-256. Full log SHA-256
 `9b6509274a66317dd93247fb4ea0e626fb23f5b9bb4f919df986562ff9124762`.
 Isolated PostgreSQL log SHA-256
 `39c8bd3145f7994480d6b0c801a3260924d01ceeec29dbc06ede246df68f2ebd`.
-After the exact #692 release decision, prepare the fresh sealed sample
-through this shared scope. Record its proposed activation and separate
-exact operation approval before any staging write.
+After the shared scope follow-on is released, prepare the fresh sealed
+sample and record its exact activation and operation approvals before
+any staging write.
 
 At 14:43 UTC the local follow-on
 `b863d8a2f2cedc50ab87455e037d25d28cc041ae` passed the shared exact-scope
@@ -123,9 +129,8 @@ It records the exact row IDs, state and mapped-source fingerprints,
 role, validation and permitted deltas. The proposal has no owner authority
 and cannot be loaded as an approved execution package. Its original SQL
 validation window ends at 14:57 UTC on 15 December. Renew validation and the
-conflict check against the released code and verify sample membership
-before seeking exact staging operation approval. Keep #692 at its
-reviewed HEAD until its pending code release decision.
+conflict check against the released follow-on code and verify sample
+membership before seeking exact staging operation approval.
 
 At the 12:55 UTC production readback for 6 Pack, 504 offers had approved
 active identities, 386 were in stock and zero were fresh. The 506 physical
@@ -215,8 +220,31 @@ under their existing conditions. Full log SHA-256
 `0ed7413f582068bc1c254d0114cb568a05790a1a4de1214d78c4b9b0151b6ca2`.
 The candidate has no SQL or workflow changes. Existing aggregate and
 per-offer OOS protection still governs Catalogue writes. Verify the
-corrected publication from a natural run after a separately approved
-release. Retain all currently pending decisions.
+corrected publication from a natural run after the guarded code release.
+Retain all currently pending decisions.
+
+### 15 December 2026 Whey Okay selected migration preparation
+
+The local registration candidate `0ad9cf58ab63339ff4c04b922f5c15aa01ae657c`
+preserves the original forward and rollback bytes. The production
+readback matched all 589 approved bindings, including the exclusion
+of offer 73, five function bodies and their role grants. The sealed
+predicate returned zero conflicting operations. Of 488 available offers
+in the approved scope, 475 were fresh at 15:29 UTC. The Whey Okay
+recorder remains disabled and the existing PPLabs recorder remains enabled.
+
+The projected transition from ledger 286 to 287 has fingerprint
+`387928176c27634ea19b8877e3f41304c0300f765fcf01380ad3dbb8b2786f0f`
+and applicator confirmation `22aa8ce19c9d4b76`. The read-only package
+has SHA-256 `ee0663589918e2173b6303c0384e87f0918d103aa870f580d8cafef23c81dbb3`.
+The registration candidate passed 140 focused tests, Quick and Full.
+The isolated PostgreSQL test passed with the active PPLabs producer present,
+preserving its state through forward and rollback. Isolated test log
+SHA-256 `415326f9764225e530b2b9cb183cfb0e7f12c0a8eeae6e6c82111f100920a054`.
+Keep this registration outside the code-only release until the natural
+Whey Okay execution on the released reader is verified. Repeat the
+protected resource and conflict preflight and obtain the separate exact
+SQL authorisation before rehearsal or application.
 
 ## 14 December 2026 autonomous retailer stabilisation checkpoint
 
