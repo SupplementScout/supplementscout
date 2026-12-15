@@ -1,5 +1,54 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 6 Pack natural execution
+
+[Scheduled run 49669963485](https://github.com/SupplementScout/supplementscout/actions/runs/49669963485)
+was created at 23:04 UTC on released main
+`703b038970d90ae7f15c4450c42fe743f6c58768`. It passed on attempt 1
+with 334 timestamp-only confirmations and 170 held of 504 approved
+offers. Independent production readback matched all 334 new consumed
+receipts and their source timestamps. The receipt IDs are distinct from
+the earlier manual run. Postflight reported zero price, stock, shipping,
+URL, mapping and history changes. Fresh-source idempotency made zero
+writes. Review Queue refreshed 170 cards with one sealed publication and
+zero catalogue writes. Both owner withdrawals stayed out of scope.
+The 23:19 UTC independent read showed 268 fresh and 123 expired public
+commercial candidates. The natural run extended the same timestamps
+as the manual run. All 123 expired available candidates remain reviewed.
+
+The 170 holds remain 114 identity cases, 13 missing variants and 43
+aggregate stock cases. A bounded separate WooCommerce Store API read
+matched the exact IDs, permalinks and GBP prices for five of the retained
+unavailable variants in two concentrated product families. It made zero
+writes. Evidence SHA-256 is
+`3dbdc63749bab8750d0b45a7c0d31e5fed8e080d8cc54ebb416748d1402c0b29`.
+The dated natural refresh artifact `16940164243` is hashed
+`8915e1e527a5aa42c363c7babe02aec8fc858b7fe9fcc60145f266d38f0646c6`.
+The queue artifact `16942556486` is hashed
+`b747502420dc99eb07bce95ba1b611bd949919e27ab0725cda40a69ac4fdcb85`.
+
+The natural 6 Pack execution and publisher are verified on the released
+code. An on-time delivery series and a qualifying seasonal event remain
+pending. The 6 Pack producer is still disabled. Finish the pending Whey
+Okay receipt before selecting a 6 Pack migration against the shared
+recorder.
+
+The existing 6 Pack forward and rollback were exercised in isolated
+PostgreSQL against a fixture using the expected post-Whey recorder and
+producer. The proposal preserves the committed Gladiator and PPLabs
+producer settings and the expected Whey producer. It requires a future
+production receipt at 288, exact preflight and the separate protected
+migration approval before selection. The conditional 288 to 289 package
+SHA-256 is `65600f7d20adf2bb170ad63f495754827be7a3caa1717ef8df019daf26b7f045`.
+It binds `20261214214000_enable_six_pack_scheduled_price_observations.sql`
+to forward `9be5e29aeecdb554e632509d6e320a753aca905dae6dc7cfbb99e77cd562bf04`,
+rollback `7f788a28bc3297d4fbeaa9c20eb1ce5c624c7b6c3a7cb035c8ced646d8c761fb`
+and applicator confirmation `543c8ad31b77ed64`. The projected ledger
+fingerprint is `b6fecd0cf9ceb435e85b28a92b830b947fdf9ebbf73637dc79fa8e36fef0e332`.
+The isolated log SHA-256 is
+`0eaaa408310f3756f818eecd7a9029dfaf35d9f13a6b18d76f750e3779b1a382`.
+The proposal is outside production inventory.
+
 ## 15 December 2026 Whey Okay seasonal registration release
 
 The overnight code delegation covered the exact reviewed release of
