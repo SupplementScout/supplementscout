@@ -35,6 +35,28 @@ validated and the run attempted zero control or catalogue writes.
 Diagnostic SHA-256
 `9b2998a0c61f586434b72fcec58b4a70b6654354d5d47762576c2cebf484de55`.
 
+At 14:04 UTC the released read-only runner obtained a new complete capture
+with the same source digest and matched all 46 frozen bindings. The
+existing validator evaluated each original batch independently. The first
+again failed at 5 of 12 already unavailable. The second passed at 4 of 12
+and contains only timestamp confirmations. The initially executable
+population contains 9 already unavailable offers out of 24. Since 37.5%
+exceeds the 35% ceiling, repartitioning cannot make all 24 qualify.
+Nineteen price changes and three newly unavailable rows remain held.
+The second batch is a candidate for an exact staging sample of 12 with
+34 offers outside the operation. Its sorted offer IDs hash to
+`b7e06361e5cbe3d0fce3e44d76504ea56126e0ca4302ff43a1967c55fbf369d4`.
+Read-only evidence SHA-256
+`fa87327c8528f0aa0fd3947852d73ee33eac2df19219d7df7ca0837ff49e8812`.
+Both validator calls completed with zero writes. This diagnosis is
+insufficient for write authority. The current profile has no approved
+stage sample segment. The existing exact-confirmation controller is
+production-only. The registrar supports a child subset inside the full
+46-binding manifest and still requires that manifest's original SHA. An
+exact staging sample must use an approved selector through the shared
+runner, with fresh source and SQL validation for the same scope. Do not
+alter the pinned manifest or run a standalone registration or executor.
+
 The staging approval routing correction remains independently reviewable.
 The current runner calls a production-only parent approval RPC after
 registration. The existing staging batch approver already approves the
@@ -53,6 +75,12 @@ on the released runner and a separate exact staging write approval before
 creating a plan. Keep the complete manifest and guards. The protected
 staging write, independent readback, idempotency and monitor evidence
 remain pending.
+
+[Draft #692](https://github.com/SupplementScout/supplementscout/pull/692)
+has exact HEAD `931edd256fafcd8c65a86093db4a7ff41d08d40a`.
+[Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49555505949),
+Project Guardian, GitGuardian and Vercel Preview passed. Keep that HEAD
+fixed pending the separate release decision.
 
 At the 12:55 UTC production readback for 6 Pack, 504 offers had approved
 active identities, 386 were in stock and zero were fresh. The 506 physical
