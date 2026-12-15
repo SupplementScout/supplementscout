@@ -37,7 +37,8 @@ test("reads one exact Store API product and rejects currency or product identity
 test("reads one bounded set of exact WooCommerce availability observations", async () => {
   const product = { ...variable, variations: [{ id: 21 }, { id: 22 }, { id: 23 }] };
   const row = { id: 21, parent: 20, type: "variation", permalink: variable.permalink + "?attribute_flavour=vanilla",
-    prices: { ...variable.prices, price: "3799" }, is_in_stock: true, is_purchasable: true };
+    prices: { ...variable.prices, price: "3799", regular_price: "4799", sale_price: "3799" },
+    on_sale: true, is_in_stock: true, is_purchasable: true };
   const urls = [];
   const read = (rows, headers = {}) => readWooCommerceStoreProduct({
     storeUrl: "https://gymhigh.co.uk", productId: 20, availabilityVariantIds: [21, 22, 23, 99],
@@ -48,11 +49,11 @@ test("reads one bounded set of exact WooCommerce availability observations", asy
         : response(rows, { "x-wp-total": String(rows.length), ...headers });
     },
   });
-  const unavailable = { ...row, id: 22, is_in_stock: false };
+  const unavailable = { ...row, id: 22, is_in_stock: false, prices: { ...row.prices, sale_price: "3699" } };
   const corruptCurrency = { ...row, id: 23, prices: { ...row.prices, currency_code: "USD" } };
   const result = await read([row, unavailable, corruptCurrency]);
   assert.deepEqual(result.availability, {
-    21: { price_pence: 3799, in_stock: true, purchasable: true },
+    21: { price_pence: 3799, in_stock: true, purchasable: true, native_price_terms: { regular_pence: 4799, sale_pence: 3799 } },
     22: { price_pence: 3799, in_stock: false, purchasable: true },
   });
   assert.equal(urls.length, 2);
@@ -70,12 +71,36 @@ test("a simple product's Store API response supplies stock without an additional
     storeUrl: "https://gymhigh.co.uk", productId: 10, availabilityVariantIds: [10],
     fetchImpl: async () => {
       requests++;
-      return response({ ...simple, prices: { ...simple.prices, price: "999" },
+      return response({ ...simple, prices: { ...simple.prices, price: "999", regular_price: "999", sale_price: "999" }, on_sale: false,
         is_in_stock: true, is_purchasable: false });
     },
   });
   assert.equal(requests, 1);
-  assert.deepEqual(result.availability[10], { price_pence: 999, in_stock: true, purchasable: false });
+  assert.deepEqual(result.availability[10], {
+    price_pence: 999, in_stock: true, purchasable: false, native_price_terms: { regular_pence: 999, sale_pence: null },
+  });
+});
+
+test("incomplete or contradictory WooCommerce price terms retain only exact payable price and stock", async () => {
+  const prices = { ...simple.prices, price: "999", regular_price: "1998", sale_price: "999" };
+  for (const [onSale, fields] of [
+    [undefined, {}],
+    ["true", {}],
+    [false, {}],
+    [true, { sale_price: undefined }],
+    [true, { regular_price: "999" }],
+    [true, { regular_price: "9007199254740993" }],
+    [true, { regular_price: 1998 }],
+    [false, { regular_price: "999", sale_price: "799" }],
+  ]) {
+    const result = await readWooCommerceStoreProduct({
+      storeUrl: "https://gymhigh.co.uk", productId: 10, availabilityVariantIds: [10],
+      fetchImpl: async () => response({
+        ...simple, prices: { ...prices, ...fields }, on_sale: onSale, is_in_stock: true, is_purchasable: true,
+      }),
+    });
+    assert.deepEqual(result.availability[10], { price_pence: 999, in_stock: true, purchasable: true });
+  }
 });
 
 test("Store API retries one transient response with bounded evidence", async () => {

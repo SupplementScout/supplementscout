@@ -75,16 +75,40 @@ async function readStoreProductJson(url, fetchImpl) {
   return { response, body: await boundedJson(response, 500000) };
 }
 
+function positiveMinorUnits(value) {
+  if (typeof value !== "string" || !/^[1-9]\d*$/.test(value)) return null;
+  const amount = Number(value);
+  return Number.isSafeInteger(amount) ? amount : null;
+}
+
+function nativePriceTerms(row, charged) {
+  const regular = positiveMinorUnits(row.prices.regular_price);
+  if (regular === null) return null;
+  const sale = positiveMinorUnits(row.prices.sale_price);
+  if (row.on_sale === true && sale === charged && charged < regular) {
+    return { regular_pence: regular, sale_pence: sale };
+  }
+  // WooCommerce can echo the regular price in sale_price when there is no sale.
+  if (row.on_sale === false && charged === regular && (sale === regular || row.prices.sale_price === "")) {
+    return { regular_pence: regular, sale_pence: null };
+  }
+  return null;
+}
+
 function exactAvailability(row, product) {
   if (typeof row?.permalink !== "string" || !URL.canParse(row.permalink)) return null;
   const url = new URL(row?.permalink);
   const approved = new URL(product.permalink);
+  const pricePence = positiveMinorUnits(row.prices?.price);
   if (url.origin !== approved.origin || url.pathname !== approved.pathname || url.username || url.password || url.hash
     || row.prices?.currency_code !== "GBP" || row.prices?.currency_minor_unit !== 2
-    || typeof row.prices.price !== "string" || !/^[1-9]\d*$/.test(row.prices.price)
-    || !Number.isSafeInteger(Number(row.prices.price))
+    || pricePence === null
     || typeof row.is_in_stock !== "boolean" || typeof row.is_purchasable !== "boolean") return null;
-  return { price_pence: Number(row.prices.price), in_stock: row.is_in_stock, purchasable: row.is_purchasable };
+  const priceTerms = nativePriceTerms(row, pricePence);
+  return {
+    price_pence: pricePence, in_stock: row.is_in_stock, purchasable: row.is_purchasable,
+    ...(priceTerms ? { native_price_terms: priceTerms } : {}),
+  };
 }
 
 async function readVariantAvailability(origin, product, ids, fetchImpl) {

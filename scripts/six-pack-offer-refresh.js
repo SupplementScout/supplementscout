@@ -1,11 +1,11 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const dotenv = require("dotenv");
-const { createClient } = require("@supabase/supabase-js");
 const { canonicalJson } = require("./lib/canonical-json");
 const { buildGuardEvidence, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
 const { buildExistingOfferUpdatePlan } = require("./lib/retailer-offer-sync/existing-offer-plan");
+const { withPostgresRoleSession } = require("./lib/retailer-offer-sync/production-role-session");
+const { parseCredential, targetContract } = require("./lib/reviewed-catalogue-target");
 const { readWooCommerceStoreProduct } = require("./lib/woocommerce-store-api-reader");
 const {
   readWooCommerceProductPage,
@@ -791,43 +791,77 @@ function authorizeReviewedMassOos(classification, records, liveByProduct, review
   };
 }
 
-async function exactRows(client, table, ids, columns) {
-  const { data, error } = await client.from(table).select(columns).in("id", ids);
-  if (error) throw error;
-  return data || [];
-}
-
 async function readState(manifest, dependencies = {}) {
   if (dependencies.state) return dependencies.state;
-  dotenv.config({ path: path.join(ROOT, ".env.local"), quiet: true });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key || new URL(url).hostname.split(".")[0] !== PROJECT_REF) fail("Production read credential mismatch", "TARGET_MISMATCH");
-  const client = dependencies.client || createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  const env = dependencies.env || process.env;
+  const validator = targetContract("production", "validator", env);
+  let connectionString;
+  try {
+    const supplied = env.SIX_PACK_SYNC_VALIDATOR_DATABASE_URL;
+    const credential = supplied ? `SIX_PACK_SYNC_VALIDATOR_DATABASE_URL=${supplied}` : fs.readFileSync(validator.credentialPath, "utf8");
+    connectionString = parseCredential("production", "validator", credential);
+  } catch {
+    fail("Production read credential mismatch", "TARGET_MISMATCH");
+  }
   const physicalBindings = manifest.historical_withdrawn_rows ? catalogueScopeBindings(manifest) : manifest.rows;
   const productIds = [...new Set(physicalBindings.map((row) => row.canonical_product_id))];
   const variantIds = [...new Set(physicalBindings.map((row) => row.canonical_variant_id))];
-  const [retailersResult, mappingsResult, offersResult, products, variants, activeVariantsResult] = await Promise.all([
-    client.from("retailers").select("id,name,slug,website").eq("id", manifest.retailer.id),
-    client.from("retailer_products").select("id,retailer_id,product_id,product_variant_id,external_product_id,external_variant_id,external_sku,external_options,external_name,external_slug,external_gtin,external_url,match_method,match_confidence,updated_at").eq("retailer_id", manifest.retailer.id),
-    client.from("offers").select("id,product_id,retailer_id,product_variant_id,retailer_product_id,price,shipping_cost,total_price,in_stock,url,last_checked_at").eq("retailer_id", manifest.retailer.id),
-    exactRows(client, "products", productIds, "id,name,brand,is_active,merged_into_product_id,product_format" + (manifest.historical_withdrawn_rows ? ",owner_withdrawal_state,owner_withdrawal_reason,owner_withdrawn_at" : "")),
-    exactRows(client, "product_variants", variantIds, "id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,is_active,is_default,gtin"),
-    client.from("product_variants").select("id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,is_active,is_default").in("product_id", productIds).eq("is_active", true),
-  ]);
-  for (const result of [retailersResult, mappingsResult, offersResult, activeVariantsResult]) if (result.error) throw result.error;
-  if (retailersResult.data.length !== 1) fail("Retailer identity missing or duplicated", "STATE_DRIFT");
-  const retailer = retailersResult.data[0];
+  const { result } = await withPostgresRoleSession({
+    connectionString,
+    applicationName: "six-pack-offer-refresh-state",
+    ClientClass: dependencies.Client,
+    defaultReadOnly: true,
+    readOnly: true,
+    role: validator.role,
+    expectedSessionUser: validator.login,
+  }, async (client) => {
+    // One SQL statement keeps the offer, mapping and ownership reads on the same snapshot.
+    const { rows } = await client.query(`
+      WITH retailer AS (
+        SELECT id,name,slug,website FROM public.retailers WHERE id=$1::bigint
+      ), mappings AS (
+        SELECT id,retailer_id,product_id,product_variant_id,external_product_id,external_variant_id,external_sku,
+          external_options,external_name,external_slug,external_gtin,external_url,match_method,match_confidence,updated_at
+        FROM public.retailer_products WHERE retailer_id=$1::bigint
+      ), offers AS (
+        SELECT id,product_id,retailer_id,product_variant_id,retailer_product_id,price,shipping_cost,total_price,in_stock,url,last_checked_at
+        FROM public.offers WHERE retailer_id=$1::bigint
+      ), products AS (
+        SELECT id,name,brand,is_active,merged_into_product_id,product_format
+          ${manifest.historical_withdrawn_rows ? ",owner_withdrawal_state,owner_withdrawal_reason,owner_withdrawn_at" : ""}
+        FROM public.products WHERE id=ANY($2::bigint[])
+      ), variants AS (
+        SELECT id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,
+          is_active,is_default,gtin
+        FROM public.product_variants WHERE id=ANY($3::bigint[])
+      ), active_variants AS (
+        SELECT id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,
+          is_active,is_default
+        FROM public.product_variants WHERE product_id=ANY($2::bigint[]) AND is_active=true
+      )
+      SELECT
+        COALESCE((SELECT jsonb_agg(retailer ORDER BY id) FROM retailer),'[]'::jsonb) AS retailers,
+        COALESCE((SELECT jsonb_agg(mappings ORDER BY id) FROM mappings),'[]'::jsonb) AS mappings,
+        COALESCE((SELECT jsonb_agg(offers ORDER BY id) FROM offers),'[]'::jsonb) AS offers,
+        COALESCE((SELECT jsonb_agg(products ORDER BY id) FROM products),'[]'::jsonb) AS products,
+        COALESCE((SELECT jsonb_agg(variants ORDER BY id) FROM variants),'[]'::jsonb) AS variants,
+        COALESCE((SELECT jsonb_agg(active_variants ORDER BY id) FROM active_variants),'[]'::jsonb) AS active_variants
+    `, [manifest.retailer.id, productIds, variantIds]);
+    return rows[0];
+  });
+  const { retailers, mappings, offers, products, variants, active_variants: activeVariants } = result;
+  if (retailers.length !== 1) fail("Retailer identity missing or duplicated", "STATE_DRIFT");
+  const retailer = retailers[0];
   if (retailer.slug !== config.retailer.slug || retailer.website !== config.retailer.website) fail("Retailer identity drift", "STATE_DRIFT");
-  if (mappingsResult.data.length !== physicalBindings.length || offersResult.data.length !== physicalBindings.length) {
+  if (mappings.length !== physicalBindings.length || offers.length !== physicalBindings.length) {
     fail("Approved manifest no longer covers the full retailer scope", "SCOPE_DRIFT");
   }
   const productById = new Map(products.map((row) => [String(row.id), row]));
   const variantById = new Map(variants.map((row) => [String(row.id), row]));
-  const mappingById = new Map(mappingsResult.data.map((row) => [String(row.id), row]));
-  const offerById = new Map(offersResult.data.map((row) => [String(row.id), row]));
+  const mappingById = new Map(mappings.map((row) => [String(row.id), row]));
+  const offerById = new Map(offers.map((row) => [String(row.id), row]));
   const activeVariantsByProduct = new Map();
-  for (const row of activeVariantsResult.data || []) {
+  for (const row of activeVariants) {
     const key = String(row.product_id);
     if (!activeVariantsByProduct.has(key)) activeVariantsByProduct.set(key, []);
     activeVariantsByProduct.get(key).push(row);
@@ -1813,7 +1847,7 @@ function main(options = parseArgs(process.argv.slice(2)), dependencies) {
     .catch((error) => {
       console.error(`${error.code || "ERROR"}: ${error.message}`);
       // Deterministic source or owner-policy blocks cannot improve by rereading.
-      process.exitCode = isPermanentSourceError(error) || ["CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"].includes(error.code) ? 2 : 1;
+      process.exitCode = isPermanentSourceError(error) || ["TARGET_MISMATCH", "CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"].includes(error.code) ? 2 : 1;
     });
 }
 
@@ -1836,6 +1870,7 @@ module.exports = {
   main,
   parseArgs,
   parseSixPackProductPage,
+  readState,
   reviewedSourceSemanticRows,
   restockObservationFingerprint,
   run,
