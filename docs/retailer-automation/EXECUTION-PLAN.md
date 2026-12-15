@@ -1,5 +1,88 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 protected Gladiator onboarding checkpoint
+
+The existing Goal is active. The objective remains autonomous commercial
+refresh for the 14 eligible integrations and reusable onboarding through the
+same catalogue, scheduling, monitoring and approval contracts. The
+14-day production observation follows implementation and qualification.
+
+[PR #688](https://github.com/SupplementScout/supplementscout/pull/688) was
+approved at exact HEAD `5b1ae613cd2ec4218b8cb2dd16ab7e571629bb69`
+and squash merged as `f38099d22c8ef2c73d59576deab32a2fbf455525`.
+The approved and released trees match
+`70ca8d21daf4c7135fbe54bc3b238836df044b33`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49553161236),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49553161001)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49553161055)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/EYHmo6ap5s9CeLRaddQbyXgCTr12)
+is READY on the public aliases. Home, robots and sitemap returned HTTP 200.
+The read-only Supabase comparison matched every version and name.
+Production has 286 entries and zero pending migrations. Staging has 121
+entries and the same three existing pending migrations.
+
+The released runner's protected Gladiator staging dry run at 13:44 UTC
+matched all 46 frozen bindings for staging retailer 12. The Shopify source
+returned a complete GBP capture of 169 products and 895 variants with
+semantic SHA-256
+`57844d17d5d3674d2dfb86a441e7c502d65aaf6ca6f9bec42147760f5c329819`.
+The aggregate guards isolated 22 changed rows. Of those, 19 were held for
+price and three for availability. The remaining 24 were timestamp-only
+confirmation candidates. The read-only SQL validator rejected the first
+12-row batch at the 35% total unavailable limit because five rows were
+already unavailable. No row became unavailable in that batch. No batch was
+validated and the run attempted zero control or catalogue writes.
+Diagnostic SHA-256
+`9b2998a0c61f586434b72fcec58b4a70b6654354d5d47762576c2cebf484de55`.
+
+The staging approval routing correction remains independently reviewable.
+The current runner calls a production-only parent approval RPC after
+registration. The existing staging batch approver already approves the
+same parent and exact child in a single transaction. The correction uses
+that available staging transaction, with the production sequence unchanged.
+The 129 focused tests, local Quick and Full, and isolated PostgreSQL staging
+approval, execution, replay and recovery passed for the code. The Full
+run passed 4,837 tests. The isolated PostgreSQL log SHA-256 is
+`6866669ea64ee2223f027caab009b5581364ce5f038235559b855b38a3ee0d97`.
+The earlier readback of all 46 bindings, 36 available and zero active
+parents is preserved at evidence SHA-256
+`0c66f08c07a8f3357f373793c8335b87ad272c58ad0b181ff470f05d5231c9e3`.
+The correction leaves the live stock result unresolved. The registrar pins
+the exact 46-row staging manifest SHA. Require a fresh successful preflight
+on the released runner and a separate exact staging write approval before
+creating a plan. Keep the complete manifest and guards. The protected
+staging write, independent readback, idempotency and monitor evidence
+remain pending.
+
+At the 12:55 UTC production readback for 6 Pack, 504 offers had approved
+active identities, 386 were in stock and zero were fresh. The 506 physical
+rows included the same two historical withdrawals. The approved identity
+footprint was `f5fa3477901de32f3255e64a16d773ca276c7d992f6ce0a6d98adaa219e72b5b`.
+No natural run has arrived on the released #684 snapshot reader.
+Check the existing 03:17 UTC schedule before classifying this gap as a code
+failure. The prior run and the inactive 6 Pack price-observation proposal
+remain available as evidence. The latter stays outside the migration ledger
+pending natural verification and separate approval. The stock backtest
+retains 127 source or identity unknowns.
+
+[Worker fallback run 49514114053](https://github.com/SupplementScout/supplementscout/actions/runs/49514114053)
+passed with an empty approved queue. The separately triggered existing
+[Worker run 49553725179](https://github.com/SupplementScout/supplementscout/actions/runs/49553725179)
+on the released SHA deferred its one request at the automatic resource
+check and made zero writes. It measured 169.3 IOPS and 6.64 MB/s against
+the existing 5.5 MB/s throughput ceiling. This verifies safe deferral.
+Natural fallback execution with an eligible request remains to be verified.
+
+The next steps are exact review of the staging routing correction,
+qualification of the approved Gladiator scope through the released
+validator and read-only verification of the next 6 Pack schedule, Review
+Queue and capacity evidence. Keep 10 Reps externally blocked pending the
+working permanent feed. Retain the existing PPLabs schedules, enabled flag,
+Draft #615, all catalogue exclusions and the scope exclusion for Predator's
+Gear. Leave all three prospective partners outside this iteration.
+The owner's 24-hour checkpoint is due 16 December at approximately 12:43
+Europe/London.
+
 ## 14 December 2026 autonomous retailer stabilisation checkpoint
 
 The permanent objective is reliable autonomous refresh of all 14 eligible
