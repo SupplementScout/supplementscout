@@ -1,5 +1,45 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 Gladiator seasonal production closeout
+
+The owner approved [PR #695](https://github.com/SupplementScout/supplementscout/pull/695)
+at HEAD `44c780195a5a8faa64f1d3aa785b335257cd74bb` and separately
+approved one rollback-only rehearsal and one application of the exact
+Gladiator seasonal migration. The registration was squash merged as
+`831f27380d8e06acd97c77bfe09f11f370d2f523` with matching tree
+`4324adcf4284c0474d51b14098330f414d775101`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49611481015),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49611481197)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49611480886)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/A4AA2TJT59qDzKwNSBmMxpef1Q9r)
+is READY on the public aliases. Home, robots and sitemap returned HTTP 200.
+
+The fresh protected preflight verified production ledger 286 and zero
+conflicting controls. The paired Supabase measurement passed at 5.19 IOPS,
+336 kB/s and zero queued device operations. The protected rehearsal
+rolled back successfully. Independent readback verified ledger 286 and
+unchanged catalogue and producer data before the single application.
+The independent postflight at 18:16 UTC confirmed ledger 287 and the
+same 603 offer and mapping rows, including formulation holds 4111 and
+4217. The new producer permits exact Gladiator evidence with publication
+blocked. Other producers, the shared validator, approver, executor and
+all five checked function ACLs matched the approved states. Catalogue
+and price-history counts matched the preflight.
+
+The [protected applicator receipt](evidence/GLADIATOR-SEASONAL-PRICE-PRODUCTION-287-CLOSEOUT-2026-12-15.json)
+has SHA-256 `ed06146de6bb4515cdefeb7693e91822d19d03b50c70477d060d53130e632c84`
+and closes the repository inventory at 287 with an empty pending list.
+The production ledger fingerprint is
+`708dfd6939dcdd4ad262c00cd979f32c122458500cf53657dc4455bda395f477`.
+This ledger closeout is a code-only release. Keep the applied migration
+out of any future application package.
+
+The next natural Gladiator refresh and its qualifying seasonal price
+cycle remain to be observed. The inactive Whey Okay proposal requires
+renewed forward and rollback lineage against the Gladiator recorder
+receipt. Its first natural execution on the released reader is still
+pending. The staging onboarding trial retains its separate approval.
+
 ## 15 December 2026 verified Whey Okay ordinary recovery
 
 GitHub still shows the 14 December natural Whey Okay run as its latest
