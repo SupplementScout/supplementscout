@@ -218,12 +218,36 @@ function sourceFingerprintByOffer(report, scope) {
   return new Map((report.source_row_fingerprints || []).filter((row) => !scope || row.scope === scope).map((row) => [String(row.offer_id), row.semantic_fingerprint]));
 }
 
-function operationForReview(review, semantic) {
-  if (review.review_type === "POLICY_REVIEW") {
-    if (review.reason !== "SHIPPING_POLICY_DRIFT") fail("Unsupported eBay policy review");
-    const policy = SOURCE_REVIEW_POLICIES[review.reason];
+function isExactAvailabilityHold(review, semantic, current) {
+  if (review.review_type !== "IDENTITY_CONFLICT" || review.source_error || semantic?.source_error
+    || semantic?.decision !== "REJECT" || semantic.shipping_availability_status !== "OUT_OF_STOCK"
+    || review.blockers?.length !== 1 || review.blockers[0] !== "LISTING_OUT_OF_STOCK"
+    || semantic.blockers?.length !== 1 || semantic.blockers[0] !== "LISTING_OUT_OF_STOCK"
+    || review.review_reasons?.length || semantic.review_reasons?.length
+    || semantic.seller_account_type !== "BUSINESS" || !semantic.seller || current?.in_stock !== true) return false;
+
+  const scope = MEMBERSHIP.scopes.find(row => row.offer_id === String(review.offer_id));
+  if (!scope?.gtin || semantic.returned_gtin !== scope.gtin
+    || semantic.returned_item_id !== scope.external_variant_id || semantic.returned_legacy_item_id !== scope.external_product_id
+    || current.external_variant_id !== scope.external_variant_id || current.external_product_id !== scope.external_product_id) return false;
+
+  try {
+    return [["price", "price"], ["shipping", "shipping_cost"], ["total", "total_price"]]
+      .every(([sourceField, currentField]) =>
+        normalizeDecimalString(semantic[sourceField]) === normalizeDecimalString(current[currentField]));
+  } catch {
+    return false;
+  }
+}
+
+function operationForReview(review, semantic, current) {
+  const availabilityHold = isExactAvailabilityHold(review, semantic, current);
+  if (review.review_type === "POLICY_REVIEW" || availabilityHold) {
+    if (!availabilityHold && review.reason !== "SHIPPING_POLICY_DRIFT") fail("Unsupported eBay policy review");
+    const policy = SOURCE_REVIEW_POLICIES[availabilityHold ? "LISTING_OUT_OF_STOCK" : review.reason];
     return { review_kind: policy.reviewKind, operation_type: policy.operation, reason_codes: policy.reasonCode,
-      confidence: "LOW", suggested_action: "MANUAL_REVIEW" };
+      confidence: "LOW", suggested_action: "MANUAL_REVIEW",
+      ...(availabilityHold ? { availability_hold: true } : {}) };
   }
   if (review.action === "UPDATE_PRICE") return { review_kind: "COMMERCIAL_CHANGE", operation_type: "UPDATE_PRICE", reason_codes: review.reason === "HARD_PRICE_ANOMALY" ? "HARD_PRICE_ANOMALY" : "PRICE_CHANGE", confidence: "MEDIUM", suggested_action: "MANUAL_REVIEW" };
   if (review.action === "UPDATE_STOCK") return { review_kind: "COMMERCIAL_CHANGE", operation_type: "UPDATE_STOCK", reason_codes: "STOCK_CHANGE", confidence: "MEDIUM", suggested_action: "MANUAL_REVIEW" };
@@ -233,8 +257,10 @@ function operationForReview(review, semantic) {
   return { review_kind: "IDENTITY_CONFLICT", operation_type: "MANUAL_REVIEW_IDENTITY", reason_codes: "IDENTITY_CONFLICT", confidence: "LOW", suggested_action: "MANUAL_REVIEW" };
 }
 
-function proposedStateForReview(review, artifact) {
-  if (review.review_type === "POLICY_REVIEW") return { catalogue_action: "KEEP_UNCHANGED", review_only: true, automatic_action: false };
+function proposedStateForReview(review, artifact, operation = null) {
+  if (review.review_type === "POLICY_REVIEW" || operation?.availability_hold) {
+    return { catalogue_action: "KEEP_UNCHANGED", review_only: true, automatic_action: false };
+  }
   if (!["UPDATE_PRICE", "UPDATE_STOCK", "UPDATE_PRICE_AND_STOCK"].includes(review.action)) return {};
   const plan = artifact?.plans?.[0]?.resolved_plan;
   const values = plan?.offer?.values;
@@ -331,11 +357,11 @@ function buildManifestRows(source, activeRows, currentStateRows = []) {
     if (!semantic) fail(`Missing semantic source row for review offer ${offerId}`);
     const sourceRowFingerprint = sourceFingerprints.get(offerId);
     if (!sourceRowFingerprint) fail(`Missing review source fingerprint for offer ${offerId}`);
-    const op = operationForReview(review, semantic);
     const active = activeByOffer.get(offerId);
     const artifact = offerArtifacts.get(offerId);
     const expectedState = artifact?.plans?.[0]?.resolved_plan?.expected_state || null;
     const current = beforeStateFromActive(currentStateByOffer.get(offerId));
+    const op = operationForReview(review, semantic, current);
     const planned = beforeStateFromPlan(artifact);
     let before;
     if (op.review_kind === "COMMERCIAL_CHANGE") {
@@ -345,7 +371,7 @@ function buildManifestRows(source, activeRows, currentStateRows = []) {
       before = beforeStateFromActive(active) || current || planned;
     }
     if (!before) fail(`Missing before_state for review offer ${offerId}`);
-    const proposedState = proposedStateForReview(review, artifact);
+    const proposedState = proposedStateForReview(review, artifact, op);
     if (op.review_kind === "COMMERCIAL_CHANGE") assertCommercialProposedState(semantic, proposedState, offerId);
     const sourceUrl = op.review_kind === "COMMERCIAL_CHANGE"
       ? proposedState.offer.url
@@ -397,6 +423,7 @@ function buildManifestRows(source, activeRows, currentStateRows = []) {
         source_error: semantic.source_error || review.source_error || null,
         returned_gtin: semantic.returned_gtin || review.returned_gtin || null,
         item_id: semantic.returned_item_id || review.item_id || null,
+        ...(op.availability_hold ? { reason: "LISTING_OUT_OF_STOCK", shipping_availability_status: semantic.shipping_availability_status } : {}),
         ...(review.source_record_evidence ? { source_record_check: review.source_record_evidence } : {}),
       },
       source_captured_at: source.report.captured_at || source.contract.created_at,

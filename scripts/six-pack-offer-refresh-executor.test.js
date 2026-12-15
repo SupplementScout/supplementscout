@@ -5,6 +5,7 @@ const { spawnSync } = require("node:child_process");
 const test = require("node:test");
 const manifest = require("../config/retailers/six-pack-approved-offer-manifest.json");
 const { ZERO_FIELDS, ZERO_ROWS } = require("./lib/retailer-offer-sync/action-contract");
+const { bindSeasonalPriceEvidence } = require("./lib/retailer-offer-sync/seasonal-price-evidence");
 const { loadReviewedMassOosManifest } = require("./six-pack-offer-refresh");
 const {
   executeApprovedPlans,
@@ -20,7 +21,7 @@ test("all four workflow source loops stop permanent failures and bound transient
     .map((m) => m[0].replace(/\$\{\{[^}]*\}\}/g, "test-only-reviewed-fingerprint"));
   assert.equal(loops.length, 4);
   const cli = fs.readFileSync(path.join(__dirname, "six-pack-offer-refresh.js"), "utf8");
-  assert.match(cli, /process\.exitCode = isPermanentSourceError\(error\) \|\| \["CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"\]\.includes\(error\.code\) \? 2 : 1/);
+  assert.match(cli, /process\.exitCode = isPermanentSourceError\(error\) \|\| \["TARGET_MISMATCH", "CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"\]\.includes\(error\.code\) \? 2 : 1/);
   const bash = process.platform === "win32" ? "C:/Program Files/Git/bin/bash.exe" : "/bin/bash";
   for (const loop of loops) {
     assert.match(loop, /node scripts\/six-pack-offer-refresh\.js/);
@@ -181,6 +182,47 @@ test("executor validates the complete artifact in one read-only role transaction
   );
 });
 
+test("executor rechecks a seasonal anchor under the read-only validator before approval", async () => {
+  const entry = artifact().plans[0];
+  const row = manifest.rows[0];
+  const now = Date.now();
+  const captures = { first_at: new Date(now - 2000).toISOString(), second_at: new Date(now - 1000).toISOString(),
+    first_source_fingerprint: "b".repeat(64), second_source_fingerprint: "c".repeat(64) };
+  const witness = { offer_id: row.offer_id, kind: "return-to-regular",
+    regular_pence: 2400, discount_pence: 1200, quote_sha256: "d".repeat(64) };
+  const target = { retailer_product_id: row.mapping_id, external_product_id: row.external_product_id,
+    external_variant_id: row.external_variant_id, last_checked_at: entry.resolved_plan.expected_state.offer.last_checked_at,
+    shipping_cost: "4.99" };
+  const history = { offer_id: row.offer_id, identity_series_id: "20", current_history_id: "32",
+    regular_history_id: "19", regular_checked_at: "2026-12-13T01:02:03.000000Z", current_history_status: "proven" };
+  const [proof] = bindSeasonalPriceEvidence([{ retailer_id: "11", ...witness, ...target, ...history }], [witness], captures);
+  entry.seasonal_price_evidence = proof;
+  const statements = [];
+  let hasAnchor = true;
+  const client = {
+    query: async (sql, params) => {
+      statements.push(sql);
+      if (sql.startsWith("select session_user")) {
+        return { rows: [{ session_user: "validator_login", current_user: "retailer_catalogue_production_validator", transaction_read_only: "on" }] };
+      }
+      if (sql.startsWith("select public.validate_product_import_plan_read_only")) {
+        return { rows: [{ result: { valid: true } }] };
+      }
+      if (sql.includes("from jsonb_to_recordset")) {
+        assert.deepEqual(params.slice(1), [11, proof.captures.first_at, false]);
+        assert.deepEqual(JSON.parse(params[0]), [{ ...witness, ...target }]);
+        return { rows: hasAnchor ? [history] : [] };
+      }
+      return { rows: [] };
+    },
+  };
+  await validatePlansReadOnly([entry], client);
+  assert.equal(statements.at(-1), "commit");
+  hasAnchor = false;
+  await assert.rejects(validatePlansReadOnly([entry], client), /Seasonal price history changed or proof expired/);
+  assert.equal(statements.at(-1), "rollback");
+});
+
 test("executor counts and executes only the 492 approved plans in a reviewed mixed scope", async () => {
   const mixed = artifact();
   mixed.plans = mixed.plans.slice(0, 492);
@@ -334,6 +376,15 @@ test("scheduled workflow always preflights, applies through split roles and veri
   assert.match(workflow, /name: Upload refresh evidence[\s\S]*?if: always\(\)[\s\S]*?tmp\/six-pack-offer-refresh\/\*\.json/);
   const testsStep = workflow.match(/- name: Test 6 Pack refresh contracts[\s\S]*?(?=\n\s{6}- name:)/)?.[0] || "";
   assert.doesNotMatch(testsStep, /SUPABASE_SERVICE_ROLE_KEY|DATABASE_URL/);
+  const { jobs } = require("js-yaml").load(workflow);
+  const readers = Object.values(jobs).flatMap(job => job.steps.filter(step => step.run?.includes("node scripts/six-pack-offer-refresh.js")));
+  assert.equal(readers.length, 4);
+  for (const step of readers) {
+    assert.equal(step.env.SIX_PACK_SYNC_VALIDATOR_DATABASE_URL, "${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}");
+    for (const name of ["SUPABASE_SERVICE_ROLE_KEY", "SIX_PACK_SYNC_APPROVER_DATABASE_URL", "SIX_PACK_SYNC_EXECUTOR_DATABASE_URL"]) {
+      assert.equal(step.env[name], undefined, `${step.name}: ${name}`);
+    }
+  }
 });
 
 test("reviewed MASS_OOS selector is manual-only and apply needs the exact apply operation", () => {

@@ -1,11 +1,13 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const dotenv = require("dotenv");
-const { createClient } = require("@supabase/supabase-js");
 const { canonicalJson } = require("./lib/canonical-json");
-const { buildGuardEvidence, classifyExistingOffers, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
+const { buildGuardEvidence, classifyExistingOffers, confirmedPriceOnlyOfferIds, confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds, qualifySeasonalPricePair, qualifySeasonalPriceQuote } = require("./lib/retailer-offer-sync/classifier");
 const { buildExistingOfferUpdatePlan } = require("./lib/retailer-offer-sync/existing-offer-plan");
+const { withPostgresRoleSession } = require("./lib/retailer-offer-sync/production-role-session");
+const { bindSeasonalPriceEvidence, readSeasonalPriceAnchors } = require("./lib/retailer-offer-sync/seasonal-price-evidence");
+const { migrationBinding } = require("./lib/environment-migrations");
+const { parseCredential, targetContract } = require("./lib/reviewed-catalogue-target");
 const { readWooCommerceStoreProduct } = require("./lib/woocommerce-store-api-reader");
 const {
   readWooCommerceProductPage,
@@ -33,6 +35,13 @@ const PROJECT_REF = "aftboxmrdgyhizicfsfu";
 const MAXIMUM_PRICE_CONFIRMATION_PRODUCTS = 10;
 const PRICE_CONFIRMATION_TTL_MS = 15 * 60000;
 const AGGREGATE_GUARDS = new Set(["MASS_OOS", "MASS_CHANGE", "MASS_PRICE"]);
+const SEASONAL_OBSERVATION_MIGRATION = "20261214214000_enable_six_pack_scheduled_price_observations";
+
+function sixPackSeasonalPricesAllowed(env = process.env, versions = migrationBinding("PRODUCTION").versions) {
+  return env.GITHUB_ACTIONS === "true" && env.GITHUB_REF === "refs/heads/main"
+    && env.GITHUB_REPOSITORY === "SupplementScout/supplementscout" && env.GITHUB_EVENT_NAME === "schedule"
+    && env.GITHUB_RUN_ATTEMPT === "1" && versions.includes(SEASONAL_OBSERVATION_MIGRATION);
+}
 
 function fail(message, code = "REFRESH_BLOCKED") {
   const error = new Error(message);
@@ -791,43 +800,82 @@ function authorizeReviewedMassOos(classification, records, liveByProduct, review
   };
 }
 
-async function exactRows(client, table, ids, columns) {
-  const { data, error } = await client.from(table).select(columns).in("id", ids);
-  if (error) throw error;
-  return data || [];
+async function withSixPackValidator(dependencies, applicationName, operation) {
+  const env = dependencies.env || process.env;
+  const validator = targetContract("production", "validator", env);
+  let connectionString;
+  try {
+    const supplied = env.SIX_PACK_SYNC_VALIDATOR_DATABASE_URL;
+    const credential = supplied ? `SIX_PACK_SYNC_VALIDATOR_DATABASE_URL=${supplied}` : fs.readFileSync(validator.credentialPath, "utf8");
+    connectionString = parseCredential("production", "validator", credential);
+  } catch {
+    fail("Production read credential mismatch", "TARGET_MISMATCH");
+  }
+  const { result } = await withPostgresRoleSession({
+    connectionString,
+    applicationName,
+    ClientClass: dependencies.Client,
+    defaultReadOnly: true,
+    readOnly: true,
+    role: validator.role,
+    expectedSessionUser: validator.login,
+  }, operation);
+  return result;
 }
 
 async function readState(manifest, dependencies = {}) {
   if (dependencies.state) return dependencies.state;
-  dotenv.config({ path: path.join(ROOT, ".env.local"), quiet: true });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key || new URL(url).hostname.split(".")[0] !== PROJECT_REF) fail("Production read credential mismatch", "TARGET_MISMATCH");
-  const client = dependencies.client || createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const physicalBindings = manifest.historical_withdrawn_rows ? catalogueScopeBindings(manifest) : manifest.rows;
   const productIds = [...new Set(physicalBindings.map((row) => row.canonical_product_id))];
   const variantIds = [...new Set(physicalBindings.map((row) => row.canonical_variant_id))];
-  const [retailersResult, mappingsResult, offersResult, products, variants, activeVariantsResult] = await Promise.all([
-    client.from("retailers").select("id,name,slug,website").eq("id", manifest.retailer.id),
-    client.from("retailer_products").select("id,retailer_id,product_id,product_variant_id,external_product_id,external_variant_id,external_sku,external_options,external_name,external_slug,external_gtin,external_url,match_method,match_confidence,updated_at").eq("retailer_id", manifest.retailer.id),
-    client.from("offers").select("id,product_id,retailer_id,product_variant_id,retailer_product_id,price,shipping_cost,total_price,in_stock,url,last_checked_at").eq("retailer_id", manifest.retailer.id),
-    exactRows(client, "products", productIds, "id,name,brand,is_active,merged_into_product_id,product_format" + (manifest.historical_withdrawn_rows ? ",owner_withdrawal_state,owner_withdrawal_reason,owner_withdrawn_at" : "")),
-    exactRows(client, "product_variants", variantIds, "id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,is_active,is_default,gtin"),
-    client.from("product_variants").select("id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,is_active,is_default").in("product_id", productIds).eq("is_active", true),
-  ]);
-  for (const result of [retailersResult, mappingsResult, offersResult, activeVariantsResult]) if (result.error) throw result.error;
-  if (retailersResult.data.length !== 1) fail("Retailer identity missing or duplicated", "STATE_DRIFT");
-  const retailer = retailersResult.data[0];
+  const result = await withSixPackValidator(dependencies, "six-pack-offer-refresh-state", async (client) => {
+    // One SQL statement keeps the offer, mapping and ownership reads on the same snapshot.
+    const { rows } = await client.query(`
+      WITH retailer AS (
+        SELECT id,name,slug,website FROM public.retailers WHERE id=$1::bigint
+      ), mappings AS (
+        SELECT id,retailer_id,product_id,product_variant_id,external_product_id,external_variant_id,external_sku,
+          external_options,external_name,external_slug,external_gtin,external_url,match_method,match_confidence,updated_at
+        FROM public.retailer_products WHERE retailer_id=$1::bigint
+      ), offers AS (
+        SELECT id,product_id,retailer_id,product_variant_id,retailer_product_id,price,shipping_cost,total_price,in_stock,url,last_checked_at
+        FROM public.offers WHERE retailer_id=$1::bigint
+      ), products AS (
+        SELECT id,name,brand,is_active,merged_into_product_id,product_format
+          ${manifest.historical_withdrawn_rows ? ",owner_withdrawal_state,owner_withdrawal_reason,owner_withdrawn_at" : ""}
+        FROM public.products WHERE id=ANY($2::bigint[])
+      ), variants AS (
+        SELECT id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,
+          is_active,is_default,gtin
+        FROM public.product_variants WHERE id=ANY($3::bigint[])
+      ), active_variants AS (
+        SELECT id,product_id,variant_key,display_name,flavour_code,flavour_label,size_value,size_unit,pack_count,product_format,
+          is_active,is_default
+        FROM public.product_variants WHERE product_id=ANY($2::bigint[]) AND is_active=true
+      )
+      SELECT
+        COALESCE((SELECT jsonb_agg(retailer ORDER BY id) FROM retailer),'[]'::jsonb) AS retailers,
+        COALESCE((SELECT jsonb_agg(mappings ORDER BY id) FROM mappings),'[]'::jsonb) AS mappings,
+        COALESCE((SELECT jsonb_agg(offers ORDER BY id) FROM offers),'[]'::jsonb) AS offers,
+        COALESCE((SELECT jsonb_agg(products ORDER BY id) FROM products),'[]'::jsonb) AS products,
+        COALESCE((SELECT jsonb_agg(variants ORDER BY id) FROM variants),'[]'::jsonb) AS variants,
+        COALESCE((SELECT jsonb_agg(active_variants ORDER BY id) FROM active_variants),'[]'::jsonb) AS active_variants
+    `, [manifest.retailer.id, productIds, variantIds]);
+    return rows[0];
+  });
+  const { retailers, mappings, offers, products, variants, active_variants: activeVariants } = result;
+  if (retailers.length !== 1) fail("Retailer identity missing or duplicated", "STATE_DRIFT");
+  const retailer = retailers[0];
   if (retailer.slug !== config.retailer.slug || retailer.website !== config.retailer.website) fail("Retailer identity drift", "STATE_DRIFT");
-  if (mappingsResult.data.length !== physicalBindings.length || offersResult.data.length !== physicalBindings.length) {
+  if (mappings.length !== physicalBindings.length || offers.length !== physicalBindings.length) {
     fail("Approved manifest no longer covers the full retailer scope", "SCOPE_DRIFT");
   }
   const productById = new Map(products.map((row) => [String(row.id), row]));
   const variantById = new Map(variants.map((row) => [String(row.id), row]));
-  const mappingById = new Map(mappingsResult.data.map((row) => [String(row.id), row]));
-  const offerById = new Map(offersResult.data.map((row) => [String(row.id), row]));
+  const mappingById = new Map(mappings.map((row) => [String(row.id), row]));
+  const offerById = new Map(offers.map((row) => [String(row.id), row]));
   const activeVariantsByProduct = new Map();
-  for (const row of activeVariantsResult.data || []) {
+  for (const row of activeVariants) {
     const key = String(row.product_id);
     if (!activeVariantsByProduct.has(key)) activeVariantsByProduct.set(key, []);
     activeVariantsByProduct.get(key).push(row);
@@ -1044,14 +1092,42 @@ function targetFor(record) {
   };
 }
 
-async function confirmIndependentUpdates(classification, records, sourceRows, liveByProduct, readLive, readStoreProduct, capturedAt) {
+function exactSeasonalQuote(row, source, store, live) {
+  const productId = String(row.external_product_id), variantId = String(row.external_variant_id);
+  const variation = store.variations?.find(variant => variant.external_variant_id === variantId);
+  if (store.external_product_id !== productId || store.permalink !== live.canonical_url
+    || (store.type === "simple" ? productId !== variantId : !variation)) return null;
+  const observed = store.availability?.[variantId];
+  const terms = observed?.native_price_terms;
+  if (!terms || observed.in_stock !== true || observed.purchasable !== true || source.in_stock !== true
+    || observed.price_pence !== Math.round(Number(source.price) * 100)) return null;
+  return {
+    currency: "GBP", external_product_id: productId, external_variant_id: variantId,
+    identity_sha256: canonicalHash({ productId, variantId, url: store.permalink,
+      attributes: variation?.attributes ?? null, sku: store.sku ?? null }),
+    price: source.price, shipping_cost: source.shipping_cost,
+    regular_price: money(terms.regular_pence / 100),
+    sale_price: terms.sale_pence === null ? null : money(terms.sale_pence / 100),
+  };
+}
+
+async function confirmIndependentUpdates(classification, records, sourceRows, liveByProduct, readLive, readStoreProduct, capturedAt, readHistory) {
   const prices = [], restocks = [];
-  if (!AGGREGATE_GUARDS.has(classification.reason) || !readStoreProduct) return { prices, restocks };
+  const aggregate = AGGREGATE_GUARDS.has(classification.reason);
+  if ((!aggregate && !readHistory) || !readStoreProduct) return { prices, restocks };
   const policy = confirmedPricePolicyFor({ id: config.automation.retailer_id, slug: config.retailer.slug }, "production", "atomic-offer");
   const eligible = new Set(ordinaryPriceOnlyOfferIds(classification, policy, records));
-  const candidates = classification.rows.filter(row =>
-    (row.action === "UPDATE_PRICE" && row.target.in_stock === true && eligible.has(String(row.offer_id)))
-    || (classification.reason === "MASS_OOS" && isRestock(row)));
+  const seasonal = new Set(readHistory ? [...classification.rows, ...(classification.quarantined_rows || [])]
+    .filter(row => (row.reason === "HARD_PRICE_ANOMALY" || (aggregate && row.action === "UPDATE_PRICE"))
+      && !eligible.has(String(row.offer_id)) && row.target?.in_stock === true && row.source?.in_stock === true
+      && row.changed_fields?.stock === false && row.changed_fields?.url === false
+      && Number(row.source.shipping_cost) === Number(row.target.shipping_cost)
+      && Math.abs(Math.round(Number(row.source.price) * 100) - Math.round(Number(row.target.price) * 100)) < policy.maximum_absolute_change_pence)
+    .map(row => String(row.offer_id)) : []);
+  const candidates = [...classification.rows, ...(classification.quarantined_rows || [])].filter(row =>
+    seasonal.has(String(row.offer_id)) || (aggregate && (
+      (row.action === "UPDATE_PRICE" && row.target.in_stock === true && eligible.has(String(row.offer_id)))
+      || (classification.reason === "MASS_OOS" && isRestock(row)))));
   const groups = [...Map.groupBy(candidates, row => String(row.external_product_id))];
   // Prices and restocks share the existing bounded capture window.
   const day = Math.floor(Date.parse(capturedAt) / 86400_000);
@@ -1060,13 +1136,15 @@ async function confirmIndependentUpdates(classification, records, sourceRows, li
   const selected = [...groups.slice(offset), ...groups.slice(0, offset)].slice(0, MAXIMUM_PRICE_CONFIRMATION_PRODUCTS);
   const recordsByOffer = new Map(records.map(record => [String(record.offer.id), record]));
   const sourcesByVariant = new Map(sourceRows.map(row => [String(row.external_variant_id), row]));
+  const pairs = [];
   for (const [productId, rows] of selected) {
     const first = liveByProduct.get(productId);
     const firstAt = Date.parse(first?.captured_at);
     if (!(firstAt <= Date.now() && Date.now() - firstAt < PRICE_CONFIRMATION_TTL_MS)) continue;
     let store, second;
     try {
-      store = await readStoreProduct(productId, rows.filter(isRestock).map(row => row.external_variant_id));
+      store = await readStoreProduct(productId, rows.filter(row =>
+        isRestock(row) || seasonal.has(String(row.offer_id))).map(row => row.external_variant_id));
       if (store.external_product_id !== productId || store.permalink !== first.canonical_url) continue;
       second = await readLive(productId, { capturedAt: new Date().toISOString(), maximumAttempts: 1, revalidate: true });
     } catch {
@@ -1080,6 +1158,7 @@ async function confirmIndependentUpdates(classification, records, sourceRows, li
         && capture.source_provenance.html_sha256 === capture.html_sha256)) continue;
     const variants = new Set(store.type === "simple" ? [productId] : store.variations.map(row => row.external_variant_id));
     const storeFingerprint = canonicalHash(store);
+    const firstQuotes = [];
     for (const row of rows) {
       const variantId = String(row.external_variant_id);
       if (!variants.has(variantId)) continue;
@@ -1092,7 +1171,13 @@ async function confirmIndependentUpdates(classification, records, sourceRows, li
           first_captured_at: first.captured_at, second_captured_at: second.captured_at, observation_sha256: observedFingerprint,
           store_product_sha256: storeFingerprint, currency: "GBP" };
         const availability = store.availability?.[variantId];
-        if (row.action === "UPDATE_PRICE") prices.push({ ...proof, policy_fingerprint: policy.policy_fingerprint });
+        if (seasonal.has(String(row.offer_id))) {
+          const firstQuote = exactSeasonalQuote(row, observed, store, first);
+          const target = { ...row.target, source_identity_sha256: firstQuote?.identity_sha256 };
+          if (qualifySeasonalPriceQuote(target, firstQuote) && observed.url === row.target.url) {
+            firstQuotes.push({ row, observed, firstQuote, target, proof });
+          }
+        } else if (row.action === "UPDATE_PRICE") prices.push({ ...proof, policy_fingerprint: policy.policy_fingerprint });
         else if (availability?.in_stock === true && availability.purchasable === true
           && availability.price_pence === Math.round(Number(observed.price) * 100)
           && observed.in_stock === true && observed.price === money(record.offer.price)
@@ -1103,6 +1188,40 @@ async function confirmIndependentUpdates(classification, records, sourceRows, li
       } catch {
         // The conflicting observation cannot qualify this offer.
       }
+    }
+    if (firstQuotes.length) {
+      try {
+        const confirmation = await readStoreProduct(productId, firstQuotes.map(({ row }) => row.external_variant_id));
+        const secondAt = new Date().toISOString();
+        for (const { row, observed, firstQuote, target, proof } of firstQuotes) {
+          const secondQuote = exactSeasonalQuote(row, observed, confirmation, second);
+          const witness = qualifySeasonalPricePair(target, firstQuote, secondQuote);
+          if (!witness) continue;
+          const captures = {
+            first_at: capturedAt, second_at: secondAt,
+            first_source_fingerprint: canonicalHash([first.html_sha256, firstQuote]),
+            second_source_fingerprint: canonicalHash([second.html_sha256, secondQuote]),
+          };
+          pairs.push({ target, witness, captures,
+            proof: { ...proof, second_captured_at: secondAt, policy_fingerprint: policy.policy_fingerprint } });
+        }
+      } catch {
+        // An unavailable second native quote holds only this product's seasonal candidates.
+      }
+    }
+  }
+  if (pairs.length) {
+    try {
+      const anchors = await readHistory(pairs.map(pair => pair.target), pairs.map(pair => pair.witness), capturedAt);
+      const anchorsByOffer = new Map(anchors.map(anchor => [anchor.offer_id, anchor]));
+      for (const { witness, captures, proof } of pairs) {
+        const anchor = anchorsByOffer.get(witness.offer_id);
+        if (!anchor) continue;
+        const [evidence] = bindSeasonalPriceEvidence([anchor], [witness], captures);
+        if (evidence) prices.push({ ...proof, seasonal_evidence: evidence });
+      }
+    } catch {
+      // An unavailable history read leaves seasonal rows held and ordinary offers eligible.
     }
   }
   return { prices, restocks };
@@ -1472,6 +1591,7 @@ async function run(options, dependencies = {}) {
       headers: { ...request.headers, "cache-control": "no-cache" } }) } : {}),
     maximumAttempts: capture.maximumAttempts ?? 5,
     retryBaseDelayMs: 1_000,
+    respectRetryAfter: true,
     parseProductPage: (html, context) => ({ ...parseSixPackProductPage(html, context),
       source_provenance: context.sourceDocument,
       technical_document_identity: productDocumentIdentity(html, context)
@@ -1620,7 +1740,7 @@ async function run(options, dependencies = {}) {
     allowed_url_hosts: ["6pack-supplements.co.uk"],
     ignore_source_sku: true,
   };
-  const initialClassification = classifyExistingOffers({
+  const classifierInput = {
     targets: state.records.map(targetFor),
     sourceVariants: sourceRows,
     policy,
@@ -1630,7 +1750,8 @@ async function run(options, dependencies = {}) {
     sourceProductCount: liveByProduct.size,
     previousSourceProductCount: config.automation.approved_product_page_count,
     quarantineUnsafeRows: options.isolateUnsafe === true,
-  });
+  };
+  const initialClassification = classifyExistingOffers(classifierInput);
   const massOosAuthorization = authorizeReviewedMassOos(
     initialClassification,
     state.records,
@@ -1640,14 +1761,30 @@ async function run(options, dependencies = {}) {
   const ownerAuthorization = authorizeReviewedOwnerBatch(
     massOosAuthorization.classification, state.records, sourceRows, approved, reviewedOwner, capturedAt
   );
-  const proofs = options.isolateUnsafe && !reviewed && !reviewedOwner && !verifiedExecution
-    && AGGREGATE_GUARDS.has(ownerAuthorization.classification.reason) && independentChangeCapacity(ownerAuthorization.classification, policy).changes > 0
-    ? await confirmIndependentUpdates(ownerAuthorization.classification, state.records, sourceRows, liveByProduct, readLive, readStoreProduct, capturedAt)
+  const ordinary = options.isolateUnsafe && !reviewed && !reviewedOwner && !verifiedExecution;
+  const aggregate = AGGREGATE_GUARDS.has(ownerAuthorization.classification.reason)
+    && independentChangeCapacity(ownerAuthorization.classification, policy).changes > 0;
+  const sourceCanQualify = aggregate || ["DRY_RUN_READY", "DRY_RUN_READY_WITH_REVIEW"].includes(ownerAuthorization.classification.state);
+  const readHistory = ordinary && sourceCanQualify && (dependencies.readSeasonalHistory || (sixPackSeasonalPricesAllowed()
+    ? (targets, witnesses, firstAt) => withSixPackValidator(dependencies, "six-pack-seasonal-price-validator",
+      client => readSeasonalPriceAnchors(client, config.automation.retailer_id, targets, witnesses, firstAt)) : null));
+  const proofs = ordinary && (aggregate || readHistory)
+    ? await confirmIndependentUpdates(ownerAuthorization.classification, state.records, sourceRows, liveByProduct, readLive, readStoreProduct, capturedAt, readHistory)
     : { prices: [], restocks: [] };
+  const seasonalProofs = proofs.prices.flatMap(proof => proof.seasonal_evidence ? [proof.seasonal_evidence] : []);
+  let confirmedPriceIds = proofs.prices.map(proof => proof.offer_id);
+  let qualified = ownerAuthorization.classification;
+  if (seasonalProofs.length) {
+    const pricePolicy = confirmedPricePolicyFor({ id: config.automation.retailer_id, slug: config.retailer.slug }, "production", "atomic-offer");
+    const allowed = new Set(confirmedPriceOnlyOfferIds(qualified, pricePolicy, state.records, seasonalProofs));
+    confirmedPriceIds = confirmedPriceIds.filter(id => allowed.has(id));
+    const hardIds = qualified.quarantined_rows.filter(row => row.reason === "HARD_PRICE_ANOMALY"
+      && confirmedPriceIds.includes(String(row.offer_id))).map(row => row.offer_id);
+    if (hardIds.length) qualified = classifyExistingOffers({ ...classifierInput, reviewedPriceAnomalyOfferIds: hardIds });
+  }
   let classification = options.isolateUnsafe && !reviewedOwner
-    ? isolateAggregateChanges(ownerAuthorization.classification, policy, guardScope,
-      proofs.prices.map(proof => proof.offer_id), proofs.restocks.map(proof => proof.offer_id))
-    : ownerAuthorization.classification;
+    ? isolateAggregateChanges(qualified, policy, guardScope, confirmedPriceIds, proofs.restocks.map(proof => proof.offer_id))
+    : qualified;
   classification = isolateDefaultVariantConflicts(
     classification,
     state.records,
@@ -1673,7 +1810,8 @@ async function run(options, dependencies = {}) {
     }
   }
   const executableOfferIds = new Set((classification.rows || []).map(row => String(row.offer_id)));
-  const confirmedPrices = proofs.prices.filter(proof => executableOfferIds.has(proof.offer_id));
+  const confirmedPrices = proofs.prices.filter(proof => executableOfferIds.has(proof.offer_id)
+    && confirmedPriceIds.includes(proof.offer_id));
   const confirmedRestocks = proofs.restocks.filter(proof => executableOfferIds.has(proof.offer_id));
   if (confirmedPrices.length) snapshot.confirmed_price_evidence = confirmedPrices;
   if (confirmedRestocks.length) snapshot.confirmed_restock_evidence = confirmedRestocks;
@@ -1812,7 +1950,7 @@ function main(options = parseArgs(process.argv.slice(2)), dependencies) {
     .catch((error) => {
       console.error(`${error.code || "ERROR"}: ${error.message}`);
       // Deterministic source or owner-policy blocks cannot improve by rereading.
-      process.exitCode = isPermanentSourceError(error) || ["CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"].includes(error.code) ? 2 : 1;
+      process.exitCode = isPermanentSourceError(error) || ["TARGET_MISMATCH", "CATALOGUE_POLICY_SCOPE_BLOCKED", "CATALOGUE_SCOPE_NOT_ACTIVATED", "IDEMPOTENCY_RECEIPT_INVALID"].includes(error.code) ? 2 : 1;
     });
 }
 
@@ -1835,10 +1973,12 @@ module.exports = {
   main,
   parseArgs,
   parseSixPackProductPage,
+  readState,
   reviewedSourceSemanticRows,
   restockObservationFingerprint,
   run,
   shippingForPrice,
+  sixPackSeasonalPricesAllowed,
   targetFor,
   verificationRecord,
   writeSourceFailureReport,

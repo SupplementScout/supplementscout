@@ -8,6 +8,7 @@ const { createManualDryRunPlanner, loadDryRunArtifact, runImportRows, writeDryRu
 const { withEbayPlanExecutor } = require("./ebay-offer-canary-executor");
 const { buildVerifiedNoChangeDryRun } = require("./verified-no-change-offer-refresh");
 const { buildExistingOfferUpdatePlan } = require("./lib/retailer-offer-sync/existing-offer-plan");
+const { canonicalJson } = require("./lib/canonical-json");
 const { canonicalTimestamp } = require("./lib/canonical-timestamp");
 const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
 const { deltasForExistingOfferPlan, sumDeltas } = require("./lib/retailer-offer-sync/action-contract");
@@ -459,6 +460,7 @@ async function buildSource(scope, config, fetchImpl = fetch, tokenOverride = nul
   const response = fetched.response;
   const status = Number(response.status || (response.ok ? 200 : 0));
   if (!response.ok) {
+    await response.body?.cancel().catch(() => {});
     const error = new Error(`Approved eBay listing ${scope.external_variant_id} direct read failed with HTTP ${status}; automatic OOS is intentionally blocked`);
     error.source_failure_scope = status === 404 ? "ROW" : "GLOBAL";
     error.source_retry = { attempts: fetched.attempts, retry_count: fetched.retry_count };
@@ -469,9 +471,13 @@ async function buildSource(scope, config, fetchImpl = fetch, tokenOverride = nul
   if (String(exact.itemId) !== scope.external_variant_id || String(exact.legacyItemId) !== scope.external_product_id) fail(`Direct eBay item identity drift for offer ${scope.offer_id}`);
   const shippingAvailability = (Array.isArray(exact.estimatedAvailabilities) ? exact.estimatedAvailabilities : [])
     .filter(entry => Array.isArray(entry?.deliveryOptions) && entry.deliveryOptions.includes("SHIP_TO_HOME"));
+  const nativePriceTerms = exact.marketingPrice != null || exact.availableCoupons === true
+    ? sha256(canonicalJson({ marketing_price: exact.marketingPrice ?? null, available_coupons: exact.availableCoupons === true }))
+    : null;
   return {
     ...evaluateItem(scope, exact, { ...DEFAULT_POLICY, affiliate_campaign_configured: true }),
     shipping_availability_status: shippingAvailability.length === 1 ? shippingAvailability[0].estimatedAvailabilityStatus || null : null,
+    ...(nativePriceTerms ? { native_price_terms_sha256: nativePriceTerms } : {}),
     source_retry: { attempts: fetched.attempts, retry_count: fetched.retry_count },
     http_metadata: { status },
   };
@@ -665,6 +671,7 @@ async function run(options, dependencies = {}) {
         http_metadata: error?.http_metadata || null,
         continuity: { eligible: false, tier: "blocked" },
       });
+      if (error?.http_metadata?.status === 429) break;
     }
   }
   const unsafeRows = evaluations.flatMap((evaluation, index) => evaluation.continuity.eligible ? [] : [{
@@ -758,6 +765,9 @@ async function run(options, dependencies = {}) {
     executed_plan_count: 0,
     review_row_count: reviewRows.length,
     blocked_row_count: globalBlocked.length,
+    ...(evaluations.length < SCOPES.length ? {
+      unattempted_source_offer_ids: SCOPES.slice(evaluations.length).map(scope => scope.offer_id),
+    } : {}),
     execution_offer_ids: executableRows.map((row) => row.offer_id),
     scope: { offers: SCOPES.length, executable: executableRows.length, review: reviewRows.length, blocked: globalBlocked.length, offer_ids: SCOPES.map((scope) => scope.offer_id) },
     classification,
@@ -792,7 +802,9 @@ async function run(options, dependencies = {}) {
   fs.writeFileSync(path.join(outDir, `${options.mode}-${stamp}.json`), `${JSON.stringify(report, null, 2)}\n`);
   if (options.mode === "dry-run") {
     fs.writeFileSync(path.join(outDir, "production-dry-run.json"), `${JSON.stringify(report, null, 2)}\n`);
-    if (options.emitApprovalContract) report.approval_contract = writeDryRunContract(outDir, report, dependencies.env || process.env, now);
+    if (options.emitApprovalContract && evaluations.length === SCOPES.length) {
+      report.approval_contract = writeDryRunContract(outDir, report, dependencies.env || process.env, now);
+    }
   }
   return report;
 }

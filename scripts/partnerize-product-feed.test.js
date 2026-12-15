@@ -149,6 +149,8 @@ test("Partnerize transport rejects redirects, wrong content types, truncated and
     [() => response("login", { headers: { "content-type": "text/html" } }), "PARTNERIZE_FEED_CONTENT_TYPE_INVALID"],
     [() => response(feed(), { headers: { "content-type": "text/plain; charset=latin1" } }), "PARTNERIZE_FEED_CONTENT_TYPE_INVALID"],
     [() => response(feed(), { status: 401 }), "PARTNERIZE_FEED_HTTP_INVALID"],
+    [() => response("", { status: 429 }), "PARTNERIZE_FEED_HTTP_INVALID"],
+    [() => response("", { status: 429, headers: { "retry-after": "120" } }), "PARTNERIZE_FEED_HTTP_INVALID"],
     [() => response(feed(), { headers: { "content-type": "text/csv", "content-length": "10000000" } }), "PARTNERIZE_FEED_SIZE_INVALID"],
     [() => { const r = response(); Object.defineProperty(r, "redirected", { value: true }); return r; }, "PARTNERIZE_FEED_REDIRECT_REJECTED"],
     [() => response(new ReadableStream({ start(controller) { controller.enqueue(new Uint8Array(600)); controller.enqueue(new Uint8Array(600)); controller.close(); } })), "PARTNERIZE_FEED_SIZE_INVALID"],
@@ -170,10 +172,12 @@ test("Partnerize transient HTTP retries are bounded and malformed snapshots are 
   let calls = 0;
   const delays = [];
   const result = await readPartnerizeProductFeed({ feedUrl, storeUrl, retryBaseDelayMs: 5, sleepImpl: async ms => delays.push(ms), fetchImpl: async () => {
-    calls += 1; return calls < 3 ? response("unavailable", { status: calls === 1 ? 429 : 503 }) : response();
+    calls += 1;
+    if (calls === 1) return response("unavailable", { status: 429, headers: { "retry-after": "2" } });
+    return calls === 2 ? response("unavailable", { status: 503 }) : response();
   } });
   assert.equal(calls, 3);
-  assert.deepEqual(delays, [5, 10]);
+  assert.deepEqual(delays, [2000, 10]);
   assert.equal(result.source_diagnostic.retry_count, 2);
   calls = 0;
   await assert.rejects(readPartnerizeProductFeed({ feedUrl, storeUrl, fetchImpl: async () => { calls += 1; return response("changed|schema\n1|2"); } }), /PARTNERIZE_FEED_COLUMNS_CHANGED/);

@@ -1,4 +1,5 @@
 const { cataloguePolicyDecision } = require("./feed-variant-guards");
+const { retryDelayForResponse } = require("./bounded-source-fetch");
 const { canonical, sha256 } = require("./stable-json-hash");
 
 class ShopifySourceError extends Error {
@@ -449,9 +450,13 @@ async function readShopifySnapshot({
       if (!response.ok) {
         pageDiagnostic.result = "HTTP_ERROR";
         diagnostic.pages.push(pageDiagnostic);
-        if (isTransientStatus(Number(response.status)) && attempt < maximumAttempts) {
+        await response.body?.cancel().catch(() => {});
+        const retryDelayMs = isTransientStatus(Number(response.status)) && attempt < maximumAttempts
+          ? retryDelayForResponse(response, retryBaseDelayMs * attempt, timeoutMs)
+          : null;
+        if (retryDelayMs !== null) {
           diagnostic.retry_count += 1;
-          await sleepImpl(retryBaseDelayMs * attempt);
+          await sleepImpl(retryDelayMs);
           continue;
         }
         const code = isTransientStatus(Number(response.status)) ? "SOURCE_UNAVAILABLE" : "SOURCE_INVALID_RESPONSE";

@@ -530,6 +530,58 @@ test("shared CSV feed reader fails closed on schema, identity, stock and price d
   assert.throws(() => projectCsvRows(csv([base, base]), { storeUrl: "https://shop.example/" }), /duplicate source identity/);
 });
 
+test("shared CSV reader stops on denied access and respects a bounded Retry-After", async () => {
+  const feedUrl = "https://shop.example/feed";
+  const storeUrl = "https://shop.example/";
+  const waits = [];
+  let calls = 0;
+  const options = { feedUrl, storeUrl, sleepImpl: async wait => { waits.push(wait); } };
+  await assert.rejects(readCsvProductFeed({
+    ...options,
+    fetchImpl: async () => { calls += 1; return new Response("denied", { status: 403 }); },
+  }), error => error.diagnostic.final_http_status === 403 && error.diagnostic.retry_count === 0);
+  assert.equal(calls, 1);
+  assert.deepEqual(waits, []);
+
+  calls = 0;
+  await assert.rejects(readCsvProductFeed({
+    ...options,
+    fetchImpl: async () => ++calls === 1
+      ? new Response("", { status: 429, headers: { "retry-after": "2" } })
+      : new Response("", { status: 429, headers: { "retry-after": "120" } }),
+  }), error => error.diagnostic.final_http_status === 429 && error.diagnostic.retry_count === 1);
+  assert.equal(calls, 2);
+  assert.deepEqual(waits, [2000]);
+
+  calls = 0;
+  await assert.rejects(readCsvProductFeed({
+    ...options,
+    fetchImpl: async () => { calls += 1; return new Response("", { status: 429 }); },
+  }), error => error.diagnostic.final_http_status === 429 && error.diagnostic.retry_count === 0);
+  assert.equal(calls, 1);
+  assert.deepEqual(waits, [2000]);
+});
+
+test("shared CSV reader cancels an oversized stream before parsing or retrying", async () => {
+  let cancelled = false;
+  let calls = 0;
+  const body = new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array(8)); },
+    cancel() { cancelled = true; },
+  });
+  await assert.rejects(readCsvProductFeed({
+    feedUrl: "https://shop.example/feed",
+    storeUrl: "https://shop.example/",
+    maximumBytes: 4,
+    fetchImpl: async () => {
+      calls += 1;
+      return new Response(body, { headers: { "content-type": "text/csv" } });
+    },
+  }), /CSV feed size is outside the approved boundary/);
+  assert.equal(cancelled, true);
+  assert.equal(calls, 1);
+});
+
 test("10 Reps uses the shared refresh profile with one frozen existing-offer scope", () => {
   const config = require("../config/retailers/10reps-offer-sync.json");
   const file = path.join(__dirname, "..", config.manifest_path);

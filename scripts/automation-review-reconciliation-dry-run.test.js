@@ -409,6 +409,61 @@ test("eBay delivery drift becomes a non-executable policy card instead of an inv
   assert.throws(() => operationForReview({ ...review, reason: "UNKNOWN_POLICY" }, semantic), /Unsupported eBay policy/);
 });
 
+test("exact eBay home-delivery unavailability stays manual and does not become an identity conflict", t => {
+  const { MEMBERSHIP } = require("./lib/ebay-membership");
+  const fixture = writeFixture();
+  t.after(() => {
+    const directory = fs.realpathSync(fixture.directory);
+    assert.equal(path.dirname(directory), fs.realpathSync(os.tmpdir()));
+    fs.rmSync(directory, { recursive: true });
+  });
+  const options = sourceOptions(fixture.directory);
+  const source = { ...verifySourceArtifact(options), options };
+  const review = source.report.review_rows.find(row => row.offer_id === "2554");
+  const semantic = source.report.semantic_source_rows.find(row => row.offer_id === review.offer_id);
+  const scope = MEMBERSHIP.scopes.find(row => row.offer_id === review.offer_id);
+  const blockers = ["LISTING_OUT_OF_STOCK"];
+  delete review.action;
+  Object.assign(review, { review_type: "IDENTITY_CONFLICT", decision: "REJECT", blockers, review_reasons: [] });
+  Object.assign(semantic, {
+    decision: "REJECT", blockers, review_reasons: [], shipping_availability_status: "OUT_OF_STOCK",
+    external_variant_id: scope.external_variant_id, external_product_id: scope.external_product_id,
+    returned_item_id: scope.external_variant_id, returned_legacy_item_id: scope.external_product_id,
+    returned_gtin: scope.gtin, price: "1.00", shipping: "0.00", total: "1.00",
+  });
+  source.report.source_row_fingerprints.find(row => row.offer_id === review.offer_id).semantic_fingerprint = sha256(semantic);
+  const current = { ...beforeState(review.offer_id), external_product_id: scope.external_product_id,
+    external_variant_id: scope.external_variant_id };
+  const existing = [active("548", "2554", "a".repeat(64), "MANUAL_REVIEW_IDENTITY", "IDENTITY_CONFLICT"), activeRows()[1]];
+  const rows = buildManifestRows(source, existing, [{ offer_id: review.offer_id, before_state: current }, activeRows()[1]]);
+  const card = rows.find(row => row.offer_id === review.offer_id);
+  assert.equal(card.review_kind, "POLICY_REVIEW");
+  assert.equal(card.operation_type, "MANUAL_REVIEW");
+  assert.equal(card.source_evidence.reason, "LISTING_OUT_OF_STOCK");
+  assert.equal(card.source_evidence.shipping_availability_status, "OUT_OF_STOCK");
+  assert.deepEqual(card.proposed_state, { catalogue_action: "KEEP_UNCHANGED", review_only: true, automatic_action: false });
+  const output = buildOutput(source, baseline(existing), rows, options.output, {});
+  assert.equal(output.expected.catalogue_writes, 0);
+  assert.ok(output.request.operations.some(op => op.op === "CREATE" && op.row.offer_id === review.offer_id
+    && op.row.operation_type === "MANUAL_REVIEW"));
+  assert.ok(output.request.operations.some(op => op.op === "SUPERSEDE" && op.expected.review_id === "548"));
+  assert.ok(output.request.operations.every(op => !op.row?.execution_binding));
+  const matching = rows.map((row, index) => ({ ...row, id: String(9100 + index) }));
+  const repeated = buildOutput(source, baseline(matching), rows, options.output, {});
+  assert.equal(repeated.operations.CREATE, 0);
+  assert.equal(repeated.operations.SUPERSEDE, 0);
+  for (const drift of [
+    { shipping_availability_status: null },
+    { source_error: "SOURCE_READ_FAILED" },
+    { returned_gtin: "different" },
+    { returned_item_id: "different" },
+    { review_reasons: ["SIZE_UNPROVEN"] },
+    { shipping: "0.25", total: "1.25" },
+  ]) {
+    assert.notEqual(operationForReview(review, { ...semantic, ...drift }, current).review_kind, "POLICY_REVIEW");
+  }
+});
+
 test("matching approved evidence stays immutable instead of becoming REFRESH", () => {
   const fixture = writeFixture();
   const options = sourceOptions(fixture.directory);

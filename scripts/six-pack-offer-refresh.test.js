@@ -21,11 +21,65 @@ const {
   loadReviewedMassOosManifest,
   parseArgs,
   parseSixPackProductPage,
+  readState,
   run,
   shippingForPrice,
+  sixPackSeasonalPricesAllowed,
 } = require("./six-pack-offer-refresh");
 
 const ROOT = path.resolve(__dirname, "..");
+
+test("Six Pack reads the complete manifest projection in a single protected validator snapshot", async () => {
+  const binding = manifest.rows[0];
+  const scope = { ...manifest, rows: [binding] };
+  const retailer = { id: manifest.retailer.id, slug: legacyRuntimeConfig.retailer.slug, website: legacyRuntimeConfig.retailer.website };
+  const product = { id: Number(binding.canonical_product_id), name: "Fixture", is_active: true, brand: "Fixture brand" };
+  const variant = { id: Number(binding.canonical_variant_id), product_id: product.id, is_active: true, gtin: null };
+  const mapping = {
+    id: Number(binding.mapping_id), product_id: product.id, product_variant_id: variant.id,
+    external_product_id: binding.external_product_id, external_variant_id: binding.external_variant_id,
+  };
+  const offer = { id: Number(binding.offer_id), product_id: product.id, product_variant_id: variant.id, retailer_product_id: mapping.id };
+  const projection = { retailers: [retailer], products: [product], variants: [variant], mappings: [mapping], offers: [offer], active_variants: [] };
+  const login = "supplementscout_production_validator_login";
+  const role = "retailer_catalogue_production_validator";
+  const credential = `postgresql://${login}:fixture@db.aftboxmrdgyhizicfsfu.supabase.co:5432/postgres?sslmode=verify-full`;
+  const queries = [];
+  const statements = [];
+  class Validator {
+    async connect() {}
+    async end() { statements.push("end"); }
+    async query(text, values) {
+      if (text.startsWith("select session_user")) {
+        statements.push("identity");
+        return { rows: [{ session_user: login, current_user: role, transaction_read_only: "on" }] };
+      }
+      if (values) {
+        queries.push({ text, values });
+        statements.push("snapshot");
+        return { rows: [projection] };
+      }
+      statements.push(text);
+      return { rows: [] };
+    }
+  }
+  const dependencies = { Client: Validator, env: { SIX_PACK_SYNC_VALIDATOR_DATABASE_URL: credential } };
+  const { records } = await readState(scope, dependencies);
+  assert.deepEqual(statements, ["begin read only", `set local role ${role}`, "identity", "snapshot", "commit", "end"]);
+  assert.equal(queries.length, 1);
+  assert.deepEqual(queries[0].values, [retailer.id, [binding.canonical_product_id], [binding.canonical_variant_id]]);
+  assert.match(queries[0].text, /WITH retailer/);
+  assert.deepEqual(records, [{
+    product: { id: product.id, name: product.name, is_active: true },
+    variant: { id: variant.id, product_id: product.id, is_active: true },
+    identity_evidence: { brand: product.brand, gtin: null },
+    active_variants: [{ id: variant.id, product_id: product.id, is_active: true }], retailer, mapping, offer,
+  }]);
+  await assert.rejects(readState(scope, {
+    ...dependencies, env: { SIX_PACK_SYNC_VALIDATOR_DATABASE_URL: credential.replace("aftboxmrdgyhizicfsfu", "hxnrsyyqffztlvcrtgbf") },
+  }), { code: "TARGET_MISMATCH" });
+  assert.equal(queries.length, 1);
+});
 
 test("current owner EXCLUDE and DEFER block Six Pack before any source request without trimming 506 mappings", async () => {
   const source = fixture(), beforeManifest = structuredClone(loadApprovedManifest()), output = paths();
@@ -1954,6 +2008,86 @@ test("6 Pack releases only independently confirmed prices during a stock wave th
   activeProof.currency = "GBP";
   activeProof.second_captured_at = activeProof.first_captured_at;
   assert.throws(() => require("./six-pack-offer-refresh-executor").validateArtifactScope(artifact, manifest), /confirmation is invalid or expired/);
+});
+
+test("6 Pack seasonal price authority requires the receipt-bound migration and a first natural production run", () => {
+  const env = { GITHUB_ACTIONS: "true", GITHUB_REF: "refs/heads/main",
+    GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_EVENT_NAME: "schedule", GITHUB_RUN_ATTEMPT: "1" };
+  const released = ["20261214214000_enable_six_pack_scheduled_price_observations"];
+  assert.equal(sixPackSeasonalPricesAllowed(env, []), false);
+  assert.equal(sixPackSeasonalPricesAllowed(env, released), true);
+  assert.equal(sixPackSeasonalPricesAllowed({ ...env, GITHUB_RUN_ATTEMPT: "2" }, released), false);
+  assert.equal(sixPackSeasonalPricesAllowed({ ...env, GITHUB_EVENT_NAME: "workflow_dispatch" }, released), false);
+  assert.equal(sixPackSeasonalPricesAllowed({ ...env, GITHUB_REF: "refs/heads/preview" }, released), false);
+});
+
+test("6 Pack restores a proven half-price promotion as a price-only atomic plan", async () => {
+  const [restored, drift, missingHistory, overLimit, mixed, outsideRatio] = manifest.rows
+    .filter(row => row.external_product_id === row.external_variant_id);
+  const fixtureState = fixture();
+  const cases = [[restored, "12.49", "24.98"], [drift, "13.49", "26.98"], [missingHistory, "14.49", "28.98"],
+    [overLimit, "20.00", "40.00"], [mixed, "10.99", "21.98"], [outsideRatio, "9.99", "19.99"]];
+  for (const [row, before, live] of cases) {
+    const { offer } = fixtureState.state.records.find(record => String(record.offer.id) === row.offer_id);
+    Object.assign(offer, { price: before, shipping_cost: "4.99", total_price: (Number(before) + 4.99).toFixed(2) });
+    Object.assign(fixtureState.byProduct.get(row.external_product_id).product_offer,
+      { price: live, in_stock: row !== mixed });
+  }
+  const storeReads = new Map();
+  const historyReads = [];
+  const output = paths();
+  const { report } = await run({ target: "production", ...output, isolateUnsafe: true }, {
+    state: fixtureState.state,
+    readLive: async (id, capture) => {
+      const live = fixtureState.byProduct.get(id);
+      return { ...live, captured_at: capture.capturedAt,
+        source_provenance: { body_complete: true, http_status: 200, html_sha256: live.html_sha256 } };
+    },
+    readStoreProduct: async (id, variants) => {
+      assert.deepEqual(variants, [id]);
+      const visit = (storeReads.get(id) || 0) + 1;
+      storeReads.set(id, visit);
+      const source = fixtureState.byProduct.get(id);
+      const pence = Math.round(Number(source.product_offer.price) * 100);
+      return { external_product_id: id, type: "simple", permalink: source.canonical_url,
+        availability: { [id]: { price_pence: pence, in_stock: true, purchasable: true,
+          native_price_terms: { regular_pence: pence, sale_pence: id === drift.external_product_id && visit === 2 ? pence : null } } } };
+    },
+    readSeasonalHistory: async (targets, witnesses, firstAt) => {
+      historyReads.push(witnesses.map(row => row.offer_id));
+      assert.equal(targets.length, 2);
+      assert.equal(typeof firstAt, "string");
+      const target = targets.find(row => row.offer_id === restored.offer_id);
+      const witness = witnesses.find(row => row.offer_id === restored.offer_id);
+      return [{ ...witness, retailer_id: "11", retailer_product_id: target.retailer_product_id,
+        external_product_id: target.external_product_id, external_variant_id: target.external_variant_id,
+        last_checked_at: target.last_checked_at, shipping_cost: target.shipping_cost,
+        identity_series_id: "933", current_history_id: "7", current_history_status: "proven",
+        regular_history_id: "6", regular_checked_at: "2026-07-26T13:43:04.000000Z" }];
+    },
+  });
+  assert.equal(report.database_writes, 0);
+  assert.equal(report.action_counts.UPDATE_PRICE, 1);
+  assert.equal(report.confirmed_price_evidence[0].seasonal_evidence.kind, "return-to-regular");
+  assert.deepEqual(new Set(historyReads[0]), new Set([restored.offer_id, missingHistory.offer_id]));
+  assert.equal(storeReads.get(restored.external_product_id), 2);
+  assert.equal(storeReads.get(outsideRatio.external_product_id), 1);
+  assert.equal(storeReads.get(overLimit.external_product_id), undefined);
+  assert.deepEqual(new Set(report.review_rows.map(row => row.offer_id)),
+    new Set([drift, missingHistory, overLimit, mixed, outsideRatio].map(row => row.offer_id)));
+  const artifact = loadDryRunArtifact(output.artifact).artifact;
+  const { validateArtifactScope } = require("./six-pack-offer-refresh-executor");
+  assert.throws(() => validateArtifactScope(artifact, manifest), /Seasonal price confirmation is unauthorized/);
+  const plans = validateArtifactScope(artifact, manifest, null, null, true);
+  const changed = plans.filter(entry => entry.operation_type === "standard_import");
+  assert.equal(changed.length, 1);
+  assert.equal(changed[0].resolved_plan.offer.id, restored.offer_id);
+  assert.equal(changed[0].resolved_plan.retailer_product.action, "noop");
+  assert.equal(changed[0].resolved_plan.price_history.action, "create");
+  assert.equal(changed[0].price_confirmation_expires_at, changed[0].seasonal_price_evidence.expires_at);
+  const active = artifact.source_rows.find(row => row.row_number === changed[0].row_number).normalized_source_row.price_confirmation;
+  active.seasonal_evidence.regular_pence = "2398";
+  assert.throws(() => validateArtifactScope(artifact, manifest, null, null, true), /price confirmation is invalid/);
 });
 
 test("6 Pack confirms a pure restock independently during MASS_OOS and preserves the other holds", async () => {

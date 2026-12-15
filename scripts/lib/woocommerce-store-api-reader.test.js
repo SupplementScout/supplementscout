@@ -3,7 +3,10 @@ const test = require("node:test");
 const { readWooCommerceStoreCatalogue, readWooCommerceStoreProduct } = require("./woocommerce-store-api-reader");
 
 function response(body, headers = {}, status = 200) {
-  return { status, headers: { get: (name) => ({ "content-type": "application/json", "x-wp-total": "2", "x-wp-totalpages": "1", ...headers })[name.toLowerCase()] || null }, text: async () => JSON.stringify(body) };
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json", "x-wp-total": "2", "x-wp-totalpages": "1", ...headers },
+  });
 }
 
 const simple = { id: 10, name: "Simple", slug: "simple", type: "simple", permalink: "https://gymhigh.co.uk/product/simple/", sku: "", prices: { currency_code: "GBP", currency_minor_unit: 2 }, categories: [], variations: [] };
@@ -34,7 +37,8 @@ test("reads one exact Store API product and rejects currency or product identity
 test("reads one bounded set of exact WooCommerce availability observations", async () => {
   const product = { ...variable, variations: [{ id: 21 }, { id: 22 }, { id: 23 }] };
   const row = { id: 21, parent: 20, type: "variation", permalink: variable.permalink + "?attribute_flavour=vanilla",
-    prices: { ...variable.prices, price: "3799" }, is_in_stock: true, is_purchasable: true };
+    prices: { ...variable.prices, price: "3799", regular_price: "4799", sale_price: "3799" },
+    on_sale: true, is_in_stock: true, is_purchasable: true };
   const urls = [];
   const read = (rows, headers = {}) => readWooCommerceStoreProduct({
     storeUrl: "https://gymhigh.co.uk", productId: 20, availabilityVariantIds: [21, 22, 23, 99],
@@ -45,11 +49,11 @@ test("reads one bounded set of exact WooCommerce availability observations", asy
         : response(rows, { "x-wp-total": String(rows.length), ...headers });
     },
   });
-  const unavailable = { ...row, id: 22, is_in_stock: false };
+  const unavailable = { ...row, id: 22, is_in_stock: false, prices: { ...row.prices, sale_price: "3699" } };
   const corruptCurrency = { ...row, id: 23, prices: { ...row.prices, currency_code: "USD" } };
   const result = await read([row, unavailable, corruptCurrency]);
   assert.deepEqual(result.availability, {
-    21: { price_pence: 3799, in_stock: true, purchasable: true },
+    21: { price_pence: 3799, in_stock: true, purchasable: true, native_price_terms: { regular_pence: 4799, sale_pence: 3799 } },
     22: { price_pence: 3799, in_stock: false, purchasable: true },
   });
   assert.equal(urls.length, 2);
@@ -67,12 +71,36 @@ test("a simple product's Store API response supplies stock without an additional
     storeUrl: "https://gymhigh.co.uk", productId: 10, availabilityVariantIds: [10],
     fetchImpl: async () => {
       requests++;
-      return response({ ...simple, prices: { ...simple.prices, price: "999" },
+      return response({ ...simple, prices: { ...simple.prices, price: "999", regular_price: "999", sale_price: "999" }, on_sale: false,
         is_in_stock: true, is_purchasable: false });
     },
   });
   assert.equal(requests, 1);
-  assert.deepEqual(result.availability[10], { price_pence: 999, in_stock: true, purchasable: false });
+  assert.deepEqual(result.availability[10], {
+    price_pence: 999, in_stock: true, purchasable: false, native_price_terms: { regular_pence: 999, sale_pence: null },
+  });
+});
+
+test("incomplete or contradictory WooCommerce price terms retain only exact payable price and stock", async () => {
+  const prices = { ...simple.prices, price: "999", regular_price: "1998", sale_price: "999" };
+  for (const [onSale, fields] of [
+    [undefined, {}],
+    ["true", {}],
+    [false, {}],
+    [true, { sale_price: undefined }],
+    [true, { regular_price: "999" }],
+    [true, { regular_price: "9007199254740993" }],
+    [true, { regular_price: 1998 }],
+    [false, { regular_price: "999", sale_price: "799" }],
+  ]) {
+    const result = await readWooCommerceStoreProduct({
+      storeUrl: "https://gymhigh.co.uk", productId: 10, availabilityVariantIds: [10],
+      fetchImpl: async () => response({
+        ...simple, prices: { ...prices, ...fields }, on_sale: onSale, is_in_stock: true, is_purchasable: true,
+      }),
+    });
+    assert.deepEqual(result.availability[10], { price_pence: 999, in_stock: true, purchasable: true });
+  }
 });
 
 test("Store API retries one transient response with bounded evidence", async () => {
@@ -91,8 +119,50 @@ test("Store API retries one transient response with bounded evidence", async () 
   assert.deepEqual(result.source_retry, { request_count: 1, retry_count: 1, maximum_attempts_used: 2 });
 });
 
-test("blocks an oversized Store API page", async () => {
-  await assert.rejects(() => readWooCommerceStoreCatalogue({ storeUrl: "https://gymhigh.co.uk", maximumBytesPerPage: 10, fetchImpl: async () => response([simple, variable]) }), /byte limit/);
+test("cancels an oversized Store API page without buffering the rest", async () => {
+  let chunks = 0;
+  let cancelled = false;
+  const body = new ReadableStream({
+    pull(controller) {
+      controller.enqueue(Buffer.from("abcd"));
+      if (++chunks === 5) controller.close();
+    },
+    cancel() {
+      cancelled = true;
+    },
+  }, { highWaterMark: 0 });
+  await assert.rejects(readWooCommerceStoreCatalogue({
+    storeUrl: "https://gymhigh.co.uk",
+    maximumBytesPerPage: 6,
+    fetchImpl: async () => new Response(body, {
+      headers: { "content-type": "application/json", "x-wp-total": "2", "x-wp-totalpages": "1" },
+    }),
+  }), { code: "SOURCE_TOO_LARGE" });
+  assert.equal(chunks, 2);
+  assert.equal(cancelled, true);
+});
+
+test("keeps the Store API timeout active while reading the body", async () => {
+  let transferred = false;
+  await assert.rejects(readWooCommerceStoreCatalogue({
+    storeUrl: "https://gymhigh.co.uk",
+    timeoutMs: 20,
+    maximumAttempts: 1,
+    fetchImpl: async (_url, { signal }) => new Response(new ReadableStream({
+      start(controller) {
+        const timer = setTimeout(() => {
+          transferred = true;
+          controller.enqueue(Buffer.from(JSON.stringify([simple, variable])));
+          controller.close();
+        }, 120);
+        signal.addEventListener("abort", () => {
+          clearTimeout(timer);
+          controller.error(signal.reason);
+        }, { once: true });
+      },
+    }), { headers: { "content-type": "application/json", "x-wp-total": "2", "x-wp-totalpages": "1" } }),
+  }), { name: "TimeoutError" });
+  assert.equal(transferred, false);
 });
 
 test("fails closed on count, identity, currency and host drift", async () => {

@@ -1,5 +1,349 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 15 December 2026 verified production and staging checkpoint at 16:21 UTC
+
+The existing Goal remains active. The objective is autonomous commercial
+refresh across the eligible integrations and reusable retailer onboarding
+through the existing safeguards. Start the separate 14-day production
+observation after implementation and qualification.
+
+[PR #693](https://github.com/SupplementScout/supplementscout/pull/693) was
+released under the owner's standing approval for in-scope code after all
+required checks passed for HEAD `0f6b35a539352b0794a61a6f1c1c59b79efaafba`.
+The squash commit `310e87eb524df4896774db4942e28ba6ae971a89` matches the
+reviewed tree `b927773c812e0e44c51d1d19571fd7ea82e39171`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49584087977)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49584087768)
+passed. Full included Baseline Migration Validation.
+[Vercel Production](https://vercel.com/supplement-scout/supplementscout/AsNRnds5zwhWnTXgW4mZqenFX1vX)
+is READY on the public aliases. Home, robots and sitemap each returned
+HTTP 200. All 286 production migration version and name pairs match the
+repository with zero pending. PPLabs refresh remains enabled and PR #615
+is still open as Draft.
+
+The release supports an exact Gladiator staging subset, routes verified
+eBay availability mismatches to non-executable policy review, and adds
+the dormant 6 Pack seasonal planner and executor. No staging subset is
+activated. The 6 Pack observation producer and the seasonal execution
+gate await the separately approved migration and natural verification.
+
+The released runner independently qualified the same Gladiator staging
+sample again at 16:08 UTC. Staging retailer 12 matched 46 frozen bindings.
+The same 12 confirmations passed the shared exact-scope check and the
+read-only SQL validator. Four were already unavailable. The proposed
+delta is 12 freshness timestamps and zero commercial or catalogue
+changes. The other 12 unchanged offers and the 22 commercial holds
+remain outside the trial. At 16:07 UTC the staging conflict count was
+zero. Renew that check before writing. The sample ID SHA-256 remains
+`b7e06361e5cbe3d0fce3e44d76504ea56126e0ca4302ff43a1967c55fbf369d4`.
+The read-only proposal SHA-256 is
+`368846d795d22177dce8d82e8c4730a6cbda87d7c887aa0986f2d210ea8eef9c`.
+Its SQL validation expires at 16:22 UTC. The existing exact staging
+operation approval and fresh preflight are required before activation
+and execution. The proof records zero business and control writes.
+
+The Whey Okay seasonal migration registration candidate remains local at
+`0ad9cf58ab63339ff4c04b922f5c15aa01ae657c`. Its focused checks, Quick,
+Full and isolated PostgreSQL forward and rollback tests passed against
+the current PPLabs producer fixture. The isolated log SHA-256 is
+`415326f9764225e530b2b9cb183cfb0e7f12c0a8eeae6e6c82111f100920a054`.
+The first natural Whey Okay execution on the released reader remains
+pending. Keep SQL registration and application gated.
+
+[Draft PR #686](https://github.com/SupplementScout/supplementscout/pull/686)
+prepares the existing Gladiator seasonal path. The 16:17 UTC readback
+confirmed 603 approved offers and mappings, the exact production binding
+digest, no Gladiator producer and no active parent, Review Queue execution
+or atomic approval in scope. The registrar, recorder, shared validator,
+approver and executor matched the proposal's protected body and permission
+seals. The SQL remains in proposals. It would move ledger 286 to 287
+at fingerprint
+`708dfd6939dcdd4ad262c00cd979f32c122458500cf53657dc4455bda395f477`
+if selected from this unchanged production baseline. The runtime keeps
+seasonal execution disabled until that migration appears in the production
+ledger. Its scope still excludes the two formulation holds and preserves
+blocked publication. The Whey Okay and Gladiator proposals share the
+recorder. Requalify the second proposal's forward and rollback lineage
+against the first actual receipt before registration.
+An isolated PostgreSQL rehearsal with the current PPLabs producer fixture
+passed the unchanged forward and rollback, exact 50% discount and 100%
+return registration, expiry, missing history, active controls, ACLs,
+replay, receipt continuity and both formulation exclusions. It preserved
+the other producers and historical observations. Log SHA-256
+`8d7bdebe5e9fdc6874b2c329e2bf60486e65a77a4e5c4b4ecca1e483fce1d290`.
+
+GitHub shows the latest natural PPLabs run
+[`49480779876`](https://github.com/SupplementScout/supplementscout/actions/runs/49480779876)
+passed apply, independent postflight, fresh-source idempotency and Review
+Queue publication on the earlier commit. Preserve its retained evidence.
+The latest 6 Pack, Whey Okay and eBay scheduled runs still predate the
+corresponding reader or classification changes under qualification.
+[Watchdog run 49513437655](https://github.com/SupplementScout/supplementscout/actions/runs/49513437655)
+recorded a 641-minute gap since the last scheduled Review Queue Worker.
+GitHub created the existing fallback at 10:02 UTC. Its approved queue was
+empty. The separate 13:41 UTC worker reached the automatic capacity guard
+and deferred without writes. Preserve the distinction between scheduler
+delivery, an empty fallback and a resource deferral.
+
+At 16:21 UTC the existing watchdog commercial calculation found 3,054
+fresh and 1,711 expired candidates across the 14 in-scope integrations.
+Delivery-unknown and unverified counts were both zero. The expired counts
+include 865 for externally blocked 10 Reps, 386 for 6 Pack and 183 for
+Whey Okay. These totals use the public candidate definition. They do not
+establish verified executability of every expired offer. Evidence SHA-256
+`d2b8709347026ec6d1411222992cdd88149b26713600c4d767b9bb5c3985a57c`.
+
+Next verify the separately authorised staging trial through independent
+postflight, idempotency and monitoring. Verify the first available
+natural 6 Pack, Whey Okay and eBay executions on the released code.
+Keep 10 Reps externally blocked until the permanent feed is supplied.
+
+## 15 December 2026 protected Gladiator onboarding checkpoint
+
+The existing Goal is active. The objective remains autonomous commercial
+refresh for the 14 eligible integrations and reusable onboarding through the
+same catalogue, scheduling, monitoring and approval contracts. The
+14-day production observation follows implementation and qualification.
+
+[PR #688](https://github.com/SupplementScout/supplementscout/pull/688) was
+approved at exact HEAD `5b1ae613cd2ec4218b8cb2dd16ab7e571629bb69`
+and squash merged as `f38099d22c8ef2c73d59576deab32a2fbf455525`.
+The approved and released trees match
+`70ca8d21daf4c7135fbe54bc3b238836df044b33`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49553161236),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49553161001)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49553161055)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/EYHmo6ap5s9CeLRaddQbyXgCTr12)
+is READY on the public aliases. Home, robots and sitemap returned HTTP 200.
+The read-only Supabase comparison matched every version and name.
+Production has 286 entries and zero pending migrations. Staging has 121
+entries and the same three existing pending migrations.
+
+The released runner's protected Gladiator staging dry run at 13:44 UTC
+matched all 46 frozen bindings for staging retailer 12. The Shopify source
+returned a complete GBP capture of 169 products and 895 variants with
+semantic SHA-256
+`57844d17d5d3674d2dfb86a441e7c502d65aaf6ca6f9bec42147760f5c329819`.
+The aggregate guards isolated 22 changed rows. Of those, 19 were held for
+price and three for availability. The remaining 24 were timestamp-only
+confirmation candidates. The read-only SQL validator rejected the first
+12-row batch at the 35% total unavailable limit because five rows were
+already unavailable. No row became unavailable in that batch. No batch was
+validated and the run attempted zero control or catalogue writes.
+Diagnostic SHA-256
+`9b2998a0c61f586434b72fcec58b4a70b6654354d5d47762576c2cebf484de55`.
+
+At 14:04 UTC the released read-only runner obtained a new complete capture
+with the same source digest and matched all 46 frozen bindings. The
+existing validator evaluated each original batch independently. The first
+again failed at 5 of 12 already unavailable. The second passed at 4 of 12
+and contains only timestamp confirmations. The initially executable
+population contains 9 already unavailable offers out of 24. Since 37.5%
+exceeds the 35% ceiling, repartitioning cannot make all 24 qualify.
+Nineteen price changes and three newly unavailable rows remain held.
+The second batch is a candidate for an exact staging sample of 12 with
+34 offers outside the operation. Its sorted offer IDs hash to
+`b7e06361e5cbe3d0fce3e44d76504ea56126e0ca4302ff43a1967c55fbf369d4`.
+Read-only evidence SHA-256
+`fa87327c8528f0aa0fd3947852d73ee33eac2df19219d7df7ca0837ff49e8812`.
+Both validator calls completed with zero writes. This diagnosis is
+insufficient for write authority. The current profile has no approved
+stage sample segment. The existing exact-confirmation controller is
+production-only. The registrar supports a child subset inside the full
+46-binding manifest and still requires that manifest's original SHA. An
+exact staging sample must use an approved selector through the shared
+runner, with fresh source and SQL validation for the same scope. Do not
+alter the pinned manifest or run a standalone registration or executor.
+
+The staging approval routing correction remains independently reviewable.
+The current runner calls a production-only parent approval RPC after
+registration. The existing staging batch approver already approves the
+same parent and exact child in a single transaction. The correction uses
+that available staging transaction, with the production sequence unchanged.
+The 129 focused tests, local Quick and Full, and isolated PostgreSQL staging
+approval, execution, replay and recovery passed for the code. The Full
+run passed 4,837 tests. The isolated PostgreSQL log SHA-256 is
+`6866669ea64ee2223f027caab009b5581364ce5f038235559b855b38a3ee0d97`.
+The earlier readback of all 46 bindings, 36 available and zero active
+parents is preserved at evidence SHA-256
+`0c66f08c07a8f3357f373793c8335b87ad272c58ad0b181ff470f05d5231c9e3`.
+The correction leaves the live stock result unresolved. The registrar pins
+the exact 46-row staging manifest SHA. Require a fresh successful preflight
+on the released runner and a separate exact staging write approval before
+creating a plan. Keep the complete manifest and guards. The protected
+staging write, independent readback, idempotency and monitor evidence
+remain pending.
+
+[PR #692](https://github.com/SupplementScout/supplementscout/pull/692) was
+approved at `931edd256fafcd8c65a86093db4a7ff41d08d40a` and released as
+`c0278fd89325199892ab1c76d257cba6aa62a06a`. The released tree matches
+`496d5c94c9bdb89a2b58a47aafad44448e2bc8c7`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49579922407)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49579922533)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/DPxBWDtzgRrsw2KpYeKjD12DDUTF)
+is READY and the public home, robots and sitemap returned HTTP 200.
+Production matches ledger 286 with zero pending migrations. The owner
+authorised subsequent in-scope code releases through the established
+gates. SQL activation and staging writes retain their exact approvals.
+
+The local follow-on extends the existing exact confirmation scope to accept
+an explicitly bound staging sample. It accounts for three disjoint groups
+within the full approved manifest: selected timestamp confirmations,
+other unchanged confirmations left outside the sample, and rows held for
+review. The shared runner requires the exact staging selector before
+reading state for apply. It then checks current source and state, the
+approved row partition, commercial invariants and unexpired SQL validation
+before registration. The full staging manifest, native source reader, SQL
+guards and registrar remain the authorities. The existing stage approver
+and executor perform any separately authorised write. The follow-on has
+no active profile selection, SQL, migration or workflow change.
+
+Local qualification passed 120 focused tests, Quick with 1,679 passing
+tests, Full with 4,838 passing tests, and both isolated PostgreSQL tests.
+The three archive-dependent 10 Reps tests skipped by their existing
+conditions. Full included baseline validation and the production build.
+The original recovery evidence retained its SHA-256. Full log SHA-256
+`9b6509274a66317dd93247fb4ea0e626fb23f5b9bb4f919df986562ff9124762`.
+Isolated PostgreSQL log SHA-256
+`39c8bd3145f7994480d6b0c801a3260924d01ceeec29dbc06ede246df68f2ebd`.
+After the shared scope follow-on is released, prepare the fresh sealed
+sample and record its exact activation and operation approvals before
+any staging write.
+
+At 14:43 UTC the local follow-on
+`b863d8a2f2cedc50ab87455e037d25d28cc041ae` passed the shared exact-scope
+check against fresh Shopify evidence and the existing staging SQL validator.
+The 46 approved bindings split into 12 selected timestamp confirmations,
+12 unchanged offers outside the sample and 22 commercial holds. Four
+of the selected offers were already unavailable. The proposed effects
+were 12 freshness timestamps and zero price, stock, shipping, URL,
+mapping, catalogue or price-history changes. Staging ledger 121 matched,
+the registered conflict query found zero blockers and the read-only
+validator reported zero control and catalogue writes.
+
+The review proposal SHA-256 is
+`53bb0f84acbade4019203b7fe6de156fe8f44c7bd36e9b29078f7c32a13215e6`.
+It records the exact row IDs, state and mapped-source fingerprints,
+role, validation and permitted deltas. The proposal has no owner authority
+and cannot be loaded as an approved execution package. Its original SQL
+validation window ends at 14:57 UTC on 15 December. Renew validation and the
+conflict check against the released follow-on code and verify sample
+membership before seeking exact staging operation approval.
+
+At the 12:55 UTC production readback for 6 Pack, 504 offers had approved
+active identities, 386 were in stock and zero were fresh. The 506 physical
+rows included the same two historical withdrawals. The approved identity
+footprint was `f5fa3477901de32f3255e64a16d773ca276c7d992f6ce0a6d98adaa219e72b5b`.
+No natural run has arrived on the released #684 snapshot reader.
+Check the existing 03:17 UTC schedule before classifying this gap as a code
+failure. The prior run and the inactive 6 Pack price-observation proposal
+remain available as evidence. The latter stays outside the migration ledger
+pending natural verification and separate approval. The stock backtest
+retains 127 source or identity unknowns.
+
+The existing 6 Pack seasonal candidate was synchronised on released
+`f38099d22c8ef2c73d59576deab32a2fbf455525` as local commit
+`b4a665f5e5001f532a3f78c2ae07cd404d998741`. It carries only the four
+seasonal planner, executor and test files from
+`a5cbc2cd6c9539382228848f05b53a2aef60f5ec`. The WooCommerce native terms
+reader was already identical on main. The candidate contains no migration,
+workflow or policy configuration changes. Six focused checks on the
+synchronised candidate passed, including the half-price discount and
+doubling back to the same durable regular price, exact native evidence,
+read-only validation before approval, and the first-attempt schedule and
+applied-migration gates. Test log SHA-256
+`9d78d38a4fba6f3489ec9d2a00be540266cc24a520ba4338422688ccfd74bcef`.
+The interrupted broader test run was preserved separately. Its original
+output directory was restored and the retained recovery evidence hash
+matched. Prior broad and isolated PostgreSQL results for the identical
+feature files remain available.
+
+The production readback still found 0 fresh offers among 386 in-stock
+eligible offers, 506 physical rows and 504 active bindings. The latest
+confirmation is 13 December at 17:42:54 UTC. The production observation
+producer remains disabled and publication-blocked. Ledger 286 has no
+pending migrations and leaves seasonal execution inactive. The existing
+forward proposal SHA-256 is
+`a637c21ebbebc027c01c155f456b0b3a56d9ef4fbea46649399cd2827e917334`.
+The rollback SHA-256 is
+`7f788a28bc3297d4fbeaa9c20eb1ce5c624c7b6c3a7cb035c8ced646d8c761fb`.
+GitHub lists no natural 6 Pack execution after #684. Verify the next
+scheduled run's source, independent postflight, idempotency and Review
+Queue evidence before qualifying the inactive proposal for registration.
+
+[Worker fallback run 49514114053](https://github.com/SupplementScout/supplementscout/actions/runs/49514114053)
+passed with an empty approved queue. The separately triggered existing
+[Worker run 49553725179](https://github.com/SupplementScout/supplementscout/actions/runs/49553725179)
+on the released SHA deferred its one request at the automatic resource
+check and made zero writes. It measured 169.3 IOPS and 6.64 MB/s against
+the existing 5.5 MB/s throughput ceiling. This verifies safe deferral.
+Natural fallback execution with an eligible request remains to be verified.
+
+The next steps are exact review of the staging routing correction,
+qualification of the approved Gladiator scope through the released
+validator and read-only verification of the next 6 Pack schedule, Review
+Queue and capacity evidence. Keep 10 Reps externally blocked pending the
+working permanent feed. Retain the existing PPLabs schedules, enabled flag,
+Draft #615, all catalogue exclusions and the scope exclusion for Predator's
+Gear. Leave all three prospective partners outside this iteration.
+The owner's 24-hour checkpoint is due 16 December at approximately 12:43
+Europe/London.
+
+### 15 December 2026 eBay availability review correction
+
+At 15:07 UTC the eight previously isolated eBay offers returned HTTP 200
+and explicit `OUT_OF_STOCK` for home delivery. The exact listing IDs and
+GTINs matched. Their payable prices and delivery terms agreed with the
+current production rows. Production still marked all eight in stock, and
+their eight pending Review Queue cards showed `IDENTITY_CONFLICT` instead
+of the verified availability hold. The existing worker rejects these at
+source continuity before generating a catalogue plan. There were no
+eligible freshness confirmations or stock updates in this read-only check.
+Source evidence SHA-256
+`13fe5d1020d0668c75713497fb36880d8c8c4b3ca9935ffbf28b8d6d0add54ae`.
+
+The local candidate `5fef6e171eaa9073fd199359ea4465dda0b840a0` maps
+availability-only evidence to the existing non-executable policy review.
+The projector requires explicit home-delivery status, an exact approved
+listing and GTIN, a business seller, unchanged commercial terms and a
+current in-stock production row. Missing, ambiguous, mixed or
+identity-conflicted observations retain their current protections.
+Offline comparison against 99 retained cards changed only the eight
+verified availability holds and created zero execution bindings.
+Replay SHA-256
+`e7b82ff643db6b41ff0fd8214356dac19232e317db2ce6dd969df19269fbb653`.
+Focused publisher and reconciliation tests passed 161 cases. Quick and
+Full passed with zero failures. Three archive-dependent tests skipped
+under their existing conditions. Full log SHA-256
+`0ed7413f582068bc1c254d0114cb568a05790a1a4de1214d78c4b9b0151b6ca2`.
+The candidate has no SQL or workflow changes. Existing aggregate and
+per-offer OOS protection still governs Catalogue writes. Verify the
+corrected publication from a natural run after the guarded code release.
+Retain all currently pending decisions.
+
+### 15 December 2026 Whey Okay selected migration preparation
+
+The local registration candidate `0ad9cf58ab63339ff4c04b922f5c15aa01ae657c`
+preserves the original forward and rollback bytes. The production
+readback matched all 589 approved bindings, including the exclusion
+of offer 73, five function bodies and their role grants. The sealed
+predicate returned zero conflicting operations. Of 488 available offers
+in the approved scope, 475 were fresh at 15:29 UTC. The Whey Okay
+recorder remains disabled and the existing PPLabs recorder remains enabled.
+
+The projected transition from ledger 286 to 287 has fingerprint
+`387928176c27634ea19b8877e3f41304c0300f765fcf01380ad3dbb8b2786f0f`
+and applicator confirmation `22aa8ce19c9d4b76`. The read-only package
+has SHA-256 `ee0663589918e2173b6303c0384e87f0918d103aa870f580d8cafef23c81dbb3`.
+The registration candidate passed 140 focused tests, Quick and Full.
+The isolated PostgreSQL test passed with the active PPLabs producer present,
+preserving its state through forward and rollback. Isolated test log
+SHA-256 `415326f9764225e530b2b9cb183cfb0e7f12c0a8eeae6e6c82111f100920a054`.
+Keep this registration outside the code-only release until the natural
+Whey Okay execution on the released reader is verified. Repeat the
+protected resource and conflict preflight and obtain the separate exact
+SQL authorisation before rehearsal or application.
+
 ## 14 December 2026 autonomous retailer stabilisation checkpoint
 
 The permanent objective is reliable autonomous refresh of all 14 eligible
@@ -936,14 +1280,43 @@ saved at `b3e06667f2661a3b0d02547ea226fe40db1e5128`. Its forward and rollback SH
 are `ff3da99effe07d51e64deb7c5936e01729d0a254b2b208cc52a0e7506dc274bf`
 and `af55c907b70506509bc78ba6a2c4c0b5d827b32454bf168364c6fb486afd9420`.
 All 106 focused tests, Quick, Full and Project Guardian passed.
-The repository selector still agrees with production at ledger 285
-and zero pending migrations. Before registration, verify the natural
-PPLabs mixed path and Review Queue publication, the selected sequence
-relative to 6 Pack, resource headroom, live producer absence and all
-separate exact approvals. Observation recording preserves
-`PUBLICATION_BLOCKED` and the existing raw read permissions. Future
-seasonal execution needs both an actual source event and a proven
-price series under the installed validators.
+The natural PPLabs mixed path and Review Queue publication passed in
+[run 49480779876](https://github.com/SupplementScout/supplementscout/actions/runs/49480779876).
+
+**15 December 2026 PPLabs observation registration and application.**
+The owner approved the code at `e5a80d5ee22c829bcea033d6334da425bff6c48e`.
+PR #690 squash merged to `a14ee1b55d6af0b98a2c9fc8d788eff9a203f0ad`
+with the reviewed tree `efcda27d4c5d5440fcd10ff3795114a3202bb9b7`.
+Main Full, Project Guardian and Baseline Validation passed. Vercel
+Production was READY at the released commit.
+[PR #690](https://github.com/SupplementScout/supplementscout/pull/690),
+[main Full and Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49501274086),
+and [Vercel Production](https://vercel.com/supplement-scout/supplementscout/4DKVfs5vhGHi1ZvykGh1NMWiZFYR).
+
+The owner separately approved the exact migration and one rollback-only
+rehearsal. The protected preflight matched the 285-entry ledger, the one
+selected SQL file, all 1,339 source bindings and all six exclusions.
+Function lineage and grants matched and there were zero sealed control
+blockers. The existing capacity check measured 123.71 IOPS, 4.58 MB/s,
+2.66% I/O wait and zero queued device operations. The rehearsal passed
+and independent readback confirmed ledger 285, no producer and no
+advisory lock holder.
+
+The protected applicator committed the single selected migration at
+09:38 UTC using confirmation `7cfaeeb6a2b8ccfb`. Independent
+postflight verified ledger 286 at
+`ca92a7dd084888a3432967af7bff424be51e966b77a7b8a65366d1e42b76bcc4`,
+the same catalogue counts, exact function hashes and grants, the same
+1,339 bindings and six exclusions, and one enabled producer using
+`standard-single-purchase-only` with `PUBLICATION_BLOCKED`. The
+existing raw observation read permissions remain in force.
+Receipt SHA-256 is `b367bc5b032426926e7609129920861d0b629c10093c6debd34525a45544f62e`.
+[Production closeout receipt](evidence/PPLABS-PRICE-OBSERVATIONS-PRODUCTION-286-CLOSEOUT-2026-12-15.json).
+
+Release the receipt-bound selector closeout and confirm zero pending
+production migrations. Then verify daily observation records and publication
+gating on a natural PPLabs run. Seasonal execution requires a qualifying
+source event and a proven price series under the installed validators.
 
 **15 December 2026 6 Pack stock cross-check.** The storefront and
 Store API independently agreed that all five held variants in the
@@ -1051,8 +1424,8 @@ Forward SHA-256 is
 `5ba3ec6fb9ab7c99e63fc48d214753fc90a4cd3c1949cb5472602d1f8fd1267a`.
 Rollback SHA-256 is
 `8511ba004e02aaddcd58eefb6dd274f3522e032564c9f08a28df3e4ef057a603`.
-If selected directly from ledger 285, the projected ledger reaches 286
-at fingerprint `f40be604b85471eac24bdd225a6f4080d69cf2a79e881ca65cab2742bb7b3d79`.
+The earlier ledger-285 projection is historical. Use the readback and
+ledger-286 projection in the current checkpoint before any registration.
 The inactive Whey Okay and Gladiator proposals both bind the current
 recorder body. Whichever is installed second needs renewed function
 lineage, an exact rollback and preflight against the first receipt.
@@ -1628,6 +2001,130 @@ and applicable [API licence limits](https://developer.ebay.com/join/api-license-
 Keep verified
 ordinary prices on the existing path and qualify a genuine promotion before
 enabling seasonal treatment for eBay.
+
+**15 December 2026 eBay native price terms binding.** An independently
+confirmed eBay price or restock could previously retain the same payable
+price when the native reference price, discount, pricing treatment or
+coupon availability changed. The existing Browse capture now binds those
+terms by SHA-256 in its offer source fingerprint. The approval artifact keeps the digest and preserves the previous shape for sources
+that do not report a promotion or coupon. Source terms drift retains the
+affected offer for review using the existing price and restock controls.
+The comparison uses the existing Browse requests and execution permissions.
+[eBay Buy API requirements](https://developer.ebay.com/api-docs/buy/static/buy-requirements.html)
+
+The 131-test eBay suite passed, including a stable promotion that
+qualified an ordinary price change and a changed reference price that
+held the same payable price for review. Coupon and restock regressions
+passed. Quick and Full passed in an isolated artifact directory.
+The first natural capture after release remains necessary to verify the
+comparison. A valid regular-price anchor and separate observation
+approval remain prerequisites for seasonal execution.
+
+[PR #687](https://github.com/SupplementScout/supplementscout/pull/687)
+was approved for code-only release at exact head
+`70638be8196f21a34154594301984c2ac16bc413`.
+[Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49467475324),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49467475286)
+and Vercel Preview passed. Full includes baseline validation. The
+standalone baseline and Integration jobs are filtered for this scope.
+The [GitGuardian rescan](https://github.com/SupplementScout/supplementscout/pull/687/checks?check_run_id=152283139351)
+passed on the exact head after the first scan was interrupted.
+The squash merge at `abb058a7e9babf996cec90984873207c52f597f7`
+matches reviewed tree `6eb7171104978f68dc885f1e39ee5cdd5a1aade2`.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49469093134)
+and [main Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49469093378)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/FwEtopPzhkmtpy3cZgykJPSzGUEC)
+is READY at the released commit. The home page, robots and sitemap each
+returned HTTP 200. Production remains at ledger 285, fingerprint
+`9103ad40a9ca0a1d1b045f66fcecb2744054144e3dea28f9e5e809c5a897b44e`,
+with no pending migrations. PR #615 remains Draft and
+`PPLABS_REFRESH_ENABLED=true`. The first natural eBay run on the new
+source fingerprint is pending verification.
+
+**15 December 2026 staging onboarding baseline.** The read-only staging
+ledger guard rejected the repository's 120-entry binding. It accepted the
+exact 121-entry binding after including
+`20261209120000_project_reviewed_v3_existing_physical_size`, which is
+already recorded in the [11 December selector evidence](evidence/PPLABS-EXACT-REGISTRATION-2026-12-11-SELECTOR.json).
+The resulting staging fingerprint is
+`9333b901bb0ad6799cef3b89bc17d49086738fc9181e6e6cd7cee0148788da6c`.
+The installed SQL and the private function body match the historical
+hashes, and direct execute permission remains owner-only. The local
+closeout admits this already applied entry in the staging selector and
+excludes it from production. The three staging pending migrations are
+unchanged. No SQL was applied. The next onboarding check is a protected
+read-only Gladiator staging run on the existing 46-offer scope with fresh
+source evidence. The retained 04:31 UTC source capture matched all 46
+exact staged product and variant identifiers, of which 33 were available.
+This overlap check did not execute the staging validator. Any staging
+write still requires the existing approval.
+
+The owner resumed the stabilisation checkpoint at 12:43 UTC and approved
+#684 at exact head `bd0d5107636dc6d48fba60de94f09c5728951ac7`. It was
+squash merged as `c5fe724eabcf7bcfe8b3b23a47a062fa9117f7c5` with
+the reviewed tree `66da1b38b62e28bd31e05be92849c823ff569679`.
+[PR Full](https://github.com/SupplementScout/supplementscout/actions/runs/49539302354)
+and [main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49542918196)
+passed, including Project Guardian and baseline validation. GitGuardian
+and Preview passed. The
+[production deployment](https://vercel.com/supplement-scout/supplementscout/4BCzU8Kcotj9BwNJ8PdTGU9vqk6w)
+is READY and the public home, robots and sitemap returned HTTP 200.
+The [GYM HIGH push source monitor](https://github.com/SupplementScout/supplementscout/actions/runs/49542918290)
+passed. Production matches all 286 ledger entries and has no pending
+migrations. The latest visible natural 6 Pack refresh still predates
+#677. The first natural run on the protected snapshot remains due.
+
+The #688 candidate reconciles the same staging history against this
+released base. Fresh readback matches 121 staging and 286 production
+version/name pairs, with no extra or missing entries in either scope.
+The private staging function still has its exact installed body
+`e14b76c7ddeaa5d55f1c0acd29bf97368ee558af056890f80900aa48a5f61453`
+and owner-only execute ACL. The restored forward file SHA-256 is
+`45479a59b91d9f0830f90dd4c551e69071bb6c595d2484e9430bd2f5db0e6afd`.
+The restored rollback file SHA-256 is
+`b32c5c5097b3316f51d0686b93a7c9d03f516bded415057b10dd1aba27dfc4b4`.
+Both environments exclude this file from pending application. Staging
+retains the existing three separate pending files. The next real
+qualification is the 46-offer Gladiator staging profile. Begin with the
+protected dry run. Bind the exact fresh output before requesting the
+separate staging apply decision. Keep the existing shared schedule and
+monitoring evidence distinct from the staging execution receipt.
+
+The owner requested the next checkpoint after 24 hours, on 16 December
+at 12:43 Europe/London. Preserve the existing 10 Reps external block and
+leave the three future partners outside this work.
+
+**15 December 2026 natural Gladiator production refresh.**
+[Scheduled run 49469238641](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641)
+on `abb058a7e9babf996cec90984873207c52f597f7` applied 29 batches
+and confirmed freshness for 577 offers. Independent postflight found 577
+timestamp changes and zero changes to prices, availability, shipping,
+offer URLs, mapping URLs or price history. Twenty-four offers remained
+held by MASS_OOS and two by catalogue policy. Among the 601 classified
+offers, total unavailability rose from 252 to 276. The 24 changes hit
+the four-offer gross threshold and the 35% total-unavailability cap.
+The net increase of 3.99 percentage points stayed below the five-point
+cap. The two formulation holds stay excluded. The next stock qualification
+must account for such exclusions and verify whether the price and stock
+changes on the 24 exact variants are independently eligible. The fresh-capture idempotency
+check passed with zero write attempts and zero approvals. The Review Queue
+source binding passed. Automatic publication refreshed 26 existing review
+entries with 53 control writes and zero catalogue writes. The retained postflight logical hash
+is `6fc088402bee95fe41c428c89ce6cea82bb2cdba9e93519dc588ae6798be5a7e`.
+[Run artifact](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641/artifacts/16846676653)
+
+**15 December 2026 natural H&B production refresh.** The same scheduled
+run applied 187 offers in 10 batches. Independent postflight verified 35
+two-capture price changes, 152 unchanged confirmations, 35 history rows and
+zero stock changes. Idempotency passed with zero writes. Both native
+£10-to-£20 regular-price returns (offers 4502 and 4512) stayed in review
+as `HARD_PRICE_ANOMALY`. Seasonal history qualified zero of the two
+witnesses. The review publisher created four entries, refreshed 28,
+superseded one and resolved 35 by source, with 137 control writes and zero
+catalogue writes. This verifies ordinary price execution. Seasonal
+qualification remains open and public chart and Deals restrictions continue.
+[H&B artifact](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641/artifacts/16846197619)
+[Review Queue artifact](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641/artifacts/16846554083)
 
 **14 December 2026 mixed seasonal prices — Fit House and Jon's candidate.**
 The shared refresh uses native Shopify GBP quotes and the existing durable

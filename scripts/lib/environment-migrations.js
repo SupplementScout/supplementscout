@@ -15,6 +15,7 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    "20261215002400_enable_pplabs_scheduled_price_observations",
     "20261214190000_enable_receipt_backed_seasonal_anchors",
     "20261214023000_validate_mixed_seasonal_price_evidence",
     "20261214010000_allow_holland_barrett_confirmed_price_registration",
@@ -23,6 +24,7 @@ const EXCLUSIONS = Object.freeze({
     "20261213150000_enable_pplabs_confirmed_price_policy",
     "20261211120000_register_pplabs_existing_offer_scope",
     '20261210175500_reviewed_v4_product_physical_count',
+    "20261209120000_project_reviewed_v3_existing_physical_size",
     // Disk I/O release is production-only; staging reader/schema remains unchanged.
     '20261210055351_narrow_automation_review_queue_page',
     // H&B partial-source policy changes an existing production-only validator.
@@ -217,6 +219,7 @@ const EXCLUSIONS = Object.freeze({
     "20261021190000_correct_ghost_lifestyle_energy_drink_metadata",
   ]),
   PRODUCTION: Object.freeze([
+    "20261209120000_project_reviewed_v3_existing_physical_size",
     // Superseded, never applied: preserve the merged SQL and its seal.
     "20261109100000_add_owner_catalogue_withdrawal_lifecycle",
     "20261031120000_add_verified_automation_review_stock_transition_reader",
@@ -257,6 +260,7 @@ const EXCLUSIONS = Object.freeze({
 // and the migration selector cannot disagree about the current ledger.
 const APPLIED_EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    "20261209120000_project_reviewed_v3_existing_physical_size.sql",
     "20260926100000_create_ra004_staging_10reps_retailer.sql",
     "20260926110000_add_ra004_staging_interface_compatibility.sql",
     "20260927103000_consolidate_ra004_supabase_ownership_interfaces.sql",

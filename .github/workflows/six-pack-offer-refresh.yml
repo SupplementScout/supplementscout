@@ -84,8 +84,7 @@ jobs:
 
       - name: Fresh live-source dry-run
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SIX_PACK_SYNC_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
           OPERATION: ${{ inputs.operation || 'automatic' }}
         run: |
           reviewed_args=()
@@ -145,8 +144,7 @@ jobs:
       - name: Verify idempotency against a fresh source capture
         if: ${{ github.event_name == 'schedule' || inputs.operation == 'apply' || inputs.operation == 'reviewed-mass-oos-apply' }}
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SIX_PACK_SYNC_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
           OPERATION: ${{ inputs.operation || 'automatic' }}
         run: |
           verification_args=()
@@ -295,8 +293,7 @@ jobs:
 
       - name: Fresh reviewed live-source preflight
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SIX_PACK_SYNC_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
         run: |
           for attempt in 1 2 3 4 5; do
             node scripts/six-pack-offer-refresh.js \
@@ -349,8 +346,7 @@ jobs:
         id: reviewed-idempotency
         continue-on-error: true
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SIX_PACK_SYNC_VALIDATOR_DATABASE_URL: ${{ secrets.JONS_SYNC_VALIDATOR_DATABASE_URL }}
         run: |
           for attempt in 1 2 3 4 5; do
             node scripts/six-pack-offer-refresh.js \

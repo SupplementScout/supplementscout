@@ -1,11 +1,12 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const { Module } = require("node:module");
 const test = require("node:test");
 const { buildExistingOfferUpdatePlan } = require("./lib/retailer-offer-sync/existing-offer-plan");
-const { buildRowManifestStateRequests, readRowManifestState } = require("./lib/reviewed-catalogue-state");
+const { buildRowManifestStateRequests, projectRowManifestOfferSyncState, readRowManifestState } = require("./lib/reviewed-catalogue-state");
 const { buildVerifiedNoChangeDryRun } = require("./verified-no-change-offer-refresh");
 
 process.env.RETAILER_REFRESH_PROFILE = "gladiator-nutrition";
@@ -280,6 +281,103 @@ test("Gladiator STAGING full bounded rows project into 46 closed verified-no-cha
   }
 });
 
+test("the exact staging sample validates selected confirmations and accounts for the complete manifest", async t => {
+  const scope = require("./lib/retailer-offer-sync/exact-confirmation-scope");
+  const { sealArtifact } = require("./lib/retailer-offer-sync/artifacts");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "exact-staging-confirmations-"));
+  const relative = "config/retailers/staging-sample.json";
+  const file = path.join(root, relative);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  t.after(() => {
+    fs.unlinkSync(file);
+    fs.rmdirSync(path.dirname(file));
+    fs.rmdirSync(path.join(root, "config"));
+    fs.rmdirSync(root);
+  });
+
+  const manifestIds = stagingManifest.rows.map(row => String(row.offer_id));
+  const [offerId, deferredId, ...reviewIds] = manifestIds;
+  const projectRef = "hxnrsyyqffztlvcrtgbf";
+  const targetIdentity = `supplementscout-staging:${projectRef}`;
+  const bounded = projectRowManifestOfferSyncState(stagingBoundedState({ rows: [stagingManifest.rows[0]],
+    target_environment: "STAGING", target_project_ref: projectRef }));
+  const [offer] = bounded.offers;
+  const [mapping] = bounded.retailer_products;
+  const sourceHash = "a".repeat(64);
+  const observation = engine.verificationRecord({ retailer: bounded.retailer, product: bounded.products[0],
+    variant: bounded.product_variants[0], mapping, offer }, { external_product_id: mapping.external_product_id,
+    external_variant_id: mapping.external_variant_id, price: offer.price, in_stock: offer.in_stock, url: offer.url,
+    external_url: mapping.external_url }, sourceHash, CAPTURED_AT);
+  const { result } = buildVerifiedNoChangeDryRun([observation], { expectedCount: 1, targetEnvironment: "STAGING",
+    targetProjectRef: projectRef, sourceSnapshotSha256s: [sourceHash], now: new Date(CAPTURED_AT) });
+  assert.equal(result.planned, 1);
+  const changedFields = { price: false, stock: false, url: false, blocked: false };
+  const row = { offer_id: offerId, action: "VERIFY_NO_CHANGE", changed_fields: changedFields,
+    expected_deltas: require("./lib/retailer-offer-sync/action-contract").deltasForChanges(changedFields),
+    atomic_plan: result.report.approvedRows[0].importPlan };
+  const artifact = sealArtifact({ rows: [row], expected_deltas: row.expected_deltas,
+    source_captured_at: CAPTURED_AT, source_snapshot_fingerprint: sourceHash, state: "DRY_RUN_READY", block: null });
+  const binding = engine.migrationBinding("STAGING");
+  const proof = { active: "b".repeat(64), historical: "c".repeat(64), mapped_source: "d".repeat(64) };
+  const evidence = { schema_version: 1, kind: "owner-approved-exact-confirmation-subset", authority: "synthetic-test",
+    segment: "staged_sample", retailer_id: 12, retailer_slug: stagingConfig.retailer_slug, target_environment: "STAGING",
+    target_project_ref: projectRef, target_database_identity: targetIdentity, approved_manifest_sha256: stagingConfig.manifest_sha256,
+    active_count: manifestIds.length, execution_count: 1, review_count: reviewIds.length,
+    execution_offer_ids: [offerId], execution_ids_sha256: scope.idsHash([offerId]), review_offer_ids: reviewIds,
+    deferred_confirmation_offer_ids: [deferredId], source_evidence: { staging_dry_run_sha256: "e".repeat(64) },
+    expected_migration_fingerprint: binding.fingerprint, expected_migration_count: binding.versions.length,
+    active_state_sha256: proof.active, historical_state_sha256: proof.historical, mapped_source_fingerprint: proof.mapped_source };
+  function profile(value = evidence) {
+    fs.writeFileSync(file, JSON.stringify(value));
+    return { ...stagingConfig, exact_confirmation_scope: { segment: value.segment, authority: value.authority,
+      path: relative, sha256: sha256(file), target_environment: "STAGING" } };
+  }
+  const approvedProfile = profile();
+  const approval = scope.loadExactConfirmationScope(root, approvedProfile);
+  const runnerPath = path.join(ROOT, "scripts/fit-house-offer-refresh.js");
+  const runner = new Module(runnerPath, module);
+  runner.filename = runnerPath;
+  runner.paths = Module._nodeModulePaths(path.dirname(runnerPath));
+  runner.require = function fixtureRequire(name) {
+    if (name === "./lib/retailer-offer-sync/mixed-refresh-profiles") return { sharedRunnerProfile: () => approvedProfile };
+    if (name === "./lib/retailer-offer-sync/exact-confirmation-scope") {
+      return { ...scope, loadExactConfirmationScope: (_root, config) => scope.loadExactConfirmationScope(root, config) };
+    }
+    return Module.prototype.require.call(this, name);
+  };
+  runner._compile(fs.readFileSync(runnerPath, "utf8") + `
+    git = operation => operation === "branch" ? "main" : "";
+    readState = async () => { throw new Error("STAGING_READ_BOUNDARY"); };
+  `, runnerPath);
+  const run = { target: "staging", spec: { ref: projectRef, identity: targetIdentity }, binding, capturedAt: CAPTURED_AT,
+    snapshot: { source_diagnostic: { pagination_completed: true } }, isolateUnsafe: true,
+    classification: { state: "DRY_RUN_READY_WITH_REVIEW", rows: [row, { offer_id: deferredId, action: "VERIFY_NO_CHANGE" }],
+      quarantined_rows: reviewIds.map(offer_id => ({ offer_id })) },
+    artifacts: [artifact], exactConfirmationState: proof };
+  const now = Date.parse(CAPTURED_AT);
+  const validations = [{ request: { artifact, validation_expires_at: new Date(now + 60_000).toISOString() },
+    result: { valid: true, status: "DRY_RUN_VALIDATED", row_count: 1 } }];
+  const check = candidate => scope.enforceExactConfirmationScope(candidate, approval, validations, approvedProfile, now);
+
+  assert.equal(check(run).deferred_confirmation_count, 1);
+  assert.deepEqual(runner.exports.selectApprovedScopeSegment(run.classification.rows, run.classification, stagingManifest, approval.segment), [row]);
+  const args = { target: "staging", mode: "apply", scopeSegment: approval.segment, isolateUnsafe: true };
+  await assert.rejects(runner.exports.executeRefresh(args, {}), /STAGING_READ_BOUNDARY/);
+  for (const change of [{ scopeSegment: undefined }, { target: "production" }, { isolateUnsafe: false }]) {
+    await assert.rejects(runner.exports.executeRefresh({ ...args, ...change }, {}), /staging exact confirmation requires its approved segment/);
+  }
+  assert.throws(() => check({ ...run, target: "production" }), /unsupported execution context/);
+  assert.throws(() => check({ ...run, exactConfirmationState: { ...proof, active: "0".repeat(64) } }), /source\/DB state drift/);
+  for (const action of ["UPDATE_STOCK", "UPDATE_PRICE"]) {
+    const rows = [row, { offer_id: deferredId, action }];
+    assert.throws(() => check({ ...run, classification: { ...run.classification, rows } }), /additional\/changed executable classifier rows/);
+  }
+  const overlapping = profile({ ...evidence, deferred_confirmation_offer_ids: [offerId] });
+  assert.throws(() => scope.loadExactConfirmationScope(root, overlapping), /duplicate offer IDs/);
+  const wrongTarget = profile({ ...evidence, target_environment: "PRODUCTION" });
+  assert.throws(() => scope.loadExactConfirmationScope(root, wrongTarget), /approval environment mismatch/);
+});
+
 test("Gladiator OOS limits match the shared read-only validator policy", () => {
   const assertCompatible = (profile) => {
     const guardrails = profile.guardrails;
@@ -312,7 +410,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // A single native quote can screen candidates before the independent two-capture proof.
     // Unknown Shopify availability is retained as evidence and held before planning.
     "scripts/lib/retailer-offer-sync/classifier.js": "8950d4dd953d6f58a827b861f46525038896f53e95493cce0a8b6dfff6e603ce",
-    "scripts/lib/shopify-snapshot-reader.js": "07a33efbc306a2ad6b9c5d0a282116f82606114ca6f8d3129870e553090a80a2",
+    "scripts/lib/shopify-snapshot-reader.js": "dd3dd8f22dd6ff79106a45f6a55f69ab96a340d9747a1ebb6eacf53d4c033fd2",
+    "scripts/lib/bounded-source-fetch.js": "fd9da375080f39241e22b8380a4989ac5d78c3a3e289e5a080e4c282dd66f91e",
     // All sealed plans now pass read-only identity validation before any approval.
     "scripts/reviewed-catalogue-package-executor.js": "ddfa571eba1b11266be79ce4961a90f69a24f3354ddb2448aa28cd934d162e3e",
     // Phase 14B preserves numeric source options in explicit identity-only v5.
@@ -522,7 +621,9 @@ test("Gladiator manual apply reuses the scheduled guarded flow without changing 
   // Keep confirmed price child approvals within the original capture window.
   // Bind exact seasonal history to the capture-bound approval window.
   // Mapped source comparison preserves unknown stock across both captures.
-  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "691a2548f17be657483c08906ee30ec94eef93205e39e84d351c2750174e23ac");
+  // Staging uses the existing approval transaction that binds both parent and child.
+  // An exact staging confirmation can leave explicitly identified unchanged offers outside the sample.
+  assert.equal(sha256Text(path.join(ROOT, "scripts/fit-house-offer-refresh.js")), "174835c533c7942842fb8052494261c6e4b2fea5fe7e2da6add150d088bd79eb");
   assert.doesNotMatch(runtime, /retailer_id\s*={2,3}\s*15|config\.retailer_id\s*={2,3}\s*15/);
   assert.match(gladiatorJob, /github\.event_name == 'workflow_dispatch'/);
   assert.match(gladiatorJob, /inputs\.operation == 'dry-run'[\s\S]*inputs\.operation == 'review-only'/);
