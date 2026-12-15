@@ -8,6 +8,7 @@ const { createManualDryRunPlanner, loadDryRunArtifact, runImportRows, writeDryRu
 const { withEbayPlanExecutor } = require("./ebay-offer-canary-executor");
 const { buildVerifiedNoChangeDryRun } = require("./verified-no-change-offer-refresh");
 const { buildExistingOfferUpdatePlan } = require("./lib/retailer-offer-sync/existing-offer-plan");
+const { canonicalJson } = require("./lib/canonical-json");
 const { canonicalTimestamp } = require("./lib/canonical-timestamp");
 const { confirmedPricePolicyFor, ordinaryPriceOnlyOfferIds } = require("./lib/retailer-offer-sync/classifier");
 const { deltasForExistingOfferPlan, sumDeltas } = require("./lib/retailer-offer-sync/action-contract");
@@ -469,9 +470,13 @@ async function buildSource(scope, config, fetchImpl = fetch, tokenOverride = nul
   if (String(exact.itemId) !== scope.external_variant_id || String(exact.legacyItemId) !== scope.external_product_id) fail(`Direct eBay item identity drift for offer ${scope.offer_id}`);
   const shippingAvailability = (Array.isArray(exact.estimatedAvailabilities) ? exact.estimatedAvailabilities : [])
     .filter(entry => Array.isArray(entry?.deliveryOptions) && entry.deliveryOptions.includes("SHIP_TO_HOME"));
+  const nativePriceTerms = exact.marketingPrice != null || exact.availableCoupons === true
+    ? sha256(canonicalJson({ marketing_price: exact.marketingPrice ?? null, available_coupons: exact.availableCoupons === true }))
+    : null;
   return {
     ...evaluateItem(scope, exact, { ...DEFAULT_POLICY, affiliate_campaign_configured: true }),
     shipping_availability_status: shippingAvailability.length === 1 ? shippingAvailability[0].estimatedAvailabilityStatus || null : null,
+    ...(nativePriceTerms ? { native_price_terms_sha256: nativePriceTerms } : {}),
     source_retry: { attempts: fetched.attempts, retry_count: fetched.retry_count },
     http_metadata: { status },
   };

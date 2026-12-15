@@ -1539,6 +1539,24 @@ Keep verified
 ordinary prices on the existing path and qualify a genuine promotion before
 enabling seasonal treatment for eBay.
 
+**15 December 2026 eBay native price terms binding.** An independently
+confirmed eBay price or restock could previously retain the same payable
+price when the native reference price, discount, pricing treatment or
+coupon availability changed. The existing Browse capture now binds those
+terms by SHA-256 in its offer source fingerprint. The approval artifact keeps the digest and preserves the previous shape for sources
+that do not report a promotion or coupon. Source terms drift retains the
+affected offer for review using the existing price and restock controls.
+The comparison uses the existing Browse requests and execution permissions.
+[eBay Buy API requirements](https://developer.ebay.com/api-docs/buy/static/buy-requirements.html)
+
+The 131-test eBay suite passed, including a stable promotion that
+qualified an ordinary price change and a changed reference price that
+held the same payable price for review. Coupon and restock regressions
+passed. Quick and Full passed in an isolated artifact directory.
+The first natural capture after release remains necessary to verify the
+comparison. A valid regular-price anchor and separate observation
+approval remain prerequisites for seasonal execution.
+
 **14 December 2026 mixed seasonal prices — Fit House and Jon's candidate.**
 The shared refresh uses native Shopify GBP quotes and the existing durable
 price observations for exact seasonal discounts and returns. Two identical
