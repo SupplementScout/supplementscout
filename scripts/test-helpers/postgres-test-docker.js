@@ -90,7 +90,13 @@ function lookup(name, owner, options) {
 
 function start(args, options) {
   const launch = parseLaunch(args);
-  if (managed.get(launch.name)?.watcher) return failure("Test PostgreSQL name is already owned by this process");
+  const previous = managed.get(launch.name);
+  if (previous) {
+    // Callers address their container by name. Once two callers have claimed
+    // the same name, only the original watchdog can safely remove it by ID.
+    if (previous.watcher) previous.contested = true;
+    return failure("Test PostgreSQL name may only be used once per process");
+  }
   const image = imageFor(launch, options);
   if (image.error) return image.error;
   const owner = randomUUID();
@@ -121,6 +127,7 @@ function cleanup(args, options) {
   const name = args.at(-1);
   const entry = managed.get(name);
   if (!entry) return failure("Refusing to clean up an unowned test PostgreSQL container");
+  if (entry.contested) return failure("Contested test PostgreSQL name is reserved for its watchdog");
   if (!entry.watcher) return { status: 0, stdout: "", stderr: "" };
   const found = lookup(name, entry.owner, options);
   if (found.error) return found.error;

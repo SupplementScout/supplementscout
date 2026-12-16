@@ -40,6 +40,13 @@ async function waitForInventory(expected, timeout = 15_000) {
 async function worker(name, mode) {
   ok(start(name));
   console.log("CONTAINER_STARTED");
+  if (mode === "collision") {
+    const id = ok(docker(["inspect", "--format", "{{.Id}}", name]));
+    assert.notEqual(start(name).status, 0);
+    assert.notEqual(cleanup(name).status, 0);
+    assert.equal(ok(docker(["inspect", "--format", "{{.Id}}", name])), id);
+    return;
+  }
   if (mode === "failure") {
     try { assert.fail("intentional test failure"); }
     finally { ok(cleanup(name)); }
@@ -121,6 +128,11 @@ async function lifecycle(t) {
     const child = await workerReady(t, unique("timeout"), "hold");
     assert.ok(child.child.kill("SIGKILL"));
     await child.exit;
+    await waitForInventory(before);
+  });
+  await t.test("a duplicate name in one process cannot remove a different test's container", async t => {
+    const child = await workerReady(t, unique("collision"), "collision");
+    assert.equal((await child.exit)[0], 0, child.stderr());
     await waitForInventory(before);
   });
   await waitForInventory(before);
