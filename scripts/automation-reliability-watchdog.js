@@ -149,6 +149,7 @@ function loadConfig(file = CONFIG_PATH, env = process.env) {
         baseline.closeout_counts.source_missing,
     "Watchdog closeout queue counts do not reconcile",
   );
+  const workflowProfiles = new Map();
   for (const profile of config.retailers) {
     invariant(profile.job_name === undefined || /^[a-z0-9-]+$/.test(profile.job_name), `Watchdog job binding is invalid for retailer ${profile.id}`);
     invariant(profile.enabled === undefined || typeof profile.enabled === "boolean", `Watchdog enabled flag is invalid for retailer ${profile.id}`);
@@ -192,6 +193,11 @@ function loadConfig(file = CONFIG_PATH, env = process.env) {
           profile.stages.capture.length > 0,
       `Watchdog workflow stage binding is invalid for retailer ${profile.id}`,
     );
+    if (profile.workflow) {
+      const profiles = workflowProfiles.get(profile.workflow) || [];
+      profiles.push(profile);
+      workflowProfiles.set(profile.workflow, profiles);
+    }
     if (profile.review_publication !== undefined) {
       invariant(
         profile.review_publication &&
@@ -243,6 +249,15 @@ function loadConfig(file = CONFIG_PATH, env = process.env) {
         `Watchdog allowed stale offer IDs are invalid for retailer ${profile.id}`,
       );
     }
+  }
+  for (const [workflow, profiles] of workflowProfiles) {
+    if (profiles.length < 2) continue;
+    const jobs = profiles.map(profile => profile.job_name);
+    invariant(jobs.every(Boolean) && new Set(jobs).size === jobs.length,
+      `Watchdog shared workflow ${workflow} requires distinct retailer job names`);
+    const prefixes = profiles.map(profile => profile.artifact_name_prefix).sort();
+    invariant(prefixes.every((prefix, index) => prefix && (index === 0 || !prefix.startsWith(prefixes[index - 1]))),
+      `Watchdog shared workflow ${workflow} requires non-overlapping retailer artifact prefixes`);
   }
   return config;
 }
