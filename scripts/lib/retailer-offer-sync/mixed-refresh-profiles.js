@@ -22,8 +22,9 @@ function sharedRunnerProfile(profile) {
 }
 
 function mixedRefreshContract(profile) {
-  // Jon's owns its runner. Six Pack and other legacy producers keep their own contract.
+  // Jon's and Whey Okay use dedicated mixed batch runners.
   if (profile === "jons-supplements") return { retailerId: "10" };
+  if (profile === "whey-okay") return { retailerId: "3" };
   const config = sharedRunnerProfile(POSTFLIGHT_ALIASES[profile] ?? profile);
   return config ? { retailerId: String(config.retailer_id) } : null;
 }
