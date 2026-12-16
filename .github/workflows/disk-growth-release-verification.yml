@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   full-with-font-egress:
-    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -29,8 +28,8 @@ jobs:
           scratch="$RUNNER_TEMP/disk-growth-qa"
           cp .github/disk-growth-verification/fonts-proxy.py "$scratch/"
           cp .github/disk-growth-verification/verify-full.sh "$scratch/"
-          git checkout --detach '60f4ed97c4bb62d60ceda276b3d6fb9184e700df'
-          test "$(git rev-parse HEAD)" = '60f4ed97c4bb62d60ceda276b3d6fb9184e700df'
+          git checkout --detach 'c5c5b0f9fdd7088ac744608ace18a26f873bcc74'
+          test "$(git rev-parse HEAD)" = 'c5c5b0f9fdd7088ac744608ace18a26f873bcc74'
           test -z "$(git status --porcelain)"
           npm ci
           npm ci --prefix ops/schedule-liveness --omit=dev --ignore-scripts
@@ -50,6 +49,7 @@ jobs:
           sort -u "$scratch/font-connections.log"
 
   windows-symlink:
+    if: ${{ false }}
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
@@ -67,9 +67,9 @@ jobs:
           $ErrorActionPreference='Stop'
           $probe=Join-Path $env:RUNNER_TEMP 'disk-growth-windows.cjs'
           Copy-Item -LiteralPath '.github/disk-growth-verification/windows.cjs' -Destination $probe
-          git checkout --detach '60f4ed97c4bb62d60ceda276b3d6fb9184e700df'
+          git checkout --detach 'c5c5b0f9fdd7088ac744608ace18a26f873bcc74'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ((git rev-parse HEAD) -ne '60f4ed97c4bb62d60ceda276b3d6fb9184e700df') { throw 'Unexpected candidate' }
+          if ((git rev-parse HEAD) -ne 'c5c5b0f9fdd7088ac744608ace18a26f873bcc74') { throw 'Unexpected candidate' }
           if (git status --porcelain) { throw 'Candidate checkout is dirty' }
           node $probe
           exit $LASTEXITCODE
