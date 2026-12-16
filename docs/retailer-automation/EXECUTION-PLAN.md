@@ -24,6 +24,18 @@ and commercial snapshot SHA-256 is
 Hosted independent postflight SHA-256 is
 `16dc3ada95857adb600446d3d726b86a0ff525f00df06c99028c669989aed466`.
 
+At 02:52 UTC all 1,450 expired candidates matched current evidence.
+10 Reps accounted for 865, the latest sealed publications held 373,
+and 211 fell outside the exact released manifests. The remaining eBay
+offer 2695 failed `CANONICAL_GTIN_INVALID` and `GTIN_MISMATCH` on the
+current source. The publisher retained historic review 619, whose
+approved evidence expired and has zero execution requests. That approval
+grants no current write authority. Zero cases were unexplained and zero
+expired offers qualified for immediate writes in this snapshot. The raw
+freshness measure includes every held and externally blocked offer.
+Read-only scope reconciliation SHA-256 is
+`f84661a2791027d3b030062655c7e1224bb5ba8bd2103c50fc71f23709f034d4`.
+
 ## 16 December 2026 Discount Supplements source qualification
 
 The bounded native quote check at 02:01 UTC matched offers 774, 775 and
