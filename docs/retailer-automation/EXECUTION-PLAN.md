@@ -1,5 +1,44 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 GYM HIGH production reconciliation
+
+The [scheduled source monitor](https://github.com/SupplementScout/supplementscout/actions/runs/49677018326)
+read 26 parents and 70 exact source rows with zero writes. It found 37
+regular-price quotes and four discounts. All four discounts were on
+parent 3449, outside the approved 66-offer scope and without production
+bindings. The one approved identity exception remained in review.
+The source scope evidence SHA-256 is
+`14b42d08cae8e9e7ae23dcbdf51d383d8283a3abc6fa6715f48724aa5ad009e5`.
+
+The [natural commercial run](https://github.com/SupplementScout/supplementscout/actions/runs/49681744315)
+was created at 00:16 UTC on `703b038970d90ae7f15c4450c42fe743f6c58768`.
+Independent production readback matched 65 consumed approvals and source
+timestamps. The database postflight passed for all 65 confirmed offers,
+with 49 daily observations and zero price, stock, shipping, URL, mapping
+or commercial history changes. The single review card refreshed with zero
+catalogue writes and one sealed production publication. The independent
+public read found 46 fresh and one expired candidate at 00:23 UTC.
+
+The workflow remains failed at fresh-source idempotency because the
+first Store API page returned `SOURCE_HTTP_ERROR`. A separate fresh
+read-only source capture at 00:22 UTC matched the existing reviewed
+identity fingerprint and all price, stock, canonical URL and variant
+fields for the same 65 offers. The one identity hold stayed in review.
+Independent reconciliation SHA-256 is
+`824912df78f86289ca2e176c13163436f3da8448e8a99abe1d99b37d00b55866`.
+No historical operation was replayed. A positive result in the hosted
+postcondition still needs a naturally delivered execution with a healthy
+source. The retained evidence does not identify the provider HTTP status
+or establish a code defect.
+
+The 00:20 UTC 14-profile commercial capture recorded 2,644 fresh and
+2,126 expired out of 4,770 while GYM HIGH was completing execution.
+It captured 43 current GYM HIGH offers at that time. The later independent
+read above verified the final 46. Since the 22:17 snapshot, 223 eBay,
+105 Simply Supplements and one Dolphin offer passed the freshness limit.
+The 10 Reps feed still accounts for 865 expired candidates. The snapshot
+SHA-256 is `b83e0c588dfe9a3b0e32e89a451011bfd21b0ff6df02aeb3beb7a3cbee6e4b77`.
+
 ## 15 December 2026 6 Pack natural execution
 
 [Scheduled run 49669963485](https://github.com/SupplementScout/supplementscout/actions/runs/49669963485)
