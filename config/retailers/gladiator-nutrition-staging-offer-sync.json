@@ -65,5 +65,13 @@
     "allowed_fields": ["price", "in_stock", "last_checked_at"],
     "maximum_price_change_ratio": 0.25,
     "maximum_price_change_absolute_gbp": "20.00"
+  },
+  "require_exact_confirmation_scope": true,
+  "exact_confirmation_scope": {
+    "target_environment": "STAGING",
+    "segment": "gladiator_staging_sample",
+    "authority": "owner-chat-2026-12-16-gladiator-staging-exact-12",
+    "path": "config/retailers/gladiator-nutrition-staging-exact-confirmations-2026-12-16.json",
+    "sha256": "abbf66b9f17e89b333ba32d89b5800869a30f5a41be1bbefa5f005648caf1476"
   }
 }
