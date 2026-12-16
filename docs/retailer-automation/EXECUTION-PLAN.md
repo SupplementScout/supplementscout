@@ -56,12 +56,22 @@ zero. The price change recorded one history row. Stock, URLs and
 mappings had zero changes. Fresh-source idempotency proposed zero
 executable commercial changes and kept the same exact partition.
 
-The 99 reviewed offers include 28 source HTTP 404 responses, 67 identity
-holds, three policy holds and one commercial hold. The protected queue
-publication made 167 operations and zero catalogue writes. Independent
-readback confirmed one seal, 223 fresh and 92 expired public candidates
-out of 315, up from zero fresh at 01:30 UTC. The seasonal observation
-producer remains disabled and this run did not execute a stock change.
+The 99 source-classified review rows include 28 source HTTP 404
+responses, 67 identity holds, three policy holds and one commercial
+hold. The protected queue publication made 167 operations and zero
+catalogue writes. Independent readback confirmed one seal, 223 fresh
+and 92 expired public candidates out of 315, up from zero fresh at
+01:30 UTC. The seasonal observation producer remains disabled and this
+run did not execute a stock change.
+
+The released #693 projector verified the exact eight availability-only
+cases from the prior backtest. The native source reported home delivery
+out of stock on all eight. Published cards for offers 2620, 2628, 2630,
+2639, 2675, 2690, 2727 and 4731 are `POLICY_REVIEW` and `MANUAL_REVIEW`.
+Independent production readback found all eight pending with zero
+execution requests. Their catalogue availability and timestamps were
+unchanged. The exact readback SHA-256 is
+`7da0d682f82b214e4fb7c3a4beebb8bcdac8efd2c81c3c4148481e1aff7cbb84`.
 Refresh artifact `16953105805` is hashed
 `e80c3282857d20a3b8d1749664767dfe1a43a4d40b2a42ebdc5653f5bf832fdb`.
 Queue artifact `16951873518` is hashed
