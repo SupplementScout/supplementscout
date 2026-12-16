@@ -1,5 +1,27 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 registered producers and independent price evidence
+
+A read-only production check across the 14 profiles found six enabled
+identity-proven observation producers. GYM HIGH, Fit House and Jon's
+have `eligible-after-separate-approval` public-use settings. PPLabs,
+Gladiator and H&B have `blocked` public-use settings. Whey Okay, Simply
+Supplements, 6 Pack and eBay have inactive entries. Discount Supplements,
+Dolphin, KIOR and 10 Reps have no registered producer. This does not affect
+the existing ordinary-price paths or their legacy price-history behavior.
+
+Since the Gladiator migration readback at 18:16 UTC, the existing
+price history contains 727 proven daily observations for these profiles:
+49 GYM HIGH, 238 Fit House and 440 Jon's. Fourteen other Jon's
+observations are quarantined: 11 identity-series resets and three returns
+from out of stock. These rows cannot serve as verified regular-price
+evidence. No newly proven delivered-price change was recorded in this
+identity-proven window. eBay's separately verified ordinary price change
+still has its existing price-history row. The first PPLabs and Gladiator
+producer runs are still due. No permissions or publication settings were
+changed. The read-only evidence SHA-256 is
+`0f32c9ddde5514d39ae8bcb0706d48a0fbe06036b78938b1f9420ec723375361`.
+
 ## 16 December 2026 KIOR natural execution
 
 [Scheduled run 49707115551](https://github.com/SupplementScout/supplementscout/actions/runs/49707115551)
