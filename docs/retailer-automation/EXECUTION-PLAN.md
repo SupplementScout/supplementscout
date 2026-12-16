@@ -1,5 +1,40 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 Gladiator and H&B natural production execution
+
+[Scheduled run 49712657609](https://github.com/SupplementScout/supplementscout/actions/runs/49712657609)
+was created at 03:45 UTC on `703b038970d90ae7f15c4450c42fe743f6c58768`.
+Gladiator started within five seconds. Its first natural observation run
+after ledger 287 passed guarded apply, independent database postflight and
+fresh-source zero-write idempotency. Independent readback matched 577
+timestamps and all 29 consumed, first-attempt receipts. There were 567
+proven daily observations bearing `PUBLICATION_BLOCKED`, zero price or
+stock changes and zero commercial price-history changes. Formulation
+holds 4111 and 4217 kept their previous values and timestamps. Review
+Queue refreshed 26 cards in one sealed publication, with zero catalogue
+writes. The 24 new unavailable variants were also price changes. A
+read-only comparison with the existing proportional assessment kept
+them in review on gross, total and four concentrated-family checks.
+The same comparison kept 15 Discount Supplements stock changes in
+review on gross and three concentrated-family checks. Both unchanged
+controls passed. No guard or runtime setting was changed.
+
+H&B initially qualified 189 rows (188 timestamp confirmations and a
+GBP 19.99 to GBP 18.74 price change on offer 4608). The two mapped source
+fingerprints matched. The apply validator failed before any offer or
+control write with `RSBI_SOURCE_HASH_MISMATCH`, on the exact one-offer
+price batch. The native Partnerize capture string ended in `.930Z`.
+The existing atomic plan builder canonicalises the same instant to
+`.93Z`, whereas the immutable batch keeps the reader string. The SQL
+validator correctly requires both source bindings to agree. Production
+readback found zero H&B parent plans, zero new timestamps and unchanged
+GBP 19.99 on 4608. A separate successful H&B queue publication performed
+34 operations, including 30 current holds, and zero catalogue writes.
+Prepare the reader timestamp correction using the shared normaliser.
+The next natural execution must verify H&B apply and idempotency.
+Readback and proportional comparison SHA-256 is
+`f4d964fb051efbe1a222356bb2b7b6b1a85592ba99fc093c5872a971237a4d4e`.
+
 ## 16 December 2026 registered producers and independent price evidence
 
 A read-only production check across the 14 profiles found six enabled
@@ -2637,8 +2672,8 @@ the common rule continue to use that rule.
 | 6 Pack Supplements | Earlier atomic price changes verified. Latest natural postflight, zero-write idempotency and publication verified for 334 confirmations. | Gated seasonal path released. Conditional ledger 288 to 289 qualified offline. Producer disabled pending Whey Okay closeout and separate authority. | Latest 170 holds: 114 identity, 13 missing variant and 43 aggregate stock. All 123 expired public candidates in review. Earlier manual execution is separate. | 12-15 23:04, PASS, [run 49669963485](https://github.com/SupplementScout/supplementscout/actions/runs/49669963485) | 268 / 123 |
 | eBay UK | Natural execution verified 223 offers, including one price and one history row. Postflight, zero-write idempotency and publication passed. | Native offers still lack a usable marketing reference and historical pair. Producer remains disabled. | Exact restocks supported. #693 naturally verified eight availability-only holds published to policy review with zero execution requests. 28 HTTP 404 offers isolated. | 12-16 01:31, PASS, [run 49693508680](https://github.com/SupplementScout/supplementscout/actions/runs/49693508680) | 223 / 92 |
 | 10 Reps | Mixed path released. The permanent authenticated feed remains externally blocked. | Qualify source and history once James supplies a working permanent feed. | Last natural source read returned HTTP 403 before any write. The external endpoint will not be re-probed without new retailer evidence. | 12-15 22:11, external HTTP 403, [run 49660171715](https://github.com/SupplementScout/supplementscout/actions/runs/49660171715) | 0 / 865 |
-| Gladiator Nutrition | Mixed path released. Previous natural execution verified 577 offers, postflight, idempotency and publication. | Ledger 287 enabled the Shopify observation producer. Await its first natural production cycle and an eligible seasonal event. | 24 mixed holds and two formulation exclusions protected. Staging source/validator verified 12 exact confirmations read-only. Await the separately authorised staging write, isolation, postflight and scheduler closeout. | 12-15 05:13, PASS, [run 49469238641](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641) | 325 / 26 |
-| Holland & Barrett | Natural execution verified 35 two-capture prices, postflight and idempotency. | Partnerize observation path active. Two £10-to-£20 returns lacked the required independently proven durable anchor. | Exact identity, partial-source and publication restrictions preserved. `PUBLICATION_BLOCKED` and existing anonymous raw SELECT remain in force. | 12-15 05:13, PASS, [run 49469238641](https://github.com/SupplementScout/supplementscout/actions/runs/49469238641) | 187 / 32 |
+| Gladiator Nutrition | Mixed path released. Latest 577 confirmations, independent postflight, idempotency and publication passed. | Ledger 287 producer verified with 567 proven daily observations, all publication blocked. Await an eligible seasonal event. | The 24 mixed holds and both formulation exclusions were preserved. Staging exact read-only qualification is complete. Protected staging write, isolation and scheduler verification remain due. | 12-16 03:45, lane PASS, [run 49712657609](https://github.com/SupplementScout/supplementscout/actions/runs/49712657609) | 325 / 26 |
+| Holland & Barrett | Prior natural execution verified 35 two-capture prices. Latest apply stopped on the exact timestamp binding before any write. Review Queue publication passed separately. | Partnerize observation path active. Two £10-to-£20 returns lack independently proven durable anchors. | `PUBLICATION_BLOCKED`, existing anonymous raw SELECT, identity and partial-source guards remain in force. Use the existing reader and normaliser to correct capture binding. | 12-16 03:45, apply FAIL `RSBI_SOURCE_HASH_MISMATCH`, [run 49712657609](https://github.com/SupplementScout/supplementscout/actions/runs/49712657609) | 187 / 32 |
 | PPLabs | Confirmed-price path active with the stricter native limits. Natural apply and independent postconditions passed on the earlier SHA. | Ledger 286 enabled the observation producer with publication blocked. First natural producer cycle still due. | Proportional stock and source binding released. The earlier natural publication passed. Preserve the 09:17 and 21:17 UTC schedule. | 12-15 06:37, PASS, [run 49480779876](https://github.com/SupplementScout/supplementscout/actions/runs/49480779876) | 1102 / 25 |
 
 The retained 6 Pack and eBay execution artifacts contain current commercial
