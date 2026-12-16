@@ -298,13 +298,7 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([
-    Object.freeze({
-      filename: "20261215021500_enable_whey_okay_seasonal_price_evidence.sql",
-      sha256: "110c5f6b7173ce0c8eed52eaebc081ae3534b8d9af541459a9dce8ea8ca490aa",
-      preflight_required: true,
-    }),
-  ]),
+  PRODUCTION: Object.freeze([]),
 });
 
 function migrationIdentifier(filename) {

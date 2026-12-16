@@ -41,6 +41,7 @@ const SEASONAL_PRICE_CLOSEOUT = require("../docs/retailer-automation/evidence/SE
 const SEASONAL_RECEIPT_CLOSEOUT = require("../docs/retailer-automation/evidence/SEASONAL-RECEIPT-CONTINUITY-PRODUCTION-285-CLOSEOUT-2026-12-14.json");
 const PPLABS_OBSERVATIONS_CLOSEOUT = require("../docs/retailer-automation/evidence/PPLABS-PRICE-OBSERVATIONS-PRODUCTION-286-CLOSEOUT-2026-12-15.json");
 const GLADIATOR_SEASONAL_CLOSEOUT = require("../docs/retailer-automation/evidence/GLADIATOR-SEASONAL-PRICE-PRODUCTION-287-CLOSEOUT-2026-12-15.json");
+const WHEY_OKAY_SEASONAL_CLOSEOUT = require("../docs/retailer-automation/evidence/WHEY-OKAY-SEASONAL-PRICE-PRODUCTION-288-CLOSEOUT-2026-12-16.json");
 const HB_OBSERVATIONS = "20261213203000_enable_holland_barrett_price_observations";
 const HB_CONFIRMED_PRICE = "20261214010000_allow_holland_barrett_confirmed_price_registration";
 // A new proposal must not rewrite the inventory behind an already sealed receipt.
@@ -923,35 +924,53 @@ test("production Gladiator seasonal evidence matches the applied 286 to 287 rece
   assert.doesNotMatch(preflight, /INTO v_selected_preflight_blockers|INSERT INTO public\.price_observation_producers/i);
   const rollback = path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`);
   assert.equal(sha256File(rollback), "8511ba004e02aaddcd58eefb6dd274f3522e032564c9f08a28df3e4ef057a603");
-  const current = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(current, contract);
-  assert.equal(current.pre_ledger_count, GLADIATOR_SEASONAL_CLOSEOUT.post_state.ledger_count);
-  assert.equal(current.pre_ledger_fingerprint, GLADIATOR_SEASONAL_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.deepEqual(WHEY_OKAY_SEASONAL_CLOSEOUT.pre_state, GLADIATOR_SEASONAL_CLOSEOUT.post_state);
   assert.ok(!contract.pending.some(entry => entry.filename === filename));
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
 });
 
-test("Whey Okay pending production selection preserves ledger 287 and gates the exact 288 transition", () => {
+test("production Whey Okay seasonal evidence matches the applied 287 to 288 receipt", () => {
   const contract = CONTRACTS.PRODUCTION;
   const filename = WHEY_OKAY_SEASONAL_FILENAME;
   const identifier = filename.slice(0, -4);
   const sha256 = "110c5f6b7173ce0c8eed52eaebc081ae3534b8d9af541459a9dce8ea8ca490aa";
-  assert.deepEqual(contract.pending, [{ filename, sha256, preflight_required: true }]);
-  assert.equal(pendingConfirmation(contract), "b4955254460632b8");
-  const derivation = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(derivation, contract);
+  const pending = WHEY_OKAY_SEASONAL_CLOSEOUT.repository_updates
+    .find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from;
+  assert.deepEqual(pending, [{ filename, sha256, preflight_required: true }]);
+  const historicalContract = {
+    ...contract,
+    ledgerCount: WHEY_OKAY_SEASONAL_CLOSEOUT.pre_state.ledger_count,
+    ledgerFingerprint: WHEY_OKAY_SEASONAL_CLOSEOUT.pre_state.ledger_fingerprint,
+    pending,
+  };
+  assert.equal(pendingConfirmation(historicalContract), "b4955254460632b8");
+  const gladiatorFilename = GLADIATOR_SEASONAL_CLOSEOUT.consumed_pending.ordered_filenames[0];
+  const derivation = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: pending,
+    migrationFiles: fs.readdirSync(SOURCE).filter(file => file <= gladiatorFilename),
+  });
+  assertDerivationMatchesContract(derivation, historicalContract);
   assert.equal(derivation.pre_ledger_count, 287);
   assert.equal(derivation.pre_ledger_fingerprint, GLADIATOR_SEASONAL_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(derivation.post_ledger_count, 288);
   assert.equal(derivation.post_ledger_fingerprint, "4a8a82a49c8f9bb08240803a3bf1556d420abb9ea32fba6ca4e25c81afcf2076");
   assert.equal(derivation.status, "CLOSEOUT_REQUIRED");
-  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+  assert.deepEqual(repositoryCloseoutEvidence({
+    derivation, contract: historicalContract, projectRef: contract.projectRef,
+  }), WHEY_OKAY_SEASONAL_CLOSEOUT);
+  const current = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(current, contract);
+  assert.equal(current.status, "ALREADY_CLOSED");
+  assert.equal(current.pending_count, 0);
+  assert.equal(current.pre_ledger_count, WHEY_OKAY_SEASONAL_CLOSEOUT.post_state.ledger_count);
+  assert.equal(current.pre_ledger_fingerprint, WHEY_OKAY_SEASONAL_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
   assert.equal(migrationBinding("STAGING").versions.length, 121);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
-  const preflight = selectedMigrationPreflightSql(contract.pending[0], SOURCE);
+  const preflight = selectedMigrationPreflightSql(pending[0], SOURCE);
   assert.match(preflight, /automation_review_execution_requests WHERE retailer_id = 3/);
   assert.doesNotMatch(preflight, /INTO v_selected_preflight_blockers|UPDATE public\.price_observation_producers/i);
   const rollback = path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`);

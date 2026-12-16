@@ -1,5 +1,44 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 Whey Okay selected migration applied at ledger 288
+
+The owner replied `zgoda` to the exact Whey Okay package with SHA-256
+`f2bf698467e1c7eb95060dc12c2a7eab105ad2656056c1d303f013628ac93d70`,
+covering one rollback-only rehearsal and one application. This decision
+covered only project `aftboxmrdgyhizicfsfu`, the selected file
+`20261215021500_enable_whey_okay_seasonal_price_evidence.sql`, its sealed
+forward and rollback, and applicator confirmation `b4955254460632b8`.
+
+The refreshed protected preflight passed at ledger 287 with no active
+catalogue plans, review requests or I/O waiters. The paired physical
+capacity sample passed at 06:44 UTC with 16.73 IOPS, 916 kB/s, zero
+queued device operations and 42.7% available memory. The protected
+rehearsal rolled back. Independent readback confirmed the migration
+was absent, the producer was still disabled and the five checked
+function bodies and grants matched their pre-state.
+
+The existing protected applicator committed the exact migration once.
+Independent postflight found one ledger entry, the expected fingerprint
+`4a8a82a49c8f9bb08240803a3bf1556d420abb9ea32fba6ca4e25c81afcf2076`,
+and unchanged counts for products, variants, mappings, offers and price
+history. It verified the expected new registrar and recorder function
+bodies and the same five permission sets. Whey Okay's approved-589
+producer is enabled for standard single purchases. Its public use is
+blocked. PPLabs, H&B and Gladiator remain enabled with publication blocked.
+The exact [applicator receipt](evidence/WHEY-OKAY-SEASONAL-PRICE-PRODUCTION-288-CLOSEOUT-2026-12-16.json)
+has SHA-256 `1cad0326816b043c0fa09a0f683607730ba62d30fae397796942fa881ba65d99`.
+The independent readback SHA-256 is
+`3d9d042f3fecacc4e53e303bb8abf77eee7ceb90834db68efc1d7f0f01378b94`.
+
+The receipt binds the production inventory to ledger 288 and removes
+the consumed selection. After the closeout release, verify the live
+repository/production match and the next natural Whey Okay execution.
+A qualifying seasonal event remains pending. Keep 6 Pack outside the
+selected inventory until that lifecycle is closed and the previously
+isolated candidate matches the actual production recorder and grants.
+Do not repeat the completed migration. The Gladiator staging proposal
+remains unapproved for writes and its validation window has expired.
+
 ## 16 December 2026 renewed protected Whey Okay and staging packages
 
 The exact Whey Okay migration registered by #698 remains pending at
@@ -2823,7 +2862,7 @@ the common rule continue to use that rule.
 | Integration | Ordinary automatic price path | Seasonal discount and regular-price return | Stock and source priority | Latest verified scheduled retailer run (UTC) | Fresh / expired (16 December, 05:27 UTC) |
 | --- | --- | --- | --- | --- | --- |
 | GYM HIGH | Atomic path released. The latest natural postflight verified 65 timestamps with zero price changes. | Atomic seasonal evidence path released. The four observed discounts were outside approved bindings. An eligible event remains pending. | One identity hold published. Hosted fresh-source idempotency failed with `SOURCE_HTTP_ERROR`. Independent fresh read-only capture matched all 65. Reverify the hosted step. | 12-16 00:16, partial verification, [run 49681744315](https://github.com/SupplementScout/supplementscout/actions/runs/49681744315) | 46 / 1 |
-| Whey Okay | Mixed path released. The natural read/apply cycle verified 575 confirmations, postflight, zero-write idempotency and 14 Review Queue refreshes. | EKM witness path released. #698 selected the existing ledger 287 to 288 migration. The producer is disabled until the protected SQL lifecycle completes. | Four aggregate stock holds, ten missing variants and 170 expired available offers outside the writer. Await an eligible stock event. | 12-15 21:43, PASS, [run 49654845883](https://github.com/SupplementScout/supplementscout/actions/runs/49654845883) | 475 / 183 |
+| Whey Okay | Mixed path released. The natural read/apply cycle verified 575 confirmations, postflight, zero-write idempotency and 14 Review Queue refreshes. | Ledger 288 enabled the EKM producer for 589 approved bindings with public use blocked. Verify the first natural producer run and an eligible seasonal event. | Four aggregate stock holds, ten missing variants and 170 expired available offers outside the writer. Await an eligible stock event. | 12-15 21:43, PASS, [run 49654845883](https://github.com/SupplementScout/supplementscout/actions/runs/49654845883) | 475 / 183 |
 | Discount Supplements | Mixed path released. 91 confirmations verified through postflight and zero-write idempotency. | 105 structurally eligible bindings. Exact quotes still returned HTTP 429. Twenty-seven quoted reversals require durable regular-price evidence beyond the ordinary limit. | 15 new OOS rows and three identity conflicts held and published. No stock changes entered the catalogue. | 12-16 02:40, PASS_WITH_REVIEW, [run 49703524685](https://github.com/SupplementScout/supplementscout/actions/runs/49703524685) | 81 / 53 |
 | Dolphin Fitness | Mixed path released for one exact writer binding. Postflight and zero-write idempotency passed. | Native quotes and durable anchors for the approved offer still need qualification. | One approved in-stock confirmation. Two expired legacy offers remain outside the writer. | 12-16 01:24, PASS, [run 49692467436](https://github.com/SupplementScout/supplementscout/actions/runs/49692467436) | 1 / 2 |
 | Simply Supplements | Mixed path released. Natural postflight, idempotency and Review Queue passed for the latest 114 confirmations. | Zero of 120 meet canonical size and pack requirements. Qualify native quotes and approved packaging before selecting the dormant producer. | An earlier natural restock is verified. The latest run changed no stock and held six offers. | 12-16 01:01, PASS, [run 49688868521](https://github.com/SupplementScout/supplementscout/actions/runs/49688868521) | 105 / 3 |
@@ -2854,10 +2893,11 @@ producers remain disabled for both profiles.
    creation independently of runner and execution timing. Resolve only
    demonstrated defects. Do not repeat committed catalogue operations to
    prove delivery reliability.
-2. Finish the selected Whey Okay migration after exact protected authority
-   and fresh capacity, collision and lineage checks. Verify ledger 288 and
-   close out its receipt before selecting 6 Pack. Keep eBay and H&B seasonal
-   cases subject to the exact regular-price evidence and existing safeguards.
+2. Release the receipt-bound Whey Okay ledger 288 closeout and verify
+   the current production/repository agreement before selecting 6 Pack.
+   Verify the first natural Whey Okay producer cycle. Keep eBay and H&B
+   seasonal cases subject to the exact regular-price evidence and existing
+   safeguards.
 3. Complete the guarded Gladiator staging sample using a fresh native
    capture and separately authorised exact package. Verify independent
    postflight, zero-write idempotency, retailer isolation and shared scheduler
