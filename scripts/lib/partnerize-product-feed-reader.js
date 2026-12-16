@@ -1,6 +1,7 @@
 const { digest, projectPartnerizeRows } = require("./partnerize-product-feed-projector");
 const { readBoundedFeedBody } = require("./bounded-feed-body");
 const { retryDelayForResponse } = require("./bounded-source-fetch");
+const { canonicalTimestamp } = require("./canonical-timestamp");
 
 const invariant = (condition, code) => { if (!condition) throw new Error(code); };
 const SAFE_CODES = new Set([
@@ -55,7 +56,7 @@ async function readPartnerizeProductFeed({ feedUrl, feedUrlSha256, storeUrl, rev
       });
       const projected = projectPartnerizeRows(bytes, { storeUrl, reviewedIdentities });
       return {
-        schema_version: 1, captured_at: now().toISOString(), products: projected.products,
+        schema_version: 1, captured_at: canonicalTimestamp(now(), "source capture"), products: projected.products,
         source_variants: projected.sourceVariants, issues: [], discovered_variant_ids: [],
         seasonal_price_quotes: projected.seasonalQuotes,
         raw_source_fingerprint: projected.raw_source_fingerprint, semantic_source_fingerprint: projected.semantic_source_fingerprint,

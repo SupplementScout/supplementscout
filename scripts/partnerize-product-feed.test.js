@@ -125,13 +125,14 @@ test("Partnerize transport is confined to the source origin and never leaks its 
     calls += 1; throw new Error(`failed ${feedUrl}`);
   } }), { message: "PARTNERIZE_FEED_TRANSPORT_FAILED" });
   assert.equal(calls, 2);
-  const result = await readPartnerizeProductFeed({ feedUrl, storeUrl, reviewedIdentities: [reviewed()], now: () => new Date("2026-11-16T19:00:00Z"), fetchImpl: async (endpoint, options) => {
+  const result = await readPartnerizeProductFeed({ feedUrl, storeUrl, reviewedIdentities: [reviewed()], now: () => new Date("2026-11-16T19:00:00.930Z"), fetchImpl: async (endpoint, options) => {
     assert.equal(endpoint.href, feedUrl);
     assert.equal(options.redirect, "error");
     assert.ok(options.signal instanceof AbortSignal);
     return response(feed(), { headers: { "content-type": "text/csv", date: "Mon, 16 Nov 2026 18:59:50 GMT", "last-modified": "unknown" } });
   } });
-  assert.equal(result.captured_at, "2026-11-16T19:00:00.000Z");
+  // The batch and atomic plan must send the same timestamp text to PostgreSQL.
+  assert.equal(result.captured_at, "2026-11-16T19:00:00.93Z");
   assert.equal(result.source_diagnostic.pagination_completed, true);
   assert.equal(result.source_diagnostic.supplier_generated_at, null);
   assert.equal(result.source_diagnostic.http_date, "2026-11-16T18:59:50.000Z");
