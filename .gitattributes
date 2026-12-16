@@ -32,3 +32,7 @@
 /app/lib/research/uk-supplement-price-check-2026-12-05*.json text eol=lf
 /docs/research/uk-supplement-price-check-2026-12-05*.csv text eol=lf
 /public/research/uk-supplement-price-check-2026-12-05*.csv text eol=lf
+
+# Public study archives are verified against byte-level SHA-256 manifests.
+/public/research/protein-powder-price-vs-value-study/** text eol=lf
+/public/research/uk-pre-workout-price-per-serving-study/** text eol=lf

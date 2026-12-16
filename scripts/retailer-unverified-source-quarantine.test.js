@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { createTestArtifactDirectory } = require("./test-helpers/test-artifact-directory");
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -138,6 +139,11 @@ test('Fit rejects incomplete capture/non-isolated absence and keeps wrong-parent
   assert.throws(()=>fit.reconcileAuditedMissingVariants(historical.records,source,audit,historical.historical_records,{isolateUnsafe:true,sourceComplete:true}));
 });
 
+function sixOutput(t) {
+  const dir = createTestArtifactDirectory(t);
+  return { artifact: path.join(dir, "artifact.json"), report: path.join(dir, "report.json") };
+}
+
 function sixContract(){
   const manifest=sixApproved.manifest,historical=new Map(manifest.historical_withdrawn_rows.map(r=>[r.mapping_id,r]));
   const now=new Date().toISOString(),byProduct=new Map();
@@ -160,7 +166,6 @@ function sixContract(){
     else page.variations.push({external_variant_id:b.external_variant_id,price:'10.00',in_stock:true,active:true,purchasable:true});
     return r;
   });
-  const paths=()=>{const key=crypto.randomUUID();return{artifact:path.resolve('tmp/six-pack-offer-refresh-tests/'+key+'.json'),report:path.resolve('tmp/six-pack-offer-refresh-tests/'+key+'-report.json')};};
   const readLive=async(id,ctx)=>{
     const page=structuredClone(byProduct.get(id));page.captured_at=ctx.capturedAt;
     page.source_provenance={request_url:`https://6pack-supplements.co.uk/?p=${id}`,response_url:page.canonical_url,
@@ -168,7 +173,7 @@ function sixContract(){
     page.technical_document_identity={product_id:id,canonical_url:page.canonical_url,html_sha256:page.html_sha256};
     return page;
   };
-  return{records,byProduct,paths,readLive};
+  return{records,byProduct,readLive};
 }
 
 test('retained return-policy HTML and the five approved bindings keep their original integrity', () => {
@@ -189,7 +194,7 @@ test('three retained return-policy pages reuse full504+2 isolation without five 
   // Only these three HTTP documents are retained evidence. The other 274 pages
   // use the existing synthetic contract fixture, not a fresh/full source capture.
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse(returnPolicyCapture.source_captured_at) - 1000 });
-  const s = sixContract(), calls = [], reads = [], output = s.paths();
+  const s = sixContract(), calls = [], reads = [], output = sixOutput(t);
   for (const record of s.records) {
     const doc = returnPolicyCapture.documents.find(row => row.product_id === record.mapping.external_product_id)?.source_document;
     if (doc) {
@@ -280,9 +285,9 @@ test('return-policy metadata never bypasses unavailable-parent provenance or app
   });
 });
 
-test('Six full504+2 reuses missing-source quarantine at variant granularity, with no commercial apply', async () => {
+test('Six full504+2 reuses missing-source quarantine at variant granularity, with no commercial apply', async (t) => {
   const s=sixContract(),record=s.records.find(r=>r.mapping.id==='2235');record.mapping.external_name+=' 17 servings';
-  const before=structuredClone(s.records),calls=[],out=s.paths();
+  const before=structuredClone(s.records),calls=[],out=sixOutput(t);
   const result=await six.run({target:'production',...out,isolateUnsafe:true},{state:{records:s.records},readLive:async(id,ctx)=>{calls.push(id);return s.readLive(id,ctx);}});
   assert.equal(calls.length,277);assert.ok(!calls.includes('4110')&&!calls.includes('29928'));
   assert.equal(result.report.approved_mapping_count,504);assert.equal(result.report.executable_plan_count,503);
@@ -296,17 +301,17 @@ test('Six full504+2 reuses missing-source quarantine at variant granularity, wit
   const forged=structuredClone(artifact);forged.plans[0].resolved_plan.offer.id='2049';
   assert.throws(()=>executor.validateArtifactScope(forged,sixApproved.manifest));
   assert.equal(result.report.database_writes,0);assert.deepEqual(s.records,before);
-  await assert.rejects(six.run({target:'production',...s.paths(),isolateUnsafe:false},{state:{records:s.records},readLive:s.readLive}),{code:'SOURCE_IDENTITY_DRIFT'});
+  await assert.rejects(six.run({target:'production',...sixOutput(t),isolateUnsafe:false},{state:{records:s.records},readLive:s.readLive}),{code:'SOURCE_IDENTITY_DRIFT'});
 });
 
-test('Six parent-wide uncertainty excludes every variant of that parent', async () => {
+test('Six parent-wide uncertainty excludes every variant of that parent', async (t) => {
   const s=sixContract();for(const r of s.records.filter(r=>r.mapping.external_product_id==='31593'))r.mapping.external_name+=' 17 servings';
-  const result=await six.run({target:'production',...s.paths(),isolateUnsafe:true},{state:{records:s.records},readLive:s.readLive});
+  const result=await six.run({target:'production',...sixOutput(t),isolateUnsafe:true},{state:{records:s.records},readLive:s.readLive});
   assert.equal(result.report.review_row_count,3);assert.equal(result.report.executable_plan_count,501);
   assert.ok(result.report.review_rows.every(r=>r.external_product_id==='31593'&&r.proposed_offer===null));
 });
 
-test('Six full504+2 isolates invalid approved GTIN and changed trade item without rewriting their identities', async () => {
+test('Six full504+2 isolates invalid approved GTIN and changed trade item without rewriting their identities', async (t) => {
   // Injected full-scope contract fixture, not a reconstruction of unretained shop data.
   const s=sixContract(),before=structuredClone(s.records);
   const invalid=s.records.find(r=>r.mapping.external_product_id==='5091');
@@ -314,7 +319,7 @@ test('Six full504+2 isolates invalid approved GTIN and changed trade item withou
   invalid.mapping.external_gtin='500318691586';
   const page=s.byProduct.get('4145');page.product_name='Unresolved different trade item';
   page.canonical_url='https://6pack-supplements.co.uk/product/unresolved-trade-item/';
-  const input=structuredClone(s.records),out=s.paths();
+  const input=structuredClone(s.records),out=sixOutput(t);
   const result=await six.run({target:'production',...out,isolateUnsafe:true},{state:{records:s.records},readLive:s.readLive});
   assert.equal(result.report.approved_mapping_count,504);assert.equal(result.report.catalogue_scope.historical_withdrawn_mapping_count,2);
   assert.equal(result.report.executable_plan_count,502);assert.equal(result.report.review_row_count,2);
@@ -333,13 +338,13 @@ test('Six full504+2 isolates invalid approved GTIN and changed trade item withou
   assert.ok(artifact.source_rows.every(p=>!['5091','4145'].includes(p.normalized_source_row.source.external_variant_id)));
   assert.deepEqual(s.records,input);assert.equal(invalid.mapping.external_gtin,'500318691586');
   assert.equal(conflict.mapping.external_url,before.find(r=>r.mapping.id===conflict.mapping.id).mapping.external_url);
-  const strict=s.paths();await assert.rejects(six.run({target:'production',...strict,isolateUnsafe:false},
+  const strict=sixOutput(t);await assert.rejects(six.run({target:'production',...strict,isolateUnsafe:false},
     {state:{records:s.records},readLive:s.readLive}),{code:'SOURCE_IDENTITY_DRIFT'});
   assert.equal(fs.existsSync(strict.artifact),false);
 });
 
-test('Six separates documented dimensional conflicts without plans or freshness for either review', async () => {
-  const s=sixContract(),out=s.paths();
+test('Six separates documented dimensional conflicts without plans or freshness for either review', async (t) => {
+  const s=sixContract(),out=sixOutput(t);
   s.records.find(r=>r.mapping.id==='2235').mapping.external_name+=' 17 servings';
   const conflict=s.records.find(r=>r.mapping.external_product_id==='4566');
   conflict.mapping.external_name=conflict.mapping.external_name.replace('100g','200g');
@@ -353,7 +358,7 @@ test('Six separates documented dimensional conflicts without plans or freshness 
   assert.ok(artifact.plans.every(plan=>!ids.includes(String(plan.resolved_plan.offer.id))));
   assert.ok(report.normalization_review_rows.some(row=>row.mapping_id===conflict.mapping.id
     && row.disposition==='SOURCE_IDENTITY_CONFLICT' && row.original_error.code==='SOURCE_IDENTITY_DRIFT'));
-  await assert.rejects(six.run({target:'production',...s.paths(),isolateUnsafe:false},
+  await assert.rejects(six.run({target:'production',...sixOutput(t),isolateUnsafe:false},
     {state:{records:s.records},readLive:s.readLive}),{code:'SOURCE_IDENTITY_DRIFT'});
 });
 
