@@ -1,5 +1,27 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 Jon's natural stock recovery
+
+The [scheduled run 49686651977](https://github.com/SupplementScout/supplementscout/actions/runs/49686651977)
+was created at 00:47 UTC on `703b038970d90ae7f15c4450c42fe743f6c58768`.
+Apply, independent database postflight, fresh-source idempotency and
+Review Queue publication passed. The protected execution confirmed 457
+of 506 eligible mappings and held 49. Independent production readback
+matched all 457 source timestamps, 10 first-attempt receipts and 10
+consumed approvals. Offers 1117, 1149 and 1178 returned to stock. There
+were 454 daily observations and zero changes to prices, delivery, URLs,
+mappings or commercial price history. The cycle had no seasonal event.
+
+One sealed Review Queue publication refreshed 43 cards, created six
+and resolved four from source evidence. It made zero catalogue writes.
+The 00:57 UTC commercial read verified 347 fresh and 30 expired of 377
+public candidates, including the three newly available offers. The 00:20
+UTC snapshot had zero fresh of the previous 374 candidates.
+Refresh artifact `16948722571` is hashed
+`28936b4b5759fa50588bb3f0cb6d3840e5482f848566737775be83bf3e47e68c`.
+Queue artifact `16949825159` is hashed
+`9b79724d482493e94d56da3176d0f29f8ae9e4818f54ab3ef1653c49b48ad16a`.
+
 ## 16 December 2026 GYM HIGH production reconciliation
 
 The [scheduled source monitor](https://github.com/SupplementScout/supplementscout/actions/runs/49677018326)
