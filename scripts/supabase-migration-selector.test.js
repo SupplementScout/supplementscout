@@ -106,8 +106,8 @@ const PLANNED_CONTROL_CLOSE_PENDING = Object.freeze({ filename: "20261107190000_
 const QUEUE_READER_PENDING = Object.freeze({filename:"20261119150000_read_automation_review_queue_page.sql",sha256:"062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa"});
 const STAGING_PENDING = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
 const CATALOG_HEALTH_COUNTS_PENDING = Object.freeze({filename:"20261120150000_add_catalog_health_review_counts.sql",sha256:"09d941a26ac97791dde4e5690f97b7cc97ea16630297b1637aa02373c3695072"});
-const CURRENT_PRODUCTION_LEDGER_COUNT = 287;
-const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "708dfd6939dcdd4ad262c00cd979f32c122458500cf53657dc4455bda395f477";
+const CURRENT_PRODUCTION_LEDGER_COUNT = 288;
+const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "4a8a82a49c8f9bb08240803a3bf1556d420abb9ea32fba6ca4e25c81afcf2076";
 const REVIEWED_V4_PHYSICAL_COUNT_MIGRATION = "20261210175500_reviewed_v4_product_physical_count";
 const PPLABS_DISABLED_REGISTRATION = "20261211120000_register_pplabs_existing_offer_scope";
 const PPLABS_CONFIRMED_PRICE_MIGRATION = "20261213150000_enable_pplabs_confirmed_price_policy";
@@ -118,13 +118,8 @@ const SEASONAL_PRICE_MIGRATION = "20261214023000_validate_mixed_seasonal_price_e
 const SEASONAL_RECEIPT_MIGRATION = "20261214190000_enable_receipt_backed_seasonal_anchors";
 const PPLABS_OBSERVATIONS_MIGRATION = "20261215002400_enable_pplabs_scheduled_price_observations";
 const GLADIATOR_SEASONAL_MIGRATION = "20261215043000_enable_gladiator_seasonal_price_evidence";
-const PRODUCTION_PENDING = Object.freeze([
-  Object.freeze({
-    filename: "20261215021500_enable_whey_okay_seasonal_price_evidence.sql",
-    sha256: "110c5f6b7173ce0c8eed52eaebc081ae3534b8d9af541459a9dce8ea8ca490aa",
-    preflight_required: true,
-  }),
-]);
+const WHEY_OKAY_SEASONAL_MIGRATION = "20261215021500_enable_whey_okay_seasonal_price_evidence";
+const PRODUCTION_PENDING = Object.freeze([]);
 const SHARED_RELEASE_RECEIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/retailer-automation/evidence/SHARED-IMPORT-CONTRACTS-PRODUCTION-273-CLOSEOUT-2026-11-27.json"), "utf8"));
 const SHARED_RELEASE_PENDING = SHARED_RELEASE_RECEIPT.consumed_pending.ordered_filenames.map((filename, index) => ({ filename, sha256: SHARED_RELEASE_RECEIPT.consumed_pending.ordered_sha256[index] }));
 function sharedReleaseInput(sourceDir = SOURCE) { const c = CONTRACTS.PRODUCTION; return { environment: "PRODUCTION", projectRef: c.projectRef, sourceDir, databaseTarget: { target_environment: "PRODUCTION", project_ref: c.projectRef, database_identity: c.databaseIdentity }, remoteLedger: migrationBinding("PRODUCTION").versions.map(id => ({ version: id.slice(0, 14), name: id.slice(15) })) }; }
@@ -1939,6 +1934,7 @@ test("shared production binding includes hard-price and refresh-binding migratio
     CURRENT_PRODUCTION_LEDGER_FINGERPRINT);
   const productionPrerequisiteIdentifiers = [
     ...migrationBinding("PRODUCTION").versions.filter(identifier =>
+      identifier !== WHEY_OKAY_SEASONAL_MIGRATION &&
       identifier !== GLADIATOR_SEASONAL_MIGRATION &&
       identifier !== PPLABS_OBSERVATIONS_MIGRATION &&
       identifier !== SEASONAL_RECEIPT_MIGRATION &&
@@ -1975,6 +1971,7 @@ test("shared production binding includes hard-price and refresh-binding migratio
     "3b833f177f113e8e7e8554806d26a563ac520129beb0567c1210dc00938d1912",
   );
   const productionPostIdentifiers = migrationBinding("PRODUCTION").versions.filter(identifier =>
+    identifier !== WHEY_OKAY_SEASONAL_MIGRATION &&
     identifier !== GLADIATOR_SEASONAL_MIGRATION &&
     identifier !== PPLABS_OBSERVATIONS_MIGRATION &&
     identifier !== SEASONAL_RECEIPT_MIGRATION &&
