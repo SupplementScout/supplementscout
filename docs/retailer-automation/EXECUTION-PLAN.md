@@ -1,5 +1,46 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 Whey Okay release verified and 6 Pack selection qualified
+
+[PR #700](https://github.com/SupplementScout/supplementscout/pull/700)
+released the exact receipt-bound closeout HEAD
+`14a255e057f0e7ad6707687135fabe69ae2669ee` as main
+`f9dbe51db859f0af3e82845ea96c23ff791c5271`, with identical tree
+`767a7fe9c8e291d59dbeccf8cdacef4759dda9fc`.
+[Main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49739487321)
+passed with Baseline Validation and
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49739487250)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/2HKpSzimdDxUsfE99nGWiTUjSdvB)
+is READY on the exact SHA. Site, robots and sitemap returned HTTP 200.
+The protected verifier returned CURRENT at ledger 288 with zero pending
+migrations, zero writes and fingerprint
+`4a8a82a49c8f9bb08240803a3bf1556d420abb9ea32fba6ca4e25c81afcf2076`.
+The migration is closed. Release evidence SHA-256 is
+`9a8b4d7a49fe5aaccc56b37502f5dcc652a3280fe8f1bbb8d604152fc3a377e6`.
+
+The existing 6 Pack candidate was previously validated against the
+expected post-Whey recorder in isolated PostgreSQL, including guarded
+rollback and six negative controls. The current production readback
+matches both pinned function bodies and permissions, all 504 approved
+bindings, the 506 physical offers and mappings, and the two withdrawals
+1984 and 2396. The legacy producer remains disabled. No active parents,
+review requests or approved atomic rows were present at qualification.
+Production lineage and scope readback SHA-256 is
+`7fe8b35fedfbf1a8bbe94e134c85dfcbe3daa854fe280df7410196144c739689`.
+
+The selection binds only
+`20261214214000_enable_six_pack_scheduled_price_observations.sql`,
+forward SHA-256 `9be5e29aeecdb554e632509d6e320a753aca905dae6dc7cfbb99e77cd562bf04`,
+rollback `7f788a28bc3297d4fbeaa9c20eb1ce5c624c7b6c3a7cb035c8ced646d8c761fb`
+and applicator confirmation `543c8ad31b77ed64`. After a separately
+authorised rehearsal and application, the projected ledger 289 fingerprint
+is `b6fecd0cf9ceb435e85b28a92b830b947fdf9ebbf73637dc79fa8e36fef0e332`.
+The code selection grants no catalogue changes. It preserves the existing
+schedule, protected writer, source/identity and stock policies, and staging
+ledger 121. Before attempting the selected migration require exact owner
+authority, current resource and conflict checks, and the protected source
+and lineage preflight. The 6 Pack producer stays disabled until then.
+
 ## 16 December 2026 Whey Okay selected migration applied at ledger 288
 
 The owner replied `zgoda` to the exact Whey Okay package with SHA-256
@@ -2869,7 +2910,7 @@ the common rule continue to use that rule.
 | KIOR Health | Mixed path released. The latest 11 confirmations, postflight and zero-write idempotency verified. | Six compare-at quotes observed. All 11 variants lack canonical size and pack counts needed by the observation contract. | The eleventh confirmed offer was already unavailable. Await a qualifying transition. | 12-16 03:06, PASS, [run 49707115551](https://github.com/SupplementScout/supplementscout/actions/runs/49707115551) | 10 / 0 |
 | Fit House | Mixed path released. Natural postflight and zero-write idempotency verified for 262 confirmations and 238 daily observations. | Mixed proof and ledger 285 continuity are active. An exact natural discount or return remains pending. | 22 held cards published. No stock transition in this cycle. The control-only recovery remains closed. | 12-15 22:11, lane PASS, [run 49660171715](https://github.com/SupplementScout/supplementscout/actions/runs/49660171715) | 153 / 15 |
 | Jon's Supplements | Mixed path released. 457 exact timestamps, 454 daily observations, postflight and zero-write idempotency verified. | Mixed proof and ledger 285 continuity are active. An exact natural discount or return remains pending. | Three actual restocks verified. Review Queue protected 49 held rows and resolved four previous cards from source. | 12-16 00:47, PASS, [run 49686651977](https://github.com/SupplementScout/supplementscout/actions/runs/49686651977) | 347 / 30 |
-| 6 Pack Supplements | Earlier atomic price changes verified. Latest natural postflight, zero-write idempotency and publication verified for 334 confirmations. | Gated seasonal path released. Conditional ledger 288 to 289 qualified offline. Producer disabled pending Whey Okay closeout and separate authority. | Latest 170 holds: 114 identity, 13 missing variant and 43 aggregate stock. All 123 expired public candidates in review. Earlier manual execution is separate. | 12-15 23:04, PASS, [run 49669963485](https://github.com/SupplementScout/supplementscout/actions/runs/49669963485) | 268 / 123 |
+| 6 Pack Supplements | Earlier atomic price changes verified. Latest natural postflight, zero-write idempotency and publication verified for 334 confirmations. | Gated seasonal path released. The ledger 288 to 289 selection matches actual post-Whey production lineage. Producer activation requires its separate exact approval and protected preflight. | Latest 170 holds: 114 identity, 13 missing variant and 43 aggregate stock. All 123 expired public candidates in review. Earlier manual execution is separate. | 12-15 23:04, PASS, [run 49669963485](https://github.com/SupplementScout/supplementscout/actions/runs/49669963485) | 268 / 123 |
 | eBay UK | Natural execution verified 223 offers, including one price and one history row. Postflight, zero-write idempotency and publication passed. | Native offers still lack a usable marketing reference and historical pair. Producer remains disabled. | Exact restocks supported. #693 naturally verified eight availability-only holds published to policy review with zero execution requests. 28 HTTP 404 offers isolated. | 12-16 01:31, PASS, [run 49693508680](https://github.com/SupplementScout/supplementscout/actions/runs/49693508680) | 223 / 92 |
 | 10 Reps | Mixed path released. The permanent authenticated feed remains externally blocked. | Qualify source and history once James supplies a working permanent feed. | Last natural source read returned HTTP 403 before any write. The external endpoint will not be re-probed without new retailer evidence. | 12-15 22:11, external HTTP 403, [run 49660171715](https://github.com/SupplementScout/supplementscout/actions/runs/49660171715) | 0 / 865 |
 | Gladiator Nutrition | Mixed path released. Latest 577 confirmations, independent postflight, idempotency and publication passed. | Ledger 287 producer verified with 567 proven daily observations, all publication blocked. Await an eligible seasonal event. | The 24 mixed holds and both formulation exclusions were preserved. Staging exact read-only qualification is complete. Protected staging write, isolation and scheduler verification remain due. | 12-16 03:45, lane PASS, [run 49712657609](https://github.com/SupplementScout/supplementscout/actions/runs/49712657609) | 325 / 26 |
@@ -2893,11 +2934,10 @@ producers remain disabled for both profiles.
    creation independently of runner and execution timing. Resolve only
    demonstrated defects. Do not repeat committed catalogue operations to
    prove delivery reliability.
-2. Release the receipt-bound Whey Okay ledger 288 closeout and verify
-   the current production/repository agreement before selecting 6 Pack.
-   Verify the first natural Whey Okay producer cycle. Keep eBay and H&B
-   seasonal cases subject to the exact regular-price evidence and existing
-   safeguards.
+2. Complete the selected 6 Pack migration lifecycle only after its
+   separate exact approval and fresh protected checks. Verify the first
+   natural Whey Okay producer cycle. Keep eBay and H&B seasonal cases
+   subject to the exact regular-price evidence and existing safeguards.
 3. Complete the guarded Gladiator staging sample using a fresh native
    capture and separately authorised exact package. Verify independent
    postflight, zero-write idempotency, retailer isolation and shared scheduler

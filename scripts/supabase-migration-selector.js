@@ -138,6 +138,7 @@ const CONTRACTS = Object.freeze({
       "20261215043000_enable_gladiator_seasonal_price_evidence.sql": "5ba3ec6fb9ab7c99e63fc48d214753fc90a4cd3c1949cb5472602d1f8fd1267a",
       "20261215021500_enable_whey_okay_seasonal_price_evidence.sql": "110c5f6b7173ce0c8eed52eaebc081ae3534b8d9af541459a9dce8ea8ca490aa",
       "20261215002400_enable_pplabs_scheduled_price_observations.sql": "ff3da99effe07d51e64deb7c5936e01729d0a254b2b208cc52a0e7506dc274bf",
+      "20261214214000_enable_six_pack_scheduled_price_observations.sql": "9be5e29aeecdb554e632509d6e320a753aca905dae6dc7cfbb99e77cd562bf04",
       "20261214190000_enable_receipt_backed_seasonal_anchors.sql": "a141d8947fca14ee4c8731a47a2f4ad2b893f1fad7f90d326df1cace42a7b992",
       "20261214023000_validate_mixed_seasonal_price_evidence.sql": "600865ef9789e3eddb64b4bdf30023a45b046f21649489388bd9c0cfe7c8ca8b",
       "20261214010000_allow_holland_barrett_confirmed_price_registration.sql": "35a45b872082c7544efd6f9fcc370f3466489e37faefd3b0f85f268d2b91c4b8",

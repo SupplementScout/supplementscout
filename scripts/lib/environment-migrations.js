@@ -18,6 +18,7 @@ const EXCLUSIONS = Object.freeze({
     "20261215043000_enable_gladiator_seasonal_price_evidence",
     "20261215021500_enable_whey_okay_seasonal_price_evidence",
     "20261215002400_enable_pplabs_scheduled_price_observations",
+    "20261214214000_enable_six_pack_scheduled_price_observations",
     "20261214190000_enable_receipt_backed_seasonal_anchors",
     "20261214023000_validate_mixed_seasonal_price_evidence",
     "20261214010000_allow_holland_barrett_confirmed_price_registration",
@@ -298,7 +299,13 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([]),
+  PRODUCTION: Object.freeze([
+    Object.freeze({
+      filename: "20261214214000_enable_six_pack_scheduled_price_observations.sql",
+      sha256: "9be5e29aeecdb554e632509d6e320a753aca905dae6dc7cfbb99e77cd562bf04",
+      preflight_required: true,
+    }),
+  ]),
 });
 
 function migrationIdentifier(filename) {
