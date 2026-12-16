@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -11,7 +11,7 @@ const MIGRATION = "supabase/migrations/20260926100000_create_ra004_staging_10rep
 const ROLE_SQL = `do $roles$ declare n text; begin foreach n in array array['anon','authenticated','service_role'] loop if not exists(select 1 from pg_roles where rolname=n) then execute format('create role %I nologin noinherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls',n); end if; end loop; end $roles$;`;
 
 function run(command, args, timeout = 300_000) {
-  return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout });
+  return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout });
 }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) {

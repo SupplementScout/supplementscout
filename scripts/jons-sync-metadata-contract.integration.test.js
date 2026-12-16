@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict");
 const crypto=require("node:crypto");
 const path=require("node:path");
-const {spawnSync}=require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test=require("node:test");
 const {buildExistingOfferUpdatePlan}=require("./lib/retailer-offer-sync/existing-offer-plan");
 const {canonicalJson}=require("./lib/canonical-json");
@@ -19,7 +19,7 @@ const migrationNames=[
 const migrations=migrationNames.map(name=>path.join(root,"supabase/migrations",name));
 const stage2Setup=path.join(root,"supabase/test/product_variants_stage2_migration_test.sql");
 const image="postgres:17-alpine";
-function run(command,args,timeout=120000){return spawnSync(command,args,{cwd:root,encoding:"utf8",timeout})}
+function run(command,args,timeout=120000){return spawnPostgresTestDocker(command,args,{cwd:root,encoding:"utf8",timeout})}
 function output(result){return `${result.stdout||""}\n${result.stderr||""}`}
 function ok(result,label){assert.equal(result.error,undefined,`${label}: ${result.error?.message}`);assert.equal(result.status,0,`${label}:\n${output(result)}`)}
 function dockerAvailable(){const result=run("docker",["version","--format","{{.Server.Version}}"],10000);return result.status===0&&result.stdout.trim()}

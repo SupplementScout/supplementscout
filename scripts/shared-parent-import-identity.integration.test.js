@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 
 const {
@@ -49,7 +49,7 @@ const ROLLBACK =
   "supabase/manual/20260723170000_unify_ekm_shared_parent_import_identity_rollback.sql";
 
 function run(command, args, timeout = 180_000) {
-  return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout });
+  return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout });
 }
 function output(result) {
   return `${result.stdout || ""}\n${result.stderr || ""}`;

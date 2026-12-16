@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { unwrapTransaction } = require("./apply-selected-migrations");
 
@@ -73,7 +73,7 @@ const PREREQUISITES = [
 const STAGE2_SETUP = path.join(ROOT, "supabase/test/product_variants_stage2_migration_test.sql");
 
 function run(command, args, options = {}) {
-  return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180_000, input: options.input });
+  return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180_000, input: options.input });
 }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function requireSuccess(result, label) {
@@ -263,7 +263,7 @@ test("one-stage rollout package is immutable, complete, unexecuted, and binds al
   ).stdout.trim();
   assert.match(provenanceCommit,/^[0-9a-f]{40}$/);
   const historicalBytes=(relative) => requireSuccess(
-    spawnSync("git",["show",`${provenanceCommit}:${relative}`],{cwd:ROOT,timeout:180_000}),
+    spawnPostgresTestDocker("git",["show",`${provenanceCommit}:${relative}`],{cwd:ROOT,timeout:180_000}),
     `read historical rollout input ${relative}`,
   ).stdout;
   assert.equal(

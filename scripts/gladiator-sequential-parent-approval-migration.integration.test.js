@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -18,7 +18,7 @@ const PROFILE_ROLLBACK = path.join(ROOT, "supabase/rollbacks/20261116211000_regi
 const PROFILE_FUNCTION_SHA = "ccd4e3b62e30ecb7b50ce067da3cece0ec104a603c9140afdfd337cd25bb0b70";
 const PROFILE_MANIFEST_SHA = "6c0ca5ee3bba035671ef587de2b9d08ae0a96402f1364e88e413b71f73cea3b8";
 
-function run(command, args, options = {}) { return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180000, input: options.input }); }
+function run(command, args, options = {}) { return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180000, input: options.input }); }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.equal(result.status, 0, `${label}: ${output(result)}`); return result; }
 function fails(result, label, pattern) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.notEqual(result.status, 0, `${label} unexpectedly passed`); assert.match(output(result), pattern); }

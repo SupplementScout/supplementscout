@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 
@@ -12,7 +12,7 @@ const migration = "supabase/migrations/20260721190000_allow_reviewed_jons_hydrat
 const validatorMigration = "supabase/migrations/20260721191000_allow_reviewed_bar_format_in_parent_import.sql";
 
 function run(command, args, timeout = 120_000) {
-  return spawnSync(command, args, { cwd: root, encoding: "utf8", timeout });
+  return spawnPostgresTestDocker(command, args, { cwd: root, encoding: "utf8", timeout });
 }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) {

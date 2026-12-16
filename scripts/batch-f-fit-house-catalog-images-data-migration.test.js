@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 
@@ -13,7 +13,7 @@ const image = "postgres:17-alpine";
 const database = "supplementscout_batch_f_test";
 
 function run(command, args, timeout = 120_000) {
-  return spawnSync(command, args, { cwd: root, encoding: "utf8", timeout, windowsHide: true });
+  return spawnPostgresTestDocker(command, args, { cwd: root, encoding: "utf8", timeout, windowsHide: true });
 }
 function requireSuccess(result, label) {
   assert.equal(result.status, 0, `${label} failed\n${result.stdout || ""}\n${result.stderr || ""}`);

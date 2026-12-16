@@ -3,7 +3,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const {
   applyArtifactPlan,
@@ -47,7 +47,7 @@ const image = "postgres:17-alpine";
 assert.equal(process.argv.length, 2, "integration runner accepts no connection arguments");
 
 function run(command, args, timeout = 120_000) {
-  return spawnSync(command, args, { cwd: root, encoding: "utf8", timeout });
+  return spawnPostgresTestDocker(command, args, { cwd: root, encoding: "utf8", timeout });
 }
 
 function output(result) {

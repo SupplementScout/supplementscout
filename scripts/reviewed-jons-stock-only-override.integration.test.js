@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -16,7 +16,7 @@ const scope = {
   external_variant_ids: ["53868239389010", "53868239487314", "50561870463314", "50561871085906", "53264568910162", "50602413949266", "50838720676178", "52233394028882"],
 };
 
-function run(command, args, options = {}) { return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180_000, input: options.input }); }
+function run(command, args, options = {}) { return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180_000, input: options.input }); }
 function out(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.equal(result.status, 0, `${label}:\n${out(result)}`); return result; }
 function fail(result, label, pattern) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.notEqual(result.status, 0, `${label} unexpectedly passed`); assert.match(out(result), pattern); }

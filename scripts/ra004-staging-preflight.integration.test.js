@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { Client: PgClient } = require("pg");
 const { migrationLedgerFingerprint } = require("./lib/retailer-snapshot/staging-execution-contract");
@@ -46,7 +46,7 @@ const MIGRATIONS = [
 const LEDGER_FINGERPRINT = migrationLedgerFingerprint(MIGRATIONS, "STAGING");
 const ROLE_SQL = `do $roles$ declare n text; begin foreach n in array array['anon','authenticated','service_role','retailer_catalogue_production_validator','retailer_catalogue_production_approver','retailer_catalogue_production_executor'] loop if not exists(select 1 from pg_roles where rolname=n) then execute format('create role %I nologin noinherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls',n); end if; end loop; end $roles$;`;
 
-function run(command, args, timeout = 300_000) { return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout }); }
+function run(command, args, timeout = 300_000) { return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout }); }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.equal(result.status, 0, `${label}: ${output(result)}`); return result; }
 function denied(result, label, pattern = /permission denied|not permitted|must be owner|cannot set role|does not exist|RA004_PREFLIGHT_/i) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.notEqual(result.status, 0, `${label} unexpectedly succeeded: ${output(result)}`); assert.match(output(result), pattern); }

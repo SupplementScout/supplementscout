@@ -1,7 +1,8 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const path = require("node:path");
-const { spawn, spawnSync } = require("node:child_process");
+const { spawn } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { assertOutputShape, SOURCE_NAMES } = require("./lib/retailer-offer-sync/control-state-export-v1/schema");
 
@@ -13,7 +14,7 @@ const MIGRATION = path.join(ROOT, "supabase/migrations/20260924100000_add_transa
 const ROLE_SQL = `do $roles$ declare n text; begin foreach n in array array['anon','authenticated','service_role','retailer_catalogue_production_validator','retailer_catalogue_production_approver','retailer_catalogue_production_executor'] loop if not exists(select 1 from pg_roles where rolname=n) then execute format('create role %I nologin noinherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls',n); end if; end loop; end $roles$;`;
 const q = (value) => value === null ? "null" : `'${String(value).replaceAll("'", "''")}'`;
 
-function run(command, args, timeout = 180_000) { return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout }); }
+function run(command, args, timeout = 180_000) { return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout }); }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.equal(result.status, 0, `${label}: ${output(result)}`); return result; }
 function denied(result, label, pattern = /permission denied|must be owner|not permitted|does not exist|RCSE_/i) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.notEqual(result.status, 0, `${label} unexpectedly succeeded`); assert.match(output(result), pattern); }

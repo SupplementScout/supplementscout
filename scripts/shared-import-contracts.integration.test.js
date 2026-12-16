@@ -2,7 +2,8 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawn, spawnSync } = require("node:child_process");
+const { spawn } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { canonicalJson } = require("./lib/canonical-json");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
@@ -20,7 +21,7 @@ const PROPOSALS = [
   "20261125102000_existing_target_identity_rebind_v5.sql",
 ];
 function docker(args, options = {}) {
-  return spawnSync("docker", ["--context", "desktop-linux", ...args], {
+  return spawnPostgresTestDocker("docker", ["--context", "desktop-linux", ...args], {
     cwd: ROOT, encoding: "utf8", timeout: 10000, windowsHide: true, ...options,
   });
 }

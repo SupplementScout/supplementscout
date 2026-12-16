@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { canonicalJson } = require("./lib/canonical-json");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
@@ -12,7 +12,7 @@ const MIGRATION = "supabase/migrations/20260901090000_add_reviewed_variant_creat
 const DIGEST_FIX_MIGRATION = "supabase/migrations/20260901100000_fix_reviewed_variant_digest_schema_resolution.sql";
 const EXECUTOR_ACL_MIGRATION = "supabase/migrations/20260901110000_restore_reviewed_variant_executor_rpc_acl.sql";
 const IMAGE = "postgres:17-alpine";
-function run(command, args, options = {}) { return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180_000, input: options.input }); }
+function run(command, args, options = {}) { return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180_000, input: options.input }); }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.equal(result.status, 0, `${label}:\n${output(result)}`); return result; }
 function dockerAvailable() { return run("docker", ["version", "--format", "{{.Server.Version}}"], { timeout: 10_000 }).status === 0; }

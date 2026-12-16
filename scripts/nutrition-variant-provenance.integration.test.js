@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 
@@ -18,7 +18,7 @@ const migrations = [
   "20260920150000_add_nutrition_candidate_creatine_components.sql",
 ];
 function run(command, args, options = {}) {
-  return spawnSync(command, args, { cwd: root, encoding: "utf8", timeout: options.timeout || 180_000, input: options.input });
+  return spawnPostgresTestDocker(command, args, { cwd: root, encoding: "utf8", timeout: options.timeout || 180_000, input: options.input });
 }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) {

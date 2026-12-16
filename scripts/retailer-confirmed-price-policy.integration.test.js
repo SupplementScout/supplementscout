@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 const { priceWaveFixture, ROOT } = require("./test-fixtures/confirmed-price-policy");
@@ -12,7 +12,7 @@ const ROLLBACK = "supabase/rollbacks/20261205120000_add_common_confirmed_price_p
 const BASELINE = "scripts/test-fixtures/confirmed-price-validator-baseline.sql";
 const PRIVATE = "public.retailer_offer_sync_validate_batch_read_only_unreviewed_interna(jsonb,jsonb)";
 const quote = value => "'" + JSON.stringify(value).replaceAll("'", "''") + "'::jsonb";
-const run = (args, input) => spawnSync("docker", args, { cwd: ROOT, encoding: "utf8", input, timeout: 120000, maxBuffer: 8 * 1024 * 1024, windowsHide: true });
+const run = (args, input) => spawnPostgresTestDocker("docker", args, { cwd: ROOT, encoding: "utf8", input, timeout: 120000, maxBuffer: 8 * 1024 * 1024, windowsHide: true });
 
 function fixtureSetup() {
   const atomic = fs.readFileSync(path.join(ROOT, "supabase/migrations/20260713180000_atomic_product_import_rpc.sql"), "utf8");

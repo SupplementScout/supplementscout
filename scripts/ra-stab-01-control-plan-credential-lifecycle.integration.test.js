@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { Client } = require("pg");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
@@ -12,7 +12,7 @@ const IMAGE = "postgres:17-alpine";
 const PASSWORD = "ra-stab-local-lifecycle-only";
 
 function run(command, args, timeout = 120_000) {
-  return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout, windowsHide: true });
+  return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout, windowsHide: true });
 }
 function ok(result, label) {
   assert.equal(result.status, 0, `${label}\n${result.stdout}\n${result.stderr}`);

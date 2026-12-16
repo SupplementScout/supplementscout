@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { SCOPE_CONFIGS, buildArtifact } = require("./gtin-promotion-operation");
 
@@ -19,7 +19,7 @@ const MIGRATIONS = [
 const STAGE2_SETUP = path.join(ROOT, "supabase", "test", "product_variants_stage2_migration_test.sql");
 const ROLLBACK = path.join(ROOT, "supabase", "rollbacks", "20260816173000_extend_guarded_gtin_promotion_exact_36.sql");
 
-function run(command, args, timeout = 120000) { return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout }); }
+function run(command, args, timeout = 120000) { return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout }); }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function success(result, label) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.equal(result.status, 0, `${label}:\n${output(result)}`); }
 function dockerAvailable() { const result = run("docker", ["version", "--format", "{{.Server.Version}}"], 10000); return result.status === 0; }

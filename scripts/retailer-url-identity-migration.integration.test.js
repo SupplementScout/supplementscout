@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 
@@ -27,7 +27,7 @@ const FILES = {
 };
 
 function run(command, args, timeout = 180_000) {
-  return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout });
+  return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout });
 }
 function output(result) {
   return `${result.stdout || ""}\n${result.stderr || ""}`;
