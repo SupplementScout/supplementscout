@@ -6,7 +6,8 @@ const path = require("node:path");
 
 async function check(type, nativeType) {
   assert.equal(process.platform, "win32");
-  const parent = fs.mkdtempSync(path.join(os.tmpdir(), "disk-growth-windows-"));
+  const temporary = fs.realpathSync.native(process.env.RUNNER_TEMP || os.tmpdir());
+  const parent = fs.mkdtempSync(path.join(temporary, "disk-growth-windows-"));
   const helpers = path.join(parent, "checkout with spaces", "scripts", "test-helpers");
   const outside = path.join(parent, "outside");
   fs.mkdirSync(helpers, { recursive: true });
