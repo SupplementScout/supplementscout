@@ -1,0 +1,73 @@
+name: Disk growth release verification
+
+on:
+  push:
+    branches:
+      - 'codex/disk-growth-verification-20261216'
+
+permissions:
+  contents: read
+
+jobs:
+  full-with-font-egress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.24.0
+          package-manager-cache: false
+      - name: Verify the exact candidate in an isolated network namespace
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/disk-growth-qa"
+          scratch="$RUNNER_TEMP/disk-growth-qa"
+          cp .github/disk-growth-verification/fonts-proxy.py "$scratch/"
+          cp .github/disk-growth-verification/verify-full.sh "$scratch/"
+          git checkout --detach '60f4ed97c4bb62d60ceda276b3d6fb9184e700df'
+          test "$(git rev-parse HEAD)" = '60f4ed97c4bb62d60ceda276b3d6fb9184e700df'
+          test -z "$(git status --porcelain)"
+          npm ci
+          npm ci --prefix ops/schedule-liveness --omit=dev --ignore-scripts
+          python3 "$scratch/fonts-proxy.py" host "$scratch/fonts-outside.sock" > "$scratch/font-connections.log" &
+          proxy_pid=$!
+          trap 'kill "$proxy_pid" 2>/dev/null || true' EXIT
+          for _ in {1..25}; do test -S "$scratch/fonts-outside.sock" && break; sleep 0.2; done
+          test -S "$scratch/fonts-outside.sock"
+          sudo unshare --net bash -e -c '
+            ip link set lo up
+            test "$(ip -o link show | wc -l)" -eq 1
+            exec setpriv --reuid="$1" --regid="$2" --init-groups --no-new-privs \
+              env -i PATH="$3" HOME="$4" CI=true bash "$5/verify-full.sh" "$6" "$5"
+          ' -- "$(id -u)" "$(id -g)" "$PATH" "$HOME" "$scratch" "$GITHUB_WORKSPACE"
+          grep -Fx 'CONNECTED fonts.googleapis.com' "$scratch/font-connections.log" >/dev/null
+          grep -Fx 'CONNECTED fonts.gstatic.com' "$scratch/font-connections.log" >/dev/null
+          sort -u "$scratch/font-connections.log"
+
+  windows-symlink:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.24.0
+          package-manager-cache: false
+      - name: Probe real junction and file symlink without changing host permissions
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $probe=Join-Path $env:RUNNER_TEMP 'disk-growth-windows.cjs'
+          Copy-Item -LiteralPath '.github/disk-growth-verification/windows.cjs' -Destination $probe
+          git -c core.autocrlf=false checkout --detach '60f4ed97c4bb62d60ceda276b3d6fb9184e700df'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD) -ne '60f4ed97c4bb62d60ceda276b3d6fb9184e700df') { throw 'Unexpected candidate' }
+          node $probe
+          exit $LASTEXITCODE
