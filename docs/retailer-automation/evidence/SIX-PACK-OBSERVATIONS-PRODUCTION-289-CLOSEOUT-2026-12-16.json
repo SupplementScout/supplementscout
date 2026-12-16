@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "selected-migration-repository-closeout-v1",
+  "environment": "PRODUCTION",
+  "project_ref": "aftboxmrdgyhizicfsfu",
+  "pre_state": {
+    "ledger_count": 288,
+    "ledger_fingerprint": "4a8a82a49c8f9bb08240803a3bf1556d420abb9ea32fba6ca4e25c81afcf2076"
+  },
+  "consumed_pending": {
+    "count": 1,
+    "ordered_filenames": [
+      "20261214214000_enable_six_pack_scheduled_price_observations.sql"
+    ],
+    "ordered_identifiers": [
+      "20261214214000_enable_six_pack_scheduled_price_observations"
+    ],
+    "ordered_sha256": [
+      "9be5e29aeecdb554e632509d6e320a753aca905dae6dc7cfbb99e77cd562bf04"
+    ]
+  },
+  "post_state": {
+    "ledger_count": 289,
+    "ledger_fingerprint": "b6fecd0cf9ceb435e85b28a92b830b947fdf9ebbf73637dc79fa8e36fef0e332"
+  },
+  "repository_updates": [
+    {
+      "file": "scripts/lib/environment-migrations.js",
+      "field": "PENDING_MIGRATIONS.PRODUCTION",
+      "from": [
+        {
+          "filename": "20261214214000_enable_six_pack_scheduled_price_observations.sql",
+          "sha256": "9be5e29aeecdb554e632509d6e320a753aca905dae6dc7cfbb99e77cd562bf04",
+          "preflight_required": true
+        }
+      ],
+      "to": []
+    },
+    {
+      "file": "scripts/supabase-migration-selector.js",
+      "field": "CONTRACTS.PRODUCTION.ledgerCount",
+      "from": 288,
+      "to": 289
+    },
+    {
+      "file": "scripts/supabase-migration-selector.js",
+      "field": "CONTRACTS.PRODUCTION.ledgerFingerprint",
+      "from": "4a8a82a49c8f9bb08240803a3bf1556d420abb9ea32fba6ca4e25c81afcf2076",
+      "to": "b6fecd0cf9ceb435e85b28a92b830b947fdf9ebbf73637dc79fa8e36fef0e332"
+    }
+  ],
+  "status": "CLOSEOUT_REQUIRED",
+  "database_writes": {
+    "migration_apply_count": 1
+  }
+}

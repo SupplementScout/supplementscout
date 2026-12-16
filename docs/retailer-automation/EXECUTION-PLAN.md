@@ -1,5 +1,88 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 6 Pack selected migration applied at ledger 289
+
+The owner approved package SHA-256
+`d306d58dc4b19e58bc76c6b7d35ecaeb4828b0008d30a5705889d51bbc80530d`,
+covering a single rollback-only rehearsal and a single application of
+`20261214214000_enable_six_pack_scheduled_price_observations.sql`
+on project `aftboxmrdgyhizicfsfu`, with confirmation `543c8ad31b77ed64`.
+
+The exact main SHA, both SQL hashes, 504 approved bindings and both
+withdrawals matched. GitHub had zero active runs and Supabase had zero
+conflicting parents, review requests, approvals or I/O waiters. The automatic
+physical capacity check passed with 5.39 IOPS, 56.77 kB/s throughput, zero
+queued device operations and 43.7% available memory. Independent readback
+after the successful rehearsal confirmed rollback to ledger 288 with the
+same producer, bindings and permissions.
+
+The protected applicator committed the migration once. Independent
+postflight found one applied entry at ledger 289, fingerprint
+`b6fecd0cf9ceb435e85b28a92b830b947fdf9ebbf73637dc79fa8e36fef0e332`,
+with unchanged catalogue and price history counts, function bodies and
+grants. The new producer enables scheduled observations for 504 approved
+bindings with public use blocked. The legacy producer stays disabled.
+Offers 1984 and 2396 remain outside the writer.
+
+The exact [applicator receipt](evidence/SIX-PACK-OBSERVATIONS-PRODUCTION-289-CLOSEOUT-2026-12-16.json)
+has SHA-256 `e9b0fb28801097904e839f30e29067f81650e27494fb68a650f51d42eef82ebb`.
+Independent migration evidence SHA-256 is
+`6e315dbdb845f77b0d4575f77d8fdf4a1f218089958f443c1bb28e4891a2b3cf`.
+This repository closeout consumes the selected entry. Verify the next
+natural 6 Pack cycle with the enabled producer and a qualifying seasonal
+event separately. Never reapply the completed migration.
+
+## 16 December 2026 Review Queue approved-request execution
+
+A separate [07:15 UTC manual Worker run](https://github.com/SupplementScout/supplementscout/actions/runs/49742132620)
+processed one previously approved eBay request for offer 2724. Independent
+readback confirmed status EXECUTED, £34.99 to £32.99, a restock, one price
+history record, one offer write, zero shipping, URL or mapping changes and
+successful postflight and idempotency. Resource capacity passed at 6.81
+IOPS, 421.20 kB/s and zero queued device operations. Independent evidence
+SHA-256 is `5035427732be0adb49a66b7e3b8997cf77e1f1565790530d21b630ed9bff01af`.
+This confirms the manual protected execution path. The next
+[natural Worker schedule](https://github.com/SupplementScout/supplementscout/actions/runs/49748644675)
+arrived at 07:58 UTC, 899 minutes after the preceding scheduled run. It
+started immediately and passed with zero eligible requests, zero failures
+and zero writes. The fallback with eligible work and consistent schedule
+delivery remain pending.
+
+## 16 December 2026 6 Pack observation selection released
+
+[PR #701](https://github.com/SupplementScout/supplementscout/pull/701)
+released exact HEAD `acf42cd62e7ae9fcd3615feb68a8d357c2bb45e1` as main
+`b5ef38fada287fc9e8d0d8b048f8e0aa9135f5e3` with matching tree
+`42c9e8aedabdcc947851bef10088e978b2a42dca`. The 110 focused tests, Quick,
+Full and the existing isolated PostgreSQL evidence passed.
+[PR Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49741039814),
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49743201924),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49743202028)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49743202092)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/7CxkT3WsStJuhmkotLdyVgUWysEq)
+is READY on the exact SHA. The site, robots and sitemap returned HTTP 200.
+
+Protected production readback returned CURRENT at ledger 288 with precisely
+one pending selection,
+`20261214214000_enable_six_pack_scheduled_price_observations.sql`. The selected
+control preflight passed with zero blockers and zero writes. The exact owner
+package SHA-256 is
+`d306d58dc4b19e58bc76c6b7d35ecaeb4828b0008d30a5705889d51bbc80530d`.
+It binds one rollback-only rehearsal and one application after successful
+rehearsal to project `aftboxmrdgyhizicfsfu`, the reviewed SQL and rollback,
+confirmation `543c8ad31b77ed64` and ledger 288 to 289. Renew lineage,
+capacity and conflict checks before any authorised execution. At this
+checkpoint the separate approval is pending and the producer is disabled.
+
+The [07:26 UTC GYM HIGH source monitor](https://github.com/SupplementScout/supplementscout/actions/runs/49743819780)
+passed with review. It read 26 parent products and 70 rows, of which one was
+an approved existing mapping, four gift cards, 16 accessories for review and
+49 supplements for review. Production writes were zero. Its
+[evidence archive](https://github.com/SupplementScout/supplementscout/actions/runs/49743819780/artifacts/16973418405)
+has SHA-256 `dfedfcced2c928d939eba1aceb250e4b5696b9b3e6de1b4627103ede6e74c511`.
+Hosted refresh idempotency still requires the next natural refresh. The
+source monitor exercises the separate read-only discovery scope.
+
 ## 16 December 2026 Whey Okay release verified and 6 Pack selection qualified
 
 [PR #700](https://github.com/SupplementScout/supplementscout/pull/700)
@@ -2910,7 +2993,7 @@ the common rule continue to use that rule.
 | KIOR Health | Mixed path released. The latest 11 confirmations, postflight and zero-write idempotency verified. | Six compare-at quotes observed. All 11 variants lack canonical size and pack counts needed by the observation contract. | The eleventh confirmed offer was already unavailable. Await a qualifying transition. | 12-16 03:06, PASS, [run 49707115551](https://github.com/SupplementScout/supplementscout/actions/runs/49707115551) | 10 / 0 |
 | Fit House | Mixed path released. Natural postflight and zero-write idempotency verified for 262 confirmations and 238 daily observations. | Mixed proof and ledger 285 continuity are active. An exact natural discount or return remains pending. | 22 held cards published. No stock transition in this cycle. The control-only recovery remains closed. | 12-15 22:11, lane PASS, [run 49660171715](https://github.com/SupplementScout/supplementscout/actions/runs/49660171715) | 153 / 15 |
 | Jon's Supplements | Mixed path released. 457 exact timestamps, 454 daily observations, postflight and zero-write idempotency verified. | Mixed proof and ledger 285 continuity are active. An exact natural discount or return remains pending. | Three actual restocks verified. Review Queue protected 49 held rows and resolved four previous cards from source. | 12-16 00:47, PASS, [run 49686651977](https://github.com/SupplementScout/supplementscout/actions/runs/49686651977) | 347 / 30 |
-| 6 Pack Supplements | Earlier atomic price changes verified. Latest natural postflight, zero-write idempotency and publication verified for 334 confirmations. | Gated seasonal path released. The ledger 288 to 289 selection matches actual post-Whey production lineage. Producer activation requires its separate exact approval and protected preflight. | Latest 170 holds: 114 identity, 13 missing variant and 43 aggregate stock. All 123 expired public candidates in review. Earlier manual execution is separate. | 12-15 23:04, PASS, [run 49669963485](https://github.com/SupplementScout/supplementscout/actions/runs/49669963485) | 268 / 123 |
+| 6 Pack Supplements | Earlier atomic price changes verified. Latest natural postflight, zero-write idempotency and publication verified for 334 confirmations. | Gated seasonal path released. Ledger 289 enabled the scheduled producer for 504 approved bindings. Public use stays blocked. Verify the first natural producer run and qualifying seasonal event. | Latest 170 holds: 114 identity, 13 missing variant and 43 aggregate stock. All 123 expired public candidates in review. Earlier manual execution is separate. | 12-15 23:04, PASS, [run 49669963485](https://github.com/SupplementScout/supplementscout/actions/runs/49669963485) | 268 / 123 |
 | eBay UK | Natural execution verified 223 offers, including one price and one history row. Postflight, zero-write idempotency and publication passed. | Native offers still lack a usable marketing reference and historical pair. Producer remains disabled. | Exact restocks supported. #693 naturally verified eight availability-only holds published to policy review with zero execution requests. 28 HTTP 404 offers isolated. | 12-16 01:31, PASS, [run 49693508680](https://github.com/SupplementScout/supplementscout/actions/runs/49693508680) | 223 / 92 |
 | 10 Reps | Mixed path released. The permanent authenticated feed remains externally blocked. | Qualify source and history once James supplies a working permanent feed. | Last natural source read returned HTTP 403 before any write. The external endpoint will not be re-probed without new retailer evidence. | 12-15 22:11, external HTTP 403, [run 49660171715](https://github.com/SupplementScout/supplementscout/actions/runs/49660171715) | 0 / 865 |
 | Gladiator Nutrition | Mixed path released. Latest 577 confirmations, independent postflight, idempotency and publication passed. | Ledger 287 producer verified with 567 proven daily observations, all publication blocked. Await an eligible seasonal event. | The 24 mixed holds and both formulation exclusions were preserved. Staging exact read-only qualification is complete. Protected staging write, isolation and scheduler verification remain due. | 12-16 03:45, lane PASS, [run 49712657609](https://github.com/SupplementScout/supplementscout/actions/runs/49712657609) | 325 / 26 |

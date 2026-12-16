@@ -42,6 +42,7 @@ const SEASONAL_RECEIPT_CLOSEOUT = require("../docs/retailer-automation/evidence/
 const PPLABS_OBSERVATIONS_CLOSEOUT = require("../docs/retailer-automation/evidence/PPLABS-PRICE-OBSERVATIONS-PRODUCTION-286-CLOSEOUT-2026-12-15.json");
 const GLADIATOR_SEASONAL_CLOSEOUT = require("../docs/retailer-automation/evidence/GLADIATOR-SEASONAL-PRICE-PRODUCTION-287-CLOSEOUT-2026-12-15.json");
 const WHEY_OKAY_SEASONAL_CLOSEOUT = require("../docs/retailer-automation/evidence/WHEY-OKAY-SEASONAL-PRICE-PRODUCTION-288-CLOSEOUT-2026-12-16.json");
+const SIX_PACK_OBSERVATION_CLOSEOUT = require("../docs/retailer-automation/evidence/SIX-PACK-OBSERVATIONS-PRODUCTION-289-CLOSEOUT-2026-12-16.json");
 const SIX_PACK_OBSERVATION_FILENAME = "20261214214000_enable_six_pack_scheduled_price_observations.sql";
 const HB_OBSERVATIONS = "20261213203000_enable_holland_barrett_price_observations";
 const HB_CONFIRMED_PRICE = "20261214010000_allow_holland_barrett_confirmed_price_registration";
@@ -975,25 +976,46 @@ test("production Whey Okay seasonal evidence matches the applied 287 to 288 rece
   assert.equal(sha256File(rollback), "f2dbfbfe6c868205999f0c5782a45bf306a19875bf5b9f233d2f5696ee397f8d");
 });
 
-test("6 Pack observation selection binds the single pending 288 to 289 transition", () => {
+test("production 6 Pack observations match the applied 288 to 289 receipt", () => {
   const contract = CONTRACTS.PRODUCTION;
   const filename = SIX_PACK_OBSERVATION_FILENAME;
   const identifier = filename.slice(0, -4);
   const sha256 = "9be5e29aeecdb554e632509d6e320a753aca905dae6dc7cfbb99e77cd562bf04";
-  assert.deepEqual(contract.pending, [{ filename, sha256, preflight_required: true }]);
-  assert.equal(pendingConfirmation(contract), "543c8ad31b77ed64");
-  const derivation = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(derivation, contract);
+  const pending = SIX_PACK_OBSERVATION_CLOSEOUT.repository_updates
+    .find(({ field }) => field === "PENDING_MIGRATIONS.PRODUCTION").from;
+  assert.deepEqual(pending, [{ filename, sha256, preflight_required: true }]);
+  const historicalContract = {
+    ...contract,
+    ledgerCount: SIX_PACK_OBSERVATION_CLOSEOUT.pre_state.ledger_count,
+    ledgerFingerprint: SIX_PACK_OBSERVATION_CLOSEOUT.pre_state.ledger_fingerprint,
+    pending,
+  };
+  assert.equal(pendingConfirmation(historicalContract), "543c8ad31b77ed64");
+  const gladiatorFilename = GLADIATOR_SEASONAL_CLOSEOUT.consumed_pending.ordered_filenames[0];
+  const derivation = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: pending,
+    migrationFiles: fs.readdirSync(SOURCE).filter(file => file <= gladiatorFilename),
+  });
+  assertDerivationMatchesContract(derivation, historicalContract);
   assert.equal(derivation.status, "CLOSEOUT_REQUIRED");
   assert.equal(derivation.pre_ledger_count, WHEY_OKAY_SEASONAL_CLOSEOUT.post_state.ledger_count);
   assert.equal(derivation.pre_ledger_fingerprint, WHEY_OKAY_SEASONAL_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(derivation.post_ledger_count, 289);
   assert.equal(derivation.post_ledger_fingerprint, "b6fecd0cf9ceb435e85b28a92b830b947fdf9ebbf73637dc79fa8e36fef0e332");
-  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+  assert.deepEqual(repositoryCloseoutEvidence({
+    derivation, contract: historicalContract, projectRef: contract.projectRef,
+  }), SIX_PACK_OBSERVATION_CLOSEOUT);
+  const current = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(current, contract);
+  assert.equal(current.status, "ALREADY_CLOSED");
+  assert.equal(current.pending_count, 0);
+  assert.equal(current.pre_ledger_count, SIX_PACK_OBSERVATION_CLOSEOUT.post_state.ledger_count);
+  assert.equal(current.pre_ledger_fingerprint, SIX_PACK_OBSERVATION_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
   assert.equal(migrationBinding("STAGING").versions.length, 121);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
-  const preflight = selectedMigrationPreflightSql(contract.pending[0], SOURCE);
+  const preflight = selectedMigrationPreflightSql(pending[0], SOURCE);
   assert.match(preflight, /retailer_catalogue_parent_plans WHERE retailer_id = 11/);
   assert.match(preflight, /automation_review_execution_requests WHERE retailer_id = 11/);
   assert.match(preflight, /approved_import_plans WHERE retailer_id = 11/);
