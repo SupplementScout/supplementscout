@@ -44,6 +44,37 @@ reader and existing plan, approval, execution and reconciliation contracts.
    run on the released commit, then monitor freshness and unresolved exceptions.
    Reconcile the execution ledger before any retry.
 
+### Connect the retailer to shared automation
+
+- Register the verified retailer ID, source, manifest and operation policy in
+  the existing refresh profile for that adapter. Keep staging and production
+  IDs, target bindings and approvals separate. Follow the existing profile
+  switch and exact activation approval where applicable.
+- Bind the profile to the existing scheduled workflow and write concurrency
+  group. Check that the declared UTC cron matches the job's schedule predicate
+  and the cron used by its refresh steps. Preserve any job dependency and
+  exact workflow identity required by the execution contract.
+- Bind the same retailer to the existing independent postflight and
+  idempotency checks. Verify that its Review Queue publication job depends on
+  its refresh job and takes that job's artifact with the matching publisher
+  profile. Keep the profile's existing publication and approval rules.
+- Register the actual workflow, job, stage names, artifact prefix and Review
+  Queue step in `config/automation-reliability-watchdog.json`. Give each
+  retailer in a shared workflow a distinct job and a non-overlapping artifact
+  prefix. Use the existing activation gate and retailer backlog rule where
+  required. The sealed historical closeout backlog remains intact.
+- Check the first natural production event for the exact retailer job,
+  execution receipt, independent readback, idempotency and publication where
+  applicable. Confirm Watchdog correlation to that run and artifact. Record
+  schedule delivery, queue wait after run creation and the business result
+  separately. A bounded observer reporting `UNKNOWN` leaves verification open.
+
+For rollout beyond a single retailer, assess the intended cron and workflow
+layout against the existing writer queue, delivered schedules, observer
+request and time budgets, and resource guard. The synthetic 50- and
+100-retailer results and outstanding capacity evidence are recorded in the
+[execution plan](retailer-automation/EXECUTION-PLAN.md#16-december-2026-reusable-retailer-onboarding-readiness).
+
 ### Offline rehearsal
 
 Run the retained synthetic onboarding fixture and the existing validators

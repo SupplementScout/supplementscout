@@ -2218,20 +2218,28 @@ test("Gladiator watchdog binds the live scheduled job and publication without ch
 });
 
 test("shared workflow watchdog stages match real step names and retailer artifacts cannot cross profiles", () => {
-  const config = loadWatchdogConfig();
-  const workflow = require("js-yaml").load(fs.readFileSync(path.join(process.cwd(), ".github/workflows/fit-house-offer-refresh.yml"), "utf8"));
-  for (const id of [9, 14, 15, 16]) {
-    const profile = config.retailers.find(row => row.id === id);
-    const slug = { 9: "fit-house", 14: "ten-reps", 15: "gladiator-nutrition", 16: "holland-barrett" }[id];
-    const job = workflow.jobs[`${slug}-offer-refresh`];
-    assert.equal(profile.job_name, `${slug}-offer-refresh`);
+  const config = loadWatchdogConfig(undefined, { PPLABS_REFRESH_ENABLED: "true" });
+  const file = "fit-house-offer-refresh.yml";
+  const source = fs.readFileSync(path.join(process.cwd(), ".github/workflows", file), "utf8");
+  const workflow = require("js-yaml").load(source);
+  const profiles = config.retailers.filter(profile => profile.workflow === file);
+  for (const id of [9, 14, 15, 16, 17]) assert.ok(profiles.some(profile => profile.id === id), String(id));
+  for (const profile of profiles) {
+    const job = workflow.jobs[profile.job_name];
+    assert.ok(job, profile.job_name);
+    const cron = scheduledJobCron(source, profile.job_name);
+    assert.ok(workflow.on.schedule.some(entry => entry.cron === cron), profile.job_name);
     const names = job.steps.map(step => (step.name || "").replaceAll("${{ env.RETAILER_DISPLAY_NAME }}", profile.name));
     for (const name of Object.values(profile.stages).flat()) assert.ok(names.includes(name), name);
-    assert.ok(workflow.jobs[profile.review_publication.job_name].steps.some(step => step.name === profile.review_publication.step_name));
-    const artifactSlug = id === 14 ? "10reps" : slug;
-    assert.equal(artifactBelongsToProfile(profile, { name: `${artifactSlug}-offer-refresh-123-1` }), true);
-    for (const other of ["fit-house", "10reps", "gladiator-nutrition", "holland-barrett"].filter(other => other !== (id === 14 ? "10reps" : slug))) {
-      assert.equal(artifactBelongsToProfile(profile, { name: `${other}-offer-refresh-123-1` }), false);
+    const publicationJob = workflow.jobs[profile.review_publication.job_name];
+    assert.ok(publicationJob.needs.includes(profile.job_name));
+    const publication = publicationJob.steps.find(step => step.name === profile.review_publication.step_name);
+    assert.equal(publication.uses, "./.github/actions/publish-automation-review-queue");
+    assert.equal(postflightProfiles[publication.with.profile].retailerId, String(profile.id));
+    assert.equal(publication.with["artifact-id"], "${{ needs." + profile.job_name + ".outputs.artifact_id }}");
+    for (const owner of profiles) {
+      const name = owner.artifact_name_prefix + "123-1";
+      assert.equal(artifactBelongsToProfile(profile, { name }), owner === profile);
     }
   }
   const hb = config.retailers.find(row => row.id === 16);
@@ -2241,6 +2249,30 @@ test("shared workflow watchdog stages match real step names and retailer artifac
   assert.deepEqual(rule.allowed_review_offer_ids, ["4661", "4678"]);
   assert.deepEqual(rule.allowed_stale_offer_ids, ["4661", "4678"]);
   assert.deepEqual(rule.allowed_failure_codes, []);
+});
+
+test("Watchdog rejects shared retailer bindings that can select sibling jobs or artifacts", t => {
+  const source = require("../config/automation-reliability-watchdog.json");
+  const existing = source.retailers.find(row => row.id === 15);
+  const fixture = { ...existing, id: 90001, enabled: false,
+    job_name: "offline-onboarding-refresh", artifact_name_prefix: "offline-onboarding-refresh-",
+    activation_gate: "OFFLINE_ONBOARDING_REFRESH_ENABLED",
+    activation_backlog: { maximum_offers_older_than_48h: 0, maximum_review_row_count: 0, allowed_failure_codes: [] } };
+  const name = path.join(require("node:os").tmpdir(), `watchdog-onboarding-${require("node:crypto").randomUUID()}.json`);
+  const write = profile => fs.writeFileSync(name, JSON.stringify({ ...source, retailers: [...source.retailers, profile] }));
+  t.after(() => fs.rmSync(name, { force: true }));
+  write(fixture);
+  assert.equal(loadWatchdogConfig(name, {}).retailers.find(row => row.id === fixture.id).enabled, false);
+  assert.equal(loadWatchdogConfig(name, { OFFLINE_ONBOARDING_REFRESH_ENABLED: "true" })
+    .retailers.find(row => row.id === fixture.id).enabled, true);
+  for (const job_name of [undefined, existing.job_name]) {
+    write({ ...fixture, job_name });
+    assert.throws(() => loadWatchdogConfig(name, {}), /requires distinct retailer job names/);
+  }
+  for (const artifact_name_prefix of [undefined, existing.artifact_name_prefix, existing.artifact_name_prefix + "fixture-"]) {
+    write({ ...fixture, artifact_name_prefix });
+    assert.throws(() => loadWatchdogConfig(name, {}), /requires non-overlapping retailer artifact prefixes/);
+  }
 });
 
 test("inactive retailer registration makes no workflow/artifact request and remains explicit in the watchdog report", async () => {

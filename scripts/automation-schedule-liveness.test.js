@@ -20,9 +20,11 @@ const sharedName = "fit-house-offer-refresh.yml";
 function fixture(options = {}) {
   const calls = [], histories = new Map(), jobs = new Map();
   const now = options.now || NOW;
+  const settings = options.settings || config;
+  const profiles = targets(settings);
   let nextId = options.firstRunId ?? 100;
-  for (const workflow of workflows) {
-    const group = ps.filter(p => p.workflow === workflow);
+  for (const workflow of new Set(profiles.map(p => p.workflow).filter(Boolean))) {
+    const group = profiles.filter(p => p.workflow === workflow);
     const rr = workflow === sharedName ? [scheduled(nextId++, 10, now), scheduled(nextId++, 20, now)] : [scheduled(nextId++, 10, now)];
     histories.set(workflow, rr);
     for (const [index, run] of rr.entries()) {
@@ -64,14 +66,18 @@ function fixture(options = {}) {
       return Response.json({ encoding: "base64", size: Buffer.byteLength(source), content: Buffer.from(source).toString("base64"), sha: "b".repeat(40) });
     }
     const jm = /\/runs\/(\d+)\/jobs$/.exec(u.pathname);
-    if (jm) { const jj = jobs.get(jm[1]) || []; return Response.json({ total_count: jj.length, jobs: jj }); }
+    if (jm) {
+      const rows = jobs.get(jm[1]) || [];
+      const page = Number(u.searchParams.get("page")), perPage = Number(u.searchParams.get("per_page"));
+      return Response.json({ total_count: rows.length, jobs: rows.slice((page - 1) * perPage, page * perPage) });
+    }
     const workflow = decodeURIComponent(u.pathname.split("/").at(-2));
     let runs = histories.get(workflow) || [];
     if (u.searchParams.has("created")) runs = runs.filter(r => Date.parse(r.created_at) >= Date.parse(u.searchParams.get("created").slice(2)));
     const count = runs.length, per = Number(u.searchParams.get("per_page")), page = Number(u.searchParams.get("page"));
     return Response.json({ total_count: count, workflow_runs: runs.slice((page - 1) * per, page * per) });
   };
-  return { calls, histories, jobs, fetchImpl, read: extra => observe({ env: ENV, jwtProvider, now, clock: () => +now, fetchImpl, ...extra }) };
+  return { calls, histories, jobs, fetchImpl, read: extra => observe({ env: ENV, jwtProvider, now, clock: () => +now, fetchImpl, settings, ...extra }) };
 }
 const row = (report, id) => report.observations.find(x => x.retailer_id === String(id));
 
@@ -234,6 +240,35 @@ test("R: hard71 request budget includes auth and stops request72 before network"
 });
 test("R: observation request exhaustion is explicit UNKNOWN",async()=>{
   const r=await fixture().read({limits:{requests:2}});assert.equal(r.metrics.http_requests,2);assert.equal(row(r,3).status,"UNKNOWN");
+});
+test("offline onboarding at 50 and 100 profiles reuses shared run metadata and exposes the dedicated workflow budget", async () => {
+  const template = config.retailers.find(profile => profile.id === 15);
+  for (const count of [50, 100]) {
+    const cohort = Array.from({ length: count }, (_, index) => {
+      const id = 90000 + index;
+      return {
+        ...template, id, name: `Offline retailer ${id}`, workflow: "offline-onboarding-group.yml",
+        job_name: `offline-retailer-${id}`,
+        review_publication: { ...template.review_publication, step_name: `Publish offline retailer ${id}` },
+      };
+    });
+    const shared = fixture({ settings: { ...config, retailers: cohort } });
+    const sharedReport = await shared.read();
+    assert.equal(sharedReport.status, "HEALTHY");
+    assert.equal(sharedReport.observations.filter(item => item.retailer_id && item.execution === "COMPLETE_SUCCESS").length, count);
+    assert.equal(sharedReport.metrics.http_requests, count === 50 ? 10 : 11);
+    const run = shared.histories.get("offline-onboarding-group.yml")[0];
+    assert.equal(shared.calls.filter(call => call.url.includes(`/runs/${run.id}/jobs?`)).length, count === 50 ? 1 : 2);
+
+    const dedicated = fixture({ settings: { ...config, retailers: cohort.map(profile => ({
+      ...profile, job_name: undefined, workflow: `offline-retailer-${profile.id}.yml`,
+    })) } });
+    const dedicatedReport = await dedicated.read();
+    const retailers = dedicatedReport.observations.filter(item => item.retailer_id);
+    assert.equal(dedicatedReport.metrics.http_requests, LIMITS.requests);
+    assert.equal(retailers.filter(item => item.status === "HEALTHY").length, 23);
+    assert.equal(retailers.filter(item => item.status === "UNKNOWN" && item.reasons.includes("REQUEST_BUDGET_EXHAUSTED")).length, count - 23);
+  }
 });
 test("S: unresponsive injected network is bounded and produces UNKNOWN",async()=>{
   const f=fixture({respond(){return new Promise(()=>{});}});
