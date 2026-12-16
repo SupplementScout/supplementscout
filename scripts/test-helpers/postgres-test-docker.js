@@ -57,7 +57,7 @@ function inspectOptions(options) {
 
 function imageFor(launch, options, context) {
   const images = () => spawnSync("docker", [...context, "image", "inspect", "--format",
-    "{{json .Id}} {{json .Config.Volumes}}", launch.image], inspectOptions(options));
+    "{{json .}}", launch.image], inspectOptions(options));
   let result = launch.pull === "always" ? null : images();
   if (launch.pull === "always" || (launch.pull === "missing" && result?.status !== 0 &&
       /no such image|no such object/i.test(String(result.stderr)))) {
@@ -66,9 +66,9 @@ function imageFor(launch, options, context) {
     result = images();
   }
   if (result.status !== 0) return { error: result };
-  const [rawId, rawVolumes] = String(result.stdout).trim().split(/ (?=\{|null$)/, 2);
-  const id = JSON.parse(rawId);
-  const mounts = Object.keys(JSON.parse(rawVolumes) || {});
+  const image = JSON.parse(result.stdout);
+  const id = image.Id;
+  const mounts = Object.keys(image.Config?.Volumes || {});
   if (!/^sha256:[a-f0-9]{64}$/.test(id) ||
       !mounts.every(mount => mount === dataPath || mount === "/var/lib/postgresql")) {
     throw new Error("Test PostgreSQL image declares an unexpected data mount");
