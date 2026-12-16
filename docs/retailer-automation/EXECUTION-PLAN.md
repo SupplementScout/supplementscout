@@ -1,5 +1,40 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 6 Pack observation selection released
+
+[PR #701](https://github.com/SupplementScout/supplementscout/pull/701)
+released exact HEAD `acf42cd62e7ae9fcd3615feb68a8d357c2bb45e1` as main
+`b5ef38fada287fc9e8d0d8b048f8e0aa9135f5e3` with matching tree
+`42c9e8aedabdcc947851bef10088e978b2a42dca`. The 110 focused tests, Quick,
+Full and the existing isolated PostgreSQL evidence passed.
+[PR Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49741039814),
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49743201924),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49743202028)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/49743202092)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/7CxkT3WsStJuhmkotLdyVgUWysEq)
+is READY on the exact SHA. The site, robots and sitemap returned HTTP 200.
+
+Protected production readback returned CURRENT at ledger 288 with precisely
+one pending selection,
+`20261214214000_enable_six_pack_scheduled_price_observations.sql`. The selected
+control preflight passed with zero blockers and zero writes. The exact owner
+package SHA-256 is
+`d306d58dc4b19e58bc76c6b7d35ecaeb4828b0008d30a5705889d51bbc80530d`.
+It binds one rollback-only rehearsal and one application after successful
+rehearsal to project `aftboxmrdgyhizicfsfu`, the reviewed SQL and rollback,
+confirmation `543c8ad31b77ed64` and ledger 288 to 289. Renew lineage,
+capacity and conflict checks before any authorised execution. At this
+checkpoint the separate approval is pending and the producer is disabled.
+
+The [07:26 UTC GYM HIGH source monitor](https://github.com/SupplementScout/supplementscout/actions/runs/49743819780)
+passed with review. It read 26 parent products and 70 rows, of which one was
+an approved existing mapping, four gift cards, 16 accessories for review and
+49 supplements for review. Production writes were zero. Its
+[evidence archive](https://github.com/SupplementScout/supplementscout/actions/runs/49743819780/artifacts/16973418405)
+has SHA-256 `dfedfcced2c928d939eba1aceb250e4b5696b9b3e6de1b4627103ede6e74c511`.
+Hosted refresh idempotency still requires the next natural refresh. The
+source monitor exercises the separate read-only discovery scope.
+
 ## 16 December 2026 Whey Okay release verified and 6 Pack selection qualified
 
 [PR #700](https://github.com/SupplementScout/supplementscout/pull/700)
