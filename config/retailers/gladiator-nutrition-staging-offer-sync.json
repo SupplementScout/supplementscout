@@ -70,8 +70,8 @@
   "exact_confirmation_scope": {
     "target_environment": "STAGING",
     "segment": "gladiator_staging_sample",
-    "authority": "owner-chat-2026-12-16-gladiator-staging-exact-12",
-    "path": "config/retailers/gladiator-nutrition-staging-exact-confirmations-2026-12-16.json",
-    "sha256": "abbf66b9f17e89b333ba32d89b5800869a30f5a41be1bbefa5f005648caf1476"
+    "authority": "owner-chat-2026-12-16-gladiator-staging-exact-12-ledger-122",
+    "path": "config/retailers/gladiator-nutrition-staging-exact-confirmations-ledger-122-2026-12-16.json",
+    "sha256": "d41929e5f4b370bbebdb8659c4888b536e96153c8d6e42cc87c28bfc032bdb62"
   }
 }
