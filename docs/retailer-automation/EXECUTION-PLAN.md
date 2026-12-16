@@ -1,5 +1,54 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 single-retailer onboarding release and stabilisation checkpoint
+
+[PR #707](https://github.com/SupplementScout/supplementscout/pull/707) released
+owner-approved HEAD `a6b20224a9d8f738ff76eb1cb185f6b825195418` as main
+`47c7c5a8120662075a03f7dec07152dd5f4b8937` with matching tree
+`281e8a3ab669a1b6114f55a03bfcecc7c298079b`. [Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/49796900007)
+and [Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/49796899906)
+passed. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/A2Jf9n6ajtLLdqZuc1BqNkeidXxo)
+is READY at that SHA. The public site, robots and sitemap returned HTTP 200.
+The production migration inventory matches all 289 repository ledger entries,
+with zero pending migrations and fingerprint
+`b6fecd0cf9ceb435e85b28a92b830b947fdf9ebbf73637dc79fa8e36fef0e332`.
+`PPLABS_REFRESH_ENABLED=true` and [Draft #615](https://github.com/SupplementScout/supplementscout/pull/615)
+were confirmed.
+
+The controlled single-retailer onboarding milestone is closed. The one-shot
+Gladiator staging evidence remains preserved, and the shared Watchdog binding
+guard and onboarding runbook are released. The existing scale ceiling stands.
+Unattended rollout to 50–100 integrations requires separate evidence of
+schedule delivery, shared writer queue drain, monitoring coverage and resource
+headroom. The three new partners remain outside implementation.
+
+The 12:33 UTC commercial readback found 3,135 fresh and 1,643 expired offers
+across the 14 in-scope integrations. The 865 expired 10 Reps offers remain in
+the raw denominator and externally blocked. The largest other expired counts
+were H&B 219, Whey Okay 183, 6 Pack 123 and eBay 92. These counts include held
+and out-of-scope offers and confer no execution authority.
+
+1. Verify the first natural 6 Pack and Whey Okay producer cycles after the
+   production closeouts at 289 and 288. Readback confirmed `approved-504` and
+   `approved-589` enabled with `public_use=blocked`. The legacy 6 Pack
+   producer remains disabled. Verify postflight, idempotency, approved scope
+   and publication, then assess any genuinely qualifying seasonal event.
+2. Verify the first H&B cycle on the released #699 timestamp fix. The H&B
+   producer remains enabled for its 219 approved bindings with public use
+   blocked. Keep returns to regular prices subject to exact durable evidence.
+3. Track schedule creation separately from execution. The active 6 Pack,
+   Whey Okay and shared H&B/PPLabs workflows had no new matching natural run
+   at the checkpoint. The latest Worker schedule remains [49748644675](https://github.com/SupplementScout/supplementscout/actions/runs/49748644675)
+   at 07:58 UTC. The latest natural Watchdog fallback passed with no eligible
+   work. A natural fallback with an independently approved request still
+   needs proof. The available logs place the GYM HIGH interruption during
+   Store API page 1 for its fresh-source postcondition. The independent
+   postflight had already passed. Existing source retries and the next natural
+   capture remain the verification path.
+4. Retain the external 10 Reps blocker. Continue source-specific stock and
+   seasonal qualification only with admissible evidence and preserve the
+   separate 14-day observation entry criteria.
+
 ## 16 December 2026 reusable retailer onboarding readiness
 
 The protected Gladiator trial is closed. Preserve the original evidence in
@@ -30,8 +79,8 @@ rejects missing or duplicate job bindings and missing or overlapping artifact
 prefixes in shared workflows. The regression checks validate the live YAML
 bindings offline and an additional synthetic profile through the existing
 activation gate, with both cross-retailer negatives and a successful
-activation check. This candidate changes no schedule, data target or write
-authority. It requires the existing exact code release approval.
+activation check. The change covers monitoring validation and has no schedule,
+data target or write authority changes. The exact release is recorded above.
 
 | Area | Verified evidence | Readiness |
 | --- | --- | --- |
@@ -40,11 +89,10 @@ authority. It requires the existing exact code release approval.
 | Read-only schedule observer at 50–100 profiles | The bounded Phase A fixture classified all 50 and all 100 jobs when sharing run metadata, using 10 and 11 requests respectively. With one dedicated workflow per profile, it classified 23 healthy and marked the remaining 27 and 77 `UNKNOWN` at the 71-request cap. Phase A has no active production schedule. | Measure the intended workflow layout, including different scheduled run times and incomplete histories, within the observer's existing limits before relying on full coverage. |
 | Production delivery and shared writer capacity | The bounded sample recorded 12 and 9 created runs against 65 configured slots per day on 14 and 15 December. Created runs reached terminal states. Eighteen first-attempt writer runs reported 130.82 aggregate elapsed minutes, with a maximum of 27.87 minutes. | Hold unattended rollout to 50–100. A representative rollout needs evidence of schedule delivery, queue drain and resource headroom using the existing protections. |
 
-The next decision for this scope is exact review and release of the Watchdog
-validation and checkpoint. The next permitted onboarding, after its own
-approval, should follow the runbook and verify a natural execution. The
-Gladiator staging trial stays closed, new partners stay outside this scope,
-and the wider autonomy goal and its observation criteria remain in this plan.
+The next permitted onboarding, after its own approval, should follow the
+runbook and verify a natural execution. The Gladiator staging trial stays
+closed, new partners stay outside this scope, and the wider autonomy goal
+and its observation criteria remain in this plan.
 
 ## 16 December 2026 Gladiator protected staging onboarding trial verified
 
@@ -3385,12 +3433,11 @@ the common rule continue to use that rule.
 
 The retained 6 Pack and eBay execution artifacts contain current commercial
 observations. They contain no exact verified regular-price series for
-seasonal execution. 6 Pack's existing WooCommerce variation reader already
-parses native regular prices. The next qualification must bind that evidence
-to the exact Store API variant and qualify the existing observation producer.
-For eBay, qualify the native regular-price evidence against the current
-approved listing scope before proposing a producer change. The current
-producers remain disabled for both profiles.
+seasonal execution. The 6 Pack scheduled observation producer is enabled at
+ledger 289. Its first natural execution and an exact qualifying event remain
+to be verified. For eBay, qualify the native regular-price evidence against
+the current approved listing scope before proposing a producer change. The
+eBay seasonal observation producer remains disabled.
 
 1. Verify the first H&B cycle on #699 and remaining scheduled Worker
    delivery. The hosted Watchdog and its empty-approved-queue fallback
@@ -3403,11 +3450,10 @@ producers remain disabled for both profiles.
 2. Verify the first natural 6 Pack and Whey Okay producer cycles after
    the completed ledger 289 and 288 closeouts. Keep eBay and H&B seasonal cases
    subject to the exact regular-price evidence and existing safeguards.
-3. Complete the guarded Gladiator staging sample using a fresh native
-   capture and separately authorised exact package. Verify independent
-   postflight, zero-write idempotency, retailer isolation and shared scheduler
-   and monitor eligibility. Preserve the #656 preview and 100-retailer test
-   evidence. Begin no new partner integration during this trial.
+3. Preserve the closed Gladiator staging sample and its independent
+   postflight, zero-write idempotency and retailer isolation evidence. Retain
+   the shared scheduler and monitoring verification, #656 preview and
+   100-retailer test evidence. New partners remain outside this checkpoint.
 4. Keep 10 Reps externally blocked until James supplies new permanent feed
    evidence. Validate the existing adapter against a complete current GBP
    export and exact approved bindings after source access is restored.
