@@ -377,8 +377,13 @@ test("production price-policy closeout matches the actual one-migration receipt 
   assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, migrationBinding("PRODUCTION").fingerprint);
   assert(!CONTRACTS.PRODUCTION.pending.some(row=>receipt.consumed_pending.ordered_filenames.includes(row.filename)),"the historical price-policy migration remains applied");
   assert.equal(require("./lib/retailer-snapshot/staging-execution-contract").migrationLedgerFingerprint(migrationBinding("PRODUCTION").versions.slice(0, receipt.post_state.ledger_count), "PRODUCTION"), receipt.post_state.ledger_fingerprint, "the historical applied prefix is preserved exactly");
-  assert.equal(migrationBinding("STAGING").versions.length, 121);
-  assert.equal(CONTRACTS.STAGING.pending.length, 3);
+  const filename = receipt.consumed_pending.ordered_filenames[0];
+  const staging = migrationBinding("STAGING");
+  assert.equal(staging.versions.length, 121);
+  assert.equal(staging.fingerprint, CONTRACTS.STAGING.ledgerFingerprint);
+  assert.ok(!staging.versions.includes(filename.slice(0, -4)));
+  assert.ok(!CONTRACTS.STAGING.pending.some((entry) => entry.filename === filename));
+  assert.equal(CONTRACTS.STAGING.excluded[filename], receipt.consumed_pending.ordered_sha256[0]);
 });
 
 test("owner and identity holds retain their entire existing dependency group", () => {

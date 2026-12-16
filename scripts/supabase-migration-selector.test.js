@@ -104,7 +104,13 @@ const PENDING_REFRESH_BINDING_MIGRATION_SHA256 = "015f0de7448c10fcca10174e74dfbf
 const PENDING_REFRESH_BINDING = Object.freeze({ filename: PENDING_REFRESH_BINDING_MIGRATION, sha256: PENDING_REFRESH_BINDING_MIGRATION_SHA256 });
 const PLANNED_CONTROL_CLOSE_PENDING = Object.freeze({ filename: "20261107190000_extend_never_approved_planned_control_close.sql", sha256: "0c6a7ef27021c0ba2dc5ef38eea3289b8238e4dc3220ede03de6210336263ddf" });
 const QUEUE_READER_PENDING = Object.freeze({filename:"20261119150000_read_automation_review_queue_page.sql",sha256:"062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa"});
-const STAGING_PENDING = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
+const DEFERRED_STAGING_REVIEW_QUEUE = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
+const STAGING_EXECUTOR_REPAIR = Object.freeze({
+  filename: "20261216103000_restore_staging_mixed_batch_executor_target.sql",
+  sha256: "bffdcfc805a050ab54454d1ff712aecac67c8119573af956c9427cf70349b8f0",
+  preflight_required: true,
+});
+const STAGING_PENDING = Object.freeze([STAGING_EXECUTOR_REPAIR]);
 const CATALOG_HEALTH_COUNTS_PENDING = Object.freeze({filename:"20261120150000_add_catalog_health_review_counts.sql",sha256:"09d941a26ac97791dde4e5690f97b7cc97ea16630297b1637aa02373c3695072"});
 const CURRENT_PRODUCTION_LEDGER_COUNT = 289;
 const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "b6fecd0cf9ceb435e85b28a92b830b947fdf9ebbf73637dc79fa8e36fef0e332";
@@ -540,7 +546,7 @@ test.after(() => {
   }
 });
 
-test("staging recognizes the applied size projection and selects only the three pending Review Queue migrations", () => {
+test("staging selects only the executor repair and defers the three unchanged Review Queue migrations", () => {
   const result = validateSelection(validInput());
   assert.equal(result.ledger_count, 121);
   assert.equal(result.ledger_fingerprint, CONTRACT.ledgerFingerprint);
@@ -552,15 +558,21 @@ test("staging recognizes the applied size projection and selects only the three 
   })), /remote ledger count mismatch/);
   assert.deepEqual(result.pending_files, STAGING_PENDING.map(({ filename }) => filename));
   assert.deepEqual(result.pending_sha256s, Object.fromEntries(STAGING_PENDING.map(({ filename, sha256 }) => [filename, sha256])));
-  assert.equal(result.pending_file, result.pending_files.length===1 ? result.pending_files[0] : null);
-  assert.equal(result.pending_sha256, result.pending_files.length===1 ? result.pending_sha256s[result.pending_files[0]] : null);
+  assert.equal(result.pending_file, STAGING_EXECUTOR_REPAIR.filename);
+  assert.equal(result.pending_sha256, STAGING_EXECUTOR_REPAIR.sha256);
+  for (const { filename, sha256 } of DEFERRED_STAGING_REVIEW_QUEUE) {
+    assert.equal(sha256File(path.join(SOURCE, filename)), sha256);
+    assert.equal(CONTRACT.excluded[filename], sha256);
+    assert.ok(result.excluded_files.includes(filename));
+    assert.ok(!result.selected_files.includes(filename));
+  }
   assert.ok(result.selected_files.includes(PRODUCT_PACK_CORRECTION_MIGRATION));
   assert.ok(result.excluded_files.includes(PRODUCT_PACK_CORRECTION_REISSUE_MIGRATION));
   assert.ok(!result.selected_files.includes(PRODUCT_PACK_CORRECTION_REISSUE_MIGRATION));
   assert.equal(sha256File(path.join(SOURCE, TIMESTAMP_GUARD_MIGRATION)), TIMESTAMP_GUARD_SHA256);
   assert.equal(sha256File(path.join(SOURCE, TIMESTAMP_OPERATOR_MIGRATION)), TIMESTAMP_OPERATOR_SHA256);
   assert.equal(sha256File(path.join(SOURCE, REVIEW_QUEUE_PUBLICATION_MIGRATION)), REVIEW_QUEUE_PUBLICATION_SHA256);
-  assert.equal(result.selected_files.length, 124);
+  assert.equal(result.selected_files.length, 122);
   assert.ok(result.selected_files.includes(REVIEWED_V3_CANONICAL_EVIDENCE_MIGRATION));
   assert.ok(result.selected_files.includes(SEO15_INVENTORY_OPTIMIZATION_MIGRATION));
   assert.ok(result.selected_files.includes(RA004_FIXTURE_MIGRATION));
@@ -960,7 +972,7 @@ test("materialization preserves every original migration byte-for-byte", () => {
     workdir: path.join(allowedRoot, "selected"),
     allowedWorkdirRoot: allowedRoot,
   });
-  assert.equal(fs.readdirSync(path.join(workdir, "supabase", "migrations")).length, 124);
+  assert.equal(fs.readdirSync(path.join(workdir, "supabase", "migrations")).length, 122);
   for (const [filename, hash] of before) {
     assert.equal(sha256File(path.join(SOURCE, filename)), hash);
   }
@@ -1218,7 +1230,7 @@ test("runtime staging artifacts bind the same migration ledger as the staging se
 
 test("production exclusions are exact and the approved identity foundation is selected", () => {
   const contract = CONTRACTS.PRODUCTION;
-  assert.equal(Object.keys(contract.excluded).length, 32);
+  assert.equal(Object.keys(contract.excluded).length, 33);
   assert.deepEqual(contract.pending, PRODUCTION_PENDING);
   assert.equal(
     contract.excluded["20261031120000_add_verified_automation_review_stock_transition_reader.sql"],
