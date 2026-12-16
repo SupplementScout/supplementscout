@@ -2,7 +2,8 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawn, spawnSync } = require("node:child_process");
+const { spawn } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 
 const root = path.resolve(__dirname, "..");
@@ -32,7 +33,7 @@ const prerequisites = [
 ].map((name) => path.join(root, "supabase/migrations", name));
 
 function run(command, args, timeout = 180_000) {
-  return spawnSync(command, args, { cwd: root, encoding: "utf8", timeout });
+  return spawnPostgresTestDocker(command, args, { cwd: root, encoding: "utf8", timeout });
 }
 function runAsync(command, args, timeout = 180_000) {
   return new Promise((resolve) => {

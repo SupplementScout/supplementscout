@@ -2,7 +2,8 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawn, spawnSync } = require("node:child_process");
+const { spawn } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const policy = require("./config/retailers/jons-supplements");
 const { buildClassificationArtifact } = require("./lib/retailer-snapshot/classifier");
@@ -13,7 +14,7 @@ const ROOT = path.resolve(__dirname, "..");
 const MIGRATION = path.join(ROOT, "supabase/migrations/20260717120000_create_retailer_catalogue_control_ledger.sql");
 const SQL_TEST = path.join(ROOT, "supabase/test/retailer_catalogue_control_ledger_integration_test.sql");
 const IMAGE = "postgres:17-alpine";
-function run(command,args,timeout=120000){return spawnSync(command,args,{cwd:ROOT,encoding:"utf8",timeout});}
+function run(command,args,timeout=120000){return spawnPostgresTestDocker(command,args,{cwd:ROOT,encoding:"utf8",timeout});}
 function requireSuccess(result,label){assert.equal(result.error,undefined,`${label}: ${result.error?.message}`);assert.equal(result.status,0,`${label}: ${result.stderr||result.stdout}`);return result;}
 function dockerAvailable(){const result=run("docker",["version","--format","{{.Server.Version}}"],10000);return result.status===0;}
 function dockerExec(container,args,timeout=120000){return run("docker",["exec",container,...args],timeout);}

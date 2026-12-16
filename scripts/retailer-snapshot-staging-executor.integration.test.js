@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 
@@ -38,7 +38,7 @@ const files = {
   expiredCloseTest: "supabase/test/retailer_offer_expired_approval_close_integration_test.sql",
 };
 assert.equal(process.argv.length, 2, "staging integration runner accepts no connection arguments");
-function run(command, args, timeout = 180_000) { return spawnSync(command, args, { cwd: root, encoding: "utf8", timeout }); }
+function run(command, args, timeout = 180_000) { return spawnPostgresTestDocker(command, args, { cwd: root, encoding: "utf8", timeout }); }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.equal(result.status, 0, `${label} failed:\n${output(result)}`); }
 function dockerAvailable() { const result = run("docker", ["version", "--format", "{{.Server.Version}}"], 10_000); return result.status === 0; }

@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require('node:test');
 const { waitForStablePostgres } = require('./lib/docker-postgres-readiness');
 
@@ -14,7 +14,7 @@ const image = 'postgres:17-alpine';
 const text = fs.readFileSync(migration, 'utf8');
 const inventory = JSON.parse(text.match(/\$batch_f_identity_corrections\$\s*([\s\S]*?)\s*\$batch_f_identity_corrections\$::jsonb/)[1]);
 
-function run(command,args,timeout=120000){return spawnSync(command,args,{cwd:root,encoding:'utf8',timeout,windowsHide:true});}
+function run(command,args,timeout=120000){return spawnPostgresTestDocker(command,args,{cwd:root,encoding:'utf8',timeout,windowsHide:true});}
 function ok(result,label){assert.equal(result.status,0,`${label}\n${result.stdout||''}\n${result.stderr||''}`);return result;}
 function dockerAvailable(){return run('docker',['info'],20000).status===0;}
 function exec(container,args,timeout=120000){return run('docker',['exec',container,...args],timeout);}

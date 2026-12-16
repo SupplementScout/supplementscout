@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { spawnSync } = require('node:child_process');
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require('node:test');
 const { waitForStablePostgres } = require('./lib/docker-postgres-readiness');
 
@@ -12,7 +12,7 @@ const predatorsMigration = 'supabase/migrations/20260827200000_allow_predators_g
 const predatorsV3Migration = 'supabase/migrations/20260829100000_allow_predators_gear_reviewed_new_products_v3.sql';
 const tenRepsV8Migration = 'supabase/migrations/20260906143000_allow_10reps_reviewed_new_products_v8.sql';
 const tenRepsV8ShortSourceIdsMigration = 'supabase/migrations/20260906150000_allow_10reps_v8_short_source_ids.sql';
-function run(command,args,timeout=120000){return spawnSync(command,args,{cwd:root,encoding:'utf8',timeout});}
+function run(command,args,timeout=120000){return spawnPostgresTestDocker(command,args,{cwd:root,encoding:'utf8',timeout});}
 function ok(result,label){assert.equal(result.status,0,`${label}\n${result.stdout}\n${result.stderr}`);return result.stdout.trim();}
 function exec(container,args){return run('docker',['exec',container,...args]);}
 

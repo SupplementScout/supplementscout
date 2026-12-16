@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 
@@ -26,7 +26,7 @@ const image = "postgres:17-alpine";
 const database = "supplementscout_stage2_test_whey_synergy";
 
 function run(command, args, timeout = 120_000) {
-  return spawnSync(command, args, {
+  return spawnPostgresTestDocker(command, args, {
     cwd: root,
     encoding: "utf8",
     timeout,

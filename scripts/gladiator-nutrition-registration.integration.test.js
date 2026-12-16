@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { canonicalJson } = require("./lib/canonical-json");
 
@@ -18,7 +18,7 @@ const TARGETS = Object.freeze({
   PRODUCTION: Object.freeze({ retailerId: 15, projectRef: "aftboxmrdgyhizicfsfu", databaseIdentity: "supplementscout-production:aftboxmrdgyhizicfsfu", manifestSha: "f07122185a4d601e9e4172378d2fcf6636e5ab1833c33c749f69bccd3fcd8078", login: "supplementscout_production_validator_login", role: "retailer_catalogue_production_validator" }),
 });
 
-function run(command, args, options = {}) { return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180000, input: options.input }); }
+function run(command, args, options = {}) { return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout: options.timeout || 180000, input: options.input }); }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function ok(result, label) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.equal(result.status, 0, `${label}: ${output(result)}`); return result; }
 function fails(result, label, pattern) { assert.equal(result.error, undefined, `${label}: ${result.error?.message}`); assert.notEqual(result.status, 0, `${label} unexpectedly passed`); assert.match(output(result), pattern); }

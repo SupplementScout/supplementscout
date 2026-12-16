@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "inventory": {
-    "count": 377,
-    "sha256": "7a5c69112823e6f366fd60cbbf82857f02d3b154be3fe6fdc0ddb2ab0ce94ca0"
+    "count": 378,
+    "sha256": "5b72cb55c765472367dd746e2b41c5402990b92d082101dd21b498b25d4c6ddb"
   },
   "integration": [
     "scripts/atomic-product-import-integration.test.js",
@@ -27,6 +27,7 @@
     "scripts/jons-sync-metadata-contract.integration.test.js",
     "scripts/nutrition-variant-provenance.integration.test.js",
     "scripts/owner-catalogue-withdrawal.integration.test.js",
+    "scripts/postgres-test-docker.integration.test.js",
     "scripts/price-observation-foundation.integration.test.js",
     "scripts/product-7-variants-data-migration.test.js",
     "scripts/product-variants-stage2-migration.test.js",

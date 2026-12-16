@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 
@@ -11,7 +11,7 @@ const REVIEW_RECOVERY_MIGRATION = "supabase/migrations/20261006190000_add_automa
 const REVIEW_RECOVERY_ROLLBACK = "supabase/rollbacks/20261006190000_add_automation_review_verified_postflight_recovery.sql";
 
 function run(command, args, timeout = 120_000) {
-  return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout, windowsHide: true });
+  return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout, windowsHide: true });
 }
 function ok(value, label) {
   assert.equal(value.status, 0, `${label}\n${value.stdout}\n${value.stderr}`);

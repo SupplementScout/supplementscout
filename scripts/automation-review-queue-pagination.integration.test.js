@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
@@ -12,7 +12,7 @@ const COUNTERS = "supabase/migrations/20261120150000_add_catalog_health_review_c
 const counters = fs.readFileSync(path.join(ROOT, COUNTERS), "utf8").replaceAll("\r\n", "\n");
 const IO_PROPOSALS = "docs/retailer-automation/proposals/";
 const narrow = fs.readFileSync(path.join(ROOT, IO_PROPOSALS, "20261210101000_narrow_automation_review_queue_page.sql"), "utf8").replaceAll("\r\n", "\n");
-const run = args => spawnSync("docker", args, { encoding:"utf8",timeout:120000,windowsHide:true });
+const run = args => spawnPostgresTestDocker("docker", args, { encoding:"utf8",timeout:120000,windowsHide:true });
 
 test("Catalog Health migration changes only the existing summary and keeps the real applicator wrapper", () => {
   const {unwrapTransaction}=require("./apply-selected-migrations");

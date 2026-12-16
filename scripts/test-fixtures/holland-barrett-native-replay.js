@@ -1,8 +1,9 @@
+const { spawnPostgresTestDocker } = require("../test-helpers/postgres-test-docker");
 async function restoreNativeReplayFixture(options) {
     const fs = require('fs'), path = require('path'), cp = require('child_process'), crypto = require('crypto'), assert = require('assert/strict');
     const { waitForStablePostgres } = require('../lib/docker-postgres-readiness');
     const ROOT = path.resolve(__dirname, '../..'), native = JSON.parse(fs.readFileSync(options.contextFile, 'utf8'));
-    const run = (args, input) => cp.spawnSync('docker', args, { encoding: 'utf8', input, maxBuffer: 16 * 1024 * 1024, timeout: 180000, windowsHide: true });
+    const run = (args, input) => spawnPostgresTestDocker('docker', args, { encoding: 'utf8', input, maxBuffer: 16 * 1024 * 1024, timeout: 180000, windowsHide: true });
     const name = 'ss-hb-qualified-' + crypto.randomBytes(4).toString('hex');
     function sql(value) { const r = run(['exec', '-i', name, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres', '-f', '-'], value); assert.equal(r.status, 0, r.stderr); return r.stdout; }
     const start = run(['run', '--detach', '--rm', '--pull=never', '--network', 'none', '--name', name, '-e', 'POSTGRES_HOST_AUTH_METHOD=trust', '-v', ROOT.replaceAll('\\', '/') + ':/workspace:ro', 'postgres:17-alpine']);
@@ -33,7 +34,7 @@ async function runNativeReplay(options) {
     assert.equal(require('crypto').createHash('sha256').update(fs.readFileSync(path.join(archive, 'run-evidence/production-source-snapshot.json'))).digest('hex'), historical.source.snapshot_file_sha256, 'the actual retained source is immutable');
     const out = options.outputDirectory;
     fs.mkdirSync(out, { recursive: true });
-    const exec = (sql, user = 'postgres') => { const r = cp.spawnSync('docker', ['exec', '-i', container, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', user, '-d', 'postgres', '-f', '-'], { encoding: 'utf8', input: sql, maxBuffer: 16 * 1024 * 1024, timeout: 180000, windowsHide: true }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
+    const exec = (sql, user = 'postgres') => { const r = spawnPostgresTestDocker('docker', ['exec', '-i', container, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', user, '-d', 'postgres', '-f', '-'], { encoding: 'utf8', input: sql, maxBuffer: 16 * 1024 * 1024, timeout: 180000, windowsHide: true }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
     const literal = value => value === null ? 'null' : Array.isArray(value) ? 'ARRAY[' + value.map(literal).join(',') + ']' : typeof value === 'boolean' ? String(value) : typeof value === 'number' ? String(value) : "'" + (typeof value === 'object' ? JSON.stringify(value) : String(value)).replaceAll("'", "''") + "'";
     const proposal = options.confirmedPriceRegistration
         ? require('../../config/retailer-confirmed-price-policy.json').retailers['16'].registration_price_proof_migration

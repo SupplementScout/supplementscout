@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 
@@ -15,7 +15,7 @@ const IMAGE = "postgres:17-alpine";
 const DATABASE = "supplementscout_ghost_metadata_test";
 
 function run(command, args, timeout = 120_000) {
-  return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout, env: process.env });
+  return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout, env: process.env });
 }
 function output(result) { return `${result.stdout || ""}\n${result.stderr || ""}`; }
 function succeed(result, label) {

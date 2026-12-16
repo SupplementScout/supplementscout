@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { fingerprint } = require("./lib/retailer-offer-sync/artifacts");
 
@@ -11,7 +11,7 @@ const MIGRATION =
 const IMAGE = "postgres:17-alpine";
 
 function run(command, args, options = {}) {
-  return spawnSync(command, args, {
+  return spawnPostgresTestDocker(command, args, {
     cwd: ROOT,
     encoding: "utf8",
     timeout: options.timeout || 180_000,

@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const { waitForStablePostgres } = require("./lib/docker-postgres-readiness");
 const test = require("node:test");
 const crypto = require("node:crypto");
@@ -30,7 +30,7 @@ const schemaSql = sql.split("-- OWNER_ACTIVATION_BEGIN")[0] + "\ncommit;";
 const activationSql = "do $owner_activation$" + sql.split("do $owner_activation$")[1].split("-- OWNER_ACTIVATION_END")[0];
 const native = process.env.OWNER_WITHDRAWAL_TEST_PSQL;
 const port = process.env.OWNER_WITHDRAWAL_TEST_PORT || "55479";
-const run = (cmd, args, input) => spawnSync(cmd, args, { cwd: ROOT, encoding: "utf8", input, windowsHide: true,
+const run = (cmd, args, input) => spawnPostgresTestDocker(cmd, args, { cwd: ROOT, encoding: "utf8", input, windowsHide: true,
   timeout: 120000, maxBuffer: 16 * 1024 * 1024,
   env: { ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^PG/.test(key))), PGCLIENTENCODING: "UTF8" } });
 const dockerAvailable = () => run("docker", ["version", "--format", "{{.Server.Version}}" ]).status === 0;

@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const crypto = require("node:crypto");
-const { spawnSync } = require("node:child_process");
+const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
@@ -71,7 +71,7 @@ const VERIFIED_READER_MIGRATION = "supabase/migrations/20261031120000_add_verifi
 const VERIFIED_READER_ROLLBACK = "supabase/rollbacks/20261031120000_add_verified_automation_review_stock_transition_reader_rollback.sql";
 
 function run(command, args, timeout = 120_000) {
-  return spawnSync(command, args, { cwd: ROOT, encoding: "utf8", timeout });
+  return spawnPostgresTestDocker(command, args, { cwd: ROOT, encoding: "utf8", timeout });
 }
 
 function dockerAvailable() {
