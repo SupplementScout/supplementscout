@@ -1,5 +1,24 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 Discount Supplements source qualification
+
+The bounded native quote check at 02:01 UTC matched offers 774, 775 and
+776 in the complete Shopify catalogue and confirmed GBP in the native
+currency endpoint. The exact Ajax product response returned HTTP 429
+with Retry-After 60, so the probe stopped before admitting any quote.
+Evidence SHA-256 is
+`d3afd0f98221362fdfea3e6740f6bf06086544cf74782598f4cde2f5fa046d16`.
+
+The [scheduled read-only Stage 1](https://github.com/SupplementScout/supplementscout/actions/runs/49701524935)
+later processed 344 parents and 1,002 source variants on the released
+main. It reported 82 unchanged and 27 importer-safe rows with zero
+database writes. The retained catalogue still showed GBP 18.99 and
+compare-at GBP 34.99 for the three exact approved variants. The
+comparison did not supply native quote continuity or durable verified
+regular prices. The separate seasonal producer proposal remains inactive.
+The scheduled evidence artifact `16955124531` is hashed
+`6c77412f121e05e7ce6ef5cdbd88ef49005b327a591d66344862ee509afc4023`.
+
 ## 16 December 2026 eBay natural commercial verification
 
 [Scheduled run 49693508680](https://github.com/SupplementScout/supplementscout/actions/runs/49693508680)
