@@ -11,7 +11,7 @@ const options = { encoding: "utf8", timeout: 180_000, windowsHide: true };
 const docker = args => spawnSync("docker", args, options);
 const managed = args => spawnPostgresTestDocker("docker", args, options);
 const unique = stem => "ss-test-lifecycle-" + stem + "-" + randomUUID();
-const start = name => managed(["run", "--detach", "--rm", "--name", name, "--network", "none",
+const start = (name, context = []) => managed([...context, "run", "--detach", "--rm", "--name", name, "--network", "none",
   "-e", "POSTGRES_HOST_AUTH_METHOD=trust", image]);
 const cleanup = name => managed(["rm", "--force", name]);
 
@@ -37,8 +37,8 @@ async function waitForInventory(expected, timeout = 15_000) {
   assert.deepEqual(inventory(), expected);
 }
 
-async function worker(name, mode) {
-  ok(start(name));
+async function worker(name, mode, context) {
+  ok(start(name, context));
   console.log("CONTAINER_STARTED");
   if (mode === "collision") {
     const id = ok(docker(["inspect", "--format", "{{.Id}}", name]));
@@ -54,8 +54,8 @@ async function worker(name, mode) {
   await new Promise(() => setInterval(() => {}, 1_000));
 }
 
-async function workerReady(t, name, mode) {
-  const child = spawn(process.execPath, [__filename, "--worker", name, mode], {
+async function workerReady(t, name, mode, context = []) {
+  const child = spawn(process.execPath, [__filename, "--worker", name, mode, ...context], {
     windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
   });
   const exit = once(child, "exit");
@@ -125,7 +125,12 @@ async function lifecycle(t) {
   });
 
   await t.test("a timed-out worker killed before teardown leaves no resources", async t => {
-    const child = await workerReady(t, unique("timeout"), "hold");
+    const context = ["--context", ok(docker(["context", "show"]))];
+    const name = unique("timeout");
+    const child = await workerReady(t, name, "hold", context);
+    const container = JSON.parse(ok(docker([...context, "inspect", name])))[0];
+    assert.ok(container.Config.Labels["org.supplementscout.postgres-test"]);
+    assert.deepEqual(inventory().volumes, before.volumes);
     assert.ok(child.child.kill("SIGKILL"));
     await child.exit;
     await waitForInventory(before);
@@ -139,7 +144,7 @@ async function lifecycle(t) {
 }
 
 if (process.argv[2] === "--worker") {
-  worker(process.argv[3], process.argv[4]).catch(error => {
+  worker(process.argv[3], process.argv[4], process.argv.slice(5)).catch(error => {
     console.error(error);
     process.exitCode = 1;
   });
