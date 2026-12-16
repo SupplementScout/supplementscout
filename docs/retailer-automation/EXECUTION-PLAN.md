@@ -1,5 +1,74 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 H&B source timestamp release
+
+[PR #699](https://github.com/SupplementScout/supplementscout/pull/699)
+released the exact candidate `d001e1b83200744d656981c80b72d09d7e7c5f45`
+under the overnight code delegation. The standard squash updated main
+to `4c70dc36623dc9c2d0585a1d4b953736c06a27d9` with the reviewed tree
+`0dd0d957842737e0a1d9d6b87e0121ec0aa285af`. Only the Partnerize reader
+and its existing test changed. The reader uses the shared timestamp
+normaliser while the SQL validator preserves exact source matching.
+The release preserves two-capture confirmation, approval expiry,
+catalogue and identity rules, and `PUBLICATION_BLOCKED`.
+
+The trailing-zero regression failed on the old reader and passed on the
+exact candidate. All 46 focused tests and Quick passed. Full evaluated
+4,849 tests, with 4,846 passed, three configured skips and zero failures.
+Five isolated PostgreSQL cases passed, with the two restricted historical
+replays skipped. Original local evidence hashes were restored and
+verified after the isolated gates. [PR Full](https://github.com/SupplementScout/supplementscout/actions/runs/49715893360),
+GitGuardian and Vercel Preview passed. [Main Full](https://github.com/SupplementScout/supplementscout/actions/runs/49719781904)
+passed with embedded Guardian and Baseline Validation. The standalone
+path-filtered checks and remote integration were not triggered by this
+code-only diff. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/5Ex3n13Ddy7CsiBU276FHX9qThuP)
+is READY on the released SHA. Home, robots and sitemap returned HTTP 200.
+The previous production deployment was verified READY before merge.
+
+The protected production readback still reports ledger 287 and fingerprint
+`708dfd6939dcdd4ad262c00cd979f32c122458500cf53657dc4455bda395f477`.
+Only the selected Whey Okay migration is pending. The readback made zero
+writes. PPLABS_REFRESH_ENABLED is `true` and #615 remains Draft. The
+H&B catalogue has not been replayed. Verify the next natural H&B apply,
+independent postflight and zero-write idempotency on the released code.
+Release evidence SHA-256 is
+`a7a3d0315145a177db5136ff17d04fe64a7f8e1d1e0ebc5fb26ef5219331bdd6`.
+
+## 16 December 2026 PPLabs first natural production cycle after producer activation
+
+[Scheduled run 49717253847](https://github.com/SupplementScout/supplementscout/actions/runs/49717253847)
+was created at 04:19:11 UTC. Its job started four seconds later on the
+released `703b038970d90ae7f15c4450c42fe743f6c58768`. The complete native
+GBP source returned 1,081 products and 2,660 variants on five pages. The
+same independently matched capture and source fingerprint bound both
+segments. Preflight passed with zero writes. The protected executor
+confirmed 1,287 of 1,339 approved bindings and held 52, including 30
+missing variants and 22 aggregate stock cases.
+
+Segment A's 655 confirmations passed independent database postflight
+at 04:30:53 UTC. Segment B's parent registered at 04:32:28 UTC and
+confirmed 632 offers. Recomputing B's baseline hash from the independently
+read A snapshot reproduced the sealed B baseline, and the two executable
+scopes are disjoint. Production readback matched all 66 consumed,
+first-attempt child receipts and all 1,287 source timestamps. PPLabs
+changed three verified ordinary prices and returned four offers to stock.
+Delivery, URLs and mappings stayed fixed. The observation producer recorded
+1,278 proven daily observations and three proven delivered-price changes,
+all carrying `PUBLICATION_BLOCKED`. Zero writes occurred during the
+fresh-source idempotency check. All six manifest exclusions remained
+untouched in the 1,345-offer production inventory.
+
+One sealed Review Queue publication made 69 operations, including 28
+creates, 24 refreshes, 15 supersedes and two source resolutions. It made
+zero catalogue writes. At 04:43 UTC production showed 1,108 fresh and
+23 expired PPLabs commercial candidates out of 1,131. The preceding
+read had 1,102 fresh and 25 expired of 1,127. Across all 14 profiles,
+there were 3,329 fresh and 1,448 expired of 4,777 (69.69%). The natural
+execution passed. Timely twice-daily schedule delivery and an eligible
+seasonal event still require evidence. Independent run, handoff, queue
+and production evidence SHA-256 is
+`b7ac4300c367028a1ff6acd81971ae76239246883735ff5193bbe7d897995ed2`.
+
 ## 16 December 2026 Gladiator and H&B natural production execution
 
 [Scheduled run 49712657609](https://github.com/SupplementScout/supplementscout/actions/runs/49712657609)
@@ -2659,7 +2728,7 @@ the other profiles need source and history qualification before their existing
 executors can use seasonal proof. Eligible ordinary discounts already within
 the common rule continue to use that rule.
 
-| Integration | Ordinary automatic price path | Seasonal discount and regular-price return | Stock and source priority | Latest verified scheduled retailer run (UTC) | Fresh / expired (16 December, 02:47 UTC) |
+| Integration | Ordinary automatic price path | Seasonal discount and regular-price return | Stock and source priority | Latest verified scheduled retailer run (UTC) | Fresh / expired (16 December, 04:43 UTC) |
 | --- | --- | --- | --- | --- | --- |
 | GYM HIGH | Atomic path released. The latest natural postflight verified 65 timestamps with zero price changes. | Atomic seasonal evidence path released. The four observed discounts were outside approved bindings. An eligible event remains pending. | One identity hold published. Hosted fresh-source idempotency failed with `SOURCE_HTTP_ERROR`. Independent fresh read-only capture matched all 65. Reverify the hosted step. | 12-16 00:16, partial verification, [run 49681744315](https://github.com/SupplementScout/supplementscout/actions/runs/49681744315) | 46 / 1 |
 | Whey Okay | Mixed path released. The natural read/apply cycle verified 575 confirmations, postflight, zero-write idempotency and 14 Review Queue refreshes. | EKM witness path released. #698 selected the existing ledger 287 to 288 migration. The producer is disabled until the protected SQL lifecycle completes. | Four aggregate stock holds, ten missing variants and 170 expired available offers outside the writer. Await an eligible stock event. | 12-15 21:43, PASS, [run 49654845883](https://github.com/SupplementScout/supplementscout/actions/runs/49654845883) | 475 / 183 |
@@ -2673,8 +2742,8 @@ the common rule continue to use that rule.
 | eBay UK | Natural execution verified 223 offers, including one price and one history row. Postflight, zero-write idempotency and publication passed. | Native offers still lack a usable marketing reference and historical pair. Producer remains disabled. | Exact restocks supported. #693 naturally verified eight availability-only holds published to policy review with zero execution requests. 28 HTTP 404 offers isolated. | 12-16 01:31, PASS, [run 49693508680](https://github.com/SupplementScout/supplementscout/actions/runs/49693508680) | 223 / 92 |
 | 10 Reps | Mixed path released. The permanent authenticated feed remains externally blocked. | Qualify source and history once James supplies a working permanent feed. | Last natural source read returned HTTP 403 before any write. The external endpoint will not be re-probed without new retailer evidence. | 12-15 22:11, external HTTP 403, [run 49660171715](https://github.com/SupplementScout/supplementscout/actions/runs/49660171715) | 0 / 865 |
 | Gladiator Nutrition | Mixed path released. Latest 577 confirmations, independent postflight, idempotency and publication passed. | Ledger 287 producer verified with 567 proven daily observations, all publication blocked. Await an eligible seasonal event. | The 24 mixed holds and both formulation exclusions were preserved. Staging exact read-only qualification is complete. Protected staging write, isolation and scheduler verification remain due. | 12-16 03:45, lane PASS, [run 49712657609](https://github.com/SupplementScout/supplementscout/actions/runs/49712657609) | 325 / 26 |
-| Holland & Barrett | Prior natural execution verified 35 two-capture prices. Latest apply stopped on the exact timestamp binding before any write. Review Queue publication passed separately. | Partnerize observation path active. Two £10-to-£20 returns lack independently proven durable anchors. | `PUBLICATION_BLOCKED`, existing anonymous raw SELECT, identity and partial-source guards remain in force. Use the existing reader and normaliser to correct capture binding. | 12-16 03:45, apply FAIL `RSBI_SOURCE_HASH_MISMATCH`, [run 49712657609](https://github.com/SupplementScout/supplementscout/actions/runs/49712657609) | 187 / 32 |
-| PPLabs | Confirmed-price path active with the stricter native limits. Natural apply and independent postconditions passed on the earlier SHA. | Ledger 286 enabled the observation producer with publication blocked. First natural producer cycle still due. | Proportional stock and source binding released. The earlier natural publication passed. Preserve the 09:17 and 21:17 UTC schedule. | 12-15 06:37, PASS, [run 49480779876](https://github.com/SupplementScout/supplementscout/actions/runs/49480779876) | 1102 / 25 |
+| Holland & Barrett | Prior natural execution verified 35 two-capture prices. The latest apply stopped before writes at timestamp binding. #699 is released and awaits natural verification. | Partnerize observation path active. Two £10-to-£20 returns lack independently proven durable anchors. | Review Queue publication passed separately. `PUBLICATION_BLOCKED`, anonymous raw SELECT, identity and partial-source guards remain in force. | 12-16 03:45, apply FAIL before #699, [run 49712657609](https://github.com/SupplementScout/supplementscout/actions/runs/49712657609) | 187 / 32 |
+| PPLabs | Natural verification after ledger 286 passed with 1,287 confirmations, three ordinary price changes, independent A before B and zero-write idempotency. | The producer recorded 1,278 proven daily and three price observations. Publication remains blocked. An eligible seasonal event remains pending. | Four restocks passed, 52 cases in review, six exclusions untouched and Review Queue sealing verified. Preserve the 09:17 and 21:17 UTC schedule. | 12-16 04:19, PASS, [run 49717253847](https://github.com/SupplementScout/supplementscout/actions/runs/49717253847) | 1108 / 23 |
 
 The retained 6 Pack and eBay execution artifacts contain current commercial
 observations. They contain no exact verified regular-price series for
@@ -2686,10 +2755,11 @@ approved listing scope before proposing a producer change. The current
 producers remain disabled for both profiles.
 
 1. Verify current natural deliveries, beginning with Watchdog, the review
-   worker and fallback, PPLabs after ledger 286, and Gladiator after ledger
-   287. Track run creation independently of runner and execution timing.
-   Resolve only demonstrated execution defects. Do not rerun completed
-   catalogue operations to prove delivery reliability.
+   worker and fallback, and the first H&B cycle on #699. PPLabs after ledger
+   286 and Gladiator after ledger 287 have passed their observation checks.
+   Track run creation independently of runner and execution timing. Resolve
+   only demonstrated defects. Do not repeat committed catalogue operations
+   to prove delivery reliability.
 2. Finish the selected Whey Okay migration after exact protected authority
    and fresh capacity, collision and lineage checks. Verify ledger 288 and
    close out its receipt before selecting 6 Pack. Keep eBay and H&B seasonal
