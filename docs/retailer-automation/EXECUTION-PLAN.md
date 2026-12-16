@@ -1,5 +1,24 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 01:30 UTC commercial snapshot
+
+The [natural Dolphin Fitness run](https://github.com/SupplementScout/supplementscout/actions/runs/49692467436)
+confirmed one approved timestamp and passed independent database
+postflight and zero-write idempotency. Independent production readback
+matched the first-attempt receipt, consumed approval and native
+source timestamp. The two legacy expired offers remained outside the
+single approved writer scope. The refresh artifact `16951456337`
+is hashed `c230beec7e20350bd8cd5c9870df211b398deb6a227447b37843231e21f436cd`.
+
+The independent read at 01:30 UTC counted 3,100 fresh and 1,673 expired
+among 4,773 public candidates across the 14 scheduled retailer
+profiles (64.95%). All candidates had known delivery and timestamps.
+The largest expired cohorts were 10 Reps (865), eBay (315), Whey Okay
+(183) and 6 Pack (123). The latest eBay and PPLabs scheduled
+verification on the released code is still pending at this checkpoint.
+Snapshot SHA-256 is
+`40118583f2d9f90600e493d77ab68e43603abb67afc75d18807dd2f044291d47`.
+
 ## 16 December 2026 Jon's natural stock recovery
 
 The [scheduled run 49686651977](https://github.com/SupplementScout/supplementscout/actions/runs/49686651977)
