@@ -1,5 +1,29 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 Discount Supplements natural commercial verification
+
+[Scheduled run 49703524685](https://github.com/SupplementScout/supplementscout/actions/runs/49703524685)
+was created at 02:40 UTC on `703b038970d90ae7f15c4450c42fe743f6c58768`.
+It confirmed 91 timestamps out of 109 approved bindings and kept 15
+newly unavailable offers and three identity conflicts in review. The
+independent database postflight, fresh-source zero-write idempotency
+and automatic Review Queue publication passed. A separate production
+readback matched all 91 source timestamps, the completed parent, five
+first-attempt receipts and five consumed approvals. The single sealed
+publication refreshed 18 cards and made zero catalogue writes. The
+refresh changed neither price, stock, delivery, URLs, mappings nor
+price history. The 81 fresh and 53 expired public candidates were the
+same as in the previous snapshot.
+
+At 02:47 UTC the independent 14-profile snapshot counted 3,323 fresh
+and 1,450 expired public candidates out of 4,773 (69.62%). Its largest
+remaining cohorts were 10 Reps (865), Whey Okay (183), 6 Pack (123) and
+eBay (92). This is the raw 24-hour public count. The paired execution
+and commercial snapshot SHA-256 is
+`ba1dfc839522bcd5e92d719031fd743cec46f2bb9e90f1272142e1618d173eab`.
+Hosted independent postflight SHA-256 is
+`16dc3ada95857adb600446d3d726b86a0ff525f00df06c99028c669989aed466`.
+
 ## 16 December 2026 Discount Supplements source qualification
 
 The bounded native quote check at 02:01 UTC matched offers 774, 775 and
