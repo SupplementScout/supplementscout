@@ -158,7 +158,7 @@ test("refresh rejects forbidden scope, rollback, replay, missing and inconsisten
 });
 
 test("all mixed writers and postflight aliases require guarded child receipts", async t => {
-  const profiles = [...Object.keys(SHARED_RUNNER_CONFIGS), "jons-supplements", "10-reps", "dolphin-fitness"];
+  const profiles = [...Object.keys(SHARED_RUNNER_CONFIGS), "jons-supplements", "whey-okay", "10-reps", "dolphin-fitness"];
   for (const profile of profiles) {
     await t.test(profile, async () => {
       const f = refreshEvidence(profile);
@@ -183,6 +183,20 @@ test("all mixed writers and postflight aliases require guarded child receipts", 
       assert.throws(() => verifyPostflight(f.baseline, f.snapshot, f.report), /child receipt deltas/);
     });
   }
+});
+
+test("Whey Okay postflight separates daily confirmations from commercial price history", async () => {
+  const f = refreshEvidence("whey-okay");
+  Object.assign(f.baseline.snapshot, { business_price_history_count: 20, daily_confirmation_count: 0 });
+  f.baseline.evidence_hash = baselineHash(f.baseline);
+  Object.assign(f.snapshot, { price_history_count: 21, business_price_history_count: 20, daily_confirmation_count: 1 });
+  const result = await applyRefreshChild(f.client, f.child, f.request);
+  f.report.transaction_scoped_verification = summariseCommittedRefresh([f.child], [{ result }], f.deltas);
+  const proof = verifyPostflight(f.baseline, f.snapshot, f.report);
+  assert.equal(proof.price_history_delta, 0);
+  assert.equal(proof.daily_confirmation_delta, 1);
+  assert.equal(proof.raw_price_history_delta, 1);
+  assert.throws(() => verifyPostflight(f.baseline, { ...f.snapshot, price_history_count: 22, business_price_history_count: 21 }, f.report), /Price history delta differs from plan/);
 });
 
 test("mixed no-op and Six Pack legacy execution retain independent postflight", () => {

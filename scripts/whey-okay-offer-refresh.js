@@ -42,6 +42,8 @@ const {
 } = require("./lib/retailer-offer-sync/automation-review-decision");
 const {
   createSequentialExecutionProgress,
+  applyRefreshChild,
+  summariseCommittedRefresh,
   confirmedPriceApprovalExpiry,
   assertConfirmedPriceRegistrationWindow,
   bindSeasonalRegistration,
@@ -178,7 +180,8 @@ async function roleCall(target, kind, readOnly, body) {
       await client.query("select current_setting('app.safe_update',true) value")
     ).rows[0].value;
     invariant(safeUpdateDisabled(safeUpdate), "SAFE_UPDATE must remain disabled");
-    await client.query(readOnly ? "begin read only" : "begin");
+    const writeTransaction = kind === "executor" ? "begin isolation level repeatable read" : "begin";
+    await client.query(readOnly ? "begin read only" : writeTransaction);
     await client.query(
       `select set_config('app.retailer_catalogue_${target}_marker','1',true),
               set_config('app.retailer_catalogue_allow','1',true)`,
@@ -1584,25 +1587,12 @@ async function approveAndExecute(run, registration, validations, diagnostic = nu
       requested_at: new Date().toISOString(),
       explicit_allow: true,
     };
-    let executed;
-    try {
-      executed = await roleCall(run.target, "executor", false, (client) =>
-        client.query(
-          "select public.execute_retailer_offer_sync_batch($1::jsonb) result",
-          [executeRequest],
-        ),
-      );
-    } catch (error) {
-      throw progress ? progress.failed(error) : error;
-    }
     let result;
     try {
-      result = executed.result.rows[0].result;
-      invariant(
-        result.status === "APPLIED" &&
-          Number(result.row_approvals_created) === artifact.rows.length,
-        "executor failed",
+      const executed = await roleCall(run.target, "executor", false, (client) =>
+        applyRefreshChild(client, child, executeRequest),
       );
+      result = executed.result;
       progress?.applied(result);
     } catch (error) {
       throw progress ? progress.failed(error) : error;
@@ -1790,7 +1780,11 @@ async function executeRefresh(args, diagnostic) {
   diagnostic.executor_result = "PASS";
   diagnostic.approvals_created = executions.length;
   diagnostic.approvals_consumed = executions.length;
+  const transactions = summariseCommittedRefresh(registration.children, executions, expectedDeltas);
+  diagnostic.database_writes_completed = executions.length;
+  diagnostic.business_writes_completed = executablePlanCount;
   const after = await readState(args.target);
+  diagnostic.database_after = after.counts;
   for (const key of [
     "products",
     "active_products",
@@ -1809,18 +1803,12 @@ async function executeRefresh(args, diagnostic) {
       JSON.stringify(before.reviewed_exceptions),
     "reviewed exception changed",
   );
-  const historyDelta =
-    Number(after.counts.price_history) - Number(before.counts.price_history);
-  const expectedHistory = Number(expectedDeltas.row_count_deltas.price_history);
-  invariant(historyDelta === expectedHistory, "price-history delta mismatch");
-  diagnostic.database_after = after.counts;
-  diagnostic.database_writes_completed = executions.length;
-  diagnostic.business_writes_completed = executablePlanCount;
   const output = {
     ...base,
     executed_plan_count: executablePlanCount,
     registration: registered.result,
     executions: executions.map((row) => row.result),
+    transaction_scoped_verification: transactions,
     business: {
       products_delta: 0,
       active_products_delta: 0,
@@ -1828,7 +1816,7 @@ async function executeRefresh(args, diagnostic) {
       mappings_delta: 0,
       offers_delta: 0,
       retailers_delta: 0,
-      price_history_delta: historyDelta,
+      price_history_delta: transactions.price_history_delta,
       offers_refreshed: executablePlanCount,
       shipping_mutations: 0,
       reviewed_exception_mutations: 0,
