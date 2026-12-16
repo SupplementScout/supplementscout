@@ -18,6 +18,16 @@ unexplained. All expired candidates remain counted in the public measure.
 The snapshot and exact scope evidence SHA-256 is
 `50dfa3e484959b64df326953695591ff2fabf76fe313b167dbb7587c02ecadb7`.
 
+At 05:50 UTC a separate read matched every offer ID in the latest
+retained executable sets across the 13 source-reachable profiles.
+Among the 3,323 currently public candidates in those sets, 3,134 were
+fresh (94.31%). The 189 expired candidates matched all and only the H&B
+preflight set that did not reach execution. This point-in-time scope
+measure stays separate from the full public count and the 14-day
+qualification. Any new execution still requires fresh evidence.
+The independent scope result SHA-256 is
+`0adcd6130355271e1d7057bd6e085ede30ed671043016e3869b66b0c5f304f82`.
+
 ## 16 December 2026 H&B source timestamp release
 
 [PR #699](https://github.com/SupplementScout/supplementscout/pull/699)
