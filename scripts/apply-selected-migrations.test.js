@@ -503,22 +503,6 @@ test("historical URL receipt preserves CURRENT263 and sealed URL and withdrawal 
     pending:[WITHDRAWAL_PENDING]});
 });
 
-test("current staging pending migrations derive one exact ordered 121 to 124 transition", () => {
-  const derivation = derivePostApplyMigrationBinding("STAGING");
-  assert.equal(derivation.pre_ledger_count, 121);
-  assert.equal(derivation.pre_ledger_fingerprint,
-    "9333b901bb0ad6799cef3b89bc17d49086738fc9181e6e6cd7cee0148788da6c");
-  assert.deepEqual(
-    derivation.consumed_pending.map(({ filename }) => filename),
-    PENDING_MIGRATIONS.STAGING.map(({ filename }) => filename),
-  );
-  assert.equal(derivation.pending_count, 3);
-  assert.equal(derivation.post_ledger_count, 124);
-  assert.equal(derivation.post_ledger_fingerprint,
-    "9417ce22c3fcfdd598037c8f7861acfb56ce9ba2b37a4d0c285b65f502f12635");
-  assertDerivationMatchesContract(derivation, CONTRACTS.STAGING);
-});
-
 test("closeout derivation rejects duplicate, unordered, missing and SHA-drifted pending files", () => {
   assert.throws(
     () => derivePostApplyMigrationBinding("PRODUCTION", {
@@ -528,9 +512,9 @@ test("closeout derivation rejects duplicate, unordered, missing and SHA-drifted 
     /duplicate pending migration filename/,
   );
   assert.throws(
-    () => derivePostApplyMigrationBinding("STAGING", {
+    () => derivePostApplyMigrationBinding("PRODUCTION", {
       sourceDir: SOURCE,
-      pendingMigrations: [...PENDING_MIGRATIONS.STAGING].reverse(),
+      pendingMigrations: [REVIEWED_URL_PENDING, WITHDRAWAL_PENDING],
     }),
     /not in deterministic order/,
   );
@@ -574,7 +558,7 @@ test("post-apply readback rejects count, fingerprint, identity, partial and extr
   const derivation = derivePostApplyMigrationBinding("STAGING");
   const exact = ledgerRows(derivation.post_identifiers);
   const readback = validatePostApplyReadback(derivation, exact);
-  assert.equal(readback.ledger_count, 124);
+  assert.equal(readback.ledger_count, 122);
   assert.equal(readback.ledger_fingerprint, derivation.post_ledger_fingerprint);
   assert.deepEqual(readback.applied,
     derivation.consumed_pending.map(({ identifier }) => identifier));
@@ -597,12 +581,16 @@ test("post-apply readback rejects count, fingerprint, identity, partial and extr
     () => validatePostApplyReadback(derivation, wrongIdentity),
     /applied migration identity sequence mismatch/,
   );
+  const historicalBatch = derivePostApplyMigrationBinding("PRODUCTION", {
+    migrationFiles: PRODUCTION_263_FILES,
+    pendingMigrations: [WITHDRAWAL_PENDING, REVIEWED_URL_PENDING],
+  });
   const partial = ledgerRows([
-    ...derivation.pre_identifiers,
-    derivation.consumed_pending[0].identifier,
+    ...historicalBatch.pre_identifiers,
+    historicalBatch.consumed_pending[0].identifier,
   ].sort());
   assert.throws(
-    () => validatePostApplyReadback(derivation, partial),
+    () => validatePostApplyReadback(historicalBatch, partial),
     /ledger count mismatch/,
   );
   const extra = [...exact, { version: "20990101000000", name: "extra_remote_migration" }];
@@ -652,16 +640,16 @@ test("exact committed readback emits deterministic operator-only CLOSEOUT_REQUIR
   assert.equal(closeout.closeout_status, "CLOSEOUT_REQUIRED");
   assert.equal(closeout.evidence.kind, CLOSEOUT_KIND);
   assert.equal(closeout.evidence.schema_version, 1);
-  assert.equal(closeout.evidence.database_writes.migration_apply_count, 3);
+  assert.equal(closeout.evidence.database_writes.migration_apply_count, 1);
   assert.deepEqual(closeout.evidence.repository_updates.map(({ field }) => field), [
     "PENDING_MIGRATIONS.STAGING",
     "CONTRACTS.STAGING.ledgerCount",
     "CONTRACTS.STAGING.ledgerFingerprint",
   ]);
   assert.deepEqual(closeout.evidence.repository_updates[0].to, []);
-  assert.equal(closeout.evidence.post_state.ledger_count, 124);
+  assert.equal(closeout.evidence.post_state.ledger_count, 122);
   assert.equal(closeout.evidence.post_state.ledger_fingerprint,
-    "9417ce22c3fcfdd598037c8f7861acfb56ce9ba2b37a4d0c285b65f502f12635");
+    "813b440539c519338ed0c390b71048b9dfe4dfda41632fa695cdb7ea71b55d67");
   assert.doesNotMatch(JSON.stringify(closeout.evidence), /password|credential|connection|string|begin;|commit;/i);
 
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "selected-migration-evidence-"));
@@ -833,7 +821,7 @@ test("Catalog Health receipt closes CURRENT270 and preserves the exact historica
   assert.equal(migrationBinding("PRODUCTION").fingerprint, CONTRACTS.PRODUCTION.ledgerFingerprint);
   assert.equal(CONTRACTS.STAGING.excluded[filename], receipt.consumed_pending.ordered_sha256[0]);
   assert.equal(migrationBinding("STAGING").versions.length, 121);
-  assert.equal(PENDING_MIGRATIONS.STAGING.length, 3);
+  assert.equal(PENDING_MIGRATIONS.STAGING.length, 1);
 });
 
 
@@ -1022,4 +1010,37 @@ test("production 6 Pack observations match the applied 288 to 289 receipt", () =
   assert.doesNotMatch(preflight, /INTO v_selected_preflight_blockers|INSERT INTO public\.price_observation_producers/i);
   const rollback = path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`);
   assert.equal(sha256File(rollback), "7f788a28bc3297d4fbeaa9c20eb1ce5c624c7b6c3a7cb035c8ced646d8c761fb");
+});
+
+test("the mixed executor repair derives an exact staging-only migration", () => {
+  const contract = CONTRACTS.STAGING;
+  const identifier = "20261216103000_restore_staging_mixed_batch_executor_target";
+  const filename = `${identifier}.sql`;
+  const sha256 = "bffdcfc805a050ab54454d1ff712aecac67c8119573af956c9427cf70349b8f0";
+  assert.deepEqual(contract.pending, [{ filename, sha256, preflight_required: true }]);
+  assert.equal(sha256File(path.join(SOURCE, filename)), sha256);
+  assert.equal(pendingConfirmation(contract), "68d0966518532136");
+  const derivation = derivePostApplyMigrationBinding("STAGING");
+  assertDerivationMatchesContract(derivation, contract);
+  assert.equal(derivation.status, "CLOSEOUT_REQUIRED");
+  assert.equal(derivation.pre_ledger_count, 121);
+  assert.equal(derivation.pre_ledger_fingerprint, "9333b901bb0ad6799cef3b89bc17d49086738fc9181e6e6cd7cee0148788da6c");
+  assert.deepEqual(derivation.consumed_pending.map(({ filename }) => filename), [filename]);
+  assert.equal(derivation.post_ledger_count, 122);
+  assert.equal(derivation.post_ledger_fingerprint, "813b440539c519338ed0c390b71048b9dfe4dfda41632fa695cdb7ea71b55d67");
+  const preflight = selectedMigrationPreflightSql(contract.pending[0], SOURCE);
+  assert.match(preflight, /EXECUTOR_LINEAGE/);
+  assert.match(preflight, /automation_review_execution_requests/);
+  assert.doesNotMatch(preflight, /INTO v_selected_preflight_blockers|LOCK TABLE|CREATE OR REPLACE/i);
+  assert.equal(
+    sha256File(path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`)),
+    "aa2380335846b5811c74ed4e1f5b0ad7c9fa2caa9a8560049f87c21215fc0e43",
+  );
+  const production = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(production, CONTRACTS.PRODUCTION);
+  assert.equal(production.status, "ALREADY_CLOSED");
+  assert.equal(production.pending_count, 0);
+  assert.equal(production.pre_ledger_count, 289);
+  assert.equal(CONTRACTS.PRODUCTION.excluded[filename], sha256);
+  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
 });
