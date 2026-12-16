@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const {createRequire}=require('node:module');
+const {createTestArtifactDirectory}=require('../test-helpers/test-artifact-directory');
 const {digest}=require('../lib/partnerize-product-feed-projector');
 const {canonicalTimestamp}=require('../lib/canonical-timestamp');
 const { migrationBinding } = require('../lib/environment-migrations');
@@ -58,15 +59,37 @@ function snapshot() {
     source_diagnostic: { pagination_completed: true, final_http_status: 200, row_count: rows.length, supplier_generated_at: null, http_last_modified: new Date(Date.now() - 3600000).toISOString() } };
 }
 
-// Substitute only the read-only connector, never an approval, validator or executor.
-function loadEngine(source, environment = {}, dependencies = {}) {
+// Keep the real engine and guards, with the source connector and output isolated.
+function loadEngine(t, source, environment = {}, dependencies = {}) {
   const filename = path.join(ROOT, "scripts/fit-house-offer-refresh.js");
   const localRequire = createRequire(filename);
   const fixtureModule = { exports: {} };
+  const sharedOutput = path.join(ROOT, "tmp", config.output_directory);
+  const outputDirectory = createTestArtifactDirectory(t);
+  const fixtureFs = dependencies["node:fs"] || fs;
+  function outputPath(file) {
+    const relative = path.relative(sharedOutput, file);
+    assert.ok(relative !== ".." && !relative.startsWith(".." + path.sep) && !path.isAbsolute(relative),
+      `Unexpected H&B fixture output path: ${file}`);
+    return path.join(outputDirectory, relative);
+  }
+  function readPath(file) {
+    if (typeof file !== "string") return file;
+    const absolute = path.resolve(file);
+    return absolute === sharedOutput || absolute.startsWith(sharedOutput + path.sep) ? outputPath(absolute) : file;
+  }
+  const isolatedFs = {
+    ...fixtureFs,
+    existsSync: file => fixtureFs.existsSync(readPath(file)),
+    readFileSync: (file, ...args) => fixtureFs.readFileSync(readPath(file), ...args),
+    mkdirSync: (dir, options) => fixtureFs.mkdirSync(outputPath(dir), options),
+    writeFileSync: (file, ...args) => fixtureFs.writeFileSync(outputPath(file), ...args),
+    appendFileSync: (file, ...args) => fixtureFs.appendFileSync(outputPath(file), ...args)
+  };
   let readerCalls = 0;
   let readerOptions;
   const context = { module: fixtureModule, exports: fixtureModule.exports, __dirname: path.dirname(filename), __filename: filename,
-    require(name) { return dependencies[name] || (name === "./lib/partnerize-product-feed-reader" ? { async readPartnerizeProductFeed(options) {
+    require(name) { return name === "node:fs" ? isolatedFs : dependencies[name] || (name === "./lib/partnerize-product-feed-reader" ? { async readPartnerizeProductFeed(options) {
       readerCalls += 1;
       readerOptions = options;
       assert.equal(options.feedUrlSha256, config.source_url_sha256);
@@ -77,11 +100,12 @@ function loadEngine(source, environment = {}, dependencies = {}) {
     process: { ...process, env: { ...process.env, RETAILER_REFRESH_PROFILE: "holland-barrett", HOLLAND_BARRETT_PARTNERIZE_FEED_URL: "https://feeds.performancehorizon.com/fixture", ...environment } },
     URL, Date, Buffer, console, setTimeout, clearTimeout, AbortController };
   vm.runInNewContext(fs.readFileSync(filename, "utf8") + "\nmodule.exports.fixtureValidationRequest=validationRequest;", context, { filename });
-  return { ...fixtureModule.exports, fixtureReaderCalls: () => readerCalls, fixtureReaderOptions: () => readerOptions };
+  return { ...fixtureModule.exports, fixtureOutputDirectory: outputDirectory,
+    fixtureReaderCalls: () => readerCalls, fixtureReaderOptions: () => readerOptions };
 }
 
-async function build(source = snapshot()) {
-  const engine = loadEngine(source);
+async function build(t, source = snapshot()) {
+  const engine = loadEngine(t, source);
   const state = { records: records(), counts: { products: 219, product_variants: 219, retailer_products: 219, offers: 219, price_history: 219 } };
   return { engine, state, run: await engine.buildRun("production", state, null, null, true) };
 }

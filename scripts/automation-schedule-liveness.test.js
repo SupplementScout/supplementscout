@@ -3,6 +3,7 @@ const test = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const { performance } = require("node:perf_hooks");
+const { createTestArtifactDirectory } = require("./test-helpers/test-artifact-directory");
 const config = require("../config/automation-reliability-watchdog.json");
 const { observe, targets } = require("../ops/schedule-liveness/lib/observe");
 const { REPOSITORY, LIMITS, createGithubMetadataClient } = require("../ops/schedule-liveness/lib/github-metadata");
@@ -331,8 +332,8 @@ test("X: existing watchdog exports the identical shared functions",()=>{
   const result=spawnSync(process.execPath,["-e",`const a=require('./scripts/automation-reliability-watchdog'),b=require('./scripts/lib/automation-schedule-liveness');for(const k of ['retailerScheduleLiveness','workflowLivenessResult','workflowProfileSelection','scheduledJobCron','workflowRunSummary','workflowAttempt','stageDefinitions'])if(a[k]!==b[k])throw Error(k);`],{cwd:path.join(__dirname,".."),encoding:"utf8"});
   assert.equal(result.status,0,result.stderr);
 });
-test("W Y: standalone Build Output has exact dependency closure and no registered schedule",()=>{
-  const output=path.join(__dirname,"../tmp/phase-a/package-"+process.pid), result=build(output);
+test("W Y: standalone Build Output has exact dependency closure and no registered schedule",t=>{
+  const output=createTestArtifactDirectory(t), result=build(output);
   const lock=require("../ops/schedule-liveness/package-lock.json");
   assert.equal(result.external_runtime_dependencies,Object.keys(lock.packages).length-1);
   assert.deepEqual(result.direct_runtime_dependencies,["@vercel/blob","nodemailer"]);
@@ -368,13 +369,14 @@ test("W Y: standalone Build Output has exact dependency closure and no registere
   for(const file of appFiles(path.join(__dirname,"../app")).filter(f=>/\.(ts|tsx|js)$/.test(f)))
     assert.doesNotMatch(fs.readFileSync(file,"utf8"),/schedule-liveness|automation-schedule-liveness/);
 });
-test("synthetic full fixture request/byte/CPU/wall measurements are local, not a production benchmark",async()=>{
+test("synthetic full fixture request/byte/CPU/wall measurements are local, not a production benchmark",async t=>{
   const cpu=process.cpuUsage(),begin=performance.now(),f=fixture(),r=await f.read(),used=process.cpuUsage(cpu);
   const measurement={fixture_requests:r.metrics.http_requests,fixture_response_bytes:r.metrics.response_bytes,
     report_bytes:Buffer.byteLength(JSON.stringify(r)),wall_ms:performance.now()-begin,cpu_ms:(used.user+used.system)/1000};
   assert.ok(measurement.fixture_requests<=LIMITS.requests);
-  fs.mkdirSync(path.join(__dirname,"../tmp/phase-a"),{recursive:true});
-  fs.writeFileSync(path.join(__dirname,"../tmp/phase-a/synthetic-measurement.json"),JSON.stringify(measurement,null,2));
+  const output=createTestArtifactDirectory(t);
+  fs.writeFileSync(path.join(output,"synthetic-measurement.json"),JSON.stringify(measurement,null,2));
+  t.diagnostic(JSON.stringify(measurement));
 });
 
 test("minimum complete absence fixture needs25 requests including authentication",async()=>{

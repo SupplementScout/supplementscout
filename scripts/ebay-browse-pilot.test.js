@@ -1,4 +1,5 @@
 // These immutable refresh/artifact fixtures describe the historical v1 scope.
+const { createTestArtifactDirectory } = require("./test-helpers/test-artifact-directory");
 const legacyMembershipPath = require.resolve("../config/retailers/ebay-approved-membership.json");
 require.cache[legacyMembershipPath] = { id: legacyMembershipPath, filename: legacyMembershipPath, loaded: true, exports: require("./fixtures/ebay-membership-v1.json") };
 const assert = require("node:assert/strict");
@@ -952,8 +953,7 @@ test("eBay per-row preflight isolates identity and commercial review without pol
   const commercialId = "2549";
   const hardPriceId = "2560";
   const shippingId = "2739"; // Run 45028324611: delivery 2.99 -> 2.50, price 21.95 -> 21.90.
-  const testOut = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-offer-refresh-test-"));
-  t.after(() => fs.rmSync(testOut, { recursive: true, force: true }));
+  const testOut = createTestArtifactDirectory(t);
   const sharedReport = path.join(process.cwd(), "tmp", "ebay-offer-refresh", "production-dry-run.json");
   const sharedReportBefore = fs.existsSync(sharedReport) ? fs.readFileSync(sharedReport) : null;
   const evaluations = new Map(REFRESH_SCOPES.map((scope) => [scope.offer_id, {
@@ -1677,8 +1677,8 @@ test("eBay refresh workflow is scheduled, default dry-run and has no push trigge
   assert(workflow.indexOf("Verify exact approved DB before-state before approval RPC") < workflow.indexOf("Apply exact approved existing-offer refresh"));
 });
 
-function artifactBoundFixture(now = new Date("2026-08-30T18:00:00.000Z")) {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-artifact-bound-"));
+function artifactBoundFixture(t, now = new Date("2026-08-30T18:00:00.000Z")) {
+  const directory = createTestArtifactDirectory(t);
   const allIds = Array.from({ length: 237 }, (_, index) => String(2539 + index));
   const executableIds = allIds.filter((id) => id !== "2686").slice(0, 197);
   const reviewIds = allIds.filter((id) => !executableIds.includes(id));
@@ -1696,8 +1696,8 @@ function artifactBoundFixture(now = new Date("2026-08-30T18:00:00.000Z")) {
   return { directory, report, emitted, env, now };
 }
 
-test("scheduled post-apply dry-run may seal evidence without minting owner approval", () => {
-  const fixture = artifactBoundFixture();
+test("scheduled post-apply dry-run may seal evidence without minting owner approval", (t) => {
+  const fixture = artifactBoundFixture(t);
   fs.unlinkSync(path.join(fixture.directory, "production-dry-run-contract.json"));
   const scheduled = {
     GITHUB_ACTIONS: "true",
@@ -1729,16 +1729,16 @@ test("scheduled post-apply dry-run may seal evidence without minting owner appro
   );
 });
 
-test("eBay artifact-bound approval requires every immutable input and an exact derived confirmation", () => {
-  const fixture = artifactBoundFixture();
+test("eBay artifact-bound approval requires every immutable input and an exact derived confirmation", (t) => {
+  const fixture = artifactBoundFixture(t);
   assert.equal(approvedFromEnv(fixture.env).runId, "123");
   for (const field of ["EBAY_APPROVED_DRY_RUN_ID", "EBAY_APPROVED_ARTIFACT_ID", "EBAY_APPROVED_COMMIT_SHA", "EBAY_APPROVED_FULL_CAPTURE_FINGERPRINT", "EBAY_APPROVED_EXECUTABLE_SOURCE_FINGERPRINT", "EBAY_APPROVED_REVIEW_SCOPE_FINGERPRINT", "EBAY_APPROVED_PLAN_FINGERPRINT", "EBAY_APPROVED_MANIFEST_SHA256", "EBAY_APPROVED_REPORT_SHA256", "EBAY_REFRESH_OWNER_CONFIRMATION"]) {
     assert.throws(() => approvedFromEnv({ ...fixture.env, [field]: "" }), /missing|invalid|confirmation/);
   }
 });
 
-test("eBay dry-run contract verifies exact file, report, manifest and semantic hashes", () => {
-  const fixture = artifactBoundFixture();
+test("eBay dry-run contract verifies exact file, report, manifest and semantic hashes", (t) => {
+  const fixture = artifactBoundFixture(t);
   const approved = approvedFromEnv(fixture.env);
   const verified = loadAndVerifyContract(fixture.directory, approved, new Date(fixture.now.getTime() + 1000));
   assert.equal(verified.report.executable_plan_count, 197);
@@ -1851,8 +1851,8 @@ test("eBay semantic evidence binds the explicit home delivery availability", () 
   assert.notEqual(canonicalHash(available), canonicalHash(unknown));
 });
 
-test("eBay fresh semantic revalidation ignores technical metadata and isolates review-only drift", () => {
-  const fixture = artifactBoundFixture();
+test("eBay fresh semantic revalidation ignores technical metadata and isolates review-only drift", (t) => {
+  const fixture = artifactBoundFixture(t);
   const approved = { report: fixture.report };
   const technical = structuredClone(fixture.report);
   technical.captured_at = "2026-08-30T18:05:00.000Z";
@@ -1878,8 +1878,8 @@ test("eBay fresh semantic revalidation ignores technical metadata and isolates r
   assert.equal(stillBounded.review_rows.find((row) => row.offer_id === reviewId).review_type, "UNAPPROVED_EXECUTABLE_CANDIDATE");
 });
 
-test("eBay review-only commercial, identity and source-error drift stays isolated from approved executable rows", () => {
-  const fixture = artifactBoundFixture();
+test("eBay review-only commercial, identity and source-error drift stays isolated from approved executable rows", (t) => {
+  const fixture = artifactBoundFixture(t);
   const approved = { report: fixture.report };
   const reviewId = fixture.report.review_rows[0].offer_id;
   for (const reviewPatch of [
@@ -1900,8 +1900,8 @@ test("eBay review-only commercial, identity and source-error drift stays isolate
   }
 });
 
-test("eBay fresh revalidation safely demotes an approved row and executes only the unchanged subset", () => {
-  const fixture = artifactBoundFixture();
+test("eBay fresh revalidation safely demotes an approved row and executes only the unchanged subset", (t) => {
+  const fixture = artifactBoundFixture(t);
   const approved = { report: fixture.report };
   const fresh = structuredClone(fixture.report);
   const demotedId = fresh.execution_offer_ids[0];
@@ -1934,8 +1934,8 @@ test("eBay fresh revalidation evidence is emitted before verification and pendin
   assert.match(source, /plan_row_fingerprints: batch\.manifest\.plan_row_fingerprints/);
 });
 
-test("eBay fresh semantic revalidation blocks any approved executable, plan, inventory or global drift", () => {
-  const fixture = artifactBoundFixture();
+test("eBay fresh semantic revalidation blocks any approved executable, plan, inventory or global drift", (t) => {
+  const fixture = artifactBoundFixture(t);
   const approved = { report: fixture.report };
   const mutations = [
     (value) => { value.semantic_source_rows[0].price = "11.00"; },
@@ -1956,8 +1956,8 @@ test("eBay fresh semantic revalidation blocks any approved executable, plan, inv
   }
 });
 
-test("eBay DB before-state validation blocks stale commercial, identity, mapping, URL and freshness state", () => {
-  const fixture = artifactBoundFixture();
+test("eBay DB before-state validation blocks stale commercial, identity, mapping, URL and freshness state", (t) => {
+  const fixture = artifactBoundFixture(t);
   const contract = { report: fixture.report };
   const rows = fixture.report.semantic_plan_rows.executable.map((plan) => { const offer = plan.before_state.offer, mapping = plan.before_state.retailer_product; return { mapping_id: mapping.id, retailer_id: mapping.retailer_id, mapping_product_id: mapping.product_id, mapping_variant_id: mapping.product_variant_id, external_product_id: mapping.external_product_id, external_variant_id: mapping.external_variant_id, external_sku: mapping.external_sku, external_gtin: mapping.external_gtin, external_options: mapping.external_options, external_url: mapping.external_url, offer_id: offer.id, offer_product_id: offer.product_id, offer_variant_id: offer.product_variant_id, price: offer.price, shipping_cost: offer.shipping_cost, total_price: offer.total_price, in_stock: offer.in_stock, url: offer.url, last_checked_at: offer.last_checked_at }; });
   for (const source of fixture.report.semantic_source_rows) if (!rows.some((row) => row.offer_id === source.offer_id)) rows.push({ offer_id: source.offer_id });
@@ -1978,7 +1978,7 @@ test("eBay DB before-state validation blocks stale commercial, identity, mapping
   assert.equal(diagnosticError.diagnostic.differences[0].reason_code, "TIMESTAMP_INSTANT_DRIFT");
   assert.equal(diagnosticError.diagnostic.differences[0].canonical_artifact_value, "2026-08-30T14:11:22.619Z");
   assert.equal(diagnosticError.diagnostic.differences[0].canonical_database_value, "2026-08-30T14:11:22.619001Z");
-  const diagnosticPath = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "ebay-db-diagnostic-")), "diagnostic.json");
+  const diagnosticPath = path.join(createTestArtifactDirectory(t), "diagnostic.json");
   assert.equal(writeBaselineDiagnostic(diagnosticError, diagnosticPath), true);
   const persisted = JSON.parse(fs.readFileSync(diagnosticPath, "utf8"));
   assert.equal(persisted.result, "BLOCK"); assert.equal(persisted.database_writes, 0); assert.equal(persisted.differences[0].offer_id, fixture.report.semantic_plan_rows.executable[0].offer_id);
@@ -1988,8 +1988,8 @@ test("eBay DB before-state validation blocks stale commercial, identity, mapping
   }
 });
 
-test("eBay approved artifact metadata is repository, workflow, run, branch, commit, result and expiry bound before extraction", async () => {
-  const fixture = artifactBoundFixture();
+test("eBay approved artifact metadata is repository, workflow, run, branch, commit, result and expiry bound before extraction", async (t) => {
+  const fixture = artifactBoundFixture(t);
   const baseEnv = { ...fixture.env, GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_TOKEN: "token" };
   const run = { id: 123, repository: { full_name: "SupplementScout/supplementscout" }, path: ".github/workflows/ebay-offer-refresh.yml@refs/heads/main", name: "eBay Offer Refresh", conclusion: "success", status: "completed", event: "workflow_dispatch", head_branch: "main", head_sha: fixture.env.GITHUB_SHA, created_at: fixture.now.toISOString() };
   const artifact = { id: 456, workflow_run: { id: 123 }, name: "ebay-offer-refresh-123-1", expired: false, created_at: new Date(fixture.now.getTime() + 500).toISOString(), size_in_bytes: 1 };
@@ -1999,15 +1999,19 @@ test("eBay approved artifact metadata is repository, workflow, run, branch, comm
     ["result", (r) => { r.conclusion = "failure"; }], ["branch", (r) => { r.head_branch = "other"; }], ["commit", (r) => { r.head_sha = "f".repeat(40); }],
   ]) {
     const changed = structuredClone(run); mutate(changed);
-    const out = fs.mkdtempSync(path.join(os.tmpdir(), `ebay-meta-${label}-`));
-    await assert.rejects(() => downloadAndVerify({ env: baseEnv, outDirectory: out, fetchImpl: async (url) => response(String(url).includes("/runs/") ? changed : artifact) }), /mismatch|belongs|status/);
+    const out = createTestArtifactDirectory(t);
+    await assert.rejects(
+      () => downloadAndVerify({ env: baseEnv, outDirectory: out, fetchImpl: async (url) => response(String(url).includes("/runs/") ? changed : artifact) }),
+      /mismatch|belongs|status/,
+      label
+    );
   }
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-meta-artifact-"));
+  const out = createTestArtifactDirectory(t);
   await assert.rejects(() => downloadAndVerify({ env: baseEnv, outDirectory: out, fetchImpl: async (url) => response(String(url).includes("/runs/") ? run : { ...artifact, expired: true }) }), /expired/);
 });
 
-test("eBay exact artifact download path verifies content once and blocks replay", async () => {
-  const fixture = artifactBoundFixture();
+test("eBay exact artifact download path verifies content once and blocks replay", async (t) => {
+  const fixture = artifactBoundFixture(t);
   const env = { ...fixture.env, GITHUB_REPOSITORY: "SupplementScout/supplementscout", GITHUB_TOKEN: "token", GITHUB_API_URL: "https://api.github.test" };
   const run = { id: 123, repository: { full_name: "SupplementScout/supplementscout" }, path: ".github/workflows/ebay-offer-refresh.yml@refs/heads/main", name: "eBay Offer Refresh", conclusion: "success", status: "completed", event: "workflow_dispatch", head_branch: "main", head_sha: env.GITHUB_SHA, created_at: fixture.now.toISOString() };
   const artifact = { id: 456, workflow_run: { id: 123 }, name: "ebay-offer-refresh-123-1", expired: false, created_at: new Date(fixture.now.getTime() + 500).toISOString(), size_in_bytes: 1 };
@@ -2020,7 +2024,7 @@ test("eBay exact artifact download path verifies content once and blocks replay"
     for (const file of files) fs.copyFileSync(path.join(fixture.directory, file), path.join(destination, file));
     return { status: 0, stdout: "" };
   };
-  const outDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "ebay-artifact-success-"));
+  const outDirectory = createTestArtifactDirectory(t);
   const result = await downloadAndVerify({ env, fetchImpl, spawn, outDirectory, now: new Date(fixture.now.getTime() + 1000) });
   assert.equal(result.result, "PASS");
   assert.equal(result.artifact_content_sha256, fixture.emitted.artifactContentSha256);

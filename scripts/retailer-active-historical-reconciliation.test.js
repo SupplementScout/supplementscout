@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict');
+const { createTestArtifactDirectory } = require("./test-helpers/test-artifact-directory");
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
@@ -167,7 +168,7 @@ test('Six unavailable parent retains unverified commercial identity in technical
   assert.deepEqual(records,before);
 });
 
-test('current Six offline 504+2 isolates one unverified parent, continues all 277, and cannot apply its review row', async () => {
+test('current Six offline 504+2 isolates one unverified parent, continues all 277, and cannot apply its review row', async (t) => {
   const records=physicalRecords(sixApproved.manifest), byProduct=new Map();
   for(const [i,r]of records.entries()){
     const simple=r.mapping.external_product_id===r.mapping.external_variant_id;
@@ -188,8 +189,9 @@ test('current Six offline 504+2 isolates one unverified parent, continues all 27
   const html=fs.readFileSync(path.join(__dirname,'test-fixtures/six-pack-theme-unbuyable-parent.html'),'utf8')
     .replaceAll('28570','7565').replaceAll('Skull Labs Angel Dust PUMP Pre-Workout','Trec Nutrition SLEEPer night regeneration formula')
     .replaceAll('https://6pack-supplements.co.uk/product/skull-labs-angel-dust-pump-pre-workout-fruit-killer-flavor/',url);
-  const before=structuredClone(records),called=[],key=require('node:crypto').randomUUID();
-  const artifact=path.join(__dirname,'../tmp/six-pack-offer-refresh-tests',key+'.json'),report=artifact.replace('.json','-report.json');
+  const before=structuredClone(records),called=[];
+  const dir = createTestArtifactDirectory(t);
+  const artifact = path.join(dir, 'artifact.json'), report = path.join(dir, 'report.json');
   const result=await six.run({target:'production',artifact,report,isolateUnsafe:true},{state:{records},
     readLive:async(id,ctx)=>{called.push(id);if(id!=='7565')return byProduct.get(id);
       return readWooCommerceProductPage({storeUrl:'https://6pack-supplements.co.uk',productId:id,capturedAt:ctx.capturedAt,maximumAttempts:1,

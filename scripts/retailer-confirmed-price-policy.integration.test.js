@@ -554,7 +554,7 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   const manifest=require("../config/retailers/holland-barrett-existing-offer-manifest.json");
   exec("insert into public.offers values"+manifest.rows.map(x=>"("+x.offer_id+",16)").join(",")+";");
   const source=hb.snapshot();source.products.length=4258;source.source_variants.length=4258;
-  const built=await hb.build(source);
+  const built=await hb.build(t, source);
   const request=built.engine.fixtureValidationRequest(built.run,built.run.artifacts[0]);
   // These synthetic packages model old code even after the repository closes ledger276.
   function bindLedger(value,{versions,fingerprint}){value.artifact.expected_migration_versions=versions;value.artifact.expected_migration_fingerprint=fingerprint;value.expected_migration_versions=versions;value.expected_migration_fingerprint=fingerprint;return reseal(value,built.engine.canonicalHash);}
@@ -562,7 +562,7 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   const invoke=value=>sql("set role retailer_catalogue_production_validator;begin read only;select public.retailer_offer_sync_validate_batch_read_only_internal("+quote(value)+");rollback;");
   const oldProfile=structuredClone(require("../config/retailers/holland-barrett-offer-sync.json"));
   oldProfile.source_baseline.minimum_count_ratio=.9;oldProfile.guardrails.full_snapshot_minimum_source_count_ratio=.9;
-  const oldEngine=hb.loadEngine(hb.snapshot(),{}, {
+  const oldEngine=hb.loadEngine(t, hb.snapshot(),{}, {
     "./lib/retailer-offer-sync/mixed-refresh-profiles": { sharedRunnerProfile: () => oldProfile },
   });
   const oldRun=await oldEngine.buildRun("production",built.state,null,null,true);
@@ -607,7 +607,7 @@ test("H&B85 policy preserves trusted scope, exact ledger transition and reversib
   const penceSource=structuredClone(source),penceState={records:hb.records(),counts:built.state.counts};
   penceState.records[0].offer.price="6.40";penceState.records[0].offer.total_price="9.89";
   penceSource.source_variants[0].price="7.99";penceSource.source_variants[0].total_price="11.48";
-  const penceEngine=hb.loadEngine(penceSource),penceRun=await penceEngine.buildRun("production",penceState,null,null,true);
+  const penceEngine=hb.loadEngine(t, penceSource),penceRun=await penceEngine.buildRun("production",penceState,null,null,true);
   const penceArtifact=penceRun.artifacts.find(x=>x.rows.some(row=>row.action==="UPDATE_PRICE"));
   const penceRequest=bindLedger(penceEngine.fixtureValidationRequest(penceRun,penceArtifact),after);
   assert.equal(penceRequest.retailer_price_confirmation.kind,"retailer-two-capture-price-confirmation-v3");

@@ -353,3 +353,6 @@ Docker or a local database remain isolated under `npm run verify:integration`;
 quality-gate jobs must never receive production-write credentials. When adding,
 removing or renaming a test, review and reseal
 `scripts/quality-gate-manifest.json` so no test is silently omitted.
+
+For local disk checks, disposable test output and worktree closeout, follow
+`docs/Local-Workspace-Maintenance.md`.

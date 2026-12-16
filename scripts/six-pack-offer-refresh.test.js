@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { createTestArtifactDirectory } = require("./test-helpers/test-artifact-directory");
 const crypto = require("node:crypto");
 const { spawnSync } = require("node:child_process");
 const fs = require("node:fs");
@@ -81,8 +82,8 @@ test("Six Pack reads the complete manifest projection in a single protected vali
   assert.equal(queries.length, 1);
 });
 
-test("current owner EXCLUDE and DEFER block Six Pack before any source request without trimming 506 mappings", async () => {
-  const source = fixture(), beforeManifest = structuredClone(loadApprovedManifest()), output = paths();
+test("current owner EXCLUDE and DEFER block Six Pack before any source request without trimming 506 mappings", async (t) => {
+  const source = fixture(), beforeManifest = structuredClone(loadApprovedManifest()), output = paths(t);
   source.state.records.find(r => r.mapping.external_product_id === "4110").product.name = "7Nutrition Melatonin 1mg 60 Capsules";
   source.state.records.find(r => r.mapping.external_product_id === "29928").product.name = "Ultra Nutrio Limitless Nootropic 100 Capsules";
   const before = structuredClone(source.state); let sourceCalls = 0;
@@ -105,8 +106,8 @@ test("owner catalogue block exits 2 and cannot cause a full source retry", () =>
   assert.doesNotMatch(result.stderr, /network forbidden/);
 });
 
-test("an unavailable idempotency receipt exits 2 without rereading production", () => {
-  const missing = paths().report;
+test("an unavailable idempotency receipt exits 2 without rereading production", (t) => {
+  const missing = paths(t).report;
   const code = `require(${JSON.stringify(path.join(__dirname, "six-pack-offer-refresh.js"))}).main(
     {target:'production',requireNoChange:true,verifyExecution:${JSON.stringify(missing)}},
     {get state(){throw Error('readback forbidden')}});`;
@@ -179,8 +180,8 @@ for (const [label, change] of [
   ["foreign currency metadata", h => h.replace('property="product:price:currency" content="GBP"', 'property="product:price:currency" content="USD"')],
   ["contradictory offer", h => h.replace('"@type":"ItemPage"', '"@type":"Product","offers":{"price":"2.99"}')],
   ["alternate commerce", h => h.replace("</main>", '<div data-variant-id="999"></div></main>')],
-]) test(`unbuyable simple stays BLOCK for ${label}`, async () => {
-  const source = simpleFixture(), output = paths();
+]) test(`unbuyable simple stays BLOCK for ${label}`, async (t) => {
+  const source = simpleFixture(), output = paths(t);
   await assert.rejects(run({ target: "production", ...output, isolateUnsafe: true }, {
     state: source.state, readLive: (id, context) => id === "2819" ? simpleRead(change(simpleHtml))(id, context) : source.byProduct.get(id),
   }));
@@ -242,8 +243,8 @@ for (const [label, code, detail] of [
   ["503", "SOURCE_HTTP_ERROR", { http_status: 503 }],
   ["timeout", "SOURCE_UNAVAILABLE", { timeout: true }],
   ["unknown", "UNKNOWN", {}],
-]) test(`source ${label} stops the existing loop without reading another parent`, async () => {
-  const source = fixture(), output = paths(), called = [];
+]) test(`source ${label} stops the existing loop without reading another parent`, async (t) => {
+  const source = fixture(), output = paths(t), called = [];
   await assert.rejects(run({ target: "production", ...output }, {
     state: source.state, readLive: async id => {
       called.push(id);
@@ -262,8 +263,8 @@ for (const [label, code, detail] of [
   assertSourcePartition(report);
 });
 
-test("fatal HTML has one bounded report budget while all source hashes and failures remain", async () => {
-  const source = simpleFixture(), output = paths(), ids = ["4110", "2819"];
+test("fatal HTML has one bounded report budget while all source hashes and failures remain", async (t) => {
+  const source = simpleFixture(), output = paths(t), ids = ["4110", "2819"];
   const url = "https://6pack-supplements.co.uk/product/generic-simple/";
   source.state.records.filter(r => r.mapping.external_product_id === ids[0]).forEach(r => {
     r.mapping.external_name = "Generic Brand Product 90 Caps";
@@ -297,8 +298,8 @@ function assertSourcePartition(report) {
   for (const key of ["executable_plan_count","executed_plan_count","review_row_count","database_writes"]) assert.equal(report[key],0);
 }
 
-test("fatal product 21 preserves all 20 earlier outcomes, exact isolation IDs and bounded fatal HTML", async () => {
-  const source = simpleFixture(), output = paths(), ids=[...source.byProduct.keys()], called=[];
+test("fatal product 21 preserves all 20 earlier outcomes, exact isolation IDs and bounded fatal HTML", async (t) => {
+  const source = simpleFixture(), output = paths(t), ids=[...source.byProduct.keys()], called=[];
   await assert.rejects(run({ target:"production", ...output, isolateUnsafe:true }, {
     state:source.state,readLive:async(id,ctx)=>{called.push(id);if(id===ids[0])throw missingProduct(id);
       return id==='2819' ? simpleRead(simpleHtml.replace('first outofstock','first instock').replace('id="main"','id="incomplete-main"'))(id,ctx)
@@ -320,8 +321,8 @@ test("fatal product 21 preserves all 20 earlier outcomes, exact isolation IDs an
   assertSourcePartition(report);assert.equal(fs.existsSync(output.artifact),false);
 });
 
-test("one existing source loop collects independent complete-page schema failures without plans or refetch", async () => {
-  const source=simpleFixture(),output=paths(),called=[];
+test("one existing source loop collects independent complete-page schema failures without plans or refetch", async (t) => {
+  const source=simpleFixture(),output=paths(t),called=[];
   const secondId='4110',secondUrl='https://6pack-supplements.co.uk/product/generic-simple/';
   const row=source.state.records.find(r=>r.mapping.external_product_id===secondId);
   row.mapping.external_name='Generic Brand Product 90 Caps';row.mapping.external_url=secondUrl;
@@ -341,8 +342,8 @@ test("one existing source loop collects independent complete-page schema failure
   assertSourcePartition(report);assert.equal(fs.existsSync(output.artifact),false);
 });
 
-test("a transient failure stops diagnosis and retains prior fatal evidence without promoting transport", async () => {
-  const source=simpleFixture(),output=paths(),ids=[...source.byProduct.keys()],called=[];
+test("a transient failure stops diagnosis and retains prior fatal evidence without promoting transport", async (t) => {
+  const source=simpleFixture(),output=paths(t),ids=[...source.byProduct.keys()],called=[];
   // First parent is a complete product-local schema failure; next is rate limited.
   const first=ids[0],url='https://6pack-supplements.co.uk/product/generic-simple/';
   source.state.records.filter(r=>r.mapping.external_product_id===first).forEach(r=>{
@@ -434,8 +435,8 @@ const unbuyableNegatives = [
   ["alternative structured price value", (h) => h.replace('"@type":"ItemPage"', '"extra":{"@type":["PropertyValue"],"name":"price","value":"99.99"},"@type":"ItemPage"')],
 ];
 for (const [label, change] of unbuyableNegatives) {
-  test(`unbuyable parent keeps retailer BLOCK for ${label}`, async () => {
-    const source = unbuyableFixture(), output = paths(), before = structuredClone(source.state);
+  test(`unbuyable parent keeps retailer BLOCK for ${label}`, async (t) => {
+    const source = unbuyableFixture(), output = paths(t), before = structuredClone(source.state);
     await assert.rejects(run({ target: "production", ...output, isolateUnsafe: true }, {
       state: source.state, readLive: (id, context) => id === "28570" ? unbuyableRead(change(unbuyableHtml))(id, context)
         : source.byProduct.get(id),
@@ -488,8 +489,8 @@ test("unbuyable review rejects stale/corrupt provenance and any incomplete appro
   }
 });
 
-test("a technically bound unavailable variable parent reports unverified names only through manual review", async () => {
-  const source = unbuyableFixture(), output = paths();
+test("a technically bound unavailable variable parent reports unverified names only through manual review", async (t) => {
+  const source = unbuyableFixture(), output = paths(t);
   const html = unbuyableHtml.replaceAll(unbuyableName, "Different unverified merchant title");
   const before = structuredClone(source.state), called = [];
   const result = await run({target:'production',...output,isolateUnsafe:true}, {
@@ -513,12 +514,12 @@ test("a technically bound unavailable variable parent reports unverified names o
   assert.ok(artifact.plans.every(p=>!reviewed.has(String(p.resolved_plan.offer.id))));
   assert.ok(artifact.source_rows.every(r=>r.normalized_source_row.source.external_product_id!=='28570'));
   assert.doesNotThrow(()=>require('./six-pack-offer-refresh-executor').validateArtifactScope(artifact,manifest));
-  await assert.rejects(run({target:'production',...paths(),isolateUnsafe:false},{state:source.state,
+  await assert.rejects(run({target:'production',...paths(t),isolateUnsafe:false},{state:source.state,
     readLive:async(id,ctx)=>id==='28570'?unbuyableRead(html)(id,ctx):source.byProduct.get(id)}),{code:'SOURCE_SCHEMA_MISMATCH'});
   assert.deepEqual(source.state,before);
 });
 
-test("unbuyable parent qualification is generic for another existing approved parent and all its children", async () => {
+test("unbuyable parent qualification is generic for another existing approved parent and all its children", async (t) => {
   const source = fixture(), capturedAt = new Date().toISOString(), parent = "6582", name = "Generic Unavailable Parent";
   const url = omittedOptions.canonicalUrl;
   const html = unbuyableHtml.replaceAll("28570", parent).replaceAll(unbuyableUrl, url).replaceAll(unbuyableName, name);
@@ -531,7 +532,7 @@ test("unbuyable parent qualification is generic for another existing approved pa
   assert.equal(disposition.scope, "PRODUCT");
   assert.equal(disposition.reason, unbuyableReason);
   assert.deepEqual(disposition.approved_variation_ids, ["6583", "6584", "6585", "6586", "6587"]);
-  await assert.rejects(run({ target: "production", ...paths(), isolateUnsafe: false }, {
+  await assert.rejects(run({ target: "production", ...paths(t), isolateUnsafe: false }, {
     state: source.state, readLive: (id, context) => id === parent ? unbuyableRead(html, { url })(id, context)
       : source.byProduct.get(id),
   }), { code: "SOURCE_SCHEMA_MISMATCH" });
@@ -947,16 +948,13 @@ function fixture(priceChanges = new Map()) {
   return { state: { records }, byProduct };
 }
 
-function paths() {
-  const id = crypto.randomUUID();
-  return {
-    artifact: path.join(ROOT, "tmp", "six-pack-offer-refresh-tests", `${id}.json`),
-    report: path.join(ROOT, "tmp", "six-pack-offer-refresh-tests", `${id}-report.json`),
-  };
+function paths(t, options) {
+  const dir = createTestArtifactDirectory(t, options);
+  return { artifact: path.join(dir, "artifact.json"), report: path.join(dir, "report.json") };
 }
 
-test("all eight approved 3980 bindings survive equivalent 1kg/1000g identity without mutation", async () => {
-  const source = fixture(), output = paths();
+test("all eight approved 3980 bindings survive equivalent 1kg/1000g identity without mutation", async (t) => {
+  const source = fixture(), output = paths(t);
   const records = source.state.records.filter((r) => r.mapping.external_product_id === "3980");
   assert.deepEqual(records.map((r) => r.mapping.external_variant_id), ["3989", "3992", "3995", "5962", "5963", "3988", "3994", "3991"]);
   for (const record of records) record.mapping.external_name = "7Nutrition Whey Isolate 90 1kg";
@@ -990,8 +988,8 @@ function conflictingIdentityFixture() {
   return source;
 }
 
-test("post-capture BLOCK retains every independent identity conflict and page evidence without plans", async () => {
-  const source = conflictingIdentityFixture(), before = structuredClone(source.state), output = paths();
+test("post-capture BLOCK retains every independent identity conflict and page evidence without plans", async (t) => {
+  const source = conflictingIdentityFixture(), before = structuredClone(source.state), output = paths(t);
   const requests = [];
   await assert.rejects(run({ target: "production", ...output, isolateUnsafe: true }, {
     state: source.state, readLive: async (id, context) => {
@@ -1037,14 +1035,14 @@ test("post-capture BLOCK retains every independent identity conflict and page ev
   assert.deepEqual(source.state, before);
 });
 
-test("unknown post-capture exceptions and transient/forged codes remain retryable and untrusted", async () => {
+test("unknown post-capture exceptions and transient/forged codes remain retryable and untrusted", async (t) => {
   for (const error of [Object.assign(new Error("unknown"), { code: "SOURCE_IDENTITY_DRIFT" }),
     Object.assign(new Error("timeout"), { code: "ETIMEDOUT" }), new Error("unknown"),
     new WooCommerceSourceError("SOURCE_UNAVAILABLE", "network"),
     ...[429, 500, 502, 503].map((status) => new WooCommerceSourceError("SOURCE_HTTP_ERROR", "HTTP", { http_status: status }))]) {
     assert.equal(isPermanentSourceError(error), false);
   }
-  const source = fixture(), output = paths(), error = Object.assign(new Error("not a proven contract error"), { code: "SOURCE_IDENTITY_DRIFT" });
+  const source = fixture(), output = paths(t), error = Object.assign(new Error("not a proven contract error"), { code: "SOURCE_IDENTITY_DRIFT" });
   Object.defineProperty(source.byProduct.get("3980").variations[0], "price", { get() { throw error; } });
   await assert.rejects(run({ target: "production", ...output }, {
     state: source.state, readLive: async (id) => source.byProduct.get(id),
@@ -1056,8 +1054,8 @@ test("unknown post-capture exceptions and transient/forged codes remain retryabl
   assert.equal(fs.existsSync(output.artifact), false);
 });
 
-test("post-capture duplicate coverage is a typed permanent BLOCK with an existing failure report", async () => {
-  const source = fixture(), output = paths();
+test("post-capture duplicate coverage is a typed permanent BLOCK with an existing failure report", async (t) => {
+  const source = fixture(), output = paths(t);
   source.state.records.push(structuredClone(source.state.records[0]));
   await assert.rejects(run({ target: "production", ...output }, {
     state: source.state, readLive: async (id) => source.byProduct.get(id),
@@ -1072,8 +1070,8 @@ test("post-capture duplicate coverage is a typed permanent BLOCK with an existin
   assert.equal(fs.existsSync(output.artifact), false);
 });
 
-test("an unknown normalization row cannot hide independent proven identity conflicts in captured data", async () => {
-  const source = conflictingIdentityFixture(), output = paths();
+test("an unknown normalization row cannot hide independent proven identity conflicts in captured data", async (t) => {
+  const source = conflictingIdentityFixture(), output = paths(t);
   const record = source.state.records.find((r) => !["4110", "3980"].includes(r.mapping.external_product_id));
   const page = source.byProduct.get(record.mapping.external_product_id);
   const row = page.product_offer || page.variations[0];
@@ -1090,14 +1088,16 @@ test("an unknown normalization row cannot hide independent proven identity confl
   assert.equal(fs.existsSync(output.artifact), false);
 });
 
-test("actual Bash source retry loop invokes CLI once for post-capture identity BLOCK, five times for unknown failure", () => {
+test("actual Bash source retry loop invokes CLI once for post-capture identity BLOCK, five times for unknown failure", (t) => {
   const workflow = fs.readFileSync(path.join(ROOT, ".github/workflows/six-pack-offer-refresh.yml"), "utf8");
   const loop = workflow.match(/for attempt in 1 2 3 4 5; do[\s\S]*?\n          done/)[0]
     .replace(/node scripts\/six-pack-offer-refresh\.js \\\r?\n[\s\S]*?"\$\{reviewed_args\[@\]\}" && break/, 'node "$OFFLINE_RUNNER" && break');
   assert.ok(loop.includes('node "$OFFLINE_RUNNER" && break'));
   const bash = process.platform === "win32" ? "C:/Program Files/Git/bin/bash.exe" : "bash";
   for (const mode of ["identity", "unknown"]) {
-    const output = paths(), dir = path.dirname(output.report), runner = `${output.report}-runner.cjs`, countFile = `${output.report}-calls.txt`;
+    let childMayBeRunning = false;
+    const output = paths(t, { mayStillBeInUse: () => childMayBeRunning });
+    const dir = path.dirname(output.report), runner = `${output.report}-runner.cjs`, countFile = `${output.report}-calls.txt`;
     fs.mkdirSync(dir, { recursive: true });
     const source = conflictingIdentityFixture();
     fs.writeFileSync(`${runner}.json`, JSON.stringify({ state: source.state, pages: Object.fromEntries(source.byProduct) }));
@@ -1109,9 +1109,11 @@ main(${JSON.stringify({ target: "production", ...output })},{state:data.state,re
 fs.appendFileSync(${JSON.stringify(countFile)},id+'\\n');
 if(process.env.OFFLINE_MODE==='unknown')throw Object.assign(new Error('unknown'),{code:'SOURCE_IDENTITY_DRIFT'});
 return data.pages[id];}});`);
+    childMayBeRunning = true;
     const child = spawnSync(bash, ["--noprofile", "--norc", "-c", `set -e\nsleep() { :; }\n${loop}`], {
       cwd: ROOT, env: { ...process.env, OFFLINE_RUNNER: runner.replaceAll("\\", "/"), OFFLINE_MODE: mode }, encoding: "utf8", timeout: 30_000,
     });
+    childMayBeRunning = Boolean(child.error || child.signal || child.status === null);
     assert.ifError(child.error);
     assert.equal(child.status, mode === "identity" ? 2 : 1, child.stdout + child.stderr);
     const calls = fs.readFileSync(countFile, "utf8").trim().split("\n");
@@ -1157,9 +1159,9 @@ function reviewedMassOosFixture() {
   return source;
 }
 
-test("refresh creates one exact verified-no-change plan per approved mapping", async () => {
+test("refresh creates one exact verified-no-change plan per approved mapping", async (t) => {
   const source = fixture();
-  const output = paths();
+  const output = paths(t);
   const result = await run(
     { target: "production", artifact: output.artifact, report: output.report, requireNoChange: true },
     { state: source.state, readLive: async (id) => source.byProduct.get(String(id)) }
@@ -1170,10 +1172,10 @@ test("refresh creates one exact verified-no-change plan per approved mapping", a
   assert.equal(artifact.plans.every((entry) => entry.resolved_plan.offer.action === "verify_no_change"), true);
 });
 
-test("systemic source failure blocks the whole run even when row isolation is enabled", async () => {
+test("systemic source failure blocks the whole run even when row isolation is enabled", async (t) => {
   for (const errorCode of ["SOURCE_UNAVAILABLE", "SOURCE_SCHEMA_MISMATCH", "SOURCE_IDENTITY_DRIFT", "DUPLICATE_SOURCE_IDENTITY"]) {
     const source = fixture();
-    const output = paths();
+    const output = paths(t);
     const failure = new WooCommerceSourceError(
       errorCode,
       "safe source failure",
@@ -1211,7 +1213,7 @@ test("systemic source failure blocks the whole run even when row isolation is en
   }
 });
 
-test("real incomplete-attribute source blocks downstream before plans or apply artifacts", async () => {
+test("real incomplete-attribute source blocks downstream before plans or apply artifacts", async (t) => {
   const source = fixture();
   for (const record of source.state.records.filter((row) => row.mapping.external_product_id === "2769")) {
     const approved = approvedWarriorBindings.find(([id]) => id === record.mapping.external_variant_id);
@@ -1219,7 +1221,7 @@ test("real incomplete-attribute source blocks downstream before plans or apply a
     Object.assign(record.variant, { size_value: "64", size_unit: "g", pack_count: 12 });
   }
   const before = structuredClone(source.state);
-  const output = paths();
+  const output = paths(t);
   let requests = 0;
   await assert.rejects(run(
     { target: "production", artifact: output.artifact, report: output.report, requireNoChange: false, isolateUnsafe: true },
@@ -1259,8 +1261,8 @@ function wildcardRead(html = completeWildcardHtml, changeError = null) {
   };
 }
 
-test("captured complete omitted variants flow through full approved-scope classification and sealing beside Warrior isolation", async () => {
-  const source = fixture(), output = paths();
+test("captured complete omitted variants flow through full approved-scope classification and sealing beside Warrior isolation", async (t) => {
+  const source = fixture(), output = paths(t);
   const live = parseSixPackProductPage(omittedHtml, omittedOptions);
   for (const record of source.state.records.filter((r) => r.mapping.external_product_id === "6582")) {
     const row = live.variations.find((v) => v.external_variant_id === record.mapping.external_variant_id);
@@ -1298,7 +1300,7 @@ for (const mode of ["wildcard", "variable", "simple"]) test(mode === "simple"
   ? "complete offline scope: 506 = 495 executable + 11 unchanged Warrior/variable/simple review"
   : mode === "variable"
   ? "complete offline scope: 506 = 496 executable + 10 unchanged Warrior/unbuyable review"
-  : "complete approved wildcard product uses existing isolation: 506 = 499 executable + 7 unchanged review", async () => {
+  : "complete approved wildcard product uses existing isolation: 506 = 499 executable + 7 unchanged review", async (t) => {
   const includeSimple = mode === "simple", includeUnbuyable = mode !== "wildcard";
   const source = includeSimple ? simpleFixture() : includeUnbuyable ? unbuyableFixture() : fixture();
   const executableCount = includeSimple ? 495 : includeUnbuyable ? 496 : 499, reviewCount = 506 - executableCount;
@@ -1308,7 +1310,7 @@ for (const mode of ["wildcard", "variable", "simple"]) test(mode === "simple"
     Object.assign(record.variant, { size_value: "64", size_unit: "g", pack_count: 12 });
   }
   const before = structuredClone(source.state);
-  const output = paths();
+  const output = paths(t);
   const result = await run({ target: "production", ...output, isolateUnsafe: true }, {
     state: source.state,
     readLive: async (id, context) => String(id) === "2769" ? wildcardRead()(id, context)
@@ -1391,7 +1393,7 @@ for (const mode of ["wildcard", "variable", "simple"]) test(mode === "simple"
   for (const record of source.state.records) if (!reviewedIds.has(String(record.offer.id))) {
     record.offer.last_checked_at = result.report.source_captured_at;
   }
-  const second = await run({ target: "production", ...paths(), isolateUnsafe: true }, {
+  const second = await run({ target: "production", ...paths(t), isolateUnsafe: true }, {
     state: source.state,
     readLive: async (id, context) => String(id) === "2769" ? wildcardRead()(id, context)
       : includeSimple && String(id) === "2819" ? simpleRead()(id, context)
@@ -1494,7 +1496,7 @@ test("only complete product-bound, fresh, manifest-closed wildcard evidence is p
   assert.equal(approvedSourceFailureDisposition(otherFailure, otherId, approved, capturedAt).scope, "PRODUCT");
 });
 
-test("other schema, identity, duplicates, unknown wildcards and incomplete documents keep retailer-wide BLOCK", async () => {
+test("other schema, identity, duplicates, unknown wildcards and incomplete documents keep retailer-wide BLOCK", async (t) => {
   const graphProduct = (graph) => graph['@graph'].find((node) => node['@type'] === "ProductGroup");
   const full = (html) => `<!doctype html><html>${html}</html>`;
   const cases = [
@@ -1516,7 +1518,7 @@ test("other schema, identity, duplicates, unknown wildcards and incomplete docum
     completeWildcardHtml.slice(0, -8),
   ];
   for (const html of cases) {
-    const source = fixture(), output = paths();
+    const source = fixture(), output = paths(t);
     await assert.rejects(run({ target: "production", ...output, isolateUnsafe: true }, {
       state: source.state, readLive: async (id, context) => String(id) === "2769"
         ? wildcardRead(html)(id, context) : source.byProduct.get(String(id)),
@@ -1530,9 +1532,9 @@ test("other schema, identity, duplicates, unknown wildcards and incomplete docum
   }
 });
 
-test("wildcard isolation does not weaken source collapse or the isolateUnsafe switch", async () => {
+test("wildcard isolation does not weaken source collapse or the isolateUnsafe switch", async (t) => {
   for (const isolateUnsafe of [false, true]) {
-    const source = fixture(), output = paths();
+    const source = fixture(), output = paths(t);
     const otherFailures = new Set([...source.byProduct.keys()].filter((id) => id !== "2769").slice(0, 28));
     await assert.rejects(run({ target: "production", ...output, isolateUnsafe }, {
       state: source.state, readLive: async (id, context) => {
@@ -1552,7 +1554,7 @@ test("wildcard isolation does not weaken source collapse or the isolateUnsafe sw
   }
 });
 
-test("incomplete HTTP reads, bad redirects, wrong origin and wrong content type cannot become wildcard review", async () => {
+test("incomplete HTTP reads, bad redirects, wrong origin and wrong content type cannot become wildcard review", async (t) => {
   for (const response of [
     { status: 200, url: incompleteOptions.canonicalUrl, headers: { get: () => "text/html" },
       text: async () => { throw Object.assign(new Error("incomplete"), { code: "ECONNRESET" }); } },
@@ -1563,7 +1565,7 @@ test("incomplete HTTP reads, bad redirects, wrong origin and wrong content type 
     { status: 200, url: "https://6pack-supplements.co.uk/cart/", headers: { get: () => "text/html" }, text: async () => completeWildcardHtml },
     { status: 200, url: incompleteOptions.canonicalUrl, headers: { get: () => "text/plain" }, text: async () => completeWildcardHtml },
   ]) {
-    const source = fixture(), output = paths();
+    const source = fixture(), output = paths(t);
     await assert.rejects(run({ target: "production", ...output, isolateUnsafe: true }, {
       state: source.state, readLive: async (id, context) => String(id) === "2769"
         ? readWooCommerceProductPage({ storeUrl: "https://6pack-supplements.co.uk", productId: id, capturedAt: context.capturedAt,
@@ -1579,9 +1581,9 @@ test("incomplete HTTP reads, bad redirects, wrong origin and wrong content type 
   }
 });
 
-test("exact product 4150 terminal 404 isolates only offer 2379 without inferring stock", async () => {
+test("exact product 4150 terminal 404 isolates only offer 2379 without inferring stock", async (t) => {
   const source = fixture();
-  const output = paths();
+  const output = paths(t);
   const failure = new WooCommerceSourceError(
     "SOURCE_HTTP_ERROR",
     "WooCommerce product 4150 returned HTTP 404 after bounded retries",
@@ -1635,9 +1637,9 @@ test("exact product 4150 terminal 404 isolates only offer 2379 without inferring
   assert.equal(artifact.plans.some((entry) => String(entry.resolved_plan.offer.id) === "2379"), false);
 });
 
-test("a series of product-scoped 404s still trips the full-source collapse gate", async () => {
+test("a series of product-scoped 404s still trips the full-source collapse gate", async (t) => {
   const source = fixture();
-  const output = paths();
+  const output = paths(t);
   const failedProductIds = new Set([...source.byProduct.keys()].slice(0, 29));
   await assert.rejects(
     run(
@@ -1676,7 +1678,7 @@ test("a series of product-scoped 404s still trips the full-source collapse gate"
   assert.equal(fs.existsSync(output.artifact), false);
 });
 
-test("refresh compares live identity with the retailer name before the shorter canonical name", async () => {
+test("refresh compares live identity with the retailer name before the shorter canonical name", async (t) => {
   const source = fixture();
   const record = source.state.records.find(
     (row) => row.mapping.external_variant_id === "3899"
@@ -1685,7 +1687,7 @@ test("refresh compares live identity with the retailer name before the shorter c
   record.mapping.external_name = "ZINC CITRATE 15mg 100caps 7Nutrition";
   source.byProduct.get("3899").product_name =
     "7Nutrition Zinc Citrate 15mg 100 caps";
-  const output = paths();
+  const output = paths(t);
   const result = await run(
     {
       target: "production",
@@ -1701,9 +1703,9 @@ test("refresh compares live identity with the retailer name before the shorter c
   assert.equal(result.report.result, "PASS");
 });
 
-test("one price change is planned atomically while a mass price change blocks", async () => {
+test("one price change is planned atomically while a mass price change blocks", async (t) => {
   const one = fixture(new Map([["4110", 11.25]]));
-  const oneOutput = paths();
+  const oneOutput = paths(t);
   const planned = await run(
     { target: "production", artifact: oneOutput.artifact, report: oneOutput.report, requireNoChange: false },
     { state: one.state, readLive: async (id) => one.byProduct.get(String(id)) }
@@ -1721,7 +1723,7 @@ test("one price change is planned atomically while a mass price change blocks", 
       .map((row, index) => [row.external_variant_id, 10.25 + index])
   );
   const mass = fixture(massChanges);
-  const massOutput = paths();
+  const massOutput = paths(t);
   await assert.rejects(
     run(
       { target: "production", artifact: massOutput.artifact, report: massOutput.report, requireNoChange: false },
@@ -1730,7 +1732,7 @@ test("one price change is planned atomically while a mass price change blocks", 
     /Classifier blocked: MASS_(CHANGE|PRICE)/
   );
 
-  const isolatedOutput = paths();
+  const isolatedOutput = paths(t);
   const isolated = await run(
     {
       target: "production",
@@ -1750,9 +1752,9 @@ test("one price change is planned atomically while a mass price change blocks", 
   );
 });
 
-test("one hard price anomaly is isolated without blocking ordinary rows", async () => {
+test("one hard price anomaly is isolated without blocking ordinary rows", async (t) => {
   const source = fixture(new Map([["4110", 999.99]]));
-  const output = paths();
+  const output = paths(t);
   const result = await run(
     {
       target: "production",
@@ -1768,7 +1770,7 @@ test("one hard price anomaly is isolated without blocking ordinary rows", async 
   assert.equal(loadDryRunArtifact(output.artifact).artifact.plans.length, manifest.rows.length - 1);
 });
 
-test("preflight isolates a changed default variant when an active sibling exists", async () => {
+test("preflight isolates a changed default variant when an active sibling exists", async (t) => {
   const source = fixture();
   const record = source.state.records.find((row) => row.variant.is_default === true);
   record.active_variants = [
@@ -1784,7 +1786,7 @@ test("preflight isolates a changed default variant when an active sibling exists
   ];
   source.byProduct.get(String(record.mapping.external_product_id)).product_offer.price =
     (Number(record.offer.price) + 0.25).toFixed(2);
-  const output = paths();
+  const output = paths(t);
   const result = await run(
     {
       target: "production",
@@ -1825,7 +1827,7 @@ test("default variant conflicts fail closed when isolation is not authorized", (
   );
 });
 
-test("safe price, stock, and combined updates use the existing protected plans", async () => {
+test("safe price, stock, and combined updates use the existing protected plans", async (t) => {
   const source = fixture();
   const [priceBinding, stockBinding, combinedBinding] = manifest.rows.slice(0, 3);
   const liveOffer = (binding) => {
@@ -1839,7 +1841,7 @@ test("safe price, stock, and combined updates use the existing protected plans",
   source.state.records.find((record) => String(record.offer.id) === combinedBinding.offer_id).offer.in_stock = false;
   liveOffer(combinedBinding).price = "13.25";
 
-  const output = paths();
+  const output = paths(t);
   const result = await run(
     { target: "production", artifact: output.artifact, report: output.report, requireNoChange: false },
     { state: source.state, readLive: async (id) => source.byProduct.get(String(id)) }
@@ -1861,7 +1863,7 @@ test("safe price, stock, and combined updates use the existing protected plans",
   assert.equal(updates.every((entry) => entry.resolved_plan.offer.action === "update"), true);
 });
 
-test("mixed 492/8/1/5 review partition preserves every safe freshness confirmation", async () => {
+test("mixed 492/8/1/5 review partition preserves every safe freshness confirmation", async (t) => {
   const source = fixture();
   const priceOnly = manifest.rows.slice(0, 8);
   const stockOnly = manifest.rows.slice(8, 9);
@@ -1877,7 +1879,7 @@ test("mixed 492/8/1/5 review partition preserves every safe freshness confirmati
   for (const binding of stockOnly) setLive(binding, { in_stock: false });
   for (const binding of priceAndStock) setLive(binding, { price: "12.50", in_stock: false });
 
-  const output = paths();
+  const output = paths(t);
   const result = await run(
     {
       target: "production",
@@ -1913,16 +1915,16 @@ test("mixed 492/8/1/5 review partition preserves every safe freshness confirmati
   assert.equal(artifact.plans.some((entry) => reviewOfferIds.has(String(entry.resolved_plan.offer.id))), false);
 });
 
-test("exact reviewed MASS_OOS selector permits only the two sealed stock transitions", async () => {
+test("exact reviewed MASS_OOS selector permits only the two sealed stock transitions", async (t) => {
   const source = reviewedMassOosFixture();
   await assert.rejects(
     run(
-      { target: "production", ...paths(), requireNoChange: false, reviewedMassOosSelector: null },
+      { target: "production", ...paths(t), requireNoChange: false, reviewedMassOosSelector: null },
       { state: source.state, readLive: async (id) => source.byProduct.get(String(id)) }
     ),
     /Classifier blocked: MASS_OOS/
   );
-  const output = paths();
+  const output = paths(t);
   const result = await run(
     {
       target: "production",
@@ -1945,7 +1947,7 @@ test("exact reviewed MASS_OOS selector permits only the two sealed stock transit
   );
 });
 
-test("6 Pack releases only independently confirmed prices during a stock wave through the existing atomic path", async () => {
+test("6 Pack releases only independently confirmed prices during a stock wave through the existing atomic path", async (t) => {
   const simple = manifest.rows.filter(row => row.external_product_id === row.external_variant_id);
   const [confirmed, priceDrift, wrongCurrency, wrongProduct, unavailable, unavailableWithPrice] = simple;
   const source = fixture(new Map([confirmed, priceDrift, wrongCurrency, wrongProduct, unavailableWithPrice]
@@ -1954,7 +1956,7 @@ test("6 Pack releases only independently confirmed prices during a stock wave th
   source.byProduct.get(unavailableWithPrice.external_product_id).product_offer.in_stock = false;
   const storeRequests = [];
   const confirmationRequests = [];
-  const output = paths();
+  const output = paths(t);
   const { report } = await run({ target: "production", ...output, isolateUnsafe: true }, {
     state: source.state,
     readLive: async (id, capture) => {
@@ -2021,7 +2023,7 @@ test("6 Pack seasonal price authority requires the receipt-bound migration and a
   assert.equal(sixPackSeasonalPricesAllowed({ ...env, GITHUB_REF: "refs/heads/preview" }, released), false);
 });
 
-test("6 Pack restores a proven half-price promotion as a price-only atomic plan", async () => {
+test("6 Pack restores a proven half-price promotion as a price-only atomic plan", async (t) => {
   const [restored, drift, missingHistory, overLimit, mixed, outsideRatio] = manifest.rows
     .filter(row => row.external_product_id === row.external_variant_id);
   const fixtureState = fixture();
@@ -2035,7 +2037,7 @@ test("6 Pack restores a proven half-price promotion as a price-only atomic plan"
   }
   const storeReads = new Map();
   const historyReads = [];
-  const output = paths();
+  const output = paths(t);
   const { report } = await run({ target: "production", ...output, isolateUnsafe: true }, {
     state: fixtureState.state,
     readLive: async (id, capture) => {
@@ -2090,7 +2092,7 @@ test("6 Pack restores a proven half-price promotion as a price-only atomic plan"
   assert.throws(() => validateArtifactScope(artifact, manifest, null, null, true), /price confirmation is invalid/);
 });
 
-test("6 Pack confirms a pure restock independently during MASS_OOS and preserves the other holds", async () => {
+test("6 Pack confirms a pure restock independently during MASS_OOS and preserves the other holds", async (t) => {
   const simple = manifest.rows.filter(row => row.external_product_id === row.external_variant_id);
   const newlyUnavailable = simple.slice(0, 7);
   const [changedCapture, missingMembership, mixed, nativeUnavailable, nativePriceDrift] = simple.slice(7, 12);
@@ -2111,7 +2113,7 @@ test("6 Pack confirms a pure restock independently during MASS_OOS and preserves
     return { ...value, captured_at: capture.capturedAt,
       source_provenance: { body_complete: true, http_status: 200, html_sha256: value.html_sha256 } };
   };
-  const output = paths();
+  const output = paths(t);
   const { report } = await run({ target: "production", ...output, isolateUnsafe: true }, {
     state: source.state, readLive,
     readStoreProduct: async (id, availabilityVariantIds) => {
@@ -2167,7 +2169,7 @@ test("6 Pack confirms a pure restock independently during MASS_OOS and preserves
     artifact_sha256: artifactSha256, blocked_row_count: 0, completed_at: new Date().toISOString(),
     executed_plan_count: plans.length, executable_plan_count: plans.length,
     execution_offer_ids: receipts.map(row => row.offer_id), rows: receipts }));
-  const { report: idempotency } = await run({ target: "production", ...paths(), isolateUnsafe: true, requireNoChange: true,
+  const { report: idempotency } = await run({ target: "production", ...paths(t), isolateUnsafe: true, requireNoChange: true,
     verifyExecution: receiptPath }, {
     state: source.state, readLive, readStoreProduct: () => assert.fail("Postflight cannot qualify another restock"),
   });
@@ -2176,7 +2178,7 @@ test("6 Pack confirms a pure restock independently during MASS_OOS and preserves
   assert.equal(idempotency.database_writes, 0);
 });
 
-test("6 Pack advances a bounded price wave and independently verifies only committed offers", async () => {
+test("6 Pack advances a bounded price wave and independently verifies only committed offers", async (t) => {
   const promoted = manifest.rows.slice(0, Math.ceil(manifest.rows.length * 0.22));
   const source = fixture(new Map(promoted.map(row => [row.external_variant_id, 10.25 + manifest.rows.indexOf(row)])));
   const storeRequests = [];
@@ -2185,7 +2187,7 @@ test("6 Pack advances a bounded price wave and independently verifies only commi
     return { ...live, captured_at: capture.capturedAt,
       source_provenance: { body_complete: true, http_status: 200, html_sha256: live.html_sha256 } };
   };
-  const output = paths();
+  const output = paths(t);
   const { report } = await run({ target: "production", ...output, isolateUnsafe: true }, {
     state: source.state, readLive,
     readStoreProduct: async (id) => {
@@ -2217,7 +2219,7 @@ test("6 Pack advances a bounded price wave and independently verifies only commi
     executed_plan_count: plans.length, executable_plan_count: plans.length,
     execution_offer_ids: receiptRows.map(row => row.offer_id), rows: receiptRows }));
 
-  const check = () => run({ target: "production", ...paths(), isolateUnsafe: true, requireNoChange: true, verifyExecution: receiptPath }, {
+  const check = () => run({ target: "production", ...paths(t), isolateUnsafe: true, requireNoChange: true, verifyExecution: receiptPath }, {
     state: source.state, readLive, readStoreProduct: () => assert.fail("A post-apply check must not start a second price qualification"),
   });
   const idempotency = await check();
@@ -2232,19 +2234,19 @@ test("6 Pack advances a bounded price wave and independently verifies only commi
 
   const unreadableReceipt = output.report.replace(/\.json$/, "-invalid-receipt.json");
   fs.writeFileSync(unreadableReceipt, "null");
-  await assert.rejects(run({ target: "production", ...paths(), isolateUnsafe: true, requireNoChange: true,
+  await assert.rejects(run({ target: "production", ...paths(t), isolateUnsafe: true, requireNoChange: true,
     verifyExecution: unreadableReceipt }, { get state() { assert.fail("An invalid receipt must fail before reading state"); } }),
   { code: "IDEMPOTENCY_RECEIPT_INVALID" });
 });
 
-test("reviewed MASS_OOS fails closed on semantic source drift", async () => {
+test("reviewed MASS_OOS fails closed on semantic source drift", async (t) => {
   const source = reviewedMassOosFixture();
   source.byProduct.get("3980").variations.find((row) => row.external_variant_id === "3995").sku = "changed";
   await assert.rejects(
     run(
       {
         target: "production",
-        ...paths(),
+        ...paths(t),
         requireNoChange: false,
         reviewedMassOosSelector: "2026-08-11-whey-isolate-stock",
       },
@@ -2254,7 +2256,7 @@ test("reviewed MASS_OOS fails closed on semantic source drift", async () => {
   );
 });
 
-test("reviewed MASS_OOS replay fails closed after the two stock transitions are already applied", async () => {
+test("reviewed MASS_OOS replay fails closed after the two stock transitions are already applied", async (t) => {
   const source = reviewedMassOosFixture();
   for (const record of source.state.records.filter((row) => ["3991", "3995"].includes(row.mapping.external_variant_id))) {
     record.offer.in_stock = false;
@@ -2263,7 +2265,7 @@ test("reviewed MASS_OOS replay fails closed after the two stock transitions are 
     run(
       {
         target: "production",
-        ...paths(),
+        ...paths(t),
         requireNoChange: false,
         reviewedMassOosSelector: "2026-08-11-whey-isolate-stock",
       },
