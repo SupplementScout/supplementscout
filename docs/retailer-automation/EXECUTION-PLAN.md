@@ -1,5 +1,36 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 renewed protected Whey Okay and staging packages
+
+The exact Whey Okay migration registered by #698 remains pending at
+production ledger 287. A fresh protected preflight on the released #699
+tree returned CURRENT with no control blockers. Independent readback
+matched all 589 approved production bindings and both 870-row physical
+inventories, preserved the legacy offer 73 exclusion and verified all
+five pinned function bodies and grants. The producer is still disabled.
+There were zero active Whey parent approvals and zero active requests.
+The existing paired Supabase probe passed at 06:09 UTC with 8.35 IOPS,
+268 kB/s, zero queued device operations and 37.1% available memory.
+Renew the protected checks before any write. The exact approval package
+SHA-256 for one rollback-only rehearsal and one application is
+`f2bf698467e1c7eb95060dc12c2a7eab105ad2656056c1d303f013628ac93d70`.
+It retains project `aftboxmrdgyhizicfsfu`, transition 287 to 288, the
+reviewed forward and rollback hashes, and confirmation `b4955254460632b8`.
+No rehearsal or application has been performed.
+
+At 06:07 UTC a fresh complete Gladiator native capture matched all 46
+approved bindings in staging project `hxnrsyyqffztlvcrtgbf`, retailer 12
+and ledger 121. The protected validator passed on the same 12 exact
+timestamp-only offers, with 22 held and 12 deferred. Independent readback
+found zero active parents, zero active children and 46 staging offers.
+The probe recorded zero control or catalogue writes. The new proposal
+SHA-256 is `d58b44047792d7cac9be6b9c7deb81c38c67292644424accec42c02a161fa59e`.
+The exact offer scope is unchanged at SHA-256
+`b7e06361e5cbe3d0fce3e44d76504ea56126e0ca4302ff43a1967c55fbf369d4`.
+The read-only validation expires at 06:21:55 UTC. Gate both activation of
+the exact staging selector and the single operation on the existing
+owner-bound approvals. Renew native capture and SQL proof when expired.
+
 ## 16 December 2026 hosted Watchdog and natural Workflow Run fallback
 
 [Natural Watchdog 49729936490](https://github.com/SupplementScout/supplementscout/actions/runs/49729936490)
