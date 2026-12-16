@@ -222,12 +222,6 @@ function structuredDataItemList(data) {
   return data["@graph"].find((entry) => entry["@type"] === "ItemList");
 }
 
-function structuredDataProducts(data) {
-  return structuredDataItemList(data).itemListElement
-    .map((item) => item.item)
-    .filter((item) => item["@type"] === "Product");
-}
-
 test("the /creatine route exists and is a Server Component", () => {
   const source = fs.readFileSync(pagePath, "utf8");
   assert.equal(fs.existsSync(pagePath), true);
@@ -669,36 +663,31 @@ test("structured data contains CollectionPage, matching ItemList and BreadcrumbL
 
   assert.equal(collection.url, "https://www.supplementscout.co.uk/creatine");
   assert.equal(itemList.numberOfItems, freshRows.length);
-  assert.deepEqual(itemList.itemListElement.map((item) => item.name), freshRows.map((row) => row.name));
-  assert.equal(itemList.itemListElement[0].item.offers.price, "13.00");
-  assert.equal(itemList.itemListElement[0].item.offers.availability, "https://schema.org/InStock");
+  assert.deepEqual(itemList.itemListElement, freshRows.map((row, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: row.name,
+    url: `https://www.supplementscout.co.uk${row.productUrl}`,
+  })));
   assert.equal(itemList.itemListElement.some((item) => item.name === "No Offer Creatine"), false);
-  assert.deepEqual(itemList.itemListElement.map((item) => item.position), [1, 2]);
   assert.deepEqual(breadcrumb.itemListElement.map((item) => item.name), ["Home", "Creatine"]);
   assert.equal(JSON.stringify(data).includes("ratingValue"), false);
   assert.equal(JSON.stringify(data).includes("reviewCount"), false);
 });
 
-test("Product structured data is emitted only for products with fresh current offers", () => {
+test("rendered category JSON-LD links to products with fresh offers and omits shopping markup", () => {
   const { page } = loadPage();
   const result = comparisonFixture();
-  const data = page.buildCreatineStructuredData(result.rows, result.summary.latestOfferCheckedAt);
-  const products = structuredDataProducts(data);
+  const html = renderToStaticMarkup(React.createElement(page.CreatinePageContent, { result }));
+  const script = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1];
+  const itemList = structuredDataItemList(JSON.parse(script));
 
-  assert.equal(products.length, 2);
-  assert.deepEqual(products.map((product) => product.name), [
+  assert.deepEqual(itemList.itemListElement.map((item) => item.name), [
     "Verified Creatine 250g",
     "Shipping Unknown Creatine",
   ]);
-  assert.equal(products.some((product) => product.name === "No Offer Creatine"), false);
-
-  for (const product of products) {
-    assert.ok(product.offers || product.review || product.aggregateRating);
-    assert.equal(product.offers["@type"], "Offer");
-    assert.equal(product.offers.priceCurrency, "GBP");
-    assert.match(product.offers.price, /^\d+\.\d{2}$/);
-    assert.equal(product.offers.availability, "https://schema.org/InStock");
-  }
+  assert.doesNotMatch(script, /"@type":"(?:Product|Offer|AggregateOffer)"|"offers":/);
+  assert.match(html, /£13\.00/);
 });
 
 test("stale-only products stay visible in HTML but stale prices do not enter JSON-LD", () => {
@@ -734,7 +723,7 @@ test("stale-only products stay visible in HTML but stale prices do not enter JSO
 
   assert.match(html, /Stale Only Creatine/);
   assert.match(html, /Availability being rechecked/);
-  assert.equal(structuredDataProducts(data).length, 0);
+  assert.equal(structuredDataItemList(data).numberOfItems, 0);
   assert.equal(json.includes("Stale Only Creatine"), false);
   assert.equal(json.includes("1.23"), false);
 });

@@ -122,6 +122,18 @@ test("public rendering preserves complete HTML, metadata, client props and reads
         assert.deepEqual(actual.metadata, expected.metadata, "PDP identity and SEO metadata are unchanged");
         assert.ok(after.calls.length <= before.calls.length, "exact-variant presentation adds no queries");
       } else {
+        if (route === "creatine") {
+          expected.html = expected.html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (_script, json) => {
+            const schema = JSON.parse(json);
+            const list = schema["@graph"].find((entry) => entry["@type"] === "ItemList");
+            list.itemListElement = list.itemListElement.map(({ item, ...link }) => {
+              assert.equal(item["@type"], "Product");
+              assert.equal(item.offers["@type"], "Offer");
+              return link;
+            });
+            return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`;
+          });
+        }
         for (const key of ["html", "metadata", "boundaryProps"]) assert.deepEqual(actual[key], expected[key], `${route}/${read}/${key}`);
         if (route === "compare") {
           assert.deepEqual(actualReads.filter((call) => call.table !== "price_history"), expectedReads.filter((call) => call.table !== "price_history"));
