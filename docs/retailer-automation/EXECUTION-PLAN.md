@@ -1,5 +1,34 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 hosted Watchdog and natural Workflow Run fallback
+
+[Natural Watchdog 49729936490](https://github.com/SupplementScout/supplementscout/actions/runs/49729936490)
+was created at 05:52:06 UTC on released main
+`4c70dc36623dc9c2d0585a1d4b953736c06a27d9`. Its job started eight
+seconds after creation. The hosted commercial freshness result was
+`COMPLETE` for all 14 scheduled profiles with no evidence gaps, unknown
+delivery or unverified timestamps. At 05:53 UTC it found 3,142 fresh
+and 1,635 expired candidates out of 4,777, with zero database writes.
+The legacy unscheduled row remains outside this aggregate. Hosted
+archive retrieval and the released aggregate have now been verified.
+
+The monitor reported `REVIEW_QUEUE_WORKER_SCHEDULE_BROKEN` as expected
+after 774 minutes without a scheduled Worker run. It completed and
+published its artifact despite this alert. The existing `workflow_run`
+[fallback 49730446374](https://github.com/SupplementScout/supplementscout/actions/runs/49730446374)
+was created two seconds after Watchdog finished and its job started
+four seconds later. The protected batch passed with zero processed
+requests and zero writes. The decision audit reported 917 pending
+decisions, 40 review-attention cases, zero active executions, zero system
+failures and zero execution calls. Independent readback confirmed no
+in-scope active, created or completed execution requests during fallback.
+This verifies natural delivery of the fallback for an empty approved
+queue. Ordinary Worker schedule delivery and capacity sampling during
+eligible fallback work still need production evidence. No schedule,
+permission, approval, or concurrency changes were made.
+Exact readback SHA-256 is
+`a5fb2d50f0050c30393378dea0005cb99cef6bc80b14ad40ea487ad7c7fe6493`.
+
 ## 16 December 2026 05:27 UTC commercial scope reconciliation
 
 The 24-hour public count was 3,142 fresh and 1,635 expired of 4,777
@@ -2786,12 +2815,14 @@ For eBay, qualify the native regular-price evidence against the current
 approved listing scope before proposing a producer change. The current
 producers remain disabled for both profiles.
 
-1. Verify current natural deliveries, beginning with Watchdog, the review
-   worker and fallback, and the first H&B cycle on #699. PPLabs after ledger
-   286 and Gladiator after ledger 287 have passed their observation checks.
-   Track run creation independently of runner and execution timing. Resolve
-   only demonstrated defects. Do not repeat committed catalogue operations
-   to prove delivery reliability.
+1. Verify the first H&B cycle on #699 and remaining scheduled Worker
+   delivery. The hosted Watchdog and its empty-approved-queue fallback
+   passed their expected operational checks. Resource sampling during
+   eligible fallback work remains pending. PPLabs after ledger 286 and
+   Gladiator after ledger 287 passed their observation checks. Track run
+   creation independently of runner and execution timing. Resolve only
+   demonstrated defects. Do not repeat committed catalogue operations to
+   prove delivery reliability.
 2. Finish the selected Whey Okay migration after exact protected authority
    and fresh capacity, collision and lineage checks. Verify ledger 288 and
    close out its receipt before selecting 6 Pack. Keep eBay and H&B seasonal
