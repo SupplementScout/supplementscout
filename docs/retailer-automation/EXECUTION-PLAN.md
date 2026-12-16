@@ -1,5 +1,19 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 KIOR natural execution
+
+[Scheduled run 49707115551](https://github.com/SupplementScout/supplementscout/actions/runs/49707115551)
+was created at 03:06:06 UTC on `703b038970d90ae7f15c4450c42fe743f6c58768`.
+The job started four seconds after creation. It confirmed all 11 exact
+offers. Independent database postflight and fresh-source idempotency
+passed. Separate production readback verified all 11 timestamps and
+the first-attempt receipt with a consumed approval. Ten public offers
+remained in stock and fresh. The eleventh was already unavailable.
+There were no review rows, commercial changes or history writes.
+Artifact `16957389386` and the independent readback are bound by
+SHA-256 `caa8180a01a0213a0a1dde684791d72847b522aec1d06079ddf4d2d0a37659f9`.
+The existing missing pack and size evidence still blocks seasonal capture.
+
 ## 16 December 2026 Discount Supplements natural commercial verification
 
 [Scheduled run 49703524685](https://github.com/SupplementScout/supplementscout/actions/runs/49703524685)
@@ -2595,7 +2609,7 @@ the common rule continue to use that rule.
 | Discount Supplements | Mixed path released. 91 confirmations verified through postflight and zero-write idempotency. | 105 structurally eligible bindings. Exact quotes still returned HTTP 429. Twenty-seven quoted reversals require durable regular-price evidence beyond the ordinary limit. | 15 new OOS rows and three identity conflicts held and published. No stock changes entered the catalogue. | 12-16 02:40, PASS_WITH_REVIEW, [run 49703524685](https://github.com/SupplementScout/supplementscout/actions/runs/49703524685) | 81 / 53 |
 | Dolphin Fitness | Mixed path released for one exact writer binding. Postflight and zero-write idempotency passed. | Native quotes and durable anchors for the approved offer still need qualification. | One approved in-stock confirmation. Two expired legacy offers remain outside the writer. | 12-16 01:24, PASS, [run 49692467436](https://github.com/SupplementScout/supplementscout/actions/runs/49692467436) | 1 / 2 |
 | Simply Supplements | Mixed path released. Natural postflight, idempotency and Review Queue passed for the latest 114 confirmations. | Zero of 120 meet canonical size and pack requirements. Qualify native quotes and approved packaging before selecting the dormant producer. | An earlier natural restock is verified. The latest run changed no stock and held six offers. | 12-16 01:01, PASS, [run 49688868521](https://github.com/SupplementScout/supplementscout/actions/runs/49688868521) | 105 / 3 |
-| KIOR Health | Mixed path released. 11 confirmations, postflight and zero-write idempotency verified. | Six compare-at quotes observed. All 11 variants lack canonical size and pack counts needed by the observation contract. | The eleventh confirmed offer was already unavailable. Await a qualifying transition. | 12-15 03:59, PASS, [run 49459364338](https://github.com/SupplementScout/supplementscout/actions/runs/49459364338) | 10 / 0 |
+| KIOR Health | Mixed path released. The latest 11 confirmations, postflight and zero-write idempotency verified. | Six compare-at quotes observed. All 11 variants lack canonical size and pack counts needed by the observation contract. | The eleventh confirmed offer was already unavailable. Await a qualifying transition. | 12-16 03:06, PASS, [run 49707115551](https://github.com/SupplementScout/supplementscout/actions/runs/49707115551) | 10 / 0 |
 | Fit House | Mixed path released. Natural postflight and zero-write idempotency verified for 262 confirmations and 238 daily observations. | Mixed proof and ledger 285 continuity are active. An exact natural discount or return remains pending. | 22 held cards published. No stock transition in this cycle. The control-only recovery remains closed. | 12-15 22:11, lane PASS, [run 49660171715](https://github.com/SupplementScout/supplementscout/actions/runs/49660171715) | 153 / 15 |
 | Jon's Supplements | Mixed path released. 457 exact timestamps, 454 daily observations, postflight and zero-write idempotency verified. | Mixed proof and ledger 285 continuity are active. An exact natural discount or return remains pending. | Three actual restocks verified. Review Queue protected 49 held rows and resolved four previous cards from source. | 12-16 00:47, PASS, [run 49686651977](https://github.com/SupplementScout/supplementscout/actions/runs/49686651977) | 347 / 30 |
 | 6 Pack Supplements | Earlier atomic price changes verified. Latest natural postflight, zero-write idempotency and publication verified for 334 confirmations. | Gated seasonal path released. Conditional ledger 288 to 289 qualified offline. Producer disabled pending Whey Okay closeout and separate authority. | Latest 170 holds: 114 identity, 13 missing variant and 43 aggregate stock. All 123 expired public candidates in review. Earlier manual execution is separate. | 12-15 23:04, PASS, [run 49669963485](https://github.com/SupplementScout/supplementscout/actions/runs/49669963485) | 268 / 123 |
