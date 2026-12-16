@@ -1,5 +1,29 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 16 December 2026 eBay natural commercial verification
+
+[Scheduled run 49693508680](https://github.com/SupplementScout/supplementscout/actions/runs/49693508680)
+was created at 01:31 UTC on `703b038970d90ae7f15c4450c42fe743f6c58768`.
+The natural apply, independent database postflight, fresh-source
+idempotency, same-run evidence seal and Review Queue publication passed.
+Independent production readback verified 223 consumed approvals for
+223 distinct offers, all 223 timestamps and the existing exact price
+change on offer 2735 from GBP 41.80 to GBP 41.81. Delivery stayed at
+zero. The price change recorded one history row. Stock, URLs and
+mappings had zero changes. Fresh-source idempotency proposed zero
+executable commercial changes and kept the same exact partition.
+
+The 99 reviewed offers include 28 source HTTP 404 responses, 67 identity
+holds, three policy holds and one commercial hold. The protected queue
+publication made 167 operations and zero catalogue writes. Independent
+readback confirmed one seal, 223 fresh and 92 expired public candidates
+out of 315, up from zero fresh at 01:30 UTC. The seasonal observation
+producer remains disabled and this run did not execute a stock change.
+Refresh artifact `16953105805` is hashed
+`e80c3282857d20a3b8d1749664767dfe1a43a4d40b2a42ebdc5653f5bf832fdb`.
+Queue artifact `16951873518` is hashed
+`29fcc44faff753a6f4dfc0ea0c4cb96b64603a5fb0ef1964f60451922d0b695d`.
+
 ## 16 December 2026 01:30 UTC commercial snapshot
 
 The [natural Dolphin Fitness run](https://github.com/SupplementScout/supplementscout/actions/runs/49692467436)
