@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "selected-migration-repository-closeout-v1",
+  "environment": "STAGING",
+  "project_ref": "hxnrsyyqffztlvcrtgbf",
+  "pre_state": {
+    "ledger_count": 121,
+    "ledger_fingerprint": "9333b901bb0ad6799cef3b89bc17d49086738fc9181e6e6cd7cee0148788da6c"
+  },
+  "consumed_pending": {
+    "count": 1,
+    "ordered_filenames": [
+      "20261216103000_restore_staging_mixed_batch_executor_target.sql"
+    ],
+    "ordered_identifiers": [
+      "20261216103000_restore_staging_mixed_batch_executor_target"
+    ],
+    "ordered_sha256": [
+      "bffdcfc805a050ab54454d1ff712aecac67c8119573af956c9427cf70349b8f0"
+    ]
+  },
+  "post_state": {
+    "ledger_count": 122,
+    "ledger_fingerprint": "813b440539c519338ed0c390b71048b9dfe4dfda41632fa695cdb7ea71b55d67"
+  },
+  "repository_updates": [
+    {
+      "file": "scripts/lib/environment-migrations.js",
+      "field": "PENDING_MIGRATIONS.STAGING",
+      "from": [
+        {
+          "filename": "20261216103000_restore_staging_mixed_batch_executor_target.sql",
+          "sha256": "bffdcfc805a050ab54454d1ff712aecac67c8119573af956c9427cf70349b8f0",
+          "preflight_required": true
+        }
+      ],
+      "to": []
+    },
+    {
+      "file": "scripts/supabase-migration-selector.js",
+      "field": "CONTRACTS.STAGING.ledgerCount",
+      "from": 121,
+      "to": 122
+    },
+    {
+      "file": "scripts/supabase-migration-selector.js",
+      "field": "CONTRACTS.STAGING.ledgerFingerprint",
+      "from": "9333b901bb0ad6799cef3b89bc17d49086738fc9181e6e6cd7cee0148788da6c",
+      "to": "813b440539c519338ed0c390b71048b9dfe4dfda41632fa695cdb7ea71b55d67"
+    }
+  ],
+  "status": "CLOSEOUT_REQUIRED",
+  "database_writes": {
+    "migration_apply_count": 1
+  }
+}

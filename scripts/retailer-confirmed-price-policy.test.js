@@ -379,7 +379,7 @@ test("production price-policy closeout matches the actual one-migration receipt 
   assert.equal(require("./lib/retailer-snapshot/staging-execution-contract").migrationLedgerFingerprint(migrationBinding("PRODUCTION").versions.slice(0, receipt.post_state.ledger_count), "PRODUCTION"), receipt.post_state.ledger_fingerprint, "the historical applied prefix is preserved exactly");
   const filename = receipt.consumed_pending.ordered_filenames[0];
   const staging = migrationBinding("STAGING");
-  assert.equal(staging.versions.length, 121);
+  assert.equal(staging.versions.length, 122);
   assert.equal(staging.fingerprint, CONTRACTS.STAGING.ledgerFingerprint);
   assert.ok(!staging.versions.includes(filename.slice(0, -4)));
   assert.ok(!CONTRACTS.STAGING.pending.some((entry) => entry.filename === filename));
