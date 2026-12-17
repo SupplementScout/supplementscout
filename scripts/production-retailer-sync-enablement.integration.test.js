@@ -405,8 +405,8 @@ test("production sequence passes exact identity and fails staging, drift, order,
     }
     const beforeSuffixMigration=objectState(container,pass);
     const beforeSuffixProcedure=closeProcedureState(container,pass);
-    const forward=fs.readFileSync(path.join(ROOT,"supabase/proposals",UNAPPROVED_SUFFIX_MIGRATION),"utf8");
-    const reverse=fs.readFileSync(path.join(ROOT,"supabase/rollbacks",UNAPPROVED_SUFFIX_MIGRATION.replace(".sql",".rollback.sql")),"utf8");
+    const forward=fs.readFileSync(path.join(ROOT,"supabase/migrations",UNAPPROVED_SUFFIX_MIGRATION),"utf8");
+    const reverse=fs.readFileSync(path.join(ROOT,"supabase/rollbacks",UNAPPROVED_SUFFIX_MIGRATION.replace(".sql","_rollback.sql")),"utf8");
     const transaction=(sql)=>"begin;\n"+unwrapTransaction(sql,UNAPPROVED_SUFFIX_MIGRATION)+"\ncommit;\n";
     requireSuccess(psqlText(container,pass,transaction(forward)),"extend exact control close for an unapproved suffix");
     const afterSuffixProcedure=closeProcedureState(container,pass);

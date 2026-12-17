@@ -15,6 +15,7 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    "20261217204407_extend_partial_unapproved_suffix_close",
     "20261215043000_enable_gladiator_seasonal_price_evidence",
     "20261215021500_enable_whey_okay_seasonal_price_evidence",
     "20261215002400_enable_pplabs_scheduled_price_observations",
@@ -300,7 +301,12 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([]),
+  PRODUCTION: Object.freeze([
+    Object.freeze({
+      filename: "20261217204407_extend_partial_unapproved_suffix_close.sql",
+      sha256: "1b9ca383b38514b0f9eb7d6bd7b12b66cdf5d0bebeee4616c5f75b494c00ae9f",
+    }),
+  ]),
 });
 
 function migrationIdentifier(filename) {

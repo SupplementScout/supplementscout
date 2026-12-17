@@ -127,7 +127,12 @@ const PPLABS_OBSERVATIONS_MIGRATION = "20261215002400_enable_pplabs_scheduled_pr
 const GLADIATOR_SEASONAL_MIGRATION = "20261215043000_enable_gladiator_seasonal_price_evidence";
 const WHEY_OKAY_SEASONAL_MIGRATION = "20261215021500_enable_whey_okay_seasonal_price_evidence";
 const SIX_PACK_OBSERVATIONS_MIGRATION = "20261214214000_enable_six_pack_scheduled_price_observations";
-const PRODUCTION_PENDING = Object.freeze([]);
+const PRODUCTION_PENDING = Object.freeze([
+  Object.freeze({
+    filename: "20261217204407_extend_partial_unapproved_suffix_close.sql",
+    sha256: "1b9ca383b38514b0f9eb7d6bd7b12b66cdf5d0bebeee4616c5f75b494c00ae9f",
+  }),
+]);
 const SHARED_RELEASE_RECEIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/retailer-automation/evidence/SHARED-IMPORT-CONTRACTS-PRODUCTION-273-CLOSEOUT-2026-11-27.json"), "utf8"));
 const SHARED_RELEASE_PENDING = SHARED_RELEASE_RECEIPT.consumed_pending.ordered_filenames.map((filename, index) => ({ filename, sha256: SHARED_RELEASE_RECEIPT.consumed_pending.ordered_sha256[index] }));
 function sharedReleaseInput(sourceDir = SOURCE) { const c = CONTRACTS.PRODUCTION; return { environment: "PRODUCTION", projectRef: c.projectRef, sourceDir, databaseTarget: { target_environment: "PRODUCTION", project_ref: c.projectRef, database_identity: c.databaseIdentity }, remoteLedger: migrationBinding("PRODUCTION").versions.map(id => ({ version: id.slice(0, 14), name: id.slice(15) })) }; }

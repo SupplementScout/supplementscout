@@ -135,6 +135,7 @@ const CONTRACTS = Object.freeze({
       "813b440539c519338ed0c390b71048b9dfe4dfda41632fa695cdb7ea71b55d67",
     appliedExcluded: APPLIED_EXCLUSIONS.STAGING,
     excluded: Object.freeze({
+      "20261217204407_extend_partial_unapproved_suffix_close.sql": "1b9ca383b38514b0f9eb7d6bd7b12b66cdf5d0bebeee4616c5f75b494c00ae9f",
       "20261215043000_enable_gladiator_seasonal_price_evidence.sql": "5ba3ec6fb9ab7c99e63fc48d214753fc90a4cd3c1949cb5472602d1f8fd1267a",
       "20261215021500_enable_whey_okay_seasonal_price_evidence.sql": "110c5f6b7173ce0c8eed52eaebc081ae3534b8d9af541459a9dce8ea8ca490aa",
       "20261215002400_enable_pplabs_scheduled_price_observations.sql": "ff3da99effe07d51e64deb7c5936e01729d0a254b2b208cc52a0e7506dc274bf",
