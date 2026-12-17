@@ -31,6 +31,7 @@ test("guardian blocks multiple active SEO implementations", () => {
   // PLANNED rows without changing the multiple-implementation prohibition.
   docs.seo = setLedgerStatus(docs.seo, "SEO-12", "IN PROGRESS");
   docs.seo = setLedgerStatus(docs.seo, "SEO-17", "IN PROGRESS");
+  docs.seo = setLedgerStatus(docs.seo, "SEO-20", "IN PROGRESS");
   docs.seo = setLedgerStatus(docs.seo, "SEO-34", "PLANNED");
   const result = guardian.validateDocuments(docs, new Date("2026-08-01T12:00:00Z"));
   assert.equal(result.ok, false);
@@ -40,6 +41,17 @@ test("guardian blocks multiple active SEO implementations", () => {
 
 function approvedPair() {
   const docs = currentDocs();
+  // Recreate the historical binding order independently of the live ledger.
+  docs.seo = docs.seo.replace(/(\*\*Next executable task:\*\*\s*)SEO-\d+[A-Z]?/, "$1SEO-20");
+  docs.operating = docs.operating.replace(/(### Current active task[\s\S]*?)SEO-\d+[A-Z]?/, "$1SEO-20");
+  docs.operating = docs.operating.replace(
+    /(### 0\.0\.7 Competitive growth sequence[^\n]*[\s\S]*?\n1\.[^\n]*?)SEO-\d+[A-Z]?/,
+    "$1SEO-20",
+  );
+  docs.competitor = docs.competitor.replace(
+    /(## Binding competitive-response sequence[\s\S]*?\n1\.[^\n]*?)SEO-\d+[A-Z]?/,
+    "$1SEO-20",
+  );
   docs.seo = setLedgerStatus(docs.seo, "SEO-20", "IN PROGRESS");
   docs.seo = setLedgerStatus(docs.seo, "SEO-34", "IN PROGRESS");
   return docs;
