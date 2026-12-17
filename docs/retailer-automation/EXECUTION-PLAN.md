@@ -32,14 +32,21 @@ separate 14-day production observation. Single-retailer onboarding is closed.
   batch. Its current control fingerprint is
   `1d3bcb5f2e3f858d3f9dadac9a12f190e27614a159b3ae0ef183337f61d68521`.
   This readback records state and does not authorize the close.
-- Next step after qualification is exact code release review, then separate
-  selected-migration approval and receipt-bound closeout. Renew the exact
-  Jon's control fingerprint before requesting the standalone protected close.
-  Observe the next natural Whey Okay and Jon's runs after reconciliation.
   The earlier committed update is complete and must never be replayed.
 
-The local registration candidate follows Draft [#713](https://github.com/SupplementScout/supplementscout/pull/713)
-at `103786da495b065d315ac9beab4ad76b90383047`. It moves only the qualified
+The owner approved exact [PR #713](https://github.com/SupplementScout/supplementscout/pull/713)
+HEAD `103786da495b065d315ac9beab4ad76b90383047`. The squash merge became
+`ad0bbb4d1b7fdabd469ab51e3ff05b628173b4d1` at 21:22 UTC with the exact approved tree
+`50d433efe12af5e8d8ba851ce8a194a889d88a6a`. Vercel Production is ready on this commit. Public home,
+robots and sitemap responded with HTTP 200. The independent database
+readback still reports ledger 289, zero entries for the suffix migration
+and the predecessor close RPC source fingerprint. [Vercel Production](https://vercel.com/supplement-scout/supplementscout/ELJhcUEJDsaF472WJ6jy9YsM4iqP)
+Main [Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/50160815322),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/50160815517)
+and [Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/50160815401)
+passed.
+
+The synchronized registration candidate moves only the qualified
 forward SQL into the selected production inventory and retains the same
 rollback bytes. Staging remains at 122 with its existing pending list.
 The selector derives exactly one pending migration at production ledger 289
@@ -49,14 +56,79 @@ The production binding continues to reflect 289 until receipt-bound closeout.
 The applicator confirmation for the selected bytes is `ca7a1ca41508c90b`.
 This calculation has no approval or execution authority.
 
-After #713 is approved and independently verified in production, synchronize
-the local registration with that released main and obtain its own exact release
-approval. Before seeking SQL approval, refresh production identity, function
+The registration candidate awaits its own exact release approval.
+Before seeking SQL approval, refresh production identity, function
 lineage and permissions, ledger, execution conflicts and resource capacity.
 The known expired Jon's plan is the recovery target. Preserve legitimate
 queued work and stop for any active conflicting execution. The protected
 rollback-only rehearsal, migration application, receipt-bound closeout and
 exact plan closure remain separate operations.
+
+The candidate's existing read-only recovery runner recognized the exact live
+Jon's control state at ledger 289 as `EXPIRED_PARTIAL_UNAPPROVED_SUFFIX`.
+It sealed one applied child to preserve and ten unapproved children to close.
+The local readback SHA-256 is
+`695613fb55e6c57d026bf9710c10a39421b38f7d1de75e2c0361fb0f80c85d14`.
+The executor still requires the protected migration and exact owner approval
+against a refreshed state fingerprint before any close.
+
+### 17 December 2026 natural runs and commercial freshness
+
+A bounded read-only snapshot at 21:09 UTC used the Watchdog's 24-hour public
+commercial criteria for all 14 in-scope integrations. It found 2,496 fresh
+and 2,287 expired candidates out of 4,783 (52.18%). Of the 2,287 expired,
+865 are at 10 Reps, whose permanent feed remains externally blocked. The
+other 13 profiles returned 2,496 fresh out of 3,918 (63.71%). All candidates
+had known delivery and valid observation timestamps at this snapshot.
+
+| Integration | Fresh | Expired |
+| --- | ---: | ---: |
+| GYM HIGH | 46 | 1 |
+| Whey Okay | 0 | 658 |
+| Discount Supplements | 88 | 46 |
+| Dolphin Fitness | 1 | 2 |
+| Simply Supplements | 105 | 3 |
+| KIOR Health | 10 | 0 |
+| Fit House | 153 | 15 |
+| Jon's Supplements | 0 | 377 |
+| 6 Pack Supplements | 268 | 123 |
+| eBay UK | 225 | 91 |
+| 10 Reps | 0 | 865 |
+| Gladiator Nutrition | 324 | 29 |
+| Holland & Barrett | 189 | 30 |
+| PPLabs | 1087 | 47 |
+
+- PPLabs completed a natural cycle with 1,259 fresh timestamps, 236 prices
+  and corresponding history entries, and 80 held rows. Independent postflight
+  verified A (647) at 15:59:23 UTC, before the first B batch at 16:01:02 UTC.
+  B then verified 612 offers. Final readback, fresh-source idempotency
+  and Review Queue reconciliation passed. [PPLabs natural run](https://github.com/SupplementScout/supplementscout/actions/runs/50093029389)
+- 6 Pack completed 334 confirmations, independent postflight and zero-write
+  idempotency. Review Queue refreshed 170 held rows. A read-only join found
+  123 expired commercial candidates with all 123 in the held scope: 82
+  identity conflicts, 40 rows held by the aggregate stock guard and one missing source
+  variant. The full 43-row aggregate hold comprised 28 new OOS transitions,
+  12 URL changes and three proposed price changes. The three price proposals
+  concerned already unavailable variants in one product family and remained
+  outside the independent in-stock price path. Preserve these safeguards.
+  [6 Pack natural run](https://github.com/SupplementScout/supplementscout/actions/runs/50024589270)
+- eBay refreshed 225 offers with two ordinary price changes and matching
+  history. Its correlated evidence, production postflight and Review Queue
+  reconciliation passed. [eBay natural run](https://github.com/SupplementScout/supplementscout/actions/runs/50046724326)
+- Gladiator refreshed 574 offers with one price and two stock changes.
+  H&B refreshed 189 offers with four price changes. Each lane passed
+  independent postflight, fresh-source idempotency and Review Queue
+  reconciliation. These runs prove the observed changes only. An exact
+  seasonal promotion and return still need natural proof.
+  [Gladiator and H&B natural runs](https://github.com/SupplementScout/supplementscout/actions/runs/50084065654)
+- The natural Review Queue worker passed with zero eligible requests and
+  zero database writes. Execution with an eligible approved request and
+  resource sampling require separate natural evidence.
+  [Review Queue worker](https://github.com/SupplementScout/supplementscout/actions/runs/50135781294)
+
+The 14-day observation period remains pending the verified Jon's and Whey
+Okay recovery, seasonal and stock gaps, and the required scheduling and
+resource evidence. Completed onboarding stays closed.
 
 ## 16 December 2026 natural 6 Pack observation rollout checkpoint
 
