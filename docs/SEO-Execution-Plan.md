@@ -1,5 +1,44 @@
 # SupplementScout SEO Execution Plan
 
+**17 December 2026 — SEO, GEO and AI Search Growth closeout.** The owner asked
+to stop this Goal after recording the current release and the remaining gates.
+[PR #711](https://github.com/SupplementScout/supplementscout/pull/711) is **LIVE
+VERIFIED**. Approved head `4579cd787ec39d9f9b39e2c9f53ed0b5282c0bb2`
+was squash merged at 07:44:19 UTC as
+`1f444b02bea996c5fefd85db76c2fbe5f10f8a73`, with exact tree
+`466afadf74d251b9182ce64ea8e0b50f852e201c`.
+[Vercel Production](https://vercel.com/supplement-scout/supplementscout/FfwVi2xen1a6nWRv2VsmVsc8ihz2)
+was READY at 07:44:55 UTC and remains bound to the public domain at closeout.
+[Main Quality Gate](https://github.com/SupplementScout/supplementscout/actions/runs/50003394967)
+passed. The existing integration job was skipped by its normal configuration.
+The public base and pair returned HTTP 200, shared the /compare canonical and
+kept their index/follow and noindex/follow rules respectively. The tested pair
+linked to exact variants 2881 and 979. The sitemap held one base entry and
+robots.txt continued to point to it. In matching 08:00–16:00 UTC windows on
+16 and 17 December, function TTFB p50 moved from 11.16 s to 63 ms and p95
+from 16.37 s to 175 ms. Public 5xx moved from six to zero. A few slow responses
+remained around hourly cache expiry, with a maximum of 17.13 s in the
+post-release window. These observations establish a performance improvement.
+Conversion and revenue effects remain unmeasured.
+
+| Existing work | Release state and exact remaining gate |
+| --- | --- |
+| `/creatine` list structured data | Local branch `codex/creatine-list-structured-data-main-20261217`, commit `2ae3921e37a05fa76d36ddb11165d208e837b983`, based on #711. Quick and full verification passed, including 4,855 passing tests and three existing skips in full verification. Local SSR and public baseline checks establish the expected link-only ItemList, unchanged canonical and robots, and retained Product and Offer data on the control product cards. The one closeout GSC Web `final` check returned data through 15 December. The original SEO-32 copy and metadata release remains LIVE VERIFIED. For this separate schema repair, wait for **16 and 17 December to be final**, complete the exact-URL read for **20 November–17 December** against its original baseline, recheck current main, then obtain owner approval for the exact release candidate. After the ordinary CI, merge and deployment, verify the alias, base page, sort/filter variants, sitemap and three controls using the prepared public readback. Record Google URL Inspection after its next crawl. [SEO-32 rollout](rollouts/seo32-creatine-price-intent-2026-11-19.md) |
+| GYM HIGH The Stacker offer-card wrapping | Local branch `fix/retailer-offer-card-wrap-20261217`, commit `f3489780a955b4d9ca375829400a0dc3c14c49b7`. Quick and full verification passed. The 1440 px control reduced the affected text from 13 lines to three. The shared component changes the layout on all six Experiment 01 cards. Wait for the **29 December 13:45:51 UTC** end and settled read of that existing experiment. Requalify on current main, request separate exact release approval and verify The Stacker plus all six controls after deployment. |
+| SEO-20 PER4M title | The existing `IN PROGRESS` freeze and title remain in effect. The first qualifying 28-day comparison reached 878 page impressions and 779 branded-query impressions. Page clicks were 3 → 2 and branded-query clicks 2 → 1. The observed result does not establish a CTR lift. A separate owner decision is required to record the outcome and close the experiment. Verify the binding successor first since SEO-17 was already released in [#575](https://github.com/SupplementScout/supplementscout/pull/575) and its evidence closeout [#576](https://github.com/SupplementScout/supplementscout/pull/576) is still separate. [SEO-20 contract](rollouts/seo20-per4m-title-experiment-2026-11-03.md) |
+| Other growth work | Audit evidence and local trials only, including exact packs, internal offer links, sitemap dates, structured research data and agent access. Seven studies were indexed in the sampled Google inspection and 29 source files were verified. The earlier IndexNow pilot returned 202 and Bing fetched its key. Bing Webmaster Tools pilot and coverage readback, GA4 Organic Search UK and approved commissions from partner reports remain outstanding. Existing offer-click events sent `is_affiliate: false` for tested partner offers. Signed-off commercial impact requires those data sources. |
+
+Local receipts and test outputs are retained in
+`tmp/seo-growth-qualification-20261216`, including
+`compare-wydanie-produkcyjne-711-2026-12-17.md`,
+`compare-osiem-godzin-po-wydaniu-2026-12-17.json`,
+`seo32-creatine-odczyt-26-z-28-dni-2026-12-17.json`,
+`creatine-public-readback-20261217.cjs` and
+`stacker-kwalifikacja-2026-12-17.md`. The next manual continuation starts
+with a single settled GSC read for /creatine and the owner release decision.
+The existing roadmap order, route lifecycle, protected experiment windows,
+retailer automation, schedules and data remain as recorded below.
+
 **12 December 2026 Magnesium Phase E.** The physical-unit pricing and serving provenance correction and the two-example [Magnesium shopping study](rollouts/magnesium-supplement-price-study-2026-12-12.md) are live verified. The rollout records T0, the settled measurement windows and the Vitamin D handover. Protected category metadata and earlier T0s retain their existing status.
 
 **12 December 2026 Protein Bars Phase E.** The narrow [PER4M shopping case study](rollouts/protein-bars-single-vs-box-price-study-2026-12-12.md) is live verified. The rollout records the provenance correction, publication T0, evidence and measurement windows. Sprint08 category metadata and its previous T0 retain their existing status.

@@ -1,5 +1,17 @@
 # SupplementScout Operating Plan
 
+**17 December 2026 owner checkpoint. SEO, GEO and AI Search Growth Goal
+closed for this execution and paused.** [PR #711](https://github.com/SupplementScout/supplementscout/pull/711)
+is live verified on `1f444b02bea996c5fefd85db76c2fbe5f10f8a73`. In the
+matching eight-hour production windows, /compare median function TTFB moved
+from 11.16 s to 63 ms. The next release decision concerns the local /creatine
+structured-data package. Search Console must first return final dates for
+16 and 17 December to complete the existing SEO-32 window. The Stacker layout
+package requires the settled Experiment 01 read after 29 December and separate
+release approval. Requests for owner decisions and outside measurement
+dependencies are recorded in the opening [SEO Goal closeout](SEO-Execution-Plan.md).
+Resume manually when the evidence is available.
+
 **12 December 2026 owner checkpoint. Active category development PAUSED.** Vitamin D is complete within the authorised four-fact scope. Guarded apply and public customer value are verified. The standalone research remains HOLD. The [Vitamin D and programme closeout](rollouts/vitamin-d-programme-closeout-2026-12-12.md) records six completed enrichment scopes, 430 applied facts, five completed publication cycles and the retained measurement windows. Existing operations continue under their current settings. A future owner-authorised restart begins with the programme's measured commercial results.
 
 **9 December 2026 Sprint11 — production verified; minimal closeout:**
