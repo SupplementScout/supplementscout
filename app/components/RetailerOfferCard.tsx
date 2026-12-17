@@ -186,7 +186,7 @@ export default function RetailerOfferCard({
         </div>
       )}
 
-      <div className="mt-4 flex min-w-0 flex-col gap-3 border-t border-zinc-200 pt-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mt-4 flex min-w-0 flex-col gap-3 border-t border-zinc-200 pt-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div className="min-w-0 text-xs text-gray-600">
           {selectedVariantLabel && hasMultipleVariants && (
             <p className="break-words font-semibold text-gray-800 [overflow-wrap:anywhere]">
