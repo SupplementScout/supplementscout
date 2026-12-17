@@ -129,6 +129,46 @@ const recoveryOptions = {
 };
 const recoveryNow = new Date("2026-10-05T10:00:00.000Z");
 
+test("expired partial plan preserves an applied prefix when no suffix child was approved", () => {
+  const snapshot = partialSnapshot();
+  snapshot.planned_control_fingerprint = "1".repeat(64);
+  snapshot.parent_approved_at = "2026-10-05T06:00:00.000Z";
+  snapshot.parent_approved_by = "owner";
+  Object.assign(snapshot.children[12], {
+    status: "PLANNED", approval_id: null, approval_expires_at: null, batch_approvals: 0,
+  });
+  snapshot.approval = null;
+  snapshot.batch_approvals = 12;
+  const options = { ...recoveryOptions, expectedChildCount: 19 };
+  const preflight = buildPreflight(snapshot, options, recoveryNow);
+  assert.equal(preflight.kind, "EXPIRED_PARTIAL_UNAPPROVED_SUFFIX");
+  assert.equal(preflight.scope.preserved_applied_child_count, 12);
+  assert.equal(preflight.scope.close_child_count, 7);
+  assert.equal(preflight.scope.approval_id, null);
+  assert.equal(preflight.authorization.required_confirmation, "OWNER_APPROVED_PLANNED_CONTROL_CLOSE");
+  const request = closeRequest(snapshot, recoveryNow);
+  assert.equal(request.schema_version, 2);
+  assert.equal(request.kind, preflight.kind);
+  assert.equal(request.expected_parent_expires_at, snapshot.parent_approval_expires_at);
+  assert.equal(request.control_state_fingerprint, snapshot.planned_control_fingerprint);
+  assert.equal(validatePreflight(preflight, options, recoveryNow), preflight);
+
+  const negativeControls = [
+    (s) => { s.parent_approval_expires_at = "2026-10-05T12:00:00.000Z"; },
+    (s) => { s.approval = {}; },
+    (s) => { s.children[12].approved_at = s.parent_approved_at; },
+    (s) => { s.children[13].row_approvals = 1; },
+    (s) => { s.children[0].successful_apply_runs = 0; },
+    (s) => { s.children[0].rollback_requested_by = "owner"; },
+    (s) => { s.recovery_audit = 1; },
+  ];
+  for (const mutate of negativeControls) {
+    const changed = structuredClone(snapshot);
+    mutate(changed);
+    assert.throws(() => buildPreflight(changed, options, recoveryNow));
+  }
+});
+
 function plannedSnapshot() {
   const snapshot = recoverableSnapshot();
   snapshot.parent_status = "PLANNED";

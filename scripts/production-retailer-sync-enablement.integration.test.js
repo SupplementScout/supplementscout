@@ -11,6 +11,7 @@ const MIGRATION = path.join(ROOT, "supabase/migrations/20260719100000_add_produc
 const SEQUENTIAL_CLOSE_MIGRATION = path.join(ROOT, "supabase/migrations/20260929133000_extend_expired_sequential_plan_close.sql");
 const PARTIAL_SEQUENTIAL_CLOSE_MIGRATION = path.join(ROOT, "supabase/migrations/20261006120000_extend_partial_sequential_plan_close.sql");
 const PLANNED_CLOSE_MIGRATION = path.join(ROOT, "supabase/migrations/20261107190000_extend_never_approved_planned_control_close.sql");
+const UNAPPROVED_SUFFIX_MIGRATION = "20261217204407_extend_partial_unapproved_suffix_close.sql";
 // Exercise the production applicator's actual preparation before isolated execution.
 const preparedPlannedCloseMigration = () => "begin;\n"
   + unwrapTransaction(fs.readFileSync(PLANNED_CLOSE_MIGRATION, "utf8"), path.basename(PLANNED_CLOSE_MIGRATION))
@@ -402,6 +403,25 @@ test("production sequence passes exact identity and fails staging, drift, order,
       const result=requireSuccess(psqlText(container,pass,sql,300000),`production ${scenario}`);
       assert.match(result.stdout,/"result"\s*:\s*"PASS"/i,scenario);
     }
+    const beforeSuffixMigration=objectState(container,pass);
+    const beforeSuffixProcedure=closeProcedureState(container,pass);
+    const forward=fs.readFileSync(path.join(ROOT,"supabase/proposals",UNAPPROVED_SUFFIX_MIGRATION),"utf8");
+    const reverse=fs.readFileSync(path.join(ROOT,"supabase/rollbacks",UNAPPROVED_SUFFIX_MIGRATION.replace(".sql",".rollback.sql")),"utf8");
+    const transaction=(sql)=>"begin;\n"+unwrapTransaction(sql,UNAPPROVED_SUFFIX_MIGRATION)+"\ncommit;\n";
+    requireSuccess(psqlText(container,pass,transaction(forward)),"extend exact control close for an unapproved suffix");
+    const afterSuffixProcedure=closeProcedureState(container,pass);
+    assert.deepEqual(afterSuffixProcedure.map(({signature,security})=>({signature,security})),
+      beforeSuffixProcedure.map(({signature,security})=>({signature,security})));
+    assert.deepEqual(afterSuffixProcedure.find(({signature})=>!signature.includes("_internal(")),
+      beforeSuffixProcedure.find(({signature})=>!signature.includes("_internal(")));
+    assert.deepEqual(objectState(container,pass),beforeSuffixMigration);
+    requireFailure(psqlText(container,pass,transaction(forward)),"reject suffix migration replay",/input function fingerprint mismatch/);
+    const suffixScenario="set app.test_unapproved_suffix='1';\n"+productionScenario("retailer_offer_partial_plan_close_integration_test.sql");
+    const suffixResult=requireSuccess(psqlText(container,pass,suffixScenario,300000),"partial close with an exact unapproved suffix");
+    assert.match(suffixResult.stdout,/"result"\s*:\s*"PASS"/i);
+    requireSuccess(psqlText(container,pass,transaction(reverse)),"restore exact predecessor without control writes");
+    assert.deepEqual(closeProcedureState(container,pass),beforeSuffixProcedure);
+    assert.deepEqual(objectState(container,pass),beforeSuffixMigration);
   }catch(error){primaryError=error;throw error;}finally{
     const cleanup=run("docker",["rm","-f",container],{timeout:30000});
     if(!primaryError&&cleanup.status!==0) assert.fail(output(cleanup));

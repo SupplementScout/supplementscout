@@ -41,6 +41,8 @@ declare
   v_batch_approval uuid; v_run uuid; v_child_fp text; v_execution_fp text; v_plan jsonb; v_rows jsonb;
   v_versions jsonb; v_ledger_fp text; v_request jsonb; v_result jsonb; v_replay jsonb;
   v_before jsonb; v_after jsonb; v_history_before bigint; v_history_after bigint;
+  v_unapproved boolean:=coalesce(current_setting('app.test_unapproved_suffix',true),'')='1';
+  v_bad_request jsonb; v_applied_child jsonb;
 begin
   select jsonb_agg(value->>'identifier' order by (value->>'ordinal')::int)
   into v_versions from jsonb_array_elements(public.retailer_catalogue_actual_migration_ledger()->'migrations');
@@ -75,7 +77,7 @@ begin
     select jsonb_agg(jsonb_build_object('offer_id',(v_index*100+g)::text) order by g)
     into v_rows from generate_series(1,v_row_count) g;
     v_plan:=jsonb_build_object('schema_version',1,'case','partial-12-1-6','batch_index',v_index,'rows',v_rows);
-    v_child_approval:=case when v_index<=12 then gen_random_uuid() else null end;
+    v_child_approval:=case when v_index<12 or (v_index=12 and not v_unapproved) then gen_random_uuid() end;
     insert into public.retailer_catalogue_child_plans(
       id,parent_plan_id,retailer_id,target_environment,child_plan_fingerprint,parent_plan_fingerprint,
       source_snapshot_fingerprint,canonical_snapshot_fingerprint,adapter_fingerprint,policy_fingerprint,code_commit,
@@ -84,13 +86,13 @@ begin
     ) values(
       v_child,v_parent,9902,'STAGING',v_child_fp,v_parent_fp,v_source_fp,v_canonical_fp,v_adapter_fp,v_policy_fp,
       repeat('c',40),v_state_fp,v_index,19,'partial-close-test','partial-close-test',jsonb_build_array((v_index+1)::text),
-      case when v_index<12 then 'APPLIED' when v_index=12 then 'APPROVED' else 'PLANNED' end,'{}',v_plan,'[]',
-      v_child_approval,case when v_index<=12 then now()-interval '2 hours' end,
-      case when v_index<=12 then now()-interval '1 hour' end,
+      case when v_index<12 then 'APPLIED' when v_child_approval is not null then 'APPROVED' else 'PLANNED' end,'{}',v_plan,'[]',
+      v_child_approval,case when v_child_approval is not null then now()-interval '2 hours' end,
+      case when v_child_approval is not null then now()-interval '1 hour' end,
       case when v_index<12 then now()-interval '90 minutes' end,'[]'
     );
 
-    if v_index<=12 then
+    if v_child_approval is not null then
       v_batch_approval:=gen_random_uuid();
       v_execution_fp:=public.retailer_catalogue_sha256_json(jsonb_build_object('case','partial-12-1-6','kind','execution','batch_index',v_index));
       insert into public.retailer_offer_sync_batch_approvals(
@@ -151,13 +153,42 @@ begin
     end if;
   end loop;
 
+  if v_unapproved then
+    select jsonb_build_object(
+      'schema_version',2,'kind','EXPIRED_PARTIAL_UNAPPROVED_SUFFIX',
+      'retailer_id',p.retailer_id,'parent_plan_id',p.id,'parent_plan_fingerprint',p.parent_plan_fingerprint,
+      'expected_parent_expires_at',p.approval_expires_at,'expected_children',(
+        select jsonb_agg(jsonb_build_object('batch_index',c.batch_index,'child_plan_id',c.id,
+          'child_plan_fingerprint',c.child_plan_fingerprint,'row_count',jsonb_array_length(c.plan_json->'rows')) order by c.batch_index)
+        from public.retailer_catalogue_child_plans c where c.parent_plan_id=p.id
+      ),
+      'control_state_fingerprint',public.retailer_catalogue_sha256_json(jsonb_build_object('parent',to_jsonb(p),'children',(
+        select jsonb_agg(to_jsonb(c) order by c.batch_index) from public.retailer_catalogue_child_plans c where c.parent_plan_id=p.id
+      ))),
+      'expected_migration_versions',v_versions,'expected_migration_fingerprint',v_ledger_fp,
+      'migration_fingerprint_algorithm','SHA-256','migration_fingerprint_version','RSBI-CJ1',
+      'target_environment','STAGING','staging_project_ref','hxnrsyyqffztlvcrtgbf',
+      'staging_database_identity','supplementscout-staging:hxnrsyyqffztlvcrtgbf',
+      'reason','preserve applied prefix and close unapproved suffix','closed_by','partial-close-test',
+      'requested_at',now(),'request_fingerprint',null
+    ) into v_request from public.retailer_catalogue_parent_plans p where p.id=v_parent;
+    v_bad_request:=jsonb_set(v_request,'{control_state_fingerprint}',to_jsonb(repeat('f',64)));
+    v_bad_request:=jsonb_set(v_bad_request,'{request_fingerprint}',to_jsonb(public.retailer_catalogue_staging_request_fingerprint(v_bad_request)));
+    begin
+      perform public.partial_close_test_call(v_bad_request);
+      raise exception 'unapproved close accepted the wrong control state';
+    exception when others then
+      if sqlerrm not like '%Locked planned control state differs%' then raise; end if;
+    end;
+    select to_jsonb(c) into v_applied_child from public.retailer_catalogue_child_plans c where c.parent_plan_id=v_parent and c.batch_index=0;
+  end if;
   v_request:=jsonb_set(v_request,'{request_fingerprint}',to_jsonb(public.retailer_catalogue_staging_request_fingerprint(v_request)));
   v_before:=public.retailer_catalogue_business_counts(); select count(*) into v_history_before from public.price_history;
   v_result:=public.partial_close_test_call(v_request);
   perform public.partial_close_test_assert(v_result->>'status'='SUPERSEDED','partial result status');
   perform public.partial_close_test_assert((v_result->>'preserved_applied_child_count')::int=12,'twelve applied children preserved');
   perform public.partial_close_test_assert((v_result->>'closed_child_count')::int=7,'one approved and six planned children closed');
-  perform public.partial_close_test_assert((v_result->>'control_writes')::int=9,'only approval, suffix and parent changed');
+  perform public.partial_close_test_assert((v_result->>'control_writes')::int=case when v_unapproved then 8 else 9 end,'only expected control rows changed');
   perform public.partial_close_test_assert((v_result->>'business_writes')::int=0 and (v_result->>'price_history_writes')::int=0,'zero business writes reported');
   perform public.partial_close_test_assert((select status='SUPERSEDED' from public.retailer_catalogue_parent_plans where id=v_parent),'parent superseded');
   perform public.partial_close_test_assert((select count(*)=19 and count(*) filter(where status='APPLIED')=12 and count(*) filter(where status='SUPERSEDED')=7 from public.retailer_catalogue_child_plans where parent_plan_id=v_parent),'applied prefix preserved and suffix superseded');
@@ -165,6 +196,11 @@ begin
   perform public.partial_close_test_assert((select count(*)=591 from public.approved_import_plans a join public.retailer_catalogue_child_plans c on c.child_plan_fingerprint=a.artifact_sha256 where c.parent_plan_id=v_parent and a.source='retailer_offer_mixed_batch'),'591 row approvals preserved');
   v_after:=public.retailer_catalogue_business_counts(); select count(*) into v_history_after from public.price_history;
   perform public.partial_close_test_assert(v_after=v_before and v_history_after=v_history_before,'business and price history unchanged');
+  if v_unapproved then
+    perform public.partial_close_test_assert((select to_jsonb(c)=v_applied_child from public.retailer_catalogue_child_plans c
+      where c.parent_plan_id=v_parent and c.batch_index=0),'applied control row stayed byte-for-byte equivalent');
+    perform public.partial_close_test_assert(v_result->>'approval_closed'='false','unapproved suffix closed no approval');
+  end if;
   v_replay:=public.partial_close_test_call(v_request);
   perform public.partial_close_test_assert((v_replay->>'already_closed')::boolean and (v_replay->>'control_writes')::int=0,'exact replay is no-write');
 end

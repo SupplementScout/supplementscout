@@ -1,5 +1,43 @@
 # Retailer Automation Consolidation Execution Plan
 
+## 17 December 2026 Jon's and Whey Okay control recovery checkpoint
+
+The permanent objective is unattended, guarded price, promotion, regular-price
+reversal and stock refresh across the 14 eligible integrations, followed by a
+separate 14-day production observation. Single-retailer onboarding is closed.
+10 Reps remains externally blocked pending a working permanent feed.
+
+- Jon's natural run [49835574483](https://github.com/SupplementScout/supplementscout/actions/runs/49835574483)
+  committed the first of 11 batches. Offer 1459 changed from GBP 7.49 to
+  GBP 4.99 with one matching history row. The other ten batches contain 457
+  rows without approval or execution. The first child's price evidence set the
+  database parent deadline to 15:55:28 UTC on 16 December. The next child sent
+  the original 15:56:00 UTC deadline and was rejected before either expired.
+- The expired plan `2e33e629-7759-42e1-87df-ac0107813b6e` remained the sole
+  parent-plan conflict in Whey Okay natural run
+  [50010453095](https://github.com/SupplementScout/supplementscout/actions/runs/50010453095).
+  Whey Okay stopped at preflight. Its 589 manifest bindings passed read-only
+  inspection. Production ledger 289 and the committed Jon's price were verified.
+- The candidate seals Jon's parent registration at the shortest validity across
+  its approved evidence. It also extends the existing protected close contract
+  to an expired plan with a proven applied prefix and a wholly unapproved
+  suffix. The SQL proposal is outside the selected migration inventory. The
+  intended Jon's close preserves the committed batch and supersedes only its
+  ten planned children and parent, with zero offer or history writes.
+- Isolated PostgreSQL verified the approved-only RPC permissions, source
+  lineage, rejection of a stale control fingerprint, a zero-catalogue-write
+  close, exact replay with zero writes, and restoration of the prior function
+  by rollback. The production readback found one consumed batch approval, one
+  consumed row approval and one ready recovery manifest for the committed
+  batch. Its current control fingerprint is
+  `1d3bcb5f2e3f858d3f9dadac9a12f190e27614a159b3ae0ef183337f61d68521`.
+  This readback records state and does not authorize the close.
+- Next step after qualification is exact code release review, then separate
+  selected-migration approval and receipt-bound closeout. Renew the exact
+  Jon's control fingerprint before requesting the standalone protected close.
+  Observe the next natural Whey Okay and Jon's runs after reconciliation.
+  The earlier committed update is complete and must never be replayed.
+
 ## 16 December 2026 natural 6 Pack observation rollout checkpoint
 
 [Natural run 49818753207](https://github.com/SupplementScout/supplementscout/actions/runs/49818753207)

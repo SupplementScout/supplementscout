@@ -403,7 +403,65 @@ async function buildRun(target,state,diagnostic=null,reviewed=null,isolateUnsafe
 async function roleCall(target,kind,readOnly,body){const spec=TARGETS[target],client=new Client(postgresClientConfig({connectionString:roleCredential(target,kind),applicationName:`jons-offer-refresh-${kind}`}));await client.connect();try{await client.query(readOnly?"begin read only":kind==="executor"?"begin isolation level repeatable read":"begin");await client.query(`select set_config('app.safe_update','false',true),set_config('app.retailer_catalogue_${target}_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)`);await client.query(`set role retailer_catalogue_${target}_${kind}`);const who=(await client.query("select current_user,session_user,current_setting('transaction_read_only') ro")).rows[0];invariant(who.current_user===`retailer_catalogue_${target}_${kind}`,`${kind} role mismatch`);if(readOnly)invariant(who.ro==="on",`${kind} transaction is not read-only`);const result=await body(client,spec);await client.query(readOnly?"rollback":"commit");return{result,identity:who}}catch(error){try{await client.query("rollback")}catch{}throw error}finally{await client.end()}}
 function validationRequest(run,artifact){const expires=run.reviewedExpiresAt||new Date(Date.now()+14*60000).toISOString(),guard=guardrailsFor(artifact.rows,run.snapshot.products.length,artifact.policy_fingerprint);if(run.reviewed)guard.result="BLOCK";const request={schema_version:1,kind:"retailer-existing-offer-mixed-batch-read-only-validation",artifact,validation_expires_at:expires,[`${run.target}_project_ref`]:run.spec.ref,[`${run.target}_database_identity`]:run.spec.identity,expected_migration_versions:run.binding.versions,expected_migration_fingerprint:run.binding.fingerprint,migration_fingerprint_algorithm:"SHA-256",migration_fingerprint_version:"RSBI-CJ1",code_commit:run.head,source_snapshot_fingerprint:artifact.source_snapshot_fingerprint,policy_fingerprint:artifact.policy_fingerprint,action_manifest_fingerprint:artifact.action_manifest_fingerprint,artifact_fingerprint:artifact.artifact_fingerprint,guardrails:guard,batch_fingerprint:canonicalHash({artifact_fingerprint:artifact.artifact_fingerprint,action_manifest_fingerprint:artifact.action_manifest_fingerprint,policy_fingerprint:artifact.policy_fingerprint,source_snapshot_fingerprint:artifact.source_snapshot_fingerprint,row_count:artifact.rows.length,rows:artifact.rows}),package_fingerprint:null};if(run.reviewed)return bindReviewedMixedChangeContract(request,run.reviewedContract);const proof=priceConfirmationForChild(run.automaticPriceConfirmation,artifact,canonicalHash);if(proof){if(proof.kind==="retailer-two-capture-price-confirmation-v3")request.retailer_price_confirmation=proof;else request.jons_price_confirmation=proof}request.package_fingerprint=canonicalHash(request);return request}
 async function validate(run){const outputs=[];for(const artifact of run.artifacts){const request=validationRequest(run,artifact),call=await roleCall(run.target,"validator",true,client=>client.query("select public.validate_retailer_offer_sync_batch_read_only($1::jsonb) result",[request]));const result=call.result.rows[0].result;invariant(result.valid&&result.status==="DRY_RUN_VALIDATED"&&Number(result.row_count)===artifact.rows.length,"validator rejected child");outputs.push({request,result,identity:call.identity})}return outputs}
-function registrationRequest(run,validations=[]){const parentId=uuid(),children=run.artifacts.map((artifact,index)=>bindSeasonalRegistration({child_plan_id:uuid(),artifact},validations[index])),workflow={repository:process.env.GITHUB_REPOSITORY||"SupplementScout/supplementscout",run_id:process.env.GITHUB_RUN_ID||`local-${Date.now()}`,run_attempt:process.env.GITHUB_RUN_ATTEMPT||"1",actor:process.env.GITHUB_ACTOR||"local-authorised-operator"},expiresAt=run.reviewedExpiresAt||new Date(Date.now()+14*60000).toISOString(),parentHashInput={schema_version:1,kind:"jons-existing-offer-sync-parent",parent_plan_id:parentId,target_environment:run.spec.environment,target_project_ref:run.spec.ref,target_database_identity:run.spec.identity,retailer_id:"10",source_country:"GB",source_snapshot_fingerprint:run.snapshot.semantic_source_fingerprint,source_captured_at:run.capturedAt,manifest_fingerprint:run.manifestFingerprint,child_plan_ids:children.map(row=>row.child_plan_id),child_fingerprints:children.map(row=>row.artifact.artifact_fingerprint),code_commit:run.head,expires_at:expiresAt,workflow};const request={schema_version:1,kind:"jons-existing-offer-sync-control-plan-registration",target_environment:run.spec.environment,target_project_ref:run.spec.ref,target_database_identity:run.spec.identity,retailer_id:"10",retailer_slug:"jon-s-supplements",source_platform:"SHOPIFY",source_domain:"jonssupplements.co.uk",source_country:"GB",source_snapshot_fingerprint:run.snapshot.semantic_source_fingerprint,source_captured_at:run.capturedAt,manifest:run.manifest,manifest_fingerprint:run.manifestFingerprint,parent_plan_id:parentId,parent_plan_fingerprint:canonicalHash(parentHashInput),children,code_commit:run.head,expires_at:expiresAt,workflow,request_fingerprint:null};if(run.reviewed)request.reviewed_mixed_change_contract=run.reviewedContract;request.request_fingerprint=canonicalHash(request);return request}
+function registrationRequest(run, validations = []) {
+  const requestedExpiry = run.reviewedExpiresAt || new Date(Date.now() + 14 * 60_000).toISOString();
+  // The first child sets the database parent expiry. Seal the same ceiling before registering any child.
+  const expiresAt = run.artifacts.reduce((ceiling, artifact, index) =>
+    confirmedPriceApprovalExpiry(run, artifact, validations[index], ceiling), requestedExpiry);
+  const parentId = uuid();
+  const children = run.artifacts.map((artifact, index) =>
+    bindSeasonalRegistration({ child_plan_id: uuid(), artifact }, validations[index]));
+  const workflow = {
+    repository: process.env.GITHUB_REPOSITORY || "SupplementScout/supplementscout",
+    run_id: process.env.GITHUB_RUN_ID || `local-${Date.now()}`,
+    run_attempt: process.env.GITHUB_RUN_ATTEMPT || "1",
+    actor: process.env.GITHUB_ACTOR || "local-authorised-operator",
+  };
+  const parentHashInput = {
+    schema_version: 1,
+    kind: "jons-existing-offer-sync-parent",
+    parent_plan_id: parentId,
+    target_environment: run.spec.environment,
+    target_project_ref: run.spec.ref,
+    target_database_identity: run.spec.identity,
+    retailer_id: "10",
+    source_country: "GB",
+    source_snapshot_fingerprint: run.snapshot.semantic_source_fingerprint,
+    source_captured_at: run.capturedAt,
+    manifest_fingerprint: run.manifestFingerprint,
+    child_plan_ids: children.map(({ child_plan_id }) => child_plan_id),
+    child_fingerprints: children.map(({ artifact }) => artifact.artifact_fingerprint),
+    code_commit: run.head,
+    expires_at: expiresAt,
+    workflow,
+  };
+  const request = {
+    schema_version: parentHashInput.schema_version,
+    kind: "jons-existing-offer-sync-control-plan-registration",
+    target_environment: parentHashInput.target_environment,
+    target_project_ref: parentHashInput.target_project_ref,
+    target_database_identity: parentHashInput.target_database_identity,
+    retailer_id: parentHashInput.retailer_id,
+    retailer_slug: "jon-s-supplements",
+    source_platform: "SHOPIFY",
+    source_domain: "jonssupplements.co.uk",
+    source_country: parentHashInput.source_country,
+    source_snapshot_fingerprint: parentHashInput.source_snapshot_fingerprint,
+    source_captured_at: parentHashInput.source_captured_at,
+    manifest: run.manifest,
+    manifest_fingerprint: parentHashInput.manifest_fingerprint,
+    parent_plan_id: parentId,
+    parent_plan_fingerprint: canonicalHash(parentHashInput),
+    children,
+    code_commit: run.head,
+    expires_at: expiresAt,
+    workflow,
+    request_fingerprint: null,
+  };
+  if (run.reviewed) request.reviewed_mixed_change_contract = run.reviewedContract;
+  request.request_fingerprint = canonicalHash(request);
+  return request;
+}
 async function register(run,request){const rpc=run.reviewed?"register_reviewed_mixed_change_control_plan":"register_jons_offer_sync_control_plan",call=await roleCall(run.target,"validator",false,client=>client.query(`select public.${rpc}($1::jsonb) result`,[request])),result=call.result.rows[0].result;invariant(result.status==="REGISTERED"&&Number(result.mapping_count)===506&&Number(result.child_count)===run.artifacts.length&&Number(result.business_writes)===0,"registration failed");if(run.reviewed)invariant(result.reviewed_mixed_change===true&&Number(result.operation_count)===run.artifacts[0].rows.length,"reviewed registration failed");return{result,identity:call.identity}}
 async function approveAndExecute(run,registration,validations,diagnostic=null){
   const results=[],expiresAt=registration.expires_at;
