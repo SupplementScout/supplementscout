@@ -19,6 +19,8 @@ const HEX64 = /^[0-9a-f]{64}$/;
 const CONFIRMATION = "OWNER_APPROVED_EXPIRED_CONTROL_CLOSE";
 const PLANNED_CONFIRMATION = "OWNER_APPROVED_PLANNED_CONTROL_CLOSE";
 const PLANNED_KIND = "NEVER_APPROVED_PLANNED_SEQUENTIAL_PLAN";
+const UNAPPROVED_SUFFIX_KIND = "EXPIRED_PARTIAL_UNAPPROVED_SUFFIX";
+const EXACT_STATE_KINDS = [PLANNED_KIND, UNAPPROVED_SUFFIX_KIND];
 const COUNTERS = ["apply_runs", "row_approvals", "batch_approvals", "recovery_manifests", "recovery_approvals", "recovery_audit"];
 
 function invariant(value, message) {
@@ -225,42 +227,53 @@ function validateRecoverable(snapshot, expected, now = new Date()) {
   const approved = snapshot.children.filter((child) => child.status === "APPROVED");
   const planned = snapshot.children.filter((child) => child.status === "PLANNED");
   const partial = snapshot.parent_status === "PARTIALLY_APPLIED";
-  invariant(approved.length === 1, "plan does not have exactly one approved child");
+  const unapprovedSuffix = partial && approved.length === 0;
+  invariant(unapprovedSuffix || approved.length === 1, "plan does not have exactly one approved child");
   invariant(snapshot.children.every((child) => ["APPLIED", "APPROVED", "PLANNED"].includes(child.status)), "unexpected child state");
   invariant(partial ? applied.length > 0 && snapshot.parent_approval_consumed_at : applied.length === 0 && !snapshot.parent_approval_consumed_at, "parent execution state mismatch");
-  invariant(planned.length === snapshot.children.length - applied.length - 1, "planned suffix count mismatch");
-  invariant(approved[0].batch_index === applied.length, "approved child does not immediately follow the applied prefix");
-  invariant(snapshot.children.every((child, index) => index < applied.length ? child.status === "APPLIED" : index === applied.length ? child.status === "APPROVED" : child.status === "PLANNED"), "child states are not an applied prefix, approved boundary and planned suffix");
+  invariant(planned.length === snapshot.children.length - applied.length - approved.length, "planned suffix count mismatch");
+  invariant(snapshot.children.slice(0, applied.length).every((child) => child.status === "APPLIED")
+    && (!approved.length || approved[0].batch_index === applied.length), "applied prefix or approved boundary is out of order");
   invariant(planned.every((child) => !child.approval_id && !child.approval_expires_at && !child.approval_consumed_at), "planned child contains approval state");
-  invariant(UUID.test(approved[0].approval_id || "") && approved[0].approval_expires_at && !approved[0].approval_consumed_at, "approved child binding is incomplete or consumed");
-  invariant(Date.parse(approved[0].approval_expires_at) <= now.getTime(), "child approval has not expired");
-  invariant(snapshot.approval && UUID.test(snapshot.approval.approval_id || ""), "batch approval binding is incomplete");
-  invariant(snapshot.approval.child_plan_id === approved[0].child_plan_id, "batch approval child mismatch");
-  invariant(snapshot.approval.expires_at === approved[0].approval_expires_at, "batch and child approval expiry mismatch");
-  invariant(Date.parse(snapshot.parent_approval_expires_at) >= Date.parse(snapshot.approval.expires_at), "parent approval expires before batch approval");
-  invariant(snapshot.approval.target_environment === "PRODUCTION"
-    && snapshot.approval.project_ref === PRODUCTION.projectRef
-    && snapshot.approval.database_identity === PRODUCTION.databaseIdentity, "batch approval target mismatch");
-  invariant(snapshot.approval.manifest_matches_child === true, "batch approval manifest does not bind approved child");
-  invariant(!snapshot.approval.consumed_at && !snapshot.approval.closed_at && !snapshot.approval.result, "batch approval is consumed, closed or executed");
-  invariant(Date.parse(snapshot.approval.expires_at) <= now.getTime(), "batch approval has not expired");
-  for (const key of ["artifact_fingerprint", "execution_fingerprint", "expected_migration_fingerprint"])
-    invariant(HEX64.test(snapshot.approval[key]), `approval ${key} is invalid`);
-  invariant(snapshot.approval.artifact_fingerprint === approved[0].child_plan_fingerprint, "approval artifact does not match child");
-  invariant(approved[0].batch_approvals === 1 && approved[0].successful_apply_runs === 0 && approved[0].other_apply_runs === 0 && approved[0].row_approvals === 0 && approved[0].ready_recovery_manifests === 0 && approved[0].other_recovery_manifests === 0, "approved boundary contains execution evidence");
+  if (unapprovedSuffix) {
+    invariant(planned.length > 0 && snapshot.approval === null
+      && HEX64.test(snapshot.planned_control_fingerprint || ""), "partial plan has no exact unapproved suffix");
+    invariant(Number.isFinite(Date.parse(snapshot.parent_approved_at)) && snapshot.parent_approved_by,
+      "consumed parent approval metadata is incomplete");
+    invariant(snapshot.children.every((child) => !child.rollback_requested_at && !child.rollback_requested_by)
+      && planned.every((child) => !child.approved_at && Number.isSafeInteger(child.row_count) && child.row_count > 0),
+    "partial plan contains rollback evidence or invalid planned rows");
+  } else {
+    invariant(UUID.test(approved[0].approval_id || "") && approved[0].approval_expires_at && !approved[0].approval_consumed_at, "approved child binding is incomplete or consumed");
+    invariant(Date.parse(approved[0].approval_expires_at) <= now.getTime(), "child approval has not expired");
+    invariant(snapshot.approval && UUID.test(snapshot.approval.approval_id || ""), "batch approval binding is incomplete");
+    invariant(snapshot.approval.child_plan_id === approved[0].child_plan_id, "batch approval child mismatch");
+    invariant(snapshot.approval.expires_at === approved[0].approval_expires_at, "batch and child approval expiry mismatch");
+    invariant(Date.parse(snapshot.parent_approval_expires_at) >= Date.parse(snapshot.approval.expires_at), "parent approval expires before batch approval");
+    invariant(snapshot.approval.target_environment === "PRODUCTION"
+      && snapshot.approval.project_ref === PRODUCTION.projectRef
+      && snapshot.approval.database_identity === PRODUCTION.databaseIdentity, "batch approval target mismatch");
+    invariant(snapshot.approval.manifest_matches_child === true, "batch approval manifest does not bind approved child");
+    invariant(!snapshot.approval.consumed_at && !snapshot.approval.closed_at && !snapshot.approval.result, "batch approval is consumed, closed or executed");
+    invariant(Date.parse(snapshot.approval.expires_at) <= now.getTime(), "batch approval has not expired");
+    for (const key of ["artifact_fingerprint", "execution_fingerprint", "expected_migration_fingerprint"])
+      invariant(HEX64.test(snapshot.approval[key]), `approval ${key} is invalid`);
+    invariant(snapshot.approval.artifact_fingerprint === approved[0].child_plan_fingerprint, "approval artifact does not match child");
+    invariant(approved[0].batch_approvals === 1 && approved[0].successful_apply_runs === 0 && approved[0].other_apply_runs === 0 && approved[0].row_approvals === 0 && approved[0].ready_recovery_manifests === 0 && approved[0].other_recovery_manifests === 0, "approved boundary contains execution evidence");
+  }
   invariant(planned.every((child) => child.batch_approvals === 0 && child.successful_apply_runs === 0 && child.other_apply_runs === 0 && child.row_approvals === 0 && child.ready_recovery_manifests === 0 && child.other_recovery_manifests === 0), "planned suffix contains execution evidence");
   invariant(applied.every((child) => UUID.test(child.approval_id || "") && child.approval_consumed_at && child.batch_approvals === 1 && child.successful_apply_runs === 1 && child.other_apply_runs === 0 && child.ready_recovery_manifests === 1 && child.other_recovery_manifests === 0 && child.row_count > 0 && child.row_approvals === child.row_count), "applied prefix evidence is incomplete");
   invariant(snapshot.apply_runs === applied.length, "apply run count does not match applied prefix");
-  invariant(snapshot.batch_approvals === applied.length + 1, "batch approval count does not match applied prefix and boundary");
+  invariant(snapshot.batch_approvals === applied.length + approved.length, "batch approval count does not match applied prefix and boundary");
   invariant(snapshot.recovery_manifests === applied.length && snapshot.recovery_approvals === 0 && snapshot.recovery_audit === 0, "recovery evidence does not match the preserved applied prefix");
   invariant(snapshot.row_approvals === applied.reduce((sum, child) => sum + child.row_count, 0), "row approval count does not match the preserved applied prefix");
   invariant(snapshot.ledger.versions.length === snapshot.ledger.count && snapshot.ledger.count > 0, "migration ledger is incomplete");
   invariant(HEX64.test(snapshot.ledger.fingerprint), "migration ledger fingerprint is invalid");
   return {
-    kind: partial ? "EXPIRED_PARTIAL_SEQUENTIAL_PLAN" : "EXPIRED_UNEXECUTED_SEQUENTIAL_PLAN",
-    approvedChild: approved[0],
+    kind: unapprovedSuffix ? UNAPPROVED_SUFFIX_KIND : partial ? "EXPIRED_PARTIAL_SEQUENTIAL_PLAN" : "EXPIRED_UNEXECUTED_SEQUENTIAL_PLAN",
+    approvedChild: approved[0] ?? null,
     appliedChildCount: applied.length,
-    pendingChildCount: planned.length + 1,
+    pendingChildCount: planned.length + approved.length,
   };
 }
 
@@ -321,8 +334,14 @@ async function readSnapshot(options, dependencies, allowTerminal = false) {
     `, [options.parentPlanId])).rows[0];
     await client.query("rollback");
     const activeApprovals = approvals.filter((approval) => !approval.consumed_at && !approval.closed_at);
-    invariant((rows[0].parent_status === "PLANNED" || allowTerminal) ? approvals.length === 0 : activeApprovals.length === 1,
-      "expected exactly one active batch approval or no approvals for PLANNED");
+    const status = rows[0].parent_status;
+    if (status === "PLANNED" || (allowTerminal && !rows[0].parent_approval_consumed_at)) {
+      invariant(approvals.length === 0, "never-approved tree contains batch approvals");
+    } else if (status === "PARTIALLY_APPLIED" || allowTerminal) {
+      invariant(activeApprovals.length <= (allowTerminal ? 0 : 1), "partial tree contains unexpected active batch approvals");
+    } else {
+      invariant(activeApprovals.length === 1, "expected exactly one active batch approval");
+    }
     const ledger = {
       count: db.remoteLedger.length,
       versions: db.remoteLedger.map(ledgerIdentifier),
@@ -420,19 +439,19 @@ function buildPreflight(snapshot, options, now = new Date()) {
       price_history_writes: false,
       automatic_retry: false,
       maximum_close_calls: 1,
-      required_confirmation: recovery.kind === PLANNED_KIND ? PLANNED_CONFIRMATION : CONFIRMATION,
+      required_confirmation: EXACT_STATE_KINDS.includes(recovery.kind) ? PLANNED_CONFIRMATION : CONFIRMATION,
     },
   });
 }
 
 function validatePreflight(preflight, options, now = new Date()) {
   invariant(exactKeys(preflight, ["schema_version", "kind", "result", "generated_at", "target", "scope", "control_state_fingerprint", "snapshot", "authorization", "recovery_fingerprint"]), "preflight keys mismatch");
-  invariant(preflight.schema_version === "retailer-control-plan-recovery-v2" && ["EXPIRED_UNEXECUTED_SEQUENTIAL_PLAN", "EXPIRED_PARTIAL_SEQUENTIAL_PLAN", PLANNED_KIND].includes(preflight.kind) && preflight.result === "READY_TO_CLOSE", "preflight contract mismatch");
+  invariant(preflight.schema_version === "retailer-control-plan-recovery-v2" && ["EXPIRED_UNEXECUTED_SEQUENTIAL_PLAN", "EXPIRED_PARTIAL_SEQUENTIAL_PLAN", ...EXACT_STATE_KINDS].includes(preflight.kind) && preflight.result === "READY_TO_CLOSE", "preflight contract mismatch");
   invariant(preflight.recovery_fingerprint === sha256(canonicalJson({ ...preflight, recovery_fingerprint: null })), "preflight fingerprint mismatch");
   invariant(preflight.target.environment === "PRODUCTION" && preflight.target.project_ref === PRODUCTION.projectRef && preflight.target.database_identity === PRODUCTION.databaseIdentity, "preflight target mismatch");
   invariant(preflight.scope.parent_plan_id === options.parentPlanId && preflight.scope.retailer_id === options.retailerId && preflight.scope.expected_child_count === options.expectedChildCount, "preflight scope mismatch");
   invariant(now.getTime() - Date.parse(preflight.generated_at) <= 2 * 60 * 60 * 1000 && Date.parse(preflight.generated_at) <= now.getTime() + 5 * 60 * 1000, "preflight is stale or future");
-  invariant(preflight.authorization.business_writes === false && preflight.authorization.price_history_writes === false && preflight.authorization.automatic_retry === false && preflight.authorization.maximum_close_calls === 1 && preflight.authorization.required_confirmation === (preflight.kind === PLANNED_KIND ? PLANNED_CONFIRMATION : CONFIRMATION), "preflight authorization boundary mismatch");
+  invariant(preflight.authorization.business_writes === false && preflight.authorization.price_history_writes === false && preflight.authorization.automatic_retry === false && preflight.authorization.maximum_close_calls === 1 && preflight.authorization.required_confirmation === (EXACT_STATE_KINDS.includes(preflight.kind) ? PLANNED_CONFIRMATION : CONFIRMATION), "preflight authorization boundary mismatch");
   const recovery = validateRecoverable(preflight.snapshot, options, now);
   invariant(preflight.scope.approval_id === (preflight.snapshot.approval?.approval_id ?? null)
     && preflight.scope.approved_child_id === (recovery.approvedChild?.child_plan_id ?? null), "preflight approval scope mismatch");
@@ -442,14 +461,14 @@ function validatePreflight(preflight, options, now = new Date()) {
 }
 
 function closeRequest(snapshot, now = new Date()) {
-  if (snapshot.parent_status === "PLANNED") {
-    validateRecoverable(snapshot, { retailerId: snapshot.retailer_id, parentPlanId: snapshot.parent_plan_id,
+  if (!snapshot.approval) {
+    const { kind } = validateRecoverable(snapshot, { retailerId: snapshot.retailer_id, parentPlanId: snapshot.parent_plan_id,
       expectedChildCount: snapshot.children.length }, now);
     const request = {
-      schema_version: 2, kind: PLANNED_KIND,
+      schema_version: 2, kind,
       retailer_id: snapshot.retailer_id, parent_plan_id: snapshot.parent_plan_id,
       parent_plan_fingerprint: snapshot.parent_plan_fingerprint,
-      expected_parent_expires_at: snapshot.parent_plan_expires_at,
+      expected_parent_expires_at: kind === PLANNED_KIND ? snapshot.parent_plan_expires_at : snapshot.parent_approval_expires_at,
       expected_children: snapshot.children.map((child) => ({ batch_index: child.batch_index,
         child_plan_id: child.child_plan_id, child_plan_fingerprint: child.child_plan_fingerprint, row_count: child.row_count })),
       control_state_fingerprint: snapshot.planned_control_fingerprint,
@@ -457,7 +476,9 @@ function closeRequest(snapshot, now = new Date()) {
       migration_fingerprint_algorithm: "SHA-256", migration_fingerprint_version: "RSBI-CJ1",
       target_environment: "PRODUCTION", production_project_ref: PRODUCTION.projectRef,
       production_database_identity: PRODUCTION.databaseIdentity,
-      reason: "Supersede exact stale never-approved sequential control tree; no business writes",
+      reason: kind === PLANNED_KIND
+        ? "Supersede exact stale never-approved sequential control tree; no business writes"
+        : "Preserve the applied prefix and close the exact unapproved suffix; no business writes",
       closed_by: "supplementscout-owner-approved-control-recovery", requested_at: now.toISOString(), request_fingerprint: null,
     };
     request.request_fingerprint = sha256(canonicalJson(request));
@@ -507,9 +528,10 @@ async function closePlan(preflight, options, dependencies) {
     await client.query("select set_config('app.retailer_catalogue_production_marker','1',true),set_config('app.retailer_catalogue_allow','1',true)");
     await client.query("set local role retailer_catalogue_production_approver");
     const result = (await client.query("select public.close_expired_retailer_offer_sync_approval($1::jsonb) result", [request])).rows[0]?.result;
-    const expectedStatus = recovery.kind === PLANNED_KIND || recovery.appliedChildCount > 0 ? "SUPERSEDED" : "EXPIRED";
+    const exactState = EXACT_STATE_KINDS.includes(recovery.kind);
+    const expectedStatus = exactState || recovery.appliedChildCount > 0 ? "SUPERSEDED" : "EXPIRED";
     invariant(result?.status === expectedStatus && result.already_closed === false, "close result mismatch");
-    invariant(Number(result.preserved_applied_child_count) === recovery.appliedChildCount && Number(result.closed_child_count) === recovery.pendingChildCount && Number(result.control_writes) === recovery.pendingChildCount + (recovery.kind === PLANNED_KIND ? 1 : 2), "close count mismatch");
+    invariant(Number(result.preserved_applied_child_count) === recovery.appliedChildCount && Number(result.closed_child_count) === recovery.pendingChildCount && Number(result.control_writes) === recovery.pendingChildCount + (exactState ? 1 : 2), "close count mismatch");
     invariant(Number(result.business_writes) === 0 && Number(result.price_history_writes) === 0, "business write boundary violated");
     await client.query("commit"); open = false;
     return { result, request_fingerprint: request.request_fingerprint };
@@ -522,23 +544,27 @@ async function closePlan(preflight, options, dependencies) {
 }
 
 async function readPostflight(options, dependencies, preflight, closed) {
-  if (preflight.kind === PLANNED_KIND) {
+  if (EXACT_STATE_KINDS.includes(preflight.kind)) {
     const snapshot = await readSnapshot(options, dependencies, true);
-    const eventMatches = (events) => Array.isArray(events) && events.some((event) =>
-      event.event === "NEVER_APPROVED_PLANNED_TREE_SUPERSEDED"
+    const applied = preflight.scope.preserved_applied_child_count;
+    const eventName = applied === 0 ? "NEVER_APPROVED_PLANNED_TREE_SUPERSEDED" : "EXPIRED_PARTIAL_UNAPPROVED_SUFFIX_SUPERSEDED";
+    const eventMatches = (events) => Array.isArray(events) && events.slice(-1).some((event) =>
+      event.event === eventName
       && event.request_fingerprint === closed.request_fingerprint
       && event.control_state_fingerprint === preflight.snapshot.planned_control_fingerprint);
     invariant(snapshot.parent_status === "SUPERSEDED" && eventMatches(snapshot.parent_audit_log), "planned parent postflight audit mismatch");
-    invariant(snapshot.children.length === options.expectedChildCount && snapshot.children.every((child, index) =>
-      child.status === "SUPERSEDED" && child.child_plan_id === preflight.snapshot.children[index].child_plan_id
-      && child.child_plan_fingerprint === preflight.snapshot.children[index].child_plan_fingerprint
-      && eventMatches(child.audit_log)), "planned child postflight mismatch");
-    // Reuse the strict never-approved evidence check after substituting only the expected terminal statuses.
-    validateRecoverable({ ...snapshot, parent_status: "PLANNED", children: snapshot.children.map((child) => ({ ...child, status: "PLANNED" })) }, options, dependencies.now());
+    const closedChildren = snapshot.children.map((child) => child.status === "SUPERSEDED" ? { ...child, status: "PLANNED" } : child);
+    validateRecoverable({ ...snapshot, parent_status: preflight.snapshot.parent_status, children: closedChildren }, options, dependencies.now());
+    invariant(snapshot.children.length === options.expectedChildCount && snapshot.children.every((child, index) => {
+      const previous = preflight.snapshot.children[index];
+      if (index < applied) return canonicalJson(child) === canonicalJson(previous);
+      return child.status === "SUPERSEDED" && eventMatches(child.audit_log)
+        && canonicalJson({ ...child, status: "PLANNED", audit_log: child.audit_log.slice(0, -1) }) === canonicalJson(previous);
+    }), "planned child postflight mismatch");
     invariant(canonicalJson(snapshot.business_counts) === canonicalJson(preflight.snapshot.business_counts)
       && canonicalJson(snapshot.ledger) === canonicalJson(preflight.snapshot.ledger), "business or migration state changed during close");
-    return { parent_status: "SUPERSEDED", preserved_applied_child_count: 0, closed_child_count: snapshot.children.length,
-      approval_closed: false, apply_runs: 0, business_counts: snapshot.business_counts };
+    return { parent_status: "SUPERSEDED", preserved_applied_child_count: applied, closed_child_count: snapshot.children.length - applied,
+      approval_closed: false, apply_runs: snapshot.apply_runs, business_counts: snapshot.business_counts };
   }
   const client = dependencies.createClient(dependencies.connectionString("owner"), "retailer-control-recovery-postflight", true);
   await client.connect();
@@ -593,7 +619,7 @@ async function run(argv = process.argv.slice(2), overrides = {}) {
   }
   const preflight = validatePreflight(JSON.parse(fs.readFileSync(options.input, "utf8")), options, dependencies.now());
   invariant(options.confirmation === preflight.authorization.required_confirmation, "close confirmation does not match the sealed recovery kind");
-  if (preflight.kind === PLANNED_KIND) invariant(options.approvedStateFingerprint === preflight.snapshot.planned_control_fingerprint,
+  if (EXACT_STATE_KINDS.includes(preflight.kind)) invariant(options.approvedStateFingerprint === preflight.snapshot.planned_control_fingerprint,
     "planned close requires separate owner approval of the exact control state fingerprint");
   const closed = await closePlan(preflight, options, dependencies);
   const postflight = await readPostflight(options, dependencies, preflight, closed);
@@ -605,7 +631,7 @@ async function run(argv = process.argv.slice(2), overrides = {}) {
     preflight_fingerprint: preflight.recovery_fingerprint,
     close: closed,
     postflight,
-    accounting: { close_calls: 1, automatic_retries: 0, control_writes: preflight.scope.close_child_count + (preflight.kind === PLANNED_KIND ? 1 : 2), business_writes: 0, price_history_writes: 0 },
+    accounting: { close_calls: 1, automatic_retries: 0, control_writes: preflight.scope.close_child_count + (EXACT_STATE_KINDS.includes(preflight.kind) ? 1 : 2), business_writes: 0, price_history_writes: 0 },
   });
   writeJson(options.output, report);
   return report;

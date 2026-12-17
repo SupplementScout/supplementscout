@@ -6,11 +6,38 @@ const test=require("node:test");
 const {buildExistingOfferUpdatePlan}=require("./lib/retailer-offer-sync/existing-offer-plan");
 const {APPLIED_EXCLUSIONS,excludedMigrationIds,PENDING_MIGRATIONS}=require("./lib/environment-migrations");
 const {loadReviewedMixedChangeManifest}=require("./lib/retailer-offer-sync/reviewed-mixed-change");
+const {confirmedPriceApprovalExpiry}=require("./lib/retailer-offer-sync/sequential-execution-progress");
 const config=require("../config/retailers/jons-supplements-offer-sync.json");
 const {RefreshError,canonicalHash,classificationDiagnostic,executionRow,guardrailsFor,loadReviewedMissingVariantManifest,mappedOfferSourceFingerprint,migrationBinding,parseArgs,partitionExecutionRows,partitionIsolatedExecutionRows,reconcileReviewedMissingVariants,registrationRequest,runWithDiagnostic,selectReviewedClassificationRows,sourceCaptureTimestamp,sourceHealth,sumDeltas,verificationRecord}=require("./jons-offer-refresh");
 
 const migrationFiles=fs.readdirSync(path.join(process.cwd(),"supabase","migrations"));
 const approvedRegistrationMigration="20260724100000_add_approved_retailer_sync_registration";
+test("Jon's price-first approval binds the same deadline for the following freshness child", t => {
+  t.mock.method(Date, "now", () => Date.parse("2026-12-16T15:42:00.045Z"));
+  const capturedAt = "2026-12-16T15:41:27.313Z";
+  const cutoff = "2026-12-16T15:55:28.213Z";
+  const sourceHash = "1".repeat(64);
+  const price = { artifact_fingerprint: "2".repeat(64), source_snapshot_fingerprint: sourceHash,
+    source_captured_at: capturedAt, rows: [{ offer_id: "1459" }] };
+  const freshness = { ...price, artifact_fingerprint: "3".repeat(64), rows: [{ offer_id: "992" }] };
+  const proof = { kind: "retailer-two-capture-price-confirmation-v3", confirmed_offer_ids: ["1459"],
+    first_source_fingerprint: sourceHash, second_source_fingerprint: "4".repeat(64),
+    second_captured_at: "2026-12-16T15:41:28.000Z", policy_fingerprint: "5".repeat(64) };
+  const validations = [{ request: { artifact_fingerprint: price.artifact_fingerprint,
+    validation_expires_at: cutoff, retailer_price_confirmation: proof } }, { request: {} }];
+  const run = { spec: { environment: "PRODUCTION", ref: "fixture", identity: "fixture" },
+    snapshot: { semantic_source_fingerprint: sourceHash }, capturedAt, manifest: [],
+    manifestFingerprint: "6".repeat(64), head: "7".repeat(40),
+    artifacts: [price, freshness], automaticPriceConfirmation: proof };
+  const registration = registrationRequest(run, validations);
+  assert.equal(registration.expires_at, cutoff);
+  for (const [index, child] of registration.children.entries()) {
+    assert.equal(confirmedPriceApprovalExpiry(run, child.artifact, validations[index], registration.expires_at), cutoff);
+  }
+  assert.equal(registration.request_fingerprint, canonicalHash({ ...registration, request_fingerprint: null }));
+  assert.throws(() => registrationRequest(run), /sealed validation/);
+});
+
 function assertMigrationBindingContract(files){
   const allMigrationIds=files.filter(name=>/^\d+_[a-z0-9_]+\.sql$/.test(name)).map(name=>name.slice(0,-4));
   for(const environment of ["STAGING","PRODUCTION"]){
