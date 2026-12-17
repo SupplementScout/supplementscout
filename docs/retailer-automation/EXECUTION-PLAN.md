@@ -38,6 +38,26 @@ separate 14-day production observation. Single-retailer onboarding is closed.
   Observe the next natural Whey Okay and Jon's runs after reconciliation.
   The earlier committed update is complete and must never be replayed.
 
+The local registration candidate follows Draft [#713](https://github.com/SupplementScout/supplementscout/pull/713)
+at `103786da495b065d315ac9beab4ad76b90383047`. It moves only the qualified
+forward SQL into the selected production inventory and retains the same
+rollback bytes. Staging remains at 122 with its existing pending list.
+The selector derives exactly one pending migration at production ledger 289
+and the expected post-apply ledger 290 fingerprint
+`c52b037e0d79938d4f2370223624ea2f36d3feb21f10bd1bc81f142818094eec`.
+The production binding continues to reflect 289 until receipt-bound closeout.
+The applicator confirmation for the selected bytes is `ca7a1ca41508c90b`.
+This calculation has no approval or execution authority.
+
+After #713 is approved and independently verified in production, synchronize
+the local registration with that released main and obtain its own exact release
+approval. Before seeking SQL approval, refresh production identity, function
+lineage and permissions, ledger, execution conflicts and resource capacity.
+The known expired Jon's plan is the recovery target. Preserve legitimate
+queued work and stop for any active conflicting execution. The protected
+rollback-only rehearsal, migration application, receipt-bound closeout and
+exact plan closure remain separate operations.
+
 ## 16 December 2026 natural 6 Pack observation rollout checkpoint
 
 [Natural run 49818753207](https://github.com/SupplementScout/supplementscout/actions/runs/49818753207)

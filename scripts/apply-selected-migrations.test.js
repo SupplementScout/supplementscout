@@ -994,12 +994,7 @@ test("production 6 Pack observations match the applied 288 to 289 receipt", () =
   assert.deepEqual(repositoryCloseoutEvidence({
     derivation, contract: historicalContract, projectRef: contract.projectRef,
   }), SIX_PACK_OBSERVATION_CLOSEOUT);
-  const current = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(current, contract);
-  assert.equal(current.status, "ALREADY_CLOSED");
-  assert.equal(current.pending_count, 0);
-  assert.equal(current.pre_ledger_count, SIX_PACK_OBSERVATION_CLOSEOUT.post_state.ledger_count);
-  assert.equal(current.pre_ledger_fingerprint, SIX_PACK_OBSERVATION_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.ok(!contract.pending.some(entry => entry.filename === filename));
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
   assert.equal(migrationBinding("STAGING").versions.length, 122);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
@@ -1058,9 +1053,33 @@ test("the mixed executor repair matches the exact staging-only receipt and is no
   );
   const production = derivePostApplyMigrationBinding("PRODUCTION");
   assertDerivationMatchesContract(production, CONTRACTS.PRODUCTION);
-  assert.equal(production.status, "ALREADY_CLOSED");
-  assert.equal(production.pending_count, 0);
   assert.equal(production.pre_ledger_count, 289);
   assert.equal(CONTRACTS.PRODUCTION.excluded[filename], sha256);
   assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+});
+
+test("expired suffix close selects only the qualified production migration from ledger 289", () => {
+  const identifier = "20261217204407_extend_partial_unapproved_suffix_close";
+  const filename = `${identifier}.sql`;
+  const sha256 = "1b9ca383b38514b0f9eb7d6bd7b12b66cdf5d0bebeee4616c5f75b494c00ae9f";
+  const contract = CONTRACTS.PRODUCTION;
+  assert.deepEqual(contract.pending, [{ filename, sha256 }]);
+  assert.equal(sha256File(path.join(SOURCE, filename)), sha256);
+  assert.equal(pendingConfirmation(contract), "ca7a1ca41508c90b");
+
+  const derivation = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(derivation, contract);
+  assert.equal(derivation.status, "CLOSEOUT_REQUIRED");
+  assert.equal(derivation.pre_ledger_count, SIX_PACK_OBSERVATION_CLOSEOUT.post_state.ledger_count);
+  assert.equal(derivation.pre_ledger_fingerprint, SIX_PACK_OBSERVATION_CLOSEOUT.post_state.ledger_fingerprint);
+  assert.equal(derivation.post_ledger_count, 290);
+  assert.equal(derivation.post_ledger_fingerprint, "c52b037e0d79938d4f2370223624ea2f36d3feb21f10bd1bc81f142818094eec");
+  assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
+  assert.equal(migrationBinding("STAGING").versions.length, 122);
+  assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
+  assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
+  assert.equal(
+    sha256File(path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`)),
+    "b6c137965b49ec7f4af9faa996c1b5421557c08bf0f08098571e4178a84bccd8",
+  );
 });
