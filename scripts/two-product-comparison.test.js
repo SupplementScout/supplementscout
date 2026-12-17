@@ -706,6 +706,36 @@ test("production-compacted history still rejects missing, conflicting and unprov
   }
 });
 
+test("the public comparison caches the complete catalogue within the production size limit", async (t) => {
+  const { fixture, loadPage } = require("./benchmark-public-render");
+  t.mock.timers.enable({ apis: ["Date"], now: NOW });
+  const productCount = 1557;
+  const data = fixture(productCount, "Creatine", 3);
+  data.history = [];
+  const page = loadPage(data, "compare");
+
+  const cold = await page.run();
+  assert.ok(page.calls.filter(({ table }) => table === "products").length > 1, "fixture exercises catalogue pagination");
+  const selector = cold.boundaryProps.find(({ component }) => component.endsWith("SearchableComparisonSelectors.tsx:default"));
+  const availableIds = data.products
+    .filter(({ offers }) => offers.some(offer => offer.in_stock && offer.last_checked_at === NOW.toISOString()))
+    .map(({ id }) => String(id));
+  assert.deepEqual(new Set(selector.props.options.map(({ id }) => id)), new Set(availableIds));
+  const entries = await page.cacheSizes();
+  assert.equal(entries.length, 1, "all products fit in the existing shared catalogue entry");
+  assert.ok(entries[0].bytes < 2 * 1024 * 1024, `serialized cache entry is ${entries[0].bytes} bytes`);
+
+  const warm = await page.run();
+  assert.equal(page.calls.length, 0, "the warm base route makes no data reads");
+  for (const key of ["html", "metadata", "boundaryProps"]) assert.deepEqual(warm[key], cold[key]);
+
+  const pair = await page.run({ left: "10004", right: "10008" });
+  assert.ok(page.calls.every(({ table }) => table === "price_history"), "the warm pair reuses the catalogue");
+  assert.equal(pair.metadata.robots.index, false);
+  assert.match(pair.html, /\/product\/[^"\s]+\?variant=\d+/);
+  assert.deepEqual(await page.cacheSizes(), entries);
+});
+
 test("search and product pages expose secondary compare entry points without bypassing tracked offers", () => {
   const searchCard = fs.readFileSync(path.join(root, "app/components/ProductResultCard.tsx"), "utf8");
   const productPage = fs.readFileSync(path.join(root, "app/product/[id]/page.tsx"), "utf8");

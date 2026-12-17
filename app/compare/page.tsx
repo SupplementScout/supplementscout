@@ -1,3 +1,5 @@
+import { promisify } from "node:util";
+import { gzip, gunzip } from "node:zlib";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CategoryViewAnalytics from "../components/CategoryViewAnalytics";
@@ -45,10 +47,18 @@ const pagePath = COMPARISON_PATH;
 const pageUrl = `${siteUrl}${pagePath}`;
 const description =
   "Compare two supplement products side by side using recently checked UK prices, exact pack identity and verified nutrition metrics.";
-const getCachedTwoProductComparison = createLifecycleDataLoader(
+const compress = promisify(gzip);
+const decompress = promisify(gunzip);
+const getCachedComparisonPayload = createLifecycleDataLoader(
   pagePath,
-  "two-product-comparison-v2",
-  getTwoProductComparison
+  "two-product-comparison-v3",
+  async () => {
+    const result = await getTwoProductComparison();
+    assertLifecycleDataAvailable(result, pagePath);
+    // The complete catalogue can exceed Vercel's 2 MB limit per cache entry.
+    const payload = await compress(JSON.stringify(result), { level: 3 });
+    return { error: false, payload: payload.toString("base64") };
+  }
 );
 
 export const revalidate = 3600;
@@ -586,8 +596,9 @@ export default async function TwoProductComparisonPage({
   const params: RouteSearchParams = await (
     searchParams || Promise.resolve({} as RouteSearchParams)
   );
-  const result = await getCachedTwoProductComparison();
-  assertLifecycleDataAvailable(result, pagePath);
+  const { payload } = await getCachedComparisonPayload();
+  const json = await decompress(Buffer.from(payload, "base64"));
+  const result: TwoProductComparisonResult = JSON.parse(json.toString("utf8"));
   const selection = selectTwoProducts(
     result.rows,
     normalizeComparisonProductId(params.left),
