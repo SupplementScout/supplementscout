@@ -755,11 +755,12 @@ SEO-18 is complete and `LIVE VERIFIED`.
 
 SEO-19 is complete and `LIVE VERIFIED`.
 
-1. `SEO-20` is the next executable and sole `IN PROGRESS` task: the PER4M
-   title-only experiment is live and frozen while its settled-day and volume
-   thresholds accrue.
-2. Keep `SEO-17` `PLANNED` until an exact, non-duplicative owner-reviewed
-   `/whey-protein` note payload passes its separate owner gate.
+1. `SEO-17` is the existing documentation-only successor, pending owner review
+   of [#576](https://github.com/SupplementScout/supplementscout/pull/576).
+   The `/whey-protein` note was already released in
+   [#575](https://github.com/SupplementScout/supplementscout/pull/575).
+2. `SEO-20` closed with **No confirmed CTR improvement**. The current PER4M
+   title remains in effect and the SEO/GEO Goal remains paused.
 3. Record Search Console and GA4 evidence weekly, including organic visibility,
    landing pages and organic retailer clicks.
 4. Continue legitimate authority research through useful data resources, but

@@ -10,7 +10,8 @@ structured-data package. Search Console must first return final dates for
 package requires the settled Experiment 01 read after 29 December and separate
 release approval. Requests for owner decisions and outside measurement
 dependencies are recorded in the opening [SEO Goal closeout](SEO-Execution-Plan.md).
-Resume manually when the evidence is available.
+SEO-20 is closed with **No confirmed CTR improvement**, and the current PER4M
+title remains in effect. Resume manually when the evidence is available.
 
 **12 December 2026 owner checkpoint. Active category development PAUSED.** Vitamin D is complete within the authorised four-fact scope. Guarded apply and public customer value are verified. The standalone research remains HOLD. The [Vitamin D and programme closeout](rollouts/vitamin-d-programme-closeout-2026-12-12.md) records six completed enrichment scopes, 430 applied facts, five completed publication cycles and the retained measurement windows. Existing operations continue under their current settings. A future owner-authorised restart begins with the programme's measured commercial results.
 
@@ -3732,12 +3733,12 @@ SEO-18 is complete and `LIVE VERIFIED`.
 
 SEO-19 is complete and `LIVE VERIFIED`.
 
-1. `SEO-20` is the next executable measurement task: the PER4M
-   title-only experiment is live from `2026-11-03T11:54:34Z` and remains under
-   its isolated measurement contract;
-2. `SEO-17` exact v2 passed owner review on 28 November at 15:11 UTC and is
-   `CODE COMPLETE` in one bounded Draft; separate exact-final-SHA release
-   approval and public verification remain required;
+1. `SEO-17` is the next existing documentation reconciliation, pending a
+   separate owner decision on [#576](https://github.com/SupplementScout/supplementscout/pull/576).
+   [#575](https://github.com/SupplementScout/supplementscout/pull/575) already
+   released the feature. The Goal remains paused;
+2. `SEO-20` is closed with **No confirmed CTR improvement**. Keep the existing
+   PER4M title and retain the isolated experiment evidence;
 3. record Search Console and GA4 evidence weekly throughout the sequence;
 4. continue authority research, but keep outbound outreach paused until the
    owner changes the current no-email decision.
@@ -6299,6 +6300,12 @@ Target experience:
 ## 13. Immediate active plan
 
 ### Current active task
+
+SEO-17 is the existing documentation-only successor pending owner review of
+[#576](https://github.com/SupplementScout/supplementscout/pull/576). The
+feature is already in production through #575. No SEO implementation is
+active. The SEO-20 experiment is closed and the SEO/GEO Goal stays paused.
+The earlier measurement and release checkpoints below are historical.
 
 SEO-20 stays the frozen/binding measurement task. For this owner-approved
 implementation only:

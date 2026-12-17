@@ -1,5 +1,27 @@
 # SEO-20 PER4M title-only CTR experiment - 3 November 2026
 
+## 17 December 2026 experiment closeout
+
+Owner decision: **No confirmed CTR improvement**. The current title remains
+`Compare PER4M Prices Across UK Retailers | SupplementScout`.
+
+GSC Web, final data, first qualifying 28-day post-release window:
+
+| Scope | 6 October–2 November | 4 November–1 December |
+| --- | ---: | ---: |
+| Page, all countries | 3 / 564 clicks / impressions · 0.53% CTR | 2 / 878 · 0.23% CTR |
+| Approved brand-query group, all countries | 2 / 415 · 0.48% CTR | 1 / 779 · 0.13% CTR |
+| Page, United Kingdom | 2 / 409 · 0.49% CTR | 1 / 791 · 0.13% CTR |
+
+The post-release sample met the 500 page and 300 approved-query impression
+gates. Page average position was 10.34 before and 8.49 after. The click counts
+were too small to attribute a change to the title. The public readback verified
+the agreed title and self-canonical. The release and its local verification
+are recorded under [PR #441](https://github.com/SupplementScout/supplementscout/pull/441)
+and below. The settled read remains in the local evidence file
+`tmp/seo-growth-qualification-20261216/seo20-decyzja-28-dni-2026-12-17.json`.
+This closes SEO-20 in the canonical execution ledger.
+
 ## Authority and starting state
 
 The owner authorized the bounded SEO-20 implementation, tests, guarded merge,
