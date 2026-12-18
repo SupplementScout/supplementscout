@@ -205,6 +205,29 @@ unconfirmed response or an unavailable admission endpoint withholds
 execution. The tests cover a runner arriving before the receipt write and
 preserve the existing owner and resource checks.
 
+On 18 December at 13:34 UTC, the dry run found the 12:08 UTC Review Queue
+schedule gap after the ordinary 30-minute cooldown had elapsed. GitHub's
+job metadata confirms that the fallback created at 12:34:22 UTC ran the
+queue execution step successfully. The revised policy withholds a dispatch
+candidate if a fallback was created at or after the expected occurrence.
+It records the fallback's run ID and conclusion for inspection. This rule
+also withholds qualification for a failed fallback and leaves the native
+schedule warning and the shared execution reservation in place. At 13:35
+UTC, the revised dry run returned `HOLD_REVIEW_QUEUE_FALLBACK_PRESENT` for
+the same occurrence and identified run `50296270579`. The Watchdog decision
+remained `HOLD_NATIVE_EXECUTION_FAILED` for run `50295610708`. Neither dry run
+had dispatch or production write capability.
+[Queue fallback](https://github.com/SupplementScout/supplementscout/actions/runs/50296270579)
+· [Watchdog](https://github.com/SupplementScout/supplementscout/actions/runs/50295610708)
+
+At 13:36 UTC the Phase A observer ran locally with fixture App authentication
+and six read-only GitHub CLI API calls for the two platform workflows. It
+detected the missing native Review Queue schedule, linking the last native
+run `50253481824`. It separately detected the failed Watchdog execution on
+run `50295610708` while classifying the Watchdog schedule delivery as healthy.
+The report was an alert candidate and did not invoke SMTP. This verifies
+classification on real metadata through a local observer.
+
 When Watchdog recovery is enabled, the observer evaluates it before SMTP and
 reserves the full 14-second notification window. A fresh dispatch reservation
 defers a gap alert for up to 30 seconds while another observer records the

@@ -150,6 +150,14 @@ function assessScheduleRecovery(check, evidence) {
     return hold("HOLD_RECENT_ALTERNATE_RUN", { ...native, ...gap });
   }
   if (!gap) return hold("HOLD_UNBOUND_OR_UNCOVERED_OCCURRENCE", native);
+  if (check.id === "review_queue_worker_schedule") {
+    const scheduledAt = Date.parse(occurrence.scheduled_at);
+    const fallback = history.find(run => run.event === "workflow_run" && Date.parse(run.created_at) >= scheduledAt);
+    // A fallback may have processed this queue tick before the native schedule crossed the delay threshold.
+    if (fallback) return hold("HOLD_REVIEW_QUEUE_FALLBACK_PRESENT", {
+      ...native, ...gap, fallback_run_id: String(fallback.id), fallback_conclusion: fallback.conclusion,
+    });
+  }
   return hold("CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION", { ...native, ...gap });
 }
 

@@ -131,6 +131,20 @@ test("recovery dry run gates ambiguous, recent and already running workflow deli
   assert.deepEqual(assessScheduleRecovery(worker, workerEvidence).candidate_occurrence, {
     scheduled_at: "2026-12-02T23:08:00.000Z", workflow_blob_sha: SHA, delay_allowance_minutes: 60,
   });
+  const fallback = {
+    ...latest, id: 803, workflow_id: workerEvidence.workflow.id, event: "workflow_run",
+    created_at: "2026-12-02T23:34:22.000Z",
+  };
+  const assessWorkerHistory = runs => assessScheduleRecovery(worker, { ...workerEvidence, history: createPage(runs) });
+  for (const conclusion of ["success", "failure"]) {
+    const result = assessWorkerHistory([{ ...fallback, conclusion }]);
+    assert.equal(result.decision, "HOLD_REVIEW_QUEUE_FALLBACK_PRESENT");
+    assert.equal(result.fallback_run_id, "803");
+    assert.equal(result.fallback_conclusion, conclusion);
+    assert.equal(result.dispatch_allowed, false);
+  }
+  assert.equal(assessWorkerHistory([{ ...fallback, created_at: "2026-12-02T23:07:59.000Z" }]).decision,
+    "CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION");
 
   const atAge = minutes => ({ ...latest, created_at: new Date(+NOW - minutes * 60000).toISOString() });
   const scenarios = [
