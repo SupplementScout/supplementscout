@@ -1,4 +1,3 @@
-const { createClient } = require("@supabase/supabase-js");
 const fs = require("node:fs");
 const { canonicalTimestamp } = require("./canonical-timestamp");
 
@@ -43,7 +42,53 @@ function invariant(condition, code) {
   if (!condition) { const error = new Error(code); error.code = code; throw error; }
 }
 
+async function readActionsEvidence(pathname, env, fetchImpl) {
+  invariant(env.GITHUB_TOKEN, "QUEUE_WORKER_SCHEDULE_READ_CREDENTIAL_MISSING");
+  const response = await fetchImpl(`https://api.github.com/repos/${REPOSITORY}/actions/${pathname}`, {
+    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${env.GITHUB_TOKEN}` },
+    redirect: "error", signal: AbortSignal.timeout(10000),
+  });
+  invariant(response.ok, "QUEUE_WORKER_SCHEDULE_READ_FAILED");
+  return response.json();
+}
+
+async function watchdogFallbackDue(env, fetchImpl = fetch, now = Date.now) {
+  const { total_count: count, workflow_runs: runs } = await readActionsEvidence(
+    "workflows/automation-review-queue-worker.yml/runs?branch=main&event=schedule&per_page=1", env, fetchImpl,
+  );
+  invariant(Number.isSafeInteger(count) && count >= 0 && Array.isArray(runs)
+    && runs.length === Math.min(count, 1), "QUEUE_WORKER_SCHEDULE_EVIDENCE_INVALID");
+  if (count === 0) return true;
+  const [latest] = runs;
+  const created = Date.parse(latest.created_at);
+  invariant(latest.event === "schedule" && latest.head_branch === "main" && latest.status
+    && Number.isFinite(created) && created <= now(), "QUEUE_WORKER_SCHEDULE_EVIDENCE_INVALID");
+  return latest.status === "completed" && now() - created > 120 * 60000;
+}
+
+async function watchdogExecutionStarted(run, env, fetchImpl = fetch) {
+  const id = String(run?.id || "");
+  invariant(/^[1-9]\d{0,18}$/.test(id) && /^[a-f0-9]{40}$/.test(run?.head_sha || ""), "QUEUE_WORKER_WATCHDOG_RUN_UNBOUND");
+  const { total_count: count, jobs } = await readActionsEvidence(`runs/${id}/attempts/1/jobs?per_page=100`, env, fetchImpl);
+  invariant(Number.isSafeInteger(count) && count > 0 && count <= 100 && Array.isArray(jobs) && jobs.length === count,
+    "QUEUE_WORKER_WATCHDOG_JOBS_INCOMPLETE");
+  const matches = jobs.filter(job => job?.name === "watchdog");
+  const [job] = matches;
+  invariant(matches.length === 1 && String(job.run_id) === id && job.head_sha === run.head_sha && job.run_attempt === 1
+    && job.status === "completed" && ["success", "failure", "skipped"].includes(job.conclusion), "QUEUE_WORKER_WATCHDOG_JOB_UNBOUND");
+  return job.conclusion !== "skipped";
+}
+
+async function watchdogFallbackHold(env, fetchImpl = fetch, now = Date.now) {
+  const run = readTrustedWatchdogRun(env);
+  invariant(run, "QUEUE_WORKER_WATCHDOG_RUN_UNBOUND");
+  if (!await watchdogFallbackDue(env, fetchImpl, now)) return "ROUTINE_SCHEDULE_PRESENT";
+  if (!await watchdogExecutionStarted(run, env, fetchImpl)) return "WATCHDOG_EXECUTION_SKIPPED";
+  return null;
+}
+
 function controlClient(env = process.env) {
+  const { createClient } = require("@supabase/supabase-js");
   return createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
@@ -114,4 +159,15 @@ async function loadControlState(client, options, contract, env = process.env) {
   return { review, request: claimedRequest };
 }
 
-module.exports = { checkpoint, claimDispatched, controlClient, invariant, isReviewWorkerDelivery, isTrustedWatchdogDelivery, loadControlState, readTrustedWatchdogRun };
+if (require.main === module) {
+  watchdogFallbackHold(process.env).then(reason => {
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `eligible=${reason === null}\n`);
+    console.log(reason ?? "WATCHDOG_FALLBACK_ELIGIBLE");
+  }).catch(() => {
+    console.error("Could not verify Watchdog fallback eligibility");
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { checkpoint, claimDispatched, controlClient, invariant, isReviewWorkerDelivery, isTrustedWatchdogDelivery,
+  loadControlState, readTrustedWatchdogRun, watchdogFallbackDue, watchdogExecutionStarted, watchdogFallbackHold };

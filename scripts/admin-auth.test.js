@@ -1079,7 +1079,7 @@ test("Automation Review Queue scheduled worker defers approved rows before claim
 });
 
 test("Automation Review Queue scheduled worker trusts only a naturally delivered main Watchdog and distinguishes missing from queued delivery", async t => {
-  const { isTrustedWatchdogDelivery } = require("./lib/automation-review-worker-control");
+  const { isTrustedWatchdogDelivery, watchdogFallbackHold } = require("./lib/automation-review-worker-control");
   const { run: runWorker, watchdogFallbackDue, watchdogExecutionStarted } = require("./automation-review-queue-worker");
   const repository = { full_name: "SupplementScout/supplementscout" };
   const env = { GITHUB_RUN_ATTEMPT: "1", GITHUB_TOKEN: "actions-read",
@@ -1122,22 +1122,40 @@ test("Automation Review Queue scheduled worker trusts only a naturally delivered
   const requestId = "fc705838-7090-4fdc-be1a-bfb3391fda64";
   const query = { select: () => query, eq: () => query, order: () => query,
     limit: async () => ({ data: [{ id: requestId }], error: null }) };
+  const workerEnv = { ...env, GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: eventPath,
+    GITHUB_REF: "refs/heads/main", GITHUB_REPOSITORY: repository.full_name,
+    NEXT_PUBLIC_SUPABASE_URL: "https://example.test", SUPABASE_SERVICE_ROLE_KEY: "offline-fixture" };
+  const preflightEnv = { ...env, GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: eventPath };
+  const queueEvidence = respond({ total_count: 1, workflow_runs: [{ ...run, status: "queued" }] });
+  assert.equal(await watchdogFallbackHold(preflightEnv, queueEvidence, () => now), "ROUTINE_SCHEDULE_PRESENT");
+  const githubEvidence = conclusion => async (url, options) => {
+    if (url.includes("/workflows/")) return respond({ total_count: 1, workflow_runs: [run] })(url, options);
+    assert.equal(url, `https://api.github.com/repos/SupplementScout/supplementscout/actions/runs/${event.workflow_run.id}/attempts/1/jobs?per_page=100`);
+    return respond({ total_count: 1, jobs: [{ ...job, conclusion }] })(url, options);
+  };
+  assert.equal(await watchdogFallbackHold(preflightEnv, githubEvidence("skipped"), () => now), "WATCHDOG_EXECUTION_SKIPPED");
+  assert.equal(await watchdogFallbackHold(preflightEnv, githubEvidence("failure"), () => now), null);
   const report = await runWorker({
-    env: { ...env, GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: eventPath,
-      GITHUB_REF: "refs/heads/main", GITHUB_REPOSITORY: repository.full_name,
-      NEXT_PUBLIC_SUPABASE_URL: "https://example.test", SUPABASE_SERVICE_ROLE_KEY: "offline-fixture" },
+    env: workerEnv,
     client: { from: () => query },
-    fetchImpl: async (url, options) => {
-      if (url.includes("/workflows/")) return respond({ total_count: 1, workflow_runs: [run] })(url, options);
-      assert.equal(url, `https://api.github.com/repos/SupplementScout/supplementscout/actions/runs/${event.workflow_run.id}/attempts/1/jobs?per_page=100`);
-      return respond({ total_count: 1, jobs: [{ ...job, conclusion: "skipped" }] })(url, options);
-    },
+    fetchImpl: githubEvidence("skipped"),
     now: () => now, persistReport() {},
     checkCapacity() { assert.fail("A skipped Watchdog may not start queue execution"); },
   });
   assert.equal(report.reason, "WATCHDOG_EXECUTION_SKIPPED");
   assert.deepEqual(report.deferred, [requestId]);
   assert.equal(report.database_writes, 0);
+  const admittedEnv = { ...workerEnv, AUTOMATION_REVIEW_WATCHDOG_ADMITTED: "true" };
+  const admitted = await runWorker({
+    env: admittedEnv, client: { from: () => query }, persistReport() {},
+    fetchImpl() { assert.fail("A fallback with a reservation must not check for a later native run"); },
+    checkCapacity: async () => ({ status: "DEFER", reason: "RESOURCE_HEADROOM_LOW" }),
+    runEbay() { assert.fail("Admission cannot override resource headroom"); },
+  });
+  assert.equal(admitted.selection_mode, "watchdog-fallback");
+  assert.equal(admitted.resource_capacity.reason, "RESOURCE_HEADROOM_LOW");
+  assert.equal(admitted.database_writes, 0);
+  await assert.rejects(runWorker({ env: { ...admittedEnv, GITHUB_RUN_ATTEMPT: "2" } }), /QUEUE_WORKER_EVENT_INVALID/);
 });
 
 test("Automation Review Queue scheduled worker measures resource headroom without accepting stale or broken counters", async () => {

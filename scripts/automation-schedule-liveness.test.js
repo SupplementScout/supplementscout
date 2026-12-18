@@ -153,6 +153,62 @@ test("recovery dry run gates ambiguous, recent and already running workflow deli
   }
 });
 
+test("Review Queue preserves manual controls and gates every automated delivery on its own admission result", () => {
+  const { runInNewContext } = require("node:vm");
+  const yaml = require("js-yaml");
+  const worker = yaml.load(fs.readFileSync(path.join(__dirname, "../.github/workflows/automation-review-queue-worker.yml"), "utf8"));
+  const preflight = worker.jobs["watchdog-fallback-preflight"], admission = worker.jobs["schedule-admission"];
+  const execution = worker.jobs["execute-next-approved-review"];
+  assert.equal(execution.needs, "schedule-admission");
+  assert.equal(admission.needs, "watchdog-fallback-preflight");
+  assert.equal(admission.uses, "./.github/workflows/schedule-recovery-admission.yml");
+  assert.deepEqual(admission.permissions, { contents: "read", "id-token": "write" });
+  assert.deepEqual(preflight.permissions, { contents: "read", actions: "read" });
+  assert.deepEqual(preflight.steps[2].env, { GITHUB_TOKEN: "${{ github.token }}" });
+  assert.equal(preflight.environment, undefined);
+  assert.equal(execution.environment, "production-readonly");
+
+  const emptyInputs = Object.fromEntries(Object.keys(worker.on.workflow_dispatch.inputs).map(key => [key, ""]));
+  function simulate(event, { enabled = true, values = {}, eligible = true, result = "success", admitted = true,
+    ref = "refs/heads/main", attempt = "1", from = REPOSITORY, cancel = false } = {}) {
+    const inputs = { ...emptyInputs, ...values };
+    const github = { ref, run_attempt: attempt, repository: REPOSITORY, event_name: event,
+      event: { inputs, workflow_run: { event: "schedule", run_attempt: 1, head_branch: "main",
+        head_repository: { full_name: from }, conclusion: "success" } } };
+    const vars = { SCHEDULE_REVIEW_QUEUE_ADMISSION_ENABLED: enabled ? "true" : "" };
+    const needs = {};
+    const permits = job => Boolean(runInNewContext(job.if.trim().slice(3, -2)
+      .replace(/\bneeds\.([\w-]+)/g, (_, name) => `needs[${JSON.stringify(name)}]`),
+    { github, inputs, vars, needs, cancelled: () => cancel }, { timeout: 500 }));
+    const preflights = permits(preflight);
+    needs["watchdog-fallback-preflight"] = { result: preflights ? "success" : "skipped", outputs: { eligible: String(preflights && eligible) } };
+    const claims = permits(admission);
+    needs["schedule-admission"] = { result: claims ? result : "skipped", outputs: { admitted: String(claims && admitted) } };
+    return [preflights, claims, permits(execution)];
+  }
+
+  const manual = { execution_request_id: "fc705838-7090-4fdc-be1a-bfb3391fda64" };
+  const marked = { ...manual, schedule_recovery_intent: "98568f7a-d668-4002-a4d0-42dfb6b335a9" };
+  assert.deepEqual(simulate("workflow_dispatch", { values: manual }), [false, false, true]);
+  assert.deepEqual(simulate("workflow_dispatch", { values: { recovery_execution_request_id: manual.execution_request_id,
+    recovery_evidence_sha256: "a".repeat(64) } }), [false, false, true]);
+  assert.deepEqual(simulate("workflow_dispatch"), [false, false, false]);
+  assert.deepEqual(simulate("workflow_dispatch", { values: marked }), [false, true, true]);
+  assert.deepEqual(simulate("workflow_dispatch", { values: marked, enabled: false }), [false, false, false]);
+  assert.deepEqual(simulate("workflow_dispatch", { values: { ...marked, execution_request_id: "" } }), [false, false, false]);
+  assert.deepEqual(simulate("workflow_dispatch", { values: { ...marked, recovery_execution_request_id: manual.execution_request_id } }), [false, false, false]);
+  assert.deepEqual(simulate("schedule", { enabled: false }), [false, false, true]);
+  assert.deepEqual(simulate("schedule"), [false, true, true]);
+  assert.deepEqual(simulate("schedule", { admitted: false }), [false, true, false]);
+  assert.deepEqual(simulate("schedule", { result: "failure" }), [false, true, false]);
+  assert.deepEqual(simulate("schedule", { attempt: "2" }), [false, false, false]);
+  assert.deepEqual(simulate("schedule", { ref: "refs/heads/preview" }), [false, false, false]);
+  assert.deepEqual(simulate("workflow_run"), [true, true, true]);
+  assert.deepEqual(simulate("workflow_run", { eligible: false }), [true, false, false]);
+  assert.deepEqual(simulate("workflow_run", { from: "fork/supplementscout" }), [false, false, false]);
+  assert.deepEqual(simulate("workflow_run", { enabled: false }), [false, false, true]);
+});
+
 test("scheduled and recovery deliveries compete for one durable execution admission", { timeout: 3000 }, async () => {
   const [watchdog, worker] = recoveryChecks(config);
   const env = { BLOB_STORE_ID: "store_offline", VERCEL_OIDC_TOKEN: "offline_fixture", VERCEL_BLOB_RETRIES: "0" };
@@ -189,10 +245,10 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
       reserve: (command, time = now, readRecoveryCompletion) => reserveScheduleAdmission(workflow, command, {
         store: createAdmissionStore(workflow, env, sdk), clock: () => time, readRecoveryCompletion,
       }),
-      synchronizeReads() {
+      synchronizeReads(count = 2) {
         let release;
         const promise = new Promise(resolve => { release = resolve; });
-        barrier = { promise, release, remaining: 2 };
+        barrier = { promise, release, remaining: count };
       },
       uncertainWrite() { uncertain = true; },
       removeLedger() { body = null; },
@@ -220,6 +276,17 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
     assert.equal((await f.reserve(scheduledRun, now + 60000)).status, "SLOT_ALREADY_ADMITTED");
     assert.equal((await f.reserve(recovery, now + 60000)).status, "SLOT_ALREADY_ADMITTED");
   }
+
+  const workerFallback = fixture();
+  const workerIntent = await workerFallback.reserve(dispatch);
+  assert.equal(workerIntent.status, "DISPATCH_RESERVED");
+  const fallback = { kind: "workflow_run", runId: "503", createdAt: now };
+  const workerRecovery = { kind: "workflow_dispatch", runId: "502", createdAt: now,
+    dispatchId: workerIntent.record.dispatchId, requestId };
+  workerFallback.synchronizeReads(3);
+  const requested = await Promise.all([scheduledRun, fallback, workerRecovery].map(command => workerFallback.reserve(command)));
+  assert.deepEqual(requested.map(result => result.status).sort(), ["ADMISSION_LOST_RACE", "ADMISSION_LOST_RACE", "EXECUTION_RESERVED"]);
+  assert.equal(workerFallback.records().filter(record => record.kind !== "dispatch").length, 1);
 
   const watch = fixture(watchdog.workflow);
   const watchdogIntent = await watch.reserve({ kind: "dispatch", occurrence: Date.parse("2026-12-02T18:11:00Z") });

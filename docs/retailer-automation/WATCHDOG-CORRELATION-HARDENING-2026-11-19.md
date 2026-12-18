@@ -137,17 +137,23 @@ GitHub App token remains read-only. Only the separate admission job requests
 `id-token: write`. Existing manual and owner-approved execution paths retain
 their exact request checks.
 
-The Review Queue workflow still matches the exact digest pinned by the approved
-Gladiator automation contract. The coordinator validates a Review Queue intent
-in simulation. Connecting its native and exact-request dispatch paths requires
-a reviewed change to that workflow and a live proof that its Watchdog fallback
-shares the reservation. A late native Watchdog run can emit a completed event
-even when admission skips its monitoring job. The existing Review Queue worker
-now reads the exact upstream job before a fallback on a stale queue schedule.
-It defers the approved requests when that job was skipped, before resource
-admission or writes. The simulated fallback and a read-only sample of a
-genuinely executed Watchdog job verify both paths. The sealed workflow and
-owner review checks keep their existing bindings.
+Draft PR #717 wires Review Queue's native schedule, eligible Watchdog fallback
+and marked single-request dispatch to the same admission workflow. The
+separate `SCHEDULE_REVIEW_QUEUE_ADMISSION_ENABLED` repository variable is
+unset by default. The draft pins the entire proposed workflow and tests that
+removing only the new admission input, gate, and jobs restores the exact
+owner-reviewed workflow digest. The existing owner decisions, exact request
+requirements and worker steps stay in force. A production release requires
+review of the proposed digest and controlled GitHub runner evidence.
+
+A late native Watchdog can emit a completed event after admission skipped
+its monitoring job. The read-only fallback preflight verifies the exact
+upstream Watchdog job and uses the existing stale-schedule check before
+claiming the queue reservation. This avoids claiming the slot for a fallback
+that would intentionally defer to a routine queue run. The admitted worker
+keeps its owner audit and resource checks. The simulation makes native,
+fallback and marked dispatch deliveries read the same ETag and allows one
+execution reservation.
 
 The isolated project claims one execution window per workflow through an
 origin read and ETag conditional write to its private Blob. The ledger retains
@@ -176,7 +182,10 @@ or ambiguous response leaves the reservation in force. An accepted run ID
 binds subsequent admission when available. All dispatch and admission flags
 default to disabled. End-to-end verification with the GitHub runner and
 the isolated function, actual sender permissions, a seeded production ledger
-and Review Queue dispatch are pending.
+and Review Queue dispatch are pending. The isolated coordinator still needs
+a trusted source for the approved Review Queue UUID before it can send those
+dispatches. The draft sender has no production database access and stays
+scoped to Watchdog.
 
 When Watchdog recovery is enabled, the observer evaluates it before SMTP and
 reserves the full 14-second notification window. A fresh dispatch reservation
