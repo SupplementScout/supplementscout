@@ -56,21 +56,45 @@ The production binding continues to reflect 289 until receipt-bound closeout.
 The applicator confirmation for the selected bytes is `ca7a1ca41508c90b`.
 This calculation has no approval or execution authority.
 
-The registration candidate awaits its own exact release approval.
-Before seeking SQL approval, refresh production identity, function
-lineage and permissions, ledger, execution conflicts and resource capacity.
-The known expired Jon's plan is the recovery target. Preserve legitimate
-queued work and stop for any active conflicting execution. The protected
-rollback-only rehearsal, migration application, receipt-bound closeout and
-exact plan closure remain separate operations.
+The owner separately approved registration [#714](https://github.com/SupplementScout/supplementscout/pull/714)
+at exact HEAD `be04fd27f45dd09dcaad253ac1a21e9a75410458` and one rehearsal plus
+one application of the registered SQL. Squash merge
+`df3412846b90b6399b61134745361c01d557f201` matched the approved tree.
+[Main Full CI](https://github.com/SupplementScout/supplementscout/actions/runs/50163471655),
+[Project Guardian](https://github.com/SupplementScout/supplementscout/actions/runs/50163471796),
+[Baseline Validation](https://github.com/SupplementScout/supplementscout/actions/runs/50163471667)
+and [Vercel Production](https://vercel.com/supplement-scout/supplementscout/9y26x7K15bk3kEikJYyjCsxLn3cb) passed.
 
-The candidate's existing read-only recovery runner recognized the exact live
-Jon's control state at ledger 289 as `EXPIRED_PARTIAL_UNAPPROVED_SUFFIX`.
+Fresh preflight verified production identity, ledger 289, the exact close
+function lineage and permissions, zero active executions and approvals, and
+the one expired Jon's control tree. The existing capacity check passed at
+107.96 IOPS, 3777652 bytes/second, zero
+queued device operations, and 2.22% I/O wait.
+The applicator's rollback-only rehearsal passed, SHA-256
+`a0854ddf5aef7a25dee8eeee859f53aed501a797aef90a96dda669e6127cbd58`. Independent
+readback confirmed ledger 289, the prior function and the unchanged plan.
+
+The applicator then committed the exact migration once. Independent readback
+confirmed ledger 290, one matching migration entry and the approved function
+body with unchanged owner, permissions, search path and public wrapper.
+The full offer and price-history row counts were unchanged at 6,010 and
+84,120. The [closeout receipt](evidence/JONS-UNAPPROVED-SUFFIX-PRODUCTION-290-CLOSEOUT-2026-12-17.json)
+has SHA-256 `4319746a69ee90b3ad515652d210d14b0dad96de922df01420b68fb3b3798c55`.
+The repository closeout consumes that single pending registration.
+
+The candidate's read-only recovery runner recognized the exact live
+Jon's control state before the migration as `EXPIRED_PARTIAL_UNAPPROVED_SUFFIX`.
 It sealed one applied child to preserve and ten unapproved children to close.
 The local readback SHA-256 is
 `695613fb55e6c57d026bf9710c10a39421b38f7d1de75e2c0361fb0f80c85d14`.
-The executor still requires the protected migration and exact owner approval
-against a refreshed state fingerprint before any close.
+The independent migration postflight preserved this state fingerprint.
+On ledger 290 the existing read-only runner sealed one applied child
+and ten unapproved children with readback SHA-256
+`f9f778969697f7f407b642c2105b75fac2e0da02e34000e826f06aaaf116de89`.
+Next obtain exact approval for the repository closeout release. Renew
+protected preflight on the reconciled ledger 290 and obtain separate owner
+approval for closing the exact Jon's plan. Then observe natural Jon's and
+Whey Okay executions.
 
 ### 17 December 2026 natural runs and commercial freshness
 
