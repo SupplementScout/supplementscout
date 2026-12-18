@@ -84,15 +84,26 @@ function fixture(options = {}) {
 const row = (report, id) => report.observations.find(x => x.retailer_id === String(id));
 
 test("recovery dry run gates ambiguous, recent and already running workflow deliveries", async () => {
-  const [check] = recoveryChecks(config);
+  const [check, worker] = recoveryChecks(config);
   const workflow = { id: 501, path: `.github/workflows/${check.workflow}`, state: "active" };
   const latest = {
     ...scheduled(801, 720.5), workflow_id: workflow.id, head_repository: { full_name: REPOSITORY },
   };
   const createPage = runs => ({ total_count: runs.length, workflow_runs: runs });
+  const workflowDefinition = (filename, transform = source => source) => {
+    const file = `.github/workflows/${filename}`;
+    const bytes = Buffer.from(transform(fs.readFileSync(path.join(__dirname, "..", file), "utf8")));
+    return { path: file, type: "file", encoding: "base64", size: bytes.length, sha: SHA, content: bytes.toString("base64") };
+  };
+  const definition = workflowDefinition(check.workflow);
   const cases = [];
   const read = async endpoint => {
     const url = new URL(`https://api.github.com/${endpoint}`);
+    if (url.pathname === `/repos/${REPOSITORY}/contents/${workflow.path}`) {
+      assert.equal(url.searchParams.get("ref"), "main");
+      cases.push("definition");
+      return definition;
+    }
     assert.equal(url.pathname, `/repos/${REPOSITORY}/actions/workflows/${check.workflow}${url.search ? "/runs" : ""}`);
     if (!url.search) return workflow;
     assert.equal(url.searchParams.get("branch"), "main");
@@ -100,12 +111,29 @@ test("recovery dry run gates ambiguous, recent and already running workflow deli
     return createPage(url.searchParams.has("created") ? [latest] : []);
   };
   const evidence = await readScheduleEvidence(check, read, () => +NOW);
-  assert.deepEqual(cases.sort(), ["history", "in_progress", "pending", "queued", "requested", "waiting"]);
-  assert.equal(assessScheduleRecovery(check, evidence).decision, "CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION");
+  assert.deepEqual(cases.sort(), ["definition", "history", "in_progress", "pending", "queued", "requested", "waiting"]);
+  const candidate = assessScheduleRecovery(check, evidence);
+  assert.equal(candidate.decision, "CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION");
+  assert.equal(candidate.workflow_id, 501);
+  assert.deepEqual(candidate.candidate_occurrence, {
+    scheduled_at: "2026-12-02T12:11:00.000Z", workflow_blob_sha: SHA, delay_allowance_minutes: 360,
+  });
+  assert.equal(candidate.dispatch_allowed, false);
+
+  const nextDay = Date.parse("2026-12-03T00:20:00Z");
+  const workerEvidence = { ...evidence, startedAt: nextDay, checkedAt: nextDay, historySince: nextDay - 121 * 60000,
+    workflow: { ...workflow, id: 502, path: `.github/workflows/${worker.workflow}` },
+    definition: workflowDefinition(worker.workflow), history: createPage([]) };
+  assert.deepEqual(assessScheduleRecovery(worker, workerEvidence).candidate_occurrence, {
+    scheduled_at: "2026-12-02T23:08:00.000Z", workflow_blob_sha: SHA, delay_allowance_minutes: 60,
+  });
 
   const atAge = minutes => ({ ...latest, created_at: new Date(+NOW - minutes * 60000).toISOString() });
   const scenarios = [
     [{ ...evidence, history: createPage([]) }, "CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION"],
+    [{ ...evidence, definition: { ...definition, sha: "unbound" } }, "HOLD_UNBOUND_OR_UNCOVERED_OCCURRENCE"],
+    [{ ...evidence, definition: workflowDefinition(check.workflow, source => source.replace("*/6", "*/3")) }, "HOLD_UNBOUND_OR_UNCOVERED_OCCURRENCE"],
+    [{ ...evidence, definition: workflowDefinition(check.workflow, source => source.replace('"11 */6 * * *"', '"11 */6 * * *"\n      timezone: Europe/London')) }, "HOLD_UNBOUND_OR_UNCOVERED_OCCURRENCE"],
     [{ ...evidence, history: createPage([atAge(700)]) }, "HOLD_GITHUB_DELAY_ALLOWANCE"],
     [{ ...evidence, history: createPage([{ ...atAge(40), conclusion: "failure" }]) }, "HOLD_NATIVE_EXECUTION_FAILED"],
     [{ ...evidence, history: createPage([{ ...atAge(15), id: 802, event: "workflow_run" }, latest]) }, "HOLD_RECENT_ALTERNATE_RUN"],

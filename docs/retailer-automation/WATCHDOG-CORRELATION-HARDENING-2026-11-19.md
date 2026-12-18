@@ -10,6 +10,15 @@ Incomplete, stale or mismatched metadata stops qualification. A recent alternate
 delivery applies a cooldown. A delivered run with a failed conclusion calls for
 execution triage. The command has no dispatch or write capability.
 
+A candidate records the most recent expected UTC occurrence past the delay
+allowance, the workflow ID and the `main` workflow definition's Git Blob SHA.
+The allowance is the gap between the two existing age thresholds. Missing
+source, an unsupported calendar, a cadence mismatch or an occurrence outside
+the verified run-history window stops qualification. The expected occurrence
+comes from the calendar. GitHub run metadata only identifies when GitHub
+created a run. Admission still needs an independent race-proof binding for
+a native event that arrives after recovery.
+
 The production metadata check on 18 December identified Watchdog run
 `50229565392` as delivered with a failed conclusion and Review Queue Worker run
 `50253481824` as delivered successfully. Both decisions withheld dispatch.
