@@ -191,6 +191,15 @@ function actionCounts(plans) {
   };
 }
 
+function usesProductCountForDefaultVariant(manifestKind, reviewed) {
+  return manifestKind === "reviewed-catalogue-package-v2" &&
+    reviewed?.action === "create_product_with_default_variant" &&
+    ["tablet", "capsule"].includes(reviewed.product_format) &&
+    reviewed.unit_type === reviewed.product_format + "s" &&
+    reviewed.unit_count > 0 &&
+    String(reviewed.pack_count) === "1";
+}
+
 function validatePlan(entry, reviewed, retailer, manifestKind = "reviewed-catalogue-package-v1", authorizedAt = null) {
   const plan = entry.resolved_plan;
   invariant(planFingerprint(plan) === entry.plan_fingerprint && entry.plan_fingerprint === reviewed.plan_fingerprint, "Reviewed plan fingerprint mismatch");
@@ -253,7 +262,14 @@ function validatePlan(entry, reviewed, retailer, manifestKind = "reviewed-catalo
       invariant(plan.product.values?.unit_count === String(reviewed.unit_count) && plan.product.values?.unit_type === reviewed.unit_type, "Reviewed product count identity mismatch");
     }
     invariant(plan.product_variant.values?.size_value == null && plan.product_variant.values?.size_unit == null, "Reviewed count variant cannot contain a size identity");
-    invariant(plan.product_variant.evidence?.unit_count === String(reviewed.unit_count) && plan.product_variant.evidence?.unit_type === reviewed.unit_type, "Reviewed variant count evidence mismatch");
+    const evidence = plan.product_variant.evidence ?? {};
+    const productCountOnly = usesProductCountForDefaultVariant(manifestKind, reviewed) &&
+      evidence.flavour === null && evidence.size_value === null && evidence.size_unit === null &&
+      evidence.pack_count === "1" && evidence.product_format === reviewed.product_format &&
+      !Object.hasOwn(evidence, "unit_count") && !Object.hasOwn(evidence, "unit_type");
+    invariant(productCountOnly ||
+      evidence.unit_count === String(reviewed.unit_count) && evidence.unit_type === reviewed.unit_type,
+    "Reviewed variant count evidence mismatch");
   }
   invariant(plan.expected_state.retailer && String(plan.expected_state.retailer.id) === String(retailer.id), "Reviewed retailer before-state missing");
   if (plan.product.action === "existing") invariant(plan.expected_state.product && plan.expected_state.product.is_active === true && plan.expected_state.product.merged_into_product_id == null, "Reviewed existing product is inactive or merged");
@@ -320,4 +336,4 @@ function loadReviewedSourceProfile(options, sourceBytes, readFile = fs.readFileS
   return { manifest, profile, manifestPath, artifactPath, artifact };
 }
 
-module.exports = { actionCounts, loadReviewedPackage, loadReviewedPackageScope, loadReviewedSourceProfile, normalizedManifestSha, planFingerprint, sha256, validateManifest, validatePlan };
+module.exports = { actionCounts, loadReviewedPackage, loadReviewedPackageScope, loadReviewedSourceProfile, normalizedManifestSha, planFingerprint, sha256, usesProductCountForDefaultVariant, validateManifest, validatePlan };

@@ -21,7 +21,7 @@ const {
   validateSharedParentPeerCohort,
   validateReviewedParentMembership,
 } = require("./lib/retailer-shared-parent-identity");
-const { loadReviewedSourceProfile } = require("./lib/reviewed-catalogue-package");
+const { loadReviewedSourceProfile, usesProductCountForDefaultVariant } = require("./lib/reviewed-catalogue-package");
 const { projectShopifyCatalogueReviewRecords } = require("./lib/retailer-canonical-matcher");
 const { validateCanonicalIdentityEvidence, MANUAL_OWNER_RESOLUTION_KIND, readManualOwnerResolution } = require("./lib/reviewed-catalogue-canonical-evidence");
 const {
@@ -5040,7 +5040,10 @@ function buildVariantEvidence(row, mapping, productVariant = null, contractOptio
   if (reviewedCountIdentity?.canonical_identity_evidence) {
     variantEvidence.canonical_identity_evidence = reviewedCountIdentity.canonical_identity_evidence;
   }
-  if (reviewedCountIdentity?.unit_count != null) {
+  // Standard V2 default variants have a closed evidence shape. Their exact
+  // container count is bound to the reviewed product fields in the same plan.
+  if (reviewedCountIdentity?.unit_count != null &&
+      !usesProductCountForDefaultVariant(reviewedCountIdentity.contract, reviewedCountIdentity)) {
     variantEvidence.unit_count = normalizeDecimalString(
       reviewedCountIdentity.unit_count,
       "unit_count"

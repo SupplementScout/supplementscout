@@ -3538,6 +3538,50 @@ test("reviewed V2 explicit existing-parent plans keep the count variant path", a
   assert.equal(plan.product_variant.evidence.unit_count, "120");
 });
 
+test("reviewed V2 default tablet and capsule plans seal the exact count on the product", async () => {
+  const { validatePlan } = require("./lib/reviewed-catalogue-package");
+  for (const [format, count] of [["tablet", 120], ["capsule", 200]]) {
+    const unit = format + "s";
+    const fixture = countedV2Fixture({ format, count, existing: false, name: `Example ${count} ${unit}` });
+    Object.assign(fixture.row, {
+      variant_name: "Default", flavour: "", pack_count: "1",
+      external_options: JSON.stringify({ Title: "Default Title" }),
+    });
+    const reviewed = fixture.profile.profile.rows[0];
+    Object.assign(reviewed, {
+      action: "create_product_with_default_variant", variant_name: "Default", flavour: null, pack_count: 1,
+      external_sku: fixture.row.external_sku, external_gtin: fixture.row.external_gtin,
+      price: Number(fixture.row.price), in_stock: true,
+    });
+    const result = await runCountedV2(fixture);
+    assert.equal(result.planned, 1, JSON.stringify(result.blockedRows));
+    const plan = result.report.approvedRows[0].importPlan;
+    assert.equal(plan.product_variant.action, "create_default");
+    assert.equal(plan.product.values.unit_count, String(count));
+    assert.equal(plan.product.values.unit_type, unit);
+    assert.deepEqual(Object.keys(plan.product_variant.evidence).sort(), [
+      "approved_mapping_id", "external_options", "flavour", "pack_count", "product_format", "size_unit", "size_value",
+    ]);
+
+    const retailer = { ...fixture.profile.manifest.retailer, shipping_cost: Number(fixture.row.shipping_cost) };
+    const assertPlan = candidate => {
+      const fingerprint = planFingerprint(candidate);
+      const source = candidate.meta.source_row_fingerprint;
+      return validatePlan({ resolved_plan: candidate, plan_fingerprint: fingerprint, source_row_fingerprint: source },
+        { ...reviewed, plan_fingerprint: fingerprint, source_row_fingerprint: source }, retailer, fixture.profile.manifest.kind);
+    };
+    assert.doesNotThrow(() => assertPlan(plan));
+    const wrongCount = structuredClone(plan);
+    wrongCount.product.values.unit_count = String(count + 1);
+    assert.throws(() => assertPlan(wrongCount), /Reviewed product count identity mismatch/);
+    const legacy = structuredClone(plan);
+    Object.assign(legacy.product_variant.evidence, { unit_count: String(count), unit_type: unit });
+    assert.doesNotThrow(() => assertPlan(legacy));
+    legacy.product_variant.evidence.unit_type = "servings";
+    assert.throws(() => assertPlan(legacy), /Reviewed variant count evidence mismatch/);
+  }
+});
+
 test("reviewed count variants preserve exact unit identity and reject strength, family, format and duplicate drift", async () => {
   for (const options of [undefined, { count: 120, format: "tablet", name: "Example Magnesium Citrate 120 Tablets",
     parentName: "Example Magnesium Citrate 60 Tablets" }]) {

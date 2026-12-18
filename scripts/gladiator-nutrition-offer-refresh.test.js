@@ -418,7 +418,8 @@ test("environment binding freezes the classifier, reader, executor and Phase-B g
     // Default v2 and reviewed V2 NEW rejection retain their regression coverage.
     // Exact reviewed Shopify creation image evidence is checked only on its opted-in dry run.
     // eBay can reuse retailer metadata within a read-only planning session.
-    "scripts/import-products.js": "9de551390f1c58bb2d9ed79115be539a8cef7ddcdb8d7799f281f3710f3a6f33",
+    // Reviewed V2 default tablets and capsules bind their exact count to the product.
+    "scripts/import-products.js": "181488f1da9fcffd1bc6e0a58665f66d08c28a3f5c55619d6ab8827eae1c7530",
     "supabase/migrations/20260718170000_add_read_only_mixed_batch_validator.sql": "09ece7d68328ee7e383375f6d13f55933e7c18be88137fa0108046d69f121510",
   };
   for (const [relative, expected] of Object.entries(immutable)) assert.equal(sha256Text(path.join(ROOT, relative)), expected, relative);
