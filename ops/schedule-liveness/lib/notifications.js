@@ -14,15 +14,18 @@ const digest = value => createHash("sha256").update(JSON.stringify(value)).diges
 const code = value => typeof value === "string" && /^[A-Z][A-Z0-9_]{0,80}$/.test(value);
 function invalid() { throw new Error("NOTIFICATION_STATE_OR_OBSERVATION_INVALID"); }
 function profileKey(row) { return (row.retailer_id || row.name) + ":" + row.workflow; }
+function notificationConfigurationIssue(env) {
+  if (env.VERCEL_ENV !== "production" || env.SCHEDULE_LIVENESS_ENABLED !== "true") return "PRODUCTION_FLAGS";
+  if (env.SCHEDULE_SMTP_SENDER_AUTHORIZED !== "true") return "SMTP_SENDER_APPROVAL";
+  if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@supplementscout\.co\.uk$/.test(env.SCHEDULE_SMTP_USER || "")) return "SMTP_USER_FORMAT";
+  if (!/^[a-z]{20}$/.test(env.SCHEDULE_SMTP_APP_PASSWORD || "")) return "SMTP_APP_PASSWORD_FORMAT";
+  if (!/^store_[a-zA-Z0-9]+$/.test(env.BLOB_STORE_ID || "") || !env.VERCEL_OIDC_TOKEN
+    || env.VERCEL_BLOB_RETRIES !== "0" || env.BLOB_READ_WRITE_TOKEN) return "PRIVATE_BLOB_CONFIGURATION";
+  return null;
+}
 function notificationConfiguration(env) {
   if (env.SCHEDULE_NOTIFICATIONS_ENABLED !== "true") return "DISABLED";
-  if (env.VERCEL_ENV !== "production" || env.SCHEDULE_LIVENESS_ENABLED !== "true"
-    || env.SCHEDULE_SMTP_SENDER_AUTHORIZED !== "true"
-    || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@supplementscout\.co\.uk$/.test(env.SCHEDULE_SMTP_USER || "")
-    || !/^[a-z]{20}$/.test(env.SCHEDULE_SMTP_APP_PASSWORD || "")
-    || !/^store_[a-zA-Z0-9]+$/.test(env.BLOB_STORE_ID || "") || !env.VERCEL_OIDC_TOKEN
-    || env.VERCEL_BLOB_RETRIES !== "0" || env.BLOB_READ_WRITE_TOKEN) return "CONFIGURATION_REQUIRED";
-  return "READY";
+  return notificationConfigurationIssue(env) ? "CONFIGURATION_REQUIRED" : "READY";
 }
 function emptyState() { return { version: 1, observed_at: null, active: {}, pending: null, last_email_hour: null }; }
 function validateState(state) {
@@ -220,5 +223,5 @@ async function notify({ report, env, store, send, clock = Date.now, deadline = c
     return result(error?.code === "STATE_CONFLICT" ? "STATE_CONFLICT" : "STATE_UNAVAILABLE");
   }
 }
-module.exports = { RECIPIENT, STATE_PATH, LIMITS, PROFILES, notificationConfiguration, emptyState,
+module.exports = { RECIPIENT, STATE_PATH, LIMITS, PROFILES, notificationConfiguration, notificationConfigurationIssue, emptyState,
   validateState, changesFor, message, createPrivateJsonBlobStore, createBlobState, createSmtpSender, notify };

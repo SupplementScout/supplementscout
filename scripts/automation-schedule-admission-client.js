@@ -4,7 +4,7 @@ const { appendFileSync } = require("node:fs");
 
 const ENDPOINT = "https://supplementscout-schedule-liveness.vercel.app/api/recovery-admission";
 const AUDIENCE = "urn:supplementscout:schedule-recovery-admission";
-const SKIP = new Set(["SLOT_ALREADY_ADMITTED", "EXECUTION_COOLDOWN", "RUN_ALREADY_ADMITTED", "ADMISSION_LOST_RACE"]);
+const SKIP = new Set(["SLOT_ALREADY_ADMITTED", "EXECUTION_COOLDOWN", "RUN_ALREADY_ADMITTED", "NATIVE_RUN_OUTSIDE_SLOT", "ADMISSION_LOST_RACE"]);
 
 async function main(env = process.env, fetchImpl = fetch) {
   const issuer = new URL(env.ACTIONS_ID_TOKEN_REQUEST_URL);

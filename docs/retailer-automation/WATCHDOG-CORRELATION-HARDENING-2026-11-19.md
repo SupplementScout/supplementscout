@@ -1,5 +1,26 @@
 # Shared watchdog correlation hardening
 
+## 18 December 2026 — Phase A controlled production result
+
+The isolated trial deployment `dpl_3WrXCLnT44u7iZJZnaAnESQ7Jhoy`
+reached READY and its build verified the exact 82-byte private Blob state.
+At 10:03:23 UTC the one Bearer-free request returned the application's
+`401 UNAUTHORIZED`. Both trial schedules were inactive before invocation.
+The first schedule's one manual execution `schx_33EYJFD8ZGTXPC2MME5YN2RX9X`
+reached the expected function at 10:03:39 UTC, then returned HTTP 503 in 8 ms.
+The request and invocation records correlate by `5v882-1797588219491-633eeddef5a5`.
+Runtime logs contain neither a reservation receipt nor an observation for that
+request, so the exact preflight rejection, runtime Blob access, SMTP delivery
+and deduplication remain unverified. The second schedule was not invoked.
+[Trial deployment](https://vercel.com/supplement-scout/supplementscout-schedule-liveness/dpl_3WrXCLnT44u7iZJZnaAnESQ7Jhoy)
+
+Cleanup restored the original active deny rule in Firewall version 4. CLI
+readback recorded `paused=true` and both schedules inactive. Billing records
+for the trial window are pending. The handler now emits a fixed preflight code
+for an authenticated rejection. Notification validation can name the
+configuration field that failed without emitting credentials or tokens. The
+diagnostic is local to the draft and leaves the closed trial's usage intact.
+
 ## 18 December 2026 — Phase B read-only recovery qualification
 
 `node scripts/automation-schedule-recovery-dry-run.js` evaluates the Watchdog
@@ -61,9 +82,14 @@ approved execution request UUID. A 15-minute execution cooldown spans schedule
 boundaries. A missing ledger, a lost CAS race or an unconfirmed write issues no
 permission to run. Offline tests forced both contenders to read the same
 ETag, allowed one execution, refused retries after an ambiguous committed
-write and kept exact request binding. Live Blob and runner verification is
-pending. The draft contains no GitHub dispatch sender and no seeded production
-ledger.
+write and kept exact request binding. The draft sender is limited to Watchdog
+on `main`. It checks fresh run evidence and the exact deployed workflow Blob
+SHA, then mints a separate repository-scoped Actions-write token using the
+configured GitHub App. A committed reservation allows one dispatch. A failed
+or ambiguous response leaves the reservation in force. An accepted run ID
+binds subsequent admission when available. All dispatch and admission flags
+default to disabled. Live Blob and runner verification, actual sender
+permissions, a seeded production ledger and Review Queue dispatch are pending.
 
 ## 18 December 2026 — Phase A controlled-test qualification
 

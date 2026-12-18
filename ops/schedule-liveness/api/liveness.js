@@ -2,8 +2,11 @@
 "use strict";
 const { timingSafeEqual } = require("node:crypto");
 const { observe } = require("../lib/observe");
-const { notify, notificationConfiguration, LIMITS } = require("../lib/notifications");
-function createHandler({ env = process.env, observeImpl = observe, notifyImpl = notify, clock = Date.now, log = console.log } = {}) {
+const { notify, notificationConfigurationIssue, LIMITS } = require("../lib/notifications");
+const { WATCHDOG_WORKFLOW } = require("../lib/github-metadata");
+const { recoverWatchdog } = require("../lib/watchdog-recovery");
+function createHandler({ env = process.env, observeImpl = observe, notifyImpl = notify, recoverImpl = recoverWatchdog,
+  clock = Date.now, log = console.log } = {}) {
   return async function handler(req, res) {
     const deadline = clock() + LIMITS.handlerMs;
     res.setHeader("cache-control", "no-store");
@@ -15,43 +18,52 @@ function createHandler({ env = process.env, observeImpl = observe, notifyImpl = 
     if (!expected || expected.length < 32 || typeof supplied !== "string") return send(401, { status: "UNAUTHORIZED" });
     const a = Buffer.from("Bearer " + expected), b = Buffer.from(supplied);
     if (a.length !== b.length || !timingSafeEqual(a, b)) return send(401, { status: "UNAUTHORIZED" });
-    if (env.SCHEDULE_LIVENESS_ENABLED !== "true" || env.VERCEL_ENV !== "production") return send(503, { status: "DISABLED" });
+    function reject(status, reason, check) {
+      const diagnostic = reason ? { status, reason } : { status };
+      log(JSON.stringify({ stage: "SCHEDULE_LIVENESS_PREFLIGHT", ...diagnostic, ...(check ? { check } : {}) }));
+      return send(503, diagnostic);
+    }
+    if (env.SCHEDULE_LIVENESS_ENABLED !== "true" || env.VERCEL_ENV !== "production") return reject("DISABLED");
     const unsafe = Object.entries(env).some(([key, value]) => value &&
       /SUPABASE|DATABASE|POSTGRES|^PG(HOST|USER|PASSWORD)|APPROVER|EXECUTOR|EBAY_CLIENT|ADMIN_TOKEN|ADMIN_SESSION|AUTOMATION_REVIEW_GITHUB_TOKEN|SOURCE_URL|FEED_URL/i.test(key));
-    if (unsafe) return send(503, { status: "ENVIRONMENT_ISOLATION_FAILED" });
+    if (unsafe) return reject("ENVIRONMENT_ISOLATION_FAILED");
     let notificationEnv = env;
     if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") {
       const name = "x-vercel-oidc-token";
       let contextToken;
       try { contextToken = require("@vercel/oidc").getContext().headers?.[name]; } catch {
-        return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "RUNTIME_OIDC_INVALID" });
+        return reject("NOTIFICATION_CONFIGURATION_REQUIRED", "RUNTIME_OIDC_INVALID");
       }
       const requestToken = req.headers?.[name];
       const duplicate = Array.isArray(req.rawHeaders) && req.rawHeaders.filter((value, i) =>
         i % 2 === 0 && typeof value === "string" && value.toLowerCase() === name).length > 1;
       if (duplicate || Array.isArray(contextToken) || Array.isArray(requestToken)
         || (contextToken !== undefined && requestToken !== undefined && contextToken !== requestToken))
-        return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "RUNTIME_OIDC_AMBIGUOUS" });
+        return reject("NOTIFICATION_CONFIGURATION_REQUIRED", "RUNTIME_OIDC_AMBIGUOUS");
       // The SDK context is request-local; standalone Node handlers also expose the platform header on req.
       // Never use the async refresh/CLI resolver or an environment fallback for runtime authentication.
       const token = contextToken === undefined ? requestToken : contextToken;
-      if (token === undefined) return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "RUNTIME_OIDC_MISSING" });
+      if (token === undefined) return reject("NOTIFICATION_CONFIGURATION_REQUIRED", "RUNTIME_OIDC_MISSING");
       try {
         if (typeof token !== "string" || token.length > 16 * 1024 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) throw new Error();
         const { decodeProtectedHeader, decodeJwt } = require("jose");
         const header = decodeProtectedHeader(token), claims = decodeJwt(token);
         if (typeof header.alg !== "string" || !header.alg || header.alg === "none" || !Number.isFinite(claims.exp) || claims.exp * 1000 <= clock()) throw new Error();
       } catch {
-        return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "RUNTIME_OIDC_INVALID" });
+        return reject("NOTIFICATION_CONFIGURATION_REQUIRED", "RUNTIME_OIDC_INVALID");
       }
       // Shape/expiry checks do not grant access: Blob validates signature, issuer and isolated-store authorization.
       notificationEnv = { ...env, VERCEL_OIDC_TOKEN: token };
+      const issue = notificationConfigurationIssue(notificationEnv);
+      if (issue) return reject("NOTIFICATION_CONFIGURATION_REQUIRED", "NOTIFICATION_CONFIGURATION_INVALID", issue);
     }
-    if (notificationConfiguration(notificationEnv) === "CONFIGURATION_REQUIRED")
-      return send(503, { status: "NOTIFICATION_CONFIGURATION_REQUIRED", reason: "NOTIFICATION_CONFIGURATION_INVALID" });
     try {
       const report = await observeImpl({ env });
       if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") report.notification = await notifyImpl({ report, env: notificationEnv, clock, deadline });
+      if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true" && env.SCHEDULE_ADMISSION_ENABLED === "true"
+        && env.SCHEDULE_WATCHDOG_RECOVERY_ENABLED === "true" && report.observations?.some(row => row.workflow === WATCHDOG_WORKFLOW && row.status === "BROKEN")) {
+        report.watchdog_recovery = await recoverImpl({ env: notificationEnv, clock, deadline });
+      }
       const body = JSON.stringify(report);
       if (Buffer.byteLength(body) > 16 * 1024) return send(503, { status: "REPORT_SIZE_EXCEEDED" });
       log(body); // One bounded report; no raw responses, token or delivered-notification claim.

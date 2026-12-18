@@ -5,15 +5,19 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { performance } = require("node:perf_hooks");
 const { gzipSync } = require("node:zlib");
+const { createHash } = require("node:crypto");
+const { WATCHDOG_WORKFLOW } = require("./lib/github-metadata");
 const ROOT = path.resolve(__dirname, "../..");
 const FILES = Object.freeze([
   "ops/schedule-liveness/api/liveness.js", "ops/schedule-liveness/lib/observe.js",
-  "ops/schedule-liveness/lib/notifications.js",
+  "ops/schedule-liveness/lib/notifications.js", "ops/schedule-liveness/lib/watchdog-recovery.js",
+  "ops/schedule-liveness/lib/recovery-policy.js", "ops/schedule-liveness/lib/recovery-admission.js",
   "ops/schedule-liveness/lib/github-metadata.js", "scripts/lib/automation-schedule-liveness.js",
   "config/automation-reliability-watchdog.json"
 ]);
 const ADMISSION_FILES = Object.freeze([
-  "ops/schedule-liveness/api/recovery-admission.js", "ops/schedule-liveness/lib/recovery-admission.js", ...FILES.slice(1),
+  "ops/schedule-liveness/api/recovery-admission.js",
+  ...FILES.slice(1).filter(file => !file.endsWith("/watchdog-recovery.js") && !file.endsWith("/recovery-policy.js")),
 ]);
 
 function emitFunction(target, name, files, dependencies, environment, maxDuration) {
@@ -45,8 +49,11 @@ function build(output = path.join(__dirname, ".vercel/output")) {
   for (const file of dependencies) {
     if (lock.packages[file].dev || lock.packages[file].link || file.includes("..")) throw new Error("Unexpected operational dependency");
   }
+  const watchdogWorkflow = Buffer.from(fs.readFileSync(path.join(ROOT, ".github/workflows", WATCHDOG_WORKFLOW), "utf8").replace(/\r\n/g, "\n"));
+  const workflowBlobSha = createHash("sha1").update(`blob ${watchdogWorkflow.length}\0`).update(watchdogWorkflow).digest("hex");
   const { bytes, gzip } = emitFunction(target, "liveness", FILES, dependencies, {
-    SCHEDULE_LIVENESS_ENABLED: "false", SCHEDULE_NOTIFICATIONS_ENABLED: "false",
+    SCHEDULE_LIVENESS_ENABLED: "false", SCHEDULE_NOTIFICATIONS_ENABLED: "false", SCHEDULE_ADMISSION_ENABLED: "false",
+    SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "false", SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: workflowBlobSha,
   }, 45);
   emitFunction(target, "recovery-admission", ADMISSION_FILES, dependencies, { SCHEDULE_ADMISSION_ENABLED: "false" }, 20);
   fs.writeFileSync(path.join(target, "config.json"), JSON.stringify({ version: 3, crons: [] }));

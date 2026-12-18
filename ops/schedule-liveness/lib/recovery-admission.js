@@ -44,6 +44,12 @@ function validId(value, pattern) {
   return typeof value === "string" && pattern.test(value);
 }
 
+function validDispatchOutcome(outcome, intent) {
+  return !!outcome && ["ACCEPTED", "UNCONFIRMED"].includes(outcome.status)
+    && timestamp(outcome.at) && outcome.at >= intent.at
+    && (outcome.runId === null || (outcome.status === "ACCEPTED" && validId(outcome.runId, RUN_ID)));
+}
+
 function validateLedger(state, workflow, policy) {
   const records = state?.records;
   if (state?.version !== 1 || state.workflow !== workflow || !Array.isArray(records) || records.length > MAX_RECORDS) {
@@ -55,7 +61,8 @@ function validateLedger(state, workflow, policy) {
       || record.slot !== currentSlot(policy, record.at)) throw new Error("RECOVERY_LEDGER_INVALID");
     if (record.kind === "dispatch") {
       if (!validId(record.dispatchId, DISPATCH_ID) || !validSlot(record.occurrence, policy) || record.occurrence > record.slot
-        || (workflow === WORKER ? !validId(record.requestId, DISPATCH_ID) : record.requestId !== undefined)) {
+        || (workflow === WORKER ? !validId(record.requestId, DISPATCH_ID) : record.requestId !== undefined)
+        || (record.outcome !== undefined && !validDispatchOutcome(record.outcome, record))) {
         throw new Error("RECOVERY_LEDGER_INVALID");
       }
     } else if (!supportsExecutionEvent(workflow, record.kind) || !validId(record.runId, RUN_ID)
@@ -116,9 +123,11 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
       record = { kind, slot, at: now, occurrence, dispatchId: randomUUID(), ...(requiresRequestId ? { requestId } : {}) };
     } else {
       if (records.some(item => item.runId === runId)) return { status: "RUN_ALREADY_ADMITTED" };
+      if (kind === "schedule" && currentSlot(policy, createdAt) !== slot) return { status: "NATIVE_RUN_OUTSIDE_SLOT" };
       if (kind === "workflow_dispatch") {
         const intent = records.find(item => item.kind === "dispatch" && item.dispatchId === dispatchId);
-        if (!intent || intent.slot !== slot || intent.requestId !== requestId || createdAt < Math.floor(intent.at / 1000) * 1000) {
+        if (!intent || intent.slot !== slot || intent.requestId !== requestId || createdAt < Math.floor(intent.at / 1000) * 1000
+          || (intent.outcome?.runId && intent.outcome.runId !== runId)) {
           return { status: "RECOVERY_DISPATCH_INTENT_REQUIRED" };
         }
       }
@@ -134,4 +143,26 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
   }
 }
 
-module.exports = { RECOVERY_WORKFLOWS, supportsExecutionEvent, createAdmissionStore, reserveScheduleAdmission };
+async function recordDispatchOutcome(workflow, dispatchId, result, { store, clock = Date.now, deadline } = {}) {
+  const policy = ENTRIES.get(workflow);
+  const now = clock();
+  const budget = Math.min(STORE_DEADLINE_MS, deadline - now);
+  if (!policy || !validId(dispatchId, DISPATCH_ID) || !Number.isSafeInteger(budget) || budget < 1) return false;
+  const signal = AbortSignal.timeout(budget);
+  try {
+    const { state, etag } = await store.read(signal);
+    if (!etag || signal.aborted) return false;
+    const { records } = validateLedger(state, workflow, policy);
+    const index = records.findIndex(record => record.kind === "dispatch" && record.dispatchId === dispatchId);
+    if (index < 0 || records[index].outcome !== undefined) return false;
+    const outcome = { status: result.status, runId: result.runId, at: now };
+    if (!validDispatchOutcome(outcome, records[index])) return false;
+    const next = { ...state, records: records.with(index, { ...records[index], outcome }) };
+    const written = await store.write(next, etag, signal);
+    return !signal.aborted && typeof written === "string" && !!written && written !== etag;
+  } catch {
+    return false;
+  }
+}
+
+module.exports = { RECOVERY_WORKFLOWS, supportsExecutionEvent, createAdmissionStore, reserveScheduleAdmission, recordDispatchOutcome };
