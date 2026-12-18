@@ -263,7 +263,7 @@ test("admission client waits once for an acknowledged dispatch and does not repe
   }
 });
 
-test("scheduled and recovery deliveries compete for one durable execution admission", { timeout: 3000 }, async () => {
+test("scheduled and recovery deliveries compete for one durable execution admission", { timeout: 3000 }, async t => {
   const [watchdog, worker] = recoveryChecks(config);
   const env = { BLOB_STORE_ID: "store_offline", VERCEL_OIDC_TOKEN: "offline_fixture", VERCEL_BLOB_RETRIES: "0" };
   const now = Date.parse("2026-12-03T00:10:00Z");
@@ -394,6 +394,18 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
   const nativeAfterRecovery = { kind: "schedule", runId: "607", createdAt: recoveryFinished + 1000 };
   assert.equal((await recoveringWatchdog.reserve(nativeAfterRecovery, admissionTime, async () => null)).status, "RECOVERY_STILL_RUNNING");
   assert.equal((await recoveringWatchdog.reserve(nativeAfterRecovery, admissionTime)).status, "RECOVERY_COMPLETION_UNVERIFIED");
+  let elapsed = 0;
+  const monotonic = t.mock.method(performance, "now", () => elapsed);
+  try {
+    const timedOut = await recoveringWatchdog.reserve(nativeAfterRecovery, admissionTime, async runId => {
+      elapsed += 3501;
+      return readCompletion(runId);
+    });
+    assert.equal(timedOut.status, "ADMISSION_STORAGE_UNAVAILABLE");
+    assert.deepEqual(recoveringWatchdog.records().filter(record => record.kind !== "dispatch").map(record => record.runId), ["605"]);
+  } finally {
+    monotonic.mock.restore();
+  }
   assert.equal((await recoveringWatchdog.reserve(nativeAfterRecovery, admissionTime, readCompletion)).status, "EXECUTION_RESERVED");
   assert.deepEqual(recoveringWatchdog.records().filter(record => record.kind !== "dispatch").map(record => record.runId), ["605", "607"]);
 

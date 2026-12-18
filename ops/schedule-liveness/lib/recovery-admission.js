@@ -133,11 +133,12 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
     return { status: "INVALID_ADMISSION_REQUEST" };
   }
 
-  const storageStarted = performance.now();
-  let signal = AbortSignal.timeout(STORE_DEADLINE_MS);
+  const storageDeadline = performance.now() + STORE_DEADLINE_MS;
+  const signal = AbortSignal.timeout(STORE_DEADLINE_MS);
+  const storageExpired = () => signal.aborted || performance.now() >= storageDeadline;
   try {
     const { state, etag } = await store.read(signal);
-    if (signal.aborted) return { status: "ADMISSION_STORAGE_UNAVAILABLE" };
+    if (storageExpired()) return { status: "ADMISSION_STORAGE_UNAVAILABLE" };
     if (typeof etag !== "string" || !etag) return { status: "RECOVERY_LEDGER_NOT_INITIALIZED" };
     const { records } = validateLedger(state, workflow, policy);
     if (records.at(-1)?.at > now) return { status: "ADMISSION_CLOCK_OUT_OF_ORDER" };
@@ -156,13 +157,10 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
       if (kind === "schedule" && currentSlot(policy, createdAt) !== slot) return { status: "NATIVE_RUN_OUTSIDE_SLOT" };
       if (kind !== "workflow_dispatch" && lastExecution?.kind === "workflow_dispatch") {
         // GitHub can queue the native run behind recovery across a schedule boundary.
-        // Keep the original ETag so an intervening admission still wins the CAS.
-        const remainingStorageMs = Math.floor(STORE_DEADLINE_MS - (performance.now() - storageStarted));
-        if (remainingStorageMs < 1) return { status: "ADMISSION_STORAGE_UNAVAILABLE" };
+        // Keep the original ETag and deadline across the completion lookup.
         const overlap = await recoveryOverlap(lastExecution, createdAt, readRecoveryCompletion, clock);
         if (overlap) return { status: overlap };
         if (currentSlot(policy, clock()) !== slot) return { status: "NATIVE_RUN_OUTSIDE_SLOT" };
-        signal = AbortSignal.timeout(remainingStorageMs);
       }
       if (kind === "workflow_dispatch") {
         const intent = records.find(item => item.kind === "dispatch" && item.dispatchId === dispatchId);
@@ -181,8 +179,9 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
     }
 
     const next = { ...state, records: [...records.slice(1 - MAX_RECORDS), record] };
+    if (storageExpired()) return { status: "ADMISSION_STORAGE_UNAVAILABLE" };
     const written = await store.write(next, etag, signal);
-    if (signal.aborted || typeof written !== "string" || !written || written === etag) return { status: "ADMISSION_WRITE_UNCONFIRMED" };
+    if (storageExpired() || typeof written !== "string" || !written || written === etag) return { status: "ADMISSION_WRITE_UNCONFIRMED" };
     return { status: kind === "dispatch" ? "DISPATCH_RESERVED" : "EXECUTION_RESERVED", record };
   } catch (error) {
     return { status: error?.code === "STATE_CONFLICT" ? "ADMISSION_LOST_RACE" : "ADMISSION_STORAGE_UNAVAILABLE" };

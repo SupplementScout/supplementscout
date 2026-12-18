@@ -137,6 +137,13 @@ GitHub App token remains read-only. Only the separate admission job requests
 `id-token: write`. Existing manual and owner-approved execution paths retain
 their exact request checks.
 
+GitHub's repository configuration returned `use_default: true` for OIDC
+subject claims. Metadata from the existing Watchdog schedule, Review Queue
+fallback and both manual dispatch paths matched the exact workflow paths,
+repository ID, `main` branch and first-attempt fields checked by admission.
+These reads verify the configured subject template and REST record shape.
+The runner still has to present a live token in the controlled release test.
+
 Draft PR #717 wires Review Queue's native schedule, eligible Watchdog fallback
 and marked single-request dispatch to the same admission workflow. The
 separate `SCHEDULE_REVIEW_QUEUE_ADMISSION_ENABLED` repository variable is
@@ -168,6 +175,10 @@ Missing or mismatched completion evidence withholds execution. A native run
 created after confirmed completion can proceed through the original ETag
 check. The simulation covers a native run created at 00:11 UTC during a
 recovery that ends at 00:30 UTC, with admission delayed until 00:36 UTC.
+The origin read, recovery-completion lookup and conditional write share the
+same 3.5-second deadline. A lookup that consumes that deadline cannot start
+another write window. The regression advances elapsed time during the lookup
+and verifies that the ledger contains only the previous execution receipt.
 The independent observer checks the exact Watchdog and Review Queue execution
 steps. If admission completes successfully and the requested job is skipped,
 the observer retains the scheduled run ID and reports unverified execution.
