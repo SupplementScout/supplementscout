@@ -126,10 +126,6 @@ function assessScheduleRecovery(check, evidence) {
     return hold("HOLD_INCOMPLETE_OR_UNBOUND_RUNS");
   }
 
-  if (active.length || history.some(run => run.status !== TERMINAL_STATUS)) {
-    return hold("HOLD_EXISTING_ACTIVE_RUN");
-  }
-
   const liveness = workflowLivenessResult(check, history, new Date(checkedAt));
   const latestNative = history.find(run => String(run.id) === liveness.last_scheduled_run_id);
   const native = {
@@ -138,6 +134,12 @@ function assessScheduleRecovery(check, evidence) {
     last_scheduled_created_at: liveness.last_scheduled_run_created_at,
     last_scheduled_conclusion: latestNative?.conclusion ?? null,
   };
+  const occurrence = liveness.status === "BROKEN" ? expectedRecoveryOccurrence(check, evidence.definition, checkedAt) : null;
+  const gap = occurrence && historySince <= Date.parse(occurrence.scheduled_at)
+    ? { workflow_id: workflow.id, candidate_occurrence: occurrence } : null;
+  if (active.length || history.some(run => run.status !== TERMINAL_STATUS)) {
+    return hold("HOLD_EXISTING_ACTIVE_RUN", { ...native, ...gap });
+  }
   if (liveness.status !== "BROKEN") {
     if (latestNative?.conclusion !== "success") return hold("HOLD_NATIVE_EXECUTION_FAILED", native);
     return hold(liveness.status === "HEALTHY" ? "HOLD_NATIVE_DELIVERY_PRESENT" : "HOLD_GITHUB_DELAY_ALLOWANCE", native);
@@ -145,15 +147,10 @@ function assessScheduleRecovery(check, evidence) {
 
   const cooldownStarts = checkedAt - check.cadence_minutes * MINUTE_MS;
   if (history.some(run => run.event !== "schedule" && Date.parse(run.created_at) >= cooldownStarts)) {
-    return hold("HOLD_RECENT_ALTERNATE_RUN", native);
+    return hold("HOLD_RECENT_ALTERNATE_RUN", { ...native, ...gap });
   }
-  const occurrence = expectedRecoveryOccurrence(check, evidence.definition, checkedAt);
-  if (!occurrence || historySince > Date.parse(occurrence.scheduled_at)) {
-    return hold("HOLD_UNBOUND_OR_UNCOVERED_OCCURRENCE", native);
-  }
-  return hold("CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION", {
-    ...native, workflow_id: workflow.id, candidate_occurrence: occurrence,
-  });
+  if (!gap) return hold("HOLD_UNBOUND_OR_UNCOVERED_OCCURRENCE", native);
+  return hold("CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION", { ...native, ...gap });
 }
 
 async function readScheduleEvidence(check, read, clock = Date.now) {

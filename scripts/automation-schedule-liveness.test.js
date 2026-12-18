@@ -9,7 +9,7 @@ const config = require("../config/automation-reliability-watchdog.json");
 const { observe, targets } = require("../ops/schedule-liveness/lib/observe");
 const { REPOSITORY, LIMITS, createGithubMetadataClient } = require("../ops/schedule-liveness/lib/github-metadata");
 const { createHandler } = require("../ops/schedule-liveness/api/liveness");
-const { notify, emptyState, RECIPIENT } = require("../ops/schedule-liveness/lib/notifications");
+const { notify, emptyState, RECIPIENT, LIMITS: NOTIFICATION_LIMITS } = require("../ops/schedule-liveness/lib/notifications");
 const { build, FILES, ADMISSION_FILES } = require("../ops/schedule-liveness/build");
 const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./automation-schedule-recovery-dry-run");
 const { createAdmissionStore, reserveScheduleAdmission } = require("../ops/schedule-liveness/lib/recovery-admission");
@@ -273,9 +273,9 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   const sha = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
   const env = { ...ENV, VERCEL_ENV: "production", VERCEL_OIDC_TOKEN: "offline-runtime-token", SCHEDULE_ADMISSION_ENABLED: "true",
     SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "true", SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: sha };
-  const now = +NOW;
-
   function fixture({ errorAfterDispatch = false, ambiguousBlob = false, waiting = false, extraPermission = false } = {}) {
+    let now = +NOW;
+    let alternate, jobs;
     let state = { version: 1, workflow: watchdog.workflow, records: [] }, version = 1;
     const requests = [], dispatches = [];
     const clock = () => now;
@@ -322,14 +322,25 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
         assert.equal(url.searchParams.get("ref"), "main");
         return Response.json({ type: "file", path: workflowPath, sha, size: bytes.length, encoding: "base64", content: bytes.toString("base64") });
       }
+      if (url.pathname === `/repos/${REPOSITORY}/actions/runs/72001/attempts/1/jobs`) {
+        assert.equal(url.search, "?per_page=100&page=1");
+        return Response.json({ total_count: jobs.length, jobs });
+      }
       assert.equal(url.pathname, `${workflowUrl}/runs`);
-      const runs = waiting && url.searchParams.get("status") === "waiting" ? [{ ...scheduled(801),
+      let runs = waiting && url.searchParams.get("status") === "waiting" ? [{ ...scheduled(801),
         workflow_id: 501, status: "waiting", head_repository: { full_name: REPOSITORY } }] : [];
+      if (alternate && (url.searchParams.has("created") || url.searchParams.get("status") === alternate.status)) runs = [alternate];
       return Response.json({ total_count: runs.length, workflow_runs: runs });
     }
     return { requests, dispatches, examine: () => state.records,
+      advance: minutes => { now += minutes * 60000; },
+      alternate: (overrides = {}) => {
+        alternate = { ...scheduled(72001, 0), workflow_id: 501, event: "workflow_dispatch", run_attempt: 1,
+          head_repository: { full_name: REPOSITORY }, ...overrides };
+      },
+      jobs: values => { jobs = values; },
       receive: (runId, dispatchId) => reserveScheduleAdmission(watchdog.workflow,
-        { kind: "workflow_dispatch", runId, createdAt: now, dispatchId }, { store, clock }),
+        { kind: "workflow_dispatch", runId, createdAt: +NOW, dispatchId }, { store, clock }),
       recover: optionalEnv => recoverWatchdog({ env: { ...env, ...optionalEnv }, clock, deadline: now + 18000,
         fetchImpl, jwtProvider, openStore: workflow => { assert.equal(workflow, watchdog.workflow); return store; } }) };
   }
@@ -337,24 +348,59 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   const concurrent = fixture();
   const pair = await Promise.all([concurrent.recover(), concurrent.recover()]);
   assert.equal(pair.filter(row => row.status === "WATCHDOG_DISPATCH_ACCEPTED").length, 1);
+  assert.equal(pair.filter(row => row.status === "WATCHDOG_RECOVERY_PENDING").length, 1);
   assert.deepEqual(pair.find(row => row.status === "WATCHDOG_DISPATCH_ACCEPTED"), {
     status: "WATCHDOG_DISPATCH_ACCEPTED", scheduled_at: "2026-12-02T12:11:00.000Z", run_id: "72001", outcome_recorded: true,
   });
   assert.equal(concurrent.dispatches.length, 1);
   assert.equal(concurrent.examine().length, 1);
-  assert.deepEqual(concurrent.examine()[0].outcome, { status: "ACCEPTED", runId: "72001", at: now });
+  assert.deepEqual(concurrent.examine()[0].outcome, { status: "ACCEPTED", runId: "72001", at: +NOW });
   const intentId = concurrent.examine()[0].dispatchId;
+  const successJob = { name: "watchdog", run_id: 72001, head_sha: SHA, status: "completed", conclusion: "success",
+    steps: [{ name: "Check retailer automation reliability read-only", conclusion: "success" }] };
+  concurrent.alternate({ status: "in_progress", conclusion: null });
+  assert.equal((await concurrent.recover()).status, "WATCHDOG_RECOVERY_PENDING");
+  concurrent.alternate();
+  concurrent.jobs([successJob]);
+  assert.equal((await concurrent.recover()).status, "HOLD_RECENT_ALTERNATE_RUN"); // Completed workflow without an execution receipt.
   assert.equal((await concurrent.receive("72002", intentId)).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
   assert.equal((await concurrent.receive("72001", intentId)).status, "EXECUTION_RESERVED");
+  concurrent.alternate({ status: "queued", conclusion: null });
+  concurrent.advance(30);
+  assert.equal((await concurrent.recover()).status, "HOLD_EXISTING_ACTIVE_RUN"); // Bounded acceptance grace expired.
+  concurrent.alternate({ conclusion: "failure" });
+  assert.equal((await concurrent.recover()).status, "HOLD_RECENT_ALTERNATE_RUN");
+  concurrent.alternate({ run_attempt: 2 });
+  assert.equal((await concurrent.recover()).status, "HOLD_RECENT_ALTERNATE_RUN");
+  concurrent.alternate();
+  for (const badJobs of [
+    [{ ...successJob, name: "schedule-admission / admit" }],
+    [{ ...successJob, run_id: 72002 }],
+    [{ ...successJob, head_sha: "b".repeat(40) }],
+    [{ ...successJob, steps: [{ ...successJob.steps[0], conclusion: "skipped" }] }],
+    [successJob, successJob],
+  ]) {
+    concurrent.jobs(badJobs);
+    assert.equal((await concurrent.recover()).status, "HOLD_RECENT_ALTERNATE_RUN");
+  }
+  concurrent.jobs([successJob]);
+  assert.deepEqual(await concurrent.recover(), {
+    status: "WATCHDOG_RECOVERY_VERIFIED", scheduled_at: "2026-12-02T12:11:00.000Z", run_id: "72001",
+  });
+  concurrent.advance(4 * 60);
+  assert.equal((await concurrent.recover()).status, "HOLD_RECENT_ALTERNATE_RUN"); // A later gap has its own occurrence.
+  assert.equal(concurrent.dispatches.length, 1);
 
   const unknown = fixture({ errorAfterDispatch: true });
   assert.equal((await unknown.recover()).status, "WATCHDOG_DISPATCH_UNCONFIRMED");
   assert.equal((await unknown.recover()).status, "RECOVERY_ALREADY_COVERED");
   assert.equal(unknown.dispatches.length, 1);
-  assert.deepEqual(unknown.examine()[0].outcome, { status: "UNCONFIRMED", runId: null, at: now });
+  assert.deepEqual(unknown.examine()[0].outcome, { status: "UNCONFIRMED", runId: null, at: +NOW });
 
   const blob = fixture({ ambiguousBlob: true });
   assert.equal((await blob.recover()).status, "ADMISSION_STORAGE_UNAVAILABLE");
+  assert.equal((await blob.recover()).status, "WATCHDOG_RECOVERY_PENDING");
+  blob.advance(0.5);
   assert.equal((await blob.recover()).status, "RECOVERY_ALREADY_COVERED");
   assert.deepEqual(blob.dispatches, []);
 
@@ -747,6 +793,72 @@ test("authenticated preflight logs only a safe failure code before observation",
   assert.equal(logs.at(-1).check, "SMTP_APP_PASSWORD_FORMAT");
   assert.ok(!JSON.stringify(logs).includes(password));
   assert.ok(!JSON.stringify(logs).includes(token));
+});
+test("the hourly handler defers only a covered Watchdog gap and preserves the SMTP budget", async () => {
+  const workflow = config.independent_schedule_liveness.watchdog.workflow;
+  const encode = value => Buffer.from(JSON.stringify(value)).toString("base64url");
+  const token = `${encode({ alg: "RS256" })}.${encode({ exp: +NOW / 1000 + 60 })}.fixture`;
+  const env = { ...invokeEnv, SCHEDULE_NOTIFICATIONS_ENABLED: "true", SCHEDULE_SMTP_SENDER_AUTHORIZED: "true",
+    SCHEDULE_SMTP_USER: "offline@supplementscout.co.uk", SCHEDULE_SMTP_APP_PASSWORD: "a".repeat(20),
+    BLOB_STORE_ID: "store_fixture", VERCEL_BLOB_RETRIES: "0", SCHEDULE_ADMISSION_ENABLED: "true", SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "true" };
+  const request = { method: "GET", url: "/api/liveness", headers: { authorization: `Bearer ${env.CRON_SECRET}`, "x-vercel-oidc-token": token } };
+  for (const scenario of [
+    { result: { status: "WATCHDOG_DISPATCH_ACCEPTED", outcome_recorded: true, run_id: "72001" }, defer: true },
+    { result: { status: "WATCHDOG_RECOVERY_PENDING" }, defer: true, openIncident: true },
+    { result: { status: "WATCHDOG_RECOVERY_VERIFIED", run_id: "72001" }, defer: true, retailerIncident: true },
+    { result: { status: "WATCHDOG_RECOVERY_VERIFIED", run_id: "72001" }, defer: true, executionFailure: true },
+    { result: { status: "WATCHDOG_DISPATCH_ACCEPTED", outcome_recorded: false, run_id: "72001" } },
+    { result: { status: "WATCHDOG_DISPATCH_UNCONFIRMED" } },
+    { result: { status: "HOLD_RECENT_ALTERNATE_RUN" } },
+    { result: { status: "WATCHDOG_RECOVERY_EVIDENCE_UNAVAILABLE" }, throw: true },
+    { result: { status: "WATCHDOG_RECOVERY_PENDING" }, disabled: true },
+  ]) {
+    const report = await fixture().read();
+    if (scenario.disabled) report.watchdog_recovery = scenario.result;
+    const watchdogRow = report.observations.find(row => row.workflow === workflow);
+    watchdogRow.status = "BROKEN";
+    watchdogRow.owner_attention_required = true;
+    watchdogRow.reasons = scenario.executionFailure
+      ? ["WATCHDOG_SCHEDULE_BROKEN", "SELECTED_EXECUTION_FAILED_OR_INCOMPLETE"] : ["WATCHDOG_SCHEDULE_BROKEN"];
+    if (scenario.retailerIncident) Object.assign(row(report, 3), { status: "BROKEN", owner_attention_required: true, reasons: ["RETAILER_SCHEDULE_LIVENESS_BROKEN"] });
+    let state = emptyState(), revision = 1;
+    const incidentKey = `${watchdogRow.name}:${workflow}`;
+    const openIncident = { signature: "b".repeat(64), status: "BROKEN" };
+    if (scenario.openIncident) state.active[incidentKey] = openIncident;
+    const sent = [], order = [];
+    const store = { read: async () => ({ state: structuredClone(state), etag: String(revision) }), write: async (next, etag) => {
+      assert.equal(etag, String(revision));
+      state = next; return String(++revision);
+    } };
+    const handler = createHandler({
+      env: { ...env, ...(scenario.disabled ? { SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "false" } : {}) },
+      clock: () => +NOW, log() {},
+      observeImpl: async () => report,
+      recoverImpl: async ({ deadline }) => {
+        order.push("recovery");
+        assert.equal(deadline, +NOW + NOTIFICATION_LIMITS.handlerMs - NOTIFICATION_LIMITS.notificationMs);
+        if (scenario.throw) throw Error("offline fixture");
+        return scenario.result;
+      },
+      notifyImpl: options => {
+        order.push("notification");
+        assert.equal(options.deadline, +NOW + NOTIFICATION_LIMITS.handlerMs);
+        return notify({ ...options, store, send: async mail => { sent.push(mail); return "SMTP_ACCEPTED"; } });
+      },
+    });
+    const res = responseRecorder();
+    await handler(request, res);
+    assert.deepEqual(order, scenario.disabled ? ["notification"] : ["recovery", "notification"]);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.observations.find(row => row.workflow === workflow).status, "BROKEN");
+    const onlyCoveredGap = scenario.defer && !scenario.retailerIncident && !scenario.executionFailure;
+    assert.equal(res.body.notification.status, onlyCoveredGap ? "DEFERRED_WATCHDOG_RECOVERY" : "SMTP_ACCEPTED");
+    assert.equal(sent.length, onlyCoveredGap ? 0 : 1);
+    if (scenario.openIncident) assert.deepEqual(state.active[incidentKey], openIncident);
+    else if (scenario.defer && !scenario.executionFailure) assert.equal(state.active[incidentKey], undefined);
+    if (scenario.retailerIncident) assert.ok(!sent[0].text.includes(workflow));
+    if (!scenario.defer || scenario.executionFailure) assert.ok(sent[0].text.includes(workflow));
+  }
 });
 test("X: existing watchdog exports the identical shared functions",()=>{
   const result=spawnSync(process.execPath,["-e",`const a=require('./scripts/automation-reliability-watchdog'),b=require('./scripts/lib/automation-schedule-liveness');for(const k of ['retailerScheduleLiveness','workflowLivenessResult','workflowProfileSelection','scheduledJobCron','workflowRunSummary','workflowAttempt','stageDefinitions'])if(a[k]!==b[k])throw Error(k);`],{cwd:path.join(__dirname,".."),encoding:"utf8"});

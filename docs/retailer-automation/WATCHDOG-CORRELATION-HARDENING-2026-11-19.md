@@ -178,6 +178,18 @@ default to disabled. End-to-end verification with the GitHub runner and
 the isolated function, actual sender permissions, a seeded production ledger
 and Review Queue dispatch are pending.
 
+When Watchdog recovery is enabled, the observer evaluates it before SMTP and
+reserves the full 14-second notification window. A fresh dispatch reservation
+defers a gap alert for up to 30 seconds while another observer records the
+outcome. A recorded GitHub acceptance with the exact run ID permits up to
+30 minutes for execution. After that grace period, deferral requires the
+execution receipt for the same occurrence and a successful Watchdog step on
+the first GitHub run attempt. Successful admission alone does not supply that
+evidence. Failed, unconfirmed or expired recovery leaves the gap eligible
+for the existing notification rules. The raw observation retains the natural
+schedule result. Other alerts and previously open notification incidents
+remain eligible under the same notification rules.
+
 ## 18 December 2026 — Phase A controlled-test qualification
 
 The 17 December production build verified build-time OIDC and the exact

@@ -38,6 +38,8 @@ function createGithubMetadataClient({ workflows, admissionRunId, watchdogRecover
     if (new Set(q.keys()).size !== [...q.keys()].length) return false;
     if (watchdogRecovery) {
       if (p === recoveryPath && !url.search) return true;
+      const recoveryJobs = /^actions\/runs\/(\d+)\/attempts\/1\/jobs$/.exec(p);
+      if (recoveryJobs) return runs.has(recoveryJobs[1]) && q.size === 2 && q.get("per_page") === "100" && q.get("page") === "1";
       if (p === `contents/.github/workflows/${WATCHDOG_WORKFLOW}` && q.size === 1 && q.get("ref") === "main") return true;
       if (p === `${recoveryPath}/runs` && q.size === 3 && q.get("branch") === "main") {
         if (q.get("per_page") === "1" && RECOVERY_ACTIVE_STATUSES.includes(q.get("status"))) return true;

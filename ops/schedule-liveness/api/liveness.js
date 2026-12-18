@@ -4,7 +4,7 @@ const { timingSafeEqual } = require("node:crypto");
 const { observe } = require("../lib/observe");
 const { notify, notificationConfigurationIssue, LIMITS } = require("../lib/notifications");
 const { WATCHDOG_WORKFLOW } = require("../lib/github-metadata");
-const { recoverWatchdog } = require("../lib/watchdog-recovery");
+const { recoverWatchdog, coversWatchdogGap } = require("../lib/watchdog-recovery");
 function createHandler({ env = process.env, observeImpl = observe, notifyImpl = notify, recoverImpl = recoverWatchdog,
   clock = Date.now, log = console.log } = {}) {
   return async function handler(req, res) {
@@ -59,11 +59,19 @@ function createHandler({ env = process.env, observeImpl = observe, notifyImpl = 
     }
     try {
       const report = await observeImpl({ env });
-      if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") report.notification = await notifyImpl({ report, env: notificationEnv, clock, deadline });
+      let watchdogRecovery;
       if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true" && env.SCHEDULE_ADMISSION_ENABLED === "true"
         && env.SCHEDULE_WATCHDOG_RECOVERY_ENABLED === "true" && report.observations?.some(row => row.workflow === WATCHDOG_WORKFLOW && row.status === "BROKEN")) {
-        report.watchdog_recovery = await recoverImpl({ env: notificationEnv, clock, deadline });
+        try {
+          watchdogRecovery = await recoverImpl({ env: notificationEnv, clock, deadline: deadline - LIMITS.notificationMs });
+        } catch {
+          watchdogRecovery = { status: "WATCHDOG_RECOVERY_EVIDENCE_UNAVAILABLE" };
+        }
+        report.watchdog_recovery = watchdogRecovery;
       }
+      if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") report.notification = await notifyImpl({
+        report, env: notificationEnv, clock, deadline, coveredWatchdogGap: coversWatchdogGap(watchdogRecovery),
+      });
       const body = JSON.stringify(report);
       if (Buffer.byteLength(body) > 16 * 1024) return send(503, { status: "REPORT_SIZE_EXCEEDED" });
       log(body); // One bounded report; no raw responses, token or delivered-notification claim.

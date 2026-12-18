@@ -82,6 +82,21 @@ function createAdmissionStore(workflow, env, sdk) {
     validate: state => validateLedger(state, workflow, policy), maxBytes: 16384 }, env, sdk);
 }
 
+async function readRecoveryReceipt(workflow, occurrence, { store, clock, deadline }) {
+  const policy = ENTRIES.get(workflow);
+  const budget = Math.min(2000, deadline - clock());
+  if (!policy || !validSlot(occurrence, policy) || !Number.isSafeInteger(budget) || budget < 1) return null;
+  const signal = AbortSignal.timeout(budget);
+  const { state, etag } = await store.read(signal);
+  if (!etag || signal.aborted) return null;
+  const { records } = validateLedger(state, workflow, policy);
+  const intent = records.findLast(record => record.kind === "dispatch" && record.occurrence === occurrence);
+  if (!intent || intent.at > clock() || intent.outcome?.at > clock()) return null;
+  const execution = records.find(record => record.kind === "workflow_dispatch" && record.dispatchId === intent.dispatchId
+    && record.runId === intent.outcome?.runId && record.at >= intent.at && record.at <= clock());
+  return { intent, execution };
+}
+
 async function recoveryOverlap(lastExecution, createdAt, readCompletion, clock) {
   let completedAt;
   try {
@@ -190,4 +205,4 @@ async function recordDispatchOutcome(workflow, dispatchId, result, { store, cloc
   }
 }
 
-module.exports = { RECOVERY_WORKFLOWS, supportsExecutionEvent, createAdmissionStore, reserveScheduleAdmission, recordDispatchOutcome };
+module.exports = { RECOVERY_WORKFLOWS, supportsExecutionEvent, createAdmissionStore, readRecoveryReceipt, reserveScheduleAdmission, recordDispatchOutcome };

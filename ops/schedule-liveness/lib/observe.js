@@ -10,6 +10,14 @@ const PLATFORM_EXECUTION = Object.freeze({
   watchdog_schedule: { execution_job: "watchdog", execution_step: "Check retailer automation reliability read-only" },
   review_queue_worker_schedule: { execution_job: "execute-next-approved-review", execution_step: "Execute oldest approved queue request" },
 });
+function platformExecutionSucceeded(jobs, profile) {
+  const matches = jobs.filter(job => job.name === profile.execution_job);
+  if (matches.length !== 1) return false;
+  const job = matches[0];
+  if (job.conclusion !== "success" || job.status !== "completed" || !Array.isArray(job.steps)) return false;
+  const executionSteps = job.steps.filter(step => step.name === profile.execution_step);
+  return executionSteps.length === 1 && executionSteps[0].conclusion === "success";
+}
 function invalid() { const error = new Error("METADATA_INVALID"); error.code = "METADATA_INVALID"; throw error; }
 function reason(error) { return /^[A-Z][A-Z0-9_]{2,60}$/.test(error?.code || "") ? error.code : "METADATA_INVALID"; }
 function targets(settings, env) {
@@ -118,10 +126,7 @@ async function observe({ env, fetchImpl, jwtProvider, now = new Date(), clock = 
               const failed = jobs.some(j => j.conclusion && !["success","skipped"].includes(j.conclusion));
               const terminal = jobs.length > 0 && jobs.every(j => j.status === "completed"
                 && ["success","failure","cancelled","skipped","timed_out","neutral","action_required","startup_failure","stale"].includes(j.conclusion));
-              const executionJobs = jobs.filter(job => job.name === p.execution_job);
-              const executionJob = executionJobs.length === 1 ? executionJobs[0] : null;
-              const executed = executionJob?.conclusion === "success" && executionJob.status === "completed"
-                && Array.isArray(executionJob.steps) && executionJob.steps.some(step => step.name === p.execution_step && step.conclusion === "success");
+              const executed = platformExecutionSucceeded(jobs, p);
               attempt = { result: failed ? "FAILED_OR_INCOMPLETE"
                 : run.status === "completed" && executed ? "METADATA_SUCCESS_NOT_COMMERCIAL_PROOF" : "QUEUED_OR_IN_PROGRESS" };
               if ((!terminal || (!failed && !executed)) && run.status === "completed") {
@@ -176,4 +181,4 @@ async function observe({ env, fetchImpl, jwtProvider, now = new Date(), clock = 
     notification: { delivered: false, channel: "NOT_CONFIGURED", candidate: !!attention.length,
       deduplication_key: attention.length ? createHash("sha256").update(JSON.stringify(signature)).digest("hex") : null } };
 }
-module.exports = { observe, targets };
+module.exports = { observe, targets, platformExecutionSucceeded, PLATFORM_EXECUTION };
