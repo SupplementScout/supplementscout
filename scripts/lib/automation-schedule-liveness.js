@@ -10,6 +10,12 @@ const WORKFLOW_STAGE_NAMES = Object.freeze([
   "idempotency",
 ]);
 
+function retailerProfileIsEnabled(profile, env = {}) {
+  return profile.activation_gate === undefined
+    ? profile.enabled !== false
+    : env[profile.activation_gate] === "true";
+}
+
 function retailerScheduleLiveness(profile, stages, settings, now) {
   if (!profile.workflow) return null;
   const listed = stages.latest_listed_ordinary_run;
@@ -306,4 +312,4 @@ async function workflowHistoryListing({ repository, workflow, token, page, event
   return cache.get(key);
 }
 
-module.exports = { WORKFLOW_STAGE_NAMES, retailerScheduleLiveness, workflowLivenessResult, configuredStage, stageDefinitions, resolveWorkflowStage, workflowAttempt, workflowRunSummary, scheduledJobCron, workflowProfileSelection, workflowHistoryListing };
+module.exports = { WORKFLOW_STAGE_NAMES, retailerProfileIsEnabled, retailerScheduleLiveness, workflowLivenessResult, configuredStage, stageDefinitions, resolveWorkflowStage, workflowAttempt, workflowRunSummary, scheduledJobCron, workflowProfileSelection, workflowHistoryListing };

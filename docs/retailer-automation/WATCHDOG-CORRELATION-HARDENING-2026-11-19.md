@@ -1,5 +1,29 @@
 # Shared watchdog correlation hardening
 
+## 18 December 2026 — Phase A controlled-test qualification
+
+The 17 December production build verified build-time OIDC and the exact
+82-byte private notification state. The deployed classifier treats four jobs
+skipped during the PPLabs schedule as incomplete. Replaying those same GitHub
+job records and their exact workflow definition with the current main
+classifier returns `EXPECTED_SKIP` for all four. Bind the next controlled
+test to the current released classifier before using the request allowance.
+[Controlled deployment](https://vercel.com/supplement-scout/supplementscout-schedule-liveness/9cgyDZpkJ7XRPumex6iMDNfhdSmu)
+[Scheduled run](https://github.com/SupplementScout/supplementscout/actions/runs/50193212401)
+
+The isolated observer uses the same profile activation predicate as Watchdog.
+For the controlled release, set `PPLABS_REFRESH_ENABLED` in the isolated
+Production environment to the verified GitHub repository variable. This
+enables observation of the existing schedule. Apply the same configuration
+change to the observer when the owner changes that GitHub gate. The observer
+keeps its existing metadata permissions.
+
+Runtime OIDC, authenticated observation, SMTP acceptance and inbox delivery,
+private state writes and suppression still require the controlled test. Its
+limits are one unauthenticated GET, two authenticated GETs and one SMTP attempt.
+The production schedule and automated recovery remain pending live verification
+and an enforceable monthly budget.
+
 ## 3 December 2026 — PR593 request-scoped runtime OIDC correction, same Draft
 
 Independent review accepts dependency HEAD `340c88e478dd4e20b7baa3479581ba4333e759b7`

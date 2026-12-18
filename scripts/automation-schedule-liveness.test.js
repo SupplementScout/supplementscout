@@ -82,6 +82,33 @@ function fixture(options = {}) {
 }
 const row = (report, id) => report.observations.find(x => x.retailer_id === String(id));
 
+test("observer follows the configured activation gate for a scheduled shared job", async () => {
+  const profile = config.retailers.find(item => item.activation_gate === "PPLABS_REFRESH_ENABLED");
+  const run = scheduled(999, 5);
+  const f = fixture({ setup({ histories, jobs }) {
+    histories.get(profile.workflow).unshift(run);
+    const siblings = ps.filter(item => item.workflow === profile.workflow).map((item, index) => ({
+      id: 9990 + index, name: item.job_name, status: "completed", conclusion: "skipped", steps: [],
+    }));
+    jobs.set(String(run.id), [...siblings,
+      { id: 9998, name: profile.job_name, status: "completed", conclusion: "success",
+        steps: Object.values(profile.stages).map(([name]) => ({ name, conclusion: "success", completed_at: NOW.toISOString() })) },
+      { id: 9999, name: profile.review_publication.job_name, status: "completed", conclusion: "success",
+        steps: [{ name: profile.review_publication.step_name, conclusion: "success" }] },
+    ]);
+  } });
+  const disabled = await f.read({ env: { ...ENV, [profile.activation_gate]: "false" } });
+  assert.equal(row(disabled, profile.id), undefined);
+
+  const enabled = await f.read({ env: { ...ENV, [profile.activation_gate]: "true" } });
+  assert.equal(row(enabled, profile.id)?.last_scheduled_run_id, String(run.id));
+  assert.equal(row(enabled, profile.id)?.publication, "success");
+  for (const sibling of ps.filter(item => item.workflow === profile.workflow)) {
+    assert.deepEqual(row(enabled, sibling.id), row(disabled, sibling.id));
+    assert.notEqual(row(enabled, sibling.id)?.last_scheduled_run_id, String(run.id));
+  }
+});
+
 test("actual observer-to-notification contract: incident, unchanged run, new run ID, recovery and recurrence", async () => {
   let state = emptyState(), revision = 0, etag = '"integration-0"';
   const sent = [], profile = ps.find(p => p.id === 3);
