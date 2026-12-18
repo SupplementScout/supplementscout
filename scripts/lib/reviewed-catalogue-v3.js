@@ -46,8 +46,10 @@ function parseCompositeSize(value) {
   };
 }
 
-function parsePhysicalSize(value) {
-  const match = String(value || "").trim().match(/^(\d+(?:[.,]\d+)?)\s*(mcg|mg|kg|g|ml|cl|l)$/i);
+function parsePhysicalSize(value, sizeOption = false) {
+  const label = String(value || "").trim();
+  const match = label.match(/^(\d+(?:[.,]\d+)?)\s*(mcg|mg|kg|g|ml|cl|l)$/i) ||
+    (sizeOption && label.match(/^([0-9]+(?:[.,][0-9]+)?)\s*(kg|g)\s*\(\s*[1-9][0-9]*\s+servings?\s*\)$/i));
   if (!match) return parseCompositeSize(value)?.physical_size || null;
   let amount = Number(match[1].replace(",", "."));
   let unit = match[2].toLowerCase();
@@ -107,7 +109,7 @@ function resolveOptionRoles(rawOptions) {
     if (FLAVOUR_ALIASES.has(key)) {
       flavours.push({ source_key: sourceKey, source_value: value });
     }
-    const physicalValue = PHYSICAL_KEYS.has(key) ? parsePhysicalSize(value) : null;
+    const physicalValue = PHYSICAL_KEYS.has(key) ? parsePhysicalSize(value, key === "size") : null;
     if (physicalValue) physical.push({ source_key: sourceKey, source_value: value, ...physicalValue });
     const countValue = COUNT_KEYS.has(key) ? parseCount(value) : null;
     if (countValue) counts.push({ source_key: sourceKey, source_value: value, ...countValue });

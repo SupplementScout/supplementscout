@@ -5,6 +5,7 @@ const path = require("node:path");
 const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { canonicalEvidenceSha256 } = require("./lib/reviewed-catalogue-canonical-evidence");
+const { resolveOptionRoles } = require("./lib/reviewed-catalogue-v3");
 
 const ROOT = path.resolve(__dirname, "..");
 const IMAGE = "postgres:17-alpine";
@@ -1500,6 +1501,56 @@ function exerciseStagingExplicitContainerCount(container) {
     assert.equal(json(container, apply(fixture, approval), `${format} replay`).status, "ALREADY_APPLIED");
     assert.deepEqual(counts(container, `${format} replay counts`), after);
   }
+  const massMigration = "20261218205000_align_staging_reviewed_v3_mass_servings";
+  const massSignatures = [
+    "public.atomic_import_reviewed_v3_physical_role_allowed(jsonb,jsonb)",
+    projection,
+  ];
+  const previousMass = massSignatures.map(signature => functionSha(container, signature, signature));
+  const powder = actionFixture(environment, "create_product_with_variant", 97012);
+  const massOptions = { Flavour: powder.envelope.external_options.Flavour, Size: "0,875 kg (28 servings)" };
+  powder.envelope.external_options = massOptions;
+  powder.envelope.option_roles = resolveOptionRoles(massOptions);
+  assert.equal(powder.envelope.option_roles.count, null);
+  assert.deepEqual(powder.envelope.option_roles.physical_size, {
+    source_key: "Size", source_value: massOptions.Size, size_value: "875", size_unit: "g",
+  });
+  powder.plan.product_variant.evidence.external_options = massOptions;
+  powder.plan.retailer_product.values.external_options = massOptions;
+  seal(container, powder, "mass followed by servings");
+  fails(sql(container, read(powder)), "original boundary rejects the mass format", /physical size role is not exact/);
+
+  const massBefore = counts(container, "mass migration before");
+  succeed(file(container, `supabase/migrations/${massMigration}.sql`), "install mass with servings parity");
+  assert.deepEqual(counts(container, "mass migration preserves business records"), massBefore);
+  const mismatchedMass = structuredClone(powder);
+  mismatchedMass.envelope.option_roles.physical_size.size_value = "876";
+  seal(container, mismatchedMass, "wrong normalized mass");
+  fails(sql(container, read(mismatchedMass)), "preflight rejects a differing mass", /physical size role is not exact/);
+  const multi = structuredClone(powder);
+  multi.plan.product_variant.values.pack_count = "2";
+  multi.plan.product_variant.evidence.pack_count = "2";
+  seal(container, multi, "unproven pack count");
+  fails(sql(container, read(multi)), "preflight rejects unsupported multipack", /mass with servings requires one container/);
+
+  assert.equal(json(container, read(powder), "exact mass preflight").valid, true);
+  const massApproval = json(container, approve(powder), "exact mass approval");
+  const massExecution = json(container, apply(powder, massApproval), "exact mass apply");
+  assert.equal(massExecution.approval_status, "consumed");
+  assert.deepEqual(json(container, `select jsonb_build_object('raw',m.external_options,
+      'size',v.size_value,'unit',v.size_unit,'pack_count',v.pack_count)
+    from retailer_products m join product_variants v on m.product_variant_id=v.id
+    where m.id=${massExecution.retailer_product_id}`, "exact mass postflight"),
+  { raw: massOptions, size: 875, unit: "g", pack_count: 1 });
+  const massAfter = counts(container, "exact mass apply deltas");
+  for (const table of ["products", "product_variants", "retailer_products", "offers", "price_history"]) {
+    assert.equal(massAfter[table] - massBefore[table], 1, table);
+  }
+  assert.equal(json(container, apply(powder, massApproval), "exact mass replay").status, "ALREADY_APPLIED");
+  assert.deepEqual(counts(container, "exact mass replay counts"), massAfter);
+  succeed(file(container, `supabase/rollbacks/${massMigration}_rollback.sql`), "rollback mass with servings parity");
+  assert.deepEqual(massSignatures.map(signature => functionSha(container, signature, signature)), previousMass);
+
   succeed(file(container, `supabase/rollbacks/${parity}_rollback.sql`), "rollback shared staging count parity");
   assert.deepEqual(signatures.map(signature => [functionSha(container, signature, signature), functionMetadata(container, signature, signature)]), original);
   succeed(file(container, `supabase/rollbacks/${existingSize}_rollback.sql`), "restore staging projection predecessor");
