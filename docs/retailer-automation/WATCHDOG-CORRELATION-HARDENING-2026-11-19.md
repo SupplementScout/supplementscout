@@ -1,5 +1,24 @@
 # Shared watchdog correlation hardening
 
+## 18 December 2026 — Current budget authorization
+
+The owner authorized USD 5 per billing cycle for Schedule Liveness and
+removed the earlier requirement to guarantee a USD 1 maximum. Vercel Spend
+Management now has an active project budget for
+`supplementscout-schedule-liveness` (`prj_TR72qIXovoOXaHuvW7fhwMViiJV9`).
+The CLI readback confirms notifications at 50%, 75% and 100%, with project
+production pausing at 100%. The closest native early warning is USD 2.50.
+Vercel exposes no USD 3 threshold on this project budget. A before/after
+comparison confirmed the other budgets were identical.
+
+Vercel checks on-demand usage after included credit at intervals. Production
+pausing can lag the reported threshold. Continue reporting actual costs for
+the isolated project. The production release still requires a Vercel Support
+response for the standard Cron Jobs HTTP 503, Phase A live evidence and
+controlled recovery evidence with the existing execution safeguards.
+[Project budgets](https://vercel.com/changelog/set-budgets-for-projects-and-products-in-spend-management)
+· [Spend check timing](https://vercel.com/changelog/improved-hard-caps-for-spend-management)
+
 ## 18 December 2026 — Phase A controlled production result
 
 The isolated trial deployment `dpl_3WrXCLnT44u7iZJZnaAnESQ7Jhoy`
@@ -81,8 +100,8 @@ The current trial usage readback rounds to USD 0.00 after credits and shows
 one scheduler execution. The second execution is still settling. Prior project
 usage was USD 0.0336. At published IAD rates, 744 hourly invocations with the
 configured 45-second maximum, one active vCPU and 2 GB memory cost up to
-USD 1.38756 in compute alone before storage and request charges. Monthly
-activation still requires a verified bound of USD 1.00. [Function pricing](https://vercel.com/docs/functions/usage-and-pricing) · [Spend Management](https://vercel.com/docs/spend-management)
+USD 1.38756 in compute alone before storage and request charges. The current
+USD 5 project budget is recorded above. [Function pricing](https://vercel.com/docs/functions/usage-and-pricing)
 
 ## 18 December 2026 — Phase B read-only recovery qualification
 
@@ -125,8 +144,8 @@ A creation gap qualifies only as a candidate. Before enabling dispatch,
 scheduled and recovery runs need a shared durable admission claim ahead of
 execution. After a recovery run finishes, its concurrency group can admit a
 late native run. The Review Queue worker keeps its existing request approvals
-and guarded execution. Phase A live proof,
-admission race proof and the monthly budget still gate production recovery.
+and guarded execution. Phase A live proof and admission race proof still
+gate production recovery.
 
 The draft puts the Watchdog's scheduled and recovery dispatch paths behind the
 same admission contract when `SCHEDULE_ADMISSION_ENABLED` is set. Both the
@@ -298,8 +317,7 @@ keeps its existing metadata permissions.
 Runtime OIDC, authenticated observation, SMTP acceptance and inbox delivery,
 private state writes and suppression still require the controlled test. Its
 limits are one unauthenticated GET, two authenticated GETs and one SMTP attempt.
-The production schedule and automated recovery remain pending live verification
-and an enforceable monthly budget.
+The production schedule and automated recovery remain pending live verification.
 
 ## 3 December 2026 — PR593 request-scoped runtime OIDC correction, same Draft
 
@@ -593,10 +611,10 @@ lists empty, and this Draft branch is explicitly excluded from shopping Preview.
 
 ### Conservative 31-day incremental budget model
 
-Owner ceiling USD1 is an authorization boundary, not an enforceable provider cap.
-Active Pro entitlement, credits, tax treatment and Spend Management hard limit
-are unverified. Owner-supplied billing evidence through3Dec08UTC supports recent
-Pro usage, not available budget. No account-wide limit/action is changed.
+The original USD 1 ceiling applied when this estimate was prepared. The
+current USD 5 authorization and project budget are recorded above. The
+original estimate used owner-supplied billing evidence through 3 December
+08:00 UTC. Available credit and tax treatment were unverified at that point.
 
 Assume744 hourly observations and a full duplicate of each (1488 invocations),
 the unchanged hard71 GitHub attempts/call, full45s memory residency at2GB and a
@@ -650,9 +668,8 @@ download transfer. State reads <=46.5MiB, write bodies <=93MiB, report bodies
 <=23.25MiB; no artifact/retailer downloads or DB calls. Basic logs use existing
 retention, with no paid logging/retention product. More than2x duplicate traffic,
 larger measured active CPU, higher regional rates, more builds, unmodeled charges
-or different tax can exceed USD1. This is a reasonable planning estimate, **not a
-guaranteed worst-case bill or hard cap**; activation remains conditional on actual
-entitlement, provider usage and the owner accepting the measured configuration.
+or different tax can increase the actual monthly bill above the planning
+total. Compare actual provider usage with this estimate after activation.
 
 ### Remaining activation checklist — not performed
 
