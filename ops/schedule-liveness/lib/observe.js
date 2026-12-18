@@ -2,15 +2,15 @@
 "use strict";
 const { createHash } = require("node:crypto");
 const config = require("../../../config/automation-reliability-watchdog.json");
-const { retailerScheduleLiveness, workflowLivenessResult, workflowHistoryListing,
+const { retailerProfileIsEnabled, retailerScheduleLiveness, workflowLivenessResult, workflowHistoryListing,
   workflowAttempt, workflowProfileSelection, workflowRunSummary } = require("../../../scripts/lib/automation-schedule-liveness");
 const { REPOSITORY, createGithubMetadataClient } = require("./github-metadata");
 const PAGE_SIZE = 5, MAX_SHARED_RUNS = 4;
 function invalid() { const error = new Error("METADATA_INVALID"); error.code = "METADATA_INVALID"; throw error; }
 function reason(error) { return /^[A-Z][A-Z0-9_]{2,60}$/.test(error?.code || "") ? error.code : "METADATA_INVALID"; }
-function targets(settings) {
+function targets(settings, env) {
   const self = settings.independent_schedule_liveness.watchdog;
-  return [...settings.retailers.filter(p => p.enabled !== false),
+  return [...settings.retailers.filter(profile => retailerProfileIsEnabled(profile, env)),
     ...settings.platform_checks.map(p => ({ ...p, name: p.id, platform: true })),
     { id: "watchdog_schedule", name: "Automation Reliability Watchdog", workflow: self.workflow, platform: true,
       type: "workflow_liveness", expected_event: "schedule", cadence_minutes: self.cadence_minutes,
@@ -18,7 +18,7 @@ function targets(settings) {
       warning_code: "WATCHDOG_SCHEDULE_DELAYED", failure_code: "WATCHDOG_SCHEDULE_BROKEN" }];
 }
 async function observe({ env, fetchImpl, jwtProvider, now = new Date(), clock = Date.now, limits, settings = config } = {}) {
-  const profiles = targets(settings), workflows = [...new Set(profiles.map(p => p.workflow).filter(Boolean))];
+  const profiles = targets(settings, env), workflows = [...new Set(profiles.map(p => p.workflow).filter(Boolean))];
   const client = createGithubMetadataClient({ workflows, fetchImpl, clock, limits });
   const cache = new Map(), rows = [];
   function output(profile, result, attempt, codes = [], jobs = []) {

@@ -1,4 +1,4 @@
-const { WORKFLOW_STAGE_NAMES, retailerScheduleLiveness, workflowLivenessResult, stageDefinitions, workflowAttempt, workflowRunSummary, scheduledJobCron, workflowProfileSelection, workflowHistoryListing } = require("./lib/automation-schedule-liveness");
+const { WORKFLOW_STAGE_NAMES, retailerProfileIsEnabled, retailerScheduleLiveness, workflowLivenessResult, stageDefinitions, workflowAttempt, workflowRunSummary, scheduledJobCron, workflowProfileSelection, workflowHistoryListing } = require("./lib/automation-schedule-liveness");
 const { MEMBERSHIP, assertArtifactMembership } = require("./lib/ebay-membership");
 const { MAXIMUM_CURRENT_OFFER_AGE_HOURS } = require("../app/lib/offerFreshness.ts");
 // Public eligibility is shared with the catalogue; historical offers remain counted.
@@ -159,7 +159,7 @@ function loadConfig(file = CONFIG_PATH, env = process.env) {
       invariant(profile.enabled === false && typeof profile.activation_gate === "string"
         && /^[A-Z][A-Z0-9_]+_REFRESH_ENABLED$/.test(profile.activation_gate) && profile.activation_backlog
         && !baseline.retailers[String(profile.id)], `Watchdog activation binding is invalid for retailer ${profile.id}`);
-      profile.enabled = env[profile.activation_gate] === "true";
+      profile.enabled = retailerProfileIsEnabled(profile, env);
     }
     invariant(profile.activation_backlog === undefined || profile.activation_gate,
       `Watchdog activation backlog must have a gate for retailer ${profile.id}`);

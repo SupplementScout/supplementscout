@@ -1,6 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
+      "fix/schedule-liveness-active-profiles-20261218": false,
       "docs/protein-study-closeout-20261211": false,
       "content/protein-price-value-study-20261211": false,
       "fix/protein-nutrition-provenance-20261211": false,
