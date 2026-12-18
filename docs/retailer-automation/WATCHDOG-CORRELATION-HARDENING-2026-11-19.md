@@ -15,11 +15,40 @@ and deduplication remain unverified. The second schedule was not invoked.
 [Trial deployment](https://vercel.com/supplement-scout/supplementscout-schedule-liveness/dpl_3WrXCLnT44u7iZJZnaAnESQ7Jhoy)
 
 Cleanup restored the original active deny rule in Firewall version 4. CLI
-readback recorded `paused=true` and both schedules inactive. Billing records
-for the trial window are pending. The handler now emits a fixed preflight code
-for an authenticated rejection. Notification validation can name the
+readback recorded `paused=true` and both schedules inactive. The draft handler
+emits a fixed preflight code for an authenticated rejection. Notification validation can name the
 configuration field that failed without emitting credentials or tokens. The
 diagnostic is local to the draft and leaves the closed trial's usage intact.
+
+The owner approved one additional controlled attempt. Deployment
+`dpl_5yFUBMwz4qEenvvoNBkrS6WYFLLq` again reached READY. The build verified the
+same 82-byte state and passed all four configuration checks for the Cron
+secret shape, SMTP sender approval, sender format and password format. The
+one Bearer-free GET returned application HTTP 401 at 10:22:00 UTC. The native
+first slot `schx_0D5TBYG8ZM30T5G8YZM2PJS6PW` returned HTTP 503 in 15 ms at
+10:22:06 UTC. CDN and function invocations correlate by
+`2phcm-1797589326122-27ed21272284`. Runtime log readback returned zero records
+and the provider trace lookup returned 404. The Vercel Deployment Files API
+confirmed that the uploaded diagnostic wrapper matches the qualified file
+byte for byte. This consumed the separately approved attempt. The second
+slot was left inactive. The
+project readback confirms `paused=true`, enabled team OIDC, both schedules
+inactive and the original deny rule restored in active Firewall version 6.
+Runtime OIDC, private state writes, SMTP, deduplication and hourly delivery
+still need production proof. [Additional trial deployment](https://vercel.com/supplement-scout/supplementscout-schedule-liveness/dpl_5yFUBMwz4qEenvvoNBkrS6WYFLLq)
+
+The two request IDs above identify the outstanding provider investigation.
+Ask whether the path target received a platform runtime OIDC header and which
+component generated the 503, and why the completed function invocations have
+no matching runtime logs or lookup trace. The builds and CDN records can be
+inspected from the paused project without further scheduler execution.
+
+The current trial usage readback rounds to USD 0.00 after credits and shows
+one scheduler execution. The second execution is still settling. Prior project
+usage was USD 0.0336. At published IAD rates, 744 hourly invocations with the
+configured 45-second maximum, one active vCPU and 2 GB memory cost up to
+USD 1.38756 in compute alone before storage and request charges. Monthly
+activation still requires a verified bound of USD 1.00. [Function pricing](https://vercel.com/docs/functions/usage-and-pricing) · [Spend Management](https://vercel.com/docs/spend-management)
 
 ## 18 December 2026 — Phase B read-only recovery qualification
 
