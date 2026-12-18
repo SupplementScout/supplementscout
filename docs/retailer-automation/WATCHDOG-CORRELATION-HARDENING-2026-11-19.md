@@ -1,5 +1,28 @@
 # Shared watchdog correlation hardening
 
+## 18 December 2026 — Phase B read-only recovery qualification
+
+`node scripts/automation-schedule-recovery-dry-run.js` evaluates the Watchdog
+and Review Queue Worker against the existing schedule grace thresholds. It reads
+recent main-branch history and separately checks each nonterminal run status so
+an older queued or running job cannot be missed by the history time filter.
+Incomplete, stale or mismatched metadata stops qualification. A recent alternate
+delivery applies a cooldown. A delivered run with a failed conclusion calls for
+execution triage. The command has no dispatch or write capability.
+
+The production metadata check on 18 December identified Watchdog run
+`50229565392` as delivered with a failed conclusion and Review Queue Worker run
+`50253481824` as delivered successfully. Both decisions withheld dispatch.
+[Watchdog](https://github.com/SupplementScout/supplementscout/actions/runs/50229565392)
+[Review Queue Worker](https://github.com/SupplementScout/supplementscout/actions/runs/50253481824)
+
+A creation gap qualifies only as a candidate. Before enabling dispatch,
+scheduled and recovery runs need a shared durable admission claim ahead of
+execution. After a recovery run finishes, its concurrency group can admit a
+late native run. The Review Queue worker keeps its existing request approvals
+and guarded execution. Phase A live proof,
+admission race proof and the monthly budget still gate production recovery.
+
 ## 18 December 2026 — Phase A controlled-test qualification
 
 The 17 December production build verified build-time OIDC and the exact

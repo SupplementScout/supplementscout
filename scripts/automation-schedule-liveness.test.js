@@ -10,6 +10,7 @@ const { REPOSITORY, LIMITS, createGithubMetadataClient } = require("../ops/sched
 const { createHandler } = require("../ops/schedule-liveness/api/liveness");
 const { notify, emptyState, RECIPIENT } = require("../ops/schedule-liveness/lib/notifications");
 const { build, FILES } = require("../ops/schedule-liveness/build");
+const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./automation-schedule-recovery-dry-run");
 const NOW = new Date("2026-12-02T20:00:00Z"), SHA = "a".repeat(40);
 const ENV = { SCHEDULE_GITHUB_APP_ID: "OFFLINE_TEST", SCHEDULE_GITHUB_INSTALLATION_ID: "1" };
 const jwtProvider = () => "OFFLINE_SYNTHETIC_JWT";
@@ -81,6 +82,44 @@ function fixture(options = {}) {
   return { calls, histories, jobs, fetchImpl, read: extra => observe({ env: ENV, jwtProvider, now, clock: () => +now, fetchImpl, settings, ...extra }) };
 }
 const row = (report, id) => report.observations.find(x => x.retailer_id === String(id));
+
+test("recovery dry run gates ambiguous, recent and already running workflow deliveries", async () => {
+  const [check] = recoveryChecks(config);
+  const workflow = { id: 501, path: `.github/workflows/${check.workflow}`, state: "active" };
+  const latest = {
+    ...scheduled(801, 720.5), workflow_id: workflow.id, head_repository: { full_name: REPOSITORY },
+  };
+  const createPage = runs => ({ total_count: runs.length, workflow_runs: runs });
+  const cases = [];
+  const read = async endpoint => {
+    const url = new URL(`https://api.github.com/${endpoint}`);
+    assert.equal(url.pathname, `/repos/${REPOSITORY}/actions/workflows/${check.workflow}${url.search ? "/runs" : ""}`);
+    if (!url.search) return workflow;
+    assert.equal(url.searchParams.get("branch"), "main");
+    cases.push(url.searchParams.get("status") || "history");
+    return createPage(url.searchParams.has("created") ? [latest] : []);
+  };
+  const evidence = await readScheduleEvidence(check, read, () => +NOW);
+  assert.deepEqual(cases.sort(), ["history", "in_progress", "pending", "queued", "requested", "waiting"]);
+  assert.equal(assessScheduleRecovery(check, evidence).decision, "CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION");
+
+  const atAge = minutes => ({ ...latest, created_at: new Date(+NOW - minutes * 60000).toISOString() });
+  const scenarios = [
+    [{ ...evidence, history: createPage([]) }, "CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION"],
+    [{ ...evidence, history: createPage([atAge(700)]) }, "HOLD_GITHUB_DELAY_ALLOWANCE"],
+    [{ ...evidence, history: createPage([{ ...atAge(40), conclusion: "failure" }]) }, "HOLD_NATIVE_EXECUTION_FAILED"],
+    [{ ...evidence, history: createPage([{ ...atAge(15), id: 802, event: "workflow_run" }, latest]) }, "HOLD_RECENT_ALTERNATE_RUN"],
+    [{ ...evidence, active: { ...evidence.active, waiting: createPage([{ ...latest, event: "workflow_dispatch", status: "waiting" }]) } }, "HOLD_EXISTING_ACTIVE_RUN"],
+    [{ ...evidence, history: { total_count: 2, workflow_runs: [latest] } }, "HOLD_INCOMPLETE_OR_UNBOUND_RUNS"],
+    [{ ...evidence, history: createPage([{ ...latest, head_branch: "unreviewed" }]) }, "HOLD_INCOMPLETE_OR_UNBOUND_RUNS"],
+    [{ ...evidence, checkedAt: +NOW + 31000 }, "HOLD_UNBOUND_OR_STALE_EVIDENCE"],
+  ];
+  for (const [snapshot, expected] of scenarios) {
+    const assessment = assessScheduleRecovery(check, snapshot);
+    assert.equal(assessment.decision, expected);
+    assert.equal(assessment.dispatch_allowed, false);
+  }
+});
 
 test("observer follows the configured activation gate for a scheduled shared job", async () => {
   const profile = config.retailers.find(item => item.activation_gate === "PPLABS_REFRESH_ENABLED");
