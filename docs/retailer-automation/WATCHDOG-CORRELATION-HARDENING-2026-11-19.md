@@ -190,6 +190,13 @@ for the existing notification rules. The raw observation retains the natural
 schedule result. Other alerts and previously open notification incidents
 remain eligible under the same notification rules.
 
+GitHub may start the runner while the observer is recording its dispatch
+response. If the runner's reservation changes the Blob ETag first, the observer
+refreshes the ledger and tries the receipt write once within the original
+deadline. Both records survive. The observer still sends a single dispatch
+POST, and an ambiguous receipt-write failure stops the write attempt. The
+regression forces the runner to commit between the receipt read and write.
+
 ## 18 December 2026 — Phase A controlled-test qualification
 
 The 17 December production build verified build-time OIDC and the exact

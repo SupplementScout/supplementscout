@@ -189,20 +189,25 @@ async function recordDispatchOutcome(workflow, dispatchId, result, { store, cloc
   const budget = Math.min(STORE_DEADLINE_MS, deadline - now);
   if (!policy || !validId(dispatchId, DISPATCH_ID) || !Number.isSafeInteger(budget) || budget < 1) return false;
   const signal = AbortSignal.timeout(budget);
-  try {
-    const { state, etag } = await store.read(signal);
-    if (!etag || signal.aborted) return false;
-    const { records } = validateLedger(state, workflow, policy);
-    const index = records.findIndex(record => record.kind === "dispatch" && record.dispatchId === dispatchId);
-    if (index < 0 || records[index].outcome !== undefined) return false;
-    const outcome = { status: result.status, runId: result.runId, at: now };
-    if (!validDispatchOutcome(outcome, records[index])) return false;
-    const next = { ...state, records: records.with(index, { ...records[index], outcome }) };
-    const written = await store.write(next, etag, signal);
-    return !signal.aborted && typeof written === "string" && !!written && written !== etag;
-  } catch {
-    return false;
+  for (let attempt = 0; attempt < 2 && !signal.aborted; attempt++) {
+    try {
+      const { state, etag } = await store.read(signal);
+      if (!etag || signal.aborted) return false;
+      const { records } = validateLedger(state, workflow, policy);
+      const index = records.findIndex(record => record.kind === "dispatch" && record.dispatchId === dispatchId);
+      if (index < 0 || records[index].outcome !== undefined) return false;
+      const outcome = { status: result.status, runId: result.runId, at: now };
+      if (!validDispatchOutcome(outcome, records[index])) return false;
+      const next = { ...state, records: records.with(index, { ...records[index], outcome }) };
+      const written = await store.write(next, etag, signal);
+      return !signal.aborted && typeof written === "string" && !!written && written !== etag;
+    } catch (error) {
+      // GitHub can start the admitted run before the sender records its response.
+      // An explicit ETag conflict allows one fresh read within the same deadline.
+      if (error?.code !== "STATE_CONFLICT") return false;
+    }
   }
+  return false;
 }
 
 module.exports = { RECOVERY_WORKFLOWS, supportsExecutionEvent, createAdmissionStore, readRecoveryReceipt, reserveScheduleAdmission, recordDispatchOutcome };

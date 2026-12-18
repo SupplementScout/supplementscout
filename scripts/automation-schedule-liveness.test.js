@@ -273,15 +273,28 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   const sha = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
   const env = { ...ENV, VERCEL_ENV: "production", VERCEL_OIDC_TOKEN: "offline-runtime-token", SCHEDULE_ADMISSION_ENABLED: "true",
     SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "true", SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: sha };
-  function fixture({ errorAfterDispatch = false, ambiguousBlob = false, waiting = false, extraPermission = false } = {}) {
+  function fixture({ errorAfterDispatch = false, ambiguousBlob = false, waiting = false, extraPermission = false,
+    raceOutcome = false, failOutcome = false } = {}) {
     let now = +NOW;
     let alternate, jobs;
     let state = { version: 1, workflow: watchdog.workflow, records: [] }, version = 1;
     const requests = [], dispatches = [];
+    let outcomeWrites = 0;
     const clock = () => now;
     const store = {
       async read() { return { state: structuredClone(state), etag: String(version) }; },
       async write(next, expected) {
+        const intent = next.records.find(item => item.kind === "dispatch" && item.outcome);
+        if (intent) {
+          outcomeWrites++;
+          if (raceOutcome && outcomeWrites === 1) {
+            const admission = await reserveScheduleAdmission(watchdog.workflow, {
+              kind: "workflow_dispatch", runId: "72001", createdAt: now, dispatchId: intent.dispatchId,
+            }, { store, clock });
+            assert.equal(admission.status, "EXECUTION_RESERVED");
+          }
+          if (failOutcome) throw new Error("outcome write unavailable");
+        }
         if (expected !== String(version)) throw Object.assign(new Error(), { code: "STATE_CONFLICT" });
         state = next; version++;
         if (ambiguousBlob) throw new Error("lost Blob response");
@@ -332,7 +345,7 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
       if (alternate && (url.searchParams.has("created") || url.searchParams.get("status") === alternate.status)) runs = [alternate];
       return Response.json({ total_count: runs.length, workflow_runs: runs });
     }
-    return { requests, dispatches, examine: () => state.records,
+    return { requests, dispatches, examine: () => state.records, outcomeWrites: () => outcomeWrites,
       advance: minutes => { now += minutes * 60000; },
       alternate: (overrides = {}) => {
         alternate = { ...scheduled(72001, 0), workflow_id: 501, event: "workflow_dispatch", run_attempt: 1,
@@ -390,6 +403,23 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   concurrent.advance(4 * 60);
   assert.equal((await concurrent.recover()).status, "HOLD_RECENT_ALTERNATE_RUN"); // A later gap has its own occurrence.
   assert.equal(concurrent.dispatches.length, 1);
+
+  const admittedWhileSaving = fixture({ raceOutcome: true });
+  const recovered = await admittedWhileSaving.recover();
+  assert.equal(recovered.status, "WATCHDOG_DISPATCH_ACCEPTED");
+  assert.equal(recovered.outcome_recorded, true);
+  assert.equal(admittedWhileSaving.outcomeWrites(), 2);
+  assert.equal(admittedWhileSaving.dispatches.length, 1);
+  const [acceptedIntent, execution] = admittedWhileSaving.examine();
+  assert.equal(acceptedIntent.outcome.runId, execution.runId);
+  assert.equal(acceptedIntent.dispatchId, execution.dispatchId);
+
+  const unavailableOutcome = fixture({ failOutcome: true });
+  assert.equal((await unavailableOutcome.recover()).outcome_recorded, false);
+  unavailableOutcome.advance(0.5);
+  await unavailableOutcome.recover();
+  assert.equal(unavailableOutcome.outcomeWrites(), 1);
+  assert.equal(unavailableOutcome.dispatches.length, 1);
 
   const unknown = fixture({ errorAfterDispatch: true });
   assert.equal((await unknown.recover()).status, "WATCHDOG_DISPATCH_UNCONFIRMED");
