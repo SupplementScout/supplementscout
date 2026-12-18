@@ -578,6 +578,65 @@ Products with at least 2 active retailers.
   readback and all 20 public product pages passed. Original rows 3 and 5 remain
   excluded.
 
+## Optimum Nutrition UK current record - 18 December 2026
+
+- **Status** Staging canary passed. The
+  [Awin programme](https://ui.awin.com/merchant-profile/19863) is advertiser
+  `19863` with a 30-day attribution window. The owner supplied both exports.
+  The approved retailer-only staging bootstrap created retailer `14` and its
+  independent readback and replay check passed. The owner-approved production
+  bootstrap created retailer `18` under plan `1166d5346827f64d032256c85e3ec21c`.
+  Independent readback and replay passed with zero mappings and offers from
+  the bootstrap. Before onboarding, the catalogue had 27 active
+  products and 107 active variants under this brand.
+- **Source accounting** Legacy feed `118097` has 65 source products and 237
+  GBP rows. Enhanced has 849 EUR rows across 278 product handles. It provides
+  identity evidence for 226 GBP rows through exact SKU and handle. The other
+  623 Enhanced rows lack a GBP feed counterpart. The feeds share 189 distinct
+  GTINs. The GBP classification is 30 matched, 79 new candidates, 117 requiring
+  identity review and 11 excluded apparel rows.
+- **Commercial checks** GBP `stock_status` and quantity agree on 168 in stock
+  and 69 out of stock. All 182 exact UK storefront matches agree with these
+  stock fields. Of 38 conflicts with Enhanced stock, 11 reconcile to the UK
+  observation and 27 lack an exact UK observation. There were 13 GBP price
+  differences between Shopify structured data and the Legacy feed. Exact UK
+  variant pages or isolated GBP cart evidence agree with Awin on 12. The
+  duplicate barcode continues to hold the affected multipacks. Enhanced variant links
+  retain the correct storefront variant. The Legacy link sample resolves to
+  product pages at parent level. The commercial preview partitions 89
+  candidates, 137 rows for review and 11 exclusions. Of the 137, six have an
+  exact existing identity and 24 have evidence for new variants or products.
+  Forty-four lack the exact UK variant, 18 need an authoritative pack barcode,
+  five have a catalogue contract hold and 40 require product identity review.
+  One row in the initial cohort has a conflicting existing barcode. This
+  leaves 118 candidates for guarded validation across both cohorts.
+- **Delivery** Standard mainland delivery is £3.99 below £50. The
+  [UK delivery policy](https://service.optimumnutrition.com/en/support/solutions/articles/80000424526-what-are-the-delivery-times-and-costs-for-the-united-kingdom-)
+  and [storefront](https://www.optimumnutrition.com/en-gb/index.html) support
+  free delivery above the threshold. A one-item GBP cart at exactly £50
+  returned a Standard rate of zero for a mainland postcode.
+- **Staging and production gates** Staging reached migration ledger 123 after
+  the counted-container repair in
+  [PR #719](https://github.com/SupplementScout/supplementscout/pull/719).
+  Production remains at ledger 290. The original V3 approval expired unused at
+  18:14:09 UTC. The same SHA-bound Opti-Women 60 tablets manifest from
+  [PR #718](https://github.com/SupplementScout/supplementscout/pull/718) passed
+  the repeat preflight, apply and independent postflight using a new single-use
+  approval. Staging offer `2241`, SKU `1102279`, was £16.00 plus £3.99
+  mainland delivery, in stock, with one price-history entry. The replay
+  guard blocked a second attempt before any approvals or writes. Production
+  V2 read-only checks accepted 32 exact offer plans, including 24 from the first
+  cohort and eight from the additional review. Twenty-eight candidates depend
+  on a successful parent write, and 58 are held by the current production
+  validation rules. Production offers still require an exact owner-approved
+  sample and independent postflight.
+- **Images** The audit retained all 27 current product URLs and the prior
+  state of 107 variant image fields. All 107 variant fields are blank. There
+  are 29 exact manufacturer variant images in Awin across ten canonical
+  product families with successful image URL checks. The existing image
+  operation targets blank product images only, so the existing-product and
+  variant replacements remain report-only.
+
 ## Initial registry template
 
 | Retailer | Platform | Source | Affiliate network | Feed | Overlap | Commercial score | Integration score | Status | Next action |

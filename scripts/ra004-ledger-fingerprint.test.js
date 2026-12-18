@@ -21,7 +21,7 @@ const FIXTURE_PATH = path.join(__dirname, "test-fixtures", "ra004-ledger-fingerp
 const GOLDEN_PATH = path.join(__dirname, "test-fixtures", "ra004-ledger-fingerprint-v1", "golden-vectors.json");
 const EXPECTED = "bbfc25a25826ebfd4901941099903921e1f5adeb9d952eb6aa93c64939e3849c";
 const EXPECTED_121 = "9333b901bb0ad6799cef3b89bc17d49086738fc9181e6e6cd7cee0148788da6c";
-const EXPECTED_CURRENT = "813b440539c519338ed0c390b71048b9dfe4dfda41632fa695cdb7ea71b55d67";
+const EXPECTED_CURRENT = "7eaf77bde6e0e5375a41cbd9e585bf075936c9298b27612da046f30928d7926e";
 const EXPECTED_PRODUCTION = require("./supabase-migration-selector").CONTRACTS.PRODUCTION.ledgerFingerprint;
 const LEGACY_SELECTOR_FINGERPRINT = "1692043d963e98570cd69ea2f46654c35f35a78f26c35b3d96e04751d528331c";
 
@@ -56,7 +56,7 @@ function productionRepositoryLedger() {
     .map((filename) => ({ version: filename.slice(0, 14), name: filename.slice(15, -4) }));
 }
 
-test("the neutral fixture preserves ledger 97 and the repository reconstructs current ledger 122", () => {
+test("the neutral fixture preserves ledger 97 and the repository reconstructs current ledger 123", () => {
   const value = fixture();
   assert.equal(value.contract_version, CONTRACT_VERSION);
   assert.equal(value.expected_count, 97);

@@ -104,20 +104,18 @@ const PENDING_REFRESH_BINDING_MIGRATION_SHA256 = "015f0de7448c10fcca10174e74dfbf
 const PENDING_REFRESH_BINDING = Object.freeze({ filename: PENDING_REFRESH_BINDING_MIGRATION, sha256: PENDING_REFRESH_BINDING_MIGRATION_SHA256 });
 const PLANNED_CONTROL_CLOSE_PENDING = Object.freeze({ filename: "20261107190000_extend_never_approved_planned_control_close.sql", sha256: "0c6a7ef27021c0ba2dc5ef38eea3289b8238e4dc3220ede03de6210336263ddf" });
 const QUEUE_READER_PENDING = Object.freeze({filename:"20261119150000_read_automation_review_queue_page.sql",sha256:"062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa"});
-const DEFERRED_STAGING_REVIEW_QUEUE = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
+const STAGING_PENDING = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
 const STAGING_COUNT_PARITY = Object.freeze({
   filename: "20261218182500_align_staging_reviewed_v3_container_count.sql",
   sha256: "fd72f818f788a55dcf2d2d07a7a6d5f42a3936a6e66f549b8c454ced0ebfaa79",
-  preflight_required: true,
 });
-const STAGING_PENDING = Object.freeze([STAGING_COUNT_PARITY]);
 const STAGING_EXECUTOR_REPAIR = Object.freeze({
   filename: "20261216103000_restore_staging_mixed_batch_executor_target.sql",
   sha256: "bffdcfc805a050ab54454d1ff712aecac67c8119573af956c9427cf70349b8f0",
   preflight_required: true,
 });
-const CURRENT_STAGING_LEDGER_COUNT = 122;
-const CURRENT_STAGING_LEDGER_FINGERPRINT = "813b440539c519338ed0c390b71048b9dfe4dfda41632fa695cdb7ea71b55d67";
+const CURRENT_STAGING_LEDGER_COUNT = 123;
+const CURRENT_STAGING_LEDGER_FINGERPRINT = "7eaf77bde6e0e5375a41cbd9e585bf075936c9298b27612da046f30928d7926e";
 const CATALOG_HEALTH_COUNTS_PENDING = Object.freeze({filename:"20261120150000_add_catalog_health_review_counts.sql",sha256:"09d941a26ac97791dde4e5690f97b7cc97ea16630297b1637aa02373c3695072"});
 const CURRENT_PRODUCTION_LEDGER_COUNT = 290;
 const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "c52b037e0d79938d4f2370223624ea2f36d3feb21f10bd1bc81f142818094eec";
@@ -508,6 +506,7 @@ function withoutCurrentSeo15Migrations(rows) {
     PRODUCT_PACK_CORRECTION_MIGRATION,
     STAGING_REVIEWED_SIZE_PROJECTION,
     STAGING_EXECUTOR_REPAIR.filename,
+    STAGING_COUNT_PARITY.filename,
   ].includes(`${version}_${name}.sql`));
 }
 
@@ -555,7 +554,7 @@ test.after(() => {
   }
 });
 
-test("staging selects only the reviewed count parity repair and defers the three Review Queue migrations", () => {
+test("staging records the reviewed count parity repair and restores the three Review Queue selections", () => {
   const result = validateSelection(validInput());
   assert.equal(result.ledger_count, CURRENT_STAGING_LEDGER_COUNT);
   assert.equal(result.ledger_fingerprint, CONTRACT.ledgerFingerprint);
@@ -567,14 +566,15 @@ test("staging selects only the reviewed count parity repair and defers the three
   })), /remote ledger count mismatch/);
   assert.deepEqual(result.pending_files, STAGING_PENDING.map(({ filename }) => filename));
   assert.deepEqual(result.pending_sha256s, Object.fromEntries(STAGING_PENDING.map(({ filename, sha256 }) => [filename, sha256])));
-  assert.equal(result.pending_file, STAGING_COUNT_PARITY.filename);
-  assert.equal(result.pending_sha256, STAGING_COUNT_PARITY.sha256);
+  assert.equal(result.pending_file, null);
+  assert.equal(result.pending_sha256, null);
   assert.equal(sha256File(path.join(SOURCE, STAGING_COUNT_PARITY.filename)), STAGING_COUNT_PARITY.sha256);
-  for (const { filename, sha256 } of DEFERRED_STAGING_REVIEW_QUEUE) {
+  assert.ok(result.selected_files.includes(STAGING_COUNT_PARITY.filename));
+  assert.ok(!result.pending_files.includes(STAGING_COUNT_PARITY.filename));
+  for (const { filename, sha256 } of STAGING_PENDING) {
     assert.equal(sha256File(path.join(SOURCE, filename)), sha256);
-    assert.equal(CONTRACT.excluded[filename], sha256);
-    assert.ok(result.excluded_files.includes(filename));
-    assert.ok(!result.selected_files.includes(filename));
+    assert.ok(!result.excluded_files.includes(filename));
+    assert.ok(result.selected_files.includes(filename));
   }
   assert.equal(sha256File(path.join(SOURCE, STAGING_EXECUTOR_REPAIR.filename)), STAGING_EXECUTOR_REPAIR.sha256);
   assert.equal(result.selected_files.filter(file => file === STAGING_EXECUTOR_REPAIR.filename).length, 1);
@@ -1432,7 +1432,7 @@ test("owner-authorized ACL/RLS activation selects exactly one migration from led
   ]), /staging-only/);
 });
 
-test("staging contract records ledger 122 with product pack correction applied", () => {
+test("staging contract records ledger 123 with product pack correction applied", () => {
   const filename = "20260928100000_diagnose_ra004_preflight_acl_rls.sql";
   assert.equal(CONTRACT.ledgerCount, CURRENT_STAGING_LEDGER_COUNT);
   assert.equal(CONTRACT.ledgerFingerprint, CURRENT_STAGING_LEDGER_FINGERPRINT);
