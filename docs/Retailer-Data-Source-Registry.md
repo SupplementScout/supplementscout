@@ -580,8 +580,10 @@ Products with at least 2 active retailers.
 
 ## Optimum Nutrition UK current record - 18 December 2026
 
-The current production readback records 36 offers and mappings across 14
-canonical products, including the Creatine Elite 200 capsule offer from
+The current production readback records 53 offers and mappings across 29
+canonical products and 53 distinct variants. Fifty-two offers are in stock.
+Thirteen have free standard mainland delivery. The previous 36 offers
+included the Creatine Elite 200 capsule offer from
 [PR #725](https://github.com/SupplementScout/supplementscout/pull/725).
 Option parsing for a gram or kilogram value followed by servings now has
 staging validation and executor parity. The selected migration from
@@ -590,12 +592,20 @@ advanced staging from ledger 123 to 124 with no catalogue writes. The three
 earlier pending Review Queue selections retain their original hashes and
 pending status. Production remains at ledger 290.
 
-The current checked source has 85 candidates beyond the live offers.
-Protected read-only planning accepted two batches totalling 17 offers for
-both staging and production. They include 16 mass-with-servings rows and
-the one confirmed 90-capsule Magnesium Glycinate row. The owner approved the
-four exact artifacts. Production publication requires successful staged
-execution, independent readback and replay protection.
+The owner-approved releases in
+[PR #727](https://github.com/SupplementScout/supplementscout/pull/727)
+published 17 offers on each target. These cover 16 mass-with-servings rows
+and the confirmed 90-capsule Magnesium Glycinate row. Independent database
+and public page checks passed. All four replay checks stopped before an
+approval or write. The initial history entries match the published amounts.
+The entries lack verified observation metadata.
+
+Of the 68 candidates after that release, protected planning accepted 20
+more on each target, of which two have confirmed out-of-stock status.
+The owner approved the four exact artifacts. Four new products and 20 new
+variants, mappings, offers and history rows are planned per target.
+Production requires staging execution, independent postflight, replay
+protection, current storefront evidence and an eligible capacity window.
 
 - **Status** Staging canary passed. The
   [Awin programme](https://ui.awin.com/merchant-profile/19863) is advertiser

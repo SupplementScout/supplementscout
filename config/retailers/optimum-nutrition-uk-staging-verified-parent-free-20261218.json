@@ -1,0 +1,153 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "STAGING",
+  "target_project_ref": "hxnrsyyqffztlvcrtgbf",
+  "retailer": {
+    "id": 14,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 0
+  },
+  "authorized_at": "2026-12-18T21:18:09.774Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-staging-verified-parent-3d26360025",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-verified-parent-3d26360025.csv",
+      "csv_sha256": "44d42b1ef6dd8c2a5a756690131a129246d3c99858bd7a80de3f92f7f237ac38",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-verified-parent-3d26360025-artifact.json",
+      "artifact_sha256": "4ade5920b5b8dae9f390031b4ac6ed5e7833bb72e04979fd799ad19f49d87af9",
+      "row_count": 2,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 0,
+        "product_variants_create": 2,
+        "retailer_products_create": 2,
+        "offers_create": 2,
+        "price_history_create": 2
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677127282955",
+          "external_variant_id": "52105828368651",
+          "external_sku": "1118237",
+          "external_gtin": "5060751993377",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-elite?variant=52105828368651",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-whey-protein-powder-elite%3Fvariant%3D52105828368651",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1234,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Gold Standard 100% Whey Protein Powder - Elite Series",
+          "variant_name": "Delicious Strawberry / 2.27 kg (76 servings)",
+          "flavour": "Delicious Strawberry",
+          "size_value": 2270,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 108,
+          "in_stock": true,
+          "source_row_fingerprint": "d3f9d9efd77a4f2c46ee75892f55ced0037e77521378adde83e7606a378333ea",
+          "external_options": {
+            "Flavour": "Delicious Strawberry",
+            "Size": "2.27 kg (76 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Delicious Strawberry"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "2.27 kg (76 servings)",
+              "size_value": "2270",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 3,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "c7c613f4b1e2fca3aa79d8e060ad7b1b"
+        },
+        {
+          "review_row": 3,
+          "external_product_id": "10677127282955",
+          "external_variant_id": "52105828401419",
+          "external_sku": "1118236",
+          "external_gtin": "5060751993360",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-elite?variant=52105828401419",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-whey-protein-powder-elite%3Fvariant%3D52105828401419",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1234,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Gold Standard 100% Whey Protein Powder - Elite Series",
+          "variant_name": "Vanilla Ice Cream / 2.27 kg (76 servings)",
+          "flavour": "Vanilla Ice Cream",
+          "size_value": 2270,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 108,
+          "in_stock": true,
+          "source_row_fingerprint": "075aee319fdc4c5f15c16f5849891bbce55d496efa61b935533f91ab952cf214",
+          "external_options": {
+            "Flavour": "Vanilla Ice Cream",
+            "Size": "2.27 kg (76 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Vanilla Ice Cream"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "2.27 kg (76 servings)",
+              "size_value": "2270",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 3,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "cdf83f83d5867bbc6e6764ca98fec54f"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}
