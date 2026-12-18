@@ -110,7 +110,7 @@ const STAGING_MASS_SERVINGS = Object.freeze({
   sha256: "31ad0e34b3bba626eed81baa6b96b6286886601d1a37fc80743b0ab80793016e",
   preflight_required: true,
 });
-const STAGING_PENDING = Object.freeze([STAGING_MASS_SERVINGS]);
+const STAGING_PENDING = DEFERRED_STAGING_REVIEW_QUEUE;
 const STAGING_COUNT_PARITY = Object.freeze({
   filename: "20261218182500_align_staging_reviewed_v3_container_count.sql",
   sha256: "fd72f818f788a55dcf2d2d07a7a6d5f42a3936a6e66f549b8c454ced0ebfaa79",
@@ -120,8 +120,8 @@ const STAGING_EXECUTOR_REPAIR = Object.freeze({
   sha256: "bffdcfc805a050ab54454d1ff712aecac67c8119573af956c9427cf70349b8f0",
   preflight_required: true,
 });
-const CURRENT_STAGING_LEDGER_COUNT = 123;
-const CURRENT_STAGING_LEDGER_FINGERPRINT = "7eaf77bde6e0e5375a41cbd9e585bf075936c9298b27612da046f30928d7926e";
+const CURRENT_STAGING_LEDGER_COUNT = 124;
+const CURRENT_STAGING_LEDGER_FINGERPRINT = "0d9be57ad3b5e3dfc68b39d09e1bcf0b6298a508422b3c4a991a59accfcedc5b";
 const CATALOG_HEALTH_COUNTS_PENDING = Object.freeze({filename:"20261120150000_add_catalog_health_review_counts.sql",sha256:"09d941a26ac97791dde4e5690f97b7cc97ea16630297b1637aa02373c3695072"});
 const CURRENT_PRODUCTION_LEDGER_COUNT = 290;
 const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "c52b037e0d79938d4f2370223624ea2f36d3feb21f10bd1bc81f142818094eec";
@@ -513,6 +513,7 @@ function withoutCurrentSeo15Migrations(rows) {
     STAGING_REVIEWED_SIZE_PROJECTION,
     STAGING_EXECUTOR_REPAIR.filename,
     STAGING_COUNT_PARITY.filename,
+    STAGING_MASS_SERVINGS.filename,
   ].includes(`${version}_${name}.sql`));
 }
 
@@ -560,7 +561,7 @@ test.after(() => {
   }
 });
 
-test("staging selects only the mass with servings repair and preserves the three deferred Review Queue migrations", () => {
+test("staging records the mass with servings repair and restores the three Review Queue selections", () => {
   const result = validateSelection(validInput());
   assert.equal(result.ledger_count, CURRENT_STAGING_LEDGER_COUNT);
   assert.equal(result.ledger_fingerprint, CONTRACT.ledgerFingerprint);
@@ -572,17 +573,18 @@ test("staging selects only the mass with servings repair and preserves the three
   })), /remote ledger count mismatch/);
   assert.deepEqual(result.pending_files, STAGING_PENDING.map(({ filename }) => filename));
   assert.deepEqual(result.pending_sha256s, Object.fromEntries(STAGING_PENDING.map(({ filename, sha256 }) => [filename, sha256])));
-  assert.equal(result.pending_file, STAGING_MASS_SERVINGS.filename);
-  assert.equal(result.pending_sha256, STAGING_MASS_SERVINGS.sha256);
+  assert.equal(result.pending_file, null);
+  assert.equal(result.pending_sha256, null);
   assert.equal(sha256File(path.join(SOURCE, STAGING_MASS_SERVINGS.filename)), STAGING_MASS_SERVINGS.sha256);
+  assert.equal(result.selected_files.filter(file => file === STAGING_MASS_SERVINGS.filename).length, 1);
+  assert.ok(!result.pending_files.includes(STAGING_MASS_SERVINGS.filename));
   assert.equal(sha256File(path.join(SOURCE, STAGING_COUNT_PARITY.filename)), STAGING_COUNT_PARITY.sha256);
   assert.ok(result.selected_files.includes(STAGING_COUNT_PARITY.filename));
   assert.ok(!result.pending_files.includes(STAGING_COUNT_PARITY.filename));
   for (const { filename, sha256 } of DEFERRED_STAGING_REVIEW_QUEUE) {
     assert.equal(sha256File(path.join(SOURCE, filename)), sha256);
-    assert.equal(CONTRACT.excluded[filename], sha256);
-    assert.ok(result.excluded_files.includes(filename));
-    assert.ok(!result.selected_files.includes(filename));
+    assert.ok(!result.excluded_files.includes(filename));
+    assert.ok(result.selected_files.includes(filename));
   }
   assert.equal(sha256File(path.join(SOURCE, STAGING_EXECUTOR_REPAIR.filename)), STAGING_EXECUTOR_REPAIR.sha256);
   assert.equal(result.selected_files.filter(file => file === STAGING_EXECUTOR_REPAIR.filename).length, 1);
@@ -1442,7 +1444,7 @@ test("owner-authorized ACL/RLS activation selects exactly one migration from led
   ]), /staging-only/);
 });
 
-test("staging contract records ledger 123 with product pack correction applied", () => {
+test("staging contract records ledger 124 with product pack correction applied", () => {
   const filename = "20260928100000_diagnose_ra004_preflight_acl_rls.sql";
   assert.equal(CONTRACT.ledgerCount, CURRENT_STAGING_LEDGER_COUNT);
   assert.equal(CONTRACT.ledgerFingerprint, CURRENT_STAGING_LEDGER_FINGERPRINT);

@@ -130,14 +130,11 @@ const CONTRACTS = Object.freeze({
     projectRefEnvironmentKey: "SUPPLEMENTSCOUT_STAGING_PROJECT_REF",
     databaseUrlEnvironmentKey: "SUPPLEMENTSCOUT_STAGING_DATABASE_URL",
     requiredDatabaseUser: "postgres",
-    ledgerCount: 123,
+    ledgerCount: 124,
     ledgerFingerprint:
-      "7eaf77bde6e0e5375a41cbd9e585bf075936c9298b27612da046f30928d7926e",
+      "0d9be57ad3b5e3dfc68b39d09e1bcf0b6298a508422b3c4a991a59accfcedc5b",
     appliedExcluded: APPLIED_EXCLUSIONS.STAGING,
     excluded: Object.freeze({
-      "20261104120000_allow_automation_review_hard_price_anomaly.sql": "26a7aa2155bebc49313e8827fe0377b4676af455b7aa964c293db0f30d5fce6d",
-      "20261105100000_refresh_pending_review_execution_binding.sql": "015f0de7448c10fcca10174e74dfbf7ca9e3150951f49090d01cd6eee869024c",
-      "20261119150000_read_automation_review_queue_page.sql": "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
       "20261217204407_extend_partial_unapproved_suffix_close.sql": "1b9ca383b38514b0f9eb7d6bd7b12b66cdf5d0bebeee4616c5f75b494c00ae9f",
       "20261215043000_enable_gladiator_seasonal_price_evidence.sql": "5ba3ec6fb9ab7c99e63fc48d214753fc90a4cd3c1949cb5472602d1f8fd1267a",
       "20261215021500_enable_whey_okay_seasonal_price_evidence.sql": "110c5f6b7173ce0c8eed52eaebc081ae3534b8d9af541459a9dce8ea8ca490aa",

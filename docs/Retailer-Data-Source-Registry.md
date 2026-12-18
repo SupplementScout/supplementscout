@@ -580,6 +580,23 @@ Products with at least 2 active retailers.
 
 ## Optimum Nutrition UK current record - 18 December 2026
 
+The current production readback records 36 offers and mappings across 14
+canonical products, including the Creatine Elite 200 capsule offer from
+[PR #725](https://github.com/SupplementScout/supplementscout/pull/725).
+Option parsing for a gram or kilogram value followed by servings now has
+staging validation and executor parity. The selected migration from
+[PR #726](https://github.com/SupplementScout/supplementscout/pull/726)
+advanced staging from ledger 123 to 124 with no catalogue writes. The three
+earlier pending Review Queue selections retain their original hashes and
+pending status. Production remains at ledger 290.
+
+The current checked source has 85 candidates beyond the live offers.
+Protected read-only planning accepted two batches totalling 17 offers for
+both staging and production. They include 16 mass-with-servings rows and
+the one confirmed 90-capsule Magnesium Glycinate row. The owner approved the
+four exact artifacts. Production publication requires successful staged
+execution, independent readback and replay protection.
+
 - **Status** Staging canary passed. The
   [Awin programme](https://ui.awin.com/merchant-profile/19863) is advertiser
   `19863` with a 30-day attribution window. The owner supplied both exports.
