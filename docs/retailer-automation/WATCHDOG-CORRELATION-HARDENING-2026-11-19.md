@@ -43,6 +43,40 @@ component generated the 503, and why the completed function invocations have
 no matching runtime logs or lookup trace. The builds and CDN records can be
 inspected from the paused project without further scheduler execution.
 
+The owner authorized a third bounded attempt with a diagnostic response map.
+The sealed package SHA-256 was
+`c7e968a65804474053fceba03cb58b38b7a987702d4fe06884f1981946a230b3`.
+Nine files match released main `fbf3ea02c904f00f2e3431e913670dbcb5a54ad3`
+byte for byte. The ops configuration only overrides the build command. The
+other two files are the controlled build and runtime wrapper. Their uploaded
+bytes match the sealed package. Fourteen local failure simulations exercise
+the response map. The positive simulation admits the first request, accepts
+one simulated SMTP send, suppresses the second and refuses a replay. The
+controlled build simulation verifies the 82-byte state and the 20-minute
+window with an empty legacy Cron list.
+
+Deployment `dpl_AJFmemUU9Lb5wGgPNHCWnDiwPNHW` reached READY. Build logs
+confirmed the original 82-byte state, all four credential-shape checks and
+the 11:15:59.306–11:35:59.306 UTC window. Both trial schedules were disabled
+before their manual test. The only Bearer-free request returned the
+application's HTTP 401. The first native execution
+`schx_4R6MQ5097TSVX37TQJEVHZRRT5` fired at 11:19:17.905 UTC. The function
+metric records HTTP 503 in 14 ms for request
+`czt9k-1797592757906-e6c149df4a7e`. None of the mapped diagnostic statuses
+appeared. Runtime logs returned no matching records and the trace lookup
+returned 404. The private state still has its original size and SHA-256. The
+new trial receipt prefix is empty. The second schedule has zero executions.
+Firewall version 10 restores the exact deny rule. The project is paused and
+both schedules are inactive. [Diagnostic deployment](https://vercel.com/supplement-scout/supplementscout-schedule-liveness/dpl_AJFmemUU9Lb5wGgPNHCWnDiwPNHW)
+
+The third request gives Vercel Support a deployment with byte-verified
+diagnostics. Ask which layer generated the unclassified 503, which Build
+Output handler was selected, whether the runtime OIDC header reached that
+handler and whether the scheduler preserved the handler response status on
+the deployment hostname. Successful build-time OIDC and the control 401
+remain verified. End-to-end runtime observation, SMTP, deduplication and
+hourly delivery still require production proof.
+
 The current trial usage readback rounds to USD 0.00 after credits and shows
 one scheduler execution. The second execution is still settling. Prior project
 usage was USD 0.0336. At published IAD rates, 744 hourly invocations with the
@@ -140,8 +174,9 @@ SHA, then mints a separate repository-scoped Actions-write token using the
 configured GitHub App. A committed reservation allows one dispatch. A failed
 or ambiguous response leaves the reservation in force. An accepted run ID
 binds subsequent admission when available. All dispatch and admission flags
-default to disabled. Live Blob and runner verification, actual sender
-permissions, a seeded production ledger and Review Queue dispatch are pending.
+default to disabled. End-to-end verification with the GitHub runner and
+the isolated function, actual sender permissions, a seeded production ledger
+and Review Queue dispatch are pending.
 
 ## 18 December 2026 — Phase A controlled-test qualification
 
