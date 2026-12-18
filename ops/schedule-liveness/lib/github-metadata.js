@@ -4,6 +4,11 @@ const { createPrivateKey, sign } = require("node:crypto");
 const REPOSITORY = "SupplementScout/supplementscout";
 const ORIGIN = "https://api.github.com";
 const WATCHDOG_WORKFLOW = "automation-reliability-watchdog.yml";
+const REVIEW_QUEUE_WORKFLOW = "automation-review-queue-worker.yml";
+const RECOVERY_FLAGS = Object.freeze({
+  [WATCHDOG_WORKFLOW]: "SCHEDULE_WATCHDOG_RECOVERY_ENABLED",
+  [REVIEW_QUEUE_WORKFLOW]: "SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED",
+});
 const RECOVERY_ACTIVE_STATUSES = Object.freeze(["requested", "waiting", "pending", "queued", "in_progress"]);
 const LIMITS = Object.freeze({ requests: 71, bytes: 8 * 1024 * 1024, responseBytes: 1024 * 1024, durationMs: 28000, httpMs: 5000 });
 function fail(code) { const error = new Error(code); error.code = code; throw error; }
@@ -14,7 +19,7 @@ function appJwt(appId, privateKey, now, signer = sign) {
   const input = encode({ alg: "RS256", typ: "JWT" }) + "." + encode({ iat: issued, exp: issued + 600, iss: appId });
   return input + "." + signer("RSA-SHA256", Buffer.from(input), createPrivateKey(privateKey)).toString("base64url");
 }
-function createGithubMetadataClient({ workflows, admissionRunId, watchdogRecovery = false, fetchImpl = fetch, clock = Date.now, limits = {} }) {
+function createGithubMetadataClient({ workflows, admissionRunId, recoveryWorkflow, fetchImpl = fetch, clock = Date.now, limits = {} }) {
   const cap = Object.fromEntries(Object.entries(LIMITS).map(([key, value]) => [key, Math.min(value, limits[key] ?? value)]));
   if (Object.values(cap).some(value => !Number.isInteger(value) || value <= 0)) fail("LIMIT_CONFIGURATION_INVALID");
   const started = clock(), names = new Set(workflows), runs = new Set(), definitions = new Set();
@@ -24,23 +29,25 @@ function createGithubMetadataClient({ workflows, admissionRunId, watchdogRecover
     if (!names.has(workflow) || !/^\d+$/.test(String(run.id)) || !/^[a-f0-9]{40}$/.test(run.head_sha || "")) fail("METADATA_INVALID");
     runs.add(String(run.id)); definitions.add(workflow + ":" + run.head_sha);
   }
-  const recoveryPath = `actions/workflows/${WATCHDOG_WORKFLOW}`;
+  const recoveryFlag = Object.hasOwn(RECOVERY_FLAGS, recoveryWorkflow) && names.has(recoveryWorkflow)
+    ? RECOVERY_FLAGS[recoveryWorkflow] : null;
+  const recoveryPath = `actions/workflows/${recoveryWorkflow}`;
   const dispatchUrl = `${ORIGIN}/repos/${REPOSITORY}/${recoveryPath}/dispatches`;
   function allowed(url, method, installationId, dispatch) {
     if (url.origin !== ORIGIN || url.username || url.password || url.hash) return false;
     if (method === "POST") return dispatch
-      ? watchdogRecovery && url.href === dispatchUrl
+      ? !!recoveryFlag && url.href === dispatchUrl
       : /^\d+$/.test(installationId || "") && url.href === ORIGIN + "/app/installations/" + installationId + "/access_tokens";
     if (method !== "GET") return false;
     const prefix = "/repos/" + REPOSITORY + "/";
     if (!url.pathname.startsWith(prefix)) return false;
     const p = url.pathname.slice(prefix.length), q = url.searchParams;
     if (new Set(q.keys()).size !== [...q.keys()].length) return false;
-    if (watchdogRecovery) {
+    if (recoveryFlag) {
       if (p === recoveryPath && !url.search) return true;
       const recoveryJobs = /^actions\/runs\/(\d+)\/attempts\/1\/jobs$/.exec(p);
       if (recoveryJobs) return runs.has(recoveryJobs[1]) && q.size === 2 && q.get("per_page") === "100" && q.get("page") === "1";
-      if (p === `contents/.github/workflows/${WATCHDOG_WORKFLOW}` && q.size === 1 && q.get("ref") === "main") return true;
+      if (p === `contents/.github/workflows/${recoveryWorkflow}` && q.size === 1 && q.get("ref") === "main") return true;
       if (p === `${recoveryPath}/runs` && q.size === 3 && q.get("branch") === "main") {
         if (q.get("per_page") === "1" && RECOVERY_ACTIVE_STATUSES.includes(q.get("status"))) return true;
         const created = q.get("created");
@@ -151,9 +158,9 @@ function createGithubMetadataClient({ workflows, admissionRunId, watchdogRecover
         if (!error.code) fail("AUTHENTICATION_FAILED"); throw error;
       }
     },
-    async prepareWatchdogDispatch(env, jwtProvider = appJwt) {
-      if (!watchdogRecovery || !token || env.VERCEL_ENV !== "production" || env.SCHEDULE_WATCHDOG_RECOVERY_ENABLED !== "true"
-        || env.SCHEDULE_ADMISSION_ENABLED !== "true") fail("WATCHDOG_RECOVERY_DISABLED");
+    async prepareRecoveryDispatch(env, jwtProvider = appJwt) {
+      if (!recoveryFlag || !token || env.VERCEL_ENV !== "production" || env[recoveryFlag] !== "true"
+        || env.SCHEDULE_ADMISSION_ENABLED !== "true") fail("SCHEDULE_RECOVERY_DISABLED");
       const bearer = await installationToken(env, jwtProvider, { actions: "write" });
       let sent = false;
       return async dispatchId => {
@@ -163,7 +170,7 @@ function createGithubMetadataClient({ workflows, admissionRunId, watchdogRecover
         sent = true;
         const result = await request(dispatchUrl, { method: "POST", bearer, dispatch: true,
           body: { ref: "main", inputs: { schedule_recovery_intent: dispatchId } } });
-        if (result.httpStatus === 204) return { runId: null };
+        if (result.httpStatus === 204 && recoveryWorkflow === WATCHDOG_WORKFLOW) return { runId: null };
         if (!Number.isSafeInteger(result.body?.workflow_run_id) || result.body.workflow_run_id <= 0) fail("DISPATCH_RESPONSE_UNCONFIRMED");
         return { runId: String(result.body.workflow_run_id) };
       };
@@ -172,4 +179,5 @@ function createGithubMetadataClient({ workflows, admissionRunId, watchdogRecover
     metrics() { return { http_requests: state.requests, response_bytes: state.bytes, elapsed_ms: Math.max(0, clock() - started), maximum_http_requests: cap.requests, retry_after_seconds: state.retry_after_seconds }; }
   };
 }
-module.exports = { REPOSITORY, WATCHDOG_WORKFLOW, RECOVERY_ACTIVE_STATUSES, LIMITS, appJwt, createGithubMetadataClient };
+module.exports = { REPOSITORY, WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, RECOVERY_FLAGS, RECOVERY_ACTIVE_STATUSES, LIMITS,
+  appJwt, createGithubMetadataClient };

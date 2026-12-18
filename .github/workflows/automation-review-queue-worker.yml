@@ -8,7 +8,7 @@ on:
         required: false
         type: string
       schedule_recovery_intent:
-        description: "Durable schedule recovery reservation for the exact execution request"
+        description: "Durable schedule recovery reservation issued by the GitHub App"
         required: false
         type: string
       recovery_execution_request_id:
@@ -80,7 +80,9 @@ jobs:
           (github.event_name == 'schedule' ||
            (github.event_name == 'workflow_run' && needs.watchdog-fallback-preflight.result == 'success' &&
             needs.watchdog-fallback-preflight.outputs.eligible == 'true') ||
-           (github.event_name == 'workflow_dispatch' && inputs.schedule_recovery_intent != '' && inputs.execution_request_id != '' &&
+           (github.event_name == 'workflow_dispatch' && inputs.schedule_recovery_intent != '' &&
+            (inputs.execution_request_id != '' || vars.SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED == 'true' ||
+             vars.SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED == 'admission-only') &&
             inputs.recovery_execution_request_id == '' && inputs.recovery_evidence_sha256 == '' &&
             inputs.zero_business_closeout_execution_request_id == '' && inputs.cancelled_dispatch_closeout_execution_request_id == '')) }}
     permissions:
@@ -99,7 +101,12 @@ jobs:
            (github.event_name != 'workflow_dispatch' && vars.SCHEDULE_REVIEW_QUEUE_ADMISSION_ENABLED != 'true') ||
            (vars.SCHEDULE_REVIEW_QUEUE_ADMISSION_ENABLED == 'true' && needs.schedule-admission.result == 'success' &&
             needs.schedule-admission.outputs.admitted == 'true')) &&
-          (github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || github.event.inputs.recovery_evidence_sha256 == '' || github.event.inputs.recovery_execution_request_id != '') && (github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.run_attempt == '1' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')) || (github.event_name == 'workflow_dispatch' && ((github.event.inputs.execution_request_id != '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id != '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id != '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id != ''))))) }}
+          (
+            (github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || github.event.inputs.recovery_evidence_sha256 == '' || github.event.inputs.recovery_execution_request_id != '') && (github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.run_attempt == '1' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')) || (github.event_name == 'workflow_dispatch' && ((github.event.inputs.execution_request_id != '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id != '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id != '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id == '') || (github.event.inputs.execution_request_id == '' && github.event.inputs.recovery_execution_request_id == '' && github.event.inputs.zero_business_closeout_execution_request_id == '' && github.event.inputs.cancelled_dispatch_closeout_execution_request_id != '')))))
+            || (github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' &&
+                vars.SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED == 'true' && needs.schedule-admission.result == 'success' &&
+                needs.schedule-admission.outputs.review_queue_batch == 'true')
+          ) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: production-readonly
@@ -157,6 +164,7 @@ jobs:
           HOLLAND_BARRETT_REFRESH_EXECUTOR_DATABASE_URL: ${{ secrets.JONS_SYNC_EXECUTOR_DATABASE_URL }}
           AUTOMATION_REVIEW_EXECUTION_REQUEST_ID: ${{ github.event.inputs.execution_request_id || '' }}
           AUTOMATION_REVIEW_WATCHDOG_ADMITTED: ${{ github.event_name == 'workflow_run' && needs.schedule-admission.result == 'success' && needs.schedule-admission.outputs.admitted == 'true' }}
+          AUTOMATION_REVIEW_QUEUE_RECOVERY_ADMITTED: ${{ github.event_name == 'workflow_dispatch' && vars.SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED == 'true' && needs.schedule-admission.result == 'success' && needs.schedule-admission.outputs.review_queue_batch == 'true' }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/automation-review-queue-worker.js
       - name: Verify and close failed zero-business request

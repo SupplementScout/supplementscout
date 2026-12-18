@@ -204,18 +204,15 @@ the observer retains the scheduled run ID and reports unverified execution.
 A missing ledger, a lost CAS race or an unconfirmed write issues no
 permission to run. Offline tests forced both contenders to read the same
 ETag, allowed one execution, refused retries after an ambiguous committed
-write and kept exact request binding. The draft sender is limited to Watchdog
-on `main`. It checks fresh run evidence and the exact deployed workflow Blob
-SHA, then mints a separate repository-scoped Actions-write token using the
-configured GitHub App. A committed reservation allows one dispatch. A failed
-or ambiguous response leaves the reservation in force. An accepted run ID
-binds subsequent admission when available. All dispatch and admission flags
-default to disabled. End-to-end verification with the GitHub runner and
-the isolated function, actual sender permissions, a seeded production ledger
-and Review Queue dispatch are pending. The isolated coordinator still needs
-a trusted source for the approved Review Queue UUID before it can send those
-dispatches. The draft sender has no production database access and stays
-scoped to Watchdog.
+write and kept exact request binding. The draft sender supports Watchdog and
+the owner-approved Review Queue schedule recovery on `main`. It checks fresh
+run evidence and the exact workflow Blob SHA pinned at build time. The existing
+GitHub App then uses a separate repository-scoped Actions-write token for a
+single dispatch to the selected workflow. A committed reservation allows one
+dispatch per affected workflow and occurrence. A failed or ambiguous response
+leaves the reservation in force. GitHub's returned run ID is mandatory for
+admission of a Review Queue recovery. All dispatch and admission flags default
+to disabled. Real GitHub runner and isolated function evidence is pending.
 
 Production artifact readback on 18 December bound each archive to the SHA-256
 published by GitHub. The native and Watchdog-triggered Review Queue audits
@@ -227,13 +224,24 @@ Review Queue tick cannot obtain current queue eligibility from them.
 · [Queue fallback](https://github.com/SupplementScout/supplementscout/actions/runs/50296270579)
 · [Watchdog](https://github.com/SupplementScout/supplementscout/actions/runs/50295610708)
 
-An exact-request Review Queue dispatch also needs a durable GitHub acceptance
+A Review Queue recovery dispatch needs a durable GitHub acceptance
 receipt binding the intent to the exact run ID. An early runner receives a
 pending decision before execution admission. Its client checks once more
 after a bounded wait. A receipt without a run ID, a different run ID, an
 unconfirmed response or an unavailable admission endpoint withholds
 execution. The tests cover a runner arriving before the receipt write and
 preserve the existing owner and resource checks.
+
+The owner authorized the App to request an ordinary Review Queue pass after a
+missed occurrence. Vercel stores the batch scope on the existing reservation.
+Admission ties that scope to the signed runner identity, the exact
+`workflow_dispatch` intent and the accepted GitHub run ID. The admission
+workflow exposes the batch result only after the atomic execution reservation
+wins. The runner checks its GitHub event and reuses the scheduled worker's
+ordered batch of up to five queued requests. The owner audit and the adapters'
+fresh approval status, fingerprints, expiry, resource limits and idempotency
+checks apply to each selected request. Vercel has no queue or production database
+credentials. A manual dispatch still requires its original exact UUID.
 
 On 18 December at 13:34 UTC, the dry run found the 12:08 UTC Review Queue
 schedule gap after the ordinary 30-minute cooldown had elapsed. GitHub's
@@ -295,6 +303,45 @@ the original deadline. GitHub resolves `main` when dispatching, and the shared
 CAS protects execution if a native run arrives after the last read. The
 regression simulates a workflow disable, ID change and byte change while
 minting the token, and verifies zero reservations and zero dispatches for each.
+
+### Controlled production verification for Review Queue
+
+The Draft authorizes offline qualification. Before any production dispatch
+trial, obtain the Vercel Support response required for the isolated monitor,
+qualify Phase A in its separately authorized window and review the exact
+release on `main`. Verify the USD 5 project-only Spend Management action and
+the current isolated deployment, Firewall version and GitHub variables. Keep
+the ordinary queue's writer concurrency group and owner approvals in force.
+
+1. Verify the isolated admission endpoint and its initialized durable Review
+   Queue ledger. Reuse the existing private Blob and runtime OIDC. Preserve an
+   existing ledger and leave the Review Queue admission variable unset until
+   the endpoint is verified. Confirm the GitHub App can mint the expected
+   repository-scoped token without adding database credentials or secrets.
+2. In a separately authorized window, set the GitHub
+   `SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED` variable to `admission-only` and
+   enable the shared Review Queue admission gate. Enable the corresponding
+   isolated recovery sender only for the controlled window. The marked App
+   run can prove admission in this mode. Its business execution job must
+   remain skipped, even if an approved item is waiting.
+3. Let the live coordinator evaluate one real eligible missing occurrence
+   during the authorized window. Record the expected UTC occurrence, scoped
+   App dispatch result, returned run ID, Blob dispatch and execution receipts,
+   and the GitHub admission and skipped worker conclusions. If the native
+   delivery or fallback appears during the pre-send check, expect zero
+   dispatches. If a competing delivery reaches admission after dispatch, verify
+   that only one claimant can execute and preserve both decisions as evidence.
+   A successful single-run canary leaves live overlap proof pending when no
+   competing delivery arrives. Treat missing run IDs, conflicting receipts and
+   uncertain outcomes as a stop condition. Never send a second dispatch for the
+   same occurrence.
+4. Restore the pretrial variables, sender state and any temporary firewall
+   change as soon as the result is captured or the window expires. Confirm
+   the automated sender is disabled and check ordinary native or fallback
+   Review Queue and retailer runs. Review the exact runner and race evidence
+   before separately changing the GitHub recovery mode to `true`. Production
+   evidence must include a safely processed approved request or a verified
+   empty queue, along with the actual monitoring cost.
 
 ## 18 December 2026 — Phase A controlled-test qualification
 

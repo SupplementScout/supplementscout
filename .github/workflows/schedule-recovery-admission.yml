@@ -12,6 +12,8 @@ on:
     outputs:
       admitted:
         value: ${{ jobs.admit.outputs.admitted }}
+      review_queue_batch:
+        value: ${{ jobs.admit.outputs.review_queue_batch }}
 
 permissions:
   contents: read
@@ -23,6 +25,7 @@ jobs:
     timeout-minutes: 2
     outputs:
       admitted: ${{ steps.reserve.outputs.admitted }}
+      review_queue_batch: ${{ steps.reserve.outputs.review_queue_batch }}
     steps:
       - uses: actions/checkout@v6
         with:

@@ -3,10 +3,14 @@
 const { timingSafeEqual } = require("node:crypto");
 const { observe } = require("../lib/observe");
 const { notify, notificationConfigurationIssue, LIMITS } = require("../lib/notifications");
-const { WATCHDOG_WORKFLOW } = require("../lib/github-metadata");
-const { recoverWatchdog, coversWatchdogGap } = require("../lib/watchdog-recovery");
+const { WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, RECOVERY_FLAGS } = require("../lib/github-metadata");
+const { recoverWatchdog, recoverReviewQueue, coversWatchdogGap, coversReviewQueueGap } = require("../lib/watchdog-recovery");
 function createHandler({ env = process.env, observeImpl = observe, notifyImpl = notify, recoverImpl = recoverWatchdog,
-  clock = Date.now, log = console.log } = {}) {
+  recoverReviewQueueImpl = recoverReviewQueue, clock = Date.now, log = console.log } = {}) {
+  const recovery = [
+    { workflow: WATCHDOG_WORKFLOW, run: recoverImpl, field: "watchdog_recovery", unavailable: "WATCHDOG_RECOVERY_EVIDENCE_UNAVAILABLE" },
+    { workflow: REVIEW_QUEUE_WORKFLOW, run: recoverReviewQueueImpl, field: "review_queue_recovery", unavailable: "REVIEW_QUEUE_RECOVERY_EVIDENCE_UNAVAILABLE" },
+  ];
   return async function handler(req, res) {
     const deadline = clock() + LIMITS.handlerMs;
     res.setHeader("cache-control", "no-store");
@@ -59,19 +63,25 @@ function createHandler({ env = process.env, observeImpl = observe, notifyImpl = 
     }
     try {
       const report = await observeImpl({ env });
-      let watchdogRecovery;
-      if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true" && env.SCHEDULE_ADMISSION_ENABLED === "true"
-        && env.SCHEDULE_WATCHDOG_RECOVERY_ENABLED === "true" && report.observations?.some(row => row.workflow === WATCHDOG_WORKFLOW && row.status === "BROKEN")) {
-        try {
-          watchdogRecovery = await recoverImpl({ env: notificationEnv, clock, deadline: deadline - LIMITS.notificationMs });
-        } catch {
-          watchdogRecovery = { status: "WATCHDOG_RECOVERY_EVIDENCE_UNAVAILABLE" };
+      for (const { field } of recovery) delete report[field];
+      if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") {
+        if (env.SCHEDULE_ADMISSION_ENABLED === "true") {
+          await Promise.all(recovery.filter(({ workflow }) => env[RECOVERY_FLAGS[workflow]] === "true"
+            && report.observations?.some(row => row.workflow === workflow && row.status === "BROKEN"))
+            .map(async ({ run, field, unavailable }) => {
+              try {
+                report[field] = await run({ env: notificationEnv, clock, deadline: deadline - LIMITS.notificationMs });
+              } catch {
+                report[field] = { status: unavailable };
+              }
+            }));
         }
-        report.watchdog_recovery = watchdogRecovery;
+        report.notification = await notifyImpl({
+          report, env: notificationEnv, clock, deadline,
+          coveredWatchdogGap: coversWatchdogGap(report.watchdog_recovery),
+          coveredReviewQueueGap: coversReviewQueueGap(report.review_queue_recovery),
+        });
       }
-      if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") report.notification = await notifyImpl({
-        report, env: notificationEnv, clock, deadline, coveredWatchdogGap: coversWatchdogGap(watchdogRecovery),
-      });
       const body = JSON.stringify(report);
       if (Buffer.byteLength(body) > 16 * 1024) return send(503, { status: "REPORT_SIZE_EXCEEDED" });
       log(body); // One bounded report; no raw responses, token or delivered-notification claim.

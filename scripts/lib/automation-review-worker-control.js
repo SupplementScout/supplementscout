@@ -38,6 +38,21 @@ function isReviewWorkerDelivery(env) {
   return ["schedule", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME) || !!readTrustedWatchdogRun(env);
 }
 
+function isAdmittedReviewQueueRecovery(env) {
+  if (env.AUTOMATION_REVIEW_QUEUE_RECOVERY_ADMITTED !== "true" || env.GITHUB_EVENT_NAME !== "workflow_dispatch"
+    || env.GITHUB_RUN_ATTEMPT !== "1" || env.GITHUB_WORKFLOW_REF !== `${REPOSITORY}/${QUEUE_WORKFLOW}@refs/heads/main`
+    || !env.GITHUB_EVENT_PATH) return false;
+  try {
+    const event = JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, "utf8"));
+    const { schedule_recovery_intent: intent, ...manualInputs } = event.inputs || {};
+    return event.repository?.full_name === REPOSITORY
+      && typeof intent === "string" && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(intent)
+      && Object.values(manualInputs).every(value => value === "" || value === null);
+  } catch {
+    return false;
+  }
+}
+
 function invariant(condition, code) {
   if (!condition) { const error = new Error(code); error.code = code; throw error; }
 }
@@ -169,5 +184,5 @@ if (require.main === module) {
   });
 }
 
-module.exports = { checkpoint, claimDispatched, controlClient, invariant, isReviewWorkerDelivery, isTrustedWatchdogDelivery,
+module.exports = { checkpoint, claimDispatched, controlClient, invariant, isAdmittedReviewQueueRecovery, isReviewWorkerDelivery, isTrustedWatchdogDelivery,
   loadControlState, readTrustedWatchdogRun, watchdogFallbackDue, watchdogExecutionStarted, watchdogFallbackHold };

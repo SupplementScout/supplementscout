@@ -1078,6 +1078,72 @@ test("Automation Review Queue scheduled worker defers approved rows before claim
   assert.deepEqual(result.deferred, [request.id]);
 });
 
+test("Automation Review Queue scheduled worker accepts a batch only through admitted recovery and revalidates approval", async t => {
+  const { run } = require("./automation-review-queue-worker");
+  const { loadControlState } = require("./lib/automation-review-worker-control");
+  const repository = "SupplementScout/supplementscout";
+  const intent = "98568f7a-d668-4002-a4d0-42dfb6b335a9";
+  const eventPath = path.join(process.cwd(), "fixture-recovery-event.json");
+  const env = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "workflow_dispatch", GITHUB_REF: "refs/heads/main",
+    GITHUB_WORKFLOW_REF: `${repository}/.github/workflows/automation-review-queue-worker.yml@refs/heads/main`,
+    GITHUB_RUN_ATTEMPT: "1", GITHUB_REPOSITORY: repository, GITHUB_EVENT_PATH: eventPath,
+    AUTOMATION_REVIEW_QUEUE_RECOVERY_ADMITTED: "true",
+    NEXT_PUBLIC_SUPABASE_URL: "https://example.test", SUPABASE_SERVICE_ROLE_KEY: "offline-control" };
+  const event = { repository: { full_name: repository }, inputs: { schedule_recovery_intent: intent } };
+  const read = fs.readFileSync;
+  const mock = t.mock.method(fs, "readFileSync", (file, ...args) => file === eventPath ? JSON.stringify(event) : read(file, ...args));
+  try {
+    const noAccess = { from() { assert.fail("invalid batch reached the database"); } };
+    for (const [overrides, error] of [
+      [{ AUTOMATION_REVIEW_QUEUE_RECOVERY_ADMITTED: "" }, /QUEUE_WORKER_EXACT_REQUEST_ID_INVALID/],
+      [{ AUTOMATION_REVIEW_EXECUTION_REQUEST_ID: intent }, /QUEUE_WORKER_RECOVERY_SCOPE_INVALID/],
+      [{ GITHUB_RUN_ATTEMPT: "2" }, /QUEUE_WORKER_RECOVERY_SCOPE_INVALID/],
+      [{ GITHUB_WORKFLOW_REF: "different-workflow" }, /QUEUE_WORKER_RECOVERY_SCOPE_INVALID/],
+      [{ GITHUB_EVENT_NAME: "schedule" }, /QUEUE_WORKER_RECOVERY_SCOPE_INVALID/],
+    ]) {
+      await assert.rejects(run({ env: { ...env, ...overrides }, client: noAccess }), error);
+    }
+    event.inputs.zero_business_closeout_execution_request_id = intent;
+    await assert.rejects(run({ env, client: noAccess }), /QUEUE_WORKER_RECOVERY_SCOPE_INVALID/);
+    delete event.inputs.zero_business_closeout_execution_request_id;
+
+    const request = { id: "11111111-1111-4111-8111-111111111111", review_id: 946, retailer_slug: "ebay-uk",
+      retailer_id: 12, workflow_name: "automation-review-queue-worker.yml", environment_name: "production-readonly",
+      review_fingerprint: "b".repeat(64), plan_fingerprint: "c".repeat(64), idempotency_key: "d".repeat(64),
+      status: "QUEUED", execution_mode: "review-queue" };
+    const query = { select: () => query, eq: (key, value) => {
+      assert.deepEqual([key, value], ["status", "QUEUED"]); return query;
+    }, order: (key, options) => {
+      assert.deepEqual([key, options], ["requested_at", { ascending: true }]); return query;
+    }, limit: async count => {
+      assert.equal(count, 5); return { data: [request], error: null };
+    } };
+    const client = { from: () => query };
+    const options = { env, client, checkCapacity: async () => ({ status: "PASS" }), persistReport() {} };
+    const result = await run({ ...options, runEbay: async input => {
+      assert.equal(input.executionIdempotencyKey, request.idempotency_key);
+      return { result: "PASS", database_writes: 1 };
+    } });
+    assert.equal(result.selection_mode, "schedule-recovery");
+    assert.equal(result.processed, 1);
+
+    const contract = { retailerId: 12, retailerSlug: request.retailer_slug, workflowName: request.workflow_name,
+      environment: request.environment_name, operations: new Set(["VERIFY_NO_CHANGE"]) };
+    const revalidation = { from(table) {
+      if (table === "product_match_review_events") return { select: () => ({
+        eq: () => ({ order: async () => ({ data: [], error: null }) }),
+      }) };
+      return { select: () => ({ eq: () => ({ maybeSingle: async () => ({
+        data: table === "automation_review_execution_requests" ? request : { review_status: "PENDING" }, error: null,
+      }) }) }) };
+    }, rpc() { assert.fail("unapproved item reached a write"); } };
+    await assert.rejects(run({ ...options, runEbay: input => loadControlState(revalidation, input, contract, env) }),
+      error => error.report.failed[0].error_code === "REVIEW_BINDING_DRIFT" && error.report.database_writes === 0);
+  } finally {
+    mock.mock.restore();
+  }
+});
+
 test("Automation Review Queue scheduled worker trusts only a naturally delivered main Watchdog and distinguishes missing from queued delivery", async t => {
   const { isTrustedWatchdogDelivery, watchdogFallbackHold } = require("./lib/automation-review-worker-control");
   const { run: runWorker, watchdogFallbackDue, watchdogExecutionStarted } = require("./automation-review-queue-worker");

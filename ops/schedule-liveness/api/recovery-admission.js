@@ -2,7 +2,7 @@
 "use strict";
 
 const { createRemoteJWKSet, jwtVerify } = require("jose");
-const { REPOSITORY, RECOVERY_ACTIVE_STATUSES, createGithubMetadataClient } = require("../lib/github-metadata");
+const { REPOSITORY, REVIEW_QUEUE_WORKFLOW, RECOVERY_ACTIVE_STATUSES, createGithubMetadataClient } = require("../lib/github-metadata");
 const { RECOVERY_WORKFLOWS, supportsExecutionEvent, createAdmissionStore, reserveScheduleAdmission } = require("../lib/recovery-admission");
 
 const REPOSITORY_ID = "1281207295";
@@ -40,7 +40,10 @@ function createAdmissionHandler({ env = process.env, verify = verifyGitHubSignat
   return async function handle(request, response) {
     response.setHeader("cache-control", "no-store");
     response.setHeader("content-type", "application/json; charset=utf-8");
-    function send(code, status) { response.statusCode = code; response.end(JSON.stringify({ status })); }
+    function send(code, status, batchRecovery = false) {
+      response.statusCode = code;
+      response.end(JSON.stringify({ status, ...(batchRecovery ? { review_queue_batch: true } : {}) }));
+    }
     if (request.method !== "POST" || request.url !== "/api/recovery-admission"
       || env.VERCEL_ENV !== "production" || env.SCHEDULE_ADMISSION_ENABLED !== "true") return send(404, "NOT_FOUND");
 
@@ -64,6 +67,9 @@ function createAdmissionHandler({ env = process.env, verify = verifyGitHubSignat
       || typeof claims.sha !== "string" || !/^[a-f0-9]{40}$/.test(claims.sha)
       || (kind === "workflow_dispatch" ? typeof dispatchId !== "string" : dispatchId !== undefined)) return send(403, "UNAUTHORIZED_WORKFLOW");
 
+    const batchRecovery = workflow === REVIEW_QUEUE_WORKFLOW && kind === "workflow_dispatch" && requestId === undefined;
+    if (batchRecovery && env.SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED !== "true") return send(403, "REVIEW_QUEUE_RECOVERY_DISABLED");
+
     const oidcToken = request.headers?.["x-vercel-oidc-token"];
     if (typeof oidcToken !== "string" || oidcToken.length > 16384
       || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(oidcToken)) return send(503, "RUNTIME_OIDC_REQUIRED");
@@ -73,7 +79,8 @@ function createAdmissionHandler({ env = process.env, verify = verifyGitHubSignat
       if (!matchesWorkflowRun(run, workflow, claims.run_id, kind) || run.head_sha !== claims.sha
         || run.status !== "in_progress") return send(409, "RUN_METADATA_MISMATCH");
 
-      const result = await admit(workflow, { kind, runId: claims.run_id, createdAt: Date.parse(run.created_at), dispatchId, requestId }, {
+      const result = await admit(workflow, { kind, runId: claims.run_id, createdAt: Date.parse(run.created_at), dispatchId, requestId,
+        ...(batchRecovery ? { batchRecovery: true } : {}) }, {
         store: store(workflow, { ...env, VERCEL_OIDC_TOKEN: oidcToken }), clock,
         async readRecoveryCompletion(runId) {
           const recovery = await read(env, workflow, runId, clock);
@@ -84,7 +91,8 @@ function createAdmissionHandler({ env = process.env, verify = verifyGitHubSignat
         },
       });
       log(JSON.stringify({ workflow, event: kind, run_id: claims.run_id, admission: result.status }));
-      return send(result.status === "EXECUTION_RESERVED" ? 200 : 409, result.status);
+      const admitted = result.status === "EXECUTION_RESERVED";
+      return send(admitted ? 200 : 409, result.status, admitted && batchRecovery && result.record?.batchRecovery === true);
     } catch { return send(503, "ADMISSION_UNAVAILABLE"); }
   };
 }

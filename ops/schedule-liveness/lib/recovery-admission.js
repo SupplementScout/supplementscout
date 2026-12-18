@@ -3,6 +3,7 @@
 
 const { randomUUID } = require("node:crypto");
 const { createPrivateJsonBlobStore } = require("./notifications");
+const { REVIEW_QUEUE_WORKFLOW: WORKER } = require("./github-metadata");
 const config = require("../../../config/automation-reliability-watchdog.json");
 
 const MINUTE_MS = 60000;
@@ -20,7 +21,6 @@ const ENTRIES = new Map([
     .map(check => [check.workflow, { offset: 8, cadence: check.cadence_minutes, horizon: check.delayed_max_age_minutes }]),
 ]);
 const RECOVERY_WORKFLOWS = Object.freeze([...ENTRIES.keys()]);
-const WORKER = RECOVERY_WORKFLOWS.find(workflow => workflow !== config.independent_schedule_liveness.watchdog.workflow);
 
 function supportsExecutionEvent(workflow, event) {
   return ENTRIES.has(workflow) && (["schedule", "workflow_dispatch"].includes(event)
@@ -50,6 +50,11 @@ function validDispatchOutcome(outcome, intent) {
     && (outcome.runId === null || (outcome.status === "ACCEPTED" && validId(outcome.runId, RUN_ID)));
 }
 
+function validRecoveryScope(requestId, batchRecovery, exactOrBatch) {
+  if (batchRecovery !== undefined) return exactOrBatch && batchRecovery === true && requestId === undefined;
+  return exactOrBatch ? validId(requestId, DISPATCH_ID) : requestId === undefined;
+}
+
 function validateLedger(state, workflow, policy) {
   const records = state?.records;
   if (state?.version !== 1 || state.workflow !== workflow || !Array.isArray(records) || records.length > MAX_RECORDS) {
@@ -61,12 +66,13 @@ function validateLedger(state, workflow, policy) {
       || record.slot !== currentSlot(policy, record.at)) throw new Error("RECOVERY_LEDGER_INVALID");
     if (record.kind === "dispatch") {
       if (!validId(record.dispatchId, DISPATCH_ID) || !validSlot(record.occurrence, policy) || record.occurrence > record.slot
-        || (workflow === WORKER ? !validId(record.requestId, DISPATCH_ID) : record.requestId !== undefined)
+        || !validRecoveryScope(record.requestId, record.batchRecovery, workflow === WORKER)
         || (record.outcome !== undefined && !validDispatchOutcome(record.outcome, record))) {
         throw new Error("RECOVERY_LEDGER_INVALID");
       }
     } else if (!supportsExecutionEvent(workflow, record.kind) || !validId(record.runId, RUN_ID)
-      || (record.kind === "workflow_dispatch" && !validId(record.dispatchId, DISPATCH_ID))) {
+      || (record.kind === "workflow_dispatch" && !validId(record.dispatchId, DISPATCH_ID))
+      || (record.batchRecovery !== undefined && (workflow !== WORKER || record.kind !== "workflow_dispatch" || record.batchRecovery !== true))) {
       throw new Error("RECOVERY_LEDGER_INVALID");
     }
     previousAt = record.at;
@@ -93,7 +99,8 @@ async function readRecoveryReceipt(workflow, occurrence, { store, clock, deadlin
   const intent = records.findLast(record => record.kind === "dispatch" && record.occurrence === occurrence);
   if (!intent || intent.at > clock() || intent.outcome?.at > clock()) return null;
   const execution = records.find(record => record.kind === "workflow_dispatch" && record.dispatchId === intent.dispatchId
-    && record.runId === intent.outcome?.runId && record.at >= intent.at && record.at <= clock());
+    && record.runId === intent.outcome?.runId && record.batchRecovery === intent.batchRecovery
+    && record.at >= intent.at && record.at <= clock());
   return { intent, execution };
 }
 
@@ -118,9 +125,8 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
   const now = clock();
   if (!policy || !timestamp(now)) return { status: "INVALID_ADMISSION_REQUEST" };
   const slot = currentSlot(policy, now);
-  const { kind, occurrence, runId, createdAt, dispatchId, requestId } = command || {};
-  const requiresRequestId = workflow === WORKER && ["dispatch", "workflow_dispatch"].includes(kind);
-  if (requiresRequestId ? !validId(requestId, DISPATCH_ID) : requestId !== undefined) {
+  const { kind, occurrence, runId, createdAt, dispatchId, requestId, batchRecovery } = command || {};
+  if (!validRecoveryScope(requestId, batchRecovery, workflow === WORKER && ["dispatch", "workflow_dispatch"].includes(kind))) {
     return { status: "INVALID_ADMISSION_REQUEST" };
   }
   if (kind === "dispatch") {
@@ -151,7 +157,8 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
     if (kind === "dispatch") {
       if ((lastExecution && lastExecution.slot >= occurrence) || records.some(item => item.kind === "dispatch"
         && (item.occurrence >= occurrence || item.slot === slot))) return { status: "RECOVERY_ALREADY_COVERED" };
-      record = { kind, slot, at: now, occurrence, dispatchId: randomUUID(), ...(requiresRequestId ? { requestId } : {}) };
+      record = { kind, slot, at: now, occurrence, dispatchId: randomUUID(),
+        ...(requestId ? { requestId } : {}), ...(batchRecovery ? { batchRecovery } : {}) };
     } else {
       if (records.some(item => item.runId === runId)) return { status: "RUN_ALREADY_ADMITTED" };
       if (kind === "schedule" && currentSlot(policy, createdAt) !== slot) return { status: "NATIVE_RUN_OUTSIDE_SLOT" };
@@ -164,7 +171,8 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
       }
       if (kind === "workflow_dispatch") {
         const intent = records.find(item => item.kind === "dispatch" && item.dispatchId === dispatchId);
-        if (!intent || intent.slot !== slot || intent.requestId !== requestId || createdAt < Math.floor(intent.at / 1000) * 1000
+        if (!intent || intent.slot !== slot || intent.requestId !== requestId || intent.batchRecovery !== batchRecovery
+          || createdAt < Math.floor(intent.at / 1000) * 1000
           || (intent.outcome?.runId && intent.outcome.runId !== runId)) {
           return { status: "RECOVERY_DISPATCH_INTENT_REQUIRED" };
         }
@@ -175,7 +183,8 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
           }
         }
       }
-      record = { kind, slot, at: now, runId, ...(kind === "workflow_dispatch" ? { dispatchId } : {}) };
+      record = { kind, slot, at: now, runId, ...(kind === "workflow_dispatch" ? { dispatchId } : {}),
+        ...(batchRecovery ? { batchRecovery } : {}) };
     }
 
     const next = { ...state, records: [...records.slice(1 - MAX_RECORDS), record] };

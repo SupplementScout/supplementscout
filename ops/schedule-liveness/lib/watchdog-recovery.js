@@ -2,7 +2,8 @@
 "use strict";
 
 const { createHash } = require("node:crypto");
-const { REPOSITORY, WATCHDOG_WORKFLOW, RECOVERY_ACTIVE_STATUSES, createGithubMetadataClient } = require("./github-metadata");
+const { REPOSITORY, WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, RECOVERY_FLAGS, RECOVERY_ACTIVE_STATUSES,
+  createGithubMetadataClient } = require("./github-metadata");
 const { PLATFORM_EXECUTION, platformExecutionSucceeded } = require("./observe");
 const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./recovery-policy");
 const { createAdmissionStore, readRecoveryReceipt, reserveScheduleAdmission, recordDispatchOutcome } = require("./recovery-admission");
@@ -25,46 +26,50 @@ function workflowDefinitionMatches(definition, expectedSha) {
   return createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex") === expectedSha;
 }
 
-async function watchdogCoverage({ store, deadline, clock, evidence, client, scheduledAt }) {
-  const receipt = await readRecoveryReceipt(WATCHDOG_WORKFLOW, Date.parse(scheduledAt), { store, clock, deadline });
+async function recoveryCoverage({ check, prefix, store, deadline, clock, evidence, client, scheduledAt }) {
+  const receipt = await readRecoveryReceipt(check.workflow, Date.parse(scheduledAt), { store, clock, deadline });
   if (!receipt) return null;
   const { intent, execution } = receipt;
+  if (check.workflow === REVIEW_QUEUE_WORKFLOW && intent.batchRecovery !== true) return null;
   if (!intent.outcome) {
     // A duplicate observer can lose the CAS while the other invocation is still sending.
     return clock() - intent.at < DISPATCH_IN_PROGRESS_MS
-      ? { status: "WATCHDOG_RECOVERY_PENDING", scheduled_at: scheduledAt } : null;
+      ? { status: `${prefix}_RECOVERY_PENDING`, scheduled_at: scheduledAt } : null;
   }
   const { status, runId, at } = intent.outcome;
   if (status !== "ACCEPTED" || !runId) return null;
-  const pending = { status: "WATCHDOG_RECOVERY_PENDING", scheduled_at: scheduledAt, run_id: runId };
+  const pending = { status: `${prefix}_RECOVERY_PENDING`, scheduled_at: scheduledAt, run_id: runId };
   const run = evidence.history.workflow_runs.find(item => String(item.id) === runId);
   if (run && (run.event !== "workflow_dispatch" || run.run_attempt !== 1
     || Date.parse(run.created_at) < Math.floor(intent.at / 1000) * 1000)) return null;
   if (!run || run.status !== "completed") return clock() - at < ACCEPTED_RECOVERY_GRACE_MS ? pending : null;
   if (run.conclusion !== "success" || !execution) return null;
 
-  client.allowRun(run, WATCHDOG_WORKFLOW);
+  client.allowRun(run, check.workflow);
   const { jobs, total_count: count } = await client.fetchJson(
     `https://api.github.com/repos/${REPOSITORY}/actions/runs/${runId}/attempts/1/jobs?per_page=100&page=1`,
   );
   if (!Array.isArray(jobs) || jobs.length !== count || jobs.length > 100 || jobs.some(job =>
     String(job?.run_id) !== runId || job.head_sha !== run.head_sha)) return null;
-  return platformExecutionSucceeded(jobs, PLATFORM_EXECUTION.watchdog_schedule)
-    ? { status: "WATCHDOG_RECOVERY_VERIFIED", scheduled_at: scheduledAt, run_id: runId } : null;
+  return platformExecutionSucceeded(jobs, PLATFORM_EXECUTION[check.id])
+    ? { status: `${prefix}_RECOVERY_VERIFIED`, scheduled_at: scheduledAt, run_id: runId } : null;
 }
 
-async function recoverWatchdog({ env, clock = Date.now, deadline, fetchImpl, jwtProvider,
+async function recoverWorkflow(workflow, { env, clock = Date.now, deadline, fetchImpl, jwtProvider,
   openStore = createAdmissionStore } = {}) {
-  if (env.VERCEL_ENV !== "production" || env.SCHEDULE_WATCHDOG_RECOVERY_ENABLED !== "true"
-    || env.SCHEDULE_ADMISSION_ENABLED !== "true") return { status: "WATCHDOG_RECOVERY_DISABLED" };
+  const reviewQueue = workflow === REVIEW_QUEUE_WORKFLOW;
+  const prefix = reviewQueue ? "REVIEW_QUEUE" : "WATCHDOG";
+  if (env.VERCEL_ENV !== "production" || env[RECOVERY_FLAGS[workflow]] !== "true"
+    || env.SCHEDULE_ADMISSION_ENABLED !== "true") return { status: `${prefix}_RECOVERY_DISABLED` };
 
-  const check = recoveryChecks(config).find(check => check.workflow === WATCHDOG_WORKFLOW);
+  const expectedSha = reviewQueue ? env.SCHEDULE_REVIEW_QUEUE_WORKFLOW_BLOB_SHA : env.SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA;
+  const check = recoveryChecks(config).find(check => check.workflow === workflow);
   const budget = Math.min(MAX_STAGE_MS, deadline - clock());
   if (!check || !env.VERCEL_OIDC_TOKEN || !Number.isSafeInteger(budget) || budget < MIN_STAGE_MS) {
-    return { status: "WATCHDOG_RECOVERY_PREFLIGHT_INCOMPLETE" };
+    return { status: `${prefix}_RECOVERY_PREFLIGHT_INCOMPLETE` };
   }
   const recoveryDeadline = clock() + budget;
-  const client = createGithubMetadataClient({ workflows: [WATCHDOG_WORKFLOW], watchdogRecovery: true, fetchImpl, clock,
+  const client = createGithubMetadataClient({ workflows: [workflow], recoveryWorkflow: workflow, fetchImpl, clock,
     limits: { requests: MAX_RECOVERY_REQUESTS, bytes: 3 * 1024 * 1024, durationMs: budget, httpMs: 3000 } });
   const read = route => client.fetchJson(`https://api.github.com/${route}`);
 
@@ -73,55 +78,55 @@ async function recoverWatchdog({ env, clock = Date.now, deadline, fetchImpl, jwt
     await client.authenticate(env, jwtProvider);
     evidence = await readScheduleEvidence(check, read, clock);
   } catch {
-    return { status: "WATCHDOG_RECOVERY_METADATA_UNAVAILABLE" };
+    return { status: `${prefix}_RECOVERY_METADATA_UNAVAILABLE` };
   }
   const assessment = assessScheduleRecovery(check, evidence);
   const scheduledAt = assessment.candidate_occurrence?.scheduled_at;
   if (!scheduledAt) return { status: assessment.decision };
-  if (!workflowDefinitionMatches(evidence.definition, env.SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA)) {
-    return { status: "WATCHDOG_RECOVERY_WORKFLOW_DRIFT" };
+  if (!workflowDefinitionMatches(evidence.definition, expectedSha)) {
+    return { status: `${prefix}_RECOVERY_WORKFLOW_DRIFT` };
   }
 
   let store;
   try {
-    store = openStore(WATCHDOG_WORKFLOW, env);
+    store = openStore(workflow, env);
   } catch {
-    return { status: "WATCHDOG_RECOVERY_CAPABILITY_UNAVAILABLE" };
+    return { status: `${prefix}_RECOVERY_CAPABILITY_UNAVAILABLE` };
   }
-  const coverage = () => watchdogCoverage({ store, deadline: recoveryDeadline, clock, evidence, client, scheduledAt });
+  const coverage = () => recoveryCoverage({ check, prefix, store, deadline: recoveryDeadline, clock, evidence, client, scheduledAt });
   // Validated run history and the current occurrence are required for both scheduling and alert deferral.
   try {
     const covered = await coverage();
     if (covered) return covered;
   } catch {
-    return { status: "WATCHDOG_RECOVERY_EVIDENCE_UNAVAILABLE" };
+    return { status: `${prefix}_RECOVERY_EVIDENCE_UNAVAILABLE` };
   }
   if (assessment.decision !== CANDIDATE) return { status: assessment.decision };
   let send;
   try {
-    send = await client.prepareWatchdogDispatch(env, jwtProvider);
+    send = await client.prepareRecoveryDispatch(env, jwtProvider);
   } catch {
-    return { status: "WATCHDOG_RECOVERY_CAPABILITY_UNAVAILABLE" };
+    return { status: `${prefix}_RECOVERY_CAPABILITY_UNAVAILABLE` };
   }
-  if (recoveryDeadline - clock() < CLAIM_AND_SEND_MS) return { status: "WATCHDOG_RECOVERY_DEADLINE" };
+  if (recoveryDeadline - clock() < CLAIM_AND_SEND_MS) return { status: `${prefix}_RECOVERY_DEADLINE` };
 
   // The target or its run history may have changed while the write token was minted.
   const workflowId = evidence.workflow.id;
   try {
     evidence = await readScheduleEvidence(check, read, clock);
   } catch {
-    return { status: "WATCHDOG_RECOVERY_METADATA_UNAVAILABLE", scheduled_at: scheduledAt };
+    return { status: `${prefix}_RECOVERY_METADATA_UNAVAILABLE`, scheduled_at: scheduledAt };
   }
-  if (evidence.workflow?.id !== workflowId || !workflowDefinitionMatches(evidence.definition, env.SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA)) {
-    return { status: "WATCHDOG_RECOVERY_WORKFLOW_DRIFT", scheduled_at: scheduledAt };
+  if (evidence.workflow?.id !== workflowId || !workflowDefinitionMatches(evidence.definition, expectedSha)) {
+    return { status: `${prefix}_RECOVERY_WORKFLOW_DRIFT`, scheduled_at: scheduledAt };
   }
   const latest = assessScheduleRecovery(check, evidence);
   if (latest.decision !== CANDIDATE) return { status: latest.decision, scheduled_at: scheduledAt };
-  if (latest.candidate_occurrence?.scheduled_at !== scheduledAt) return { status: "WATCHDOG_RECOVERY_OCCURRENCE_CHANGED", scheduled_at: scheduledAt };
-  if (recoveryDeadline - clock() < CLAIM_AND_SEND_MS) return { status: "WATCHDOG_RECOVERY_DEADLINE", scheduled_at: scheduledAt };
+  if (latest.candidate_occurrence?.scheduled_at !== scheduledAt) return { status: `${prefix}_RECOVERY_OCCURRENCE_CHANGED`, scheduled_at: scheduledAt };
+  if (recoveryDeadline - clock() < CLAIM_AND_SEND_MS) return { status: `${prefix}_RECOVERY_DEADLINE`, scheduled_at: scheduledAt };
 
-  const reservation = await reserveScheduleAdmission(WATCHDOG_WORKFLOW,
-    { kind: "dispatch", occurrence: Date.parse(scheduledAt) }, { store, clock });
+  const reservation = await reserveScheduleAdmission(workflow,
+    { kind: "dispatch", occurrence: Date.parse(scheduledAt), ...(reviewQueue ? { batchRecovery: true } : {}) }, { store, clock });
   if (reservation.status !== "DISPATCH_RESERVED") {
     const covered = RACE_STATUSES.has(reservation.status) ? await coverage().catch(() => null) : null;
     return covered || { status: reservation.status, scheduled_at: scheduledAt };
@@ -130,16 +135,25 @@ async function recoverWatchdog({ env, clock = Date.now, deadline, fetchImpl, jwt
   // Once committed, including an ambiguous HTTP outcome, the same occurrence cannot send again.
   const sent = await send(reservation.record.dispatchId).catch(() => null);
   const outcome = { status: sent ? "ACCEPTED" : "UNCONFIRMED", runId: sent?.runId ?? null };
-  const recorded = await recordDispatchOutcome(WATCHDOG_WORKFLOW, reservation.record.dispatchId, outcome,
+  const recorded = await recordDispatchOutcome(workflow, reservation.record.dispatchId, outcome,
     { store, clock, deadline: recoveryDeadline });
-  return { status: sent ? "WATCHDOG_DISPATCH_ACCEPTED" : "WATCHDOG_DISPATCH_UNCONFIRMED", scheduled_at: scheduledAt,
+  return { status: `${prefix}_DISPATCH_${sent ? "ACCEPTED" : "UNCONFIRMED"}`, scheduled_at: scheduledAt,
     run_id: outcome.runId, outcome_recorded: recorded };
 }
 
 function coversWatchdogGap(recovery) {
-  return recovery?.status === "WATCHDOG_RECOVERY_PENDING" || recovery?.status === "WATCHDOG_RECOVERY_VERIFIED"
-    || (recovery?.status === "WATCHDOG_DISPATCH_ACCEPTED" && recovery.outcome_recorded === true
-      && typeof recovery.run_id === "string" && /^[1-9]\d{0,18}$/.test(recovery.run_id));
+  return recovery?.status === "WATCHDOG_RECOVERY_PENDING" || coversConfirmedGap(recovery, "WATCHDOG");
 }
 
-module.exports = { recoverWatchdog, coversWatchdogGap };
+function coversConfirmedGap(recovery, prefix) {
+  return typeof recovery?.run_id === "string" && /^[1-9]\d{0,18}$/.test(recovery.run_id)
+    && (recovery.status === `${prefix}_RECOVERY_PENDING` || recovery.status === `${prefix}_RECOVERY_VERIFIED`
+      || (recovery.status === `${prefix}_DISPATCH_ACCEPTED` && recovery.outcome_recorded === true));
+}
+
+module.exports = {
+  recoverWatchdog: options => recoverWorkflow(WATCHDOG_WORKFLOW, options),
+  recoverReviewQueue: options => recoverWorkflow(REVIEW_QUEUE_WORKFLOW, options),
+  coversWatchdogGap,
+  coversReviewQueueGap: recovery => coversConfirmedGap(recovery, "REVIEW_QUEUE"),
+};

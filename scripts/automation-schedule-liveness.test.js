@@ -14,7 +14,7 @@ const { build, FILES, ADMISSION_FILES } = require("../ops/schedule-liveness/buil
 const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./automation-schedule-recovery-dry-run");
 const { createAdmissionStore, reserveScheduleAdmission, recordDispatchOutcome } = require("../ops/schedule-liveness/lib/recovery-admission");
 const { createAdmissionHandler, verifyGitHubSignature, AUDIENCE } = require("../ops/schedule-liveness/api/recovery-admission");
-const { recoverWatchdog } = require("../ops/schedule-liveness/lib/watchdog-recovery");
+const { recoverWatchdog, recoverReviewQueue } = require("../ops/schedule-liveness/lib/watchdog-recovery");
 const NOW = new Date("2026-12-02T20:00:00Z"), SHA = "a".repeat(40);
 const ENV = { SCHEDULE_GITHUB_APP_ID: "OFFLINE_TEST", SCHEDULE_GITHUB_INSTALLATION_ID: "1" };
 const jwtProvider = () => "OFFLINE_SYNTHETIC_JWT";
@@ -183,13 +183,14 @@ test("Review Queue preserves manual controls and gates every automated delivery 
   assert.equal(execution.environment, "production-readonly");
 
   const emptyInputs = Object.fromEntries(Object.keys(worker.on.workflow_dispatch.inputs).map(key => [key, ""]));
-  function simulate(event, { enabled = true, values = {}, eligible = true, result = "success", admitted = true,
+  function simulate(event, { enabled = true, batchEnabled = false, batchReceipt = false, values = {}, eligible = true, result = "success", admitted = true,
     ref = "refs/heads/main", attempt = "1", from = REPOSITORY, cancel = false } = {}) {
     const inputs = { ...emptyInputs, ...values };
     const github = { ref, run_attempt: attempt, repository: REPOSITORY, event_name: event,
       event: { inputs, workflow_run: { event: "schedule", run_attempt: 1, head_branch: "main",
         head_repository: { full_name: from }, conclusion: "success" } } };
-    const vars = { SCHEDULE_REVIEW_QUEUE_ADMISSION_ENABLED: enabled ? "true" : "" };
+    const vars = { SCHEDULE_REVIEW_QUEUE_ADMISSION_ENABLED: enabled ? "true" : "",
+      SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: batchEnabled === true ? "true" : batchEnabled || "" };
     const needs = {};
     const permits = job => Boolean(runInNewContext(job.if.trim().slice(3, -2)
       .replace(/\bneeds\.([\w-]+)/g, (_, name) => `needs[${JSON.stringify(name)}]`),
@@ -197,7 +198,9 @@ test("Review Queue preserves manual controls and gates every automated delivery 
     const preflights = permits(preflight);
     needs["watchdog-fallback-preflight"] = { result: preflights ? "success" : "skipped", outputs: { eligible: String(preflights && eligible) } };
     const claims = permits(admission);
-    needs["schedule-admission"] = { result: claims ? result : "skipped", outputs: { admitted: String(claims && admitted) } };
+    needs["schedule-admission"] = { result: claims ? result : "skipped", outputs: {
+      admitted: String(claims && admitted), review_queue_batch: String(claims && admitted && batchReceipt),
+    } };
     return [preflights, claims, permits(execution)];
   }
 
@@ -210,6 +213,15 @@ test("Review Queue preserves manual controls and gates every automated delivery 
   assert.deepEqual(simulate("workflow_dispatch", { values: marked }), [false, true, true]);
   assert.deepEqual(simulate("workflow_dispatch", { values: marked, enabled: false }), [false, false, false]);
   assert.deepEqual(simulate("workflow_dispatch", { values: { ...marked, execution_request_id: "" } }), [false, false, false]);
+  const batch = { schedule_recovery_intent: marked.schedule_recovery_intent };
+  assert.deepEqual(simulate("workflow_dispatch", { batchEnabled: true, values: batch }), [false, true, false]);
+  assert.deepEqual(simulate("workflow_dispatch", { batchEnabled: true, batchReceipt: true, values: batch }), [false, true, true]);
+  assert.deepEqual(simulate("workflow_dispatch", { batchEnabled: "admission-only", batchReceipt: true, values: batch }), [false, true, false]);
+  assert.deepEqual(simulate("workflow_dispatch", { batchEnabled: true, batchReceipt: true }), [false, false, false]);
+  assert.deepEqual(simulate("workflow_dispatch", { batchEnabled: true, batchReceipt: true, values: batch, enabled: false }), [false, false, false]);
+  assert.deepEqual(simulate("workflow_dispatch", { batchEnabled: true, batchReceipt: true, values: batch, attempt: "2" }), [false, false, false]);
+  assert.deepEqual(simulate("workflow_dispatch", { batchEnabled: true, batchReceipt: true,
+    values: { ...batch, zero_business_closeout_execution_request_id: manual.execution_request_id } }), [false, false, false]);
   assert.deepEqual(simulate("workflow_dispatch", { values: { ...marked, recovery_execution_request_id: manual.execution_request_id } }), [false, false, false]);
   assert.deepEqual(simulate("schedule", { enabled: false }), [false, false, true]);
   assert.deepEqual(simulate("schedule"), [false, true, true]);
@@ -228,15 +240,18 @@ test("admission client waits once for an acknowledged dispatch and does not repe
   const directory = createTestArtifactDirectory(t);
   const pending = [409, "RECOVERY_DISPATCH_RECEIPT_PENDING"];
   const scenarios = [
-    { replies: [pending, [200, "EXECUTION_RESERVED"]], intent: "confirmed", waits: 1, output: "admitted=true\n" },
+    { replies: [pending, [200, "EXECUTION_RESERVED"]], intent: "confirmed", waits: 1, output: "admitted=true\nreview_queue_batch=false\n" },
+    { replies: [pending, [200, "EXECUTION_RESERVED", true]], intent: "batch", waits: 1, output: "admitted=true\nreview_queue_batch=true\n" },
+    { replies: [[200, "EXECUTION_RESERVED", true]], intent: "exact", requestId: "exact-id", waits: 0, output: "admitted=true\nreview_queue_batch=false\n" },
     { replies: [pending, pending], intent: "pending", waits: 1 },
     { replies: [[503, "ADMISSION_UNAVAILABLE"]], intent: "uncertain", waits: 0 },
     { replies: [pending], intent: "", waits: 0 },
   ];
-  for (const [index, { replies, intent, waits, output }] of scenarios.entries()) {
+  for (const [index, { replies, intent, requestId, waits, output }] of scenarios.entries()) {
     const githubOutput = path.join(directory, `admission-${index}.txt`);
     const env = { ACTIONS_ID_TOKEN_REQUEST_URL: "https://fixture.actions.githubusercontent.com/token",
-      ACTIONS_ID_TOKEN_REQUEST_TOKEN: "offline-request", GITHUB_OUTPUT: githubOutput, RECOVERY_INTENT: intent };
+      ACTIONS_ID_TOKEN_REQUEST_TOKEN: "offline-request", GITHUB_OUTPUT: githubOutput, RECOVERY_INTENT: intent,
+      RECOVERY_REVIEW_REQUEST_ID: requestId };
     let calls = 0;
     const delays = [];
     const run = () => main(env, async (url, options) => {
@@ -248,8 +263,9 @@ test("admission client waits once for an acknowledged dispatch and does not repe
       assert.equal(url, "https://supplementscout-schedule-liveness.vercel.app/api/recovery-admission");
       assert.equal(options.headers.authorization, "Bearer offline.signed.fixture");
       assert.equal(options.headers["x-schedule-recovery-intent"], intent || undefined);
-      const [status, decision] = replies[calls++];
-      return Response.json({ status: decision }, { status });
+      assert.equal(options.headers["x-schedule-review-request"], requestId);
+      const [status, decision, batch] = replies[calls++];
+      return Response.json({ status: decision, review_queue_batch: batch }, { status });
     }, async duration => { delays.push(duration); });
     if (output) {
       await run();
@@ -299,8 +315,8 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
       reserve: (command, time = now, readRecoveryCompletion) => reserveScheduleAdmission(workflow, command, {
         store: createAdmissionStore(workflow, env, sdk), clock: () => time, readRecoveryCompletion,
       }),
-      confirm: (dispatchId, outcome) => recordDispatchOutcome(workflow, dispatchId, outcome, {
-        store: createAdmissionStore(workflow, env, sdk), clock: () => now, deadline: now + 3500,
+      confirm: (dispatchId, outcome, time = now) => recordDispatchOutcome(workflow, dispatchId, outcome, {
+        store: createAdmissionStore(workflow, env, sdk), clock: () => time, deadline: time + 3500,
       }),
       synchronizeReads(count = 2) {
         let release;
@@ -339,12 +355,19 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
   }
 
   const workerFallback = fixture();
-  const workerIntent = await workerFallback.reserve(dispatch);
+  const batchIntent = { kind: "dispatch", occurrence: dispatch.occurrence, batchRecovery: true };
+  workerFallback.synchronizeReads();
+  const senderRace = await Promise.all([workerFallback.reserve(batchIntent), workerFallback.reserve(batchIntent)]);
+  assert.deepEqual(senderRace.map(row => row.status).sort(), ["ADMISSION_LOST_RACE", "DISPATCH_RESERVED"]);
+  const workerIntent = senderRace.find(row => row.status === "DISPATCH_RESERVED");
   assert.equal(workerIntent.status, "DISPATCH_RESERVED");
   const fallback = { kind: "workflow_run", runId: "503", createdAt: now };
   const workerRecovery = { kind: "workflow_dispatch", runId: "502", createdAt: now,
-    dispatchId: workerIntent.record.dispatchId, requestId };
+    dispatchId: workerIntent.record.dispatchId, batchRecovery: true };
+  assert.equal((await workerFallback.reserve(workerRecovery)).status, "RECOVERY_DISPATCH_RECEIPT_PENDING");
+  assert.equal((await workerFallback.reserve({ ...workerRecovery, batchRecovery: undefined, requestId })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
   assert.equal(await workerFallback.confirm(workerIntent.record.dispatchId, { status: "ACCEPTED", runId: "502" }), true);
+  assert.equal((await workerFallback.reserve({ ...workerRecovery, runId: "599" })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
   workerFallback.synchronizeReads(3);
   const requested = await Promise.all([scheduledRun, fallback, workerRecovery].map(command => workerFallback.reserve(command)));
   assert.deepEqual(requested.map(result => result.status).sort(), ["ADMISSION_LOST_RACE", "ADMISSION_LOST_RACE", "EXECUTION_RESERVED"]);
@@ -354,6 +377,7 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
     const unbound = fixture();
     const { record } = await unbound.reserve(dispatch);
     assert.equal(await unbound.confirm(record.dispatchId, { status, runId: null }), true);
+    assert.equal((await unbound.reserve({ ...workerRecovery, batchRecovery: undefined, requestId, dispatchId: record.dispatchId })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
     assert.equal((await unbound.reserve({ ...workerRecovery, dispatchId: record.dispatchId })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
     assert.equal(unbound.records().length, 1);
   }
@@ -378,6 +402,19 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
   assert.equal((await rollover.reserve({ ...scheduledRun, runId: "503", createdAt: beforeNext }, beforeNext + 2000)).status, "EXECUTION_COOLDOWN");
   assert.equal((await rollover.reserve({ ...scheduledRun, createdAt: beforeNext }, beforeNext + 16 * 60000)).status, "RUN_ALREADY_ADMITTED");
   assert.equal((await rollover.reserve({ ...scheduledRun, runId: "504", createdAt: beforeNext }, beforeNext + 16 * 60000)).status, "NATIVE_RUN_OUTSIDE_SLOT");
+
+  const recoveringQueue = fixture();
+  const queueStart = Date.parse("2026-12-03T00:37:59Z");
+  const queueFinish = Date.parse("2026-12-03T00:49:00Z");
+  const queueAdmission = Date.parse("2026-12-03T00:54:00Z");
+  const { record: queueDispatch } = await recoveringQueue.reserve(batchIntent, queueStart);
+  assert.equal(await recoveringQueue.confirm(queueDispatch.dispatchId, { status: "ACCEPTED", runId: "502" }, queueStart), true);
+  assert.equal((await recoveringQueue.reserve({ ...workerRecovery, dispatchId: queueDispatch.dispatchId, createdAt: queueStart }, queueStart)).status,
+    "EXECUTION_RESERVED");
+  const verifyQueueCompletion = async runId => { assert.equal(runId, "502"); return queueFinish; };
+  assert.equal((await recoveringQueue.reserve({ ...scheduledRun, createdAt: queueStart + 1000 }, queueAdmission, verifyQueueCompletion)).status,
+    "NATIVE_RUN_OVERLAPPED_RECOVERY");
+  assert.equal(recoveringQueue.records().filter(record => record.kind !== "dispatch").length, 1);
 
   const recoveringWatchdog = fixture(watchdog.workflow);
   const recoveryStarted = Date.parse("2026-12-03T00:10:00Z");
@@ -415,19 +452,21 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
 });
 
 test("Watchdog recovery sends one production-ref dispatch after a durable reservation", async () => {
-  const [watchdog] = recoveryChecks(config);
-  const workflowPath = `.github/workflows/${watchdog.workflow}`;
-  const workflowUrl = `/repos/${REPOSITORY}/actions/workflows/${watchdog.workflow}`;
-  const bytes = Buffer.from(fs.readFileSync(path.join(__dirname, "..", workflowPath), "utf8").replace(/\r\n/g, "\n"));
-  const sha = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
-  const env = { ...ENV, VERCEL_ENV: "production", VERCEL_OIDC_TOKEN: "offline-runtime-token", SCHEDULE_ADMISSION_ENABLED: "true",
-    SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "true", SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: sha };
+  const [watchdog, reviewQueue] = recoveryChecks(config);
   function fixture({ errorAfterDispatch = false, ambiguousBlob = false, waiting = false, extraPermission = false,
     raceOutcome = false, failOutcome = false, runDuringTokenMint = null, failFinalRead = false, finalReadMs = 0,
-    workflowDuringTokenMint = {}, changeDefinitionDuringTokenMint = false } = {}) {
+    workflowDuringTokenMint = {}, changeDefinitionDuringTokenMint = false, queue = false, legacyDispatch = false } = {}) {
+    const { workflow } = queue ? reviewQueue : watchdog;
+    const workflowPath = `.github/workflows/${workflow}`;
+    const workflowUrl = `/repos/${REPOSITORY}/actions/workflows/${workflow}`;
+    const bytes = Buffer.from(fs.readFileSync(path.join(__dirname, "..", workflowPath), "utf8").replace(/\r\n/g, "\n"));
+    const sha = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+    const env = { ...ENV, VERCEL_ENV: "production", VERCEL_OIDC_TOKEN: "offline-runtime-token", SCHEDULE_ADMISSION_ENABLED: "true",
+      SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "true", SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: sha,
+      SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: "true", SCHEDULE_REVIEW_QUEUE_WORKFLOW_BLOB_SHA: sha };
     let now = +NOW;
     let alternate, jobs, mintedWriteToken = false;
-    let state = { version: 1, workflow: watchdog.workflow, records: [] }, version = 1;
+    let state = { version: 1, workflow, records: [] }, version = 1;
     const requests = [], dispatches = [];
     let outcomeWrites = 0;
     const clock = () => now;
@@ -438,7 +477,7 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
         if (intent) {
           outcomeWrites++;
           if (raceOutcome && outcomeWrites === 1) {
-            const admission = await reserveScheduleAdmission(watchdog.workflow, {
+            const admission = await reserveScheduleAdmission(workflow, {
               kind: "workflow_dispatch", runId: "72001", createdAt: now, dispatchId: intent.dispatchId,
             }, { store, clock });
             assert.equal(admission.status, "EXECUTION_RESERVED");
@@ -478,9 +517,11 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
         const body = JSON.parse(options.body);
         const record = state.records.find(item => item.dispatchId === body.inputs.schedule_recovery_intent);
         assert.equal(record?.kind, "dispatch");
+        assert.equal(record.batchRecovery, queue ? true : undefined);
         assert.deepEqual(body, { ref: "main", inputs: { schedule_recovery_intent: record.dispatchId } });
         dispatches.push(body);
         if (errorAfterDispatch) throw new Error("lost GitHub response");
+        if (legacyDispatch) return new Response(null, { status: 204 });
         return Response.json({ workflow_run_id: 72001, html_url: "https://github.com/ignored" });
       }
       assert.equal(authorization, "Bearer read-token-fixture");
@@ -511,10 +552,10 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
           head_repository: { full_name: REPOSITORY }, ...overrides };
       },
       jobs: values => { jobs = values; },
-      receive: (runId, dispatchId) => reserveScheduleAdmission(watchdog.workflow,
-        { kind: "workflow_dispatch", runId, createdAt: +NOW, dispatchId }, { store, clock }),
-      recover: optionalEnv => recoverWatchdog({ env: { ...env, ...optionalEnv }, clock, deadline: now + 18000,
-        fetchImpl, jwtProvider, openStore: workflow => { assert.equal(workflow, watchdog.workflow); return store; } }) };
+      receive: (runId, dispatchId) => reserveScheduleAdmission(workflow,
+        { kind: "workflow_dispatch", runId, createdAt: +NOW, dispatchId, ...(queue ? { batchRecovery: true } : {}) }, { store, clock }),
+      recover: optionalEnv => (queue ? recoverReviewQueue : recoverWatchdog)({ env: { ...env, ...optionalEnv }, clock, deadline: now + 18000,
+        fetchImpl, jwtProvider, openStore: name => { assert.equal(name, workflow); return store; } }) };
   }
 
   const concurrent = fixture();
@@ -614,6 +655,30 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
     assert.deepEqual(f.dispatches, []);
     assert.deepEqual(f.examine(), []);
   }
+
+  const queue = fixture({ queue: true });
+  assert.equal((await queue.recover({ SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: "false" })).status, "REVIEW_QUEUE_RECOVERY_DISABLED");
+  assert.deepEqual(queue.requests, []);
+  const queueOutcomes = await Promise.all([queue.recover(), queue.recover()]);
+  assert.equal(queueOutcomes.filter(outcome => outcome.status === "REVIEW_QUEUE_DISPATCH_ACCEPTED").length, 1);
+  assert.equal(queueOutcomes.filter(outcome => outcome.status === "REVIEW_QUEUE_RECOVERY_PENDING").length, 1);
+  assert.equal(queue.dispatches.length, 1);
+  const queueIntent = queue.examine()[0];
+  assert.equal(queueIntent.batchRecovery, true);
+  assert.equal(queueIntent.requestId, undefined);
+  assert.equal((await queue.receive("72002", queueIntent.dispatchId)).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
+  assert.equal((await queue.receive("72001", queueIntent.dispatchId)).status, "EXECUTION_RESERVED");
+  queue.alternate();
+  queue.jobs([{ ...successJob, name: "execute-next-approved-review",
+    steps: [{ name: "Execute oldest approved queue request", conclusion: "success" }] }]);
+  assert.equal((await queue.recover()).status, "REVIEW_QUEUE_RECOVERY_VERIFIED");
+
+  const ambiguousQueue = fixture({ queue: true, legacyDispatch: true });
+  assert.equal((await ambiguousQueue.recover()).status, "REVIEW_QUEUE_DISPATCH_UNCONFIRMED");
+  assert.equal((await ambiguousQueue.recover()).status, "RECOVERY_ALREADY_COVERED");
+  assert.equal(ambiguousQueue.dispatches.length, 1);
+  const [unconfirmedIntent] = ambiguousQueue.examine();
+  assert.equal((await ambiguousQueue.receive("72001", unconfirmedIntent.dispatchId)).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
 });
 
 test("admission endpoint validates the signed GitHub run and isolated runtime before reserving", async () => {
@@ -639,10 +704,10 @@ test("admission endpoint validates the signed GitHub run and isolated runtime be
     async read(_env, workflow, runId) { calls.push(["read", workflow, runId]); return run; },
     store(_workflow, storageEnv) { assert.equal(storageEnv.VERCEL_OIDC_TOKEN, "mock.runtime.oidc"); return {}; },
     async admit(workflow, command) { calls.push(["admit", workflow, command]); return { status: "EXECUTION_RESERVED" }; }, log() {} };
-  async function call(handler, token, runtime = "mock.runtime.oidc") {
+  async function call(handler, token, runtime = "mock.runtime.oidc", headers = {}) {
     const response = { setHeader() {}, end(payload) { this.body = JSON.parse(payload); } };
     await handler({ method: "POST", url: "/api/recovery-admission", headers: {
-      authorization: `Bearer ${token}`, "x-vercel-oidc-token": runtime,
+      authorization: `Bearer ${token}`, "x-vercel-oidc-token": runtime, ...headers,
     } }, response);
     return response;
   }
@@ -666,7 +731,30 @@ test("admission endpoint validates the signed GitHub run and isolated runtime be
   assert.equal((await call(handler, token)).body.status, "RUN_METADATA_MISMATCH");
   assert.equal(calls.filter(([action]) => action === "admit").length, 1);
 
-  run = { ...run, id: 1234 };
+  const workerWorkflow = recoveryChecks(config)[1].workflow;
+  const workerPath = `.github/workflows/${workerWorkflow}`;
+  const dispatchHeaders = { "x-schedule-recovery-intent": "98568f7a-d668-4002-a4d0-42dfb6b335a9" };
+  const workerToken = await signed({ ...claim, workflow_ref: `${REPOSITORY}/${workerPath}@refs/heads/main`, event_name: "workflow_dispatch" });
+  const disabled = await call(handler, workerToken, undefined, dispatchHeaders);
+  assert.equal(disabled.statusCode, 403);
+  assert.equal(disabled.body.status, "REVIEW_QUEUE_RECOVERY_DISABLED");
+  run = { ...run, id: 1234, event: "workflow_dispatch", path: workerPath };
+  const workerHandler = createAdmissionHandler({
+    ...dependencies,
+    env: { ...env, SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: "true" },
+    async admit(workflow, command) {
+      assert.equal(workflow, workerWorkflow);
+      assert.equal(command.batchRecovery, command.requestId === undefined ? true : undefined);
+      return { status: "EXECUTION_RESERVED", record: { batchRecovery: command.batchRecovery } };
+    },
+  });
+  assert.deepEqual((await call(workerHandler, workerToken, undefined, dispatchHeaders)).body,
+    { status: "EXECUTION_RESERVED", review_queue_batch: true });
+  assert.deepEqual((await call(workerHandler, workerToken, undefined, {
+    ...dispatchHeaders, "x-schedule-review-request": "fc705838-7090-4fdc-be1a-bfb3391fda64",
+  })).body, { status: "EXECUTION_RESERVED" });
+
+  run = { ...run, id: 1234, event: "schedule", path: workflowPath };
   const prior = { ...run, id: 1260, event: "workflow_dispatch", status: "completed", updated_at: NOW.toISOString() };
   for (const [previousRun, expected] of [
     [prior, +NOW],
@@ -992,8 +1080,8 @@ test("authenticated preflight logs only a safe failure code before observation",
   assert.ok(!JSON.stringify(logs).includes(password));
   assert.ok(!JSON.stringify(logs).includes(token));
 });
-test("the hourly handler defers only a covered Watchdog gap and preserves the SMTP budget", async () => {
-  const workflow = config.independent_schedule_liveness.watchdog.workflow;
+test("the hourly handler defers only a covered schedule gap and preserves the SMTP budget", async () => {
+  const [watchdog, worker] = recoveryChecks(config);
   const encode = value => Buffer.from(JSON.stringify(value)).toString("base64url");
   const token = `${encode({ alg: "RS256" })}.${encode({ exp: +NOW / 1000 + 60 })}.fixture`;
   const env = { ...invokeEnv, SCHEDULE_NOTIFICATIONS_ENABLED: "true", SCHEDULE_SMTP_SENDER_AUTHORIZED: "true",
@@ -1010,14 +1098,21 @@ test("the hourly handler defers only a covered Watchdog gap and preserves the SM
     { result: { status: "HOLD_RECENT_ALTERNATE_RUN" } },
     { result: { status: "WATCHDOG_RECOVERY_EVIDENCE_UNAVAILABLE" }, throw: true },
     { result: { status: "WATCHDOG_RECOVERY_PENDING" }, disabled: true },
+    { queue: true, result: { status: "REVIEW_QUEUE_DISPATCH_ACCEPTED", outcome_recorded: true, run_id: "72001" }, defer: true },
+    { queue: true, result: { status: "REVIEW_QUEUE_RECOVERY_PENDING" } },
+    { queue: true, result: { status: "REVIEW_QUEUE_RECOVERY_VERIFIED", run_id: "72001" }, defer: true, executionFailure: true },
+    { queue: true, result: { status: "REVIEW_QUEUE_DISPATCH_UNCONFIRMED" } },
   ]) {
+    const workflow = scenario.queue ? worker.workflow : watchdog.workflow;
+    const field = scenario.queue ? "review_queue_recovery" : "watchdog_recovery";
+    const warning = scenario.queue ? "REVIEW_QUEUE_WORKER_SCHEDULE_BROKEN" : "WATCHDOG_SCHEDULE_BROKEN";
     const report = await fixture().read();
-    if (scenario.disabled) report.watchdog_recovery = scenario.result;
+    if (scenario.disabled) report[field] = scenario.result;
     const watchdogRow = report.observations.find(row => row.workflow === workflow);
     watchdogRow.status = "BROKEN";
     watchdogRow.owner_attention_required = true;
     watchdogRow.reasons = scenario.executionFailure
-      ? ["WATCHDOG_SCHEDULE_BROKEN", "SELECTED_EXECUTION_FAILED_OR_INCOMPLETE"] : ["WATCHDOG_SCHEDULE_BROKEN"];
+      ? [warning, "SELECTED_EXECUTION_FAILED_OR_INCOMPLETE"] : [warning];
     if (scenario.retailerIncident) Object.assign(row(report, 3), { status: "BROKEN", owner_attention_required: true, reasons: ["RETAILER_SCHEDULE_LIVENESS_BROKEN"] });
     let state = emptyState(), revision = 1;
     const incidentKey = `${watchdogRow.name}:${workflow}`;
@@ -1028,16 +1123,19 @@ test("the hourly handler defers only a covered Watchdog gap and preserves the SM
       assert.equal(etag, String(revision));
       state = next; return String(++revision);
     } };
+    const recover = async ({ deadline }) => {
+      order.push("recovery");
+      assert.equal(deadline, +NOW + NOTIFICATION_LIMITS.handlerMs - NOTIFICATION_LIMITS.notificationMs);
+      if (scenario.throw) throw Error("offline fixture");
+      return scenario.result;
+    };
     const handler = createHandler({
-      env: { ...env, ...(scenario.disabled ? { SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "false" } : {}) },
+      env: { ...env, SCHEDULE_WATCHDOG_RECOVERY_ENABLED: scenario.disabled || scenario.queue ? "false" : "true",
+        SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: scenario.queue ? "true" : "false" },
       clock: () => +NOW, log() {},
       observeImpl: async () => report,
-      recoverImpl: async ({ deadline }) => {
-        order.push("recovery");
-        assert.equal(deadline, +NOW + NOTIFICATION_LIMITS.handlerMs - NOTIFICATION_LIMITS.notificationMs);
-        if (scenario.throw) throw Error("offline fixture");
-        return scenario.result;
-      },
+      recoverImpl: scenario.queue ? async () => assert.fail("unexpected Watchdog recovery") : recover,
+      recoverReviewQueueImpl: scenario.queue ? recover : async () => assert.fail("unexpected Review Queue recovery"),
       notifyImpl: options => {
         order.push("notification");
         assert.equal(options.deadline, +NOW + NOTIFICATION_LIMITS.handlerMs);
@@ -1050,8 +1148,10 @@ test("the hourly handler defers only a covered Watchdog gap and preserves the SM
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.observations.find(row => row.workflow === workflow).status, "BROKEN");
     const onlyCoveredGap = scenario.defer && !scenario.retailerIncident && !scenario.executionFailure;
-    assert.equal(res.body.notification.status, onlyCoveredGap ? "DEFERRED_WATCHDOG_RECOVERY" : "SMTP_ACCEPTED");
+    const deferred = scenario.queue ? "DEFERRED_REVIEW_QUEUE_RECOVERY" : "DEFERRED_WATCHDOG_RECOVERY";
+    assert.equal(res.body.notification.status, onlyCoveredGap ? deferred : "SMTP_ACCEPTED");
     assert.equal(sent.length, onlyCoveredGap ? 0 : 1);
+    if (scenario.queue) assert.equal(state[`${field}_history`][0].decision.status, scenario.result.status);
     if (scenario.openIncident) assert.deepEqual(state.active[incidentKey], openIncident);
     else if (scenario.defer && !scenario.executionFailure) assert.equal(state.active[incidentKey], undefined);
     if (scenario.retailerIncident) assert.ok(!sent[0].text.includes(workflow));
@@ -1076,6 +1176,9 @@ test("W Y: standalone Build Output has exact dependency closure and no registere
   assert.equal(vc.environment.SCHEDULE_WATCHDOG_RECOVERY_ENABLED,"false");
   const wf = Buffer.from(fs.readFileSync(path.join(__dirname,"../.github/workflows/automation-reliability-watchdog.yml"),"utf8").replace(/\r\n/g,"\n"));
   assert.equal(vc.environment.SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA,createHash("sha1").update(`blob ${wf.length}\0`).update(wf).digest("hex"));
+  const worker=Buffer.from(fs.readFileSync(path.join(__dirname,"../.github/workflows/automation-review-queue-worker.yml"),"utf8").replace(/\r\n/g,"\n"));
+  assert.equal(vc.environment.SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED,"false");
+  assert.equal(vc.environment.SCHEDULE_REVIEW_QUEUE_WORKFLOW_BLOB_SHA,createHash("sha1").update(`blob ${worker.length}\0`).update(worker).digest("hex"));
   function checkClosure(func, files, handler) {
     const allowed=new Set(files),seen=new Set();
     function walk(file){
@@ -1101,6 +1204,7 @@ test("W Y: standalone Build Output has exact dependency closure and no registere
   const admission=path.join(output,"functions/api/recovery-admission.func");
   const admissionConfig=JSON.parse(fs.readFileSync(path.join(admission,".vc-config.json"),"utf8"));
   assert.equal(admissionConfig.environment.SCHEDULE_ADMISSION_ENABLED,"false");
+  assert.equal(admissionConfig.environment.SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED,"false");
   checkClosure(admission,ADMISSION_FILES,admissionConfig.handler);
   const rootConfig=require("../vercel.json"), opsConfig=require("../ops/schedule-liveness/vercel.json");
   assert.equal(rootConfig.crons,undefined);assert.equal(rootConfig.schedules,undefined);

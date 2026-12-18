@@ -664,13 +664,13 @@ test("Gladiator scheduled and manual review evidence use the existing shared que
   assert.doesNotMatch(queueJob, /--mode=apply|register_gladiator|APPROVER_DATABASE_URL|EXECUTOR_DATABASE_URL/);
   assert.doesNotMatch(queueJob, /approve_automation_review|PENDING\s*(?:->|→)\s*APPROVED/);
   const workerPath = path.join(ROOT, ".github/workflows/automation-review-queue-worker.yml");
-  assert.equal(sha256Text(workerPath), "8b842668767fcf9081c5d9540c6f4272d917c7fabec6199773da9e115aa04661");
+  assert.equal(sha256Text(workerPath), "d3a4782b7aa88871a619eb73ad32be4799169ab4300f13836369ae465175c612");
   // Removing the admission input, jobs and gate must recover the exact owner-reviewed workflow.
   const reviewed = fs.readFileSync(workerPath, "utf8").replace(/\r\n/g, "\n")
     .replace(/\n      schedule_recovery_intent:\n        description: "[^"\n]+"\n        required: false\n        type: string/, "")
     .replace(/\njobs:\n[\s\S]*?(?=  execute-next-approved-review:\n)/, "\njobs:\n")
-    .replace(/(  execute-next-approved-review:\n)    needs: schedule-admission\n    if: >-\n[\s\S]*?\n {10}\((github\.ref[^\n]+)\) }}/, "$1    if: ${{ $2 }}")
-    .replace(/\n          AUTOMATION_REVIEW_WATCHDOG_ADMITTED:[^\n]+/, "");
+    .replace(/(  execute-next-approved-review:\n)    needs: schedule-admission\n    if: >-\n[\s\S]*?\n {12}\((github\.ref[^\n]+)\)\n {12}\|\|[\s\S]*?\n {10}\) }}/, "$1    if: ${{ $2 }}")
+    .replace(/\n          AUTOMATION_REVIEW_(?:WATCHDOG_ADMITTED|QUEUE_RECOVERY_ADMITTED):[^\n]+/g, "");
   assert.equal(crypto.createHash("sha256").update(reviewed).digest("hex"), "61591d336e7041b2c18643fbec66cba21ac090a1d0bc9603240738400a78b988");
 });
 

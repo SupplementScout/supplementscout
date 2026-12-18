@@ -4,7 +4,7 @@ const { createClient } = require("@supabase/supabase-js");
 const { run: runEbay } = require("./automation-review-ebay-worker");
 const { run: runSharedRetailer } = require("./automation-review-shared-retailer-worker");
 const { REVIEW_EXECUTION_ADAPTERS } = require("./lib/automation-review-adapter-registry");
-const { isReviewWorkerDelivery, watchdogFallbackDue, watchdogExecutionStarted, watchdogFallbackHold } = require("./lib/automation-review-worker-control");
+const { isAdmittedReviewQueueRecovery, isReviewWorkerDelivery, watchdogFallbackDue, watchdogExecutionStarted, watchdogFallbackHold } = require("./lib/automation-review-worker-control");
 const { checkRetailerResourceCapacity } = require("./lib/retailer-resource-capacity");
 
 const RUNNERS = Object.freeze({ ebay: runEbay, "shared-retailer": runSharedRetailer });
@@ -26,7 +26,9 @@ function assertContext(env = process.env) {
   invariant(env.GITHUB_REF === "refs/heads/main" && env.GITHUB_REPOSITORY === "SupplementScout/supplementscout", "QUEUE_WORKER_REPOSITORY_INVALID");
   invariant(env.NEXT_PUBLIC_SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY, "QUEUE_WORKER_CONTROL_CREDENTIAL_MISSING");
   const requestId = String(env.AUTOMATION_REVIEW_EXECUTION_REQUEST_ID || "").trim();
-  if (env.GITHUB_EVENT_NAME === "workflow_dispatch") invariant(REQUEST_ID_PATTERN.test(requestId), "QUEUE_WORKER_EXACT_REQUEST_ID_INVALID");
+  const recovery = env.AUTOMATION_REVIEW_QUEUE_RECOVERY_ADMITTED === "true";
+  if (recovery) invariant(requestId.length === 0 && isAdmittedReviewQueueRecovery(env), "QUEUE_WORKER_RECOVERY_SCOPE_INVALID");
+  else if (env.GITHUB_EVENT_NAME === "workflow_dispatch") invariant(REQUEST_ID_PATTERN.test(requestId), "QUEUE_WORKER_EXACT_REQUEST_ID_INVALID");
   else invariant(requestId.length === 0, "QUEUE_WORKER_SCHEDULE_SCOPE_INVALID");
 }
 
@@ -96,7 +98,8 @@ async function run(dependencies = {}) {
   if (exactRequestId) invariant(data?.length === 1 && data[0].id === exactRequestId, "QUEUE_WORKER_EXACT_REQUEST_UNAVAILABLE");
   const saveReport = dependencies.persistReport || ((report) => persistReport(report, env));
   const fallback = env.GITHUB_EVENT_NAME === "workflow_run";
-  const selectionMode = exactRequestId ? "exact-request" : fallback ? "watchdog-fallback" : "scheduled-batch";
+  const selectionMode = env.AUTOMATION_REVIEW_QUEUE_RECOVERY_ADMITTED === "true" ? "schedule-recovery"
+    : exactRequestId ? "exact-request" : fallback ? "watchdog-fallback" : "scheduled-batch";
   if (!data?.length) {
     const output = { result: "PASS", selection_mode: selectionMode, processed: 0, deferred: [], completed: [], safe_revalidation: [], failed: [], database_writes: 0 };
     saveReport(output);

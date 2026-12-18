@@ -6,7 +6,7 @@ const path = require("node:path");
 const { performance } = require("node:perf_hooks");
 const { gzipSync } = require("node:zlib");
 const { createHash } = require("node:crypto");
-const { WATCHDOG_WORKFLOW } = require("./lib/github-metadata");
+const { WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW } = require("./lib/github-metadata");
 const ROOT = path.resolve(__dirname, "../..");
 const FILES = Object.freeze([
   "ops/schedule-liveness/api/liveness.js", "ops/schedule-liveness/lib/observe.js",
@@ -49,13 +49,18 @@ function build(output = path.join(__dirname, ".vercel/output")) {
   for (const file of dependencies) {
     if (lock.packages[file].dev || lock.packages[file].link || file.includes("..")) throw new Error("Unexpected operational dependency");
   }
-  const watchdogWorkflow = Buffer.from(fs.readFileSync(path.join(ROOT, ".github/workflows", WATCHDOG_WORKFLOW), "utf8").replace(/\r\n/g, "\n"));
-  const workflowBlobSha = createHash("sha1").update(`blob ${watchdogWorkflow.length}\0`).update(watchdogWorkflow).digest("hex");
+  function workflowBlobSha(workflow) {
+    const bytes = Buffer.from(fs.readFileSync(path.join(ROOT, ".github/workflows", workflow), "utf8").replace(/\r\n/g, "\n"));
+    return createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+  }
   const { bytes, gzip } = emitFunction(target, "liveness", FILES, dependencies, {
     SCHEDULE_LIVENESS_ENABLED: "false", SCHEDULE_NOTIFICATIONS_ENABLED: "false", SCHEDULE_ADMISSION_ENABLED: "false",
-    SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "false", SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: workflowBlobSha,
+    SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "false", SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: workflowBlobSha(WATCHDOG_WORKFLOW),
+    SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: "false", SCHEDULE_REVIEW_QUEUE_WORKFLOW_BLOB_SHA: workflowBlobSha(REVIEW_QUEUE_WORKFLOW),
   }, 45);
-  emitFunction(target, "recovery-admission", ADMISSION_FILES, dependencies, { SCHEDULE_ADMISSION_ENABLED: "false" }, 20);
+  emitFunction(target, "recovery-admission", ADMISSION_FILES, dependencies, {
+    SCHEDULE_ADMISSION_ENABLED: "false", SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: "false",
+  }, 20);
   fs.writeFileSync(path.join(target, "config.json"), JSON.stringify({ version: 3, crons: [] }));
   return { files: FILES.length, source_bytes: bytes, separately_gzipped_bytes: gzip,
     external_runtime_dependencies: dependencies.length, direct_runtime_dependencies: Object.keys(lock.packages[""].dependencies),

@@ -2,12 +2,16 @@
 "use strict";
 const { createHash } = require("node:crypto");
 const { targets } = require("./observe");
-const { WATCHDOG_WORKFLOW } = require("./github-metadata");
+const { WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, RECOVERY_FLAGS } = require("./github-metadata");
 const settings = require("../../../config/automation-reliability-watchdog.json");
 
 const RECIPIENT = "marcus@supplementscout.co.uk";
 const STATE_PATH = "phase-a/notification-state-v1.json";
 const RECOVERY_HISTORY_LIMIT = 24;
+const RECOVERY_HISTORY = [
+  [WATCHDOG_WORKFLOW, "watchdog_recovery"],
+  [REVIEW_QUEUE_WORKFLOW, "review_queue_recovery"],
+];
 const LIMITS = Object.freeze({ stateBytes: 32768, messageBytes: 8192, stateMs: 2000, smtpMs: 7000,
   notificationMs: 14000, handlerMs: 44000, maximumReads: 1, maximumWrites: 2, maximumSends: 1 });
 const PROFILES = new Map(targets(settings).filter(p => p.workflow).map(p =>
@@ -53,8 +57,9 @@ function validateState(state) {
     || !["RESERVED", "SMTP_REJECTED", "SMTP_TIMEOUT", "SMTP_OUTCOME_UNKNOWN", "SMTP_NOT_ATTEMPTED"].includes(state.pending.outcome)
     || !Number.isFinite(Date.parse(state.pending.started_at)) || !Array.isArray(state.pending.changes)
     || !state.pending.changes.length || state.pending.changes.length > PROFILES.size)) invalid();
-  const history = state.watchdog_recovery_history;
-  if (history !== undefined) {
+  for (const [, field] of RECOVERY_HISTORY) {
+    const history = state[`${field}_history`];
+    if (history === undefined) continue;
     if (!Array.isArray(history) || history.length > RECOVERY_HISTORY_LIMIT) invalid();
     let previousAt = "";
     for (const entry of history) {
@@ -66,13 +71,13 @@ function validateState(state) {
   if (Buffer.byteLength(JSON.stringify(state)) > LIMITS.stateBytes) invalid();
   return state;
 }
-function changesFor(report, state, now, coveredWatchdogGap = false) {
+function changesFor(report, state, now, coveredWatchdogGap, coveredReviewQueueGap) {
   const observed = Date.parse(report?.observed_at);
   if (report?.scope !== "GITHUB_METADATA_ONLY" || !Number.isFinite(observed) || new Date(observed).toISOString() !== report.observed_at
     || observed > now || now - observed > LIMITS.handlerMs || !Array.isArray(report.observations)
     || report.observations.length > PROFILES.size + 1) invalid();
   const next = { ...state.active }, changes = [], seen = new Set();
-  let watchdogGapDeferred = false;
+  let deferredRecovery = null;
   for (const row of report.observations) {
     if (!row.workflow && row.status === "INTENTIONALLY_NOT_SCHEDULED" && !row.owner_attention_required) continue;
     const key = profileKey(row), profile = PROFILES.get(key);
@@ -82,11 +87,15 @@ function changesFor(report, state, now, coveredWatchdogGap = false) {
       || (row.publication !== undefined && !["success", "failure", "cancelled", "skipped", "UNKNOWN", "NOT_CONFIGURED"].includes(row.publication))) invalid();
     seen.add(key);
     const reasons = [...new Set(row.reasons)].sort();
-    if (coveredWatchdogGap && row.workflow === WATCHDOG_WORKFLOW && row.status === "BROKEN" && row.owner_attention_required
-      && reasons.length === 1 && reasons[0] === "WATCHDOG_SCHEDULE_BROKEN") {
-      // Preserve any open incident and keep the gap visible in the observer report.
-      watchdogGapDeferred = true;
-      continue;
+    if (row.status === "BROKEN" && row.owner_attention_required && reasons.length === 1) {
+      if (coveredWatchdogGap && row.workflow === WATCHDOG_WORKFLOW && reasons[0] === "WATCHDOG_SCHEDULE_BROKEN") {
+        deferredRecovery ??= "DEFERRED_WATCHDOG_RECOVERY";
+        continue;
+      }
+      if (coveredReviewQueueGap && row.workflow === REVIEW_QUEUE_WORKFLOW && reasons[0] === "REVIEW_QUEUE_WORKER_SCHEDULE_BROKEN") {
+        deferredRecovery ??= "DEFERRED_REVIEW_QUEUE_RECOVERY";
+        continue;
+      }
     }
     const signature = digest([row.status, row.execution, row.publication || "NOT_CONFIGURED", reasons]);
     const previous = state.active[key];
@@ -109,7 +118,7 @@ function changesFor(report, state, now, coveredWatchdogGap = false) {
   }
   // A partial report cannot silently remove a previously open incident or claim any recovery.
   if (seen.size !== PROFILES.size) invalid();
-  return { next, changes, watchdogGapDeferred };
+  return { next, changes, deferredRecovery };
 }
 function message(changes, id, sender) {
   const lines = ["SupplementScout Phase A — GitHub schedule metadata", "",
@@ -191,11 +200,11 @@ function createSmtpSender(env, library = require("nodemailer")) {
     } finally { transport.close(); }
   };
 }
-async function notify({ report, env, store, send, coveredWatchdogGap, clock = Date.now, deadline = clock() + LIMITS.notificationMs }) {
+async function notify({ report, env, store, send, coveredWatchdogGap, coveredReviewQueueGap, clock = Date.now, deadline = clock() + LIMITS.notificationMs }) {
   const metrics = { state_reads: 0, state_writes: 0, smtp_attempts: 0 };
   const result = (status, extra = {}) => ({ channel: "PURELYMAIL_SMTP", status, delivered: false,
     smtp_accepted: false, inbox_delivery_confirmed: false,
-    owner_attention_required: !["DISABLED", "UNCHANGED", "DEFERRED_SAME_HOUR", "DEFERRED_WATCHDOG_RECOVERY",
+    owner_attention_required: !["DISABLED", "UNCHANGED", "DEFERRED_SAME_HOUR", "DEFERRED_WATCHDOG_RECOVERY", "DEFERRED_REVIEW_QUEUE_RECOVERY",
       "SMTP_ACCEPTED", "STATE_CONFLICT", "STALE_OBSERVATION"].includes(status),
     ...metrics, ...extra });
   const configuration = notificationConfiguration(env);
@@ -217,13 +226,15 @@ async function notify({ report, env, store, send, coveredWatchdogGap, clock = Da
     if (state.observed_at && Date.parse(state.observed_at) > clock()) invalid();
     if (state.pending) return result("DELIVERY_UNRESOLVED", { outcome: state.pending.outcome, message_id: state.pending.id });
     if (state.observed_at && Date.parse(state.observed_at) >= Date.parse(report.observed_at)) return result("STALE_OBSERVATION");
-    const { next, changes, watchdogGapDeferred } = changesFor(report, state, clock(), coveredWatchdogGap);
+    const { next, changes, deferredRecovery } = changesFor(report, state, clock(), coveredWatchdogGap, coveredReviewQueueGap);
     const updated = { ...state, observed_at: report.observed_at };
-    if (env.SCHEDULE_ADMISSION_ENABLED === "true" && env.SCHEDULE_WATCHDOG_RECOVERY_ENABLED === "true") {
-      const decision = recoveryDecision(report.watchdog_recovery);
-      const history = state.watchdog_recovery_history ?? [];
+    for (const [workflow, field] of RECOVERY_HISTORY) {
+      if (env.SCHEDULE_ADMISSION_ENABLED !== "true" || env[RECOVERY_FLAGS[workflow]] !== "true") continue;
+      const decision = recoveryDecision(report[field]);
+      const key = `${field}_history`;
+      const history = state[key] ?? [];
       if (decision && JSON.stringify(history.at(-1)?.decision) !== JSON.stringify(decision)) {
-        updated.watchdog_recovery_history = [...history.slice(1 - RECOVERY_HISTORY_LIMIT), { observed_at: report.observed_at, decision }];
+        updated[key] = [...history.slice(1 - RECOVERY_HISTORY_LIMIT), { observed_at: report.observed_at, decision }];
       }
     }
     const hour = report.observed_at.slice(0, 13);
@@ -231,7 +242,7 @@ async function notify({ report, env, store, send, coveredWatchdogGap, clock = Da
       // Do not acknowledge deferred changes; they remain candidates on the next eligible observation.
       metrics.state_writes++;
       await store.write(updated, etag, signal(LIMITS.stateMs));
-      const status = changes.length ? "DEFERRED_SAME_HOUR" : watchdogGapDeferred ? "DEFERRED_WATCHDOG_RECOVERY" : "UNCHANGED";
+      const status = changes.length ? "DEFERRED_SAME_HOUR" : deferredRecovery ?? "UNCHANGED";
       return result(status, { events_count: changes.length });
     }
     const id = digest([report.observed_at, etag, changes]);
