@@ -607,7 +607,7 @@ Products with at least 2 active retailers.
   candidates, 137 rows for review and 11 exclusions. Of the 137, six have an
   exact existing identity and 24 have evidence for new variants or products.
   Forty-four lack the exact UK variant, 18 need an authoritative pack barcode,
-  five have a catalogue contract hold and 40 require product identity review.
+  11 have a catalogue contract hold and 34 require product identity review.
   One row in the initial cohort has a conflicting existing barcode. This
   leaves 118 candidates for guarded validation across both cohorts.
 - **Delivery** Standard mainland delivery is £3.99 below £50. The
@@ -625,8 +625,8 @@ Products with at least 2 active retailers.
   approval. Staging offer `2241`, SKU `1102279`, was £16.00 plus £3.99
   mainland delivery, in stock, with one price-history entry. The replay
   guard blocked a second attempt before any approvals or writes. Production
-  V2 read-only checks accepted 32 exact offer plans, including 24 from the first
-  cohort and eight from the additional review. Twenty-eight candidates depend
+  V2 read-only checks accepted 33 exact offer plans, including 25 from the first
+  cohort and eight from the additional review. Twenty-seven candidates depend
   on a successful parent write, and 58 are held by the current production
   validation rules. Production offers still require an exact owner-approved
   sample and independent postflight.
