@@ -36,9 +36,9 @@ function fixture(options = {}) {
     for (const [index, run] of rr.entries()) {
       const jj = group.map((p, i) => {
         const selected = workflow !== sharedName || (index === 0 ? [15,16].includes(p.id) : [9,14].includes(p.id));
-        return { id: run.id * 10 + i, name: p.job_name || "main", status: "completed",
+        return { id: run.id * 10 + i, name: p.execution_job || p.job_name || "main", status: "completed",
           conclusion: selected ? "success" : "skipped",
-          steps: selected ? (p.platform ? [{ name: "Offline platform fixture", conclusion: "success" }]
+          steps: selected ? (p.platform ? [{ name: p.execution_step, conclusion: "success" }]
             : Object.entries(p.stages).flatMap(([, names]) => names.length ? [{ name: names[0], conclusion: "success", completed_at: now.toISOString() }] : [])) : [] };
       });
       for (const name of new Set(group.map(p => p.review_publication?.job_name).filter(Boolean))) {
@@ -186,7 +186,9 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
       },
     };
     return {
-      reserve: (command, time = now) => reserveScheduleAdmission(workflow, command, { store: createAdmissionStore(workflow, env, sdk), clock: () => time }),
+      reserve: (command, time = now, readRecoveryCompletion) => reserveScheduleAdmission(workflow, command, {
+        store: createAdmissionStore(workflow, env, sdk), clock: () => time, readRecoveryCompletion,
+      }),
       synchronizeReads() {
         let release;
         const promise = new Promise(resolve => { release = resolve; });
@@ -239,6 +241,24 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
   assert.equal((await rollover.reserve({ ...scheduledRun, runId: "503", createdAt: beforeNext }, beforeNext + 2000)).status, "EXECUTION_COOLDOWN");
   assert.equal((await rollover.reserve({ ...scheduledRun, createdAt: beforeNext }, beforeNext + 16 * 60000)).status, "RUN_ALREADY_ADMITTED");
   assert.equal((await rollover.reserve({ ...scheduledRun, runId: "504", createdAt: beforeNext }, beforeNext + 16 * 60000)).status, "NATIVE_RUN_OUTSIDE_SLOT");
+
+  const recoveringWatchdog = fixture(watchdog.workflow);
+  const recoveryStarted = Date.parse("2026-12-03T00:10:00Z");
+  const newSlot = Date.parse("2026-12-03T00:11:00Z");
+  const recoveryFinished = Date.parse("2026-12-03T00:30:00Z");
+  const admissionTime = Date.parse("2026-12-03T00:36:00Z");
+  const adjacentIntent = await recoveringWatchdog.reserve({ kind: "dispatch", occurrence: Date.parse("2026-12-02T18:11:00Z") }, recoveryStarted);
+  assert.equal(adjacentIntent.status, "DISPATCH_RESERVED");
+  assert.equal((await recoveringWatchdog.reserve({ kind: "workflow_dispatch", runId: "605", createdAt: recoveryStarted,
+    dispatchId: adjacentIntent.record.dispatchId }, recoveryStarted)).status, "EXECUTION_RESERVED");
+  const queuedDuringRecovery = { kind: "schedule", runId: "606", createdAt: newSlot };
+  const readCompletion = async runId => { assert.equal(runId, "605"); return recoveryFinished; };
+  assert.equal((await recoveringWatchdog.reserve(queuedDuringRecovery, admissionTime, readCompletion)).status, "NATIVE_RUN_OVERLAPPED_RECOVERY");
+  const nativeAfterRecovery = { kind: "schedule", runId: "607", createdAt: recoveryFinished + 1000 };
+  assert.equal((await recoveringWatchdog.reserve(nativeAfterRecovery, admissionTime, async () => null)).status, "RECOVERY_STILL_RUNNING");
+  assert.equal((await recoveringWatchdog.reserve(nativeAfterRecovery, admissionTime)).status, "RECOVERY_COMPLETION_UNVERIFIED");
+  assert.equal((await recoveringWatchdog.reserve(nativeAfterRecovery, admissionTime, readCompletion)).status, "EXECUTION_RESERVED");
+  assert.deepEqual(recoveringWatchdog.records().filter(record => record.kind !== "dispatch").map(record => record.runId), ["605", "607"]);
 
   const absent = fixture();
   absent.removeLedger();
@@ -401,6 +421,32 @@ test("admission endpoint validates the signed GitHub run and isolated runtime be
   run = { ...run, id: 1235 };
   assert.equal((await call(handler, token)).body.status, "RUN_METADATA_MISMATCH");
   assert.equal(calls.filter(([action]) => action === "admit").length, 1);
+
+  run = { ...run, id: 1234 };
+  const prior = { ...run, id: 1260, event: "workflow_dispatch", status: "completed", updated_at: NOW.toISOString() };
+  for (const [previousRun, expected] of [
+    [prior, +NOW],
+    [{ ...prior, status: "in_progress" }, null],
+    [{ ...prior, event: "schedule" }, "RECOVERY_RUN_METADATA_MISMATCH"],
+    [{ ...prior, id: 1261 }, "RECOVERY_RUN_METADATA_MISMATCH"],
+    [{ ...prior, status: "unknown" }, "RECOVERY_RUN_STATUS_UNKNOWN"],
+  ]) {
+    const lookedUp = [];
+    const overlapHandler = createAdmissionHandler({ ...dependencies,
+      async read(_env, workflow, runId) {
+        assert.equal(workflow, check.workflow);
+        lookedUp.push(runId);
+        return runId === "1234" ? run : previousRun;
+      },
+      async admit(_workflow, _command, { readRecoveryCompletion }) {
+        if (typeof expected === "string") await assert.rejects(readRecoveryCompletion("1260"), { message: expected });
+        else assert.equal(await readRecoveryCompletion("1260"), expected);
+        return { status: "RECOVERY_COMPLETION_CHECKED" };
+      },
+    });
+    assert.equal((await call(overlapHandler, token)).body.status, "RECOVERY_COMPLETION_CHECKED");
+    assert.deepEqual(lookedUp, ["1234", "1260"]);
+  }
 });
 
 test("observer follows the configured activation gate for a scheduled shared job", async () => {
@@ -818,8 +864,14 @@ test("authentication failure cannot expose injected exceptions or invalid key ma
 
 test("completed worker/watchdog with only skipped or incomplete jobs is UNKNOWN",async()=>{
   for(const workflow of ["automation-review-queue-worker.yml","automation-reliability-watchdog.yml"]){
-    for(const change of [{conclusion:"skipped",steps:[]},{conclusion:null,steps:[]},{conclusion:"success",steps:[]},{status:"queued"}]){
-      const f=fixture({setup({histories,jobs}){Object.assign(jobs.get(String(histories.get(workflow)[0].id))[0],change);}});
+    for(const change of [{conclusion:"skipped",steps:[]},{conclusion:null,steps:[]},
+      {conclusion:"success",steps:[{ name: "Run actions/checkout@v6", conclusion: "success" }]},{status:"queued"}]){
+      const f = fixture({ setup({ histories, jobs }) {
+        const runJobs = jobs.get(String(histories.get(workflow)[0].id));
+        Object.assign(runJobs[0], change);
+        runJobs.push({ id: runJobs[0].id + 1, name: "schedule-admission / admit", status: "completed", conclusion: "success",
+          steps: [{ name: "Reserve scheduled execution", conclusion: "success" }] });
+      } });
       const r=(await f.read()).observations.find(x=>x.workflow===workflow);
       assert.equal(r.status,"UNKNOWN");assert.equal(r.owner_attention_required,true);
       assert.notEqual(r.execution,"METADATA_SUCCESS_NOT_COMMERCIAL_PROOF");

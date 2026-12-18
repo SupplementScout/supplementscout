@@ -2,7 +2,7 @@
 "use strict";
 
 const { createRemoteJWKSet, jwtVerify } = require("jose");
-const { REPOSITORY, createGithubMetadataClient } = require("../lib/github-metadata");
+const { REPOSITORY, RECOVERY_ACTIVE_STATUSES, createGithubMetadataClient } = require("../lib/github-metadata");
 const { RECOVERY_WORKFLOWS, supportsExecutionEvent, createAdmissionStore, reserveScheduleAdmission } = require("../lib/recovery-admission");
 
 const REPOSITORY_ID = "1281207295";
@@ -27,6 +27,12 @@ async function readRun(env, workflow, runId, clock) {
     limits: { requests: 2, bytes: 64 * 1024, responseBytes: 32 * 1024, durationMs: 6000, httpMs: 3000 } });
   await client.authenticate(env);
   return client.fetchJson(`https://api.github.com/repos/${REPOSITORY}/actions/runs/${runId}`);
+}
+
+function matchesWorkflowRun(run, workflow, runId, event) {
+  return String(run?.id) === runId && run.event === event && run.run_attempt === 1
+    && String(run.head_repository?.id) === REPOSITORY_ID && run.head_branch === "main"
+    && run.path === `.github/workflows/${workflow}`;
 }
 
 function createAdmissionHandler({ env = process.env, verify = verifyGitHubSignature, read = readRun,
@@ -64,12 +70,18 @@ function createAdmissionHandler({ env = process.env, verify = verifyGitHubSignat
 
     try {
       const run = await read(env, workflow, claims.run_id, clock);
-      if (String(run.id) !== claims.run_id || run.head_sha !== claims.sha || run.event !== kind || run.run_attempt !== 1
-        || String(run.head_repository?.id) !== REPOSITORY_ID || run.head_branch !== "main" || run.status !== "in_progress"
-        || run.path !== `.github/workflows/${workflow}`) return send(409, "RUN_METADATA_MISMATCH");
+      if (!matchesWorkflowRun(run, workflow, claims.run_id, kind) || run.head_sha !== claims.sha
+        || run.status !== "in_progress") return send(409, "RUN_METADATA_MISMATCH");
 
       const result = await admit(workflow, { kind, runId: claims.run_id, createdAt: Date.parse(run.created_at), dispatchId, requestId }, {
         store: store(workflow, { ...env, VERCEL_OIDC_TOKEN: oidcToken }), clock,
+        async readRecoveryCompletion(runId) {
+          const recovery = await read(env, workflow, runId, clock);
+          if (!matchesWorkflowRun(recovery, workflow, runId, "workflow_dispatch")) throw new Error("RECOVERY_RUN_METADATA_MISMATCH");
+          if (RECOVERY_ACTIVE_STATUSES.includes(recovery.status)) return null;
+          if (recovery.status !== "completed") throw new Error("RECOVERY_RUN_STATUS_UNKNOWN");
+          return Date.parse(recovery.updated_at);
+        },
       });
       log(JSON.stringify({ workflow, event: kind, run_id: claims.run_id, admission: result.status }));
       return send(result.status === "EXECUTION_RESERVED" ? 200 : 409, result.status);

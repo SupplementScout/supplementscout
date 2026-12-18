@@ -12,8 +12,8 @@ function targets(settings, env) {
   const self = settings.independent_schedule_liveness.watchdog;
   return [...settings.retailers.filter(profile => retailerProfileIsEnabled(profile, env)),
     ...settings.platform_checks.map(p => ({ ...p, name: p.id, platform: true })),
-    { id: "watchdog_schedule", name: "Automation Reliability Watchdog", workflow: self.workflow, platform: true,
-      type: "workflow_liveness", expected_event: "schedule", cadence_minutes: self.cadence_minutes,
+    { ...self, id: "watchdog_schedule", name: "Automation Reliability Watchdog", platform: true,
+      type: "workflow_liveness", expected_event: "schedule",
       healthy_max_age_minutes: self.cadence_minutes, delayed_max_age_minutes: self.cadence_minutes * 2,
       warning_code: "WATCHDOG_SCHEDULE_DELAYED", failure_code: "WATCHDOG_SCHEDULE_BROKEN" }];
 }
@@ -113,12 +113,14 @@ async function observe({ env, fetchImpl, jwtProvider, now = new Date(), clock = 
               const failed = jobs.some(j => j.conclusion && !["success","skipped"].includes(j.conclusion));
               const terminal = jobs.length > 0 && jobs.every(j => j.status === "completed"
                 && ["success","failure","cancelled","skipped","timed_out","neutral","action_required","startup_failure","stale"].includes(j.conclusion));
-              const executed = jobs.some(j => j.conclusion === "success" && j.status === "completed"
-                && Array.isArray(j.steps) && j.steps.some(step => step.conclusion && step.conclusion !== "skipped"));
+              const executionJobs = jobs.filter(job => job.name === p.execution_job);
+              const executionJob = executionJobs.length === 1 ? executionJobs[0] : null;
+              const executed = executionJob?.conclusion === "success" && executionJob.status === "completed"
+                && Array.isArray(executionJob.steps) && executionJob.steps.some(step => step.name === p.execution_step && step.conclusion === "success");
               attempt = { result: failed ? "FAILED_OR_INCOMPLETE"
                 : run.status === "completed" && executed ? "METADATA_SUCCESS_NOT_COMMERCIAL_PROOF" : "QUEUED_OR_IN_PROGRESS" };
               if ((!terminal || (!failed && !executed)) && run.status === "completed") {
-                result = { status: "UNKNOWN" };
+                result = { ...result, status: "UNKNOWN" };
                 attempt = { result: "FAILED_OR_INCOMPLETE" };
               }
             } else {

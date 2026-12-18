@@ -82,9 +82,23 @@ function createAdmissionStore(workflow, env, sdk) {
     validate: state => validateLedger(state, workflow, policy), maxBytes: 16384 }, env, sdk);
 }
 
+async function recoveryOverlap(lastExecution, createdAt, readCompletion, clock) {
+  let completedAt;
+  try {
+    completedAt = await readCompletion(lastExecution.runId);
+  } catch {
+    return "RECOVERY_COMPLETION_UNVERIFIED";
+  }
+  if (completedAt === null) return "RECOVERY_STILL_RUNNING";
+  if (!timestamp(completedAt) || completedAt < Math.floor(lastExecution.at / 1000) * 1000 || completedAt > clock()) {
+    return "RECOVERY_COMPLETION_UNVERIFIED";
+  }
+  return createdAt <= completedAt ? "NATIVE_RUN_OVERLAPPED_RECOVERY" : null;
+}
+
 // The caller must verify the workflow identity and fresh GitHub metadata before invoking this gate.
 // Every admitted event is recorded with an origin read and a conditional write before it can execute.
-async function reserveScheduleAdmission(workflow, command, { store, clock = Date.now } = {}) {
+async function reserveScheduleAdmission(workflow, command, { store, clock = Date.now, readRecoveryCompletion } = {}) {
   const policy = ENTRIES.get(workflow);
   const now = clock();
   if (!policy || !timestamp(now)) return { status: "INVALID_ADMISSION_REQUEST" };
@@ -104,7 +118,8 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
     return { status: "INVALID_ADMISSION_REQUEST" };
   }
 
-  const signal = AbortSignal.timeout(STORE_DEADLINE_MS);
+  const storageStarted = performance.now();
+  let signal = AbortSignal.timeout(STORE_DEADLINE_MS);
   try {
     const { state, etag } = await store.read(signal);
     if (signal.aborted) return { status: "ADMISSION_STORAGE_UNAVAILABLE" };
@@ -124,6 +139,16 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
     } else {
       if (records.some(item => item.runId === runId)) return { status: "RUN_ALREADY_ADMITTED" };
       if (kind === "schedule" && currentSlot(policy, createdAt) !== slot) return { status: "NATIVE_RUN_OUTSIDE_SLOT" };
+      if (kind !== "workflow_dispatch" && lastExecution?.kind === "workflow_dispatch") {
+        // GitHub can queue the native run behind recovery across a schedule boundary.
+        // Keep the original ETag so an intervening admission still wins the CAS.
+        const remainingStorageMs = Math.floor(STORE_DEADLINE_MS - (performance.now() - storageStarted));
+        if (remainingStorageMs < 1) return { status: "ADMISSION_STORAGE_UNAVAILABLE" };
+        const overlap = await recoveryOverlap(lastExecution, createdAt, readRecoveryCompletion, clock);
+        if (overlap) return { status: overlap };
+        if (currentSlot(policy, clock()) !== slot) return { status: "NATIVE_RUN_OUTSIDE_SLOT" };
+        signal = AbortSignal.timeout(remainingStorageMs);
+      }
       if (kind === "workflow_dispatch") {
         const intent = records.find(item => item.kind === "dispatch" && item.dispatchId === dispatchId);
         if (!intent || intent.slot !== slot || intent.requestId !== requestId || createdAt < Math.floor(intent.at / 1000) * 1000

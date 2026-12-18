@@ -108,7 +108,18 @@ origin read and ETag conditional write to its private Blob. The ledger retains
 dispatch reservations and execution receipts. A recovery dispatch requires a
 matching single-use intent. Review Queue also binds the intent to the exact
 approved execution request UUID. A 15-minute execution cooldown spans schedule
-boundaries. A missing ledger, a lost CAS race or an unconfirmed write issues no
+boundaries. GitHub concurrency can keep a native run queued beyond that
+cooldown. When a native run claims a later window after a recovery, admission
+reads the recovery run named by its durable receipt. Admission skips the
+native run if GitHub created it before or at the verified completion time.
+Missing or mismatched completion evidence withholds execution. A native run
+created after confirmed completion can proceed through the original ETag
+check. The simulation covers a native run created at 00:11 UTC during a
+recovery that ends at 00:30 UTC, with admission delayed until 00:36 UTC.
+The independent observer checks the exact Watchdog and Review Queue execution
+steps. If admission completes successfully and the requested job is skipped,
+the observer retains the scheduled run ID and reports unverified execution.
+A missing ledger, a lost CAS race or an unconfirmed write issues no
 permission to run. Offline tests forced both contenders to read the same
 ETag, allowed one execution, refused retries after an ambiguous committed
 write and kept exact request binding. The draft sender is limited to Watchdog
