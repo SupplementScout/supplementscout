@@ -205,6 +205,14 @@ limits. A blocked or failed notification state write leaves the decision in
 the runtime report. The admission ledger remains authoritative for execution
 claims and dispatch outcomes.
 
+The sender rechecks recent run history and all five active run statuses after
+minting its scoped dispatch token. A newly queued, running or completed native
+delivery withholds the dispatch before the Blob reservation. An incomplete
+read, a changed occurrence or an exhausted recovery deadline also withholds
+dispatch. This adds up to six reads only for a qualified candidate and keeps
+the same recovery deadline. The shared CAS still protects execution if a
+native run arrives after the last read.
+
 ## 18 December 2026 — Phase A controlled-test qualification
 
 The 17 December production build verified build-time OIDC and the exact

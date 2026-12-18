@@ -274,9 +274,9 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   const env = { ...ENV, VERCEL_ENV: "production", VERCEL_OIDC_TOKEN: "offline-runtime-token", SCHEDULE_ADMISSION_ENABLED: "true",
     SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "true", SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: sha };
   function fixture({ errorAfterDispatch = false, ambiguousBlob = false, waiting = false, extraPermission = false,
-    raceOutcome = false, failOutcome = false } = {}) {
+    raceOutcome = false, failOutcome = false, runDuringTokenMint = null, failFinalRead = false, finalReadMs = 0 } = {}) {
     let now = +NOW;
-    let alternate, jobs;
+    let alternate, jobs, mintedWriteToken = false;
     let state = { version: 1, workflow: watchdog.workflow, records: [] }, version = 1;
     const requests = [], dispatches = [];
     let outcomeWrites = 0;
@@ -311,8 +311,13 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
         assert.equal(authorization, `Bearer ${jwtProvider()}`);
         const { repositories, permissions } = JSON.parse(options.body);
         assert.deepEqual(repositories, ["supplementscout"]);
-        if (permissions.actions === "write") assert.deepEqual(permissions, { actions: "write" });
-        else assert.deepEqual(permissions, { actions: "read", contents: "read" });
+        if (permissions.actions === "write") {
+          assert.deepEqual(permissions, { actions: "write" });
+          mintedWriteToken = true;
+          if (runDuringTokenMint) alternate = { ...scheduled(72003, 0), workflow_id: 501, run_attempt: 1,
+            head_repository: { full_name: REPOSITORY }, status: runDuringTokenMint,
+            conclusion: runDuringTokenMint === "completed" ? "success" : null };
+        } else assert.deepEqual(permissions, { actions: "read", contents: "read" });
         return Response.json({ permissions: { ...permissions, metadata: "read",
           ...(extraPermission && permissions.actions === "write" ? { contents: "write" } : {}) },
           token: `${permissions.actions}-token-fixture`, expires_at: new Date(now + 3600000).toISOString(), repositories: [{ full_name: REPOSITORY }] });
@@ -340,6 +345,8 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
         return Response.json({ total_count: jobs.length, jobs });
       }
       assert.equal(url.pathname, `${workflowUrl}/runs`);
+      if (mintedWriteToken && failFinalRead) return Response.json({}, { status: 503 });
+      if (mintedWriteToken && url.searchParams.has("created")) now += finalReadMs;
       let runs = waiting && url.searchParams.get("status") === "waiting" ? [{ ...scheduled(801),
         workflow_id: 501, status: "waiting", head_repository: { full_name: REPOSITORY } }] : [];
       if (alternate && (url.searchParams.has("created") || url.searchParams.get("status") === alternate.status)) runs = [alternate];
@@ -410,6 +417,7 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   assert.equal(recovered.outcome_recorded, true);
   assert.equal(admittedWhileSaving.outcomeWrites(), 2);
   assert.equal(admittedWhileSaving.dispatches.length, 1);
+  assert.equal(admittedWhileSaving.requests.length, 17);
   const [acceptedIntent, execution] = admittedWhileSaving.examine();
   assert.equal(acceptedIntent.outcome.runId, execution.runId);
   assert.equal(acceptedIntent.dispatchId, execution.dispatchId);
@@ -439,6 +447,11 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   assert.deepEqual(parked.requests, []);
   for (const [f, expected, overrides] of [
     [fixture({ waiting: true }), "HOLD_EXISTING_ACTIVE_RUN"],
+    [fixture({ runDuringTokenMint: "queued" }), "HOLD_EXISTING_ACTIVE_RUN"],
+    [fixture({ runDuringTokenMint: "in_progress" }), "HOLD_EXISTING_ACTIVE_RUN"],
+    [fixture({ runDuringTokenMint: "completed" }), "HOLD_NATIVE_DELIVERY_PRESENT"],
+    [fixture({ failFinalRead: true }), "WATCHDOG_RECOVERY_METADATA_UNAVAILABLE"],
+    [fixture({ finalReadMs: 8000 }), "WATCHDOG_RECOVERY_DEADLINE"],
     [fixture({ extraPermission: true }), "WATCHDOG_RECOVERY_CAPABILITY_UNAVAILABLE"],
     [fixture(), "WATCHDOG_RECOVERY_WORKFLOW_DRIFT", { SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: SHA }],
   ]) {

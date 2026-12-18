@@ -2,15 +2,17 @@
 "use strict";
 
 const { createHash } = require("node:crypto");
-const { REPOSITORY, WATCHDOG_WORKFLOW, createGithubMetadataClient } = require("./github-metadata");
+const { REPOSITORY, WATCHDOG_WORKFLOW, RECOVERY_ACTIVE_STATUSES, createGithubMetadataClient } = require("./github-metadata");
 const { PLATFORM_EXECUTION, platformExecutionSucceeded } = require("./observe");
-const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./recovery-policy");
+const { assessScheduleRecovery, readScheduleEvidence, readScheduleRuns, recoveryChecks } = require("./recovery-policy");
 const { createAdmissionStore, readRecoveryReceipt, reserveScheduleAdmission, recordDispatchOutcome } = require("./recovery-admission");
 const config = require("../../../config/automation-reliability-watchdog.json");
 
 const MAX_STAGE_MS = 14000;
 const MIN_STAGE_MS = 12000;
 const CLAIM_AND_SEND_MS = 6500;
+// Two installation tokens, workflow and definition, two history reads, one dispatch, and two active-status scans.
+const MAX_RECOVERY_REQUESTS = 7 + 2 * RECOVERY_ACTIVE_STATUSES.length;
 const DISPATCH_IN_PROGRESS_MS = 30000;
 const ACCEPTED_RECOVERY_GRACE_MS = 30 * 60000;
 const CANDIDATE = "CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION";
@@ -63,12 +65,13 @@ async function recoverWatchdog({ env, clock = Date.now, deadline, fetchImpl, jwt
   }
   const recoveryDeadline = clock() + budget;
   const client = createGithubMetadataClient({ workflows: [WATCHDOG_WORKFLOW], watchdogRecovery: true, fetchImpl, clock,
-    limits: { requests: 11, bytes: 3 * 1024 * 1024, durationMs: budget, httpMs: 3000 } });
+    limits: { requests: MAX_RECOVERY_REQUESTS, bytes: 3 * 1024 * 1024, durationMs: budget, httpMs: 3000 } });
+  const read = route => client.fetchJson(`https://api.github.com/${route}`);
 
   let evidence;
   try {
     await client.authenticate(env, jwtProvider);
-    evidence = await readScheduleEvidence(check, route => client.fetchJson(`https://api.github.com/${route}`), clock);
+    evidence = await readScheduleEvidence(check, read, clock);
   } catch {
     return { status: "WATCHDOG_RECOVERY_METADATA_UNAVAILABLE" };
   }
@@ -101,6 +104,18 @@ async function recoverWatchdog({ env, clock = Date.now, deadline, fetchImpl, jwt
     return { status: "WATCHDOG_RECOVERY_CAPABILITY_UNAVAILABLE" };
   }
   if (recoveryDeadline - clock() < CLAIM_AND_SEND_MS) return { status: "WATCHDOG_RECOVERY_DEADLINE" };
+
+  // The write token is acquired only for a candidate. Recheck deliveries that could have arrived while minting it.
+  try {
+    const latestRuns = await readScheduleRuns(check, evidence.historySince, read);
+    evidence = { ...evidence, ...latestRuns, checkedAt: clock() };
+  } catch {
+    return { status: "WATCHDOG_RECOVERY_METADATA_UNAVAILABLE", scheduled_at: scheduledAt };
+  }
+  const latest = assessScheduleRecovery(check, evidence);
+  if (latest.decision !== CANDIDATE) return { status: latest.decision, scheduled_at: scheduledAt };
+  if (latest.candidate_occurrence?.scheduled_at !== scheduledAt) return { status: "WATCHDOG_RECOVERY_OCCURRENCE_CHANGED", scheduled_at: scheduledAt };
+  if (recoveryDeadline - clock() < CLAIM_AND_SEND_MS) return { status: "WATCHDOG_RECOVERY_DEADLINE", scheduled_at: scheduledAt };
 
   const reservation = await reserveScheduleAdmission(WATCHDOG_WORKFLOW,
     { kind: "dispatch", occurrence: Date.parse(scheduledAt) }, { store, clock });

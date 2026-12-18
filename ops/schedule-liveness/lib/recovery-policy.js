@@ -153,20 +153,27 @@ function assessScheduleRecovery(check, evidence) {
   return hold("CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION", { ...native, ...gap });
 }
 
-async function readScheduleEvidence(check, read, clock = Date.now) {
-  const startedAt = clock();
-  const historySince = startedAt - (check.delayed_max_age_minutes + 1) * MINUTE_MS;
+async function readScheduleRuns(check, historySince, read) {
   const endpoint = `repos/${REPOSITORY}/actions/workflows/${encodeURIComponent(check.workflow)}`;
-  const source = `repos/${REPOSITORY}/contents/.github/workflows/${encodeURIComponent(check.workflow)}?ref=${BRANCH}`;
   const runs = params => read(`${endpoint}/runs?${new URLSearchParams({ branch: BRANCH, ...params })}`);
-  const [workflow, definition, history, ...statuses] = await Promise.all([
-    read(endpoint),
-    read(source),
+  const [history, ...statuses] = await Promise.all([
     runs({ created: `>=${new Date(historySince).toISOString()}`, per_page: String(HISTORY_LIMIT) }),
     ...ACTIVE_STATUSES.map(status => runs({ status, per_page: "1" })),
   ]);
   const active = Object.fromEntries(ACTIVE_STATUSES.map((status, index) => [status, statuses[index]]));
-  return { workflow, definition, history, active, historySince, startedAt, checkedAt: clock() };
+  return { history, active };
 }
 
-module.exports = { assessScheduleRecovery, readScheduleEvidence, recoveryChecks };
+async function readScheduleEvidence(check, read, clock = Date.now) {
+  const startedAt = clock();
+  const historySince = startedAt - (check.delayed_max_age_minutes + 1) * MINUTE_MS;
+  const name = encodeURIComponent(check.workflow);
+  const [workflow, definition, runs] = await Promise.all([
+    read(`repos/${REPOSITORY}/actions/workflows/${name}`),
+    read(`repos/${REPOSITORY}/contents/.github/workflows/${name}?ref=${BRANCH}`),
+    readScheduleRuns(check, historySince, read),
+  ]);
+  return { workflow, definition, ...runs, historySince, startedAt, checkedAt: clock() };
+}
+
+module.exports = { assessScheduleRecovery, readScheduleEvidence, readScheduleRuns, recoveryChecks };
