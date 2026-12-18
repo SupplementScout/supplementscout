@@ -1,0 +1,106 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "STAGING",
+  "target_project_ref": "hxnrsyyqffztlvcrtgbf",
+  "retailer": {
+    "id": 14,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 3.99
+  },
+  "authorized_at": "2026-12-18T19:19:48.827Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-staging-sample-0fb5d2ea7a",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-sample-0fb5d2ea7a.csv",
+      "csv_sha256": "fcd700b32ebc6e85432085f414f85a2933ed39d60a99a79549025386ea450eb8",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-sample-0fb5d2ea7a-artifact.json",
+      "artifact_sha256": "cbf0dab5e01d68e9b7186d96ad2ac902feda129016118efaa7e2de408e16257c",
+      "row_count": 1,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 1,
+        "product_variants_create": 1,
+        "retailer_products_create": 1,
+        "offers_create": 1,
+        "price_history_create": 1
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677125316875",
+          "external_variant_id": "52105828073739",
+          "external_sku": "1102290",
+          "external_gtin": "5060469986913",
+          "external_url": "https://www.optimumnutrition.com/products/opti-women-multivitamin-tablets?variant=52105828073739",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fopti-women-multivitamin-tablets%3Fvariant%3D52105828073739",
+          "action": "create_product_with_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Health Supplements",
+          "product_name": "Optimum Nutrition Opti-Women Multivitamin Tablets 120 tablets",
+          "variant_name": "No Flavour / 120 tablets",
+          "flavour": "No Flavour",
+          "size_value": null,
+          "size_unit": null,
+          "pack_count": 1,
+          "product_format": "tablet",
+          "price": 24,
+          "in_stock": true,
+          "unit_count": 120,
+          "unit_type": "tablets",
+          "source_row_fingerprint": "13df248c309147023a32be4e2f679d0692cd18f26ba2ccc9d76dc271ec06e835",
+          "external_options": {
+            "Flavour": "No Flavour",
+            "size": "120 tablets"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "No Flavour"
+            },
+            "physical_size": null,
+            "count": {
+              "source_key": "size",
+              "source_value": "120 tablets",
+              "count_value": "120",
+              "count_unit": "tablets"
+            }
+          },
+          "source_structure": {
+            "product_variant_count": 2,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "48d34d256262a1e403f936089ff16708"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}
