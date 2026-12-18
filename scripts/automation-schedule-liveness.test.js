@@ -9,8 +9,10 @@ const { observe, targets } = require("../ops/schedule-liveness/lib/observe");
 const { REPOSITORY, LIMITS, createGithubMetadataClient } = require("../ops/schedule-liveness/lib/github-metadata");
 const { createHandler } = require("../ops/schedule-liveness/api/liveness");
 const { notify, emptyState, RECIPIENT } = require("../ops/schedule-liveness/lib/notifications");
-const { build, FILES } = require("../ops/schedule-liveness/build");
+const { build, FILES, ADMISSION_FILES } = require("../ops/schedule-liveness/build");
 const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./automation-schedule-recovery-dry-run");
+const { createAdmissionStore, reserveScheduleAdmission } = require("../ops/schedule-liveness/lib/recovery-admission");
+const { createAdmissionHandler, verifyGitHubSignature, AUDIENCE } = require("../ops/schedule-liveness/api/recovery-admission");
 const NOW = new Date("2026-12-02T20:00:00Z"), SHA = "a".repeat(40);
 const ENV = { SCHEDULE_GITHUB_APP_ID: "OFFLINE_TEST", SCHEDULE_GITHUB_INSTALLATION_ID: "1" };
 const jwtProvider = () => "OFFLINE_SYNTHETIC_JWT";
@@ -147,6 +149,140 @@ test("recovery dry run gates ambiguous, recent and already running workflow deli
     assert.equal(assessment.decision, expected);
     assert.equal(assessment.dispatch_allowed, false);
   }
+});
+
+test("scheduled and recovery deliveries compete for one durable execution admission", { timeout: 3000 }, async () => {
+  const workflow = recoveryChecks(config)[1].workflow;
+  const env = { BLOB_STORE_ID: "store_offline", VERCEL_OIDC_TOKEN: "offline_fixture", VERCEL_BLOB_RETRIES: "0" };
+  const now = Date.parse("2026-12-03T00:10:00Z");
+  class BlobPreconditionFailedError extends Error {}
+  function fixture() {
+    let body = JSON.stringify({ version: 1, workflow, records: [] });
+    let revision = 1, etag = '"rev-1"', barrier, uncertain = false;
+    const sdk = {
+      BlobPreconditionFailedError,
+      async get(pathname, options) {
+        assert.equal(pathname, `phase-b/admission/${workflow}.json`);
+        assert.equal(options.useCache, false);
+        assert.equal(options.access, "private");
+        const snapshot = body === null ? null : { statusCode: 200, blob: { etag, size: Buffer.byteLength(body) }, stream: new Response(body).body };
+        const gate = barrier;
+        if (gate && --gate.remaining === 0) { barrier = undefined; gate.release(); }
+        if (gate) await gate.promise;
+        return snapshot;
+      },
+      async put(pathname, value, options) {
+        assert.equal(pathname, `phase-b/admission/${workflow}.json`);
+        assert.equal(options.allowOverwrite, true);
+        assert.equal(options.addRandomSuffix, false);
+        assert.equal(options.oidcToken, env.VERCEL_OIDC_TOKEN);
+        if (options.ifMatch !== etag) throw new BlobPreconditionFailedError();
+        body = value;
+        etag = `"rev-${++revision}"`;
+        if (uncertain) throw new Error("connection closed after write");
+        return { etag };
+      },
+    };
+    return {
+      reserve: (command, time = now) => reserveScheduleAdmission(workflow, command, { store: createAdmissionStore(workflow, env, sdk), clock: () => time }),
+      synchronizeReads() {
+        let release;
+        const promise = new Promise(resolve => { release = resolve; });
+        barrier = { promise, release, remaining: 2 };
+      },
+      uncertainWrite() { uncertain = true; },
+      removeLedger() { body = null; },
+      records: () => JSON.parse(body).records,
+    };
+  }
+  const scheduledRun = { kind: "schedule", runId: "501", createdAt: now };
+  const requestId = "fc705838-7090-4fdc-be1a-bfb3391fda64";
+  const dispatch = { kind: "dispatch", occurrence: Date.parse("2026-12-02T23:08:00Z"), requestId };
+  for (const scheduledFirst of [true, false]) {
+    const f = fixture();
+    f.synchronizeReads();
+    const attempts = await Promise.all([f.reserve(dispatch), f.reserve(dispatch)]);
+    assert.deepEqual(attempts.map(result => result.status).sort(), ["ADMISSION_LOST_RACE", "DISPATCH_RESERVED"]);
+    const intent = attempts.find(result => result.record).record;
+    const recovery = { kind: "workflow_dispatch", runId: "502", createdAt: now, dispatchId: intent.dispatchId, requestId };
+    assert.equal((await f.reserve({ ...recovery, dispatchId: "00000000-0000-0000-0000-000000000000" })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
+    assert.equal((await f.reserve({ ...recovery, requestId: "00000000-0000-0000-0000-000000000000" })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
+
+    f.synchronizeReads();
+    const contenders = scheduledFirst ? [scheduledRun, recovery] : [recovery, scheduledRun];
+    const outcomes = await Promise.all(contenders.map(input => f.reserve(input)));
+    assert.deepEqual(outcomes.map(result => result.status).sort(), ["ADMISSION_LOST_RACE", "EXECUTION_RESERVED"]);
+    assert.equal(f.records().filter(record => record.kind !== "dispatch").length, 1);
+    assert.equal((await f.reserve(scheduledRun, now + 60000)).status, "SLOT_ALREADY_ADMITTED");
+    assert.equal((await f.reserve(recovery, now + 60000)).status, "SLOT_ALREADY_ADMITTED");
+  }
+
+  const unknown = fixture();
+  unknown.uncertainWrite();
+  assert.equal((await unknown.reserve(scheduledRun)).status, "ADMISSION_STORAGE_UNAVAILABLE");
+  assert.equal(unknown.records().length, 1);
+  assert.equal((await unknown.reserve(scheduledRun)).status, "SLOT_ALREADY_ADMITTED");
+
+  const rollover = fixture();
+  const beforeNext = Date.parse("2026-12-03T00:37:59Z");
+  assert.equal((await rollover.reserve({ ...scheduledRun, createdAt: beforeNext }, beforeNext)).status, "EXECUTION_RESERVED");
+  assert.equal((await rollover.reserve({ ...scheduledRun, runId: "503", createdAt: beforeNext }, beforeNext + 2000)).status, "EXECUTION_COOLDOWN");
+  assert.equal((await rollover.reserve({ ...scheduledRun, createdAt: beforeNext }, beforeNext + 16 * 60000)).status, "RUN_ALREADY_ADMITTED");
+
+  const absent = fixture();
+  absent.removeLedger();
+  assert.equal((await absent.reserve(scheduledRun)).status, "RECOVERY_LEDGER_NOT_INITIALIZED");
+});
+
+test("admission endpoint validates the signed GitHub run and isolated runtime before reserving", async () => {
+  const { SignJWT, generateKeyPair } = require("../ops/schedule-liveness/node_modules/jose");
+  const { privateKey, publicKey } = await generateKeyPair("RS256");
+  const [check] = recoveryChecks(config);
+  const workflowPath = `.github/workflows/${check.workflow}`;
+  const claim = {
+    repository: REPOSITORY, repository_id: "1281207295", repository_owner_id: "297128645",
+    ref: "refs/heads/main", ref_type: "branch", runner_environment: "github-hosted",
+    run_attempt: "1", run_id: "1234", sha: SHA, event_name: "schedule",
+    workflow_ref: `${REPOSITORY}/${workflowPath}@refs/heads/main`,
+    job_workflow_ref: `${REPOSITORY}/.github/workflows/schedule-recovery-admission.yml@${SHA}`,
+  };
+  const signed = (claims = claim, audience = AUDIENCE) => new SignJWT(claims).setProtectedHeader({ alg: "RS256" })
+    .setSubject(`repo:${REPOSITORY}:ref:refs/heads/main`).setIssuer("https://token.actions.githubusercontent.com")
+    .setAudience(audience).setIssuedAt(+NOW / 1000).setExpirationTime(+NOW / 1000 + 60).sign(privateKey);
+  const env = { VERCEL_ENV: "production", SCHEDULE_ADMISSION_ENABLED: "true" };
+  const calls = [];
+  let run = { id: 1234, created_at: NOW.toISOString(), head_sha: SHA, event: "schedule", run_attempt: 1,
+    head_repository: { id: 1281207295 }, head_branch: "main", path: workflowPath, status: "in_progress" };
+  const dependencies = { env, clock: () => +NOW, verify: (token, now) => verifyGitHubSignature(token, now, publicKey),
+    async read(_env, workflow, runId) { calls.push(["read", workflow, runId]); return run; },
+    store(_workflow, storageEnv) { assert.equal(storageEnv.VERCEL_OIDC_TOKEN, "mock.runtime.oidc"); return {}; },
+    async admit(workflow, command) { calls.push(["admit", workflow, command]); return { status: "EXECUTION_RESERVED" }; }, log() {} };
+  async function call(handler, token, runtime = "mock.runtime.oidc") {
+    const response = { setHeader() {}, end(payload) { this.body = JSON.parse(payload); } };
+    await handler({ method: "POST", url: "/api/recovery-admission", headers: {
+      authorization: `Bearer ${token}`, "x-vercel-oidc-token": runtime,
+    } }, response);
+    return response;
+  }
+  const handler = createAdmissionHandler(dependencies);
+  const token = await signed();
+  assert.equal((await call(createAdmissionHandler({ ...dependencies, env: { ...env, SCHEDULE_ADMISSION_ENABLED: "false" } }), token)).statusCode, 404);
+  assert.equal((await call(handler, await signed(claim, "wrong-audience"))).statusCode, 401);
+  assert.equal((await call(handler, await signed({ ...claim, repository_id: "4" }))).statusCode, 403);
+  assert.equal((await call(handler, await signed({ ...claim, run_attempt: "2" }))).statusCode, 403);
+  assert.equal((await call(handler, await signed({ ...claim, job_workflow_ref: "another-workflow" }))).statusCode, 403);
+  assert.equal((await call(handler, token, "")).statusCode, 503);
+  assert.deepEqual(calls, []);
+
+  const response = await call(handler, token);
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(response.body, { status: "EXECUTION_RESERVED" });
+  assert.deepEqual(calls, [["read", check.workflow, "1234"], ["admit", check.workflow, {
+    kind: "schedule", runId: "1234", createdAt: +NOW, dispatchId: undefined, requestId: undefined,
+  }]]);
+  run = { ...run, id: 1235 };
+  assert.equal((await call(handler, token)).body.status, "RUN_METADATA_MISMATCH");
+  assert.equal(calls.filter(([action]) => action === "admit").length, 1);
 });
 
 test("observer follows the configured activation gate for a scheduled shared job", async () => {
@@ -430,14 +566,15 @@ test("W Y: standalone Build Output has exact dependency closure and no registere
   const output=createTestArtifactDirectory(t), result=build(output);
   const lock=require("../ops/schedule-liveness/package-lock.json");
   assert.equal(result.external_runtime_dependencies,Object.keys(lock.packages).length-1);
-  assert.deepEqual(result.direct_runtime_dependencies,["@vercel/blob","nodemailer"]);
+  assert.deepEqual(result.direct_runtime_dependencies,["@vercel/blob","jose","nodemailer"]);
   const cfg=JSON.parse(fs.readFileSync(path.join(output,"config.json"),"utf8"));assert.deepEqual(cfg,{version:3,crons:[]});
   const func=path.join(output,"functions/api/liveness.func");
   const vc=JSON.parse(fs.readFileSync(path.join(func,".vc-config.json"),"utf8"));
   assert.equal(vc.environment.SCHEDULE_LIVENESS_ENABLED,"false");assert.equal(vc.maxDuration,45);
   assert.equal(vc.environment.SCHEDULE_NOTIFICATIONS_ENABLED,"false");assert.equal(vc.environment.VERCEL_BLOB_RETRIES,"0");
-  const allowed=new Set(FILES),seen=new Set();
-  function walk(file){
+  function checkClosure(func, files, handler) {
+    const allowed=new Set(files),seen=new Set();
+    function walk(file){
     if(seen.has(file))return;seen.add(file);assert.ok(allowed.has(file),file);
     if(file.endsWith(".json"))return;
     const source=fs.readFileSync(path.join(func,file),"utf8");
@@ -452,9 +589,15 @@ test("W Y: standalone Build Output has exact dependency closure and no registere
       let dest=path.posix.normalize(path.posix.join(path.posix.dirname(file),m[1]));
       if(!path.posix.extname(dest))dest+=".js";walk(dest);
     }
+    }
+    walk(handler);assert.equal(seen.size,files.length);
+    assert.equal(typeof require(path.join(func,handler)),"function");
   }
-  walk("ops/schedule-liveness/api/liveness.js");assert.equal(seen.size,FILES.length);
-  assert.equal(typeof require(path.join(func,vc.handler)),"function");
+  checkClosure(func,FILES,vc.handler);
+  const admission=path.join(output,"functions/api/recovery-admission.func");
+  const admissionConfig=JSON.parse(fs.readFileSync(path.join(admission,".vc-config.json"),"utf8"));
+  assert.equal(admissionConfig.environment.SCHEDULE_ADMISSION_ENABLED,"false");
+  checkClosure(admission,ADMISSION_FILES,admissionConfig.handler);
   const rootConfig=require("../vercel.json"), opsConfig=require("../ops/schedule-liveness/vercel.json");
   assert.equal(rootConfig.crons,undefined);assert.equal(rootConfig.schedules,undefined);
   assert.equal(rootConfig.git.deploymentEnabled["feat/independent-schedule-liveness-phase-a-20261202"],false);

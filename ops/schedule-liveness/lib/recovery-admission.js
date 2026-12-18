@@ -1,0 +1,136 @@
+"use strict";
+
+const { randomUUID } = require("node:crypto");
+const { createPrivateJsonBlobStore } = require("./notifications");
+const config = require("../../../config/automation-reliability-watchdog.json");
+
+const MINUTE_MS = 60000;
+const MINIMUM_EXECUTION_GAP_MS = 15 * MINUTE_MS;
+const MAX_RECORDS = 32;
+const STORE_DEADLINE_MS = 3500;
+const RUN_ID = /^[1-9]\d{0,18}$/;
+const DISPATCH_ID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
+const ENTRIES = new Map([
+  [config.independent_schedule_liveness.watchdog.workflow, {
+    offset: 11, cadence: config.independent_schedule_liveness.watchdog.cadence_minutes,
+    horizon: 2 * config.independent_schedule_liveness.watchdog.cadence_minutes,
+  }],
+  ...config.platform_checks.filter(check => check.id === "review_queue_worker_schedule")
+    .map(check => [check.workflow, { offset: 8, cadence: check.cadence_minutes, horizon: check.delayed_max_age_minutes }]),
+]);
+const RECOVERY_WORKFLOWS = Object.freeze([...ENTRIES.keys()]);
+const WORKER = RECOVERY_WORKFLOWS.find(workflow => workflow !== config.independent_schedule_liveness.watchdog.workflow);
+
+function supportsExecutionEvent(workflow, event) {
+  return ENTRIES.has(workflow) && (["schedule", "workflow_dispatch"].includes(event)
+    || (workflow === WORKER && event === "workflow_run"));
+}
+
+function currentSlot(policy, time) {
+  const minutes = Math.floor(time / MINUTE_MS) - policy.offset;
+  return (minutes - (minutes % policy.cadence) + policy.offset) * MINUTE_MS;
+}
+
+function timestamp(value) {
+  return Number.isSafeInteger(value) && value > 0 && value < 8.64e15;
+}
+
+function validSlot(slot, policy) {
+  return timestamp(slot) && slot === currentSlot(policy, slot);
+}
+
+function validId(value, pattern) {
+  return typeof value === "string" && pattern.test(value);
+}
+
+function validateLedger(state, workflow, policy) {
+  const records = state?.records;
+  if (state?.version !== 1 || state.workflow !== workflow || !Array.isArray(records) || records.length > MAX_RECORDS) {
+    throw new Error("RECOVERY_LEDGER_INVALID");
+  }
+  let previousAt = 0;
+  for (const record of records) {
+    if (!timestamp(record?.at) || record.at < previousAt || !validSlot(record.slot, policy)
+      || record.slot !== currentSlot(policy, record.at)) throw new Error("RECOVERY_LEDGER_INVALID");
+    if (record.kind === "dispatch") {
+      if (!validId(record.dispatchId, DISPATCH_ID) || !validSlot(record.occurrence, policy) || record.occurrence > record.slot
+        || (workflow === WORKER ? !validId(record.requestId, DISPATCH_ID) : record.requestId !== undefined)) {
+        throw new Error("RECOVERY_LEDGER_INVALID");
+      }
+    } else if (!supportsExecutionEvent(workflow, record.kind) || !validId(record.runId, RUN_ID)
+      || (record.kind === "workflow_dispatch" && !validId(record.dispatchId, DISPATCH_ID))) {
+      throw new Error("RECOVERY_LEDGER_INVALID");
+    }
+    previousAt = record.at;
+  }
+  return state;
+}
+
+function createAdmissionStore(workflow, env, sdk) {
+  const policy = ENTRIES.get(workflow);
+  if (!policy || !/^store_[a-zA-Z0-9]+$/.test(env.BLOB_STORE_ID || "") || !env.VERCEL_OIDC_TOKEN
+    || env.VERCEL_BLOB_RETRIES !== "0" || env.BLOB_READ_WRITE_TOKEN) throw new Error("RECOVERY_STORE_CONFIGURATION_REQUIRED");
+  return createPrivateJsonBlobStore({ pathname: `phase-b/admission/${workflow}.json`, initialState: () => null,
+    validate: state => validateLedger(state, workflow, policy), maxBytes: 16384 }, env, sdk);
+}
+
+// The caller must verify the workflow identity and fresh GitHub metadata before invoking this gate.
+// Every admitted event is recorded with an origin read and a conditional write before it can execute.
+async function reserveScheduleAdmission(workflow, command, { store, clock = Date.now } = {}) {
+  const policy = ENTRIES.get(workflow);
+  const now = clock();
+  if (!policy || !timestamp(now)) return { status: "INVALID_ADMISSION_REQUEST" };
+  const slot = currentSlot(policy, now);
+  const { kind, occurrence, runId, createdAt, dispatchId, requestId } = command || {};
+  const requiresRequestId = workflow === WORKER && ["dispatch", "workflow_dispatch"].includes(kind);
+  if (requiresRequestId ? !validId(requestId, DISPATCH_ID) : requestId !== undefined) {
+    return { status: "INVALID_ADMISSION_REQUEST" };
+  }
+  if (kind === "dispatch") {
+    if (!validSlot(occurrence, policy) || occurrence > slot || now - occurrence > policy.horizon * MINUTE_MS) {
+      return { status: "INVALID_ADMISSION_REQUEST" };
+    }
+  } else if (!supportsExecutionEvent(workflow, kind) || !validId(runId, RUN_ID)
+    || !timestamp(createdAt) || createdAt > now || now - createdAt >= policy.cadence * MINUTE_MS
+    || (kind === "workflow_dispatch" && !validId(dispatchId, DISPATCH_ID))) {
+    return { status: "INVALID_ADMISSION_REQUEST" };
+  }
+
+  const signal = AbortSignal.timeout(STORE_DEADLINE_MS);
+  try {
+    const { state, etag } = await store.read(signal);
+    if (signal.aborted) return { status: "ADMISSION_STORAGE_UNAVAILABLE" };
+    if (typeof etag !== "string" || !etag) return { status: "RECOVERY_LEDGER_NOT_INITIALIZED" };
+    const { records } = validateLedger(state, workflow, policy);
+    if (records.at(-1)?.at > now) return { status: "ADMISSION_CLOCK_OUT_OF_ORDER" };
+
+    const lastExecution = records.findLast(record => record.kind !== "dispatch");
+    if (lastExecution?.slot === slot) return { status: "SLOT_ALREADY_ADMITTED" };
+    if (lastExecution && now - lastExecution.at < MINIMUM_EXECUTION_GAP_MS) return { status: "EXECUTION_COOLDOWN" };
+
+    let record;
+    if (kind === "dispatch") {
+      if ((lastExecution && lastExecution.slot >= occurrence) || records.some(item => item.kind === "dispatch"
+        && (item.occurrence >= occurrence || item.slot === slot))) return { status: "RECOVERY_ALREADY_COVERED" };
+      record = { kind, slot, at: now, occurrence, dispatchId: randomUUID(), ...(requiresRequestId ? { requestId } : {}) };
+    } else {
+      if (records.some(item => item.runId === runId)) return { status: "RUN_ALREADY_ADMITTED" };
+      if (kind === "workflow_dispatch") {
+        const intent = records.find(item => item.kind === "dispatch" && item.dispatchId === dispatchId);
+        if (!intent || intent.slot !== slot || intent.requestId !== requestId || createdAt < Math.floor(intent.at / 1000) * 1000) {
+          return { status: "RECOVERY_DISPATCH_INTENT_REQUIRED" };
+        }
+      }
+      record = { kind, slot, at: now, runId, ...(kind === "workflow_dispatch" ? { dispatchId } : {}) };
+    }
+
+    const next = { ...state, records: [...records.slice(1 - MAX_RECORDS), record] };
+    const written = await store.write(next, etag, signal);
+    if (signal.aborted || typeof written !== "string" || !written || written === etag) return { status: "ADMISSION_WRITE_UNCONFIRMED" };
+    return { status: kind === "dispatch" ? "DISPATCH_RESERVED" : "EXECUTION_RESERVED", record };
+  } catch (error) {
+    return { status: error?.code === "STATE_CONFLICT" ? "ADMISSION_LOST_RACE" : "ADMISSION_STORAGE_UNAVAILABLE" };
+  }
+}
+
+module.exports = { RECOVERY_WORKFLOWS, supportsExecutionEvent, createAdmissionStore, reserveScheduleAdmission };

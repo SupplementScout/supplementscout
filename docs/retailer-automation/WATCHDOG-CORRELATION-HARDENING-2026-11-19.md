@@ -32,6 +32,28 @@ late native run. The Review Queue worker keeps its existing request approvals
 and guarded execution. Phase A live proof,
 admission race proof and the monthly budget still gate production recovery.
 
+The draft now puts the scheduled Watchdog, scheduled Review Queue Worker and
+trusted Watchdog completion fallback behind the same admission contract as
+recovery dispatches when `SCHEDULE_ADMISSION_ENABLED` is set. Both the GitHub
+repository gate and the isolated Vercel function default to disabled. The
+function verifies GitHub's OIDC signature, audience, repository IDs, caller and
+reusable workflow references, first attempt and current run metadata. Its
+GitHub App token remains read-only. Only the separate admission job requests
+`id-token: write`. Existing manual and owner-approved execution paths retain
+their exact request checks.
+
+The isolated project claims one execution window per workflow through an
+origin read and ETag conditional write to its private Blob. The ledger retains
+dispatch reservations and execution receipts. A recovery dispatch requires a
+matching single-use intent. Review Queue also binds the intent to the exact
+approved execution request UUID. A 15-minute execution cooldown spans schedule
+boundaries. A missing ledger, a lost CAS race or an unconfirmed write issues no
+permission to run. Offline tests forced both contenders to read the same
+ETag, allowed one execution, refused retries after an ambiguous committed
+write and kept exact request binding. Live Blob and runner verification is
+pending. The draft contains no GitHub dispatch sender and no seeded production
+ledger.
+
 ## 18 December 2026 — Phase A controlled-test qualification
 
 The 17 December production build verified build-time OIDC and the exact

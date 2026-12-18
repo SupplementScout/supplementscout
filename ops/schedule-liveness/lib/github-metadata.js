@@ -12,7 +12,7 @@ function appJwt(appId, privateKey, now, signer = sign) {
   const input = encode({ alg: "RS256", typ: "JWT" }) + "." + encode({ iat: issued, exp: issued + 600, iss: appId });
   return input + "." + signer("RSA-SHA256", Buffer.from(input), createPrivateKey(privateKey)).toString("base64url");
 }
-function createGithubMetadataClient({ workflows, fetchImpl = fetch, clock = Date.now, limits = {} }) {
+function createGithubMetadataClient({ workflows, admissionRunId, fetchImpl = fetch, clock = Date.now, limits = {} }) {
   const cap = Object.fromEntries(Object.entries(LIMITS).map(([key, value]) => [key, Math.min(value, limits[key] ?? value)]));
   if (Object.values(cap).some(value => !Number.isInteger(value) || value <= 0)) fail("LIMIT_CONFIGURATION_INVALID");
   const started = clock(), names = new Set(workflows), runs = new Set(), definitions = new Set();
@@ -30,6 +30,8 @@ function createGithubMetadataClient({ workflows, fetchImpl = fetch, clock = Date
     if (!url.pathname.startsWith(prefix)) return false;
     const p = url.pathname.slice(prefix.length), q = url.searchParams;
     if (new Set(q.keys()).size !== [...q.keys()].length) return false;
+    if (typeof admissionRunId === "string" && /^[1-9]\d{0,18}$/.test(admissionRunId)
+      && p === `actions/runs/${admissionRunId}` && !url.search) return true;
     const history = /^actions\/workflows\/([^/]+)\/runs$/.exec(p);
     if (history) return names.has(decodeURIComponent(history[1]))
       && [...q.keys()].every(k => ["event","branch","created","per_page","page","watchdog_snapshot"].includes(k))

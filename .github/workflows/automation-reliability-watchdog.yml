@@ -2,6 +2,11 @@ name: Automation Reliability Watchdog
 
 on:
   workflow_dispatch:
+    inputs:
+      schedule_recovery_intent:
+        description: "Durable schedule recovery reservation"
+        required: false
+        type: string
   schedule:
     - cron: "11 */6 * * *"
 
@@ -14,8 +19,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  schedule-admission:
+    if: ${{ vars.SCHEDULE_ADMISSION_ENABLED == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.schedule_recovery_intent != '') }}
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/schedule-recovery-admission.yml
+    with:
+      recovery_intent: ${{ inputs.schedule_recovery_intent }}
+
   watchdog:
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+    needs: schedule-admission
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' &&
+          ((github.event_name == 'workflow_dispatch' && inputs.schedule_recovery_intent == '') ||
+           (github.event_name == 'schedule' && vars.SCHEDULE_ADMISSION_ENABLED != 'true') ||
+           (vars.SCHEDULE_ADMISSION_ENABLED == 'true' && needs.schedule-admission.outputs.admitted == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production-readonly

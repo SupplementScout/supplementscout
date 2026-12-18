@@ -92,33 +92,35 @@ function message(changes, id, sender) {
     subject: "SupplementScout Phase A: actionable metadata change", messageId: `<phase-a-${id}@supplementscout.co.uk>`,
     text, disableFileAccess: true, disableUrlAccess: true };
 }
-function createBlobState(env, sdk = require("@vercel/blob")) {
+function createPrivateJsonBlobStore({ pathname, initialState, validate, maxBytes }, env, sdk = require("@vercel/blob")) {
   const auth = { storeId: env.BLOB_STORE_ID, oidcToken: env.VERCEL_OIDC_TOKEN, access: "private" };
+  const invalidState = () => { throw new Error("PRIVATE_BLOB_STATE_INVALID"); };
   return {
     async read(signal) {
-      const result = await sdk.get(STATE_PATH, { ...auth, useCache: false, abortSignal: signal });
-      if (result === null) return { state: emptyState(), etag: null };
+      const result = await sdk.get(pathname, { ...auth, useCache: false, abortSignal: signal });
+      if (result === null) return { state: initialState(), etag: null };
       if (result.statusCode !== 200 || !result.stream || !result.blob?.etag
-        || result.blob.size > LIMITS.stateBytes) invalid();
+        || result.blob.size > maxBytes) invalidState();
       const reader = result.stream.getReader(), chunks = []; let bytes = 0;
       try {
         for (;;) {
           const { done, value } = await reader.read(); if (done) break;
           bytes += value.byteLength;
-          if (bytes > LIMITS.stateBytes) invalid();
+          if (bytes > maxBytes) invalidState();
           chunks.push(Buffer.from(value));
         }
       } finally { await reader.cancel().catch(() => {}); }
-      return { state: validateState(JSON.parse(Buffer.concat(chunks).toString("utf8"))), etag: result.blob.etag };
+      return { state: validate(JSON.parse(Buffer.concat(chunks).toString("utf8"))), etag: result.blob.etag };
     },
     async write(state, etag, signal) {
-      validateState(state);
-      if (etag !== null && (typeof etag !== "string" || !etag)) invalid();
+      validate(state);
+      const body = JSON.stringify(state);
+      if (Buffer.byteLength(body) > maxBytes || (etag !== null && (typeof etag !== "string" || !etag))) invalidState();
       try {
-        const result = await sdk.put(STATE_PATH, JSON.stringify(state), { ...auth, addRandomSuffix: false,
+        const result = await sdk.put(pathname, body, { ...auth, addRandomSuffix: false,
           allowOverwrite: etag !== null, ...(etag !== null ? { ifMatch: etag } : {}),
           contentType: "application/json", cacheControlMaxAge: 60, abortSignal: signal });
-        if (!result.etag) invalid();
+        if (!result.etag) invalidState();
         return result.etag;
       } catch (error) {
         // The SDK subclass retains Error.name="Error"; use its supported constructor, not the name.
@@ -128,6 +130,10 @@ function createBlobState(env, sdk = require("@vercel/blob")) {
       }
     }
   };
+}
+function createBlobState(env, sdk) {
+  return createPrivateJsonBlobStore({ pathname: STATE_PATH, initialState: emptyState,
+    validate: validateState, maxBytes: LIMITS.stateBytes }, env, sdk);
 }
 function createSmtpSender(env, library = require("nodemailer")) {
   return async (mail, signal) => {
@@ -215,4 +221,4 @@ async function notify({ report, env, store, send, clock = Date.now, deadline = c
   }
 }
 module.exports = { RECIPIENT, STATE_PATH, LIMITS, PROFILES, notificationConfiguration, emptyState,
-  validateState, changesFor, message, createBlobState, createSmtpSender, notify };
+  validateState, changesFor, message, createPrivateJsonBlobStore, createBlobState, createSmtpSender, notify };

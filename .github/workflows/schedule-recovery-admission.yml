@@ -1,0 +1,39 @@
+name: Schedule Recovery Admission
+
+on:
+  workflow_call:
+    inputs:
+      recovery_intent:
+        type: string
+        required: false
+      review_request_id:
+        type: string
+        required: false
+    outputs:
+      admitted:
+        value: ${{ jobs.admit.outputs.admitted }}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  admit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      admitted: ${{ steps.reserve.outputs.admitted }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Reserve scheduled execution
+        id: reserve
+        env:
+          RECOVERY_INTENT: ${{ inputs.recovery_intent }}
+          RECOVERY_REVIEW_REQUEST_ID: ${{ inputs.review_request_id }}
+        run: node scripts/automation-schedule-admission-client.js
