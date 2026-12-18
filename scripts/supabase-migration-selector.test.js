@@ -104,7 +104,13 @@ const PENDING_REFRESH_BINDING_MIGRATION_SHA256 = "015f0de7448c10fcca10174e74dfbf
 const PENDING_REFRESH_BINDING = Object.freeze({ filename: PENDING_REFRESH_BINDING_MIGRATION, sha256: PENDING_REFRESH_BINDING_MIGRATION_SHA256 });
 const PLANNED_CONTROL_CLOSE_PENDING = Object.freeze({ filename: "20261107190000_extend_never_approved_planned_control_close.sql", sha256: "0c6a7ef27021c0ba2dc5ef38eea3289b8238e4dc3220ede03de6210336263ddf" });
 const QUEUE_READER_PENDING = Object.freeze({filename:"20261119150000_read_automation_review_queue_page.sql",sha256:"062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa"});
-const STAGING_PENDING = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
+const DEFERRED_STAGING_REVIEW_QUEUE = Object.freeze([...HARD_PRICE_ANOMALY_PENDING, PENDING_REFRESH_BINDING, QUEUE_READER_PENDING]);
+const STAGING_MASS_SERVINGS = Object.freeze({
+  filename: "20261218205000_align_staging_reviewed_v3_mass_servings.sql",
+  sha256: "31ad0e34b3bba626eed81baa6b96b6286886601d1a37fc80743b0ab80793016e",
+  preflight_required: true,
+});
+const STAGING_PENDING = Object.freeze([STAGING_MASS_SERVINGS]);
 const STAGING_COUNT_PARITY = Object.freeze({
   filename: "20261218182500_align_staging_reviewed_v3_container_count.sql",
   sha256: "fd72f818f788a55dcf2d2d07a7a6d5f42a3936a6e66f549b8c454ced0ebfaa79",
@@ -554,7 +560,7 @@ test.after(() => {
   }
 });
 
-test("staging records the reviewed count parity repair and restores the three Review Queue selections", () => {
+test("staging selects only the mass with servings repair and preserves the three deferred Review Queue migrations", () => {
   const result = validateSelection(validInput());
   assert.equal(result.ledger_count, CURRENT_STAGING_LEDGER_COUNT);
   assert.equal(result.ledger_fingerprint, CONTRACT.ledgerFingerprint);
@@ -566,15 +572,17 @@ test("staging records the reviewed count parity repair and restores the three Re
   })), /remote ledger count mismatch/);
   assert.deepEqual(result.pending_files, STAGING_PENDING.map(({ filename }) => filename));
   assert.deepEqual(result.pending_sha256s, Object.fromEntries(STAGING_PENDING.map(({ filename, sha256 }) => [filename, sha256])));
-  assert.equal(result.pending_file, null);
-  assert.equal(result.pending_sha256, null);
+  assert.equal(result.pending_file, STAGING_MASS_SERVINGS.filename);
+  assert.equal(result.pending_sha256, STAGING_MASS_SERVINGS.sha256);
+  assert.equal(sha256File(path.join(SOURCE, STAGING_MASS_SERVINGS.filename)), STAGING_MASS_SERVINGS.sha256);
   assert.equal(sha256File(path.join(SOURCE, STAGING_COUNT_PARITY.filename)), STAGING_COUNT_PARITY.sha256);
   assert.ok(result.selected_files.includes(STAGING_COUNT_PARITY.filename));
   assert.ok(!result.pending_files.includes(STAGING_COUNT_PARITY.filename));
-  for (const { filename, sha256 } of STAGING_PENDING) {
+  for (const { filename, sha256 } of DEFERRED_STAGING_REVIEW_QUEUE) {
     assert.equal(sha256File(path.join(SOURCE, filename)), sha256);
-    assert.ok(!result.excluded_files.includes(filename));
-    assert.ok(result.selected_files.includes(filename));
+    assert.equal(CONTRACT.excluded[filename], sha256);
+    assert.ok(result.excluded_files.includes(filename));
+    assert.ok(!result.selected_files.includes(filename));
   }
   assert.equal(sha256File(path.join(SOURCE, STAGING_EXECUTOR_REPAIR.filename)), STAGING_EXECUTOR_REPAIR.sha256);
   assert.equal(result.selected_files.filter(file => file === STAGING_EXECUTOR_REPAIR.filename).length, 1);
@@ -1243,7 +1251,9 @@ test("runtime staging artifacts bind the same migration ledger as the staging se
 
 test("production exclusions are exact and the approved identity foundation is selected", () => {
   const contract = CONTRACTS.PRODUCTION;
-  assert.equal(Object.keys(contract.excluded).length, 34);
+  assert.equal(Object.keys(contract.excluded).length, 35);
+  assert.equal(contract.excluded[STAGING_MASS_SERVINGS.filename], STAGING_MASS_SERVINGS.sha256);
+  assert.ok(!migrationBinding("PRODUCTION").versions.includes(STAGING_MASS_SERVINGS.filename.slice(0, -4)));
   assert.equal(contract.excluded[STAGING_COUNT_PARITY.filename], STAGING_COUNT_PARITY.sha256);
   assert.ok(!migrationBinding("PRODUCTION").versions.includes(STAGING_COUNT_PARITY.filename.slice(0, -4)));
   assert.deepEqual(contract.pending, PRODUCTION_PENDING);

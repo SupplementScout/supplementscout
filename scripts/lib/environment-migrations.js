@@ -15,6 +15,10 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
+    // Defer the unchanged Review Queue selections while applying the staging catalogue repair.
+    "20261104120000_allow_automation_review_hard_price_anomaly",
+    "20261105100000_refresh_pending_review_execution_binding",
+    "20261119150000_read_automation_review_queue_page",
     "20261217204407_extend_partial_unapproved_suffix_close",
     "20261215043000_enable_gladiator_seasonal_price_evidence",
     "20261215021500_enable_whey_okay_seasonal_price_evidence",
@@ -223,6 +227,7 @@ const EXCLUSIONS = Object.freeze({
     "20261021190000_correct_ghost_lifestyle_energy_drink_metadata",
   ]),
   PRODUCTION: Object.freeze([
+    "20261218205000_align_staging_reviewed_v3_mass_servings",
     "20261218182500_align_staging_reviewed_v3_container_count",
     "20261216103000_restore_staging_mixed_batch_executor_target",
     "20261209120000_project_reviewed_v3_existing_physical_size",
@@ -290,16 +295,9 @@ const APPLIED_EXCLUSIONS = Object.freeze({
 const PENDING_MIGRATIONS = Object.freeze({
   STAGING: Object.freeze([
     Object.freeze({
-      filename: "20261104120000_allow_automation_review_hard_price_anomaly.sql",
-      sha256: "26a7aa2155bebc49313e8827fe0377b4676af455b7aa964c293db0f30d5fce6d",
-    }),
-    Object.freeze({
-      filename: "20261105100000_refresh_pending_review_execution_binding.sql",
-      sha256: "015f0de7448c10fcca10174e74dfbf7ca9e3150951f49090d01cd6eee869024c",
-    }),
-    Object.freeze({
-      filename: "20261119150000_read_automation_review_queue_page.sql",
-      sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
+      filename: "20261218205000_align_staging_reviewed_v3_mass_servings.sql",
+      sha256: "31ad0e34b3bba626eed81baa6b96b6286886601d1a37fc80743b0ab80793016e",
+      preflight_required: true,
     }),
   ]),
   PRODUCTION: Object.freeze([]),
