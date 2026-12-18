@@ -25,14 +25,18 @@ function isTrustedWatchdogDelivery(env, event) {
     && /^[a-f0-9]{40}$/.test(run?.head_sha || "");
 }
 
-function isReviewWorkerDelivery(env) {
-  if (["schedule", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME)) return true;
-  if (env.GITHUB_EVENT_NAME !== "workflow_run" || !env.GITHUB_EVENT_PATH) return false;
+function readTrustedWatchdogRun(env) {
+  if (env.GITHUB_EVENT_NAME !== "workflow_run" || !env.GITHUB_EVENT_PATH) return null;
   try {
-    return isTrustedWatchdogDelivery(env, JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, "utf8")));
+    const event = JSON.parse(fs.readFileSync(env.GITHUB_EVENT_PATH, "utf8"));
+    return isTrustedWatchdogDelivery(env, event) ? event.workflow_run : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+function isReviewWorkerDelivery(env) {
+  return ["schedule", "workflow_dispatch"].includes(env.GITHUB_EVENT_NAME) || !!readTrustedWatchdogRun(env);
 }
 
 function invariant(condition, code) {
@@ -110,4 +114,4 @@ async function loadControlState(client, options, contract, env = process.env) {
   return { review, request: claimedRequest };
 }
 
-module.exports = { checkpoint, claimDispatched, controlClient, invariant, isReviewWorkerDelivery, isTrustedWatchdogDelivery, loadControlState };
+module.exports = { checkpoint, claimDispatched, controlClient, invariant, isReviewWorkerDelivery, isTrustedWatchdogDelivery, loadControlState, readTrustedWatchdogRun };

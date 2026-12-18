@@ -46,9 +46,12 @@ Gladiator automation contract. The coordinator validates a Review Queue intent
 in simulation. Connecting its native and exact-request dispatch paths requires
 a reviewed change to that workflow and a live proof that its Watchdog fallback
 shares the reservation. A late native Watchdog run can emit a completed event
-even when admission skips its monitoring job. The existing Review Queue
-fallback uses the Watchdog event and conclusion. Activation also requires proof
-that this completion cannot start a second queue execution.
+even when admission skips its monitoring job. The existing Review Queue worker
+now reads the exact upstream job before a fallback on a stale queue schedule.
+It defers the approved requests when that job was skipped, before resource
+admission or writes. The simulated fallback and a read-only sample of a
+genuinely executed Watchdog job verify both paths. The sealed workflow and
+owner review checks keep their existing bindings.
 
 The isolated project claims one execution window per workflow through an
 origin read and ETag conditional write to its private Blob. The ledger retains

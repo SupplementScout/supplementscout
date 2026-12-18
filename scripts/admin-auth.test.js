@@ -1078,14 +1078,14 @@ test("Automation Review Queue scheduled worker defers approved rows before claim
   assert.deepEqual(result.deferred, [request.id]);
 });
 
-test("Automation Review Queue scheduled worker trusts only a naturally delivered main Watchdog and distinguishes missing from queued delivery", async () => {
+test("Automation Review Queue scheduled worker trusts only a naturally delivered main Watchdog and distinguishes missing from queued delivery", async t => {
   const { isTrustedWatchdogDelivery } = require("./lib/automation-review-worker-control");
-  const { watchdogFallbackDue } = require("./automation-review-queue-worker");
+  const { run: runWorker, watchdogFallbackDue, watchdogExecutionStarted } = require("./automation-review-queue-worker");
   const repository = { full_name: "SupplementScout/supplementscout" };
   const env = { GITHUB_RUN_ATTEMPT: "1", GITHUB_TOKEN: "actions-read",
     GITHUB_WORKFLOW_REF: "SupplementScout/supplementscout/.github/workflows/automation-review-queue-worker.yml@refs/heads/main" };
   const event = { action: "completed", repository, workflow: { path: ".github/workflows/automation-reliability-watchdog.yml" },
-    workflow_run: { repository, head_repository: repository, head_branch: "main", event: "schedule",
+    workflow_run: { id: 50229565392, repository, head_repository: repository, head_branch: "main", event: "schedule",
       run_attempt: 1, status: "completed", conclusion: "failure", head_sha: "1".repeat(40) } };
   assert.equal(isTrustedWatchdogDelivery(env, event), true);
   for (const override of [{ event: "workflow_dispatch" }, { run_attempt: 2 }, { head_branch: "pull/1" }, { head_repository: { full_name: "fork/supplementscout" } }]) {
@@ -1105,6 +1105,39 @@ test("Automation Review Queue scheduled worker trusts only a naturally delivered
   assert.equal(await due({ ...run, status: "queued" }), false);
   assert.equal(await due({ ...run, created_at: "2026-12-13T12:43:54Z" }), false);
   await assert.rejects(() => due({ ...run, event: "workflow_dispatch" }), /QUEUE_WORKER_SCHEDULE_EVIDENCE_INVALID/);
+
+  const job = { name: "watchdog", run_id: event.workflow_run.id, run_attempt: 1, head_sha: event.workflow_run.head_sha,
+    status: "completed", conclusion: "failure" };
+  const outcomes = jobs => watchdogExecutionStarted(event.workflow_run, env, respond({ total_count: jobs.length, jobs }));
+  assert.equal(await outcomes([job]), true);
+  assert.equal(await outcomes([{ ...job, conclusion: "success" }]), true);
+  assert.equal(await outcomes([{ ...job, conclusion: "skipped" }]), false);
+  await assert.rejects(() => outcomes([job, job]), /QUEUE_WORKER_WATCHDOG_JOB_UNBOUND/);
+  await assert.rejects(() => outcomes([{ ...job, head_sha: "2".repeat(40) }]), /QUEUE_WORKER_WATCHDOG_JOB_UNBOUND/);
+  await assert.rejects(() => outcomes([]), /QUEUE_WORKER_WATCHDOG_JOBS_INCOMPLETE/);
+
+  const { createTestArtifactDirectory } = require("./test-helpers/test-artifact-directory");
+  const eventPath = path.join(createTestArtifactDirectory(t), "watchdog-event.json");
+  fs.writeFileSync(eventPath, JSON.stringify(event));
+  const requestId = "fc705838-7090-4fdc-be1a-bfb3391fda64";
+  const query = { select: () => query, eq: () => query, order: () => query,
+    limit: async () => ({ data: [{ id: requestId }], error: null }) };
+  const report = await runWorker({
+    env: { ...env, GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "workflow_run", GITHUB_EVENT_PATH: eventPath,
+      GITHUB_REF: "refs/heads/main", GITHUB_REPOSITORY: repository.full_name,
+      NEXT_PUBLIC_SUPABASE_URL: "https://example.test", SUPABASE_SERVICE_ROLE_KEY: "offline-fixture" },
+    client: { from: () => query },
+    fetchImpl: async (url, options) => {
+      if (url.includes("/workflows/")) return respond({ total_count: 1, workflow_runs: [run] })(url, options);
+      assert.equal(url, `https://api.github.com/repos/SupplementScout/supplementscout/actions/runs/${event.workflow_run.id}/attempts/1/jobs?per_page=100`);
+      return respond({ total_count: 1, jobs: [{ ...job, conclusion: "skipped" }] })(url, options);
+    },
+    now: () => now, persistReport() {},
+    checkCapacity() { assert.fail("A skipped Watchdog may not start queue execution"); },
+  });
+  assert.equal(report.reason, "WATCHDOG_EXECUTION_SKIPPED");
+  assert.deepEqual(report.deferred, [requestId]);
+  assert.equal(report.database_writes, 0);
 });
 
 test("Automation Review Queue scheduled worker measures resource headroom without accepting stale or broken counters", async () => {
