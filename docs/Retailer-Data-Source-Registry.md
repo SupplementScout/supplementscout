@@ -593,9 +593,9 @@ pending status. Production remains at ledger 290.
 The current checked source has 85 candidates beyond the live offers.
 Protected read-only planning accepted two batches totalling 17 offers for
 both staging and production. They include 16 mass-with-servings rows and
-the one confirmed 90-capsule Magnesium Glycinate row. They still require
-the exact owner-approved manifests and staged execution evidence before
-production publication.
+the one confirmed 90-capsule Magnesium Glycinate row. The owner approved the
+four exact artifacts. Production publication requires successful staged
+execution, independent readback and replay protection.
 
 - **Status** Staging canary passed. The
   [Awin programme](https://ui.awin.com/merchant-profile/19863) is advertiser
