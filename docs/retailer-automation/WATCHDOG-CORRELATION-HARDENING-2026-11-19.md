@@ -75,6 +75,18 @@ The production metadata check on 18 December identified Watchdog run
 [Watchdog](https://github.com/SupplementScout/supplementscout/actions/runs/50229565392)
 [Review Queue Worker](https://github.com/SupplementScout/supplementscout/actions/runs/50253481824)
 
+At 10:45 UTC the production dry run found a Review Queue recovery candidate
+for the 09:38 UTC occurrence and withheld dispatch. A separate provider probe
+used the existing Production OIDC session and the real private Blob SDK on
+one temporary `phase-b/validation/515554c1-c5bd-4302-84bc-c07093534e72.json`
+object. Both simulated execution contenders read the same origin ETag. Both
+submitted a conditional write. The outcomes were `EXECUTION_RESERVED` and
+`ADMISSION_LOST_RACE`, with exactly one durable execution receipt. The probe
+made zero GitHub dispatch requests. Listing confirmed deletion of the test
+object. Firewall version 8 restored the original rule at 10:50:22 UTC. The
+project remained paused with zero active schedules. The real GitHub runner and
+the isolated admission function still require an end-to-end qualification.
+
 A creation gap qualifies only as a candidate. Before enabling dispatch,
 scheduled and recovery runs need a shared durable admission claim ahead of
 execution. After a recovery run finishes, its concurrency group can admit a

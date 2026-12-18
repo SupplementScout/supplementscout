@@ -6,16 +6,21 @@ const { retailerProfileIsEnabled, retailerScheduleLiveness, workflowLivenessResu
   workflowAttempt, workflowProfileSelection, workflowRunSummary } = require("../../../scripts/lib/automation-schedule-liveness");
 const { REPOSITORY, createGithubMetadataClient } = require("./github-metadata");
 const PAGE_SIZE = 5, MAX_SHARED_RUNS = 4;
+const PLATFORM_EXECUTION = Object.freeze({
+  watchdog_schedule: { execution_job: "watchdog", execution_step: "Check retailer automation reliability read-only" },
+  review_queue_worker_schedule: { execution_job: "execute-next-approved-review", execution_step: "Execute oldest approved queue request" },
+});
 function invalid() { const error = new Error("METADATA_INVALID"); error.code = "METADATA_INVALID"; throw error; }
 function reason(error) { return /^[A-Z][A-Z0-9_]{2,60}$/.test(error?.code || "") ? error.code : "METADATA_INVALID"; }
 function targets(settings, env) {
   const self = settings.independent_schedule_liveness.watchdog;
-  return [...settings.retailers.filter(profile => retailerProfileIsEnabled(profile, env)),
-    ...settings.platform_checks.map(p => ({ ...p, name: p.id, platform: true })),
-    { ...self, id: "watchdog_schedule", name: "Automation Reliability Watchdog", platform: true,
+  const platformChecks = [...settings.platform_checks,
+    { ...self, id: "watchdog_schedule", name: "Automation Reliability Watchdog",
       type: "workflow_liveness", expected_event: "schedule",
       healthy_max_age_minutes: self.cadence_minutes, delayed_max_age_minutes: self.cadence_minutes * 2,
       warning_code: "WATCHDOG_SCHEDULE_DELAYED", failure_code: "WATCHDOG_SCHEDULE_BROKEN" }];
+  return [...settings.retailers.filter(profile => retailerProfileIsEnabled(profile, env)),
+    ...platformChecks.map(check => ({ ...check, ...PLATFORM_EXECUTION[check.id], name: check.name || check.id, platform: true }))];
 }
 async function observe({ env, fetchImpl, jwtProvider, now = new Date(), clock = Date.now, limits, settings = config } = {}) {
   const profiles = targets(settings, env), workflows = [...new Set(profiles.map(p => p.workflow).filter(Boolean))];

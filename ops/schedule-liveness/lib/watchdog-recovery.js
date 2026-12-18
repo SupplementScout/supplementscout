@@ -2,7 +2,7 @@
 "use strict";
 
 const { createHash } = require("node:crypto");
-const { REPOSITORY, WATCHDOG_WORKFLOW, createGithubMetadataClient } = require("./github-metadata");
+const { WATCHDOG_WORKFLOW, createGithubMetadataClient } = require("./github-metadata");
 const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./recovery-policy");
 const { createAdmissionStore, reserveScheduleAdmission, recordDispatchOutcome } = require("./recovery-admission");
 const config = require("../../../config/automation-reliability-watchdog.json");
