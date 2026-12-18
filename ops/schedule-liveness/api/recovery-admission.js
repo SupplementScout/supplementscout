@@ -2,7 +2,7 @@
 "use strict";
 
 const { createRemoteJWKSet, jwtVerify } = require("jose");
-const { REPOSITORY, REVIEW_QUEUE_WORKFLOW, RECOVERY_ACTIVE_STATUSES, createGithubMetadataClient } = require("../lib/github-metadata");
+const { REPOSITORY, REVIEW_QUEUE_WORKFLOW, recoveryMode, RECOVERY_ACTIVE_STATUSES, createGithubMetadataClient } = require("../lib/github-metadata");
 const { RECOVERY_WORKFLOWS, supportsExecutionEvent, createAdmissionStore, reserveScheduleAdmission } = require("../lib/recovery-admission");
 
 const REPOSITORY_ID = "1281207295";
@@ -40,9 +40,12 @@ function createAdmissionHandler({ env = process.env, verify = verifyGitHubSignat
   return async function handle(request, response) {
     response.setHeader("cache-control", "no-store");
     response.setHeader("content-type", "application/json; charset=utf-8");
-    function send(code, status, batchRecovery = false) {
+    function send(code, status, batchMode) {
       response.statusCode = code;
-      response.end(JSON.stringify({ status, ...(batchRecovery ? { review_queue_batch: true } : {}) }));
+      response.end(JSON.stringify({ status,
+        ...(batchMode === "live" ? { review_queue_batch: true } : {}),
+        ...(batchMode === "admission-only" ? { review_queue_admission_only: true } : {}),
+      }));
     }
     if (request.method !== "POST" || request.url !== "/api/recovery-admission"
       || env.VERCEL_ENV !== "production" || env.SCHEDULE_ADMISSION_ENABLED !== "true") return send(404, "NOT_FOUND");
@@ -68,7 +71,8 @@ function createAdmissionHandler({ env = process.env, verify = verifyGitHubSignat
       || (kind === "workflow_dispatch" ? typeof dispatchId !== "string" : dispatchId !== undefined)) return send(403, "UNAUTHORIZED_WORKFLOW");
 
     const batchRecovery = workflow === REVIEW_QUEUE_WORKFLOW && kind === "workflow_dispatch" && requestId === undefined;
-    if (batchRecovery && env.SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED !== "true") return send(403, "REVIEW_QUEUE_RECOVERY_DISABLED");
+    const mode = batchRecovery ? recoveryMode(env, workflow) : null;
+    if (batchRecovery && !mode) return send(403, "REVIEW_QUEUE_RECOVERY_DISABLED");
 
     const oidcToken = request.headers?.["x-vercel-oidc-token"];
     if (typeof oidcToken !== "string" || oidcToken.length > 16384
@@ -92,7 +96,9 @@ function createAdmissionHandler({ env = process.env, verify = verifyGitHubSignat
       });
       log(JSON.stringify({ workflow, event: kind, run_id: claims.run_id, admission: result.status }));
       const admitted = result.status === "EXECUTION_RESERVED";
-      return send(admitted ? 200 : 409, result.status, admitted && batchRecovery && result.record?.batchRecovery === true);
+      const batchMode = admitted && batchRecovery && result.record?.batchRecovery === true
+        ? (result.record.admissionOnly === true ? "admission-only" : mode) : null;
+      return send(admitted ? 200 : 409, result.status, batchMode);
     } catch { return send(503, "ADMISSION_UNAVAILABLE"); }
   };
 }

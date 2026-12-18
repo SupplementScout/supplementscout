@@ -9,6 +9,11 @@ const RECOVERY_FLAGS = Object.freeze({
   [WATCHDOG_WORKFLOW]: "SCHEDULE_WATCHDOG_RECOVERY_ENABLED",
   [REVIEW_QUEUE_WORKFLOW]: "SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED",
 });
+function recoveryMode(env, workflow) {
+  const value = env[RECOVERY_FLAGS[workflow]];
+  if (value === "true") return "live";
+  return workflow === REVIEW_QUEUE_WORKFLOW && value === "admission-only" ? value : null;
+}
 const RECOVERY_ACTIVE_STATUSES = Object.freeze(["requested", "waiting", "pending", "queued", "in_progress"]);
 const LIMITS = Object.freeze({ requests: 71, bytes: 8 * 1024 * 1024, responseBytes: 1024 * 1024, durationMs: 28000, httpMs: 5000 });
 function fail(code) { const error = new Error(code); error.code = code; throw error; }
@@ -159,7 +164,7 @@ function createGithubMetadataClient({ workflows, admissionRunId, recoveryWorkflo
       }
     },
     async prepareRecoveryDispatch(env, jwtProvider = appJwt) {
-      if (!recoveryFlag || !token || env.VERCEL_ENV !== "production" || env[recoveryFlag] !== "true"
+      if (!recoveryFlag || !token || env.VERCEL_ENV !== "production" || !recoveryMode(env, recoveryWorkflow)
         || env.SCHEDULE_ADMISSION_ENABLED !== "true") fail("SCHEDULE_RECOVERY_DISABLED");
       const bearer = await installationToken(env, jwtProvider, { actions: "write" });
       let sent = false;
@@ -179,5 +184,5 @@ function createGithubMetadataClient({ workflows, admissionRunId, recoveryWorkflo
     metrics() { return { http_requests: state.requests, response_bytes: state.bytes, elapsed_ms: Math.max(0, clock() - started), maximum_http_requests: cap.requests, retry_after_seconds: state.retry_after_seconds }; }
   };
 }
-module.exports = { REPOSITORY, WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, RECOVERY_FLAGS, RECOVERY_ACTIVE_STATUSES, LIMITS,
+module.exports = { REPOSITORY, WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, recoveryMode, RECOVERY_ACTIVE_STATUSES, LIMITS,
   appJwt, createGithubMetadataClient };

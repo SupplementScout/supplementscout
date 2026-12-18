@@ -31,8 +31,8 @@ async function main(env = process.env, fetchImpl = fetch, wait = delay) {
   async function requestAdmission() {
     const response = await fetchImpl(ENDPOINT, { method: "POST", redirect: "error", cache: "no-store",
       headers, signal: AbortSignal.timeout(20000) });
-    const { status, review_queue_batch: batch } = await response.json();
-    return { httpStatus: response.status, status, batch };
+    const { status, review_queue_batch: batch, review_queue_admission_only: admissionOnly } = await response.json();
+    return { httpStatus: response.status, status, batch, admissionOnly };
   }
   let decision = await requestAdmission();
   if (env.RECOVERY_INTENT && decision.httpStatus === 409 && decision.status === "RECOVERY_DISPATCH_RECEIPT_PENDING") {
@@ -40,12 +40,12 @@ async function main(env = process.env, fetchImpl = fetch, wait = delay) {
     await wait(2500);
     decision = await requestAdmission();
   }
-  const { httpStatus, status, batch } = decision;
+  const { httpStatus, status, batch, admissionOnly } = decision;
   const admitted = httpStatus === 200 && status === "EXECUTION_RESERVED";
   if (!admitted && !(httpStatus === 409 && SKIP.has(status))) throw new Error("Admission service did not confirm a decision");
-  const reviewBatch = admitted && batch === true && Boolean(env.RECOVERY_INTENT) && !env.RECOVERY_REVIEW_REQUEST_ID;
+  const reviewBatch = admitted && batch === true && admissionOnly !== true && Boolean(env.RECOVERY_INTENT) && !env.RECOVERY_REVIEW_REQUEST_ID;
   appendFileSync(env.GITHUB_OUTPUT, `admitted=${admitted}\nreview_queue_batch=${reviewBatch}\n`);
-  console.log(`Schedule execution admission ${status}`);
+  console.log(`Schedule execution admission ${status}${admitted && admissionOnly === true ? " (admission-only)" : ""}`);
 }
 
 if (require.main === module) main().catch(() => { console.error("Schedule execution admission unavailable"); process.exitCode = 1; });

@@ -2,7 +2,7 @@
 "use strict";
 const { createHash } = require("node:crypto");
 const { targets } = require("./observe");
-const { WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, RECOVERY_FLAGS } = require("./github-metadata");
+const { WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, recoveryMode } = require("./github-metadata");
 const settings = require("../../../config/automation-reliability-watchdog.json");
 
 const RECIPIENT = "marcus@supplementscout.co.uk";
@@ -229,7 +229,7 @@ async function notify({ report, env, store, send, coveredWatchdogGap, coveredRev
     const { next, changes, deferredRecovery } = changesFor(report, state, clock(), coveredWatchdogGap, coveredReviewQueueGap);
     const updated = { ...state, observed_at: report.observed_at };
     for (const [workflow, field] of RECOVERY_HISTORY) {
-      if (env.SCHEDULE_ADMISSION_ENABLED !== "true" || env[RECOVERY_FLAGS[workflow]] !== "true") continue;
+      if (env.SCHEDULE_ADMISSION_ENABLED !== "true" || !recoveryMode(env, workflow)) continue;
       const decision = recoveryDecision(report[field]);
       const key = `${field}_history`;
       const history = state[key] ?? [];

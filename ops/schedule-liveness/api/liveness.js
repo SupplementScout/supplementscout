@@ -3,7 +3,7 @@
 const { timingSafeEqual } = require("node:crypto");
 const { observe } = require("../lib/observe");
 const { notify, notificationConfigurationIssue, LIMITS } = require("../lib/notifications");
-const { WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, RECOVERY_FLAGS } = require("../lib/github-metadata");
+const { WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, recoveryMode } = require("../lib/github-metadata");
 const { recoverWatchdog, recoverReviewQueue, coversWatchdogGap, coversReviewQueueGap } = require("../lib/watchdog-recovery");
 function createHandler({ env = process.env, observeImpl = observe, notifyImpl = notify, recoverImpl = recoverWatchdog,
   recoverReviewQueueImpl = recoverReviewQueue, clock = Date.now, log = console.log } = {}) {
@@ -66,7 +66,7 @@ function createHandler({ env = process.env, observeImpl = observe, notifyImpl = 
       for (const { field } of recovery) delete report[field];
       if (env.SCHEDULE_NOTIFICATIONS_ENABLED === "true") {
         if (env.SCHEDULE_ADMISSION_ENABLED === "true") {
-          await Promise.all(recovery.filter(({ workflow }) => env[RECOVERY_FLAGS[workflow]] === "true"
+          await Promise.all(recovery.filter(({ workflow }) => recoveryMode(env, workflow)
             && report.observations?.some(row => row.workflow === workflow && row.status === "BROKEN"))
             .map(async ({ run, field, unavailable }) => {
               try {

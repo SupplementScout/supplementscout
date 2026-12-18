@@ -2,7 +2,7 @@
 "use strict";
 
 const { createHash } = require("node:crypto");
-const { REPOSITORY, WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, RECOVERY_FLAGS, RECOVERY_ACTIVE_STATUSES,
+const { REPOSITORY, WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, recoveryMode, RECOVERY_ACTIVE_STATUSES,
   createGithubMetadataClient } = require("./github-metadata");
 const { PLATFORM_EXECUTION, platformExecutionSucceeded } = require("./observe");
 const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./recovery-policy");
@@ -31,6 +31,10 @@ async function recoveryCoverage({ check, prefix, store, deadline, clock, evidenc
   if (!receipt) return null;
   const { intent, execution } = receipt;
   if (check.workflow === REVIEW_QUEUE_WORKFLOW && intent.batchRecovery !== true) return null;
+  if (intent.admissionOnly === true) {
+    return { status: "REVIEW_QUEUE_ADMISSION_ONLY_RESERVED", scheduled_at: scheduledAt,
+      run_id: intent.outcome?.runId ?? null };
+  }
   if (!intent.outcome) {
     // A duplicate observer can lose the CAS while the other invocation is still sending.
     return clock() - intent.at < DISPATCH_IN_PROGRESS_MS
@@ -59,7 +63,8 @@ async function recoverWorkflow(workflow, { env, clock = Date.now, deadline, fetc
   openStore = createAdmissionStore } = {}) {
   const reviewQueue = workflow === REVIEW_QUEUE_WORKFLOW;
   const prefix = reviewQueue ? "REVIEW_QUEUE" : "WATCHDOG";
-  if (env.VERCEL_ENV !== "production" || env[RECOVERY_FLAGS[workflow]] !== "true"
+  const mode = recoveryMode(env, workflow);
+  if (env.VERCEL_ENV !== "production" || !mode
     || env.SCHEDULE_ADMISSION_ENABLED !== "true") return { status: `${prefix}_RECOVERY_DISABLED` };
 
   const expectedSha = reviewQueue ? env.SCHEDULE_REVIEW_QUEUE_WORKFLOW_BLOB_SHA : env.SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA;
@@ -125,8 +130,12 @@ async function recoverWorkflow(workflow, { env, clock = Date.now, deadline, fetc
   if (latest.candidate_occurrence?.scheduled_at !== scheduledAt) return { status: `${prefix}_RECOVERY_OCCURRENCE_CHANGED`, scheduled_at: scheduledAt };
   if (recoveryDeadline - clock() < CLAIM_AND_SEND_MS) return { status: `${prefix}_RECOVERY_DEADLINE`, scheduled_at: scheduledAt };
 
-  const reservation = await reserveScheduleAdmission(workflow,
-    { kind: "dispatch", occurrence: Date.parse(scheduledAt), ...(reviewQueue ? { batchRecovery: true } : {}) }, { store, clock });
+  const reservation = await reserveScheduleAdmission(workflow, {
+    kind: "dispatch",
+    occurrence: Date.parse(scheduledAt),
+    ...(reviewQueue ? { batchRecovery: true } : {}),
+    ...(mode === "admission-only" ? { admissionOnly: true } : {}),
+  }, { store, clock });
   if (reservation.status !== "DISPATCH_RESERVED") {
     const covered = RACE_STATUSES.has(reservation.status) ? await coverage().catch(() => null) : null;
     return covered || { status: reservation.status, scheduled_at: scheduledAt };
@@ -137,7 +146,8 @@ async function recoverWorkflow(workflow, { env, clock = Date.now, deadline, fetc
   const outcome = { status: sent ? "ACCEPTED" : "UNCONFIRMED", runId: sent?.runId ?? null };
   const recorded = await recordDispatchOutcome(workflow, reservation.record.dispatchId, outcome,
     { store, clock, deadline: recoveryDeadline });
-  return { status: `${prefix}_DISPATCH_${sent ? "ACCEPTED" : "UNCONFIRMED"}`, scheduled_at: scheduledAt,
+  const resultPrefix = mode === "admission-only" ? "REVIEW_QUEUE_ADMISSION_ONLY" : prefix;
+  return { status: `${resultPrefix}_DISPATCH_${sent ? "ACCEPTED" : "UNCONFIRMED"}`, scheduled_at: scheduledAt,
     run_id: outcome.runId, outcome_recorded: recorded };
 }
 

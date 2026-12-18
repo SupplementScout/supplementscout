@@ -63,7 +63,10 @@ function validateLedger(state, workflow, policy) {
   let previousAt = 0;
   for (const record of records) {
     if (!timestamp(record?.at) || record.at < previousAt || !validSlot(record.slot, policy)
-      || record.slot !== currentSlot(policy, record.at)) throw new Error("RECOVERY_LEDGER_INVALID");
+      || record.slot !== currentSlot(policy, record.at)
+      || (record.admissionOnly !== undefined && (record.admissionOnly !== true || record.batchRecovery !== true))) {
+      throw new Error("RECOVERY_LEDGER_INVALID");
+    }
     if (record.kind === "dispatch") {
       if (!validId(record.dispatchId, DISPATCH_ID) || !validSlot(record.occurrence, policy) || record.occurrence > record.slot
         || !validRecoveryScope(record.requestId, record.batchRecovery, workflow === WORKER)
@@ -99,7 +102,7 @@ async function readRecoveryReceipt(workflow, occurrence, { store, clock, deadlin
   const intent = records.findLast(record => record.kind === "dispatch" && record.occurrence === occurrence);
   if (!intent || intent.at > clock() || intent.outcome?.at > clock()) return null;
   const execution = records.find(record => record.kind === "workflow_dispatch" && record.dispatchId === intent.dispatchId
-    && record.runId === intent.outcome?.runId && record.batchRecovery === intent.batchRecovery
+    && record.runId === intent.outcome?.runId && record.batchRecovery === intent.batchRecovery && record.admissionOnly === intent.admissionOnly
     && record.at >= intent.at && record.at <= clock());
   return { intent, execution };
 }
@@ -125,8 +128,9 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
   const now = clock();
   if (!policy || !timestamp(now)) return { status: "INVALID_ADMISSION_REQUEST" };
   const slot = currentSlot(policy, now);
-  const { kind, occurrence, runId, createdAt, dispatchId, requestId, batchRecovery } = command || {};
-  if (!validRecoveryScope(requestId, batchRecovery, workflow === WORKER && ["dispatch", "workflow_dispatch"].includes(kind))) {
+  const { kind, occurrence, runId, createdAt, dispatchId, requestId, batchRecovery, admissionOnly } = command || {};
+  if (!validRecoveryScope(requestId, batchRecovery, workflow === WORKER && ["dispatch", "workflow_dispatch"].includes(kind))
+    || (admissionOnly !== undefined && (kind !== "dispatch" || admissionOnly !== true || batchRecovery !== true))) {
     return { status: "INVALID_ADMISSION_REQUEST" };
   }
   if (kind === "dispatch") {
@@ -158,7 +162,7 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
       if ((lastExecution && lastExecution.slot >= occurrence) || records.some(item => item.kind === "dispatch"
         && (item.occurrence >= occurrence || item.slot === slot))) return { status: "RECOVERY_ALREADY_COVERED" };
       record = { kind, slot, at: now, occurrence, dispatchId: randomUUID(),
-        ...(requestId ? { requestId } : {}), ...(batchRecovery ? { batchRecovery } : {}) };
+        ...(requestId ? { requestId } : {}), ...(batchRecovery ? { batchRecovery } : {}), ...(admissionOnly ? { admissionOnly } : {}) };
     } else {
       if (records.some(item => item.runId === runId)) return { status: "RUN_ALREADY_ADMITTED" };
       if (kind === "schedule" && currentSlot(policy, createdAt) !== slot) return { status: "NATIVE_RUN_OUTSIDE_SLOT" };
@@ -169,8 +173,9 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
         if (overlap) return { status: overlap };
         if (currentSlot(policy, clock()) !== slot) return { status: "NATIVE_RUN_OUTSIDE_SLOT" };
       }
+      let intent;
       if (kind === "workflow_dispatch") {
-        const intent = records.find(item => item.kind === "dispatch" && item.dispatchId === dispatchId);
+        intent = records.find(item => item.kind === "dispatch" && item.dispatchId === dispatchId);
         if (!intent || intent.slot !== slot || intent.requestId !== requestId || intent.batchRecovery !== batchRecovery
           || createdAt < Math.floor(intent.at / 1000) * 1000
           || (intent.outcome?.runId && intent.outcome.runId !== runId)) {
@@ -184,7 +189,7 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
         }
       }
       record = { kind, slot, at: now, runId, ...(kind === "workflow_dispatch" ? { dispatchId } : {}),
-        ...(batchRecovery ? { batchRecovery } : {}) };
+        ...(batchRecovery ? { batchRecovery } : {}), ...(intent?.admissionOnly ? { admissionOnly: true } : {}) };
     }
 
     const next = { ...state, records: [...records.slice(1 - MAX_RECORDS), record] };

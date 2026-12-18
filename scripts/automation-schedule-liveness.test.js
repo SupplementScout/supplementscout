@@ -242,6 +242,7 @@ test("admission client waits once for an acknowledged dispatch and does not repe
   const scenarios = [
     { replies: [pending, [200, "EXECUTION_RESERVED"]], intent: "confirmed", waits: 1, output: "admitted=true\nreview_queue_batch=false\n" },
     { replies: [pending, [200, "EXECUTION_RESERVED", true]], intent: "batch", waits: 1, output: "admitted=true\nreview_queue_batch=true\n" },
+    { replies: [[200, "EXECUTION_RESERVED", true, true]], intent: "admission-only", waits: 0, output: "admitted=true\nreview_queue_batch=false\n" },
     { replies: [[200, "EXECUTION_RESERVED", true]], intent: "exact", requestId: "exact-id", waits: 0, output: "admitted=true\nreview_queue_batch=false\n" },
     { replies: [pending, pending], intent: "pending", waits: 1 },
     { replies: [[503, "ADMISSION_UNAVAILABLE"]], intent: "uncertain", waits: 0 },
@@ -264,8 +265,8 @@ test("admission client waits once for an acknowledged dispatch and does not repe
       assert.equal(options.headers.authorization, "Bearer offline.signed.fixture");
       assert.equal(options.headers["x-schedule-recovery-intent"], intent || undefined);
       assert.equal(options.headers["x-schedule-review-request"], requestId);
-      const [status, decision, batch] = replies[calls++];
-      return Response.json({ status: decision, review_queue_batch: batch }, { status });
+      const [status, decision, batch, admissionOnly] = replies[calls++];
+      return Response.json({ status: decision, review_queue_batch: batch, review_queue_admission_only: admissionOnly }, { status });
     }, async duration => { delays.push(duration); });
     if (output) {
       await run();
@@ -373,6 +374,17 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
   assert.deepEqual(requested.map(result => result.status).sort(), ["ADMISSION_LOST_RACE", "ADMISSION_LOST_RACE", "EXECUTION_RESERVED"]);
   assert.equal(workerFallback.records().filter(record => record.kind !== "dispatch").length, 1);
 
+  const rehearsal = fixture();
+  const rehearsalIntent = await rehearsal.reserve({ ...batchIntent, admissionOnly: true });
+  assert.equal(rehearsalIntent.record.admissionOnly, true);
+  assert.equal(await rehearsal.confirm(rehearsalIntent.record.dispatchId, { status: "ACCEPTED", runId: "502" }), true);
+  const rehearsalRun = { ...workerRecovery, dispatchId: rehearsalIntent.record.dispatchId };
+  assert.equal((await rehearsal.reserve({ ...rehearsalRun, admissionOnly: true })).status, "INVALID_ADMISSION_REQUEST");
+  const admittedRehearsal = await rehearsal.reserve(rehearsalRun);
+  assert.equal(admittedRehearsal.status, "EXECUTION_RESERVED");
+  assert.equal(admittedRehearsal.record.admissionOnly, true);
+  assert.equal((await rehearsal.reserve(scheduledRun)).status, "SLOT_ALREADY_ADMITTED");
+
   for (const status of ["ACCEPTED", "UNCONFIRMED"]) {
     const unbound = fixture();
     const { record } = await unbound.reserve(dispatch);
@@ -455,7 +467,7 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   const [watchdog, reviewQueue] = recoveryChecks(config);
   function fixture({ errorAfterDispatch = false, ambiguousBlob = false, waiting = false, extraPermission = false,
     raceOutcome = false, failOutcome = false, runDuringTokenMint = null, failFinalRead = false, finalReadMs = 0,
-    workflowDuringTokenMint = {}, changeDefinitionDuringTokenMint = false, queue = false, legacyDispatch = false } = {}) {
+    workflowDuringTokenMint = {}, changeDefinitionDuringTokenMint = false, queue = false, legacyDispatch = false, admissionOnly = false } = {}) {
     const { workflow } = queue ? reviewQueue : watchdog;
     const workflowPath = `.github/workflows/${workflow}`;
     const workflowUrl = `/repos/${REPOSITORY}/actions/workflows/${workflow}`;
@@ -518,6 +530,7 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
         const record = state.records.find(item => item.dispatchId === body.inputs.schedule_recovery_intent);
         assert.equal(record?.kind, "dispatch");
         assert.equal(record.batchRecovery, queue ? true : undefined);
+        assert.equal(record.admissionOnly, admissionOnly ? true : undefined);
         assert.deepEqual(body, { ref: "main", inputs: { schedule_recovery_intent: record.dispatchId } });
         dispatches.push(body);
         if (errorAfterDispatch) throw new Error("lost GitHub response");
@@ -679,6 +692,12 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   assert.equal(ambiguousQueue.dispatches.length, 1);
   const [unconfirmedIntent] = ambiguousQueue.examine();
   assert.equal((await ambiguousQueue.receive("72001", unconfirmedIntent.dispatchId)).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
+
+  const rehearsal = fixture({ queue: true, admissionOnly: true });
+  assert.equal((await rehearsal.recover({ SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: "admission-only" })).status,
+    "REVIEW_QUEUE_ADMISSION_ONLY_DISPATCH_ACCEPTED");
+  assert.equal((await rehearsal.recover()).status, "REVIEW_QUEUE_ADMISSION_ONLY_RESERVED");
+  assert.equal(rehearsal.dispatches.length, 1);
 });
 
 test("admission endpoint validates the signed GitHub run and isolated runtime before reserving", async () => {
@@ -753,6 +772,17 @@ test("admission endpoint validates the signed GitHub run and isolated runtime be
   assert.deepEqual((await call(workerHandler, workerToken, undefined, {
     ...dispatchHeaders, "x-schedule-review-request": "fc705838-7090-4fdc-be1a-bfb3391fda64",
   })).body, { status: "EXECUTION_RESERVED" });
+  for (const [mode, receiptIsRehearsal] of [["true", true], ["admission-only", false]]) {
+    const rehearsalHandler = createAdmissionHandler({
+      ...dependencies,
+      env: { ...env, SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: mode },
+      async admit() {
+        return { status: "EXECUTION_RESERVED", record: { batchRecovery: true, ...(receiptIsRehearsal ? { admissionOnly: true } : {}) } };
+      },
+    });
+    assert.deepEqual((await call(rehearsalHandler, workerToken, undefined, dispatchHeaders)).body,
+      { status: "EXECUTION_RESERVED", review_queue_admission_only: true });
+  }
 
   run = { ...run, id: 1234, event: "schedule", path: workflowPath };
   const prior = { ...run, id: 1260, event: "workflow_dispatch", status: "completed", updated_at: NOW.toISOString() };
@@ -1102,6 +1132,7 @@ test("the hourly handler defers only a covered schedule gap and preserves the SM
     { queue: true, result: { status: "REVIEW_QUEUE_RECOVERY_PENDING" } },
     { queue: true, result: { status: "REVIEW_QUEUE_RECOVERY_VERIFIED", run_id: "72001" }, defer: true, executionFailure: true },
     { queue: true, result: { status: "REVIEW_QUEUE_DISPATCH_UNCONFIRMED" } },
+    { queue: true, rehearsal: true, result: { status: "REVIEW_QUEUE_ADMISSION_ONLY_DISPATCH_ACCEPTED", outcome_recorded: true, run_id: "72001" } },
   ]) {
     const workflow = scenario.queue ? worker.workflow : watchdog.workflow;
     const field = scenario.queue ? "review_queue_recovery" : "watchdog_recovery";
@@ -1131,7 +1162,7 @@ test("the hourly handler defers only a covered schedule gap and preserves the SM
     };
     const handler = createHandler({
       env: { ...env, SCHEDULE_WATCHDOG_RECOVERY_ENABLED: scenario.disabled || scenario.queue ? "false" : "true",
-        SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: scenario.queue ? "true" : "false" },
+        SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED: scenario.rehearsal ? "admission-only" : scenario.queue ? "true" : "false" },
       clock: () => +NOW, log() {},
       observeImpl: async () => report,
       recoverImpl: scenario.queue ? async () => assert.fail("unexpected Watchdog recovery") : recover,

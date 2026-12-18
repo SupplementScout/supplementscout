@@ -320,10 +320,14 @@ the ordinary queue's writer concurrency group and owner approvals in force.
    repository-scoped token without adding database credentials or secrets.
 2. In a separately authorized window, set the GitHub
    `SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED` variable to `admission-only` and
-   enable the shared Review Queue admission gate. Enable the corresponding
-   isolated recovery sender only for the controlled window. The marked App
-   run can prove admission in this mode. Its business execution job must
-   remain skipped, even if an approved item is waiting.
+   enable the shared Review Queue admission gate. Set the same mode on the
+   isolated Vercel receiver and sender for the duration of the window. The
+   origin ledger records `admissionOnly: true` on the intent at reservation
+   time and carries it into the execution receipt. Admission may succeed for
+   that run, with `review_queue_admission_only` as evidence. The business
+   execution job stays skipped even if an approved item is waiting or either
+   environment subsequently switches to live recovery. The canary consumes
+   the slot and leaves the schedule-gap alert eligible under normal rules.
 3. Let the live coordinator evaluate one real eligible missing occurrence
    during the authorized window. Record the expected UTC occurrence, scoped
    App dispatch result, returned run ID, Blob dispatch and execution receipts,
@@ -339,9 +343,9 @@ the ordinary queue's writer concurrency group and owner approvals in force.
    change as soon as the result is captured or the window expires. Confirm
    the automated sender is disabled and check ordinary native or fallback
    Review Queue and retailer runs. Review the exact runner and race evidence
-   before separately changing the GitHub recovery mode to `true`. Production
-   evidence must include a safely processed approved request or a verified
-   empty queue, along with the actual monitoring cost.
+   before separately changing the GitHub and Vercel recovery mode to `true`.
+   Production evidence must include a safely processed approved request or a
+   verified empty queue, along with the actual monitoring cost.
 
 ## 18 December 2026 — Phase A controlled-test qualification
 
