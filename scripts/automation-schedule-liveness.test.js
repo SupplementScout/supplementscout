@@ -152,11 +152,11 @@ test("recovery dry run gates ambiguous, recent and already running workflow deli
 });
 
 test("scheduled and recovery deliveries compete for one durable execution admission", { timeout: 3000 }, async () => {
-  const workflow = recoveryChecks(config)[1].workflow;
+  const [watchdog, worker] = recoveryChecks(config);
   const env = { BLOB_STORE_ID: "store_offline", VERCEL_OIDC_TOKEN: "offline_fixture", VERCEL_BLOB_RETRIES: "0" };
   const now = Date.parse("2026-12-03T00:10:00Z");
   class BlobPreconditionFailedError extends Error {}
-  function fixture() {
+  function fixture(workflow = worker.workflow) {
     let body = JSON.stringify({ version: 1, workflow, records: [] });
     let revision = 1, etag = '"rev-1"', barrier, uncertain = false;
     const sdk = {
@@ -216,6 +216,14 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
     assert.equal((await f.reserve(scheduledRun, now + 60000)).status, "SLOT_ALREADY_ADMITTED");
     assert.equal((await f.reserve(recovery, now + 60000)).status, "SLOT_ALREADY_ADMITTED");
   }
+
+  const watch = fixture(watchdog.workflow);
+  const watchdogIntent = await watch.reserve({ kind: "dispatch", occurrence: Date.parse("2026-12-02T18:11:00Z") });
+  assert.equal(watchdogIntent.status, "DISPATCH_RESERVED");
+  watch.synchronizeReads();
+  const attempts = await Promise.all([watch.reserve(scheduledRun),
+    watch.reserve({ kind: "workflow_dispatch", runId: "504", createdAt: now, dispatchId: watchdogIntent.record.dispatchId })]);
+  assert.deepEqual(attempts.map(result => result.status).sort(), ["ADMISSION_LOST_RACE", "EXECUTION_RESERVED"]);
 
   const unknown = fixture();
   unknown.uncertainWrite();

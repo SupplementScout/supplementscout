@@ -32,15 +32,23 @@ late native run. The Review Queue worker keeps its existing request approvals
 and guarded execution. Phase A live proof,
 admission race proof and the monthly budget still gate production recovery.
 
-The draft now puts the scheduled Watchdog, scheduled Review Queue Worker and
-trusted Watchdog completion fallback behind the same admission contract as
-recovery dispatches when `SCHEDULE_ADMISSION_ENABLED` is set. Both the GitHub
-repository gate and the isolated Vercel function default to disabled. The
+The draft puts the Watchdog's scheduled and recovery dispatch paths behind the
+same admission contract when `SCHEDULE_ADMISSION_ENABLED` is set. Both the
+GitHub repository gate and the isolated Vercel function default to disabled. The
 function verifies GitHub's OIDC signature, audience, repository IDs, caller and
 reusable workflow references, first attempt and current run metadata. Its
 GitHub App token remains read-only. Only the separate admission job requests
 `id-token: write`. Existing manual and owner-approved execution paths retain
 their exact request checks.
+
+The Review Queue workflow still matches the exact digest pinned by the approved
+Gladiator automation contract. The coordinator validates a Review Queue intent
+in simulation. Connecting its native and exact-request dispatch paths requires
+a reviewed change to that workflow and a live proof that its Watchdog fallback
+shares the reservation. A late native Watchdog run can emit a completed event
+even when admission skips its monitoring job. The existing Review Queue
+fallback uses the Watchdog event and conclusion. Activation also requires proof
+that this completion cannot start a second queue execution.
 
 The isolated project claims one execution window per workflow through an
 origin read and ETag conditional write to its private Blob. The ledger retains
