@@ -1417,6 +1417,95 @@ function exerciseSharedGtinIdentity(container, environment) {
     + (hadChecksum ? "" : "drop function public.gtin_promotion_is_valid_gtin(text);")), "restore V3 fixture lineage for existing rollback proofs");
 }
 
+function exerciseStagingExplicitContainerCount(container) {
+  const environment = "STAGING";
+  const targetSignature = "public.retailer_catalogue_actual_database_target()";
+  const originalTarget = functionDefinition(container, targetSignature, "container count fixture original target");
+  const projection = "public.atomic_import_reviewed_v3_legacy_validation_projection(jsonb,jsonb)";
+  const validator = "public.atomic_import_validate_pre_source_metadata_plan_core(jsonb)";
+  const signatures = [projection, validator];
+  const existingSize = "20261209120000_project_reviewed_v3_existing_physical_size";
+  const parity = "20261218182500_align_staging_reviewed_v3_container_count";
+  const read = fixture => asRole(environment, "validator", `select public.validate_reviewed_catalogue_v3_plan_read_only(${literal(fixture.plan)},${literal(fixture.envelope)})`, { readOnly: true });
+  const approve = fixture => asRole(environment, "approver", `select public.approve_reviewed_catalogue_v3_plan(${literal(fixture.plan)},${literal(fixture.envelope)})`);
+  const apply = (fixture, approval) => asRole(environment, "executor", `select public.apply_approved_reviewed_catalogue_v3_plan('${approval.approval_id}',${literal(fixture.plan)},${literal(fixture.envelope)})`);
+  function counted(format, index) {
+    const fixture = actionFixture(environment, "create_product_with_variant", index);
+    const unit = `${format}s`;
+    const options = { Flavour: "No Flavour", Size: `60 ${unit}` };
+    Object.assign(fixture.plan.product.values, {
+      product_format: format, unit_count: "60", unit_type: unit, servings: null, net_weight_g: null,
+    });
+    Object.assign(fixture.plan.product_variant.values, {
+      variant_key: `no-flavour-60-${unit}`, display_name: `No Flavour / 60 ${unit}`,
+      flavour_code: "no flavour", flavour_label: "No Flavour", size_value: null, size_unit: null,
+      product_format: format,
+    });
+    Object.assign(fixture.plan.product_variant.evidence, {
+      flavour: "no flavour", size_value: null, size_unit: null, product_format: format,
+      unit_count: "60", unit_type: unit, external_options: options,
+    });
+    fixture.envelope.external_options = options;
+    fixture.plan.retailer_product.values.external_options = options;
+    fixture.envelope.option_roles = {
+      flavour: { source_key: "Flavour", source_value: options.Flavour }, physical_size: null,
+      count: { source_key: "Size", source_value: options.Size, count_value: "60", count_unit: unit },
+    };
+    return seal(container, fixture, `STAGING explicit ${unit} ${index}`);
+  }
+
+  succeed(sql(container, `create or replace function ${targetSignature} returns jsonb
+    language sql stable security definer as $$select '${JSON.stringify({ target_environment: environment,
+      project_ref: TARGETS.STAGING.projectRef, database_identity: `supplementscout-staging:${TARGETS.STAGING.projectRef}` })}'::jsonb$$;`),
+  "container count fixture staging database identity");
+  succeed(file(container, `supabase/migrations/${existingSize}.sql`), "install staging projection predecessor");
+  const original = signatures.map(signature => [functionSha(container, signature, signature), functionMetadata(container, signature, signature)]);
+  const previous = counted("tablet", 97001);
+  const before = counts(container, "container count incident before");
+  assert.equal(json(container, read(previous), "previous tablet read-only accepted").valid, true);
+  const unused = json(container, approve(previous), "previous tablet approval");
+  fails(sql(container, apply(previous, unused)), "original tablet executor rejection", /reviewed parent variant values/);
+  assert.deepEqual(counts(container, "unused approval business counts"), before);
+  fails(file(container, `supabase/migrations/${parity}.sql`), "migration refuses a still-live approval", /preflight blocked:.*LIVE_APPROVAL/);
+  succeed(sql(container, `update approved_import_plans set created_at=now()-interval '2 minutes',expires_at=now()-interval '1 minute'
+    where id='${unused.approval_id}'`), "expire disposable tablet approval without consuming it");
+
+  succeed(file(container, `supabase/migrations/${parity}.sql`), "install shared staging count parity");
+  assert.deepEqual(counts(container, "migration business counts"), before);
+  fails(sql(container, apply(previous, unused)), "expired original approval remains unusable", /approval expired/);
+  assert.equal(scalar(container, `select status||':'||coalesce(consumed_at::text,'NULL') from approved_import_plans where id='${unused.approval_id}'`, "expired approval retained"), "approved:NULL");
+  for (const [i, format] of ["tablet", "capsule"].entries()) {
+    const fixture = counted(format, 97002 + i);
+    const bad = structuredClone(fixture);
+    bad.plan.product_variant.evidence.unit_count = "61";
+    seal(container, bad, `inconsistent ${format} count`);
+    fails(sql(container, read(bad)), `preflight refuses ${format} count mismatch`, /V3_CONTAINER_COUNT_MISMATCH/);
+    fails(sql(container, approve(bad)), `approval refuses ${format} count mismatch`, /V3_CONTAINER_COUNT_MISMATCH/);
+    const originalCounts = counts(container, `${format} before counts`);
+    assert.equal(json(container, read(fixture), `${format} preflight`).valid, true);
+    const approval = json(container, approve(fixture), `${format} approve`);
+    const execution = json(container, apply(fixture, approval), `${format} apply`);
+    assert.equal(execution.approval_status, "consumed");
+    const stored = json(container, `select jsonb_build_object('count',p.unit_count,'unit',p.unit_type,
+      'size_value',v.size_value,'size_unit',v.size_unit,'pack_count',v.pack_count,'raw',m.external_options,
+      'product_gtin',p.gtin,'variant_gtin',v.gtin,'nutrition_verified',p.nutrition_verified)
+      from products p join product_variants v on v.product_id=p.id join retailer_products m on m.product_variant_id=v.id
+      where m.id=${execution.retailer_product_id}`, `${format} independent state`);
+    assert.deepEqual(stored, { count: 60, unit: `${format}s`, size_value: null, size_unit: null, pack_count: 1,
+      raw: fixture.envelope.external_options, product_gtin: null, variant_gtin: null, nutrition_verified: false });
+    const after = counts(container, `${format} exact business deltas`);
+    for (const table of ["products", "product_variants", "retailer_products", "offers", "price_history"]) {
+      assert.equal(after[table] - originalCounts[table], 1, `${format} ${table}`);
+    }
+    assert.equal(json(container, apply(fixture, approval), `${format} replay`).status, "ALREADY_APPLIED");
+    assert.deepEqual(counts(container, `${format} replay counts`), after);
+  }
+  succeed(file(container, `supabase/rollbacks/${parity}_rollback.sql`), "rollback shared staging count parity");
+  assert.deepEqual(signatures.map(signature => [functionSha(container, signature, signature), functionMetadata(container, signature, signature)]), original);
+  succeed(file(container, `supabase/rollbacks/${existingSize}_rollback.sql`), "restore staging projection predecessor");
+  succeed(sql(container, originalTarget), "restore staging fixture target identity");
+}
+
 function exerciseBaseline(environment) {
   const target = TARGETS[environment];
   const roles = roleNames(environment);
@@ -2228,6 +2317,8 @@ function exerciseBaseline(environment) {
       standard: functionSha(container, "public.atomic_import_apply_standard_plan_core(jsonb)", `${environment} V3.1 standard core after`),
       preSource: functionSha(container, "public.atomic_import_validate_pre_source_metadata_plan_core(jsonb)", `${environment} V3.1 pre-source core after`),
     }, v31SharedBefore);
+
+    if (environment === "STAGING") exerciseStagingExplicitContainerCount(container);
 
     const projectedTwpEvidence = json(
       container,
