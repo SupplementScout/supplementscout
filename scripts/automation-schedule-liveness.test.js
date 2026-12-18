@@ -12,7 +12,7 @@ const { createHandler } = require("../ops/schedule-liveness/api/liveness");
 const { notify, emptyState, RECIPIENT, LIMITS: NOTIFICATION_LIMITS } = require("../ops/schedule-liveness/lib/notifications");
 const { build, FILES, ADMISSION_FILES } = require("../ops/schedule-liveness/build");
 const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./automation-schedule-recovery-dry-run");
-const { createAdmissionStore, reserveScheduleAdmission } = require("../ops/schedule-liveness/lib/recovery-admission");
+const { createAdmissionStore, reserveScheduleAdmission, recordDispatchOutcome } = require("../ops/schedule-liveness/lib/recovery-admission");
 const { createAdmissionHandler, verifyGitHubSignature, AUDIENCE } = require("../ops/schedule-liveness/api/recovery-admission");
 const { recoverWatchdog } = require("../ops/schedule-liveness/lib/watchdog-recovery");
 const NOW = new Date("2026-12-02T20:00:00Z"), SHA = "a".repeat(40);
@@ -209,6 +209,46 @@ test("Review Queue preserves manual controls and gates every automated delivery 
   assert.deepEqual(simulate("workflow_run", { enabled: false }), [false, false, true]);
 });
 
+test("admission client waits once for an acknowledged dispatch and does not repeat an uncertain reservation", async t => {
+  const { main } = require("./automation-schedule-admission-client");
+  const directory = createTestArtifactDirectory(t);
+  const pending = [409, "RECOVERY_DISPATCH_RECEIPT_PENDING"];
+  const scenarios = [
+    { replies: [pending, [200, "EXECUTION_RESERVED"]], intent: "confirmed", waits: 1, output: "admitted=true\n" },
+    { replies: [pending, pending], intent: "pending", waits: 1 },
+    { replies: [[503, "ADMISSION_UNAVAILABLE"]], intent: "uncertain", waits: 0 },
+    { replies: [pending], intent: "", waits: 0 },
+  ];
+  for (const [index, { replies, intent, waits, output }] of scenarios.entries()) {
+    const githubOutput = path.join(directory, `admission-${index}.txt`);
+    const env = { ACTIONS_ID_TOKEN_REQUEST_URL: "https://fixture.actions.githubusercontent.com/token",
+      ACTIONS_ID_TOKEN_REQUEST_TOKEN: "offline-request", GITHUB_OUTPUT: githubOutput, RECOVERY_INTENT: intent };
+    let calls = 0;
+    const delays = [];
+    const run = () => main(env, async (url, options) => {
+      if (url instanceof URL) {
+        assert.equal(url.searchParams.get("audience"), AUDIENCE);
+        assert.equal(options.headers.authorization, "Bearer offline-request");
+        return Response.json({ value: "offline.signed.fixture" });
+      }
+      assert.equal(url, "https://supplementscout-schedule-liveness.vercel.app/api/recovery-admission");
+      assert.equal(options.headers.authorization, "Bearer offline.signed.fixture");
+      assert.equal(options.headers["x-schedule-recovery-intent"], intent || undefined);
+      const [status, decision] = replies[calls++];
+      return Response.json({ status: decision }, { status });
+    }, async duration => { delays.push(duration); });
+    if (output) {
+      await run();
+      assert.equal(fs.readFileSync(githubOutput, "utf8"), output);
+    } else {
+      await assert.rejects(run, /Admission service did not confirm a decision/);
+      assert.equal(fs.existsSync(githubOutput), false);
+    }
+    assert.equal(calls, replies.length);
+    assert.deepEqual(delays, waits ? [2500] : []);
+  }
+});
+
 test("scheduled and recovery deliveries compete for one durable execution admission", { timeout: 3000 }, async () => {
   const [watchdog, worker] = recoveryChecks(config);
   const env = { BLOB_STORE_ID: "store_offline", VERCEL_OIDC_TOKEN: "offline_fixture", VERCEL_BLOB_RETRIES: "0" };
@@ -245,6 +285,9 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
       reserve: (command, time = now, readRecoveryCompletion) => reserveScheduleAdmission(workflow, command, {
         store: createAdmissionStore(workflow, env, sdk), clock: () => time, readRecoveryCompletion,
       }),
+      confirm: (dispatchId, outcome) => recordDispatchOutcome(workflow, dispatchId, outcome, {
+        store: createAdmissionStore(workflow, env, sdk), clock: () => now, deadline: now + 3500,
+      }),
       synchronizeReads(count = 2) {
         let release;
         const promise = new Promise(resolve => { release = resolve; });
@@ -267,6 +310,10 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
     const recovery = { kind: "workflow_dispatch", runId: "502", createdAt: now, dispatchId: intent.dispatchId, requestId };
     assert.equal((await f.reserve({ ...recovery, dispatchId: "00000000-0000-0000-0000-000000000000" })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
     assert.equal((await f.reserve({ ...recovery, requestId: "00000000-0000-0000-0000-000000000000" })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
+    assert.equal((await f.reserve(recovery)).status, "RECOVERY_DISPATCH_RECEIPT_PENDING");
+    assert.equal(f.records().length, 1);
+    assert.equal(await f.confirm(intent.dispatchId, { status: "ACCEPTED", runId: "502" }), true);
+    assert.equal((await f.reserve({ ...recovery, runId: "503" })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
 
     f.synchronizeReads();
     const contenders = scheduledFirst ? [scheduledRun, recovery] : [recovery, scheduledRun];
@@ -283,10 +330,19 @@ test("scheduled and recovery deliveries compete for one durable execution admiss
   const fallback = { kind: "workflow_run", runId: "503", createdAt: now };
   const workerRecovery = { kind: "workflow_dispatch", runId: "502", createdAt: now,
     dispatchId: workerIntent.record.dispatchId, requestId };
+  assert.equal(await workerFallback.confirm(workerIntent.record.dispatchId, { status: "ACCEPTED", runId: "502" }), true);
   workerFallback.synchronizeReads(3);
   const requested = await Promise.all([scheduledRun, fallback, workerRecovery].map(command => workerFallback.reserve(command)));
   assert.deepEqual(requested.map(result => result.status).sort(), ["ADMISSION_LOST_RACE", "ADMISSION_LOST_RACE", "EXECUTION_RESERVED"]);
   assert.equal(workerFallback.records().filter(record => record.kind !== "dispatch").length, 1);
+
+  for (const status of ["ACCEPTED", "UNCONFIRMED"]) {
+    const unbound = fixture();
+    const { record } = await unbound.reserve(dispatch);
+    assert.equal(await unbound.confirm(record.dispatchId, { status, runId: null }), true);
+    assert.equal((await unbound.reserve({ ...workerRecovery, dispatchId: record.dispatchId })).status, "RECOVERY_DISPATCH_INTENT_REQUIRED");
+    assert.equal(unbound.records().length, 1);
+  }
 
   const watch = fixture(watchdog.workflow);
   const watchdogIntent = await watch.reserve({ kind: "dispatch", occurrence: Date.parse("2026-12-02T18:11:00Z") });

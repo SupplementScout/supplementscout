@@ -187,6 +187,24 @@ a trusted source for the approved Review Queue UUID before it can send those
 dispatches. The draft sender has no production database access and stays
 scoped to Watchdog.
 
+Production artifact readback on 18 December bound each archive to the SHA-256
+published by GitHub. The native and Watchdog-triggered Review Queue audits
+each covered 455 historical decisions with zero approved queued requests and
+zero execution calls. The contemporaneous Watchdog artifact contains no
+execution request UUID field. These reports describe existing runs. A missed
+Review Queue tick cannot obtain current queue eligibility from them.
+[Native Queue](https://github.com/SupplementScout/supplementscout/actions/runs/50253481824)
+· [Queue fallback](https://github.com/SupplementScout/supplementscout/actions/runs/50296270579)
+· [Watchdog](https://github.com/SupplementScout/supplementscout/actions/runs/50295610708)
+
+An exact-request Review Queue dispatch also needs a durable GitHub acceptance
+receipt binding the intent to the exact run ID. An early runner receives a
+pending decision before execution admission. Its client checks once more
+after a bounded wait. A receipt without a run ID, a different run ID, an
+unconfirmed response or an unavailable admission endpoint withholds
+execution. The tests cover a runner arriving before the receipt write and
+preserve the existing owner and resource checks.
+
 When Watchdog recovery is enabled, the observer evaluates it before SMTP and
 reserves the full 14-second notification window. A fresh dispatch reservation
 defers a gap alert for up to 30 seconds while another observer records the

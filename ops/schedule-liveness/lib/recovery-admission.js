@@ -170,6 +170,12 @@ async function reserveScheduleAdmission(workflow, command, { store, clock = Date
           || (intent.outcome?.runId && intent.outcome.runId !== runId)) {
           return { status: "RECOVERY_DISPATCH_INTENT_REQUIRED" };
         }
+        if (workflow === WORKER) {
+          if (!intent.outcome) return { status: "RECOVERY_DISPATCH_RECEIPT_PENDING" };
+          if (intent.outcome.status !== "ACCEPTED" || intent.outcome.runId !== runId) {
+            return { status: "RECOVERY_DISPATCH_INTENT_REQUIRED" };
+          }
+        }
       }
       record = { kind, slot, at: now, runId, ...(kind === "workflow_dispatch" ? { dispatchId } : {}) };
     }
