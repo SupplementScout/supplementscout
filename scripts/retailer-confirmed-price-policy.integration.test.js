@@ -68,7 +68,7 @@ test("owner-approved price policy selection stays sealed and production-only", (
   const pending = PENDING_MIGRATIONS.PRODUCTION.filter(row => row.filename === path.basename(FORWARD));
   assert.equal(pending.length + Number(migrationBinding("PRODUCTION").versions.includes(identifier)), 1);
   assert(!migrationBinding("STAGING").versions.includes(identifier));
-  assert.equal(migrationBinding("STAGING").versions.length, 122);
+  assert.equal(migrationBinding("STAGING").versions.length, 123);
   const sql = fs.readFileSync(path.join(ROOT, FORWARD), "utf8");
   assert.equal(fs.readFileSync(path.join(ROOT, "supabase/migrations", path.basename(FORWARD)), "utf8").replaceAll("\r\n", "\n"), sql.replaceAll("\r\n", "\n"));
   assert.doesNotMatch(sql, /\b(?:insert\s+into|update|delete\s+from)\s+public\./i);
