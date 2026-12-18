@@ -134,6 +134,52 @@ test("recovery accepts only canonical positive decimal string IDs without coerci
 test("healthy hourly reports never send", async () => {
   const io = memory(); await run(io, report()); await run(io, report(NOW + 3600000)); assert.equal(io.sent.length, 0);
 });
+test("Watchdog recovery decision history shares the notification CAS and retains only recent transitions", async () => {
+  const io = memory();
+  const env = { ...ENV, SCHEDULE_ADMISSION_ENABLED: "true", SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "true" };
+  const hold = { status: "HOLD_EXISTING_ACTIVE_RUN" };
+  const accepted = { status: "WATCHDOG_DISPATCH_ACCEPTED", scheduled_at: "2026-12-03T06:11:00.000Z",
+    run_id: "72001", outcome_recorded: true };
+  function check(index, decision, makeReport = report) {
+    const observation = makeReport(NOW + index * 3600000);
+    observation.watchdog_recovery = decision;
+    return observation;
+  }
+  const disabled = await run(io, check(0, hold));
+  assert.equal(disabled.state_writes, 1);
+  assert.equal(io.state.watchdog_recovery_history, undefined);
+  for (const [index, decision] of [[1, hold], [2, hold], [3, { ...accepted, ignored: "OFFLINE_FIXTURE_PRIVATE_DATA" }]]) {
+    const result = await run(io, check(index, decision), { env });
+    assert.deepEqual([result.state_reads, result.state_writes, result.smtp_attempts], [1, 1, 0]);
+  }
+  assert.deepEqual(io.state.watchdog_recovery_history, [
+    { observed_at: check(1, hold).observed_at, decision: { ...hold, scheduled_at: null, run_id: null, outcome_recorded: null } },
+    { observed_at: check(3, accepted).observed_at, decision: accepted },
+  ]);
+  const stale = await run(io, check(2, hold), { env, clock: () => NOW + 3 * 3600000 });
+  assert.equal(stale.status, "STALE_OBSERVATION");
+  assert.equal(stale.state_writes, 0);
+  for (let index = 4; index <= 29; index++) {
+    const result = await run(io, check(index, index % 2 === 0 ? hold : accepted), { env });
+    assert.equal(result.state_writes, 1);
+  }
+  const history = io.state.watchdog_recovery_history;
+  assert.equal(history.length, 24);
+  assert.equal(history[0].observed_at, check(6, hold).observed_at);
+  assert.equal(history.at(-1).observed_at, check(29, accepted).observed_at);
+  const mail = await run(io, check(30, hold, incident), { env });
+  assert.deepEqual([mail.state_writes, mail.smtp_attempts], [2, 1]);
+  assert.deepEqual(io.writes.at(-2).watchdog_recovery_history, io.state.watchdog_recovery_history);
+  assert.equal(io.state.watchdog_recovery_history.at(-1).observed_at, check(30, hold).observed_at);
+  const unconfirmed = await run(io, check(31, accepted, time => incident(time, "BROKEN")), {
+    env, send: async () => "SMTP_OUTCOME_UNKNOWN",
+  });
+  assert.equal(unconfirmed.status, "SMTP_OUTCOME_UNKNOWN");
+  const pending = await run(io, check(32, hold), { env });
+  assert.equal(pending.status, "DELIVERY_UNRESOLVED");
+  assert.deepEqual([pending.state_writes, pending.smtp_attempts], [0, 0]);
+  assert.equal(io.state.watchdog_recovery_history.at(-1).observed_at, check(31, accepted).observed_at);
+});
 test("UNKNOWN changes are actionable and never clear an existing incident", async () => {
   const io = memory(); await run(io);
   const r = incident(NOW + 3600000, "UNKNOWN"); r.observations[0].execution = null;

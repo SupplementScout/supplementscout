@@ -197,6 +197,14 @@ deadline. Both records survive. The observer still sends a single dispatch
 POST, and an ambiguous receipt-write failure stops the write attempt. The
 regression forces the runner to commit between the receipt read and write.
 
+With Watchdog recovery enabled, the existing notification CAS also retains
+up to 24 changes in recovery decision, including the occurrence, GitHub run
+ID and receipt outcome when known. Repeated decisions occupy one entry. This
+uses the normal notification state write and its existing size and timeout
+limits. A blocked or failed notification state write leaves the decision in
+the runtime report. The admission ledger remains authoritative for execution
+claims and dispatch outcomes.
+
 ## 18 December 2026 — Phase A controlled-test qualification
 
 The 17 December production build verified build-time OIDC and the exact

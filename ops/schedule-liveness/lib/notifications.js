@@ -7,12 +7,24 @@ const settings = require("../../../config/automation-reliability-watchdog.json")
 
 const RECIPIENT = "marcus@supplementscout.co.uk";
 const STATE_PATH = "phase-a/notification-state-v1.json";
+const RECOVERY_HISTORY_LIMIT = 24;
 const LIMITS = Object.freeze({ stateBytes: 32768, messageBytes: 8192, stateMs: 2000, smtpMs: 7000,
   notificationMs: 14000, handlerMs: 44000, maximumReads: 1, maximumWrites: 2, maximumSends: 1 });
 const PROFILES = new Map(targets(settings).filter(p => p.workflow).map(p =>
   [(p.platform ? p.name : String(p.id)) + ":" + p.workflow, p]));
 const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const code = value => typeof value === "string" && /^[A-Z][A-Z0-9_]{0,80}$/.test(value);
+function isIsoTimestamp(value) {
+  const time = typeof value === "string" ? Date.parse(value) : NaN;
+  return Number.isFinite(time) && new Date(time).toISOString() === value;
+}
+function recoveryDecision(result) {
+  const { status, scheduled_at = null, run_id = null, outcome_recorded = null } = result ?? {};
+  if (!code(status) || (scheduled_at !== null && !isIsoTimestamp(scheduled_at))
+    || (run_id !== null && (typeof run_id !== "string" || !/^[1-9]\d{0,18}$/.test(run_id)))
+    || (outcome_recorded !== null && typeof outcome_recorded !== "boolean")) return null;
+  return { status, scheduled_at, run_id, outcome_recorded };
+}
 function invalid() { throw new Error("NOTIFICATION_STATE_OR_OBSERVATION_INVALID"); }
 function profileKey(row) { return (row.retailer_id || row.name) + ":" + row.workflow; }
 function notificationConfigurationIssue(env) {
@@ -41,6 +53,16 @@ function validateState(state) {
     || !["RESERVED", "SMTP_REJECTED", "SMTP_TIMEOUT", "SMTP_OUTCOME_UNKNOWN", "SMTP_NOT_ATTEMPTED"].includes(state.pending.outcome)
     || !Number.isFinite(Date.parse(state.pending.started_at)) || !Array.isArray(state.pending.changes)
     || !state.pending.changes.length || state.pending.changes.length > PROFILES.size)) invalid();
+  const history = state.watchdog_recovery_history;
+  if (history !== undefined) {
+    if (!Array.isArray(history) || history.length > RECOVERY_HISTORY_LIMIT) invalid();
+    let previousAt = "";
+    for (const entry of history) {
+      if (!isIsoTimestamp(entry?.observed_at) || entry.observed_at <= previousAt
+        || !state.observed_at || entry.observed_at > state.observed_at || !recoveryDecision(entry.decision)) invalid();
+      previousAt = entry.observed_at;
+    }
+  }
   if (Buffer.byteLength(JSON.stringify(state)) > LIMITS.stateBytes) invalid();
   return state;
 }
@@ -197,6 +219,13 @@ async function notify({ report, env, store, send, coveredWatchdogGap, clock = Da
     if (state.observed_at && Date.parse(state.observed_at) >= Date.parse(report.observed_at)) return result("STALE_OBSERVATION");
     const { next, changes, watchdogGapDeferred } = changesFor(report, state, clock(), coveredWatchdogGap);
     const updated = { ...state, observed_at: report.observed_at };
+    if (env.SCHEDULE_ADMISSION_ENABLED === "true" && env.SCHEDULE_WATCHDOG_RECOVERY_ENABLED === "true") {
+      const decision = recoveryDecision(report.watchdog_recovery);
+      const history = state.watchdog_recovery_history ?? [];
+      if (decision && JSON.stringify(history.at(-1)?.decision) !== JSON.stringify(decision)) {
+        updated.watchdog_recovery_history = [...history.slice(1 - RECOVERY_HISTORY_LIMIT), { observed_at: report.observed_at, decision }];
+      }
+    }
     const hour = report.observed_at.slice(0, 13);
     if (!changes.length || state.last_email_hour === hour) {
       // Do not acknowledge deferred changes; they remain candidates on the next eligible observation.
