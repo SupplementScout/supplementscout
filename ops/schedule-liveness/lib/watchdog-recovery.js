@@ -4,15 +4,15 @@
 const { createHash } = require("node:crypto");
 const { REPOSITORY, WATCHDOG_WORKFLOW, RECOVERY_ACTIVE_STATUSES, createGithubMetadataClient } = require("./github-metadata");
 const { PLATFORM_EXECUTION, platformExecutionSucceeded } = require("./observe");
-const { assessScheduleRecovery, readScheduleEvidence, readScheduleRuns, recoveryChecks } = require("./recovery-policy");
+const { assessScheduleRecovery, readScheduleEvidence, recoveryChecks } = require("./recovery-policy");
 const { createAdmissionStore, readRecoveryReceipt, reserveScheduleAdmission, recordDispatchOutcome } = require("./recovery-admission");
 const config = require("../../../config/automation-reliability-watchdog.json");
 
 const MAX_STAGE_MS = 14000;
 const MIN_STAGE_MS = 12000;
 const CLAIM_AND_SEND_MS = 6500;
-// Two installation tokens, workflow and definition, two history reads, one dispatch, and two active-status scans.
-const MAX_RECOVERY_REQUESTS = 7 + 2 * RECOVERY_ACTIVE_STATUSES.length;
+// Two installation tokens, two workflow/definition/history reads, one dispatch, and two active-status scans.
+const MAX_RECOVERY_REQUESTS = 9 + 2 * RECOVERY_ACTIVE_STATUSES.length;
 const DISPATCH_IN_PROGRESS_MS = 30000;
 const ACCEPTED_RECOVERY_GRACE_MS = 30 * 60000;
 const CANDIDATE = "CANDIDATE_REQUIRES_SHARED_DURABLE_ADMISSION";
@@ -105,12 +105,15 @@ async function recoverWatchdog({ env, clock = Date.now, deadline, fetchImpl, jwt
   }
   if (recoveryDeadline - clock() < CLAIM_AND_SEND_MS) return { status: "WATCHDOG_RECOVERY_DEADLINE" };
 
-  // The write token is acquired only for a candidate. Recheck deliveries that could have arrived while minting it.
+  // The target or its run history may have changed while the write token was minted.
+  const workflowId = evidence.workflow.id;
   try {
-    const latestRuns = await readScheduleRuns(check, evidence.historySince, read);
-    evidence = { ...evidence, ...latestRuns, checkedAt: clock() };
+    evidence = await readScheduleEvidence(check, read, clock);
   } catch {
     return { status: "WATCHDOG_RECOVERY_METADATA_UNAVAILABLE", scheduled_at: scheduledAt };
+  }
+  if (evidence.workflow?.id !== workflowId || !workflowDefinitionMatches(evidence.definition, env.SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA)) {
+    return { status: "WATCHDOG_RECOVERY_WORKFLOW_DRIFT", scheduled_at: scheduledAt };
   }
   const latest = assessScheduleRecovery(check, evidence);
   if (latest.decision !== CANDIDATE) return { status: latest.decision, scheduled_at: scheduledAt };

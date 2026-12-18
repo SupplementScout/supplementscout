@@ -423,7 +423,8 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   const env = { ...ENV, VERCEL_ENV: "production", VERCEL_OIDC_TOKEN: "offline-runtime-token", SCHEDULE_ADMISSION_ENABLED: "true",
     SCHEDULE_WATCHDOG_RECOVERY_ENABLED: "true", SCHEDULE_WATCHDOG_WORKFLOW_BLOB_SHA: sha };
   function fixture({ errorAfterDispatch = false, ambiguousBlob = false, waiting = false, extraPermission = false,
-    raceOutcome = false, failOutcome = false, runDuringTokenMint = null, failFinalRead = false, finalReadMs = 0 } = {}) {
+    raceOutcome = false, failOutcome = false, runDuringTokenMint = null, failFinalRead = false, finalReadMs = 0,
+    workflowDuringTokenMint = {}, changeDefinitionDuringTokenMint = false } = {}) {
     let now = +NOW;
     let alternate, jobs, mintedWriteToken = false;
     let state = { version: 1, workflow: watchdog.workflow, records: [] }, version = 1;
@@ -484,10 +485,12 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
       }
       assert.equal(authorization, "Bearer read-token-fixture");
       assert.equal(options.method, "GET");
-      if (url.pathname === workflowUrl) return Response.json({ id: 501, path: workflowPath, state: "active" });
+      if (url.pathname === workflowUrl) return Response.json({ id: 501, path: workflowPath, state: "active",
+        ...(mintedWriteToken ? workflowDuringTokenMint : {}) });
       if (url.pathname === `/repos/${REPOSITORY}/contents/${workflowPath}`) {
         assert.equal(url.searchParams.get("ref"), "main");
-        return Response.json({ type: "file", path: workflowPath, sha, size: bytes.length, encoding: "base64", content: bytes.toString("base64") });
+        const content = mintedWriteToken && changeDefinitionDuringTokenMint ? Buffer.concat([bytes, Buffer.from("\n")]) : bytes;
+        return Response.json({ type: "file", path: workflowPath, sha, size: content.length, encoding: "base64", content: content.toString("base64") });
       }
       if (url.pathname === `/repos/${REPOSITORY}/actions/runs/72001/attempts/1/jobs`) {
         assert.equal(url.search, "?per_page=100&page=1");
@@ -566,7 +569,7 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
   assert.equal(recovered.outcome_recorded, true);
   assert.equal(admittedWhileSaving.outcomeWrites(), 2);
   assert.equal(admittedWhileSaving.dispatches.length, 1);
-  assert.equal(admittedWhileSaving.requests.length, 17);
+  assert.equal(admittedWhileSaving.requests.length, 19);
   const [acceptedIntent, execution] = admittedWhileSaving.examine();
   assert.equal(acceptedIntent.outcome.runId, execution.runId);
   assert.equal(acceptedIntent.dispatchId, execution.dispatchId);
@@ -599,6 +602,9 @@ test("Watchdog recovery sends one production-ref dispatch after a durable reserv
     [fixture({ runDuringTokenMint: "queued" }), "HOLD_EXISTING_ACTIVE_RUN"],
     [fixture({ runDuringTokenMint: "in_progress" }), "HOLD_EXISTING_ACTIVE_RUN"],
     [fixture({ runDuringTokenMint: "completed" }), "HOLD_NATIVE_DELIVERY_PRESENT"],
+    [fixture({ workflowDuringTokenMint: { state: "disabled_manually" } }), "HOLD_WORKFLOW_INACTIVE_OR_UNKNOWN"],
+    [fixture({ workflowDuringTokenMint: { id: 502 } }), "WATCHDOG_RECOVERY_WORKFLOW_DRIFT"],
+    [fixture({ changeDefinitionDuringTokenMint: true }), "WATCHDOG_RECOVERY_WORKFLOW_DRIFT"],
     [fixture({ failFinalRead: true }), "WATCHDOG_RECOVERY_METADATA_UNAVAILABLE"],
     [fixture({ finalReadMs: 8000 }), "WATCHDOG_RECOVERY_DEADLINE"],
     [fixture({ extraPermission: true }), "WATCHDOG_RECOVERY_CAPABILITY_UNAVAILABLE"],
