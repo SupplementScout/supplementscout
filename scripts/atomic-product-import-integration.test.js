@@ -1108,6 +1108,45 @@ test("real atomic import RPC scenarios on disposable PostgreSQL", { skip: !docke
       await applyArtifactPlan({ ...imageApply, approvalId: imageApproval.approvalId, pilotApply: true });
       assert.equal(psqlJson(container, database, "select to_jsonb(image) from public.products where slug='native-shopify-creatine-500g'"), exactImage);
 
+      const countedRow = {
+        ...row,
+        external_product_id: "10000000000010", external_variant_id: "20000000000010", external_sku: "COUNTED-CAPSULE-TEST",
+        product_name: "Native Shopify Test 200 Capsules", slug: "native-shopify-test-200-capsules",
+        external_url: new URL("/products/test-capsules?variant=20000000000010", retailer.website).href,
+        product_format: "capsule", pack_count: "1", image: "https://local.test/capsules.png",
+        merchant_image_url: "", shopify_image_capture_sha256: "",
+      };
+      countedRow.affiliate_url = countedRow.external_url;
+      const countedReview = {
+        ...reviewedRow, external_product_id: countedRow.external_product_id, external_variant_id: countedRow.external_variant_id,
+        product_name: countedRow.product_name, external_url: countedRow.external_url, affiliate_url: countedRow.affiliate_url,
+        pack_count: 1, product_format: "capsule", unit_count: 200, unit_type: "capsules",
+      };
+      const countedRows = normalizeCanonicalRetailerFeedRows([countedRow], {
+        safeCreate: true,
+        reviewedCatalogueProfile: { manifest: { kind: "reviewed-catalogue-package-v2", retailer,
+          target_environment: "STAGING", target_project_ref: "hxnrsyyqffztlvcrtgbf" },
+        profile: { row_count: 1, rows: [countedReview] } },
+      });
+      setSupabaseForTests(createStateClient({ retailer, products: [], product_variants: [], retailer_products: [], offers: [], price_history: [] }));
+      const countedDryRun = await runImportRows(countedRows, { mode: "feed", dryRun: true, safeCreate: true, rowsAlreadyNormalized: true });
+      assert.equal(countedDryRun.report.approvedRows.length, 1, JSON.stringify(countedDryRun.blockedRows));
+      const countedArtifact = writeDryRunArtifact(countedRows, countedDryRun, { artifactPath: path.join(artifactDirectory, "counted-default.json") });
+      const countedApply = { artifactPath: countedArtifact.artifactPath, planFingerprint: countedArtifact.artifact.plans[0].plan_fingerprint };
+      setSupabaseForTests(postgresRpcClient(container, database));
+      const countedApproval = await approveArtifactPlan(countedApply);
+      await applyArtifactPlan({ ...countedApply, approvalId: countedApproval.approvalId, pilotApply: true });
+      assert.deepEqual(psqlJson(container, database, `select jsonb_build_object(
+        'unit_count',p.unit_count,'unit_type',p.unit_type,'variant_key',v.variant_key,'variant_size',v.size_value)
+        from public.products p join public.product_variants v on v.product_id=p.id
+        where p.slug='native-shopify-test-200-capsules'`), {
+        unit_count: 200, unit_type: "capsules", variant_key: "default", variant_size: null,
+      });
+      await assert.rejects(
+        () => applyArtifactPlan({ ...countedApply, approvalId: countedApproval.approvalId, pilotApply: true }),
+        /approved import plan already consumed/i,
+      );
+
       const legacyState = psqlJson(container, database, `select jsonb_build_object(
         'retailer',(select jsonb_build_object('id',id,'name',name,'slug',slug,'website',website) from public.retailers where id=4),
         'product',(select jsonb_build_object('id',id,'name',name,'slug',slug,'brand',brand,'category',category,'is_active',is_active,'merged_into_product_id',merged_into_product_id,'product_format',product_format) from public.products where id=407),

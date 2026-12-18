@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "kind": "reviewed-catalogue-package-v2",
+  "target_environment": "PRODUCTION",
+  "target_project_ref": "aftboxmrdgyhizicfsfu",
+  "retailer": {
+    "id": 18,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 0
+  },
+  "authorized_at": "2026-12-18T20:11:35.646Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-production-count-parity-c79b4ae982",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-count-parity-c79b4ae982.csv",
+      "csv_sha256": "9d875112476e8cefba9044ce3b26296a026dee9a4ce7f1d05d813aa768598b55",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-count-parity-c79b4ae982-artifact.json",
+      "artifact_sha256": "5cc3d05666499b9c08121baaff6b959c3095271c14b19c1db80c26108316196c",
+      "row_count": 1,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 1,
+        "product_variants_create": 1,
+        "retailer_products_create": 1,
+        "offers_create": 1,
+        "price_history_create": 1
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677125677323",
+          "external_variant_id": "52105824698635",
+          "external_sku": "1141221",
+          "external_gtin": "8718774046101",
+          "external_url": "https://www.optimumnutrition.com/products/creatine-2500-capsules-elite?variant=52105824698635",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fcreatine-2500-capsules-elite%3Fvariant%3D52105824698635",
+          "action": "create_product_with_default_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Creatine",
+          "product_name": "Optimum Nutrition Creatine Capsules Elite Series - 200 capsules (100 Servings)",
+          "variant_name": "Default",
+          "flavour": null,
+          "size_value": null,
+          "size_unit": null,
+          "pack_count": 1,
+          "product_format": "capsule",
+          "price": 50,
+          "in_stock": true,
+          "unit_count": 200,
+          "unit_type": "capsules",
+          "source_row_fingerprint": "03b8e4d4d2685302d972a936a982d9c1c57cfdeb457f6aae9816288a180450b2",
+          "plan_fingerprint": "1673d126b5f7d1158a42a899a8a45e33"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}

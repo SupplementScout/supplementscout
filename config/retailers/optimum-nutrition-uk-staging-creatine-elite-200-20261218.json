@@ -1,0 +1,156 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "STAGING",
+  "target_project_ref": "hxnrsyyqffztlvcrtgbf",
+  "retailer": {
+    "id": 14,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 0
+  },
+  "authorized_at": "2026-12-18T20:11:32.985Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-staging-count-parity-c79b4ae982",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-count-parity-c79b4ae982.csv",
+      "csv_sha256": "9d875112476e8cefba9044ce3b26296a026dee9a4ce7f1d05d813aa768598b55",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-count-parity-c79b4ae982-artifact.json",
+      "artifact_sha256": "72c60e7e5890209076ae56416c903d3f85d51dd65c767b6cccfb3b5b1bbc1af4",
+      "row_count": 1,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 1,
+        "product_variants_create": 1,
+        "retailer_products_create": 1,
+        "offers_create": 1,
+        "price_history_create": 1
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677125677323",
+          "external_variant_id": "52105824698635",
+          "external_sku": "1141221",
+          "external_gtin": "8718774046101",
+          "external_url": "https://www.optimumnutrition.com/products/creatine-2500-capsules-elite?variant=52105824698635",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fcreatine-2500-capsules-elite%3Fvariant%3D52105824698635",
+          "action": "create_product_with_default_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Creatine",
+          "product_name": "Optimum Nutrition Creatine Capsules Elite Series - 200 capsules (100 Servings)",
+          "variant_name": "Default",
+          "flavour": null,
+          "size_value": null,
+          "size_unit": null,
+          "pack_count": 1,
+          "product_format": "capsule",
+          "price": 50,
+          "in_stock": true,
+          "unit_count": 200,
+          "unit_type": "capsules",
+          "source_row_fingerprint": "8942e1d8b54ac9f0e906e6ec94140ff4ed6048c3c63e2bdb9256ed8f6cb6e890",
+          "external_options": {
+            "Title": "Default Title"
+          },
+          "option_roles": {
+            "flavour": null,
+            "physical_size": null,
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 1,
+            "meaningful_variant_axes": []
+          },
+          "canonical_identity_evidence": {
+            "contract_version": "1",
+            "binding": {
+              "retailer_id": "14",
+              "external_product_id": "10677125677323",
+              "external_variant_id": "52105824698635",
+              "source_row_fingerprint": "8942e1d8b54ac9f0e906e6ec94140ff4ed6048c3c63e2bdb9256ed8f6cb6e890",
+              "brand": "Optimum Nutrition",
+              "product_identity": "Optimum Nutrition Creatine Capsules Elite Series - 200 capsules (100 Servings)",
+              "external_gtin": "8718774046101",
+              "external_sku": "1141221",
+              "package_authorized_at": "2026-12-18T20:11:32.985Z"
+            },
+            "raw_source_facts": [
+              {
+                "fact_id": "manufacturer-title-option",
+                "role": "pack_structure",
+                "source_key": "Title",
+                "raw_value": "Default Title",
+                "source_row_fingerprint": "8942e1d8b54ac9f0e906e6ec94140ff4ed6048c3c63e2bdb9256ed8f6cb6e890"
+              }
+            ],
+            "external_evidence_facts": [
+              {
+                "fact_id": "manufacturer-net-count",
+                "role": "container_count",
+                "normalized_value": "200",
+                "unit": "capsules",
+                "evidence_source_type": "manufacturer_structured_data",
+                "source_url": "https://www.optimumnutrition.com/en-gb/products/creatine-2500-capsules-elite.js",
+                "captured_at": "2026-12-18T20:11:10.316Z",
+                "source_content_sha256": "3ddd447505479f57f170be653bdcc6e7f39d53f59f99207c1315b3cea3536e32",
+                "identity_binding": {
+                  "brand": "Optimum Nutrition",
+                  "product_identity": "Optimum Nutrition Creatine Capsules Elite Series - 200 capsules (100 Servings)",
+                  "external_gtin": "8718774046101",
+                  "external_sku": "1141221",
+                  "pack_configuration": "One Elite Series container of 200 capsules"
+                }
+              }
+            ],
+            "derived_facts": [],
+            "canonical_selected_facts": [
+              {
+                "role": "container_count",
+                "selected_fact_id": "manufacturer-net-count",
+                "normalized_value": "200",
+                "unit": "capsules",
+                "evidence_review_decision": "ACCEPT_FOR_CANONICAL_IDENTITY"
+              }
+            ],
+            "conflict_records": [],
+            "evidence_review_decision": {
+              "decision": "ACCEPT_EXACT_FACTS_FOR_CANONICAL_IDENTITY",
+              "reviewed_fact_ids": [
+                "manufacturer-net-count"
+              ],
+              "reviewed_by": "supplementscout-source-audit",
+              "reviewed_at": "2026-12-18T20:11:32.985Z",
+              "decision_evidence_sha256": "e8d9073b7da84078a1b3f95d46a41d73a13c1dccb93ccaabd203c1d5e51258a2"
+            }
+          },
+          "plan_fingerprint": "157b37beb20ac4d2161eb187d3bceb13"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}
