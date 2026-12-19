@@ -1,0 +1,937 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "STAGING",
+  "target_project_ref": "hxnrsyyqffztlvcrtgbf",
+  "retailer": {
+    "id": 14,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 3.99
+  },
+  "authorized_at": "2026-12-18T21:33:13.456Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-staging-verified-parent-8600728545",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-verified-parent-8600728545.csv",
+      "csv_sha256": "3270994f4c36172f94c8bcaf7c7666e7cf65f3c70c0938016387460c4b5186e2",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-verified-parent-8600728545-artifact.json",
+      "artifact_sha256": "13d9c8e98600dc0a3272b0b83bb29ea0ccdb91cd2a2478cf46bff5b4710fea67",
+      "row_count": 18,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 4,
+        "product_variants_create": 18,
+        "retailer_products_create": 18,
+        "offers_create": 18,
+        "price_history_create": 18
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677124825355",
+          "external_variant_id": "52105827156235",
+          "external_sku": "1143070",
+          "external_gtin": "5060751995302",
+          "external_url": "https://www.optimumnutrition.com/products/clear-protein-100-plant-protein-isolate-powder?variant=52105827156235",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fclear-protein-100-plant-protein-isolate-powder%3Fvariant%3D52105827156235",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1222,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Clear Protein 100% Plant Protein Isolate Powder - 280g (10 Servings)",
+          "variant_name": "Lime Sorbet / 280 g (10 servings)",
+          "flavour": "Lime Sorbet",
+          "size_value": 280,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 25,
+          "in_stock": false,
+          "source_row_fingerprint": "40326da9d2c95e804801904d735a39a97b6e5751e8be66b1fab5ee85edee4353",
+          "external_options": {
+            "Flavour": "Lime Sorbet",
+            "Size": "280 g (10 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Lime Sorbet"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "280 g (10 servings)",
+              "size_value": "280",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 2,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "78871d755c457d90426e90c50f7b3e60"
+        },
+        {
+          "review_row": 3,
+          "external_product_id": "10677126103307",
+          "external_variant_id": "52105828598027",
+          "external_sku": "1151833",
+          "external_gtin": "5060751997320",
+          "external_url": "https://www.optimumnutrition.com/products/platinum-pump-pre-workout-caffeine-free-powder?variant=52105828598027",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fplatinum-pump-pre-workout-caffeine-free-powder%3Fvariant%3D52105828598027",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1225,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Pre Workout",
+          "product_name": "Optimum Nutrition Platinum Pump Pre-Workout Caffeine-Free Powder - 380g (20 Servings)",
+          "variant_name": "Blue Raspberry / 380 g (20 servings)",
+          "flavour": "Blue Raspberry",
+          "size_value": 380,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 30,
+          "in_stock": false,
+          "source_row_fingerprint": "7cb4219ef7b009fdf00b2288f61c3bb9e0d7f80fcd9e578a22971797ae374cf6",
+          "external_options": {
+            "Flavour": "Blue Raspberry",
+            "Size": "380 g (20 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Blue Raspberry"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "380 g (20 servings)",
+              "size_value": "380",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 2,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "cd464ea4850f592fc800d4187053eff1"
+        },
+        {
+          "review_row": 4,
+          "external_product_id": "10677126562059",
+          "external_variant_id": "52105827057931",
+          "external_sku": "1159293",
+          "external_gtin": "5060751997955",
+          "external_url": "https://www.optimumnutrition.com/products/clear-whey-protein-isolate-collagen-powder?variant=52105827057931",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fclear-whey-protein-isolate-collagen-powder%3Fvariant%3D52105827057931",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1226,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Clear Whey Protein Isolate + Collagen Powder - 240g (10 Servings)",
+          "variant_name": "Summer Fruit Ice Tea / 240 g (10 servings)",
+          "flavour": "Summer Fruit Ice Tea",
+          "size_value": 240,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 20,
+          "in_stock": true,
+          "source_row_fingerprint": "5ff07e589943b32491a685337b233a16af416bd69770838397899c159a34ba8f",
+          "external_options": {
+            "Flavour": "Summer Fruit Ice Tea",
+            "Size": "240 g (10 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Summer Fruit Ice Tea"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "240 g (10 servings)",
+              "size_value": "240",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 2,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "7a244404cb6f8edd6c2662b7cd797902"
+        },
+        {
+          "review_row": 5,
+          "external_product_id": "10677127708939",
+          "external_variant_id": "52105826959627",
+          "external_sku": "1159854",
+          "external_gtin": "5060751998044",
+          "external_url": "https://www.optimumnutrition.com/products/electrolyte-powder?variant=52105826959627",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Felectrolyte-powder%3Fvariant%3D52105826959627",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1229,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Amino Acids",
+          "product_name": "Optimum Nutrition Electrolyte Powder - 264g (33 Servings)",
+          "variant_name": "Lemon / 264 g (33 servings)",
+          "flavour": "Lemon",
+          "size_value": 264,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 10,
+          "in_stock": true,
+          "source_row_fingerprint": "70a7fd6cfb143515b53bfc105fb92042abc7cab1551d0bd729e7b1b2272f0279",
+          "external_options": {
+            "Flavour": "Lemon",
+            "Size": "264 g (33 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Lemon"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "264 g (33 servings)",
+              "size_value": "264",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 3,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "24e84f5d427b0696d227cb2a9451b0f7"
+        },
+        {
+          "review_row": 6,
+          "external_product_id": "10677127708939",
+          "external_variant_id": "53198152958219",
+          "external_sku": "1168643",
+          "external_gtin": "5060751999300",
+          "external_url": "https://www.optimumnutrition.com/products/electrolyte-powder?variant=53198152958219",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Felectrolyte-powder%3Fvariant%3D53198152958219",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1229,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Amino Acids",
+          "product_name": "Optimum Nutrition Electrolyte Powder - 264g (33 Servings)",
+          "variant_name": "Orange / 264 g (33 servings)",
+          "flavour": "Orange",
+          "size_value": 264,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 10,
+          "in_stock": true,
+          "source_row_fingerprint": "02b46e5123f19c39defe406a8ffc4a703a1256e7e127e08f6d0749796db41f42",
+          "external_options": {
+            "Flavour": "Orange",
+            "Size": "264 g (33 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Orange"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "264 g (33 servings)",
+              "size_value": "264",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 3,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "db5ee81d792b5d0b4156432755cdce32"
+        },
+        {
+          "review_row": 7,
+          "external_product_id": "10793542811915",
+          "external_variant_id": "52542242226443",
+          "external_sku": "1163073",
+          "external_gtin": "5060751998358",
+          "external_url": "https://www.optimumnutrition.com/products/whey-protein-powder-100-concentrate-eu?variant=52542242226443",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fwhey-protein-powder-100-concentrate-eu%3Fvariant%3D52542242226443",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1230,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Whey Protein Powder 100% Concentrate",
+          "variant_name": "Strawberry / 870 g (29 servings)",
+          "flavour": "Strawberry",
+          "size_value": 870,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 35,
+          "in_stock": true,
+          "source_row_fingerprint": "408ef9f19ba4bb6b4e12f0f5704d59239c2114b0e3b95a5df1c4bf489104f8da",
+          "external_options": {
+            "Flavour": "Strawberry",
+            "Size": "870 g (29 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Strawberry"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "870 g (29 servings)",
+              "size_value": "870",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 3,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "cb95197c12d7e0718e96b3cd8a9a510a"
+        },
+        {
+          "review_row": 8,
+          "external_product_id": "10964416397579",
+          "external_variant_id": "53128208646411",
+          "external_sku": "1168244",
+          "external_gtin": "5060751999218",
+          "external_url": "https://www.optimumnutrition.com/products/clear-protein-powder?variant=53128208646411",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fclear-protein-powder%3Fvariant%3D53128208646411",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1231,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Clear Protein Powder",
+          "variant_name": "Blackcurrant / 240 g (10 servings)",
+          "flavour": "Blackcurrant",
+          "size_value": 240,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 21,
+          "in_stock": true,
+          "source_row_fingerprint": "75672b14d6caec8ee30a562499f24eff2f84a63618ff4361d2cc8198e43e773d",
+          "external_options": {
+            "Flavour": "Blackcurrant",
+            "Size": "240 g (10 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Blackcurrant"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "240 g (10 servings)",
+              "size_value": "240",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "e15ef4071a0cf64ff3efdee238156d38"
+        },
+        {
+          "review_row": 9,
+          "external_product_id": "10964416397579",
+          "external_variant_id": "53128275427595",
+          "external_sku": "1168243",
+          "external_gtin": "5060751999195",
+          "external_url": "https://www.optimumnutrition.com/products/clear-protein-powder?variant=53128275427595",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fclear-protein-powder%3Fvariant%3D53128275427595",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1231,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Clear Protein Powder",
+          "variant_name": "Mango & Passionfruit / 240 g (10 servings)",
+          "flavour": "Mango & Passionfruit",
+          "size_value": 240,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 21,
+          "in_stock": true,
+          "source_row_fingerprint": "01046242055d9e430ebfe7603eef39d5d02935205ba5cb992e05f339d82e1cf2",
+          "external_options": {
+            "Flavour": "Mango & Passionfruit",
+            "Size": "240 g (10 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Mango & Passionfruit"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "240 g (10 servings)",
+              "size_value": "240",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "b7fc9400214313613dae9ab2b21f48ed"
+        },
+        {
+          "review_row": 10,
+          "external_product_id": "10677126660363",
+          "external_variant_id": "52105832988939",
+          "external_sku": "1142047",
+          "external_gtin": "5060751994619",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-eu?variant=52105832988939",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-whey-protein-powder-eu%3Fvariant%3D52105832988939",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1227,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Gold Standard 100% Whey Protein Powder 300 g 300 g",
+          "variant_name": "Delicious Strawberry / 300 g (10 servings)",
+          "flavour": "Delicious Strawberry",
+          "size_value": 300,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 24,
+          "in_stock": true,
+          "source_row_fingerprint": "bb2c4a662c53c80027c84e94aa893ad26f780d12a43298027c5fc89f022bbf66",
+          "external_options": {
+            "Flavour": "Delicious Strawberry",
+            "Size": "300 g (10 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Delicious Strawberry"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "300 g (10 servings)",
+              "size_value": "300",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 37,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "e1bcd5e9feda7cf7e8435bd0693e1378"
+        },
+        {
+          "review_row": 11,
+          "external_product_id": "10677127479563",
+          "external_variant_id": "52105829384459",
+          "external_sku": "1160980",
+          "external_gtin": "5060751998136",
+          "external_url": "https://www.optimumnutrition.com/products/serious-mass-weight-gainer-protein-powder-eu?variant=52105829384459",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fserious-mass-weight-gainer-protein-powder-eu%3Fvariant%3D52105829384459",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1228,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Mass Gainer",
+          "product_name": "Optimum Nutrition Serious Mass Weight Gainer Protein Powder 1340 g 1340 g",
+          "variant_name": "Chocolate / 1.34 kg (4 servings)",
+          "flavour": "Chocolate",
+          "size_value": 1340,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 32,
+          "in_stock": true,
+          "source_row_fingerprint": "f69a68fe9ee26c698b744319f7e8219eb37eec00b26e590ddb503ae3f6e97348",
+          "external_options": {
+            "Flavour": "Chocolate",
+            "Size": "1.34 kg (4 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Chocolate"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "1.34 kg (4 servings)",
+              "size_value": "1340",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 15,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "96b1f66e665525b6afcfee0de8f17ff5"
+        },
+        {
+          "review_row": 12,
+          "external_product_id": "10677126332683",
+          "external_variant_id": "52105827221771",
+          "external_sku": "1118263",
+          "external_gtin": "5060751993438",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-plant-based-protein-powder-elite?variant=52105827221771",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-plant-based-protein-powder-elite%3Fvariant%3D52105827221771",
+          "action": "create_product_with_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Gold Standard 100% Plant Based Protein Powder - Elite Series - 684g (21 Servings)",
+          "variant_name": "Vanilla / 684 g (21 servings)",
+          "flavour": "Vanilla",
+          "size_value": 684,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 33,
+          "in_stock": true,
+          "source_row_fingerprint": "8f59fe856f52cdb4a59e83aeb999319871c149c4e8dfff4f8e335bf7d62443ba",
+          "external_options": {
+            "flavour": "Vanilla",
+            "size": "684 g (21 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "flavour",
+              "source_value": "Vanilla"
+            },
+            "physical_size": {
+              "source_key": "size",
+              "source_value": "684 g (21 servings)",
+              "size_value": "684",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 1,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "7e634483a067d72018c161394cc38943"
+        },
+        {
+          "review_row": 13,
+          "external_product_id": "10793542811915",
+          "external_variant_id": "52542242193675",
+          "external_sku": "1163074",
+          "external_gtin": "5060751998365",
+          "external_url": "https://www.optimumnutrition.com/products/whey-protein-powder-100-concentrate-eu?variant=52542242193675",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fwhey-protein-powder-100-concentrate-eu%3Fvariant%3D52542242193675",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1230,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Whey Protein Powder 100% Concentrate",
+          "variant_name": "Chocolate / 899 g (29 servings)",
+          "flavour": "Chocolate",
+          "size_value": 899,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 35,
+          "in_stock": true,
+          "source_row_fingerprint": "1fc1c57b88335884091253cd62bb060b3c796c5567af2156ddc4015d92bffcde",
+          "external_options": {
+            "Flavour": "Chocolate",
+            "Size": "899 g (29 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Chocolate"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "899 g (29 servings)",
+              "size_value": "899",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 3,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "cfc3537d89941644616da6b4e88be6f1"
+        },
+        {
+          "review_row": 14,
+          "external_product_id": "10964416397579",
+          "external_variant_id": "53128275362059",
+          "external_sku": "1168246",
+          "external_gtin": "5060751999225",
+          "external_url": "https://www.optimumnutrition.com/products/clear-protein-powder?variant=53128275362059",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fclear-protein-powder%3Fvariant%3D53128275362059",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1231,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Clear Protein Powder",
+          "variant_name": "Blackcurrant / 480 g (20 servings)",
+          "flavour": "Blackcurrant",
+          "size_value": 480,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 35,
+          "in_stock": true,
+          "source_row_fingerprint": "4b6895f653f3ead31817759248ba278430859e5091186d9de0c57f5183c8dbd6",
+          "external_options": {
+            "Flavour": "Blackcurrant",
+            "Size": "480 g (20 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Blackcurrant"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "480 g (20 servings)",
+              "size_value": "480",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "de4ceebb8f953e8df468e26b466cdb6a"
+        },
+        {
+          "review_row": 15,
+          "external_product_id": "10964416397579",
+          "external_variant_id": "53128275394827",
+          "external_sku": "1168247",
+          "external_gtin": "5060751999249",
+          "external_url": "https://www.optimumnutrition.com/products/clear-protein-powder?variant=53128275394827",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fclear-protein-powder%3Fvariant%3D53128275394827",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1231,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Clear Protein Powder",
+          "variant_name": "Peach / 480 g (20 servings)",
+          "flavour": "Peach",
+          "size_value": 480,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 35,
+          "in_stock": true,
+          "source_row_fingerprint": "6fdb627b6371f9b88f8fbb656a7acbedfc6f0d07c5b24f113ca9f06159976e07",
+          "external_options": {
+            "Flavour": "Peach",
+            "Size": "480 g (20 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Peach"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "480 g (20 servings)",
+              "size_value": "480",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "3b4f7154cc54dfdf22cf7545e3757687"
+        },
+        {
+          "review_row": 16,
+          "external_product_id": "10964416397579",
+          "external_variant_id": "53128275460363",
+          "external_sku": "1168245",
+          "external_gtin": "5060751999201",
+          "external_url": "https://www.optimumnutrition.com/products/clear-protein-powder?variant=53128275460363",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fclear-protein-powder%3Fvariant%3D53128275460363",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1231,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Clear Protein Powder",
+          "variant_name": "Mango & Passionfruit / 480 g (20 servings)",
+          "flavour": "Mango & Passionfruit",
+          "size_value": 480,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 35,
+          "in_stock": true,
+          "source_row_fingerprint": "bc55ae39535c6eaf7b2cbfe62fe0f66f42bf6691656b3db1be550d22f9d8834a",
+          "external_options": {
+            "Flavour": "Mango & Passionfruit",
+            "Size": "480 g (20 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Mango & Passionfruit"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "480 g (20 servings)",
+              "size_value": "480",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "ad5fec3729e1e15cd816a00c981b06df"
+        },
+        {
+          "review_row": 17,
+          "external_product_id": "10677126660363",
+          "external_variant_id": "52105833087243",
+          "external_sku": "1158041",
+          "external_gtin": "5060751997801",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-eu?variant=52105833087243",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-whey-protein-powder-eu%3Fvariant%3D52105833087243",
+          "action": "create_product_with_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Gold Standard 100% Whey Protein Powder 600 g",
+          "variant_name": "Banana Cream / 600 g (20 servings)",
+          "flavour": "Banana Cream",
+          "size_value": 600,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 40,
+          "in_stock": true,
+          "source_row_fingerprint": "272f80ec250c0a59e478fe7b1f709b5d8e1ece06b67320906889364e7390d972",
+          "external_options": {
+            "Flavour": "Banana Cream",
+            "Size": "600 g (20 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Banana Cream"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "600 g (20 servings)",
+              "size_value": "600",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 37,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "b0c7349fc4dcad9f590d10a0c8923099"
+        },
+        {
+          "review_row": 18,
+          "external_product_id": "10677127020811",
+          "external_variant_id": "52105825943819",
+          "external_sku": "1158019",
+          "external_gtin": "5060751997788",
+          "external_url": "https://www.optimumnutrition.com/products/micronised-creatine-powder?variant=52105825943819",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fmicronised-creatine-powder%3Fvariant%3D52105825943819",
+          "action": "create_product_with_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Creatine",
+          "product_name": "Optimum Nutrition Micronised Creatine Powder 187 g",
+          "variant_name": "UnFlavoured / 187 g (55 servings)",
+          "flavour": "UnFlavoured",
+          "size_value": 187,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 14,
+          "in_stock": true,
+          "source_row_fingerprint": "5ef57e07a2f478a72d428a9631898ab8a1bec012a1fc1515f31318c57e5d7642",
+          "external_options": {
+            "Flavour": "UnFlavoured",
+            "Size": "187 g (55 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "UnFlavoured"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "187 g (55 servings)",
+              "size_value": "187",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 8,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "5daad6aa10aad632135d7db19a50fb4d"
+        },
+        {
+          "review_row": 19,
+          "external_product_id": "10677127119115",
+          "external_variant_id": "52105839378699",
+          "external_sku": "1153548",
+          "external_gtin": "5060751997467",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-isolate-whey-protein-powder-eu?variant=52105839378699",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-isolate-whey-protein-powder-eu%3Fvariant%3D52105839378699",
+          "action": "create_product_with_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Gold Standard 100% Isolate Whey Protein powder 450 g",
+          "variant_name": "Chocolate / 450 g (15 servings)",
+          "flavour": "Chocolate",
+          "size_value": 450,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 38,
+          "in_stock": true,
+          "source_row_fingerprint": "e5912ea6fe06ce3150b64e844f6b15a758dc74c35a2bcb504f02c83c96560976",
+          "external_options": {
+            "Flavour": "Chocolate",
+            "Size": "450 g (15 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Chocolate"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "450 g (15 servings)",
+              "size_value": "450",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 4,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "f5904128be246907ba649cc4c8f42cbc"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}

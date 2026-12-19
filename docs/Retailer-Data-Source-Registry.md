@@ -600,12 +600,22 @@ and public page checks passed. All four replay checks stopped before an
 approval or write. The initial history entries match the published amounts.
 The entries lack verified observation metadata.
 
-Of the 68 candidates after that release, protected planning accepted 20
-more on each target, of which two have confirmed out-of-stock status.
-The owner approved the four exact artifacts. Four new products and 20 new
-variants, mappings, offers and history rows are planned per target.
-Production requires staging execution, independent postflight, replay
-protection, current storefront evidence and an eligible capacity window.
+Of the 68 candidates after that release, the two free-delivery rows from
+[PR #728](https://github.com/SupplementScout/supplementscout/pull/728)
+passed staging, independent postflight and replay. The executor rejected
+the paid profile before creating approval rows or writing catalogue data.
+It allows one new canonical parent per source product family within a
+package.
+
+The owner approved six replacement artifacts for the 18 original paid
+rows and four confirmed creatine and isolate sizes. The packages now have
+18, 2 and 2 rows per target. They plan eight new products and 22 variants,
+mappings, offers and initial price history entries on each target. The
+exact executor preflight passed for all six artifacts without writes.
+The two free-delivery profiles retain their original approval. A fresh UK
+storefront read on 19 December confirmed GBP prices and stock for all 24.
+Production requires staged execution, independent postflight, replay checks,
+current storefront evidence and an eligible capacity window.
 
 - **Status** Staging canary passed. The
   [Awin programme](https://ui.awin.com/merchant-profile/19863) is advertiser

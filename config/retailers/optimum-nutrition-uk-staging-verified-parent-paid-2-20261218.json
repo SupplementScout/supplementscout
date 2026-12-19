@@ -1,0 +1,153 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "STAGING",
+  "target_project_ref": "hxnrsyyqffztlvcrtgbf",
+  "retailer": {
+    "id": 14,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 3.99
+  },
+  "authorized_at": "2026-12-18T21:33:14.666Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-staging-verified-parent-8188f9649c",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-verified-parent-8188f9649c.csv",
+      "csv_sha256": "59ea90efa3b6c4f5b0544c3d0490e4338e845afe3907d8319498c2b19a5c8a2c",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-staging-verified-parent-8188f9649c-artifact.json",
+      "artifact_sha256": "4232981e77641a43dba13ddc38056f97bcd20c9d986b6c638d3ac67d44a3417a",
+      "row_count": 2,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 2,
+        "product_variants_create": 2,
+        "retailer_products_create": 2,
+        "offers_create": 2,
+        "price_history_create": 2
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677126660363",
+          "external_variant_id": "52105832169739",
+          "external_sku": "1158040",
+          "external_gtin": "5060751997795",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-eu?variant=52105832169739",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-whey-protein-powder-eu%3Fvariant%3D52105832169739",
+          "action": "create_product_with_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition Gold Standard 100% Whey Protein Powder 620 g",
+          "variant_name": "Double Rich Chocolate / 620 g (20 servings)",
+          "flavour": "Double Rich Chocolate",
+          "size_value": 620,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 40,
+          "in_stock": true,
+          "source_row_fingerprint": "5071d7ff89a9027471c51f7ef5ae322ace199c30a39c7b630861594b66247bd8",
+          "external_options": {
+            "Flavour": "Double Rich Chocolate",
+            "Size": "620 g (20 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Double Rich Chocolate"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "620 g (20 servings)",
+              "size_value": "620",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 37,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "ae48ec994775307e785b75aece874ae4"
+        },
+        {
+          "review_row": 3,
+          "external_product_id": "10677127020811",
+          "external_variant_id": "52105826009355",
+          "external_sku": "1160421",
+          "external_gtin": "5060751998105",
+          "external_url": "https://www.optimumnutrition.com/products/micronised-creatine-powder?variant=52105826009355",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fmicronised-creatine-powder%3Fvariant%3D52105826009355",
+          "action": "create_product_with_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Creatine",
+          "product_name": "Optimum Nutrition Micronised Creatine Powder 247.5 g",
+          "variant_name": "Fruit Punch / 247.5 g (55 servings)",
+          "flavour": "Fruit Punch",
+          "size_value": 247.5,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 16,
+          "in_stock": true,
+          "source_row_fingerprint": "aac8cd3bf634c59ea5046d3e9b9e2b4c1fc470a30691e2ddb7b4b560909b91ec",
+          "external_options": {
+            "Flavour": "Fruit Punch",
+            "Size": "247.5 g (55 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Fruit Punch"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "247.5 g (55 servings)",
+              "size_value": "247.5",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 8,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "ed8ea81accf3c53d5dbdfdbbda2dccf9"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}
