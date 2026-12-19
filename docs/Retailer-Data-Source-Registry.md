@@ -580,8 +580,8 @@ Products with at least 2 active retailers.
 
 ## Optimum Nutrition UK current record - 19 December 2026
 
-The independent production readback records 77 offers and mappings across
-37 canonical products and 77 distinct variants. Seventy-four offers are in
+The independent production readback records 81 offers and mappings across
+37 canonical products and 81 distinct variants. Seventy-eight offers are in
 stock. Fifteen have free standard mainland delivery.
 Option parsing for a gram or kilogram value followed by servings now has
 staging validation and executor parity. The selected migration from
@@ -615,19 +615,22 @@ A fresh UK storefront read confirmed GBP prices and availability for all
 The initial history amounts match the published offers. The history rows
 still require verified observation metadata.
 
-The full GBP accounting is 77 published, four individually bound variants
-approved for staged release, 145 held and 11 excluded. The four variants
-belong to the independently confirmed 600 g Whey and 247.5 g and 360 g
-creatine parents. All four have current UK commercial evidence and
-passed protected planning on each target.
+The full GBP accounting is 81 published, 145 held and 11 excluded.
+[PR #730](https://github.com/SupplementScout/supplementscout/pull/730)
+released four exact variants on the 600 g Whey and 247.5 g and 360 g
+creatine parents. All four passed on staging and production, including
+independent postflight and a replay with zero writes. All four public
+pages passed.
 
-An offline preparation verified the 77 exact Awin to Shopify bindings
+An offline preparation verified all 81 exact Awin to Shopify bindings
 using the existing CSV projection. The standard Awin 118097 export omits
 delivery charges and update timestamps for all 237 rows. Its stock status
-and quantity agree for every row. The independent stock boolean conflicts
-with them on 69. Activation requires an authenticated endpoint, admissible
-source freshness, exact approved bindings, an isolated rehearsal,
-Review Queue and Watchdog coverage, and live natural execution evidence.
+and quantity agree for every row. The separate stock boolean conflicts
+with them on 69. The feed URL secret is present in production-readonly.
+The manual source qualification is read-only and reports aggregate facts.
+Activation requires admissible source freshness, exact approved bindings,
+an isolated rehearsal, Review Queue and Watchdog coverage, and live
+natural execution evidence.
 
 - **Status** Staging canary passed. The
   [Awin programme](https://ui.awin.com/merchant-profile/19863) is advertiser
