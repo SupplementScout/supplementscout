@@ -618,6 +618,8 @@ function. The automatic Review Queue publisher and Watchdog bindings are
 absent for this retailer. Scheduled updates and their first natural
 production verification remain pending.
 
+### Earlier catalogue checkpoints
+
 The earlier independent production checkpoint recorded 81 offers and
 mappings across 37 canonical products and 81 variants.
 Seventy-eight offers were in stock. Fifteen had free standard mainland delivery.
@@ -662,8 +664,9 @@ creatine parents. All four passed on staging and production, including
 independent postflight and a replay with zero writes. All four public
 pages passed.
 
-Of the 145 held, 44 lack the exact UK variant, 28 conflict with their
-canonical dimensions or public product identity, and nine have a source
+Of the 145 rows held at that checkpoint, 44 lacked the exact UK variant,
+28 conflicted with their canonical dimensions or public product identity,
+and nine had a source
 barcode conflict. These holds require source or catalogue evidence.
 The same 11 ready-to-test bottle, can and bar plans passed the production
 V2 read-only check and failed its older plan validator, which restricts
@@ -683,8 +686,8 @@ before writing business records because its counted-container branch
 recognised tablets and capsules only. The unused approval expired at
 08:26:12 UTC on 19 December. A scoped staging repair for exact sachet counts
 passed local projection checks and a protected rehearsal with rollback.
-Production execution of this offer remains conditional on a successful
-staging execution and independent postflight.
+The offer later passed staging execution and independent postflight.
+It was published in PR #740.
 
 The owner-approved shared V3 dimensions migration in
 [PR #738](https://github.com/SupplementScout/supplementscout/pull/738) advanced
@@ -717,7 +720,8 @@ catalogue product title agree. The only variant is an untyped Default.
 Protected staging and production validation blocked its new mapping.
 Forty-four rows lack an exact UK variant or link and 77 have no confirmed
 existing target. Seven staged offers with distinct sellable identities
-passed production V3 read-only validation and await exact approval.
+passed production V3 read-only validation. PR #740 released their
+owner-approved manifests for production.
 
 An offline preparation verified all 81 exact Awin to Shopify bindings
 using the existing CSV projection. The standard Awin 118097 export omits
