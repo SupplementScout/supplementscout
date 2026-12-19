@@ -578,13 +578,11 @@ Products with at least 2 active retailers.
   readback and all 20 public product pages passed. Original rows 3 and 5 remain
   excluded.
 
-## Optimum Nutrition UK current record - 18 December 2026
+## Optimum Nutrition UK current record - 19 December 2026
 
-The current production readback records 53 offers and mappings across 29
-canonical products and 53 distinct variants. Fifty-two offers are in stock.
-Thirteen have free standard mainland delivery. The previous 36 offers
-included the Creatine Elite 200 capsule offer from
-[PR #725](https://github.com/SupplementScout/supplementscout/pull/725).
+The independent production readback records 77 offers and mappings across
+37 canonical products and 77 distinct variants. Seventy-four offers are in
+stock. Fifteen have free standard mainland delivery.
 Option parsing for a gram or kilogram value followed by servings now has
 staging validation and executor parity. The selected migration from
 [PR #726](https://github.com/SupplementScout/supplementscout/pull/726)
@@ -607,15 +605,29 @@ the paid profile before creating approval rows or writing catalogue data.
 It allows one new canonical parent per source product family within a
 package.
 
-The owner approved six replacement artifacts for the 18 original paid
-rows and four confirmed creatine and isolate sizes. The packages now have
-18, 2 and 2 rows per target. They plan eight new products and 22 variants,
-mappings, offers and initial price history entries on each target. The
-exact executor preflight passed for all six artifacts without writes.
-The two free-delivery profiles retain their original approval. A fresh UK
-storefront read on 19 December confirmed GBP prices and stock for all 24.
-Production requires staged execution, independent postflight, replay checks,
-current storefront evidence and an eligible capacity window.
+[PR #729](https://github.com/SupplementScout/supplementscout/pull/729)
+released the six owner-approved replacement artifacts. All 22 paid rows
+passed staging and production apply, independent postflight and replay.
+The two previously approved free-delivery offers also completed production.
+A fresh UK storefront read confirmed GBP prices and availability for all
+24 rows before apply. Independent database and public checks verified all
+24 offers. Replay stopped before receiving an approval or writing.
+The initial history amounts match the published offers. The history rows
+still require verified observation metadata.
+
+The full GBP accounting is 77 published, four separate variants prepared
+for exact approval, 145 held and 11 excluded. The four prepared variants
+belong to the independently confirmed 600 g Whey and 247.5 g and 360 g
+creatine parents. All four have current UK commercial evidence and
+passed protected planning on each target.
+
+An offline preparation verified the 77 exact Awin to Shopify bindings
+using the existing CSV projection. The standard Awin 118097 export omits
+delivery charges and update timestamps for all 237 rows. Its stock status
+and quantity agree for every row. The independent stock boolean conflicts
+with them on 69. Activation requires an authenticated endpoint, admissible
+source freshness, exact approved bindings, an isolated rehearsal,
+Review Queue and Watchdog coverage, and live natural execution evidence.
 
 - **Status** Staging canary passed. The
   [Awin programme](https://ui.awin.com/merchant-profile/19863) is advertiser
