@@ -514,7 +514,6 @@ const CONTRACTS = Object.freeze({
       "c52b037e0d79938d4f2370223624ea2f36d3feb21f10bd1bc81f142818094eec",
     appliedExcluded: APPLIED_EXCLUSIONS.PRODUCTION,
     excluded: Object.freeze({
-      "20261219093000_unify_reviewed_v3_sellable_dimensions.sql": "8d8457b4031a801daf1e1ea49de0dc4d601390b50ec2471886645f279cd7dd7c",
       "20261219081000_align_staging_reviewed_v3_sachet_count.sql": "84838f7bc60de671ae0934eb2195c8a0589b0e1a32fa525f5fd0ad2bd3d83f9a",
       "20261219074000_align_staging_reviewed_v3_per_item_pack_size.sql": "f9a1cab1e5c38773edd680cfa0f590bda5db3a7e8981c6635807071577f9db51",
       "20261218205000_align_staging_reviewed_v3_mass_servings.sql": "31ad0e34b3bba626eed81baa6b96b6286886601d1a37fc80743b0ab80793016e",

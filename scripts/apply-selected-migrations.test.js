@@ -1094,8 +1094,6 @@ test("expired suffix close matches the applied 289 to 290 production receipt", (
   }), EXPIRED_SUFFIX_CLOSEOUT);
   const current = derivePostApplyMigrationBinding("PRODUCTION");
   assertDerivationMatchesContract(current, contract);
-  assert.equal(current.status, "ALREADY_CLOSED");
-  assert.equal(current.pending_count, 0);
   assert.equal(current.pre_ledger_count, EXPIRED_SUFFIX_CLOSEOUT.post_state.ledger_count);
   assert.equal(current.pre_ledger_fingerprint, EXPIRED_SUFFIX_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);

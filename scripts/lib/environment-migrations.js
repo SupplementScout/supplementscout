@@ -223,7 +223,6 @@ const EXCLUSIONS = Object.freeze({
     "20261021190000_correct_ghost_lifestyle_energy_drink_metadata",
   ]),
   PRODUCTION: Object.freeze([
-    "20261219093000_unify_reviewed_v3_sellable_dimensions",
     "20261219081000_align_staging_reviewed_v3_sachet_count",
     "20261219074000_align_staging_reviewed_v3_per_item_pack_size",
     "20261218205000_align_staging_reviewed_v3_mass_servings",
@@ -306,7 +305,13 @@ const PENDING_MIGRATIONS = Object.freeze({
       sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
     }),
   ]),
-  PRODUCTION: Object.freeze([]),
+  PRODUCTION: Object.freeze([
+    Object.freeze({
+      filename: "20261219093000_unify_reviewed_v3_sellable_dimensions.sql",
+      sha256: "8d8457b4031a801daf1e1ea49de0dc4d601390b50ec2471886645f279cd7dd7c",
+      preflight_required: true,
+    }),
+  ]),
 });
 
 function migrationIdentifier(filename) {
