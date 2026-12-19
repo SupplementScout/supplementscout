@@ -15,10 +15,6 @@ const PENDING_POLICY = Object.freeze({
 });
 const EXCLUSIONS = Object.freeze({
   STAGING: Object.freeze([
-    // Keep the three deferred Review Queue migrations outside this exact repair.
-    "20261104120000_allow_automation_review_hard_price_anomaly",
-    "20261105100000_refresh_pending_review_execution_binding",
-    "20261119150000_read_automation_review_queue_page",
     "20261217204407_extend_partial_unapproved_suffix_close",
     "20261215043000_enable_gladiator_seasonal_price_evidence",
     "20261215021500_enable_whey_okay_seasonal_price_evidence",
@@ -297,12 +293,25 @@ const APPLIED_EXCLUSIONS = Object.freeze({
 const PENDING_MIGRATIONS = Object.freeze({
   STAGING: Object.freeze([
     Object.freeze({
-      filename: "20261219081000_align_staging_reviewed_v3_sachet_count.sql",
-      sha256: "84838f7bc60de671ae0934eb2195c8a0589b0e1a32fa525f5fd0ad2bd3d83f9a",
+      filename: "20261104120000_allow_automation_review_hard_price_anomaly.sql",
+      sha256: "26a7aa2155bebc49313e8827fe0377b4676af455b7aa964c293db0f30d5fce6d",
+    }),
+    Object.freeze({
+      filename: "20261105100000_refresh_pending_review_execution_binding.sql",
+      sha256: "015f0de7448c10fcca10174e74dfbf7ca9e3150951f49090d01cd6eee869024c",
+    }),
+    Object.freeze({
+      filename: "20261119150000_read_automation_review_queue_page.sql",
+      sha256: "062865129b774e8ff79631b241ee43a44a8a5b334640a91c7e51a5953eb187aa",
+    }),
+  ]),
+  PRODUCTION: Object.freeze([
+    Object.freeze({
+      filename: "20261219093000_unify_reviewed_v3_sellable_dimensions.sql",
+      sha256: "8d8457b4031a801daf1e1ea49de0dc4d601390b50ec2471886645f279cd7dd7c",
       preflight_required: true,
     }),
   ]),
-  PRODUCTION: Object.freeze([]),
 });
 
 function migrationIdentifier(filename) {

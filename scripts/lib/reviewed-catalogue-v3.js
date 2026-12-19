@@ -22,10 +22,19 @@ function normalizedKey(value) {
   return String(value || "").trim().toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
 }
 
-function decimalString(value) {
-  const number = Number(value);
-  invariant(Number.isFinite(number) && number > 0, "V3 option numeric value invalid");
-  return String(number).replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1");
+function physicalMeasure(amount, unit) {
+  const normalizedUnit = unit.toLowerCase();
+  const scale = { kg: 3, l: 3, cl: 1 }[normalizedUnit] || 0;
+  const [whole, fraction = ""] = amount.replace(",", ".").split(".");
+  const digits = whole + fraction.padEnd(scale, "0");
+  const separator = whole.length + scale;
+  const integer = digits.slice(0, separator).replace(/^0+(?=\d)/, "");
+  const decimals = digits.slice(separator).replace(/0+$/, "");
+  invariant(integer !== "0" || decimals, "V3 option numeric value invalid");
+  return {
+    size_value: decimals ? `${integer}.${decimals}` : integer,
+    size_unit: { kg: "g", l: "ml", cl: "ml" }[normalizedUnit] || normalizedUnit,
+  };
 }
 
 function parseCompositeSize(value) {
@@ -35,44 +44,43 @@ function parseCompositeSize(value) {
   if (!match) return null;
   const countUnit = normalizeCountUnit(match[2]);
   if (!countUnit) return null;
-  let amount = Number(match[3].replace(",", "."));
-  let unit = match[4].toLowerCase();
-  if (unit === "kg") { amount *= 1000; unit = "g"; }
-  if (unit === "l") { amount *= 1000; unit = "ml"; }
-  if (unit === "cl") { amount *= 10; unit = "ml"; }
   return {
     count: { count_value: match[1], count_unit: countUnit },
-    physical_size: { size_value: decimalString(amount), size_unit: unit },
+    physical_size: physicalMeasure(match[3], match[4]),
   };
 }
 
 function parsePerItemSize(label) {
-  const match = label.match(/^([1-9][0-9]{0,8})\s*x\s*(bars?|bottles?|cans?)\s*\(\s*(\d+(?:[.,]\d+)?)\s*(g|ml)\s+each\s*\)$/i)
-    || label.match(/^([1-9][0-9]{0,8})\s*(bars?|bottles?|cans?)\s*x\s*(\d+(?:[.,]\d+)?)\s*(g|ml)$/i);
+  const match = label.match(/^([1-9][0-9]{0,8})\s*[x×]\s*(bars?|bottles?|cans?)\s*\(\s*(\d+(?:[.,]\d+)?)\s*(kg|g|l|cl|ml)\s+each\s*\)$/i)
+    || label.match(/^([1-9][0-9]{0,8})\s*(bars?|bottles?|cans?)\s*[x×]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|l|cl|ml)$/i);
   if (!match) return null;
   const [, packCount, container, amount, unit] = match;
   const bar = /^bars?$/i.test(container);
-  const sizeUnit = unit.toLowerCase();
-  invariant(sizeUnit === (bar ? "g" : "ml"), "V3 per-item size uses the wrong unit for its container");
+  const physicalSize = physicalMeasure(amount, unit);
+  invariant(physicalSize.size_unit === (bar ? "g" : "ml"), "V3 per-item size uses the wrong unit for its container");
   return {
     packCount,
     format: bar ? "snack" : "liquid",
-    physicalSize: { size_value: decimalString(amount.replace(",", ".")), size_unit: sizeUnit },
+    physicalSize,
   };
 }
 
-function parsePhysicalSize(value, sizeOption = false) {
+function parseMeasuredOption(value, sizeOption) {
   const label = String(value || "").trim();
-  const match = label.match(/^(\d+(?:[.,]\d+)?)\s*(mcg|mg|kg|g|ml|cl|l)$/i) ||
-    (sizeOption && label.match(/^([0-9]+(?:[.,][0-9]+)?)\s*(kg|g)\s*\(\s*[1-9][0-9]*\s+servings?\s*\)$/i));
-  if (!match) return parseCompositeSize(value)?.physical_size
-    || (sizeOption ? parsePerItemSize(label)?.physicalSize : null) || null;
-  let amount = Number(match[1].replace(",", "."));
-  let unit = match[2].toLowerCase();
-  if (unit === "kg") { amount *= 1000; unit = "g"; }
-  if (unit === "l") { amount *= 1000; unit = "ml"; }
-  if (unit === "cl") { amount *= 10; unit = "ml"; }
-  return { size_value: decimalString(amount), size_unit: unit };
+  const plain = label.match(/^(\d+(?:[.,]\d+)?)\s*(mcg|mg|kg|g|ml|cl|l)$/i);
+  if (plain) return { physicalSize: physicalMeasure(plain[1], plain[2]) };
+  const massWithServings = sizeOption &&
+    label.match(/^(\d+(?:[.,]\d+)?)\s*(kg|g)\s*\(\s*[1-9][0-9]*\s+servings?\s*\)$/i);
+  if (massWithServings) {
+    return { physicalSize: physicalMeasure(massWithServings[1], massWithServings[2]), packCount: "1" };
+  }
+  const composite = parseCompositeSize(label);
+  if (composite) return { physicalSize: composite.physical_size };
+  return sizeOption ? parsePerItemSize(label) : null;
+}
+
+function parsePhysicalSize(value, sizeOption = false) {
+  return parseMeasuredOption(value, sizeOption)?.physicalSize || null;
 }
 
 function normalizeCountUnit(value) {
@@ -174,23 +182,39 @@ function assertV3ActionSemantics(reviewed, context = {}) {
     invariant(roles.flavour && structure.meaningful_variant_axes.includes("flavour"), "V3 explicit variant requires a reviewed flavour axis");
   }
   const physical = roles.physical_size;
-  const perItemSize = normalizedKey(physical?.source_key) === "size"
-    ? parsePerItemSize(physical.source_value) : null;
-  if (perItemSize) {
-    invariant(["14", "18"].includes(String(context.retailer_id))
-      && ["create_product_with_variant", "create_variant_on_existing_product"].includes(reviewed.action)
+  const measuredOption = normalizedKey(physical?.source_key) === "size"
+    ? parseMeasuredOption(physical.source_value, true) : null;
+  if (measuredOption?.format) {
+    invariant(["create_product_with_variant", "create_variant_on_existing_product"].includes(reviewed.action)
       && roles.count === null && reviewed.unit_count == null && reviewed.unit_type == null
-      && String(reviewed.pack_count) === perItemSize.packCount
-      && reviewed.product_format === perItemSize.format
-      && String(reviewed.size_value) === perItemSize.physicalSize.size_value
-      && reviewed.size_unit === perItemSize.physicalSize.size_unit,
-    "V3 per-item size requires the scoped retailer, exact size, pack count and format for a new variant");
+      && String(reviewed.pack_count) === measuredOption.packCount
+      && reviewed.product_format === measuredOption.format
+      && String(reviewed.size_value) === measuredOption.physicalSize.size_value
+      && reviewed.size_unit === measuredOption.physicalSize.size_unit,
+    "V3 per-item size requires exact size, pack count and format for a new variant");
+  } else if (measuredOption?.packCount && roles.count === null
+      && ["create_product_with_variant", "create_variant_on_existing_product"].includes(reviewed.action)) {
+    invariant(String(reviewed.pack_count) === measuredOption.packCount,
+      "V3 mass with servings requires one container");
   }
   const projection = validateCanonicalIdentityEvidence(reviewed.canonical_identity_evidence, evidenceContext(reviewed, context));
   const selectedPhysical = projection?.selected_facts.physical_size;
   const selectedCount = projection?.selected_facts.container_count;
   const selectedPackCount = projection?.selected_facts.pack_count;
   const selectedFormat = projection?.selected_facts.product_format;
+  const containerUnit = { tablet: "tablets", capsule: "capsules", sachet: "sachets" }[reviewed.product_format];
+  if (reviewed.action === "create_product_with_variant" && containerUnit && roles.physical_size === null
+      && (reviewed.size_value == null || reviewed.size_unit == null)) {
+    const count = String(reviewed.unit_count);
+    const rawCountMatches = roles.count?.count_unit === containerUnit && roles.count?.count_value === count;
+    const reviewedCountMatches = containerUnit !== "sachets"
+      && selectedCount?.unit === containerUnit && selectedCount?.normalized_value === count;
+    invariant(reviewed.size_value == null && reviewed.size_unit == null
+      && String(reviewed.pack_count) === "1" && reviewed.unit_type === containerUnit
+      && /^[1-9][0-9]{0,9}$/.test(count) && Number(count) <= 2147483647
+      && (rawCountMatches || reviewedCountMatches),
+    "V3 exact standalone container count required");
+  }
   if (reviewed.size_value != null || reviewed.size_unit != null) {
     invariant(
       roles.physical_size && roles.physical_size.size_value === String(reviewed.size_value) && roles.physical_size.size_unit === reviewed.size_unit ||
