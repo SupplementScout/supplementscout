@@ -15,6 +15,16 @@ test('qualifies exact GBP identity and preserves unknown delivery and update tim
     zero_price: 1, missing_delivery: 2, missing_row_update_time: 2 });
 });
 
+test('reads a single CSV archive and a delimited export without changing the row contract', () => {
+  const fixture = Buffer.from(
+    'UEsDBBQAAAAIAAAgk132hnaMjAAAAMAAAAALAAAAZml4dHVyZS5jc3ZNjTEOwjAMRfeeggNYKC4C2pWFlRtElmNERJuWxAHl9qQFJAYP7+v5/1Ei3yio9Q4cKdmriFuAc4wSuMD4M+Y4ucyrSa9/SkJVqYlngaQT321S0py+8Mj13WsBH+yawEBJbZ7roNRZGfxTYrE8JW2w7w47QOxMf4Tz6QJoENrl9ltjasXmU4EtIEDzBlBLAQIUABQAAAAIAAAgk132hnaMjAAAAMAAAAALAAAAAAAAAAAAAAAAAAAAAABmaXh0dXJlLmNzdlBLBQYAAAAAAQABADkAAAC1AAAAAAA=',
+    'base64',
+  );
+  const plain = inspectAwinExport(body(AVAILABLE));
+  assert.deepEqual(inspectAwinExport(fixture), plain);
+  assert.deepEqual(inspectAwinExport(Buffer.from(body(AVAILABLE).toString().replaceAll(',', '|'))), plain);
+});
+
 test('rejects out-of-scope rows, duplicate identifiers and conflicting stock evidence', () => {
   assert.throws(() => inspectAwinExport(body(AVAILABLE.replace('GBP', 'EUR'))), /AWIN_FEED_SCOPE_INVALID/);
   assert.throws(() => inspectAwinExport(body(AVAILABLE, AVAILABLE)), /AWIN_FEED_IDENTITY_INVALID/);
