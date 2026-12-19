@@ -1,0 +1,498 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "PRODUCTION",
+  "target_project_ref": "aftboxmrdgyhizicfsfu",
+  "retailer": {
+    "id": 18,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 3.99
+  },
+  "authorized_at": "2026-12-19T10:50:32.725Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-production-pack-cohort-v3-572c756a0b",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-pack-cohort-v3-572c756a0b.csv",
+      "csv_sha256": "7f2abf361a317fd438354a45fa20ab32d7410e28ff7db93bc08647e9af1e347d",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-pack-cohort-v3-572c756a0b-artifact.json",
+      "artifact_sha256": "9c2dfca6b7dcfc57b13e639898d3ee0856dff66e24bb6c50de1987a9b609b047",
+      "row_count": 9,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 0,
+        "product_variants_create": 9,
+        "retailer_products_create": 9,
+        "offers_create": 9,
+        "price_history_create": 9
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677126136075",
+          "external_variant_id": "52835691561227",
+          "external_sku": "1167182",
+          "external_gtin": "5060751999058",
+          "external_url": "https://www.optimumnutrition.com/products/high-protein-shake-elite?variant=52835691561227",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fhigh-protein-shake-elite%3Fvariant%3D52835691561227",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1667,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Protein Drinks",
+          "product_name": "Optimum Nutrition High Protein Shake - Elite - 330ml (12 units)",
+          "variant_name": "Chocolate / 12x Bottles (330 ml each)",
+          "flavour": "Chocolate",
+          "size_value": 330,
+          "size_unit": "ml",
+          "pack_count": 12,
+          "product_format": "liquid",
+          "price": 24,
+          "in_stock": true,
+          "source_row_fingerprint": "e8f5278ab7a47a867804786f125e9cbab57202f4e3445616637619bad9486e14",
+          "external_options": {
+            "Flavour": "Chocolate",
+            "Size": "12x Bottles (330 ml each)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Chocolate"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "12x Bottles (330 ml each)",
+              "size_value": "330",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 3,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "69365f6c2eecd4101d282a554525c83e"
+        },
+        {
+          "review_row": 3,
+          "external_product_id": "10677126136075",
+          "external_variant_id": "52835694084363",
+          "external_sku": "1167183",
+          "external_gtin": "5060751999065",
+          "external_url": "https://www.optimumnutrition.com/products/high-protein-shake-elite?variant=52835694084363",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fhigh-protein-shake-elite%3Fvariant%3D52835694084363",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1667,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Protein Drinks",
+          "product_name": "Optimum Nutrition High Protein Shake - Elite - 330ml (12 units)",
+          "variant_name": "Strawberry / 12x Bottles (330 ml each)",
+          "flavour": "Strawberry",
+          "size_value": 330,
+          "size_unit": "ml",
+          "pack_count": 12,
+          "product_format": "liquid",
+          "price": 24,
+          "in_stock": true,
+          "source_row_fingerprint": "ea6c78aa26e3446f161855f15bd6ee16218e3942415b6907d905c79f8997ee95",
+          "external_options": {
+            "Flavour": "Strawberry",
+            "Size": "12x Bottles (330 ml each)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Strawberry"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "12x Bottles (330 ml each)",
+              "size_value": "330",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 3,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "bafa798308ef33a22b77f4501e55b180"
+        },
+        {
+          "review_row": 4,
+          "external_product_id": "10677127381259",
+          "external_variant_id": "52105826566411",
+          "external_sku": "1112074",
+          "external_gtin": "5060751990772",
+          "external_url": "https://www.optimumnutrition.com/products/essential-amino-energy-electrolytes-drink-250ml?variant=52105826566411",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fessential-amino-energy-electrolytes-drink-250ml%3Fvariant%3D52105826566411",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1668,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Energy Drinks",
+          "product_name": "Optimum Nutrition Essential AMIN.O Energy + Electrolytes Drink (250ml) 1 x 250 ml",
+          "variant_name": "Orange / 1 can x 250 ml",
+          "flavour": "Orange",
+          "size_value": 250,
+          "size_unit": "ml",
+          "pack_count": 1,
+          "product_format": "liquid",
+          "price": 1.75,
+          "in_stock": true,
+          "source_row_fingerprint": "ac7355e6b50da6c98538d12ccea5407eccb1a25d6fa9ade4db82cec1f3c95c0a",
+          "external_options": {
+            "Flavour": "Orange",
+            "Size": "1 can x 250 ml"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Orange"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "1 can x 250 ml",
+              "size_value": "250",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "a989a11e829064871d2e55b43d1cea70"
+        },
+        {
+          "review_row": 5,
+          "external_product_id": "10677127381259",
+          "external_variant_id": "52105826500875",
+          "external_sku": "1143001",
+          "external_gtin": "5060751993551",
+          "external_url": "https://www.optimumnutrition.com/products/essential-amino-energy-electrolytes-drink-250ml?variant=52105826500875",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fessential-amino-energy-electrolytes-drink-250ml%3Fvariant%3D52105826500875",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1668,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Energy Drinks",
+          "product_name": "Optimum Nutrition Essential AMIN.O Energy + Electrolytes Drink (250ml) 1 x 250 ml",
+          "variant_name": "Pink Lemonade / 1 can x 250 ml",
+          "flavour": "Pink Lemonade",
+          "size_value": 250,
+          "size_unit": "ml",
+          "pack_count": 1,
+          "product_format": "liquid",
+          "price": 1.75,
+          "in_stock": true,
+          "source_row_fingerprint": "5210c73efcb28e416d3a472f78f5e6caf21a39065a81ae5619a0136999a1edf0",
+          "external_options": {
+            "Flavour": "Pink Lemonade",
+            "Size": "1 can x 250 ml"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Pink Lemonade"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "1 can x 250 ml",
+              "size_value": "250",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "566bd1d27e3a8cde9eaad88a470fed31"
+        },
+        {
+          "review_row": 6,
+          "external_product_id": "10677127381259",
+          "external_variant_id": "52835499213067",
+          "external_sku": "1107905",
+          "external_gtin": null,
+          "external_url": "https://www.optimumnutrition.com/products/essential-amino-energy-electrolytes-drink-250ml?variant=52835499213067",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fessential-amino-energy-electrolytes-drink-250ml%3Fvariant%3D52835499213067",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1673,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Energy Drinks",
+          "product_name": "Optimum Nutrition Essential AMIN.O Energy + Electrolytes Drink (250ml) 24 x 250 ml",
+          "variant_name": "Orange / 24x Cans (250 ml each)",
+          "flavour": "Orange",
+          "size_value": 250,
+          "size_unit": "ml",
+          "pack_count": 24,
+          "product_format": "liquid",
+          "price": 30,
+          "in_stock": true,
+          "source_row_fingerprint": "4db9c034fec1f4f926e4f9b3ae12f9560e5a1dfe6c3e361ca63524c41a8f606e",
+          "external_options": {
+            "Flavour": "Orange",
+            "Size": "24x Cans (250 ml each)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Orange"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "24x Cans (250 ml each)",
+              "size_value": "250",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "edf53dbbc3d918be6ed6b601d202474b"
+        },
+        {
+          "review_row": 7,
+          "external_product_id": "10677127381259",
+          "external_variant_id": "52835504390411",
+          "external_sku": "1120520",
+          "external_gtin": null,
+          "external_url": "https://www.optimumnutrition.com/products/essential-amino-energy-electrolytes-drink-250ml?variant=52835504390411",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fessential-amino-energy-electrolytes-drink-250ml%3Fvariant%3D52835504390411",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1673,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Energy Drinks",
+          "product_name": "Optimum Nutrition Essential AMIN.O Energy + Electrolytes Drink (250ml) 24 x 250 ml",
+          "variant_name": "Pink Lemonade / 24x Cans (250 ml each)",
+          "flavour": "Pink Lemonade",
+          "size_value": 250,
+          "size_unit": "ml",
+          "pack_count": 24,
+          "product_format": "liquid",
+          "price": 30,
+          "in_stock": true,
+          "source_row_fingerprint": "df388c395f71405ad5cb6ef4f07d48bc2b2a20278a2d15c95f6b9545d52cc236",
+          "external_options": {
+            "Flavour": "Pink Lemonade",
+            "Size": "24x Cans (250 ml each)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Pink Lemonade"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "24x Cans (250 ml each)",
+              "size_value": "250",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "cc259f26d8bf752edad7278cb4ee8849"
+        },
+        {
+          "review_row": 8,
+          "external_product_id": "10677125841163",
+          "external_variant_id": "52105829908747",
+          "external_sku": "1147479",
+          "external_gtin": "5060751995395",
+          "external_url": "https://www.optimumnutrition.com/products/high-protein-shake?variant=52105829908747",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fhigh-protein-shake%3Fvariant%3D52105829908747",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1671,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Protein Drinks",
+          "product_name": "Optimum Nutrition High Protein Shake 1 x 500 ml",
+          "variant_name": "Chocolate / 1 bottle x 500 ml",
+          "flavour": "Chocolate",
+          "size_value": 500,
+          "size_unit": "ml",
+          "pack_count": 1,
+          "product_format": "liquid",
+          "price": 3.75,
+          "in_stock": true,
+          "source_row_fingerprint": "898c53e24dac6a5b4a8a622cbb8c967eb56b56ee88f9d2aff14aa72a823fdb9f",
+          "external_options": {
+            "Flavour": "Chocolate",
+            "Size": "1 bottle x 500 ml"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Chocolate"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "1 bottle x 500 ml",
+              "size_value": "500",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 12,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "7be0b05b255474fe7baa9c68347fd1f7"
+        },
+        {
+          "review_row": 9,
+          "external_product_id": "10677125841163",
+          "external_variant_id": "52105829974283",
+          "external_sku": "1147481",
+          "external_gtin": "5060751995418",
+          "external_url": "https://www.optimumnutrition.com/products/high-protein-shake?variant=52105829974283",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fhigh-protein-shake%3Fvariant%3D52105829974283",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1671,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Protein Drinks",
+          "product_name": "Optimum Nutrition High Protein Shake 1 x 500 ml",
+          "variant_name": "Vanilla / 1 bottle x 500 ml",
+          "flavour": "Vanilla",
+          "size_value": 500,
+          "size_unit": "ml",
+          "pack_count": 1,
+          "product_format": "liquid",
+          "price": 3.75,
+          "in_stock": true,
+          "source_row_fingerprint": "eb14e1a7b11bbdde778310a84056b8c3f39aaaaa1e309a272d956699df8627ed",
+          "external_options": {
+            "Flavour": "Vanilla",
+            "Size": "1 bottle x 500 ml"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Vanilla"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "1 bottle x 500 ml",
+              "size_value": "500",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 12,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "2b9decff06c287b386767de060f9b5eb"
+        },
+        {
+          "review_row": 10,
+          "external_product_id": "10980686168331",
+          "external_variant_id": "53184842367243",
+          "external_sku": "1170940",
+          "external_gtin": "5060751998907",
+          "external_url": "https://www.optimumnutrition.com/products/micronised-creatine-sachets?variant=53184842367243",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fmicronised-creatine-sachets%3Fvariant%3D53184842367243",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1672,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Creatine",
+          "product_name": "Optimum Nutrition Micronised Creatine Sachets 10 sachets",
+          "variant_name": "UnFlavoured / 10 sachets",
+          "flavour": "UnFlavoured",
+          "size_value": null,
+          "size_unit": null,
+          "pack_count": 1,
+          "product_format": "sachet",
+          "price": 9,
+          "in_stock": true,
+          "unit_count": 10,
+          "unit_type": "sachets",
+          "source_row_fingerprint": "ec95997ea3759bbeff679295fb2e25ba1d8127ae0fbc2f4cec8390ebdb6881d7",
+          "external_options": {
+            "Flavour": "UnFlavoured",
+            "Size": "10 sachets"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "UnFlavoured"
+            },
+            "physical_size": null,
+            "count": {
+              "source_key": "Size",
+              "source_value": "10 sachets",
+              "count_value": "10",
+              "count_unit": "sachets"
+            }
+          },
+          "source_structure": {
+            "product_variant_count": 2,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "ea895c6129205650fd765578e9dd4851"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}
