@@ -180,6 +180,26 @@ the planner never substitutes its current clock, manifest authorization time,
 evidence review time, or artifact creation time. Historical non-reviewed inputs
 without a canonical source timestamp retain their existing clock-based behavior.
 
+### Reviewed Catalogue V3 sellable dimensions
+
+- Use an exact decimal measurement with its unit. Normalize kilograms to grams
+  and litres or centilitres to millilitres. Preserve the finer declared mass
+  units already supported by V3. A count with no measurement leaves physical
+  size empty.
+- An explicit tablet, capsule or sachet count describes the contents of one
+  container. A declared serving count describes usage. A mass followed by
+  servings, such as `0.875 kg (28 servings)`, keeps the mass and one container.
+- A label such as `24 × Cans (0.25 l each)` binds a per-item size of 250 ml
+  and a pack count of 24. The variant size and the original option must
+  describe the same configuration. Distinguish it from a single 250 ml can.
+- Retain the literal source options in the sealed plan and mapping. The
+  executor's private projection provides compatible values to the existing
+  importer. Ambiguous values and disagreement with reviewed identity remain
+  blocked.
+- Compare prior accepted evidence on the same inputs before releasing a
+  normalizer change. Treat project identity and roles as target bindings.
+  Evaluate GTIN policy and legacy mapping proof separately from normalization.
+
 ## 4. Validate the canonical schema
 
 Before any production run:

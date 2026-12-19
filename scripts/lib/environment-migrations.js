@@ -227,6 +227,7 @@ const EXCLUSIONS = Object.freeze({
     "20261021190000_correct_ghost_lifestyle_energy_drink_metadata",
   ]),
   PRODUCTION: Object.freeze([
+    "20261219093000_unify_reviewed_v3_sellable_dimensions",
     "20261219081000_align_staging_reviewed_v3_sachet_count",
     "20261219074000_align_staging_reviewed_v3_per_item_pack_size",
     "20261218205000_align_staging_reviewed_v3_mass_servings",
@@ -297,8 +298,8 @@ const APPLIED_EXCLUSIONS = Object.freeze({
 const PENDING_MIGRATIONS = Object.freeze({
   STAGING: Object.freeze([
     Object.freeze({
-      filename: "20261219081000_align_staging_reviewed_v3_sachet_count.sql",
-      sha256: "84838f7bc60de671ae0934eb2195c8a0589b0e1a32fa525f5fd0ad2bd3d83f9a",
+      filename: "20261219093000_unify_reviewed_v3_sellable_dimensions.sql",
+      sha256: "8d8457b4031a801daf1e1ea49de0dc4d601390b50ec2471886645f279cd7dd7c",
       preflight_required: true,
     }),
   ]),

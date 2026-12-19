@@ -130,9 +130,9 @@ const CONTRACTS = Object.freeze({
     projectRefEnvironmentKey: "SUPPLEMENTSCOUT_STAGING_PROJECT_REF",
     databaseUrlEnvironmentKey: "SUPPLEMENTSCOUT_STAGING_DATABASE_URL",
     requiredDatabaseUser: "postgres",
-    ledgerCount: 125,
+    ledgerCount: 126,
     ledgerFingerprint:
-      "3a06d22a077d20e54ab85470ee7502056a6b814e083e9199abe26206e8b96c09",
+      "185e1b0d61ffd02c1c6275df5c0983f786fb9e67117d44ff4e3514e025a819bf",
     appliedExcluded: APPLIED_EXCLUSIONS.STAGING,
     excluded: Object.freeze({
       "20261104120000_allow_automation_review_hard_price_anomaly.sql": "26a7aa2155bebc49313e8827fe0377b4676af455b7aa964c293db0f30d5fce6d",
@@ -517,6 +517,7 @@ const CONTRACTS = Object.freeze({
       "c52b037e0d79938d4f2370223624ea2f36d3feb21f10bd1bc81f142818094eec",
     appliedExcluded: APPLIED_EXCLUSIONS.PRODUCTION,
     excluded: Object.freeze({
+      "20261219093000_unify_reviewed_v3_sellable_dimensions.sql": "8d8457b4031a801daf1e1ea49de0dc4d601390b50ec2471886645f279cd7dd7c",
       "20261219081000_align_staging_reviewed_v3_sachet_count.sql": "84838f7bc60de671ae0934eb2195c8a0589b0e1a32fa525f5fd0ad2bd3d83f9a",
       "20261219074000_align_staging_reviewed_v3_per_item_pack_size.sql": "f9a1cab1e5c38773edd680cfa0f590bda5db3a7e8981c6635807071577f9db51",
       "20261218205000_align_staging_reviewed_v3_mass_servings.sql": "31ad0e34b3bba626eed81baa6b96b6286886601d1a37fc80743b0ab80793016e",

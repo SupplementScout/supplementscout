@@ -1565,7 +1565,7 @@ function exerciseStagingExplicitContainerCount(container) {
       option_roles: roles, source_structure: envelope.source_structure };
     assert.doesNotThrow(() => assertV3ActionSemantics(reviewed, { retailer_id: optimum.id }));
     assert.throws(() => assertV3ActionSemantics({ ...reviewed, pack_count: "99" }, { retailer_id: optimum.id }), /exact size, pack count and format/);
-    assert.throws(() => assertV3ActionSemantics(reviewed, { retailer_id: "12" }), /scoped retailer/);
+    assert.doesNotThrow(() => assertV3ActionSemantics(reviewed, { retailer_id: "12" }));
     plan.retailer.id = optimum.id;
     plan.expected_state.retailer = { ...optimum };
     envelope.retailer = { ...optimum };
@@ -1658,6 +1658,34 @@ function exerciseStagingExplicitContainerCount(container) {
   const afterSachet = counts(container, "before sachet replay");
   assert.equal(json(container, apply(nextSachet, sachetApproval), "sachet replay").status, "ALREADY_APPLIED");
   assert.deepEqual(counts(container, "sachet replay does not change catalogue records"), afterSachet);
+  const dimensions = "20261219093000_unify_reviewed_v3_sellable_dimensions";
+  const beforeDimensions = counts(container, "before shared dimensions");
+  succeed(file(container, `supabase/migrations/${dimensions}.sql`), "install shared V3 dimensions");
+  assert.deepEqual(counts(container, "shared V3 dimensions change no business records"), beforeDimensions);
+  const generalPack = packed(97018, "24 × Cans (0,25 l each)", "250", "ml", "24", "liquid");
+  generalPack.plan.retailer.id = powder.plan.retailer.id;
+  generalPack.plan.expected_state.retailer = { ...powder.plan.expected_state.retailer };
+  generalPack.envelope.retailer = { ...powder.envelope.retailer };
+  seal(container, generalPack, "standards-based per-item pack for another retailer");
+  const generalSachets = counted("sachet", 97019);
+  for (const [fixture, size, unit, packCount, containerCount] of [
+    [generalPack, 250, "ml", 24, null],
+    [generalSachets, null, null, 1, 60],
+  ]) {
+    assert.equal(json(container, read(fixture), "shared dimensions preflight").valid, true);
+    const approval = json(container, approve(fixture), "shared dimensions approval");
+    const result = json(container, apply(fixture, approval), "shared dimensions apply");
+    assert.deepEqual(json(container, `select jsonb_build_object(
+        'size',v.size_value,'unit',v.size_unit,'packs',v.pack_count,'count',p.unit_count,'raw',m.external_options)
+      from retailer_products m join product_variants v on v.id=m.product_variant_id
+      join products p on p.id=v.product_id where m.id=${result.retailer_product_id}`, "shared dimensions state"),
+    { size, unit, packs: packCount, count: containerCount, raw: fixture.envelope.external_options });
+    const after = counts(container, "before shared dimensions replay");
+    assert.equal(json(container, apply(fixture, approval), "shared dimensions replay").status, "ALREADY_APPLIED");
+    assert.deepEqual(counts(container, "shared dimensions replay changes no records"), after);
+  }
+  succeed(file(container, `supabase/rollbacks/${dimensions}_rollback.sql`), "restore both dimension guards and the staging lineage");
+  assert.equal(scalar(container, "select to_regprocedure('public.atomic_import_reviewed_v3_measure_option(text,boolean)') is null", "private measure function removed by rollback"), "t");
   succeed(file(container, `supabase/rollbacks/${sachetMigration}_rollback.sql`), "restore staging functions after sachet test");
   assert.deepEqual(sachetSignatures.map(signature => functionSha(container, signature, signature)), previousSachet);
 
