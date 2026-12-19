@@ -4,7 +4,7 @@ const { createClient } = require("@supabase/supabase-js");
 const { run: runEbay } = require("./automation-review-ebay-worker");
 const { run: runSharedRetailer } = require("./automation-review-shared-retailer-worker");
 const { REVIEW_EXECUTION_ADAPTERS } = require("./lib/automation-review-adapter-registry");
-const { isReviewWorkerDelivery } = require("./lib/automation-review-worker-control");
+const { isAdmittedReviewQueueRecovery, isReviewWorkerDelivery, watchdogFallbackDue, watchdogExecutionStarted, watchdogFallbackHold } = require("./lib/automation-review-worker-control");
 const { checkRetailerResourceCapacity } = require("./lib/retailer-resource-capacity");
 
 const RUNNERS = Object.freeze({ ebay: runEbay, "shared-retailer": runSharedRetailer });
@@ -26,7 +26,9 @@ function assertContext(env = process.env) {
   invariant(env.GITHUB_REF === "refs/heads/main" && env.GITHUB_REPOSITORY === "SupplementScout/supplementscout", "QUEUE_WORKER_REPOSITORY_INVALID");
   invariant(env.NEXT_PUBLIC_SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY, "QUEUE_WORKER_CONTROL_CREDENTIAL_MISSING");
   const requestId = String(env.AUTOMATION_REVIEW_EXECUTION_REQUEST_ID || "").trim();
-  if (env.GITHUB_EVENT_NAME === "workflow_dispatch") invariant(REQUEST_ID_PATTERN.test(requestId), "QUEUE_WORKER_EXACT_REQUEST_ID_INVALID");
+  const recovery = env.AUTOMATION_REVIEW_QUEUE_RECOVERY_ADMITTED === "true";
+  if (recovery) invariant(requestId.length === 0 && isAdmittedReviewQueueRecovery(env), "QUEUE_WORKER_RECOVERY_SCOPE_INVALID");
+  else if (env.GITHUB_EVENT_NAME === "workflow_dispatch") invariant(REQUEST_ID_PATTERN.test(requestId), "QUEUE_WORKER_EXACT_REQUEST_ID_INVALID");
   else invariant(requestId.length === 0, "QUEUE_WORKER_SCHEDULE_SCOPE_INVALID");
 }
 
@@ -79,24 +81,6 @@ function persistReport(report, env = process.env) {
   return output;
 }
 
-async function watchdogFallbackDue(env, fetchImpl = fetch, now = Date.now) {
-  invariant(env.GITHUB_TOKEN, "QUEUE_WORKER_SCHEDULE_READ_CREDENTIAL_MISSING");
-  const response = await fetchImpl("https://api.github.com/repos/SupplementScout/supplementscout/actions/workflows/automation-review-queue-worker.yml/runs?branch=main&event=schedule&per_page=1", {
-    headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${env.GITHUB_TOKEN}` },
-    redirect: "error", signal: AbortSignal.timeout(10000),
-  });
-  invariant(response.ok, "QUEUE_WORKER_SCHEDULE_READ_FAILED");
-  const { total_count: count, workflow_runs: runs } = await response.json();
-  invariant(Number.isSafeInteger(count) && count >= 0 && Array.isArray(runs)
-    && runs.length === Math.min(count, 1), "QUEUE_WORKER_SCHEDULE_EVIDENCE_INVALID");
-  if (count === 0) return true;
-  const [latest] = runs;
-  const created = Date.parse(latest.created_at);
-  invariant(latest.event === "schedule" && latest.head_branch === "main" && latest.status
-    && Number.isFinite(created) && created <= now(), "QUEUE_WORKER_SCHEDULE_EVIDENCE_INVALID");
-  return latest.status === "completed" && now() - created > 120 * 60000;
-}
-
 async function run(dependencies = {}) {
   const env = dependencies.env || process.env;
   assertContext(env);
@@ -114,16 +98,20 @@ async function run(dependencies = {}) {
   if (exactRequestId) invariant(data?.length === 1 && data[0].id === exactRequestId, "QUEUE_WORKER_EXACT_REQUEST_UNAVAILABLE");
   const saveReport = dependencies.persistReport || ((report) => persistReport(report, env));
   const fallback = env.GITHUB_EVENT_NAME === "workflow_run";
-  const selectionMode = exactRequestId ? "exact-request" : fallback ? "watchdog-fallback" : "scheduled-batch";
+  const selectionMode = env.AUTOMATION_REVIEW_QUEUE_RECOVERY_ADMITTED === "true" ? "schedule-recovery"
+    : exactRequestId ? "exact-request" : fallback ? "watchdog-fallback" : "scheduled-batch";
   if (!data?.length) {
     const output = { result: "PASS", selection_mode: selectionMode, processed: 0, deferred: [], completed: [], safe_revalidation: [], failed: [], database_writes: 0 };
     saveReport(output);
     return output;
   }
-  if (fallback && !await watchdogFallbackDue(env, dependencies.fetchImpl, dependencies.now)) {
-    const output = { result: "PASS", selection_mode: selectionMode, processed: 0, deferred: data.map(request => request.id), completed: [], safe_revalidation: [], failed: [], database_writes: 0, reason: "ROUTINE_SCHEDULE_PRESENT" };
-    saveReport(output);
-    return output;
+  if (fallback && env.AUTOMATION_REVIEW_WATCHDOG_ADMITTED !== "true") {
+    const reason = await watchdogFallbackHold(env, dependencies.fetchImpl, dependencies.now);
+    if (reason) {
+      const output = { result: "PASS", selection_mode: selectionMode, processed: 0, deferred: data.map(request => request.id), completed: [], safe_revalidation: [], failed: [], database_writes: 0, reason };
+      saveReport(output);
+      return output;
+    }
   }
   const { selected, deferred } = selectCompatibleRequests(data);
   const checkCapacity = dependencies.checkCapacity || checkRetailerResourceCapacity;
@@ -180,4 +168,4 @@ async function run(dependencies = {}) {
 
 if (require.main === module) run().then((result) => console.log(JSON.stringify(result))).catch((error) => { if (error.report) console.error(JSON.stringify(error.report)); console.error(error.stack || error.message); process.exitCode = 1; });
 
-module.exports = { WORKERS, assertContext, isSafeRevalidation, persistReport, readRequestStatus, run, safeErrorCode, selectCompatibleRequests, watchdogFallbackDue };
+module.exports = { WORKERS, assertContext, isSafeRevalidation, persistReport, readRequestStatus, run, safeErrorCode, selectCompatibleRequests, watchdogFallbackDue, watchdogExecutionStarted };

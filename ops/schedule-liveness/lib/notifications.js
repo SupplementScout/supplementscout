@@ -2,27 +2,47 @@
 "use strict";
 const { createHash } = require("node:crypto");
 const { targets } = require("./observe");
+const { WATCHDOG_WORKFLOW, REVIEW_QUEUE_WORKFLOW, recoveryMode } = require("./github-metadata");
 const settings = require("../../../config/automation-reliability-watchdog.json");
 
 const RECIPIENT = "marcus@supplementscout.co.uk";
 const STATE_PATH = "phase-a/notification-state-v1.json";
+const RECOVERY_HISTORY_LIMIT = 24;
+const RECOVERY_HISTORY = [
+  [WATCHDOG_WORKFLOW, "watchdog_recovery"],
+  [REVIEW_QUEUE_WORKFLOW, "review_queue_recovery"],
+];
 const LIMITS = Object.freeze({ stateBytes: 32768, messageBytes: 8192, stateMs: 2000, smtpMs: 7000,
   notificationMs: 14000, handlerMs: 44000, maximumReads: 1, maximumWrites: 2, maximumSends: 1 });
 const PROFILES = new Map(targets(settings).filter(p => p.workflow).map(p =>
   [(p.platform ? p.name : String(p.id)) + ":" + p.workflow, p]));
 const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const code = value => typeof value === "string" && /^[A-Z][A-Z0-9_]{0,80}$/.test(value);
+function isIsoTimestamp(value) {
+  const time = typeof value === "string" ? Date.parse(value) : NaN;
+  return Number.isFinite(time) && new Date(time).toISOString() === value;
+}
+function recoveryDecision(result) {
+  const { status, scheduled_at = null, run_id = null, outcome_recorded = null } = result ?? {};
+  if (!code(status) || (scheduled_at !== null && !isIsoTimestamp(scheduled_at))
+    || (run_id !== null && (typeof run_id !== "string" || !/^[1-9]\d{0,18}$/.test(run_id)))
+    || (outcome_recorded !== null && typeof outcome_recorded !== "boolean")) return null;
+  return { status, scheduled_at, run_id, outcome_recorded };
+}
 function invalid() { throw new Error("NOTIFICATION_STATE_OR_OBSERVATION_INVALID"); }
 function profileKey(row) { return (row.retailer_id || row.name) + ":" + row.workflow; }
+function notificationConfigurationIssue(env) {
+  if (env.VERCEL_ENV !== "production" || env.SCHEDULE_LIVENESS_ENABLED !== "true") return "PRODUCTION_FLAGS";
+  if (env.SCHEDULE_SMTP_SENDER_AUTHORIZED !== "true") return "SMTP_SENDER_APPROVAL";
+  if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@supplementscout\.co\.uk$/.test(env.SCHEDULE_SMTP_USER || "")) return "SMTP_USER_FORMAT";
+  if (!/^[a-z]{20}$/.test(env.SCHEDULE_SMTP_APP_PASSWORD || "")) return "SMTP_APP_PASSWORD_FORMAT";
+  if (!/^store_[a-zA-Z0-9]+$/.test(env.BLOB_STORE_ID || "") || !env.VERCEL_OIDC_TOKEN
+    || env.VERCEL_BLOB_RETRIES !== "0" || env.BLOB_READ_WRITE_TOKEN) return "PRIVATE_BLOB_CONFIGURATION";
+  return null;
+}
 function notificationConfiguration(env) {
   if (env.SCHEDULE_NOTIFICATIONS_ENABLED !== "true") return "DISABLED";
-  if (env.VERCEL_ENV !== "production" || env.SCHEDULE_LIVENESS_ENABLED !== "true"
-    || env.SCHEDULE_SMTP_SENDER_AUTHORIZED !== "true"
-    || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@supplementscout\.co\.uk$/.test(env.SCHEDULE_SMTP_USER || "")
-    || !/^[a-z]{20}$/.test(env.SCHEDULE_SMTP_APP_PASSWORD || "")
-    || !/^store_[a-zA-Z0-9]+$/.test(env.BLOB_STORE_ID || "") || !env.VERCEL_OIDC_TOKEN
-    || env.VERCEL_BLOB_RETRIES !== "0" || env.BLOB_READ_WRITE_TOKEN) return "CONFIGURATION_REQUIRED";
-  return "READY";
+  return notificationConfigurationIssue(env) ? "CONFIGURATION_REQUIRED" : "READY";
 }
 function emptyState() { return { version: 1, observed_at: null, active: {}, pending: null, last_email_hour: null }; }
 function validateState(state) {
@@ -37,15 +57,27 @@ function validateState(state) {
     || !["RESERVED", "SMTP_REJECTED", "SMTP_TIMEOUT", "SMTP_OUTCOME_UNKNOWN", "SMTP_NOT_ATTEMPTED"].includes(state.pending.outcome)
     || !Number.isFinite(Date.parse(state.pending.started_at)) || !Array.isArray(state.pending.changes)
     || !state.pending.changes.length || state.pending.changes.length > PROFILES.size)) invalid();
+  for (const [, field] of RECOVERY_HISTORY) {
+    const history = state[`${field}_history`];
+    if (history === undefined) continue;
+    if (!Array.isArray(history) || history.length > RECOVERY_HISTORY_LIMIT) invalid();
+    let previousAt = "";
+    for (const entry of history) {
+      if (!isIsoTimestamp(entry?.observed_at) || entry.observed_at <= previousAt
+        || !state.observed_at || entry.observed_at > state.observed_at || !recoveryDecision(entry.decision)) invalid();
+      previousAt = entry.observed_at;
+    }
+  }
   if (Buffer.byteLength(JSON.stringify(state)) > LIMITS.stateBytes) invalid();
   return state;
 }
-function changesFor(report, state, now) {
+function changesFor(report, state, now, coveredWatchdogGap, coveredReviewQueueGap) {
   const observed = Date.parse(report?.observed_at);
   if (report?.scope !== "GITHUB_METADATA_ONLY" || !Number.isFinite(observed) || new Date(observed).toISOString() !== report.observed_at
     || observed > now || now - observed > LIMITS.handlerMs || !Array.isArray(report.observations)
     || report.observations.length > PROFILES.size + 1) invalid();
   const next = { ...state.active }, changes = [], seen = new Set();
+  let deferredRecovery = null;
   for (const row of report.observations) {
     if (!row.workflow && row.status === "INTENTIONALLY_NOT_SCHEDULED" && !row.owner_attention_required) continue;
     const key = profileKey(row), profile = PROFILES.get(key);
@@ -55,6 +87,16 @@ function changesFor(report, state, now) {
       || (row.publication !== undefined && !["success", "failure", "cancelled", "skipped", "UNKNOWN", "NOT_CONFIGURED"].includes(row.publication))) invalid();
     seen.add(key);
     const reasons = [...new Set(row.reasons)].sort();
+    if (row.status === "BROKEN" && row.owner_attention_required && reasons.length === 1) {
+      if (coveredWatchdogGap && row.workflow === WATCHDOG_WORKFLOW && reasons[0] === "WATCHDOG_SCHEDULE_BROKEN") {
+        deferredRecovery ??= "DEFERRED_WATCHDOG_RECOVERY";
+        continue;
+      }
+      if (coveredReviewQueueGap && row.workflow === REVIEW_QUEUE_WORKFLOW && reasons[0] === "REVIEW_QUEUE_WORKER_SCHEDULE_BROKEN") {
+        deferredRecovery ??= "DEFERRED_REVIEW_QUEUE_RECOVERY";
+        continue;
+      }
+    }
     const signature = digest([row.status, row.execution, row.publication || "NOT_CONFIGURED", reasons]);
     const previous = state.active[key];
     if (row.owner_attention_required) {
@@ -76,7 +118,7 @@ function changesFor(report, state, now) {
   }
   // A partial report cannot silently remove a previously open incident or claim any recovery.
   if (seen.size !== PROFILES.size) invalid();
-  return { next, changes };
+  return { next, changes, deferredRecovery };
 }
 function message(changes, id, sender) {
   const lines = ["SupplementScout Phase A — GitHub schedule metadata", "",
@@ -92,33 +134,35 @@ function message(changes, id, sender) {
     subject: "SupplementScout Phase A: actionable metadata change", messageId: `<phase-a-${id}@supplementscout.co.uk>`,
     text, disableFileAccess: true, disableUrlAccess: true };
 }
-function createBlobState(env, sdk = require("@vercel/blob")) {
+function createPrivateJsonBlobStore({ pathname, initialState, validate, maxBytes }, env, sdk = require("@vercel/blob")) {
   const auth = { storeId: env.BLOB_STORE_ID, oidcToken: env.VERCEL_OIDC_TOKEN, access: "private" };
+  const invalidState = () => { throw new Error("PRIVATE_BLOB_STATE_INVALID"); };
   return {
     async read(signal) {
-      const result = await sdk.get(STATE_PATH, { ...auth, useCache: false, abortSignal: signal });
-      if (result === null) return { state: emptyState(), etag: null };
+      const result = await sdk.get(pathname, { ...auth, useCache: false, abortSignal: signal });
+      if (result === null) return { state: initialState(), etag: null };
       if (result.statusCode !== 200 || !result.stream || !result.blob?.etag
-        || result.blob.size > LIMITS.stateBytes) invalid();
+        || result.blob.size > maxBytes) invalidState();
       const reader = result.stream.getReader(), chunks = []; let bytes = 0;
       try {
         for (;;) {
           const { done, value } = await reader.read(); if (done) break;
           bytes += value.byteLength;
-          if (bytes > LIMITS.stateBytes) invalid();
+          if (bytes > maxBytes) invalidState();
           chunks.push(Buffer.from(value));
         }
       } finally { await reader.cancel().catch(() => {}); }
-      return { state: validateState(JSON.parse(Buffer.concat(chunks).toString("utf8"))), etag: result.blob.etag };
+      return { state: validate(JSON.parse(Buffer.concat(chunks).toString("utf8"))), etag: result.blob.etag };
     },
     async write(state, etag, signal) {
-      validateState(state);
-      if (etag !== null && (typeof etag !== "string" || !etag)) invalid();
+      validate(state);
+      const body = JSON.stringify(state);
+      if (Buffer.byteLength(body) > maxBytes || (etag !== null && (typeof etag !== "string" || !etag))) invalidState();
       try {
-        const result = await sdk.put(STATE_PATH, JSON.stringify(state), { ...auth, addRandomSuffix: false,
+        const result = await sdk.put(pathname, body, { ...auth, addRandomSuffix: false,
           allowOverwrite: etag !== null, ...(etag !== null ? { ifMatch: etag } : {}),
           contentType: "application/json", cacheControlMaxAge: 60, abortSignal: signal });
-        if (!result.etag) invalid();
+        if (!result.etag) invalidState();
         return result.etag;
       } catch (error) {
         // The SDK subclass retains Error.name="Error"; use its supported constructor, not the name.
@@ -128,6 +172,10 @@ function createBlobState(env, sdk = require("@vercel/blob")) {
       }
     }
   };
+}
+function createBlobState(env, sdk) {
+  return createPrivateJsonBlobStore({ pathname: STATE_PATH, initialState: emptyState,
+    validate: validateState, maxBytes: LIMITS.stateBytes }, env, sdk);
 }
 function createSmtpSender(env, library = require("nodemailer")) {
   return async (mail, signal) => {
@@ -152,11 +200,12 @@ function createSmtpSender(env, library = require("nodemailer")) {
     } finally { transport.close(); }
   };
 }
-async function notify({ report, env, store, send, clock = Date.now, deadline = clock() + LIMITS.notificationMs }) {
+async function notify({ report, env, store, send, coveredWatchdogGap, coveredReviewQueueGap, clock = Date.now, deadline = clock() + LIMITS.notificationMs }) {
   const metrics = { state_reads: 0, state_writes: 0, smtp_attempts: 0 };
   const result = (status, extra = {}) => ({ channel: "PURELYMAIL_SMTP", status, delivered: false,
     smtp_accepted: false, inbox_delivery_confirmed: false,
-    owner_attention_required: !["DISABLED", "UNCHANGED", "DEFERRED_SAME_HOUR", "SMTP_ACCEPTED", "STATE_CONFLICT", "STALE_OBSERVATION"].includes(status),
+    owner_attention_required: !["DISABLED", "UNCHANGED", "DEFERRED_SAME_HOUR", "DEFERRED_WATCHDOG_RECOVERY", "DEFERRED_REVIEW_QUEUE_RECOVERY",
+      "SMTP_ACCEPTED", "STATE_CONFLICT", "STALE_OBSERVATION"].includes(status),
     ...metrics, ...extra });
   const configuration = notificationConfiguration(env);
   if (configuration !== "READY") return result(configuration);
@@ -177,14 +226,24 @@ async function notify({ report, env, store, send, clock = Date.now, deadline = c
     if (state.observed_at && Date.parse(state.observed_at) > clock()) invalid();
     if (state.pending) return result("DELIVERY_UNRESOLVED", { outcome: state.pending.outcome, message_id: state.pending.id });
     if (state.observed_at && Date.parse(state.observed_at) >= Date.parse(report.observed_at)) return result("STALE_OBSERVATION");
-    const { next, changes } = changesFor(report, state, clock());
+    const { next, changes, deferredRecovery } = changesFor(report, state, clock(), coveredWatchdogGap, coveredReviewQueueGap);
     const updated = { ...state, observed_at: report.observed_at };
+    for (const [workflow, field] of RECOVERY_HISTORY) {
+      if (env.SCHEDULE_ADMISSION_ENABLED !== "true" || !recoveryMode(env, workflow)) continue;
+      const decision = recoveryDecision(report[field]);
+      const key = `${field}_history`;
+      const history = state[key] ?? [];
+      if (decision && JSON.stringify(history.at(-1)?.decision) !== JSON.stringify(decision)) {
+        updated[key] = [...history.slice(1 - RECOVERY_HISTORY_LIMIT), { observed_at: report.observed_at, decision }];
+      }
+    }
     const hour = report.observed_at.slice(0, 13);
     if (!changes.length || state.last_email_hour === hour) {
       // Do not acknowledge deferred changes; they remain candidates on the next eligible observation.
       metrics.state_writes++;
       await store.write(updated, etag, signal(LIMITS.stateMs));
-      return result(changes.length ? "DEFERRED_SAME_HOUR" : "UNCHANGED", { events_count: changes.length });
+      const status = changes.length ? "DEFERRED_SAME_HOUR" : deferredRecovery ?? "UNCHANGED";
+      return result(status, { events_count: changes.length });
     }
     const id = digest([report.observed_at, etag, changes]);
     const mail = message(changes, id, env.SCHEDULE_SMTP_USER);
@@ -214,5 +273,5 @@ async function notify({ report, env, store, send, clock = Date.now, deadline = c
     return result(error?.code === "STATE_CONFLICT" ? "STATE_CONFLICT" : "STATE_UNAVAILABLE");
   }
 }
-module.exports = { RECIPIENT, STATE_PATH, LIMITS, PROFILES, notificationConfiguration, emptyState,
-  validateState, changesFor, message, createBlobState, createSmtpSender, notify };
+module.exports = { RECIPIENT, STATE_PATH, LIMITS, PROFILES, notificationConfiguration, notificationConfigurationIssue, emptyState,
+  validateState, changesFor, message, createPrivateJsonBlobStore, createBlobState, createSmtpSender, notify };

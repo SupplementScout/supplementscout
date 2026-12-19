@@ -1,5 +1,352 @@
 # Shared watchdog correlation hardening
 
+## 18 December 2026 — Current budget authorization
+
+The owner authorized USD 5 per billing cycle for Schedule Liveness and
+removed the earlier requirement to guarantee a USD 1 maximum. Vercel Spend
+Management now has an active project budget for
+`supplementscout-schedule-liveness` (`prj_TR72qIXovoOXaHuvW7fhwMViiJV9`).
+The CLI readback confirms notifications at 50%, 75% and 100%, with project
+production pausing at 100%. The closest native early warning is USD 2.50.
+Vercel exposes no USD 3 threshold on this project budget. A before/after
+comparison confirmed the other budgets were identical.
+
+Vercel checks on-demand usage after included credit at intervals. Production
+pausing can lag the reported threshold. Continue reporting actual costs for
+the isolated project. The production release still requires a Vercel Support
+response for the standard Cron Jobs HTTP 503, Phase A live evidence and
+controlled recovery evidence with the existing execution safeguards.
+[Project budgets](https://vercel.com/changelog/set-budgets-for-projects-and-products-in-spend-management)
+· [Spend check timing](https://vercel.com/changelog/improved-hard-caps-for-spend-management)
+
+## 18 December 2026 — Phase A controlled production result
+
+The isolated trial deployment `dpl_3WrXCLnT44u7iZJZnaAnESQ7Jhoy`
+reached READY and its build verified the exact 82-byte private Blob state.
+At 10:03:23 UTC the one Bearer-free request returned the application's
+`401 UNAUTHORIZED`. Both trial schedules were inactive before invocation.
+The first schedule's one manual execution `schx_33EYJFD8ZGTXPC2MME5YN2RX9X`
+reached the expected function at 10:03:39 UTC, then returned HTTP 503 in 8 ms.
+The request and invocation records correlate by `5v882-1797588219491-633eeddef5a5`.
+Runtime logs contain neither a reservation receipt nor an observation for that
+request, so the exact preflight rejection, runtime Blob access, SMTP delivery
+and deduplication remain unverified. The second schedule was not invoked.
+[Trial deployment](https://vercel.com/supplement-scout/supplementscout-schedule-liveness/dpl_3WrXCLnT44u7iZJZnaAnESQ7Jhoy)
+
+Cleanup restored the original active deny rule in Firewall version 4. CLI
+readback recorded `paused=true` and both schedules inactive. The draft handler
+emits a fixed preflight code for an authenticated rejection. Notification validation can name the
+configuration field that failed without emitting credentials or tokens. The
+diagnostic is local to the draft and leaves the closed trial's usage intact.
+
+The owner approved one additional controlled attempt. Deployment
+`dpl_5yFUBMwz4qEenvvoNBkrS6WYFLLq` again reached READY. The build verified the
+same 82-byte state and passed all four configuration checks for the Cron
+secret shape, SMTP sender approval, sender format and password format. The
+one Bearer-free GET returned application HTTP 401 at 10:22:00 UTC. The native
+first slot `schx_0D5TBYG8ZM30T5G8YZM2PJS6PW` returned HTTP 503 in 15 ms at
+10:22:06 UTC. CDN and function invocations correlate by
+`2phcm-1797589326122-27ed21272284`. Runtime log readback returned zero records
+and the provider trace lookup returned 404. The Vercel Deployment Files API
+confirmed that the uploaded diagnostic wrapper matches the qualified file
+byte for byte. This consumed the separately approved attempt. The second
+slot was left inactive. The
+project readback confirms `paused=true`, enabled team OIDC, both schedules
+inactive and the original deny rule restored in active Firewall version 6.
+Runtime OIDC, private state writes, SMTP, deduplication and hourly delivery
+still need production proof. [Additional trial deployment](https://vercel.com/supplement-scout/supplementscout-schedule-liveness/dpl_5yFUBMwz4qEenvvoNBkrS6WYFLLq)
+
+The two request IDs above identify the outstanding provider investigation.
+Ask whether the path target received a platform runtime OIDC header and which
+component generated the 503, and why the completed function invocations have
+no matching runtime logs or lookup trace. The builds and CDN records can be
+inspected from the paused project without further scheduler execution.
+
+The owner authorized a third bounded attempt with a diagnostic response map.
+The sealed package SHA-256 was
+`c7e968a65804474053fceba03cb58b38b7a987702d4fe06884f1981946a230b3`.
+Nine files match released main `fbf3ea02c904f00f2e3431e913670dbcb5a54ad3`
+byte for byte. The ops configuration only overrides the build command. The
+other two files are the controlled build and runtime wrapper. Their uploaded
+bytes match the sealed package. Fourteen local failure simulations exercise
+the response map. The positive simulation admits the first request, accepts
+one simulated SMTP send, suppresses the second and refuses a replay. The
+controlled build simulation verifies the 82-byte state and the 20-minute
+window with an empty legacy Cron list.
+
+Deployment `dpl_AJFmemUU9Lb5wGgPNHCWnDiwPNHW` reached READY. Build logs
+confirmed the original 82-byte state, all four credential-shape checks and
+the 11:15:59.306–11:35:59.306 UTC window. Both trial schedules were disabled
+before their manual test. The only Bearer-free request returned the
+application's HTTP 401. The first native execution
+`schx_4R6MQ5097TSVX37TQJEVHZRRT5` fired at 11:19:17.905 UTC. The function
+metric records HTTP 503 in 14 ms for request
+`czt9k-1797592757906-e6c149df4a7e`. None of the mapped diagnostic statuses
+appeared. Runtime logs returned no matching records and the trace lookup
+returned 404. The private state still has its original size and SHA-256. The
+new trial receipt prefix is empty. The second schedule has zero executions.
+Firewall version 10 restores the exact deny rule. The project is paused and
+both schedules are inactive. [Diagnostic deployment](https://vercel.com/supplement-scout/supplementscout-schedule-liveness/dpl_AJFmemUU9Lb5wGgPNHCWnDiwPNHW)
+
+The third request gives Vercel Support a deployment with byte-verified
+diagnostics. Ask which layer generated the unclassified 503, which Build
+Output handler was selected, whether the runtime OIDC header reached that
+handler and whether the scheduler preserved the handler response status on
+the deployment hostname. Successful build-time OIDC and the control 401
+remain verified. End-to-end runtime observation, SMTP, deduplication and
+hourly delivery still require production proof.
+
+The current trial usage readback rounds to USD 0.00 after credits and shows
+one scheduler execution. The second execution is still settling. Prior project
+usage was USD 0.0336. At published IAD rates, 744 hourly invocations with the
+configured 45-second maximum, one active vCPU and 2 GB memory cost up to
+USD 1.38756 in compute alone before storage and request charges. The current
+USD 5 project budget is recorded above. [Function pricing](https://vercel.com/docs/functions/usage-and-pricing)
+
+## 18 December 2026 — Phase B read-only recovery qualification
+
+`node scripts/automation-schedule-recovery-dry-run.js` evaluates the Watchdog
+and Review Queue Worker against the existing schedule grace thresholds. It reads
+recent main-branch history and separately checks each nonterminal run status so
+an older queued or running job cannot be missed by the history time filter.
+Incomplete, stale or mismatched metadata stops qualification. A recent alternate
+delivery applies a cooldown. A delivered run with a failed conclusion calls for
+execution triage. The command has no dispatch or write capability.
+
+A candidate records the most recent expected UTC occurrence past the delay
+allowance, the workflow ID and the `main` workflow definition's Git Blob SHA.
+The allowance is the gap between the two existing age thresholds. Missing
+source, an unsupported calendar, a cadence mismatch or an occurrence outside
+the verified run-history window stops qualification. The expected occurrence
+comes from the calendar. GitHub run metadata only identifies when GitHub
+created a run. Admission still needs an independent race-proof binding for
+a native event that arrives after recovery.
+
+The production metadata check on 18 December identified Watchdog run
+`50229565392` as delivered with a failed conclusion and Review Queue Worker run
+`50253481824` as delivered successfully. Both decisions withheld dispatch.
+[Watchdog](https://github.com/SupplementScout/supplementscout/actions/runs/50229565392)
+[Review Queue Worker](https://github.com/SupplementScout/supplementscout/actions/runs/50253481824)
+
+At 10:45 UTC the production dry run found a Review Queue recovery candidate
+for the 09:38 UTC occurrence and withheld dispatch. A separate provider probe
+used the existing Production OIDC session and the real private Blob SDK on
+one temporary `phase-b/validation/515554c1-c5bd-4302-84bc-c07093534e72.json`
+object. Both simulated execution contenders read the same origin ETag. Both
+submitted a conditional write. The outcomes were `EXECUTION_RESERVED` and
+`ADMISSION_LOST_RACE`, with exactly one durable execution receipt. The probe
+made zero GitHub dispatch requests. Listing confirmed deletion of the test
+object. Firewall version 8 restored the original rule at 10:50:22 UTC. The
+project remained paused with zero active schedules. The real GitHub runner and
+the isolated admission function still require an end-to-end qualification.
+
+A creation gap qualifies only as a candidate. Before enabling dispatch,
+scheduled and recovery runs need a shared durable admission claim ahead of
+execution. After a recovery run finishes, its concurrency group can admit a
+late native run. The Review Queue worker keeps its existing request approvals
+and guarded execution. Phase A live proof and admission race proof still
+gate production recovery.
+
+The draft puts the Watchdog's scheduled and recovery dispatch paths behind the
+same admission contract when `SCHEDULE_ADMISSION_ENABLED` is set. Both the
+GitHub repository gate and the isolated Vercel function default to disabled. The
+function verifies GitHub's OIDC signature, audience, repository IDs, caller and
+reusable workflow references, first attempt and current run metadata. Its
+GitHub App token remains read-only. Only the separate admission job requests
+`id-token: write`. Existing manual and owner-approved execution paths retain
+their exact request checks.
+
+GitHub's repository configuration returned `use_default: true` for OIDC
+subject claims. Metadata from the existing Watchdog schedule, Review Queue
+fallback and both manual dispatch paths matched the exact workflow paths,
+repository ID, `main` branch and first-attempt fields checked by admission.
+These reads verify the configured subject template and REST record shape.
+The runner still has to present a live token in the controlled release test.
+
+Draft PR #717 wires Review Queue's native schedule, eligible Watchdog fallback
+and marked single-request dispatch to the same admission workflow. The
+separate `SCHEDULE_REVIEW_QUEUE_ADMISSION_ENABLED` repository variable is
+unset by default. The draft pins the entire proposed workflow and tests that
+removing only the new admission input, gate, and jobs restores the exact
+owner-reviewed workflow digest. The existing owner decisions, exact request
+requirements and worker steps stay in force. A production release requires
+review of the proposed digest and controlled GitHub runner evidence.
+
+A late native Watchdog can emit a completed event after admission skipped
+its monitoring job. The read-only fallback preflight verifies the exact
+upstream Watchdog job and uses the existing stale-schedule check before
+claiming the queue reservation. This avoids claiming the slot for a fallback
+that would intentionally defer to a routine queue run. The admitted worker
+keeps its owner audit and resource checks. The simulation makes native,
+fallback and marked dispatch deliveries read the same ETag and allows one
+execution reservation.
+
+The isolated project claims one execution window per workflow through an
+origin read and ETag conditional write to its private Blob. The ledger retains
+dispatch reservations and execution receipts. A recovery dispatch requires a
+matching single-use intent. Review Queue also binds the intent to the exact
+approved execution request UUID. A 15-minute execution cooldown spans schedule
+boundaries. GitHub concurrency can keep a native run queued beyond that
+cooldown. When a native run claims a later window after a recovery, admission
+reads the recovery run named by its durable receipt. Admission skips the
+native run if GitHub created it before or at the verified completion time.
+Missing or mismatched completion evidence withholds execution. A native run
+created after confirmed completion can proceed through the original ETag
+check. The simulation covers a native run created at 00:11 UTC during a
+recovery that ends at 00:30 UTC, with admission delayed until 00:36 UTC.
+The origin read, recovery-completion lookup and conditional write share the
+same 3.5-second deadline. A lookup that consumes that deadline cannot start
+another write window. The regression advances elapsed time during the lookup
+and verifies that the ledger contains only the previous execution receipt.
+The independent observer checks the exact Watchdog and Review Queue execution
+steps. If admission completes successfully and the requested job is skipped,
+the observer retains the scheduled run ID and reports unverified execution.
+A missing ledger, a lost CAS race or an unconfirmed write issues no
+permission to run. Offline tests forced both contenders to read the same
+ETag, allowed one execution, refused retries after an ambiguous committed
+write and kept exact request binding. The draft sender supports Watchdog and
+the owner-approved Review Queue schedule recovery on `main`. It checks fresh
+run evidence and the exact workflow Blob SHA pinned at build time. The existing
+GitHub App then uses a separate repository-scoped Actions-write token for a
+single dispatch to the selected workflow. A committed reservation allows one
+dispatch per affected workflow and occurrence. A failed or ambiguous response
+leaves the reservation in force. GitHub's returned run ID is mandatory for
+admission of a Review Queue recovery. All dispatch and admission flags default
+to disabled. Real GitHub runner and isolated function evidence is pending.
+
+Production artifact readback on 18 December bound each archive to the SHA-256
+published by GitHub. The native and Watchdog-triggered Review Queue audits
+each covered 455 historical decisions with zero approved queued requests and
+zero execution calls. The contemporaneous Watchdog artifact contains no
+execution request UUID field. These reports describe existing runs. A missed
+Review Queue tick cannot obtain current queue eligibility from them.
+[Native Queue](https://github.com/SupplementScout/supplementscout/actions/runs/50253481824)
+· [Queue fallback](https://github.com/SupplementScout/supplementscout/actions/runs/50296270579)
+· [Watchdog](https://github.com/SupplementScout/supplementscout/actions/runs/50295610708)
+
+A Review Queue recovery dispatch needs a durable GitHub acceptance
+receipt binding the intent to the exact run ID. An early runner receives a
+pending decision before execution admission. Its client checks once more
+after a bounded wait. A receipt without a run ID, a different run ID, an
+unconfirmed response or an unavailable admission endpoint withholds
+execution. The tests cover a runner arriving before the receipt write and
+preserve the existing owner and resource checks.
+
+The owner authorized the App to request an ordinary Review Queue pass after a
+missed occurrence. Vercel stores the batch scope on the existing reservation.
+Admission ties that scope to the signed runner identity, the exact
+`workflow_dispatch` intent and the accepted GitHub run ID. The admission
+workflow exposes the batch result only after the atomic execution reservation
+wins. The runner checks its GitHub event and reuses the scheduled worker's
+ordered batch of up to five queued requests. The owner audit and the adapters'
+fresh approval status, fingerprints, expiry, resource limits and idempotency
+checks apply to each selected request. Vercel has no queue or production database
+credentials. A manual dispatch still requires its original exact UUID.
+
+On 18 December at 13:34 UTC, the dry run found the 12:08 UTC Review Queue
+schedule gap after the ordinary 30-minute cooldown had elapsed. GitHub's
+job metadata confirms that the fallback created at 12:34:22 UTC ran the
+queue execution step successfully. The revised policy withholds a dispatch
+candidate if a fallback was created at or after the expected occurrence.
+It records the fallback's run ID and conclusion for inspection. This rule
+also withholds qualification for a failed fallback and leaves the native
+schedule warning and the shared execution reservation in place. At 13:35
+UTC, the revised dry run returned `HOLD_REVIEW_QUEUE_FALLBACK_PRESENT` for
+the same occurrence and identified run `50296270579`. The Watchdog decision
+remained `HOLD_NATIVE_EXECUTION_FAILED` for run `50295610708`. Neither dry run
+had dispatch or production write capability.
+[Queue fallback](https://github.com/SupplementScout/supplementscout/actions/runs/50296270579)
+· [Watchdog](https://github.com/SupplementScout/supplementscout/actions/runs/50295610708)
+
+At 13:36 UTC the Phase A observer ran locally with fixture App authentication
+and six read-only GitHub CLI API calls for the two platform workflows. It
+detected the missing native Review Queue schedule, linking the last native
+run `50253481824`. It separately detected the failed Watchdog execution on
+run `50295610708` while classifying the Watchdog schedule delivery as healthy.
+The report was an alert candidate and did not invoke SMTP. This verifies
+classification on real metadata through a local observer.
+
+When Watchdog recovery is enabled, the observer evaluates it before SMTP and
+reserves the full 14-second notification window. A fresh dispatch reservation
+defers a gap alert for up to 30 seconds while another observer records the
+outcome. A recorded GitHub acceptance with the exact run ID permits up to
+30 minutes for execution. After that grace period, deferral requires the
+execution receipt for the same occurrence and a successful Watchdog step on
+the first GitHub run attempt. Successful admission alone does not supply that
+evidence. Failed, unconfirmed or expired recovery leaves the gap eligible
+for the existing notification rules. The raw observation retains the natural
+schedule result. Other alerts and previously open notification incidents
+remain eligible under the same notification rules.
+
+GitHub may start the runner while the observer is recording its dispatch
+response. If the runner's reservation changes the Blob ETag first, the observer
+refreshes the ledger and tries the receipt write once within the original
+deadline. Both records survive. The observer still sends a single dispatch
+POST, and an ambiguous receipt-write failure stops the write attempt. The
+regression forces the runner to commit between the receipt read and write.
+
+With Watchdog recovery enabled, the existing notification CAS also retains
+up to 24 changes in recovery decision, including the occurrence, GitHub run
+ID and receipt outcome when known. Repeated decisions occupy one entry. This
+uses the normal notification state write and its existing size and timeout
+limits. A blocked or failed notification state write leaves the decision in
+the runtime report. The admission ledger remains authoritative for execution
+claims and dispatch outcomes.
+
+After minting its scoped dispatch token, the sender rechecks the workflow ID,
+active state, exact bytes on `main`, recent run history and all five active run
+statuses. An updated definition, disabled workflow, or newly queued, running
+or completed native delivery withholds the dispatch before the Blob reservation.
+An incomplete read, changed occurrence or exhausted deadline also withholds
+dispatch. These eight reads run in parallel for a qualified candidate within
+the original deadline. GitHub resolves `main` when dispatching, and the shared
+CAS protects execution if a native run arrives after the last read. The
+regression simulates a workflow disable, ID change and byte change while
+minting the token, and verifies zero reservations and zero dispatches for each.
+
+### Controlled production verification for Review Queue
+
+The Draft authorizes offline qualification. Before any production dispatch
+trial, obtain the Vercel Support response required for the isolated monitor,
+qualify Phase A in its separately authorized window and review the exact
+release on `main`. Verify the USD 5 project-only Spend Management action and
+the current isolated deployment, Firewall version and GitHub variables. Keep
+the ordinary queue's writer concurrency group and owner approvals in force.
+
+1. Verify the isolated admission endpoint and its initialized durable Review
+   Queue ledger. Reuse the existing private Blob and runtime OIDC. Preserve an
+   existing ledger and leave the Review Queue admission variable unset until
+   the endpoint is verified. Confirm the GitHub App can mint the expected
+   repository-scoped token without adding database credentials or secrets.
+2. In a separately authorized window, set the GitHub
+   `SCHEDULE_REVIEW_QUEUE_RECOVERY_ENABLED` variable to `admission-only` and
+   enable the shared Review Queue admission gate. Set the same mode on the
+   isolated Vercel receiver and sender for the duration of the window. The
+   origin ledger records `admissionOnly: true` on the intent at reservation
+   time and carries it into the execution receipt. Admission may succeed for
+   that run, with `review_queue_admission_only` as evidence. The business
+   execution job stays skipped even if an approved item is waiting or either
+   environment subsequently switches to live recovery. The canary consumes
+   the slot and leaves the schedule-gap alert eligible under normal rules.
+3. Let the live coordinator evaluate one real eligible missing occurrence
+   during the authorized window. Record the expected UTC occurrence, scoped
+   App dispatch result, returned run ID, Blob dispatch and execution receipts,
+   and the GitHub admission and skipped worker conclusions. If the native
+   delivery or fallback appears during the pre-send check, expect zero
+   dispatches. If a competing delivery reaches admission after dispatch, verify
+   that only one claimant can execute and preserve both decisions as evidence.
+   A successful single-run canary leaves live overlap proof pending when no
+   competing delivery arrives. Treat missing run IDs, conflicting receipts and
+   uncertain outcomes as a stop condition. Never send a second dispatch for the
+   same occurrence.
+4. Restore the pretrial variables, sender state and any temporary firewall
+   change as soon as the result is captured or the window expires. Confirm
+   the automated sender is disabled and check ordinary native or fallback
+   Review Queue and retailer runs. Review the exact runner and race evidence
+   before separately changing the GitHub and Vercel recovery mode to `true`.
+   Production evidence must include a safely processed approved request or a
+   verified empty queue, along with the actual monitoring cost.
+
 ## 18 December 2026 — Phase A controlled-test qualification
 
 The 17 December production build verified build-time OIDC and the exact
@@ -21,8 +368,7 @@ keeps its existing metadata permissions.
 Runtime OIDC, authenticated observation, SMTP acceptance and inbox delivery,
 private state writes and suppression still require the controlled test. Its
 limits are one unauthenticated GET, two authenticated GETs and one SMTP attempt.
-The production schedule and automated recovery remain pending live verification
-and an enforceable monthly budget.
+The production schedule and automated recovery remain pending live verification.
 
 ## 3 December 2026 — PR593 request-scoped runtime OIDC correction, same Draft
 
@@ -316,10 +662,10 @@ lists empty, and this Draft branch is explicitly excluded from shopping Preview.
 
 ### Conservative 31-day incremental budget model
 
-Owner ceiling USD1 is an authorization boundary, not an enforceable provider cap.
-Active Pro entitlement, credits, tax treatment and Spend Management hard limit
-are unverified. Owner-supplied billing evidence through3Dec08UTC supports recent
-Pro usage, not available budget. No account-wide limit/action is changed.
+The original USD 1 ceiling applied when this estimate was prepared. The
+current USD 5 authorization and project budget are recorded above. The
+original estimate used owner-supplied billing evidence through 3 December
+08:00 UTC. Available credit and tax treatment were unverified at that point.
 
 Assume744 hourly observations and a full duplicate of each (1488 invocations),
 the unchanged hard71 GitHub attempts/call, full45s memory residency at2GB and a
@@ -373,9 +719,8 @@ download transfer. State reads <=46.5MiB, write bodies <=93MiB, report bodies
 <=23.25MiB; no artifact/retailer downloads or DB calls. Basic logs use existing
 retention, with no paid logging/retention product. More than2x duplicate traffic,
 larger measured active CPU, higher regional rates, more builds, unmodeled charges
-or different tax can exceed USD1. This is a reasonable planning estimate, **not a
-guaranteed worst-case bill or hard cap**; activation remains conditional on actual
-entitlement, provider usage and the owner accepting the measured configuration.
+or different tax can increase the actual monthly bill above the planning
+total. Compare actual provider usage with this estimate after activation.
 
 ### Remaining activation checklist — not performed
 
