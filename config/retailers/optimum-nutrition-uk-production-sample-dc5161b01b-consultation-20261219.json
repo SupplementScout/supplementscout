@@ -1,0 +1,251 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "PRODUCTION",
+  "target_project_ref": "aftboxmrdgyhizicfsfu",
+  "retailer": {
+    "id": 18,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 0
+  },
+  "authorized_at": "2026-12-19T15:59:40.395Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-production-sample-dc5161b01b",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-sample-dc5161b01b.csv",
+      "csv_sha256": "46926c793da3bf13993d570bcd80e16087d89cda9df2535bd33e5eaf156251fc",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-sample-dc5161b01b-artifact.json",
+      "artifact_sha256": "2016536b681474f7bafd6de67cc1451bfed7fa391ad0597d78f787be6ee06e31",
+      "row_count": 4,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 0,
+        "product_variants_create": 4,
+        "retailer_products_create": 4,
+        "offers_create": 4,
+        "price_history_create": 4
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677126660363",
+          "external_variant_id": "52105832333579",
+          "external_sku": "1101519",
+          "external_gtin": "5060469989303",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-eu?variant=52105832333579",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-whey-protein-powder-eu%3Fvariant%3D52105832333579",
+          "action": "create_variant_on_existing_product",
+          "product_id": 252,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition 100% Gold Standard Whey 4.54kg",
+          "variant_name": "Double Rich Chocolate / 4.53 kg (146 servings)",
+          "flavour": "Double Rich Chocolate",
+          "size_value": 4530,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 170,
+          "in_stock": false,
+          "source_row_fingerprint": "51f47aebb49b61b5864654748d2d3e11a223de55d57e00e31d69483b5f176b73",
+          "external_options": {
+            "Flavour": "Double Rich Chocolate",
+            "Size": "4.53 kg (146 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Double Rich Chocolate"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "4.53 kg (146 servings)",
+              "size_value": "4530",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 37,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "237c9db6ec96962d14204f9d792b7b5f"
+        },
+        {
+          "review_row": 3,
+          "external_product_id": "10677126660363",
+          "external_variant_id": "52105832530187",
+          "external_sku": "1101520",
+          "external_gtin": "5060469989310",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-eu?variant=52105832530187",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-whey-protein-powder-eu%3Fvariant%3D52105832530187",
+          "action": "create_variant_on_existing_product",
+          "product_id": 252,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition 100% Gold Standard Whey 4.54kg",
+          "variant_name": "Vanilla Ice Cream / 4.53 kg (151 servings)",
+          "flavour": "Vanilla Ice Cream",
+          "size_value": 4530,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 170,
+          "in_stock": false,
+          "source_row_fingerprint": "dd75c927fd3c1024742756fd82ba9de988d94d2a2029dd9420ccc23bf01e649f",
+          "external_options": {
+            "Flavour": "Vanilla Ice Cream",
+            "Size": "4.53 kg (151 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Vanilla Ice Cream"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "4.53 kg (151 servings)",
+              "size_value": "4530",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 37,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "0e1be59bf5abbc975432be05d8f5d869"
+        },
+        {
+          "review_row": 4,
+          "external_product_id": "10677126660363",
+          "external_variant_id": "52105833185547",
+          "external_sku": "1101521",
+          "external_gtin": "5060245604277",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-100-whey-protein-powder-eu?variant=52105833185547",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-100-whey-protein-powder-eu%3Fvariant%3D52105833185547",
+          "action": "create_variant_on_existing_product",
+          "product_id": 252,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Whey Protein",
+          "product_name": "Optimum Nutrition 100% Gold Standard Whey 4.54kg",
+          "variant_name": "Delicious Strawberry / 4.53 kg (151 servings)",
+          "flavour": "Delicious Strawberry",
+          "size_value": 4530,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 170,
+          "in_stock": false,
+          "source_row_fingerprint": "9dfcfcaaef951529e62bb7920ed1c61febaf029c4d5e9fdcf10ea9b98a20a08d",
+          "external_options": {
+            "Flavour": "Delicious Strawberry",
+            "Size": "4.53 kg (151 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Delicious Strawberry"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "4.53 kg (151 servings)",
+              "size_value": "4530",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 37,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "1aff10e6c1ee8d9cf30a9209531c1b4e"
+        },
+        {
+          "review_row": 5,
+          "external_product_id": "10677127479563",
+          "external_variant_id": "52105828827403",
+          "external_sku": "1151661",
+          "external_gtin": "5060469985329",
+          "external_url": "https://www.optimumnutrition.com/products/serious-mass-weight-gainer-protein-powder-eu?variant=52105828827403",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fserious-mass-weight-gainer-protein-powder-eu%3Fvariant%3D52105828827403",
+          "action": "create_variant_on_existing_product",
+          "product_id": 158,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Health Supplements",
+          "product_name": "Optimum Nutrition Serious Mass  5.4kg",
+          "variant_name": "Chocolate Mint / 5.45 kg (16 servings)",
+          "flavour": "Chocolate Mint",
+          "size_value": 5450,
+          "size_unit": "g",
+          "pack_count": 1,
+          "product_format": "powder",
+          "price": 82,
+          "in_stock": false,
+          "source_row_fingerprint": "e625592d176e44829f17f46d638b367842bfb120abdd1f2d679020b75581d12b",
+          "external_options": {
+            "Flavour": "Chocolate Mint",
+            "Size": "5.45 kg (16 servings)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Chocolate Mint"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "5.45 kg (16 servings)",
+              "size_value": "5450",
+              "size_unit": "g"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 15,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "0ce0aa92a5f462c4352181f885cc091d"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}
