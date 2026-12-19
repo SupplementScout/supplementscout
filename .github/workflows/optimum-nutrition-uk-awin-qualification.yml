@@ -1,0 +1,32 @@
+name: Qualify Optimum Nutrition UK Awin feed
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    if: ${{ github.repository == 'SupplementScout/supplementscout' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment: production-readonly
+    concurrency:
+      group: optimum-nutrition-uk-awin-source-qualification
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test scripts/adapters/optimum-nutrition-uk-awin.test.js
+      - name: Qualify the protected source
+        env:
+          OPTIMUM_NUTRITION_AWIN_FEED_URL: ${{ secrets.OPTIMUM_NUTRITION_AWIN_FEED_URL }}
+        shell: bash
+        run: node scripts/adapters/optimum-nutrition-uk-awin.js | tee -a "$GITHUB_STEP_SUMMARY"

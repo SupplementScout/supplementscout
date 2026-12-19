@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "inventory": {
-    "count": 378,
-    "sha256": "5b72cb55c765472367dd746e2b41c5402990b92d082101dd21b498b25d4c6ddb"
+    "count": 379,
+    "sha256": "bd84691f85a637fd59a8cc914e5f1ffe1a4cb57f432aa4c030aa2cc1d1968120"
   },
   "integration": [
     "scripts/atomic-product-import-integration.test.js",
@@ -86,6 +86,7 @@
     }
   ],
   "quick": [
+    "scripts/adapters/optimum-nutrition-uk-awin.test.js",
     "scripts/10reps-bootstrap-artifact-approver.test.js",
     "scripts/analytics-consent.test.js",
     "scripts/automation-review-publication-retry.test.js",
