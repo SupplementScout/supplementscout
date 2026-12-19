@@ -1058,7 +1058,6 @@ test("the mixed executor repair matches the exact staging-only receipt and is no
   );
   const production = derivePostApplyMigrationBinding("PRODUCTION");
   assertDerivationMatchesContract(production, CONTRACTS.PRODUCTION);
-  assert.equal(production.pre_ledger_count, EXPIRED_SUFFIX_CLOSEOUT.post_state.ledger_count);
   assert.equal(CONTRACTS.PRODUCTION.excluded[filename], sha256);
   assert.ok(!migrationBinding("PRODUCTION").versions.includes(identifier));
 });
@@ -1092,10 +1091,13 @@ test("expired suffix close matches the applied 289 to 290 production receipt", (
   assert.deepEqual(repositoryCloseoutEvidence({
     derivation, contract: historicalContract, projectRef: contract.projectRef,
   }), EXPIRED_SUFFIX_CLOSEOUT);
-  const current = derivePostApplyMigrationBinding("PRODUCTION");
-  assertDerivationMatchesContract(current, contract);
-  assert.equal(current.pre_ledger_count, EXPIRED_SUFFIX_CLOSEOUT.post_state.ledger_count);
-  assert.equal(current.pre_ledger_fingerprint, EXPIRED_SUFFIX_CLOSEOUT.post_state.ledger_fingerprint);
+  const closed = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: [],
+    migrationFiles: fs.readdirSync(SOURCE).filter(file => file <= filename),
+  });
+  assert.equal(closed.status, "ALREADY_CLOSED");
+  assert.equal(closed.post_ledger_count, EXPIRED_SUFFIX_CLOSEOUT.post_state.ledger_count);
+  assert.equal(closed.post_ledger_fingerprint, EXPIRED_SUFFIX_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
   assert.equal(migrationBinding("STAGING").versions.length, 127);
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
@@ -1104,4 +1106,27 @@ test("expired suffix close matches the applied 289 to 290 production receipt", (
     sha256File(path.join(ROOT, "supabase", "rollbacks", `${identifier}_rollback.sql`)),
     "b6c137965b49ec7f4af9faa996c1b5421557c08bf0f08098571e4178a84bccd8",
   );
+});
+
+test("shared V3 dimensions match the exact production receipt and cannot be selected again", () => {
+  const receipt = require("../docs/retailer-automation/evidence/REVIEWED-V3-DIMENSIONS-PRODUCTION-291-CLOSEOUT-2026-12-19.json");
+  const contract = CONTRACTS.PRODUCTION;
+  const selected = receipt.repository_updates.find(update => update.field === "PENDING_MIGRATIONS.PRODUCTION").from;
+  const historical = {
+    ...contract,
+    ledgerCount: receipt.pre_state.ledger_count,
+    ledgerFingerprint: receipt.pre_state.ledger_fingerprint,
+    pending: selected,
+  };
+  const derivation = derivePostApplyMigrationBinding("PRODUCTION", {
+    pendingMigrations: selected,
+    migrationFiles: fs.readdirSync(SOURCE).filter(file => file <= selected[0].filename),
+  });
+  assertDerivationMatchesContract(derivation, historical);
+  assert.equal(pendingConfirmation(historical), "1878dc8bc78323d2");
+  assert.deepEqual(repositoryCloseoutEvidence({ derivation, contract: historical, projectRef: contract.projectRef }), receipt);
+  const current = derivePostApplyMigrationBinding("PRODUCTION");
+  assertDerivationMatchesContract(current, contract);
+  assert.equal(current.status, "ALREADY_CLOSED");
+  assert.equal(current.pending_count, 0);
 });

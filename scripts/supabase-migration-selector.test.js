@@ -138,8 +138,8 @@ const STAGING_EXECUTOR_REPAIR = Object.freeze({
 const CURRENT_STAGING_LEDGER_COUNT = 127;
 const CURRENT_STAGING_LEDGER_FINGERPRINT = "c519d6bee0a244e0306d91a06752de7f51f5b6b49ae240ac0a223990cdcfecc0";
 const CATALOG_HEALTH_COUNTS_PENDING = Object.freeze({filename:"20261120150000_add_catalog_health_review_counts.sql",sha256:"09d941a26ac97791dde4e5690f97b7cc97ea16630297b1637aa02373c3695072"});
-const CURRENT_PRODUCTION_LEDGER_COUNT = 290;
-const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "c52b037e0d79938d4f2370223624ea2f36d3feb21f10bd1bc81f142818094eec";
+const CURRENT_PRODUCTION_LEDGER_COUNT = 291;
+const CURRENT_PRODUCTION_LEDGER_FINGERPRINT = "c9e536b1a7f4a597bc8afd3def0abfb9e6f5c53701010e54fa24e69b8ec84b79";
 const REVIEWED_V4_PHYSICAL_COUNT_MIGRATION = "20261210175500_reviewed_v4_product_physical_count";
 const PPLABS_DISABLED_REGISTRATION = "20261211120000_register_pplabs_existing_offer_scope";
 const PPLABS_CONFIRMED_PRICE_MIGRATION = "20261213150000_enable_pplabs_confirmed_price_policy";
@@ -153,7 +153,7 @@ const GLADIATOR_SEASONAL_MIGRATION = "20261215043000_enable_gladiator_seasonal_p
 const WHEY_OKAY_SEASONAL_MIGRATION = "20261215021500_enable_whey_okay_seasonal_price_evidence";
 const SIX_PACK_OBSERVATIONS_MIGRATION = "20261214214000_enable_six_pack_scheduled_price_observations";
 const EXPIRED_SUFFIX_CLOSE_MIGRATION = "20261217204407_extend_partial_unapproved_suffix_close";
-const PRODUCTION_PENDING = Object.freeze([STAGING_DIMENSIONS]);
+const PRODUCTION_PENDING = Object.freeze([]);
 const SHARED_RELEASE_RECEIPT = JSON.parse(fs.readFileSync(path.join(ROOT, "docs/retailer-automation/evidence/SHARED-IMPORT-CONTRACTS-PRODUCTION-273-CLOSEOUT-2026-11-27.json"), "utf8"));
 const SHARED_RELEASE_PENDING = SHARED_RELEASE_RECEIPT.consumed_pending.ordered_filenames.map((filename, index) => ({ filename, sha256: SHARED_RELEASE_RECEIPT.consumed_pending.ordered_sha256[index] }));
 function sharedReleaseInput(sourceDir = SOURCE) { const c = CONTRACTS.PRODUCTION; return { environment: "PRODUCTION", projectRef: c.projectRef, sourceDir, databaseTarget: { target_environment: "PRODUCTION", project_ref: c.projectRef, database_identity: c.databaseIdentity }, remoteLedger: migrationBinding("PRODUCTION").versions.map(id => ({ version: id.slice(0, 14), name: id.slice(15) })) }; }
@@ -1283,7 +1283,7 @@ test("production exclusions are exact and the approved identity foundation is se
   assert.equal(Object.keys(contract.excluded).length, 37);
   assert.equal(contract.excluded[STAGING_DIMENSIONS.filename], undefined);
   assert.equal(sha256File(path.join(SOURCE, STAGING_DIMENSIONS.filename)), STAGING_DIMENSIONS.sha256);
-  assert.ok(!migrationBinding("PRODUCTION").versions.includes(STAGING_DIMENSIONS.filename.slice(0, -4)));
+  assert.equal(migrationBinding("PRODUCTION").versions.filter(id => id === STAGING_DIMENSIONS.filename.slice(0, -4)).length, 1);
   assert.equal(contract.excluded[STAGING_SACHET_COUNT.filename], STAGING_SACHET_COUNT.sha256);
   assert.ok(!migrationBinding("PRODUCTION").versions.includes(STAGING_SACHET_COUNT.filename.slice(0, -4)));
   assert.equal(contract.excluded[STAGING_PER_ITEM_PACK.filename], STAGING_PER_ITEM_PACK.sha256);
@@ -2007,6 +2007,7 @@ test("shared production binding includes hard-price and refresh-binding migratio
     CURRENT_PRODUCTION_LEDGER_FINGERPRINT);
   const productionPrerequisiteIdentifiers = [
     ...migrationBinding("PRODUCTION").versions.filter(identifier =>
+      identifier !== STAGING_DIMENSIONS.filename.slice(0, -4) &&
       identifier !== EXPIRED_SUFFIX_CLOSE_MIGRATION &&
       identifier !== SIX_PACK_OBSERVATIONS_MIGRATION &&
       identifier !== WHEY_OKAY_SEASONAL_MIGRATION &&
@@ -2046,6 +2047,7 @@ test("shared production binding includes hard-price and refresh-binding migratio
     "3b833f177f113e8e7e8554806d26a563ac520129beb0567c1210dc00938d1912",
   );
   const productionPostIdentifiers = migrationBinding("PRODUCTION").versions.filter(identifier =>
+    identifier !== STAGING_DIMENSIONS.filename.slice(0, -4) &&
     identifier !== EXPIRED_SUFFIX_CLOSE_MIGRATION &&
     identifier !== SIX_PACK_OBSERVATIONS_MIGRATION &&
     identifier !== WHEY_OKAY_SEASONAL_MIGRATION &&

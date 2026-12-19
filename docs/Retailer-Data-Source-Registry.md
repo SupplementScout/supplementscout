@@ -588,7 +588,8 @@ staging validation and executor parity. The selected migration from
 [PR #726](https://github.com/SupplementScout/supplementscout/pull/726)
 advanced staging from ledger 123 to 124 with no catalogue writes. The three
 earlier pending Review Queue selections retain their original hashes and
-pending status. Production remains at ledger 290.
+pending status. Production was at ledger 290 when that staging migration
+was verified.
 
 The owner-approved releases in
 [PR #727](https://github.com/SupplementScout/supplementscout/pull/727)
@@ -651,10 +652,33 @@ The owner-approved shared V3 dimensions migration in
 the staging ledger to 127 with zero catalogue writes. Independent staging
 readback confirmed 55 offers and the shared per-item, mass and count rules.
 The migration compared the same 104 consumed staging approvals before and
-after. An isolated replay of 603 historical production inputs preserved all
-598 accepted projections and all five baseline rejections. Production
-remains at ledger 290 with 81 Optimum Nutrition UK offers. Review Queue
-selections retain their previous hashes and remain pending.
+after. The protected production rehearsal rolled back and an independent
+read returned the original ledger, function definitions and results. The
+same approved migration advanced production from ledger 290 to 291, with
+zero catalogue writes. An independent read preserved all 598 accepted
+Gladiator V3 projections, all five baseline rejections, the legacy executor
+definition and the existing private function grants. Optimum Nutrition UK
+still has 81 verified offers. The three staging Review Queue selections
+retain their previous hashes and pending status. The
+[production ledger receipt](retailer-automation/evidence/REVIEWED-V3-DIMENSIONS-PRODUCTION-291-CLOSEOUT-2026-12-19.json)
+binds the exact applied SQL and independent ledger readback.
+
+A fresh production identity read compared the 145 held rows with 156
+Optimum Nutrition variants and the 81 existing retailer mappings. All nine
+previously resolved existing-variant matches are already published. Among
+the held rows, six shake cartons have a unique existing variant with the
+same flavour, bottle size and count. Awin and the store supply the single
+bottle barcode for each carton. The independent trade carton barcodes are
+retained as evidence. The existing V3 package has one external GTIN field.
+These six rows remain isolated until a carton-level source record is
+available. Sixteen further rows have conflicting net weights on existing
+GTIN matches. Another creatine row has competing 600 g and 634 g identities
+on one canonical variant. The exact Opti-Men 90-tablet SKU, barcode and
+catalogue product title agree. The only variant is an untyped Default.
+Protected staging and production validation blocked its new mapping.
+Forty-four rows lack an exact UK variant or link and 77 have no confirmed
+existing target. Seven staged offers with distinct sellable identities
+passed production V3 read-only validation and await exact approval.
 
 An offline preparation verified all 81 exact Awin to Shopify bindings
 using the existing CSV projection. The standard Awin 118097 export omits
@@ -704,7 +728,7 @@ natural execution evidence.
 - **Staging and production gates** Staging reached migration ledger 123 after
   the counted-container repair in
   [PR #719](https://github.com/SupplementScout/supplementscout/pull/719).
-  Production remains at ledger 290. The original V3 approval expired unused at
+  Production was at ledger 290 during this canary. The original V3 approval expired unused at
   18:14:09 UTC. The same SHA-bound Opti-Women 60 tablets manifest from
   [PR #718](https://github.com/SupplementScout/supplementscout/pull/718) passed
   the repeat preflight, apply and independent postflight using a new single-use
