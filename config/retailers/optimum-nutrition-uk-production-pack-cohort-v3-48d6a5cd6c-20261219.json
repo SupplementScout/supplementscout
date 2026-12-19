@@ -1,0 +1,251 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "PRODUCTION",
+  "target_project_ref": "aftboxmrdgyhizicfsfu",
+  "retailer": {
+    "id": 18,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 3.99
+  },
+  "authorized_at": "2026-12-19T11:08:02.735Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-production-pack-cohort-v3-48d6a5cd6c",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-pack-cohort-v3-48d6a5cd6c.csv",
+      "csv_sha256": "49c809485fdfb0e80e7d808f2c0e1597ecc9f34b93898b0ca7518ad33bb7f53c",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-pack-cohort-v3-48d6a5cd6c-artifact.json",
+      "artifact_sha256": "05cb450e5ef58658b4c786475c0d5d59fa0ac1409bcb3ef034a4994bd5b83d27",
+      "row_count": 4,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 0,
+        "product_variants_create": 4,
+        "retailer_products_create": 4,
+        "offers_create": 4,
+        "price_history_create": 4
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677125841163",
+          "external_variant_id": "52105829941515",
+          "external_sku": "1147476",
+          "external_gtin": "5060751995371",
+          "external_url": "https://www.optimumnutrition.com/products/high-protein-shake?variant=52105829941515",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fhigh-protein-shake%3Fvariant%3D52105829941515",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1677,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Protein Drinks",
+          "product_name": "Optimum Nutrition High Protein Shake 1 x 330 ml",
+          "variant_name": "Strawberry / 1 bottle x 330 ml",
+          "flavour": "Strawberry",
+          "size_value": 330,
+          "size_unit": "ml",
+          "pack_count": 1,
+          "product_format": "liquid",
+          "price": 3,
+          "in_stock": false,
+          "source_row_fingerprint": "94e79a500a57c02097fe7518d95b5e7f08ef672312adec5cb9ea756140795aaf",
+          "external_options": {
+            "Flavour": "Strawberry",
+            "Size": "1 bottle x 330 ml"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Strawberry"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "1 bottle x 330 ml",
+              "size_value": "330",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 12,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "34e3307a62a1bdb64c9c28b0b02629f2"
+        },
+        {
+          "review_row": 3,
+          "external_product_id": "10677125841163",
+          "external_variant_id": "52105830007051",
+          "external_sku": "1147477",
+          "external_gtin": "5060751995388",
+          "external_url": "https://www.optimumnutrition.com/products/high-protein-shake?variant=52105830007051",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fhigh-protein-shake%3Fvariant%3D52105830007051",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1677,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Protein Drinks",
+          "product_name": "Optimum Nutrition High Protein Shake 1 x 330 ml",
+          "variant_name": "Vanilla / 1 bottle x 330 ml",
+          "flavour": "Vanilla",
+          "size_value": 330,
+          "size_unit": "ml",
+          "pack_count": 1,
+          "product_format": "liquid",
+          "price": 3,
+          "in_stock": false,
+          "source_row_fingerprint": "0d7a6c5feea8efd84b76fcd3d2dd3207550040bb32752f51a2ebf0b2b4c3a0cf",
+          "external_options": {
+            "Flavour": "Vanilla",
+            "Size": "1 bottle x 330 ml"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Vanilla"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "1 bottle x 330 ml",
+              "size_value": "330",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 12,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "7298ce51374437523538831ae72ccaff"
+        },
+        {
+          "review_row": 4,
+          "external_product_id": "10677127643403",
+          "external_variant_id": "52105825616139",
+          "external_sku": "1139395",
+          "external_gtin": "5060751992752",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-pre-workout-shot-60ml?variant=52105825616139",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-pre-workout-shot-60ml%3Fvariant%3D52105825616139",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1678,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Pre Workout",
+          "product_name": "Optimum Nutrition Gold Standard Pre-Workout Shot - 60ml (175mg caffeine) 1 x 60 ml",
+          "variant_name": "Cola / 1 bottle x 60 ml",
+          "flavour": "Cola",
+          "size_value": 60,
+          "size_unit": "ml",
+          "pack_count": 1,
+          "product_format": "liquid",
+          "price": 2.5,
+          "in_stock": true,
+          "source_row_fingerprint": "e33e8dc6d559f424b7f35d97b8fee0a4cbddefb463b320de45893195b92a3895",
+          "external_options": {
+            "Flavour": "Cola",
+            "Size": "1 bottle x 60 ml"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Cola"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "1 bottle x 60 ml",
+              "size_value": "60",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "ad369532180c7ea1cbedc04a1d437605"
+        },
+        {
+          "review_row": 5,
+          "external_product_id": "10677127643403",
+          "external_variant_id": "52105825648907",
+          "external_sku": "1112071",
+          "external_gtin": "5060751990819",
+          "external_url": "https://www.optimumnutrition.com/products/gold-standard-pre-workout-shot-60ml?variant=52105825648907",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fgold-standard-pre-workout-shot-60ml%3Fvariant%3D52105825648907",
+          "action": "create_variant_on_existing_product",
+          "product_id": 1678,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Pre Workout",
+          "product_name": "Optimum Nutrition Gold Standard Pre-Workout Shot - 60ml (175mg caffeine) 1 x 60 ml",
+          "variant_name": "Mixed Berry / 1 bottle x 60 ml",
+          "flavour": "Mixed Berry",
+          "size_value": 60,
+          "size_unit": "ml",
+          "pack_count": 1,
+          "product_format": "liquid",
+          "price": 2.5,
+          "in_stock": true,
+          "source_row_fingerprint": "fff813191504a942ee97c9edf4bf14d8fe99541c36c899668a20a320d7ff5f9f",
+          "external_options": {
+            "Flavour": "Mixed Berry",
+            "Size": "1 bottle x 60 ml"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Mixed Berry"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "1 bottle x 60 ml",
+              "size_value": "60",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "380e56e6d4e293b31734757be8b33eee"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}
