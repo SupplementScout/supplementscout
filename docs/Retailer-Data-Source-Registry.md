@@ -622,6 +622,19 @@ creatine parents. All four passed on staging and production, including
 independent postflight and a replay with zero writes. All four public
 pages passed.
 
+Of the 145 held, 44 lack the exact UK variant, 28 conflict with their
+canonical dimensions or public product identity, and nine have a source
+barcode conflict. These holds require source or catalogue evidence.
+The same 11 ready-to-test bottle, can and bar plans passed the production
+V2 read-only check and failed its older plan validator, which restricts
+this parent creation path by product format. The V3 path preserves those
+formats and the original storefront labels. Its staging repair reads the
+exact item count and size per item for Optimum Nutrition UK, and limits
+the compatibility projection to reviewed new variants. The staging
+rehearsal rolled back with identical product, variant, mapping, offer and
+price-history counts. Publication still requires the sealed V3 execution
+path, independent postflight and an idempotent replay.
+
 An offline preparation verified all 81 exact Awin to Shopify bindings
 using the existing CSV projection. The standard Awin 118097 export omits
 delivery charges and update timestamps for all 237 rows. Its stock status
