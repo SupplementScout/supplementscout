@@ -264,22 +264,24 @@ async function creatineComponentsSchemaAvailable(client) {
   return Number(result.rows[0]?.matching_constraints) === 3;
 }
 
-async function verifyDatabase(client, reviewed = false, requireReadOnly = false) {
+async function verifyDatabase(client, reviewed = false, requireReadOnly = false, contract = PRODUCTION) {
   const identity = (await client.query(reviewed
     ? "select current_user,session_user,current_setting('app.safe_update',true) safe_update,current_setting('transaction_read_only') read_only"
     : "select current_user,current_setting('app.safe_update',true) safe_update")).rows[0];
-  validateDatabaseOwner(PRODUCTION, identity);
-  if (reviewed && identity.session_user !== PRODUCTION.requiredDatabaseUser) fail("Reviewed metadata requires the authenticated production owner");
+  validateDatabaseOwner(contract, identity);
+  if (reviewed && identity.session_user !== contract.requiredDatabaseUser) fail("Reviewed metadata requires the authenticated database owner");
   if (reviewed && identity.read_only !== (requireReadOnly ? "on" : "off")) fail("Reviewed metadata transaction mode mismatch");
   if (identity.safe_update) fail("Database SAFE_UPDATE must be unset");
   const target = (await client.query("select public.retailer_catalogue_actual_database_target() target")).rows[0].target;
-  if (target.target_environment !== "PRODUCTION" || target.project_ref !== PRODUCTION.projectRef ||
-      target.database_identity !== PRODUCTION.databaseIdentity) fail("Production database identity mismatch");
+  if (target.target_environment !== contract.environment || target.project_ref !== contract.projectRef ||
+      target.database_identity !== contract.databaseIdentity) {
+    fail(`${contract.environment === "PRODUCTION" ? "Production" : "Staging"} database identity mismatch`);
+  }
 }
 
-async function readBackReviewedMetadata(plan, env, writeClient, suppliedClient) {
+async function readBackReviewedMetadata(plan, env, contract, writeClient, suppliedClient) {
   const client = suppliedClient || new Client(postgresClientConfig({
-    connectionString: env[PRODUCTION.databaseUrlEnvironmentKey],
+    connectionString: env[contract.databaseUrlEnvironmentKey],
     applicationName: "supplementscout-reviewed-metadata-readback",
     defaultReadOnly: true,
     statementTimeoutMs: 20_000,
@@ -288,7 +290,7 @@ async function readBackReviewedMetadata(plan, env, writeClient, suppliedClient) 
   if (!suppliedClient) await client.connect();
   try {
     await client.query("begin isolation level repeatable read read only");
-    await verifyDatabase(client, true, true);
+    await verifyDatabase(client, true, true, contract);
     await verifyReviewedMetadataState(client, plan, { applied: true });
   } finally {
     try {
@@ -306,18 +308,19 @@ async function applyTransaction(plan, dependencies = {}) {
     if (!isDeepStrictEqual(plan, verified)) fail("Supplied reviewed plan differs from the approved package bytes");
     plan = verified;
   }
+  const contract = reviewed && plan.target_environment === "STAGING" ? CONTRACTS.STAGING : PRODUCTION;
   const envFile = dependencies.envFile || path.join(
     process.env.USERPROFILE || "",
     ".supplementscout",
     "credentials",
-    "production-owner.env",
+    `${contract.environment.toLowerCase()}-owner.env`,
   );
   const env = dependencies.environment || loadEnvFile(envFile);
-  if (env[PRODUCTION.projectRefEnvironmentKey] !== PRODUCTION.projectRef || !env[PRODUCTION.databaseUrlEnvironmentKey]) {
-    fail("Production owner environment or project reference is missing");
+  if (env[contract.projectRefEnvironmentKey] !== contract.projectRef || !env[contract.databaseUrlEnvironmentKey]) {
+    fail(`${contract.environment === "PRODUCTION" ? "Production" : "Staging"} owner environment or project reference is missing`);
   }
   const client = dependencies.client || new Client(reviewed ? postgresClientConfig({
-    connectionString: env[PRODUCTION.databaseUrlEnvironmentKey],
+    connectionString: env[contract.databaseUrlEnvironmentKey],
     applicationName: "supplementscout-approved-catalogue-metadata",
   }) : {
     connectionString: env[PRODUCTION.databaseUrlEnvironmentKey],
@@ -337,14 +340,14 @@ async function applyTransaction(plan, dependencies = {}) {
     await client.query(reviewed ? "set local lock_timeout='4s'" : "set local lock_timeout='10s'");
     await client.query(reviewed ? "set local statement_timeout='20s'" : "set local statement_timeout='120s'");
     await client.query("select pg_advisory_xact_lock(hashtextextended('supplementscout:approved-nutrition-update',0))");
-    await verifyDatabase(client, reviewed);
+    await verifyDatabase(client, reviewed, false, contract);
     if (reviewed) {
       await client.query("select pg_advisory_xact_lock(hashtextextended('retailer-offer-sync:global-execution',0))");
       const changes = await applyReviewedRows(client, plan);
       reviewedCommitStarted = true;
       await client.query("commit");
       open = false;
-      await readBackReviewedMetadata(plan, env, client, dependencies.readbackClient);
+      await readBackReviewedMetadata(plan, env, contract, client, dependencies.readbackClient);
       return { ...changes, independent_readback: "PASS" };
     }
     const { variantProvenanceAvailable, preworkoutFactsAvailable } = await nutritionCandidateSchemaState(client);
