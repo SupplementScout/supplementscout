@@ -1,0 +1,106 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "PRODUCTION",
+  "target_project_ref": "aftboxmrdgyhizicfsfu",
+  "retailer": {
+    "id": 18,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 3.99
+  },
+  "authorized_at": "2026-12-19T07:57:11.000Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-production-pack-cohort-v3-3761fd8991",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-pack-cohort-v3-3761fd8991.csv",
+      "csv_sha256": "c77b72a911df56951864a87f57097925d9f2ca8c12e033e31d81b0ef98d979b7",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-pack-cohort-v3-3761fd8991-artifact.json",
+      "artifact_sha256": "5f8964943ef3173543d3ee6225e8af03a61fc18434f6da6806d85005c1dd4c95",
+      "row_count": 1,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 1,
+        "product_variants_create": 1,
+        "retailer_products_create": 1,
+        "offers_create": 1,
+        "price_history_create": 1
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10980686168331",
+          "external_variant_id": "53184856359179",
+          "external_sku": "1170941",
+          "external_gtin": "5060751998921",
+          "external_url": "https://www.optimumnutrition.com/products/micronised-creatine-sachets?variant=53184856359179",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fmicronised-creatine-sachets%3Fvariant%3D53184856359179",
+          "action": "create_product_with_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Creatine",
+          "product_name": "Optimum Nutrition Micronised Creatine Sachets 10 sachets",
+          "variant_name": "Fruit Punch / 10 sachets",
+          "flavour": "Fruit Punch",
+          "size_value": null,
+          "size_unit": null,
+          "pack_count": 1,
+          "product_format": "sachet",
+          "price": 9,
+          "in_stock": true,
+          "unit_count": 10,
+          "unit_type": "sachets",
+          "source_row_fingerprint": "57fb079f82865b6af20d1c3efa4d843dfc0994e7336cddf042ac2ea3a2ed56aa",
+          "external_options": {
+            "Flavour": "Fruit Punch",
+            "Size": "10 sachets"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Fruit Punch"
+            },
+            "physical_size": null,
+            "count": {
+              "source_key": "Size",
+              "source_value": "10 sachets",
+              "count_value": "10",
+              "count_unit": "sachets"
+            }
+          },
+          "source_structure": {
+            "product_variant_count": 2,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "9f19a29ffcd759308d92e6a04fd6a365"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}
