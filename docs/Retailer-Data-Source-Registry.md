@@ -633,9 +633,18 @@ exact item count and size per item for Optimum Nutrition UK, and limits
 the compatibility projection to reviewed new variants. The staging
 rehearsal rolled back with identical product, variant, mapping, offer and
 price-history counts. The approved migration advanced the staging ledger
-from 124 to 125 with the same business counts. Publication still requires
-the sealed V3 execution
-path, independent postflight and an idempotent replay.
+from 124 to 125 with the same business counts. Protected staging validation
+then accepted two exact V3 packages of seven and four offers. Publication
+requires owner approval, independent postflight and an idempotent replay.
+
+The V3 plan for Micronised Creatine Sachets Fruit Punch, SKU `1170941`,
+passed protected read-only validation. The staging executor rejected it
+before writing business records because its counted-container branch
+recognised tablets and capsules only. The unused approval expired at
+08:26:12 UTC on 19 December. A scoped staging repair for exact sachet counts
+passed local projection checks and a protected rehearsal with rollback.
+Production execution of this offer remains conditional on a successful
+staging execution and independent postflight.
 
 An offline preparation verified all 81 exact Awin to Shopify bindings
 using the existing CSV projection. The standard Awin 118097 export omits

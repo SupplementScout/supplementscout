@@ -115,7 +115,12 @@ const STAGING_MASS_SERVINGS = Object.freeze({
   sha256: "31ad0e34b3bba626eed81baa6b96b6286886601d1a37fc80743b0ab80793016e",
   preflight_required: true,
 });
-const STAGING_PENDING = DEFERRED_STAGING_REVIEW_QUEUE;
+const STAGING_SACHET_COUNT = Object.freeze({
+  filename: "20261219081000_align_staging_reviewed_v3_sachet_count.sql",
+  sha256: "84838f7bc60de671ae0934eb2195c8a0589b0e1a32fa525f5fd0ad2bd3d83f9a",
+  preflight_required: true,
+});
+const STAGING_PENDING = Object.freeze([STAGING_SACHET_COUNT]);
 const STAGING_COUNT_PARITY = Object.freeze({
   filename: "20261218182500_align_staging_reviewed_v3_container_count.sql",
   sha256: "fd72f818f788a55dcf2d2d07a7a6d5f42a3936a6e66f549b8c454ced0ebfaa79",
@@ -567,7 +572,7 @@ test.after(() => {
   }
 });
 
-test("staging records the per-item pack size repair and restores the original Review Queue selections", () => {
+test("staging selects only the sachet count repair and preserves the deferred Review Queue selections", () => {
   const result = validateSelection(validInput());
   assert.equal(result.ledger_count, CURRENT_STAGING_LEDGER_COUNT);
   assert.equal(result.ledger_fingerprint, CONTRACT.ledgerFingerprint);
@@ -579,8 +584,8 @@ test("staging records the per-item pack size repair and restores the original Re
   })), /remote ledger count mismatch/);
   assert.deepEqual(result.pending_files, STAGING_PENDING.map(({ filename }) => filename));
   assert.deepEqual(result.pending_sha256s, Object.fromEntries(STAGING_PENDING.map(({ filename, sha256 }) => [filename, sha256])));
-  assert.equal(result.pending_file, null);
-  assert.equal(result.pending_sha256, null);
+  assert.equal(result.pending_file, STAGING_SACHET_COUNT.filename);
+  assert.equal(result.pending_sha256, STAGING_SACHET_COUNT.sha256);
   assert.equal(sha256File(path.join(SOURCE, STAGING_PER_ITEM_PACK.filename)), STAGING_PER_ITEM_PACK.sha256);
   assert.ok(result.selected_files.includes(STAGING_PER_ITEM_PACK.filename));
   assert.ok(!result.pending_files.includes(STAGING_PER_ITEM_PACK.filename));
@@ -592,8 +597,9 @@ test("staging records the per-item pack size repair and restores the original Re
   assert.ok(!result.pending_files.includes(STAGING_COUNT_PARITY.filename));
   for (const { filename, sha256 } of DEFERRED_STAGING_REVIEW_QUEUE) {
     assert.equal(sha256File(path.join(SOURCE, filename)), sha256);
-    assert.ok(!result.excluded_files.includes(filename));
-    assert.ok(result.selected_files.includes(filename));
+    assert.equal(CONTRACT.excluded[filename], sha256);
+    assert.ok(result.excluded_files.includes(filename));
+    assert.ok(!result.selected_files.includes(filename));
   }
   assert.equal(sha256File(path.join(SOURCE, STAGING_EXECUTOR_REPAIR.filename)), STAGING_EXECUTOR_REPAIR.sha256);
   assert.equal(result.selected_files.filter(file => file === STAGING_EXECUTOR_REPAIR.filename).length, 1);
@@ -1262,7 +1268,9 @@ test("runtime staging artifacts bind the same migration ledger as the staging se
 
 test("production exclusions are exact and the approved identity foundation is selected", () => {
   const contract = CONTRACTS.PRODUCTION;
-  assert.equal(Object.keys(contract.excluded).length, 36);
+  assert.equal(Object.keys(contract.excluded).length, 37);
+  assert.equal(contract.excluded[STAGING_SACHET_COUNT.filename], STAGING_SACHET_COUNT.sha256);
+  assert.ok(!migrationBinding("PRODUCTION").versions.includes(STAGING_SACHET_COUNT.filename.slice(0, -4)));
   assert.equal(contract.excluded[STAGING_PER_ITEM_PACK.filename], STAGING_PER_ITEM_PACK.sha256);
   assert.ok(!migrationBinding("PRODUCTION").versions.includes(STAGING_PER_ITEM_PACK.filename.slice(0, -4)));
   assert.equal(contract.excluded[STAGING_MASS_SERVINGS.filename], STAGING_MASS_SERVINGS.sha256);
