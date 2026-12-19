@@ -1,0 +1,104 @@
+{
+  "schema_version": 3,
+  "kind": "reviewed-catalogue-package-v3",
+  "source_platform": "shopify",
+  "target_environment": "PRODUCTION",
+  "target_project_ref": "aftboxmrdgyhizicfsfu",
+  "retailer": {
+    "id": 18,
+    "name": "Optimum Nutrition UK",
+    "slug": "optimum-nutrition-uk",
+    "website": "https://www.optimumnutrition.com",
+    "expected_action": "existing",
+    "shipping_known": true,
+    "shipping_cost": 3.99
+  },
+  "authorized_at": "2026-12-19T10:22:02.865Z",
+  "status": "OWNER_APPROVED",
+  "policy": {
+    "reviewed_rows_only": true,
+    "allow_product_creation": true,
+    "allow_variant_creation": true,
+    "allow_canonical_product_updates": false,
+    "allow_canonical_variant_updates": false,
+    "allow_canonical_gtin_updates": false,
+    "allow_category_changes": false,
+    "sku_is_not_gtin": true,
+    "one_plan_at_a_time": true,
+    "fresh_single_use_approval_per_plan": true,
+    "strict_production_readback_after_each_apply": true
+  },
+  "profiles": [
+    {
+      "id": "optimum-nutrition-uk-production-pack-cohort-v3-160e9a2cf6",
+      "status": "DRY_RUN_PASS",
+      "csv_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-pack-cohort-v3-160e9a2cf6.csv",
+      "csv_sha256": "455238214e07f2bfbc747fc13555d905952d2316760ae20189f0eca23fca2c18",
+      "artifact_path": "tmp/retailer-feeds/optimum-nutrition-uk/optimum-nutrition-uk-production-pack-cohort-v3-160e9a2cf6-artifact.json",
+      "artifact_sha256": "d14de43dc91a15f31118da82f8c61b8fa2c57391f57a7aa74fd117838dfd1395",
+      "row_count": 1,
+      "blocked_row_count": 0,
+      "conflict_count": 0,
+      "expected_actions": {
+        "retailers_create": 0,
+        "products_create": 1,
+        "product_variants_create": 1,
+        "retailer_products_create": 1,
+        "offers_create": 1,
+        "price_history_create": 1
+      },
+      "rows": [
+        {
+          "review_row": 2,
+          "external_product_id": "10677127381259",
+          "external_variant_id": "52835522871563",
+          "external_sku": "1107903",
+          "external_gtin": null,
+          "external_url": "https://www.optimumnutrition.com/products/essential-amino-energy-electrolytes-drink-250ml?variant=52835522871563",
+          "affiliate_url": "https://www.awin1.com/cread.php?awinmid=19863&awinaffid=2973875&ued=https%3A%2F%2Fwww.optimumnutrition.com%2Fproducts%2Fessential-amino-energy-electrolytes-drink-250ml%3Fvariant%3D52835522871563",
+          "action": "create_product_with_variant",
+          "product_id": null,
+          "product_variant_id": null,
+          "brand": "Optimum Nutrition",
+          "category": "Energy Drinks",
+          "product_name": "Optimum Nutrition Essential AMIN.O Energy + Electrolytes Drink (250ml) 24 x 250 ml",
+          "variant_name": "Tropical / 24x Cans (250 ml each)",
+          "flavour": "Tropical",
+          "size_value": 250,
+          "size_unit": "ml",
+          "pack_count": 24,
+          "product_format": "liquid",
+          "price": 30,
+          "in_stock": true,
+          "source_row_fingerprint": "f3282745e5f30b137c6dc35ef3d37fc48d2965ddbe4c0dbeeccbecfd3b8e4e3f",
+          "external_options": {
+            "Flavour": "Tropical",
+            "Size": "24x Cans (250 ml each)"
+          },
+          "option_roles": {
+            "flavour": {
+              "source_key": "Flavour",
+              "source_value": "Tropical"
+            },
+            "physical_size": {
+              "source_key": "Size",
+              "source_value": "24x Cans (250 ml each)",
+              "size_value": "250",
+              "size_unit": "ml"
+            },
+            "count": null
+          },
+          "source_structure": {
+            "product_variant_count": 6,
+            "meaningful_variant_axes": [
+              "flavour",
+              "size"
+            ]
+          },
+          "plan_fingerprint": "55919f264a0f76978b8f8dcb434449ae"
+        }
+      ]
+    }
+  ],
+  "authorized_by": "SupplementScout owner"
+}
