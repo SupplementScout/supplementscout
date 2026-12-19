@@ -1621,6 +1621,46 @@ function exerciseStagingExplicitContainerCount(container) {
     assert.equal(json(container, apply(fixture, approval), "scoped pack replay").status, "ALREADY_APPLIED");
     assert.deepEqual(counts(container, "scoped pack replay does not change catalogue records"), after);
   }
+  const sachetMigration = "20261219081000_align_staging_reviewed_v3_sachet_count";
+  const sachetSignatures = [validator, projection];
+  const previousSachet = sachetSignatures.map(signature => functionSha(container, signature, signature));
+  function sachetFixture(index) {
+    const fixture = counted("sachet", index);
+    fixture.plan.retailer.id = optimum.id;
+    fixture.plan.expected_state.retailer = { ...optimum };
+    fixture.envelope.retailer = { ...optimum };
+    return seal(container, fixture, "scoped standalone sachet container");
+  }
+  const originalSachet = sachetFixture(97016);
+  assert.equal(json(container, read(originalSachet), "original sachet preflight").valid, true);
+  const originalSachetApproval = json(container, approve(originalSachet), "original sachet approval");
+  const beforeSachet = counts(container, "before rejected sachet apply");
+  fails(sql(container, apply(originalSachet, originalSachetApproval)), "original executor rejects counted sachets", /reviewed parent variant values/);
+  assert.deepEqual(counts(container, "the sachet rejection has no business changes"), beforeSachet);
+  fails(file(container, `supabase/migrations/${sachetMigration}.sql`), "migration refuses to consume a live sachet approval", /LIVE_APPROVAL/);
+  succeed(sql(container, `update approved_import_plans set created_at=now()-interval '2 minutes',expires_at=now()-interval '1 minute'
+    where id='${originalSachetApproval.approval_id}'`), "expire disposable sachet approval");
+  succeed(file(container, `supabase/migrations/${sachetMigration}.sql`), "install scoped sachet count parity");
+  assert.deepEqual(counts(container, "sachet migration does not change catalogue records"), beforeSachet);
+  const nextSachet = sachetFixture(97017);
+  const conflictingSachet = structuredClone(nextSachet);
+  conflictingSachet.plan.product.values.unit_count = "30";
+  seal(container, conflictingSachet, "conflicting sachet count");
+  fails(sql(container, read(conflictingSachet)), "wrong sachet count fails preflight", /canonical count differs from raw source evidence/);
+  fails(sql(container, apply(originalSachet, originalSachetApproval)), "the earlier sachet approval still cannot execute", /approval expired/);
+  const sachetApproval = json(container, approve(nextSachet), "exact sachet approval");
+  const sachetExecution = json(container, apply(nextSachet, sachetApproval), "exact sachet apply");
+  assert.deepEqual(json(container, `select jsonb_build_object(
+        'count',p.unit_count,'unit',p.unit_type,'size',v.size_value,'pack_count',v.pack_count,'raw',m.external_options)
+      from retailer_products m join product_variants v on v.id=m.product_variant_id join products p on p.id=v.product_id
+      where m.id=${sachetExecution.retailer_product_id}`, "independent sachet postflight"),
+  { count: 60, unit: "sachets", size: null, pack_count: 1, raw: nextSachet.envelope.external_options });
+  const afterSachet = counts(container, "before sachet replay");
+  assert.equal(json(container, apply(nextSachet, sachetApproval), "sachet replay").status, "ALREADY_APPLIED");
+  assert.deepEqual(counts(container, "sachet replay does not change catalogue records"), afterSachet);
+  succeed(file(container, `supabase/rollbacks/${sachetMigration}_rollback.sql`), "restore staging functions after sachet test");
+  assert.deepEqual(sachetSignatures.map(signature => functionSha(container, signature, signature)), previousSachet);
+
   succeed(file(container, `supabase/rollbacks/${packMigration}_rollback.sql`), "restore staging functions after pack test");
   assert.deepEqual(massSignatures.map(signature => functionSha(container, signature, signature)), previousPack);
 
