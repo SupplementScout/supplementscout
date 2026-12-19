@@ -1256,3 +1256,85 @@ test("reviewed canonical image recovery rejects non-image writes and verifies ex
   await assert.rejects(reviewedMetadata.applyReviewedRows(client, plan), /before-state/);
   assert.equal(statements.filter(sql => sql.startsWith("update")).length, 1);
 });
+
+function reviewedWeightFixture() {
+  const product = { id: 157, is_active: true, merged_into_product_id: null, name: "Serious Mass 2.7kg" };
+  const variants = ["Banana", "Vanilla"].map((flavour, index) => ({
+    id: 776 + index, product_id: 157, variant_key: `${flavour.toLowerCase()}-2700g`,
+    display_name: `${flavour} / 2.7kg`, flavour_code: flavour.toLowerCase(), pack_count: 1,
+    size_value: 2700, size_unit: "g", product_format: "powder", is_default: false, is_active: true,
+  }));
+  const bindings = variants.map((variant, index) => ({
+    id: 123 + index, product_id: 157, product_variant_id: variant.id, retailer_id: 5,
+  }));
+  const offers = bindings.map((binding, index) => ({
+    id: 321 + index, product_id: 157, product_variant_id: binding.product_variant_id,
+    retailer_product_id: binding.id, retailer_id: binding.retailer_id, price: 54, shipping_cost: 4,
+  }));
+  return {
+    schema_version: 1, kind: reviewedMetadata.KIND, operation: "exact-variant-weight",
+    target_environment: "STAGING", run_id: "serious-mass-staging-test",
+    review_sha256: "a".repeat(64), fact_review_sha256s: ["b".repeat(64)],
+    rows: [{ product, variants, bindings, offers,
+      history: offers.map(offer => ({ id: 1000 + offer.id, offer_id: offer.id, price: 53 })),
+      changes: variants.map(variant => ({
+        variant_id: variant.id, size_value: 2730, display_name: variant.display_name.replace("2.7kg", "2730 g"),
+      })),
+    }],
+  };
+}
+
+test("reviewed weight rejects unrelated variants, duplicate identities, changed flavours and broken offer history bindings", () => {
+  assert.equal(reviewedMetadata.validateTypedPlan(reviewedWeightFixture()).rows[0].changes.length, 2);
+  for (const mutate of [
+    p => { p.rows[0].changes[0].variant_id = 44; },
+    p => { p.rows[0].changes[0].display_name = "Chocolate / 2730 g"; },
+    p => { p.rows[0].changes[0].display_name = "Banana / 2700 g"; },
+    p => { p.rows[0].changes[0].variant_key = "another-key"; },
+    p => { p.rows[0].variants[0].size_unit = "servings"; },
+    p => { p.rows[0].offers[0].retailer_id = 6; },
+    p => { p.rows[0].history[0].offer_id = 123; },
+    p => { p.rows[0].variants.push({ ...p.rows[0].variants[0], id: 900, size_value: 2730 }); },
+  ]) {
+    const plan = reviewedWeightFixture();
+    mutate(plan);
+    assert.throws(() => reviewedMetadata.validateTypedPlan(plan));
+  }
+});
+
+test("reviewed weight changes only the measured fields and fails closed on commercial drift or replay", async () => {
+  const plan = reviewedMetadata.validateTypedPlan(reviewedWeightFixture());
+  const row = plan.rows[0];
+  const actual = structuredClone(row);
+  const writes = [];
+  const client = {
+    async query(sql, values) {
+      if (sql.startsWith("update public.product_variants")) {
+        const [size_value, display_name, product, variant] = values;
+        assert.equal(product, row.product.id);
+        Object.assign(actual.variants.find(v => v.id === variant), { size_value, display_name });
+        writes.push(variant);
+        return { rowCount: 1 };
+      }
+      const state = sql.startsWith("select to_jsonb(p)") ? [actual.product] :
+        sql.startsWith("select to_jsonb(v)") ? actual.variants :
+        sql.startsWith("select to_jsonb(m)") ? actual.bindings :
+        sql.startsWith("select to_jsonb(o)") ? actual.offers : actual.history;
+      return { rows: state.map(value => ({ row: structuredClone(value) })) };
+    },
+  };
+  actual.history[0].price += 1;
+  await assert.rejects(reviewedMetadata.applyReviewedRows(client, plan), /before-state/);
+  assert.deepEqual(writes, []);
+  actual.history[0].price = row.history[0].price;
+  const receipt = await reviewedMetadata.applyReviewedRows(client, plan);
+  assert.deepEqual(writes, [776, 777]);
+  assert.equal(receipt.changed_variants.length, 2);
+  assert.deepEqual(actual.bindings, row.bindings);
+  assert.deepEqual(actual.offers, row.offers);
+  assert.deepEqual(actual.history, row.history);
+  assert.deepEqual(actual.variants.map(v => v.variant_key), row.variants.map(v => v.variant_key));
+  await reviewedMetadata.verifyState(client, plan, { applied: true });
+  await assert.rejects(reviewedMetadata.applyReviewedRows(client, plan), /before-state/);
+  assert.deepEqual(writes, [776, 777]);
+});

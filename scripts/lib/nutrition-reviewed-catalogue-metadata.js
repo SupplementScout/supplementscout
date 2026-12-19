@@ -6,13 +6,18 @@ const KIND = "nutrition-reviewed-catalogue-metadata-plan-v1";
 const PACK = "verified-product-pack";
 const FLAVOUR = "exact-variant-flavour";
 const IMAGE = "exact-missing-product-image";
+const WEIGHT = "exact-variant-weight";
 const IMAGE_FIELDS = ["image"];
 const IMAGE_EVIDENCE_TYPES = new Set(["EXACT_SHOPIFY_VARIANT_IMAGE", "SAME_PACK_FAMILY_GALLERY_IMAGE", "EXACT_PACK_AND_FLAVOUR_GALLERY_IMAGE"]);
 const PACK_FIELDS = ["unit_count", "unit_type", "serving_count_verified", "unit_pricing_verified"];
 const FLAVOUR_FIELDS = ["flavour_code", "flavour_label"];
+const WEIGHT_FIELDS = ["size_value", "display_name"];
 const APPROVED_PACKAGE_BYTES = Object.freeze({
   "a01f7f8b18289ea18901da3c315ab0cd4b1f69cf810dc7db5d6bbe87b649c2aa": { operation: PACK, rows: 10 },
   "cb4079b3370d591c4a3838eecbd8dc89c6e4e38189bf5a3f43841a71d42f4ab4": { operation: FLAVOUR, rows: 1 },
+  // Serious Mass shared-staging correction and its inverse.
+  "4e355ea23e7cfae2f98ad9036ef0c5132f45a8265e5c336d505293eac829335a": { operation: WEIGHT, target: "STAGING", rows: 2, variants: 11 },
+  "c92a45d6205e43b62795b6a69a997942df3b565cfdbed98ddc93519238f2a665": { operation: WEIGHT, target: "STAGING", rows: 2, variants: 11 },
 });
 // Exact approved byte scope from the existing eleven-batch owner review. Each batch still requires separate execution approval.
 const REVIEWED_IMAGE_PACKAGES = Object.freeze({
@@ -114,15 +119,67 @@ function verifyImage(row, plan) {
     binding.external_sku === row.sku, "Reviewed image source association changed");
 }
 
+function verifyWeight(row, seen) {
+  const { product, variants, bindings, offers, history, changes } = row;
+  requireExact(exactKeys(row, ["product", "variants", "bindings", "offers", "history", "changes"]) &&
+    positiveInteger(product?.id) && !seen.has(product.id) &&
+    product.is_active === true && product.merged_into_product_id === null &&
+    [variants, bindings, offers, history, changes].every(Array.isArray) && changes.length > 0,
+  "Invalid reviewed weight scope");
+  seen.add(product.id);
+  const byVariant = new Map(variants.map(variant => [variant.id, variant]));
+  const byChange = new Map(changes.map(change => [change.variant_id, change]));
+  const byMapping = new Map(bindings.map(binding => [binding.id, binding]));
+  const byOffer = new Map(offers.map(offer => [offer.id, offer]));
+  requireExact(byVariant.size === variants.length && byChange.size === changes.length &&
+    byMapping.size === bindings.length && byOffer.size === offers.length &&
+    new Set(history.map(record => record.id)).size === history.length &&
+    variants.every(variant => positiveInteger(variant.id) && variant.product_id === product.id) &&
+    bindings.every(binding => positiveInteger(binding.id) && binding.product_id === product.id &&
+      byChange.has(binding.product_variant_id)) &&
+    offers.every(offer => {
+      const binding = byMapping.get(offer.retailer_product_id);
+      return positiveInteger(offer.id) && offer.product_id === product.id && binding &&
+        binding.product_variant_id === offer.product_variant_id && binding.retailer_id === offer.retailer_id;
+    }) &&
+    history.every(record => positiveInteger(record.id) && byOffer.has(record.offer_id)),
+  "Duplicate or unrelated reviewed weight records");
+
+  for (const change of changes) {
+    const variant = byVariant.get(change.variant_id);
+    requireExact(exactKeys(change, ["variant_id", ...WEIGHT_FIELDS]) &&
+      variant?.is_active === true && variant.is_default === false &&
+      variant.size_unit === "g" && variant.pack_count === 1 && variant.product_format === "powder" &&
+      positiveInteger(variant.size_value) && positiveInteger(change.size_value) &&
+      variant.size_value !== change.size_value && typeof variant.display_name === "string",
+    "Invalid exact variant weight correction");
+    const label = /^(.+) \/ (\d+(?:[.,]\d+)?)\s*(kg|g)$/i;
+    const before = variant.display_name.match(label);
+    const after = typeof change.display_name === "string" && change.display_name.match(label);
+    const labelWeight = match => Number(match[2].replace(",", ".")) * (match[3].toLowerCase() === "kg" ? 1000 : 1);
+    requireExact(before && after && before[1] === after[1] && labelWeight(before) === variant.size_value &&
+      labelWeight(after) === change.size_value && variant.flavour_code &&
+      !variants.some(peer => peer.id !== variant.id && peer.is_active === true &&
+        peer.flavour_code === variant.flavour_code && peer.size_unit === "g" &&
+        peer.pack_count === 1 && (byChange.get(peer.id)?.size_value ?? peer.size_value) === change.size_value),
+    "Reviewed weight would change the flavour label or duplicate a variant");
+  }
+}
+
 function validateTypedPlan(plan) {
   requireExact(exactKeys(plan, ["schema_version", "kind", "operation", "target_environment", "run_id", "review_sha256", "fact_review_sha256s", "rows"]) &&
-    plan.schema_version === 1 && plan.kind === KIND && [PACK, FLAVOUR, IMAGE].includes(plan.operation) &&
-    plan.target_environment === "PRODUCTION" && /^[a-z0-9-]{1,100}$/.test(plan.run_id) &&
+    plan.schema_version === 1 && plan.kind === KIND && [PACK, FLAVOUR, IMAGE, WEIGHT].includes(plan.operation) &&
+    (plan.target_environment === "PRODUCTION" || (plan.operation === WEIGHT && plan.target_environment === "STAGING")) &&
+    /^[a-z0-9-]{1,100}$/.test(plan.run_id) &&
     SHA256.test(plan.review_sha256) && Array.isArray(plan.fact_review_sha256s) &&
     plan.fact_review_sha256s.length > 0 && plan.fact_review_sha256s.every(hash => SHA256.test(hash)) &&
     Array.isArray(plan.rows) && plan.rows.length > 0 && plan.rows.length <= 10, "Invalid reviewed metadata plan");
   const seen = new Set();
   for (const row of plan.rows) {
+    if (plan.operation === WEIGHT) {
+      verifyWeight(row, seen);
+      continue;
+    }
     const pack = plan.operation === PACK;
     const image = plan.operation === IMAGE;
     requireExact(exactKeys(row, ["sku", "variant_id", "product", "variants", "bindings", "changes", ...(pack || image ? ["reviewed_source"] : [])]) &&
@@ -151,29 +208,52 @@ function validatePackage(bytes, approvalSha) {
   const policy = APPROVED_PACKAGE_BYTES[sha256] ?? (imageRows && { operation: IMAGE, rows: imageRows });
   requireExact(policy && approvalSha === sha256, "Exact reviewed metadata byte hash and separate execution approval are required");
   const plan = validateTypedPlan(JSON.parse(bytes.toString("utf8")));
-  requireExact(plan.operation === policy.operation && plan.rows.length === policy.rows, "Unexpected reviewed execution scope");
+  requireExact(plan.operation === policy.operation && plan.rows.length === policy.rows &&
+    (plan.operation !== WEIGHT || (plan.target_environment === policy.target &&
+      plan.rows.reduce((sum, row) => sum + row.changes.length, 0) === policy.variants)),
+  "Unexpected reviewed execution scope");
   return plan;
 }
 
 function expectedState(plan, applied) {
   const states = plan.rows.toSorted((left, right) => left.product.id - right.product.id);
+  const weight = plan.operation === WEIGHT;
+  const corrections = new Map(weight ? states.flatMap(row => row.changes.map(change =>
+    [change.variant_id, { size_value: change.size_value, display_name: change.display_name }])) : []);
   return {
     products: states.map(row => applied && (plan.operation === PACK || plan.operation === IMAGE) ? { ...row.product, ...row.changes } : row.product),
     variants: states.flatMap(row => row.variants.map(variant =>
-      applied && plan.operation === FLAVOUR && variant.id === row.variant_id ? { ...variant, ...row.changes } : variant))
+      applied && plan.operation === FLAVOUR && variant.id === row.variant_id
+        ? { ...variant, ...row.changes }
+        : applied && corrections.has(variant.id) ? { ...variant, ...corrections.get(variant.id) } : variant))
       .sort((left, right) => left.id - right.id),
     mappings: states.flatMap(row => row.bindings).sort((left, right) => left.id - right.id),
+    ...(weight ? {
+      offers: states.flatMap(row => row.offers).sort((left, right) => left.id - right.id),
+      history: states.flatMap(row => row.history).sort((left, right) => left.id - right.id),
+    } : {}),
   };
 }
 
 async function verifyState(client, plan, { lock = false, applied = false } = {}) {
   const ids = plan.rows.map(row => row.product.id);
+  const weight = plan.operation === WEIGHT;
+  const variantIds = weight ? plan.rows.flatMap(row => row.changes.map(change => change.variant_id)) : [];
   const [products, variants, mappings] = [
     await client.query("select to_jsonb(p) row from public.products p where id=any($1::bigint[]) order by id" + (lock ? " for update" : ""), [ids]),
     await client.query("select to_jsonb(v) row from public.product_variants v where product_id=any($1::bigint[]) order by id" + (lock ? " for update" : ""), [ids]),
-    await client.query("select to_jsonb(m) row from public.retailer_products m where product_id=any($1::bigint[]) order by id" + (lock ? " for share" : ""), [ids]),
+    await client.query("select to_jsonb(m) row from public.retailer_products m where " +
+      (weight ? "product_variant_id" : "product_id") + "=any($1::bigint[]) order by id" + (lock ? " for share" : ""), [weight ? variantIds : ids]),
   ];
   const state = { products: products.rows.map(x => x.row), variants: variants.rows.map(x => x.row), mappings: mappings.rows.map(x => x.row) };
+  if (weight) {
+    const offers = await client.query("select to_jsonb(o) row from public.offers o where product_variant_id=any($1::bigint[]) order by id" +
+      (lock ? " for update" : ""), [variantIds]);
+    state.offers = offers.rows.map(x => x.row);
+    const history = await client.query("select to_jsonb(h) row from public.price_history h where offer_id=any($1::bigint[]) order by id" +
+      (lock ? " for share" : ""), [state.offers.map(offer => offer.id)]);
+    state.history = history.rows.map(x => x.row);
+  }
   requireExact(isDeepStrictEqual(state, expectedState(plan, applied)),
     applied ? "Reviewed metadata after-state differs from the exact plan" : "Reviewed metadata before-state or retailer bindings changed");
 }
@@ -182,7 +262,14 @@ async function applyReviewedRows(client, plan) {
   await verifyState(client, plan, { lock: true });
   const changes = { changed_products: [], changed_variants: [] };
   for (const row of plan.rows) {
-    if (plan.operation === IMAGE) {
+    if (plan.operation === WEIGHT) {
+      for (const change of row.changes) {
+        const result = await client.query("update public.product_variants set size_value=$1,display_name=$2 where product_id=$3 and id=$4 returning id",
+          [change.size_value, change.display_name, row.product.id, change.variant_id]);
+        requireExact(result.rowCount === 1, "Reviewed variant weight did not update exactly once");
+        changes.changed_variants.push({ product_id: String(row.product.id), product_variant_id: String(change.variant_id), fields: WEIGHT_FIELDS });
+      }
+    } else if (plan.operation === IMAGE) {
       const result = await client.query(
         "update public.products set image=$1 where id=$2 and image is not distinct from $3::text returning id",
         [row.changes.image, row.product.id, row.product.image],
