@@ -580,9 +580,49 @@ Products with at least 2 active retailers.
 
 ## Optimum Nutrition UK current record - 19 December 2026
 
-The independent production readback records 81 offers and mappings across
-37 canonical products and 81 distinct variants. Seventy-eight offers are in
-stock. Fifteen have free standard mainland delivery.
+The latest independent production readback records 106 offers and mappings
+across 49 canonical products and 106 distinct variants. Of these, 101 are
+in stock and 15 have free standard mainland delivery. Staging has 73 offers.
+All 237 GBP rows are accounted for. There are 106 published offers, 96 pending
+Product Matching cards, 24 rows held by existing publication rules and
+11 excluded apparel rows. The 24 holds consist of 12 verified out-of-stock
+variants requiring a new product and 12 in-stock rows whose format or
+identity evidence does not pass the current planner and validator. The
+excluded rows are four tank tops, four T-shirts, two caps and one beanie.
+
+[PR #740](https://github.com/SupplementScout/supplementscout/pull/740),
+[PR #741](https://github.com/SupplementScout/supplementscout/pull/741) and
+[PR #742](https://github.com/SupplementScout/supplementscout/pull/742)
+released the approved manifests for 25 added production offers and 18 added
+staging offers. Protected preflight, independent database readback and
+no-write replay passed for each package. All 25 public product and variant
+checks passed. The before and after fingerprint of other retailers' mappings,
+offers and history matched for each Optimum publication window. Initial
+history rows match the offer amounts and still lack full observation metadata.
+The existing Product Matching publisher created 96 pending cards. The
+independent read confirmed their exact scope and unchanged catalogue data.
+Replay created zero cards.
+
+The post-migration migration-ledger mismatch interrupted a single natural
+Jon's dry-run before any offer write. After repository reconciliation,
+the [approved read-only Jon's dry-run](https://github.com/SupplementScout/supplementscout/actions/runs/50476828548)
+passed for 506 offers with 50 isolated for review and zero writes.
+[Simply Supplements](https://github.com/SupplementScout/supplementscout/actions/runs/50477205588),
+[Dolphin](https://github.com/SupplementScout/supplementscout/actions/runs/50478655577)
+and [eBay](https://github.com/SupplementScout/supplementscout/actions/runs/50479058507)
+passed natural production runs using the reconciled ledger.
+
+Optimum's protected Awin source is qualified for read-only access. Production
+has no admitted Optimum parent refresh profile or dedicated registration
+function. The automatic Review Queue publisher and Watchdog bindings are
+absent for this retailer. Scheduled updates and their first natural
+production verification remain pending.
+
+### Earlier catalogue checkpoints
+
+The earlier independent production checkpoint recorded 81 offers and
+mappings across 37 canonical products and 81 variants.
+Seventy-eight offers were in stock. Fifteen had free standard mainland delivery.
 Option parsing for a gram or kilogram value followed by servings now has
 staging validation and executor parity. The selected migration from
 [PR #726](https://github.com/SupplementScout/supplementscout/pull/726)
@@ -616,15 +656,17 @@ A fresh UK storefront read confirmed GBP prices and availability for all
 The initial history amounts match the published offers. The history rows
 still require verified observation metadata.
 
-The full GBP accounting is 81 published, 145 held and 11 excluded.
+At that checkpoint the full GBP accounting was 81 published, 145 held
+and 11 excluded.
 [PR #730](https://github.com/SupplementScout/supplementscout/pull/730)
 released four exact variants on the 600 g Whey and 247.5 g and 360 g
 creatine parents. All four passed on staging and production, including
 independent postflight and a replay with zero writes. All four public
 pages passed.
 
-Of the 145 held, 44 lack the exact UK variant, 28 conflict with their
-canonical dimensions or public product identity, and nine have a source
+Of the 145 rows held at that checkpoint, 44 lacked the exact UK variant,
+28 conflicted with their canonical dimensions or public product identity,
+and nine had a source
 barcode conflict. These holds require source or catalogue evidence.
 The same 11 ready-to-test bottle, can and bar plans passed the production
 V2 read-only check and failed its older plan validator, which restricts
@@ -644,8 +686,8 @@ before writing business records because its counted-container branch
 recognised tablets and capsules only. The unused approval expired at
 08:26:12 UTC on 19 December. A scoped staging repair for exact sachet counts
 passed local projection checks and a protected rehearsal with rollback.
-Production execution of this offer remains conditional on a successful
-staging execution and independent postflight.
+The offer later passed staging execution and independent postflight.
+It was published in PR #740.
 
 The owner-approved shared V3 dimensions migration in
 [PR #738](https://github.com/SupplementScout/supplementscout/pull/738) advanced
@@ -657,9 +699,9 @@ read returned the original ledger, function definitions and results. The
 same approved migration advanced production from ledger 290 to 291, with
 zero catalogue writes. An independent read preserved all 598 accepted
 Gladiator V3 projections, all five baseline rejections, the legacy executor
-definition and the existing private function grants. Optimum Nutrition UK
-still has 81 verified offers. The three staging Review Queue selections
-retain their previous hashes and pending status. The
+definition and the existing private function grants. The Optimum Nutrition UK
+count at migration postflight was 81 verified offers. The three staging
+Review Queue selections retain their previous hashes and pending status. The
 [production ledger receipt](retailer-automation/evidence/REVIEWED-V3-DIMENSIONS-PRODUCTION-291-CLOSEOUT-2026-12-19.json)
 binds the exact applied SQL and independent ledger readback.
 
@@ -678,7 +720,8 @@ catalogue product title agree. The only variant is an untyped Default.
 Protected staging and production validation blocked its new mapping.
 Forty-four rows lack an exact UK variant or link and 77 have no confirmed
 existing target. Seven staged offers with distinct sellable identities
-passed production V3 read-only validation and await exact approval.
+passed production V3 read-only validation. PR #740 released their
+owner-approved manifests for production.
 
 An offline preparation verified all 81 exact Awin to Shopify bindings
 using the existing CSV projection. The standard Awin 118097 export omits
