@@ -560,7 +560,7 @@ test("post-apply readback rejects count, fingerprint, identity, partial and extr
   const derivation = derivePostApplyMigrationBinding("STAGING");
   const exact = ledgerRows(derivation.post_identifiers);
   const readback = validatePostApplyReadback(derivation, exact);
-  assert.equal(readback.ledger_count, 127);
+  assert.equal(readback.ledger_count, 125);
   assert.equal(readback.ledger_fingerprint, derivation.post_ledger_fingerprint);
   assert.deepEqual(readback.applied,
     derivation.consumed_pending.map(({ identifier }) => identifier));
@@ -642,16 +642,16 @@ test("exact committed readback emits deterministic operator-only CLOSEOUT_REQUIR
   assert.equal(closeout.closeout_status, "CLOSEOUT_REQUIRED");
   assert.equal(closeout.evidence.kind, CLOSEOUT_KIND);
   assert.equal(closeout.evidence.schema_version, 1);
-  assert.equal(closeout.evidence.database_writes.migration_apply_count, 3);
+  assert.equal(closeout.evidence.database_writes.migration_apply_count, 1);
   assert.deepEqual(closeout.evidence.repository_updates.map(({ field }) => field), [
     "PENDING_MIGRATIONS.STAGING",
     "CONTRACTS.STAGING.ledgerCount",
     "CONTRACTS.STAGING.ledgerFingerprint",
   ]);
   assert.deepEqual(closeout.evidence.repository_updates[0].to, []);
-  assert.equal(closeout.evidence.post_state.ledger_count, 127);
+  assert.equal(closeout.evidence.post_state.ledger_count, 125);
   assert.equal(closeout.evidence.post_state.ledger_fingerprint,
-    "b06eb7b16774e7bb3bbd54da44fb10a91d30248c00b2e524c86f0fc4f948ceeb");
+    "3a06d22a077d20e54ab85470ee7502056a6b814e083e9199abe26206e8b96c09");
   assert.doesNotMatch(JSON.stringify(closeout.evidence), /password|credential|connection|string|begin;|commit;/i);
 
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "selected-migration-evidence-"));
@@ -1028,7 +1028,8 @@ test("the mixed executor repair matches the exact staging-only receipt and is no
     pendingMigrations: historicalPending,
     migrationFiles: fs.readdirSync(SOURCE).filter(file => !restored.has(file) &&
       file !== "20261218182500_align_staging_reviewed_v3_container_count.sql" &&
-      file !== "20261218205000_align_staging_reviewed_v3_mass_servings.sql"),
+      file !== "20261218205000_align_staging_reviewed_v3_mass_servings.sql" &&
+      file !== "20261219074000_align_staging_reviewed_v3_per_item_pack_size.sql"),
   });
   assertDerivationMatchesContract(derivation, historicalContract);
   assert.equal(derivation.status, "CLOSEOUT_REQUIRED");

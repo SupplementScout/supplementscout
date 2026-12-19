@@ -5,7 +5,7 @@ const path = require("node:path");
 const { spawnPostgresTestDocker } = require("./test-helpers/postgres-test-docker");
 const test = require("node:test");
 const { canonicalEvidenceSha256 } = require("./lib/reviewed-catalogue-canonical-evidence");
-const { resolveOptionRoles } = require("./lib/reviewed-catalogue-v3");
+const { assertV3ActionSemantics, resolveOptionRoles } = require("./lib/reviewed-catalogue-v3");
 
 const ROOT = path.resolve(__dirname, "..");
 const IMAGE = "postgres:17-alpine";
@@ -1548,6 +1548,82 @@ function exerciseStagingExplicitContainerCount(container) {
   }
   assert.equal(json(container, apply(powder, massApproval), "exact mass replay").status, "ALREADY_APPLIED");
   assert.deepEqual(counts(container, "exact mass replay counts"), massAfter);
+
+  const packMigration = "20261219074000_align_staging_reviewed_v3_per_item_pack_size";
+  const previousPack = massSignatures.map(signature => functionSha(container, signature, signature));
+  const optimum = { id: "14", name: "Optimum Nutrition UK", slug: "optimum-nutrition-uk", website: "https://example.test" };
+  succeed(sql(container, "insert into retailers values(14,'Optimum Nutrition UK','optimum-nutrition-uk','https://example.test')"), "seed scoped staging retailer");
+  function packed(index, label, size, unit, count, format) {
+    const fixture = actionFixture(environment, "create_product_with_variant", index);
+    const { plan, envelope } = fixture;
+    const options = { Flavour: envelope.external_options.Flavour, Size: label };
+    const roles = resolveOptionRoles(options);
+    assert.deepEqual(roles.physical_size, { source_key: "Size", source_value: label, size_value: size, size_unit: unit });
+    assert.equal(roles.count, null);
+    const dimensions = { size_value: size, size_unit: unit, pack_count: count, product_format: format };
+    const reviewed = { ...dimensions, action: envelope.reviewed_action, external_options: options,
+      option_roles: roles, source_structure: envelope.source_structure };
+    assert.doesNotThrow(() => assertV3ActionSemantics(reviewed, { retailer_id: optimum.id }));
+    assert.throws(() => assertV3ActionSemantics({ ...reviewed, pack_count: "99" }, { retailer_id: optimum.id }), /exact size, pack count and format/);
+    assert.throws(() => assertV3ActionSemantics(reviewed, { retailer_id: "12" }), /scoped retailer/);
+    plan.retailer.id = optimum.id;
+    plan.expected_state.retailer = { ...optimum };
+    envelope.retailer = { ...optimum };
+    Object.assign(plan.product.values, { product_format: format, servings: null, net_weight_g: null });
+    Object.assign(plan.product_variant.values, dimensions, {
+      variant_key: `flavour-${index}-${size}${unit}-${count}pack`,
+      display_name: `${options.Flavour} / ${size}${unit}`,
+    });
+    Object.assign(plan.product_variant.evidence, dimensions, { external_options: options });
+    plan.retailer_product.values.external_options = options;
+    envelope.external_options = options;
+    envelope.option_roles = roles;
+    return seal(container, fixture, label);
+  }
+  const cans = packed(97013, "24x Cans (250 ml each)", "250", "ml", "24", "liquid");
+  const bottles = packed(97014, "1 bottle x 99 ml", "99", "ml", "1", "liquid");
+  const bars = packed(97015, "10x Bars (65 g each)", "65", "g", "10", "snack");
+  assert.throws(() => resolveOptionRoles({ Size: "10x Bars (65 ml each)" }), /wrong unit/);
+  assert.throws(() => resolveOptionRoles({ Size: "24x Cans (250 ml each)", Weight: "250ml" }), /ambiguous/);
+  fails(sql(container, read(cans)), "original staging rejects per-item size", /physical size role is not exact/);
+  const packBefore = counts(container, "before pack migration");
+  succeed(file(container, `supabase/migrations/${packMigration}.sql`), "install staging per-item size parity");
+  assert.deepEqual(counts(container, "pack migration does not change catalogue records"), packBefore);
+  const wrongPack = structuredClone(cans);
+  wrongPack.plan.product_variant.values.pack_count = "1";
+  wrongPack.plan.product_variant.evidence.pack_count = "1";
+  seal(container, wrongPack, "carton sold as a single");
+  fails(sql(container, read(wrongPack)), "wrong pack count fails preflight", /per-item size requires exact scoped pack dimensions/);
+  fails(sql(container, approve(wrongPack)), "wrong pack count fails approval", /per-item size requires exact scoped pack dimensions/);
+  const wrongVolume = structuredClone(cans);
+  wrongVolume.envelope.option_roles.physical_size.size_value = "6000";
+  wrongVolume.plan.product_variant.values.size_value = "6000";
+  wrongVolume.plan.product_variant.evidence.size_value = "6000";
+  seal(container, wrongVolume, "total volume instead of volume per item");
+  fails(sql(container, read(wrongVolume)), "carton total fails the physical size guard", /physical size role is not exact/);
+  const peer = structuredClone(cans);
+  peer.plan.retailer.id = "12";
+  peer.plan.expected_state.retailer = { ...powder.plan.expected_state.retailer };
+  peer.envelope.retailer = { ...powder.envelope.retailer };
+  seal(container, peer, "other retailer");
+  fails(sql(container, read(peer)), "new shape stays limited to the sealed retailer", /per-item size requires exact scoped pack dimensions/);
+  for (const fixture of [cans, bottles, bars]) {
+    assert.equal(json(container, read(fixture), "scoped pack preflight").valid, true);
+    const approval = json(container, approve(fixture), "scoped pack approval");
+    const execution = json(container, apply(fixture, approval), "scoped pack apply");
+    const { size_value, size_unit, pack_count } = fixture.plan.product_variant.values;
+    assert.deepEqual(json(container, `select jsonb_build_object('raw',m.external_options,
+        'size',v.size_value,'unit',v.size_unit,'pack_count',v.pack_count)
+      from retailer_products m join product_variants v on v.id=m.product_variant_id
+      where m.id=${execution.retailer_product_id}`, "independent scoped pack postflight"),
+    { raw: fixture.envelope.external_options, size: Number(size_value), unit: size_unit, pack_count: Number(pack_count) });
+    const after = counts(container, "before scoped pack replay");
+    assert.equal(json(container, apply(fixture, approval), "scoped pack replay").status, "ALREADY_APPLIED");
+    assert.deepEqual(counts(container, "scoped pack replay does not change catalogue records"), after);
+  }
+  succeed(file(container, `supabase/rollbacks/${packMigration}_rollback.sql`), "restore staging functions after pack test");
+  assert.deepEqual(massSignatures.map(signature => functionSha(container, signature, signature)), previousPack);
+
   succeed(file(container, `supabase/rollbacks/${massMigration}_rollback.sql`), "rollback mass with servings parity");
   assert.deepEqual(massSignatures.map(signature => functionSha(container, signature, signature)), previousMass);
 

@@ -46,11 +46,27 @@ function parseCompositeSize(value) {
   };
 }
 
+function parsePerItemSize(label) {
+  const match = label.match(/^([1-9][0-9]{0,8})\s*x\s*(bars?|bottles?|cans?)\s*\(\s*(\d+(?:[.,]\d+)?)\s*(g|ml)\s+each\s*\)$/i)
+    || label.match(/^([1-9][0-9]{0,8})\s*(bars?|bottles?|cans?)\s*x\s*(\d+(?:[.,]\d+)?)\s*(g|ml)$/i);
+  if (!match) return null;
+  const [, packCount, container, amount, unit] = match;
+  const bar = /^bars?$/i.test(container);
+  const sizeUnit = unit.toLowerCase();
+  invariant(sizeUnit === (bar ? "g" : "ml"), "V3 per-item size uses the wrong unit for its container");
+  return {
+    packCount,
+    format: bar ? "snack" : "liquid",
+    physicalSize: { size_value: decimalString(amount.replace(",", ".")), size_unit: sizeUnit },
+  };
+}
+
 function parsePhysicalSize(value, sizeOption = false) {
   const label = String(value || "").trim();
   const match = label.match(/^(\d+(?:[.,]\d+)?)\s*(mcg|mg|kg|g|ml|cl|l)$/i) ||
     (sizeOption && label.match(/^([0-9]+(?:[.,][0-9]+)?)\s*(kg|g)\s*\(\s*[1-9][0-9]*\s+servings?\s*\)$/i));
-  if (!match) return parseCompositeSize(value)?.physical_size || null;
+  if (!match) return parseCompositeSize(value)?.physical_size
+    || (sizeOption ? parsePerItemSize(label)?.physicalSize : null) || null;
   let amount = Number(match[1].replace(",", "."));
   let unit = match[2].toLowerCase();
   if (unit === "kg") { amount *= 1000; unit = "g"; }
@@ -156,6 +172,19 @@ function assertV3ActionSemantics(reviewed, context = {}) {
   }
   if (["create_product_with_variant", "create_variant_on_existing_product"].includes(reviewed.action)) {
     invariant(roles.flavour && structure.meaningful_variant_axes.includes("flavour"), "V3 explicit variant requires a reviewed flavour axis");
+  }
+  const physical = roles.physical_size;
+  const perItemSize = normalizedKey(physical?.source_key) === "size"
+    ? parsePerItemSize(physical.source_value) : null;
+  if (perItemSize) {
+    invariant(["14", "18"].includes(String(context.retailer_id))
+      && ["create_product_with_variant", "create_variant_on_existing_product"].includes(reviewed.action)
+      && roles.count === null && reviewed.unit_count == null && reviewed.unit_type == null
+      && String(reviewed.pack_count) === perItemSize.packCount
+      && reviewed.product_format === perItemSize.format
+      && String(reviewed.size_value) === perItemSize.physicalSize.size_value
+      && reviewed.size_unit === perItemSize.physicalSize.size_unit,
+    "V3 per-item size requires the scoped retailer, exact size, pack count and format for a new variant");
   }
   const projection = validateCanonicalIdentityEvidence(reviewed.canonical_identity_evidence, evidenceContext(reviewed, context));
   const selectedPhysical = projection?.selected_facts.physical_size;
