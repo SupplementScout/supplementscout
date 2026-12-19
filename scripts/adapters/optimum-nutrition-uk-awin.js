@@ -1,3 +1,7 @@
+const { spawnSync } = require('node:child_process');
+const { mkdtempSync, rmSync, rmdirSync, writeFileSync } = require('node:fs');
+const { tmpdir } = require('node:os');
+const { join } = require('node:path');
 const { TextDecoder } = require('node:util');
 const { gunzipSync } = require('node:zlib');
 const { parse } = require('csv-parse/sync');
@@ -29,15 +33,53 @@ function parseFeedUrl(value) {
   return url;
 }
 
+function exportFormat(bytes) {
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) return 'GZIP';
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 3 && bytes[3] === 4) return 'ZIP';
+  return 'CSV';
+}
+
+function extractSingleCsv(bytes) {
+  const directory = mkdtempSync(join(tmpdir(), 'sc-optimum-awin-'));
+  const archive = join(directory, 'feed.zip');
+  try {
+    writeFileSync(archive, bytes, { mode: 0o600 });
+    const windows = process.platform === 'win32';
+    const command = windows ? 'tar.exe' : 'unzip';
+    const listed = spawnSync(command, [windows ? '-tf' : '-Z1', archive], {
+      encoding: 'utf8', maxBuffer: 8192, timeout: 10_000, windowsHide: true,
+    });
+    const names = listed.stdout?.trimEnd().split(/\r?\n/) || [];
+    requireFact(listed.status === 0 && names.length === 1 && /^[a-z0-9][a-z0-9_. -]*\.csv$/i.test(names[0]),
+      'AWIN_FEED_ZIP_MEMBER_INVALID');
+    const result = spawnSync(command, [windows ? '-xOf' : '-p', archive, names[0]], {
+      maxBuffer: MAX_BYTES, timeout: 10_000, windowsHide: true,
+    });
+    requireFact(result.status === 0 && result.stdout.length > 0 && result.stdout.length <= MAX_BYTES,
+      'AWIN_FEED_ZIP_CONTENT_INVALID');
+    return result.stdout;
+  } finally {
+    rmSync(archive, { force: true });
+    rmdirSync(directory);
+  }
+}
+
 function inspectAwinExport(bytes) {
+  const format = exportFormat(bytes);
   let rows;
   try {
-    const gzip = bytes[0] === 0x1f && bytes[1] === 0x8b;
-    const decoded = new TextDecoder('utf-8', { fatal: true }).decode(
-      gzip ? gunzipSync(bytes, { maxOutputLength: MAX_BYTES }) : bytes,
-    );
+    let content = bytes;
+    if (format === 'GZIP') content = gunzipSync(bytes, { maxOutputLength: MAX_BYTES });
+    if (format === 'ZIP') content = extractSingleCsv(bytes);
+    const decoded = new TextDecoder('utf-8', { fatal: true }).decode(content);
+    const header = decoded.split(/\r?\n/, 1)[0];
+    const delimiter = [',', ';', '|', '\t'].find(separator => {
+      const names = new Set(header.split(separator).map(name => name.replace(/^"|"$/g, '')));
+      return REQUIRED_COLUMNS.every(column => names.has(column));
+    });
+    requireFact(delimiter, 'AWIN_FEED_COLUMNS_INVALID');
     rows = parse(decoded, {
-      bom: true, skip_empty_lines: true,
+      delimiter, bom: true, skip_empty_lines: true,
       columns(columns) {
         requireFact(new Set(columns).size === columns.length && REQUIRED_COLUMNS.every(column => columns.includes(column)),
           'AWIN_FEED_COLUMNS_INVALID');
@@ -45,8 +87,8 @@ function inspectAwinExport(bytes) {
       },
     });
   } catch (error) {
-    if (error.message === 'AWIN_FEED_COLUMNS_INVALID') throw error;
-    throw new Error('AWIN_FEED_ENCODING_OR_FORMAT_INVALID');
+    if (/^AWIN_FEED_(COLUMNS_INVALID|ZIP_MEMBER_INVALID|ZIP_CONTENT_INVALID)$/.test(error.message)) throw error;
+    throw new Error('AWIN_FEED_' + format + '_ENCODING_OR_FORMAT_INVALID');
   }
   requireFact(rows.length > 0, 'AWIN_FEED_EMPTY');
   const skus = new Set();
@@ -81,8 +123,8 @@ async function qualifyAwinFeed(value, { fetchImpl = fetch } = {}) {
   let response;
   try {
     response = await fetchImpl(endpoint, {
-      cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(25_000),
-      headers: { accept: 'text/csv, application/octet-stream, application/gzip' },
+      cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(45_000),
+      headers: { accept: 'text/csv, application/octet-stream, application/gzip, application/zip' },
     });
   } catch {
     throw new Error('AWIN_FEED_TRANSPORT_FAILED');
@@ -98,6 +140,7 @@ async function qualifyAwinFeed(value, { fetchImpl = fetch } = {}) {
   return {
     result: 'PASS', advertiser_id: ADVERTISER_ID, feed_id: FEED_ID, currency: 'GBP',
     observed_at: new Date().toISOString(),
+    export_format: exportFormat(body),
     http_last_modified: Number.isFinite(lastModified) ? new Date(lastModified).toISOString() : null,
     ...inspectAwinExport(body), database_writes: 0,
   };
