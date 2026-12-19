@@ -56,7 +56,7 @@ test("expiry reuses the atomic publisher and checkpoint with receipt-bound produ
     assert.equal(historicalBinding.fingerprint, receipt.post_state.ledger_fingerprint);
     assert.equal(CONTRACTS.PRODUCTION.ledgerCount, binding.versions.length);
     assert.equal(CONTRACTS.PRODUCTION.ledgerFingerprint, binding.fingerprint);
-    assert.equal(migrationBinding("STAGING").versions.length, 126);
+    assert.equal(migrationBinding("STAGING").versions.length, 127);
     const historical = derivePostApplyMigrationBinding("PRODUCTION", {
       migrationFiles: historicalFiles,
       pendingMigrations: [{ filename: `${expiryStem}.sql`, sha256: sha256File(installed) }],

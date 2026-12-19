@@ -646,6 +646,16 @@ passed local projection checks and a protected rehearsal with rollback.
 Production execution of this offer remains conditional on a successful
 staging execution and independent postflight.
 
+The owner-approved shared V3 dimensions migration in
+[PR #738](https://github.com/SupplementScout/supplementscout/pull/738) advanced
+the staging ledger to 127 with zero catalogue writes. Independent staging
+readback confirmed 55 offers and the shared per-item, mass and count rules.
+The migration compared the same 104 consumed staging approvals before and
+after. An isolated replay of 603 historical production inputs preserved all
+598 accepted projections and all five baseline rejections. Production
+remains at ledger 290 with 81 Optimum Nutrition UK offers. Review Queue
+selections retain their previous hashes and remain pending.
+
 An offline preparation verified all 81 exact Awin to Shopify bindings
 using the existing CSV projection. The standard Awin 118097 export omits
 delivery charges and update timestamps for all 237 rows. Its stock status
