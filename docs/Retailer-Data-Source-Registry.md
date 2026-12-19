@@ -632,7 +632,9 @@ formats and the original storefront labels. Its staging repair reads the
 exact item count and size per item for Optimum Nutrition UK, and limits
 the compatibility projection to reviewed new variants. The staging
 rehearsal rolled back with identical product, variant, mapping, offer and
-price-history counts. Publication still requires the sealed V3 execution
+price-history counts. The approved migration advanced the staging ledger
+from 124 to 125 with the same business counts. Publication still requires
+the sealed V3 execution
 path, independent postflight and an idempotent replay.
 
 An offline preparation verified all 81 exact Awin to Shopify bindings
