@@ -560,7 +560,7 @@ test("post-apply readback rejects count, fingerprint, identity, partial and extr
   const derivation = derivePostApplyMigrationBinding("STAGING");
   const exact = ledgerRows(derivation.post_identifiers);
   const readback = validatePostApplyReadback(derivation, exact);
-  assert.equal(readback.ledger_count, 125);
+  assert.equal(readback.ledger_count, 128);
   assert.equal(readback.ledger_fingerprint, derivation.post_ledger_fingerprint);
   assert.deepEqual(readback.applied,
     derivation.consumed_pending.map(({ identifier }) => identifier));
@@ -642,16 +642,16 @@ test("exact committed readback emits deterministic operator-only CLOSEOUT_REQUIR
   assert.equal(closeout.closeout_status, "CLOSEOUT_REQUIRED");
   assert.equal(closeout.evidence.kind, CLOSEOUT_KIND);
   assert.equal(closeout.evidence.schema_version, 1);
-  assert.equal(closeout.evidence.database_writes.migration_apply_count, 1);
+  assert.equal(closeout.evidence.database_writes.migration_apply_count, 3);
   assert.deepEqual(closeout.evidence.repository_updates.map(({ field }) => field), [
     "PENDING_MIGRATIONS.STAGING",
     "CONTRACTS.STAGING.ledgerCount",
     "CONTRACTS.STAGING.ledgerFingerprint",
   ]);
   assert.deepEqual(closeout.evidence.repository_updates[0].to, []);
-  assert.equal(closeout.evidence.post_state.ledger_count, 125);
+  assert.equal(closeout.evidence.post_state.ledger_count, 128);
   assert.equal(closeout.evidence.post_state.ledger_fingerprint,
-    "3a06d22a077d20e54ab85470ee7502056a6b814e083e9199abe26206e8b96c09");
+    "34e0995ff6c49dd0ac04e1905e96912980df9a6b443abf6fbdf479e1140d3b8f");
   assert.doesNotMatch(JSON.stringify(closeout.evidence), /password|credential|connection|string|begin;|commit;/i);
 
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "selected-migration-evidence-"));
@@ -822,7 +822,7 @@ test("Catalog Health receipt closes CURRENT270 and preserves the exact historica
   assert.equal(historical.post_ledger_fingerprint, receipt.post_state.ledger_fingerprint);
   assert.equal(migrationBinding("PRODUCTION").fingerprint, CONTRACTS.PRODUCTION.ledgerFingerprint);
   assert.equal(CONTRACTS.STAGING.excluded[filename], receipt.consumed_pending.ordered_sha256[0]);
-  assert.equal(migrationBinding("STAGING").versions.length, 124);
+  assert.equal(migrationBinding("STAGING").versions.length, 125);
 });
 
 
@@ -955,7 +955,7 @@ test("production Whey Okay seasonal evidence matches the applied 287 to 288 rece
   }), WHEY_OKAY_SEASONAL_CLOSEOUT);
   assert.ok(!contract.pending.some(entry => entry.filename === filename));
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
-  assert.equal(migrationBinding("STAGING").versions.length, 124);
+  assert.equal(migrationBinding("STAGING").versions.length, 125);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
   const preflight = selectedMigrationPreflightSql(pending[0], SOURCE);
@@ -996,7 +996,7 @@ test("production 6 Pack observations match the applied 288 to 289 receipt", () =
   }), SIX_PACK_OBSERVATION_CLOSEOUT);
   assert.ok(!contract.pending.some(entry => entry.filename === filename));
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
-  assert.equal(migrationBinding("STAGING").versions.length, 124);
+  assert.equal(migrationBinding("STAGING").versions.length, 125);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
   const preflight = selectedMigrationPreflightSql(pending[0], SOURCE);
@@ -1043,7 +1043,7 @@ test("the mixed executor repair matches the exact staging-only receipt and is no
   }), STAGING_EXECUTOR_CLOSEOUT);
   const staging = derivePostApplyMigrationBinding("STAGING");
   assertDerivationMatchesContract(staging, contract);
-  assert.equal(staging.pre_ledger_count, STAGING_EXECUTOR_CLOSEOUT.post_state.ledger_count + 2);
+  assert.equal(staging.pre_ledger_count, STAGING_EXECUTOR_CLOSEOUT.post_state.ledger_count + 3);
   assert.equal(staging.pre_identifiers.filter(value => value === identifier).length, 1);
   assert.ok(!restored.has(filename));
   const preflight = selectedMigrationPreflightSql(historicalPending[0], SOURCE);
@@ -1097,7 +1097,7 @@ test("expired suffix close matches the applied 289 to 290 production receipt", (
   assert.equal(current.pre_ledger_count, EXPIRED_SUFFIX_CLOSEOUT.post_state.ledger_count);
   assert.equal(current.pre_ledger_fingerprint, EXPIRED_SUFFIX_CLOSEOUT.post_state.ledger_fingerprint);
   assert.equal(migrationBinding("PRODUCTION").versions.filter(version => version === identifier).length, 1);
-  assert.equal(migrationBinding("STAGING").versions.length, 124);
+  assert.equal(migrationBinding("STAGING").versions.length, 125);
   assert.equal(CONTRACTS.STAGING.excluded[filename], sha256);
   assert.ok(!migrationBinding("STAGING").versions.includes(identifier));
   assert.equal(
