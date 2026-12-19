@@ -615,8 +615,8 @@ A fresh UK storefront read confirmed GBP prices and availability for all
 The initial history amounts match the published offers. The history rows
 still require verified observation metadata.
 
-The full GBP accounting is 77 published, four separate variants prepared
-for exact approval, 145 held and 11 excluded. The four prepared variants
+The full GBP accounting is 77 published, four individually bound variants
+approved for staged release, 145 held and 11 excluded. The four variants
 belong to the independently confirmed 600 g Whey and 247.5 g and 360 g
 creatine parents. All four have current UK commercial evidence and
 passed protected planning on each target.
